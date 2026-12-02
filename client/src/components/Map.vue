@@ -1,7 +1,7 @@
 <template>
 	<div ref="rootEl" class="map" :class="model.className">
 		<div ref="canvasEl" class="map-canvas"></div>
-		<div ref="popEl" class="map-panel" :class="[vPos, hPos, { glide }]" :data-placement="vPos">
+		<div ref="popEl" class="map-panel" :class="[vPos, { glide }]">
 			<Transition name="map-panel">
 				<div
 					v-if="panelMarkers.length"
@@ -88,8 +88,6 @@ const cardEl = ref<HTMLElement | null>(null);
 const error = ref('');
 /** Panel sits above (`top`) or below (`bottom`) its pin. */
 const vPos = ref<'top' | 'bottom'>('top');
-/** Panel is centered on the pin, or snapped to the map's `left` or `right` edge. */
-const hPos = ref<'center' | 'left' | 'right'>('center');
 /** True while the popover slides from one pin to another. */
 const glide = ref(false);
 
@@ -115,13 +113,18 @@ let lastZoom = -1;
 const visibleIds = shallowRef(new Set<string>());
 /** Members of the group whose list is open; `null` when the list is closed. */
 const activeIds = shallowRef<string[] | null>(null);
-/** Last opened members, kept so the list does not empty while the panel fades away. */
-const sheetIds = shallowRef<string[]>([]);
+
+/** Page font color; read once per theme change (applyMapStyles), not per redraw. */
+let ink = '';
+function inkColor() {
+	return (ink ||= getComputedStyle(document.body).color);
+}
 
 function maskFill() {
 	return {
-		fillColor: isDarkUi() ? '#08090c' : '#000000',
-		fillOpacity: isDarkUi() ? 0.42 : 0.3,
+		// Page font color at 0.2: light outside the boundary in both themes.
+		fillColor: inkColor(),
+		fillOpacity: 0.2,
 		strokeOpacity: 0,
 		clickable: false,
 		geodesic: false,
@@ -130,7 +133,7 @@ function maskFill() {
 
 function outlineSolid() {
 	return {
-		strokeColor: isDarkUi() ? '#c5ccd4' : '#ffffff',
+		strokeColor: inkColor(),
 		strokeOpacity: 1,
 		strokeWeight: 1,
 		geodesic: true,
@@ -173,27 +176,19 @@ function outerMapBounds(): MapLatLng[] | null {
 	];
 }
 
-function boundaryPath(): MapLatLng[][] {
-	return boundaryRings();
-}
-
 /**
- * Inverse fill: [outerMapBounds, ...boundaryPath].
+ * Inverse fill: [outerMapBounds, ...holes].
  * If `inverseBoundary` is true, fill the polygon itself instead.
  */
 function boundaryPolygon(): MapLatLng[][] | null {
-	const path = boundaryPath();
-	if (!path.length) {
+	if (!rings.value.length) {
 		return null;
 	}
 	if (props.model.inverseBoundary) {
-		return path;
+		return rings.value;
 	}
 	const outer = outerMapBounds();
-	if (!outer) {
-		return null;
-	}
-	return [outer].concat(path.map((ring) => oppositeWinding(ring, outer)));
+	return outer ? [outer, ...holes.value] : null;
 }
 
 function closedRing(ring: MapLatLng[]) {
@@ -208,10 +203,39 @@ function closedRing(ring: MapLatLng[]) {
 	return [...ring, first];
 }
 
-function boundaryRings(): MapLatLng[][] {
+/** Decoded once per boundary change, not per bounds_changed / fit. */
+const rings = computed<MapLatLng[][]>(() => {
 	const decoded = props.model.boundaryEncoded ? decodePolylines(props.model.boundaryEncoded) : [];
 	return [...decoded, ...(props.model.boundary ?? [])].filter((ring) => ring.length >= 3);
-}
+});
+
+/** Rings wound against the viewport rectangle (always NW, NE, SE, SW), so they cut holes. */
+const VIEW_RECT: MapLatLng[] = [
+	{ lat: 1, lng: 0 },
+	{ lat: 1, lng: 1 },
+	{ lat: 0, lng: 1 },
+	{ lat: 0, lng: 0 },
+];
+const holes = computed(() => rings.value.map((ring) => oppositeWinding(ring, VIEW_RECT)));
+
+/** Ring corners, so a fit extends two points instead of every vertex. */
+const ringBounds = computed(() => {
+	let [s, w, n, e] = [Infinity, Infinity, -Infinity, -Infinity];
+	for (const ring of rings.value) {
+		for (const p of ring) {
+			s = Math.min(s, p.lat);
+			n = Math.max(n, p.lat);
+			w = Math.min(w, p.lng);
+			e = Math.max(e, p.lng);
+		}
+	}
+	return n < s
+		? []
+		: [
+				{ lat: s, lng: w },
+				{ lat: n, lng: e },
+			];
+});
 
 function clearBoundary() {
 	maskPolygon?.setMap(null);
@@ -238,22 +262,20 @@ function syncMaskLayer() {
 		});
 		return;
 	}
-	maskPolygon.setOptions(maskFill());
 	maskPolygon.setPaths(paths);
 	maskPolygon.setMap(m);
 }
 
 function syncBoundary() {
 	const m = map.value;
-	const rings = boundaryRings();
-	if (!m || !rings.length) {
+	if (!m || !rings.value.length) {
 		clearBoundary();
 		return;
 	}
 	for (const line of outlineLines) {
 		line.setMap(null);
 	}
-	outlineLines = rings.map(
+	outlineLines = rings.value.map(
 		(ring) =>
 			new google.maps.Polyline({
 				...outlineSolid(),
@@ -329,8 +351,6 @@ async function syncStreetView() {
 	}
 }
 
-const POP_GAP = 12;
-const POP_MARGIN = 8;
 const PIN_EDGE = 16;
 const PIN_OUT_MS = 200;
 const PIN_MERGE_MS = 320;
@@ -348,7 +368,7 @@ const popMarker = computed(() => {
 });
 
 const sheetMarkers = computed(() => {
-	const ids = new Set(sheetIds.value);
+	const ids = new Set(activeIds.value ?? []);
 	return props.model.markers.filter((m) => ids.has(m.id));
 });
 
@@ -492,7 +512,6 @@ function onRowClick(m: MapMarker) {
 
 function openSheet(ids: string[]) {
 	activeIds.value = ids;
-	sheetIds.value = ids;
 	syncSelected();
 }
 
@@ -700,43 +719,27 @@ function panelAnchor() {
 }
 
 /**
- * Pick the panel's classes from the pin's place in the map: above it when there is more room
- * above than below, centered unless that would overflow (then snapped to the left or right
- * edge). CSS does the positioning from `--pin-x`, `--pin-y` and `--arrow-x`.
+ * Above the pin when there is more room above than below. CSS centers the panel on `--pin-x`,
+ * clamps it inside the map and points the arrow at the pin.
  */
 function placePanel() {
 	const outer = popEl.value;
-	const card = cardEl.value;
 	const canvas = canvasEl.value;
 	const anchor = panelMarkers.value.length ? panelAnchor() : null;
 	const point = anchor
 		? overlay?.getProjection()?.fromLatLngToContainerPixel(new google.maps.LatLng(anchor.position))
 		: null;
-	if (!outer || !card || !canvas || !anchor || !point) {
-		return null;
+	if (!outer || !canvas || !anchor || !point) {
+		return;
 	}
-	const width = canvas.clientWidth;
 	const height = canvas.clientHeight;
 	const pinHeight = anchor.el.offsetHeight;
 	const pinTop = point.y - (anchor.bottom ? pinHeight : pinHeight / 2);
 	const pinBottom = pinTop + pinHeight;
-	const w = card.offsetWidth;
 	const above = pinTop > height - pinBottom;
-	const left = point.x - w / 2 < POP_MARGIN;
-	const right = point.x + w / 2 > width - POP_MARGIN;
-	const h: 'center' | 'left' | 'right' = left ? 'left' : right ? 'right' : 'center';
-	// distance from the panel's own left edge to the pin, for the arrow
-	const panelLeft =
-		h === 'left' ? POP_MARGIN : h === 'right' ? width - w - POP_MARGIN : point.x - w / 2;
 	outer.style.setProperty('--pin-x', `${Math.round(point.x)}px`);
 	outer.style.setProperty('--pin-y', `${Math.round(above ? pinTop : pinBottom)}px`);
-	outer.style.setProperty(
-		'--arrow-x',
-		h === 'center' ? '50%' : `${Math.round(point.x - panelLeft)}px`,
-	);
 	vPos.value = above ? 'top' : 'bottom';
-	hPos.value = h;
-	return { point, above };
 }
 
 /** Pan (animated) so the selected pin sits fully inside the map, with a small edge inset. */
@@ -807,12 +810,15 @@ function scheduleFit(delay = FIT_DEBOUNCE_MS) {
 /** Zoom and pan so every marker is visible. */
 function fitBounds(padding = props.model.fitPadding ?? 48) {
 	const m = map.value;
-	if (!m || !pins.size) {
+	if (!m || (!pins.size && !ringBounds.value.length)) {
 		return;
 	}
 	const bounds = new google.maps.LatLngBounds();
 	for (const { data } of pins.values()) {
 		bounds.extend(data.position);
+	}
+	for (const point of ringBounds.value) {
+		bounds.extend(point);
 	}
 	// One pin, or several on the same spot: fitBounds would zoom all the way in.
 	if (bounds.getNorthEast().equals(bounds.getSouthWest())) {
@@ -858,6 +864,7 @@ function mapOptions(): google.maps.MapOptions {
 }
 
 function applyMapStyles() {
+	ink = '';
 	if (!map.value || props.model.mapId) {
 		return;
 	}

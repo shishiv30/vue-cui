@@ -10,6 +10,7 @@ import {
 	loadPropertyTrendsPageState,
 } from '../utils/propertyPageState.js';
 import { logStep } from '../controllers/realestate.js';
+import { getGeoBoundary } from './api.soa.boundary.js';
 
 /** "More" JSON: cached 5 min only when a section has data; all null may be an upstream failure. */
 function sendMore(res, more) {
@@ -106,6 +107,14 @@ function sendMore(res, more) {
 /** All states as links, cached by the browser (client/src/utils/clientData.ts). */
 router.get('/geo/states', (_req, res) => {
 	res.json({ states: getStatesForSitemap('/property') });
+});
+
+/** Encoded boundary rings for a key from `getBoundaryKey`; loaded by the search map when shown. */
+router.get('/geo-boundary/:key', async (req, res) => {
+	const key = /^[a-z0-9-]{3,160}$/.test(req.params.key) ? req.params.key : null;
+	const rings = await getGeoBoundary(key);
+	res.set('Cache-Control', rings ? 'public, max-age=604800' : 'no-store');
+	res.status(rings ? 200 : 404).json(rings ?? []);
 });
 
 router.get('/geo', async (req, res) => {

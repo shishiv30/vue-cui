@@ -28,6 +28,7 @@ import {
 } from '../routes/api.soa.property.js';
 import { getNearbyPlaces } from '../routes/api.soa.poi.js';
 import { mapSOADataListToCards } from '../../helpers/article.js';
+import { getBoundaryKey } from '../../helpers/geo.js';
 import { getMarketData } from '../routes/api.soa.market.js';
 import { getCitySchools, getNearbySchoolsByLocation } from '../routes/api.soa.school.js';
 import { mapAssignedSchools, mapCitySchools, mapPlaces } from '../../helpers/property.js';
@@ -195,11 +196,12 @@ export default {
 
 		// geoIds feed market, nearby links and schools (DS-15); ids stay server-side.
 		// prId is the propertyId from `detail_<propertyId>`.
+		const geoIds = getGeoIds(geo, getGeoData());
 		let [nearbyRaw, listingRaw, historiesRaw, sections] = await Promise.all([
 			geo ? searchHouse(geo, filter) : Promise.resolve(null),
 			prId ? getPropertyListingInfoById(prId) : Promise.resolve(null),
 			prId ? getPropertyHistoryById(prId) : Promise.resolve(null),
-			getGeoSections(geo, getGeoIds(geo, getGeoData())),
+			getGeoSections(geo, geoIds),
 		]);
 
 		const { detail, articles, articleTotalCount } = apiDataToUiData(
@@ -235,6 +237,8 @@ export default {
 				filters: filterFields,
 				heading: place ? `Homes for sale in ${place}` : null,
 				market: sections.market,
+				// the map fetches the boundary itself (GET /api/geo-boundary/:key), only when shown
+				boundaryKey: prId ? null : getBoundaryKey(geoIds?.geo ?? geo),
 				nearby: sections.nearby,
 				moreUrl: sections.moreUrl,
 				groups:

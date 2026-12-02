@@ -85,6 +85,8 @@
 
 .map {
 	position: relative;
+	// lets the panel clamp itself to the map width (cqw)
+	container-type: inline-size;
 	width: var(--map-width, 100%);
 	height: var(--map-height, 100%);
 	min-height: 160px;
@@ -277,21 +279,29 @@
 		text-align: center;
 	}
 
-	// Floating panel for a pin or a group pin. Script sets `--pin-x`, `--pin-y`, `--arrow-x` and the
-	// classes `top|bottom` and `center|left|right`; everything else is here.
+	// Floating panel for a pin or a group pin. Script sets only `--pin-x`, `--pin-y` and the class
+	// `top|bottom`. CSS centers the panel on the pin and clamps it inside the map (cqw of `.map`);
+	// the arrow points back at the pin.
 	.map-panel {
 		--panel-gap: 12px;
 		--panel-margin: 8px;
 		--panel-arrow: 10px;
 		--panel-shift: 8px;
-		--tx: -50%;
+		--panel-w: min(var(--map-panel-width, 360px), 100cqw - var(--panel-margin) * 2);
+		--panel-left: clamp(
+			var(--panel-margin),
+			var(--pin-x, 0px) - var(--panel-w) / 2,
+			100cqw - var(--panel-w) - var(--panel-margin)
+		);
+		// pin x inside the panel (arrow and zoom origin)
+		--arrow-x: calc(var(--pin-x, 0px) - var(--panel-left));
 		position: absolute;
 		top: var(--pin-y, 0);
-		left: var(--pin-x, 0);
+		left: var(--panel-left);
 		z-index: 3;
-		width: min(var(--map-panel-width, 360px), calc(100% - var(--panel-margin) * 2));
+		width: var(--panel-w);
 		pointer-events: none;
-		transform: translate(var(--tx), var(--ty, 0));
+		transform: translateY(var(--ty, 0));
 
 		&.top {
 			--ty: calc(-100% - var(--panel-gap));
@@ -300,17 +310,6 @@
 		&.bottom {
 			--ty: var(--panel-gap);
 			--panel-shift: -8px;
-		}
-
-		&.left {
-			--tx: 0;
-			left: var(--panel-margin);
-		}
-
-		&.right {
-			--tx: 0;
-			left: auto;
-			right: var(--panel-margin);
 		}
 
 		// sliding from one pin to the next

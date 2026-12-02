@@ -22,7 +22,10 @@
 				{{ view === 'map' ? 'List' : 'Map' }}
 			</a>
 		</nav>
-		<MapView v-if="view === 'map' && mapModel.markers.length" :model="mapModel" />
+		<MapView
+			v-if="view === 'map' && (mapModel.markers.length || boundary.length)"
+			:model="mapModel"
+		/>
 		<Detail
 			v-if="detail || detailPlaceholder || leaving"
 			:model="detail"
@@ -182,6 +185,29 @@ function viewFromRoute(path: string): PropertyView {
 const pageEl = ref<HTMLElement | null>(null);
 const view = ref<PropertyView>(viewFromRoute(route.path));
 
+// Geo boundary: fetched only while the map is shown; the browser caches the response.
+const boundary = ref<string[]>([]);
+// client only (after mount), like the other "more" data
+onMounted(() =>
+	watch(
+		() => (view.value === 'map' ? store.boundaryKey : null),
+		async (key) => {
+			if (!key) {
+				boundary.value = [];
+				return;
+			}
+			const rings = await fetch(`/api/geo-boundary/${key}`)
+				.then((res) => (res.ok ? res.json() : []))
+				.catch(() => []);
+			// ignore a late answer for a geo the user has already left
+			if (key === store.boundaryKey && view.value === 'map') {
+				boundary.value = Array.isArray(rings) ? rings : [];
+			}
+		},
+		{ immediate: true },
+	),
+);
+
 type ListingPin = { lat: number; lng: number; price: number };
 
 // Search map (DS-18): one pin per listing with a position; the pin card is the listing card.
@@ -189,6 +215,7 @@ const mapModel = computed<MapUiModel>(() => ({
 	className: 'result-map',
 	fitMarkers: true,
 	gestureHandling: 'greedy',
+	boundaryEncoded: boundary.value,
 	markers: articles.value.flatMap((item): MapMarker[] => {
 		const { pin, ...article } = item as ArticleUiModel & { pin?: ListingPin | null };
 		if (!pin) {
