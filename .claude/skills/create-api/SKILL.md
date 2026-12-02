@@ -1,6 +1,6 @@
 ---
 name: create-api
-description: Build new APIs from a Swagger/OpenAPI document. Use when the user wants to create API routes from an external API spec, proxy SOA/Geoarea endpoints, or add documented API handlers from a swagger document.
+description: Build new APIs from a Swagger/OpenAPI document. Use when the user wants to create API routes from an external API spec, proxy SOA endpoints, or add documented API handlers from a swagger document.
 ---
 
 # Create API from Swagger Document
@@ -15,7 +15,7 @@ Start from `docs/api/<name>.md`, written by `api-specialist` with the `api-inves
 
 In `server/config.ts` add:
 
-- Base URL (e.g. `geoareaApiDomain` from `GEOAREA_API_DOMAIN`)
+- Base URL (e.g. `schoolApiDomain` from `SCHOOL_API_DOMAIN`)
 - API key (e.g. `soaAPIKey` from `SOA_API_KEY`)
 
 Add env vars to `.env.local` and comment them under the API section.
@@ -93,16 +93,18 @@ When adding explicit SOA proxy endpoints (e.g. Property, School):
 
 Reference: `server/routes/api.soa.property.ts`.
 
+- **Fetch-only service files**: a new service file may export fetch functions only (no router), as `api.soa.market.ts` and `api.soa.poi.ts` do. See `server/routes/api.soa.school.ts` for the fetch shape.
+
 ## Example handler
 
 ```js
-export async function getCountiesByStateCode(req, res) {
+export async function getSchoolsByCity(req, res) {
   try {
-    const { stateCode } = req.params;
-    const data = await fetchFromGeoarea('GET', `/state/${stateCode}/counties`, {
+    const { cityId } = req.params;
+    const data = await fetchFromSoa(config.schoolApiDomain, 'GET', `/cities/${encodeURIComponent(cityId)}/schools/sortable`, {
       query: req.query,
     });
-    sendJson(res, mapSoaCountiesResponse(data));
+    sendJson(res, mapSchools(data));
   } catch (error) {
     handleSoaError(res, error);
   }

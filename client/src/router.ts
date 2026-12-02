@@ -4,7 +4,9 @@ import {
 	createMemoryHistory,
 	type RouterHistory,
 } from 'vue-router';
+import Home from './pages/Home.vue';
 import Property from './pages/Property.vue';
+import PropertyTrends from './pages/PropertyTrends.vue';
 import PropertySitemap from './pages/PropertySitemap.vue';
 import Document from './pages/Document.vue';
 
@@ -15,7 +17,7 @@ export function createPropertyRouter(history: RouterHistory = createWebHistory()
 			{
 				path: '/',
 				name: 'home',
-				component: Document,
+				component: Home,
 			},
 			{
 				path: '/property',
@@ -40,6 +42,11 @@ export function createPropertyRouter(history: RouterHistory = createWebHistory()
 				path: '/property/search/:geoPath(.*)*',
 				name: 'property-search-page',
 				component: Property,
+			},
+			{
+				path: '/property/trends/:state/:place(.*)',
+				name: 'property-trends',
+				component: PropertyTrends,
 			},
 			{
 				path: '/property/:geoPath(.*)*',

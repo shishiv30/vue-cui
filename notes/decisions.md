@@ -5,6 +5,13 @@ Newest first. Approval rule: team charter §9.
 Entry format:
 
 ```
+## 2026-12-01 — Local geo data is frozen after one sync (user)
+
+- Status: approved (user).
+- The geoarea sync (`npm run sync:geo`) is one-time. Local geo data is fixed after it; no refresh routine, no re-fetch.
+- Scope: state, city, county, zip and neighborhood. No geo lookup for addresses.
+- `scripts/sync-geo.mjs` stays only as the record of how the ids were made.
+
 ## YYYY-MM-DD: <title>
 - Status: proposed / approved / rejected / superseded
 - What: …
@@ -12,6 +19,93 @@ Entry format:
 - Files: …
 - Approvals: docs-maintainer ☐  component-developer ☐  application-developer ☐  user ☐ (optional)
 ```
+
+## 2026-12-01: Team-config edit: demo-site doc sync (DS-50)
+
+- Status: approved and applied (Approved by user 2026-12-01)
+- What (exact changes):
+  1. `.claude/skills/local-dev/SKILL.md` line 23: `/`, `/document`: the document catalog -> `/`: Home; `/document`: document page. Add `/property/trends/tx/austin`: trends. (Supersedes the entry below.)
+  2. `.claude/skills/create-api/SKILL.md`: drop the `GEOAREA_API_DOMAIN` / `geoareaApiDomain` base-URL example (line 18) and the `fetchFromGeoarea` counties example (line 102); use the property or school handler as the worked example. Description line 3: remove "Geoarea". Add: new service files may export fetch functions only (no router), as `api.soa.market.ts` and `api.soa.poi.ts` do.
+  3. `.claude/skills/perf-audit/SKILL.md` line 15: pages to check -> `/`, `/property/tx/austin`, a detail page, `/property/trends/tx/austin` (`/document` stays optional).
+  4. `CLAUDE.md`: no change needed unless approvers want one line under Mapping: "Geo is local (`getGeoData()`); no geoarea at runtime." Recommend: skip (budget).
+- Why: geoarea runtime route removed (P4), `/` is Home (P1), trends page added (P2). Skills must match code.
+- Files: `.claude/skills/local-dev/SKILL.md`, `.claude/skills/create-api/SKILL.md`, `.claude/skills/perf-audit/SKILL.md`
+- Approvals: docs-maintainer ☑ (proposer) component-developer ☐ application-developer ☐ (one developer needed)
+
+## 2026-12-01: Team-config edit: `local-dev` skill route list
+
+- Status: proposed
+- What: `.claude/skills/local-dev/SKILL.md` still says `/` is the document catalog. Change to: `/` = Home, `/document` = document page.
+- Why: `/` became Home (DS-10); `/document` is the old catalog (DS-05). Skill must match code.
+- Files: `.claude/skills/local-dev/SKILL.md`
+- Approvals: docs-maintainer ☑ (proposer) component-developer ☐ application-developer ☐ (one developer needed)
+
+## 2026-12-01: One shared `SOA_API_KEY` for all services
+
+- Status: approved (user)
+- What: all upstream services (REST) use the one `SOA_API_KEY`; no per-service keys.
+- Why: simplest config (charter §1); matches reference implementation.
+- Files: `server/config.ts`, `docs/soa-api.md`
+- Approvals: user ☑
+
+## 2026-12-01: P4 project: local geo data replaces geoarea at runtime
+
+- Status: approved (user)
+- What: local geo data (`getGeoData()`) is the only geo source at runtime. Upstream ids stored on local records by an offline script (`npm run sync:geo`). Server ends with no geoarea dependency. Tickets DS-60…DS-65.
+- Why: fewer upstream calls, no outage risk, one geo model.
+- Files: REQ §21; later `scripts/sync-geo.mjs`, `server/routes/api.soa.geoarea.ts`, `server/controllers/realestate.ts`, `docs/geo-data.md`
+- Approvals: user ☑
+
+## 2026-12-01: API rule: one instance by unique id; nearby by geo + filter
+
+- Status: approved (user)
+- What: one instance (one listing, one city) is fetched only by its unique id. "Nearby" is fetched by geo info + filter, never by an id. Nearby cities come from local geo data (`getNearbyCityLinks`, lat / lng + radius), not geoarea `nearbycities`.
+- Why: ids stay an internal detail; nearby works for any geo type; fewer upstream calls.
+- Files: `helpers/geo.ts`, `server/controllers/property.ts`, REQ §3, §21
+- Approvals: user ☑
+
+## 2026-12-01: Standard geo object for every address-bearing model
+
+- Status: approved (user)
+- What: every model with an address uses `{ type, state, city?, county?, zipcode?, neighborhood?, address?, id?, path? }` (`helpers/geo.ts`). `state` uppercase. Coordinates always `lat` / `lng`; `latitude` / `longitude` only when reading raw upstream fields.
+- Why: one shape, one source of truth (`project-standards.md` simplicity).
+- Files: `helpers/geo.ts`, `helpers/market.ts`, `helpers/property.ts`, `server/page/*`
+- Approvals: user ☑
+
+## 2026-12-01: Documentation rule: no brand names, hosts via env var names
+
+- Status: approved (user)
+- What: no brand, company or partner names in docs, code, comments, commits, env var names or file names; use neutral words ("reference site", "user service", "rates service"). No hosts, URLs or local paths: only env var names (`GEOAREA_API_DOMAIN`, `MARKETSTATISTICS_API_DOMAIN`, `AVM_API_DOMAIN`, `HOMEOWNER_GRPC_HOST`, `RATES_API_DOMAIN`, `GOOGLE_LOGIN_CLIENT_ID`, `REFERENCE_SITE_URL`, `REFERENCE_REPO_PATH`). Test fixtures stripped of brands, hosts, personal data. Proto loaded from `HOMEOWNER_PROTO_PATH` (recommended, no vendored file). Code-reviewer checks with a denylist kept outside the repo.
+- Why: repo stays neutral and safe to share.
+- Files: all docs and notes; REQ §20; AC6
+- Approvals: user ☑
+
+## 2026-12-01: Form UI rule: standard `.form` + `.input`
+
+- Status: approved (user)
+- What: every form input uses the standard input style: label outside (above) or placeholder only; no floating label. Reuse `_form.scss` / `_input.scss`; states `.input.has-error` / `.has-success`. `Textbox` is not used in these forms, so its §14.6 change is cut. DS-31 shrinks to `v-validation` rules `password` + `code` and Header optional `user`.
+- Why: simpler, no new component (Occam); fixes `v-form` / `v-validation` binding issues.
+- Files: REQ §19; `client/src/pages/*`, `directives/validation.ts`, `headerModel.ts` (later)
+- Approvals: user ☑
+
+## 2026-12-01: Layout choices §11 (REQ-20261201-demo-site)
+
+- Status: approved (user; all 5 recommended options)
+- What: (1) G2 `.flex.scroll-x` in `_flex.scss`. (2) S1 shared `.skeleton` replaces unused `_skeleton.scss`. (3) B1 + B2 grid fixes now (`.wrap-lg`, `.grid-xl-*`). (4) "More" loads after mount. (5) Trend chart = CSS bars, no `Chart` component.
+- Why: reuse first, no new entity (charter §10).
+- Files: `client/scss/_flex.scss`, `_skeleton.scss`, `_grid.scss`, `_property-page.scss`, `base.scss`
+- Approvals: user ☑
+
+## 2026-12-01: Demo site epic design (REQ-20261201-demo-site)
+
+- Status: approved (design, by the user); open sub-decisions below
+- What: build Home, geo search, detail (P1), trends (P2), auth / account / leads / claim home / homeowner / raw tracking (P3) from existing components; 2 new REST services (market statistics, POI), user service REST, homeowner service over gRPC, rates service REST; one "more" call per page with CSS-reserved height; forms use the standard `.form` + `.input` style; no brand names, hosts or local paths in the repo (env var names only).
+- Why: test the library's generality with the smallest set of new entities (Occam), aligned with the reference implementation's upstream contracts.
+- Files: see REQ Design §8, §14.7, §15.4, §17.
+- Layout §11 decided 2026-12-01 (user): `.flex.scroll-x` in `_flex.scss`; shared `.skeleton` replaces `_skeleton.scss`; `_grid.scss` breakpoint fixes (`.wrap-lg`, `.grid-xl-*`) now; "more" loads after mount; trend chart = CSS bars (no `Chart` component).
+- Pending user decisions: P3 §14.9; new deps `@grpc/grpc-js`, `@grpc/proto-loader`, `google-auth-library` (§18.6); proto source via `HOMEOWNER_PROTO_PATH` (§20).
+- Team-config edits planned (need docs-maintainer + one developer approval before editing): `CLAUDE.md`, skills `local-dev`, `perf-audit`, `add-ga-event` (bus namespace fix, DS-45).
+- Approvals: user ☑ (design) docs-maintainer ☐ component-developer ☐ application-developer ☐
 
 ## 2026-11-24: Skills list model files in `dts.include`; Map types peer dependency
 

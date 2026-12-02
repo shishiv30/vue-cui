@@ -35,6 +35,7 @@ const soaPureListing = {
 	bedrooms: 3,
 	currentOpenHouses: [],
 	id: '37ac59e7-2172-4e13-9676-46de3875152e',
+	mlsPublicRecordAssociation: { id: '45a6f0ff-21ec-45f6-8a35-69de1bc9368d' },
 	listPrice: 135000,
 	listingStatus: { displayName: 'Active', name: 'ACTIVE' },
 	listingUrl: 'winters-tx/101-mel-st-winters-tx-79567/pid_dh5p9ng4nh/',
@@ -72,6 +73,40 @@ describe('property.get', () => {
 
 		for (const key of DETAIL_COMP_KEYS) {
 			assert.ok(key in detail, `detail missing key: ${key}`);
+		}
+	});
+});
+
+describe('property.get detail by propertyId', () => {
+	test('primary listing and history both by propertyId, in parallel', async () => {
+		const { default: config } = await import('../server/config.js');
+		const savedDomain = config.propertyApiDomain;
+		const realFetch = global.fetch;
+		config.propertyApiDomain = 'https://property.example.com';
+		const calls = [];
+		global.fetch = async (url) => {
+			const path = new URL(String(url)).pathname;
+			calls.push(path);
+			if (path === '/properties/P1/primary-listing') {
+				return new Response(
+					JSON.stringify({ ...soaPureListing, id: 'L1', mlsPublicRecordAssociation: { id: 'P1' } }),
+				);
+			}
+			if (path === '/properties/P1/histories') {
+				return new Response('[]');
+			}
+			return new Response('{"status":404}', { status: 404 });
+		};
+		try {
+			const model = await propertyConfig.get({ geo: undefined, prId: 'P1' });
+			assert.deepEqual(calls.sort(), [
+				'/properties/P1/histories',
+				'/properties/P1/primary-listing',
+			]);
+			assert.equal(model.data.detail.metadata.propertyId, 'P1');
+		} finally {
+			global.fetch = realFetch;
+			config.propertyApiDomain = savedDomain;
 		}
 	});
 });

@@ -23,3 +23,15 @@
 	scroll-behavior: smooth;
 	-webkit-overflow-scrolling: touch;
 }
+
+/** One-line horizontal scroll row; each child is `--item-width` wide (auto when unset). */
+@mixin scroll-x {
+	@include hidden-scrollbar();
+	display: flex;
+	flex-wrap: nowrap;
+	overflow-x: auto;
+
+	> * {
+		flex: 0 0 var(--item-width, auto);
+	}
+}

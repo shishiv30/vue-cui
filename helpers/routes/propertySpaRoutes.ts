@@ -15,8 +15,15 @@ export const PROPERTY_SEG = {
 
 const { STATE, GEO_SLUG, MAP_COORD, GEO_TAIL } = PROPERTY_SEG;
 
+/** Trends place: a city, a zip, or `<city>/<neighborhood>` (same slugs as the geo search). */
+const TRENDS_PLACE = '[^/@]+(?:/[^/@]+)?';
+
 /** Search is `/property/<geoPath>/`. A listing is `/property/<geoPath>/detail_<propertyId>`. */
 export const PROPERTY_SPA_ROUTES = {
+	trends: {
+		source: `^/property/trends/(${STATE})/(${TRENDS_PLACE})/?$`,
+		paramNames: ['state', 'place'],
+	},
 	map: {
 		source: `^/property/(${STATE})/(${GEO_SLUG})/(${MAP_COORD})/?$`,
 		paramNames: ['state', 'geoSlug', 'coords'],
@@ -27,14 +34,14 @@ export const PROPERTY_SPA_ROUTES = {
 	},
 };
 
-/** Match order: map, then geo. Listing id is the `id` query, not a path segment. */
-export const PROPERTY_SPA_ROUTE_ORDER = ['map', 'geo'];
+/** Match order: trends, map, then geo. Listing id is the `id` query, not a path segment. */
+export const PROPERTY_SPA_ROUTE_ORDER = ['trends', 'map', 'geo'];
 
 const DEFAULT_FLAGS = 'i';
 
 /**
  * @see docs/routes-reference.md (map: property-spa-routes)
- * @param {'detail' | 'map' | 'geo'} id
+ * @param {'trends' | 'map' | 'geo'} id
  * @param {string} [flags]
  * @returns {RegExp}
  */

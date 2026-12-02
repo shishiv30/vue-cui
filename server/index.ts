@@ -13,8 +13,10 @@ import router from './routes/index.js';
 import swaggerSpec from './swaggerConfig.js';
 import { runWithSoaLogs } from './controllers/realestate.js';
 import {
+	loadHomePageState,
 	loadPropertySearchPageState,
 	loadPropertySitemapPageState,
+	loadPropertyTrendsPageState,
 } from './utils/propertyPageState.js';
 import { canonicalPropertyUrl } from '../helpers/routes/propertySpaRoutes.js';
 type ListingPreloadState = {
@@ -86,18 +88,23 @@ app.use(async (req, res, next) => {
 		return;
 	}
 	const pagePath = req.path.replace(/\/+$/, '') || '/';
-	const isDocument = pagePath === '/' || pagePath === '/document';
+	const isDocument = pagePath === '/document';
 	let propertyPage:
 		| Awaited<ReturnType<typeof loadPropertySearchPageState>>
 		| Awaited<ReturnType<typeof loadPropertySitemapPageState>>
+		| Awaited<ReturnType<typeof loadPropertyTrendsPageState>>
 		| null = null;
 	try {
 		propertyPage =
-			pagePath === '/property' || pagePath.startsWith('/property/sitemap')
-				? await loadPropertySitemapPageState(req)
-				: pagePath.startsWith('/property')
-					? await loadPropertySearchPageState(req)
-					: null;
+			pagePath === '/'
+				? await loadHomePageState(req)
+				: pagePath === '/property' || pagePath.startsWith('/property/sitemap')
+					? await loadPropertySitemapPageState(req)
+					: pagePath.startsWith('/property/trends/')
+						? await loadPropertyTrendsPageState(req)
+						: pagePath.startsWith('/property')
+							? await loadPropertySearchPageState(req)
+							: null;
 	} catch (error) {
 		next(error);
 		return;
@@ -160,5 +167,6 @@ app.listen(config.port, () => {
 	console.log(`App listening on ${config.appHost}`);
 	console.log(`API docs at ${config.appHost}/api-docs`);
 	console.log(`Property page at ${config.appHost}/property`);
-	console.log(`Document page at ${config.appHost}/`);
+	console.log(`Home page at ${config.appHost}/`);
+	console.log(`Document page at ${config.appHost}/document`);
 });

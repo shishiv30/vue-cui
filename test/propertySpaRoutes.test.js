@@ -52,9 +52,31 @@ describe('matchPropertySpaRoute', () => {
 	});
 });
 
+describe('trends route', () => {
+	test('trends before geo', () => {
+		const m = matchPropertySpaRoute('/property/trends/tx/austin');
+		assert.equal(m?.id, 'trends');
+		assert.equal(m?.params.state, 'tx');
+		assert.equal(m?.params.place, 'austin');
+	});
+
+	test('zip and neighborhood places', () => {
+		assert.equal(matchPropertySpaRoute('/property/trends/tx/78704')?.params.place, '78704');
+		assert.equal(
+			matchPropertySpaRoute('/property/trends/tx/austin/zilker')?.params.place,
+			'austin/zilker',
+		);
+	});
+
+	test('search paths stay geo', () => {
+		assert.equal(matchPropertySpaRoute('/property/tx/austin')?.id, 'geo');
+		assert.equal(matchPropertySpaRoute('/property/tx/austin/zilker')?.id, 'geo');
+	});
+});
+
 describe('createPropertySpaRegExp parity', () => {
 	test('route order is map, geo', () => {
-		assert.deepEqual(PROPERTY_SPA_ROUTE_ORDER, ['map', 'geo']);
+		assert.deepEqual(PROPERTY_SPA_ROUTE_ORDER, ['trends', 'map', 'geo']);
 	});
 
 	test('first matching rule in order for ambiguous checks', () => {

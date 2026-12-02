@@ -33,7 +33,9 @@ export interface ArticleUiModel {
 	id?: string;
 	/** Photo URL. Empty or failed to load uses fallbackImg. */
 	img?: string;
-	/** Image shown when img is empty or fails to load. Defaults to empty, so no image is rendered. */
+	/** All photo URLs. More than one renders a slider with prev/next arrows. */
+	images?: string[];
+	/** Image shown when img is empty or fails to load. Defaults to empty (no image), or `/images/n_a.svg` on `horizontal` cards. */
 	fallbackImg?: string;
 	/** Image alt text. */
 	imgAlt?: string;

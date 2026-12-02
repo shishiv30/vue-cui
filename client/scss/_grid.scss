@@ -202,7 +202,7 @@
 		}
 	}
 
-	@media (min-width: $screen-lg-max) {
+	@media (min-width: $screen-xl-min) {
 		&.grid-xl-1 {
 			--grid-xl: var(--grid-col-1);
 		}
@@ -250,7 +250,7 @@
 		}
 	}
 
-	@media (min-width: $screen-md-min) {
+	@media (min-width: $screen-lg-min) {
 		.wrap-lg {
 			grid-column: 1/-1;
 		}

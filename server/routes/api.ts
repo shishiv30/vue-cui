@@ -2,9 +2,21 @@
 import express from 'express';
 const router = express.Router();
 import BaseController from '../controllers/index.js';
-import propertyConfig from '../controllers/property.js';
+import propertyConfig, { getDetailMore, getSearchMore } from '../controllers/property.js';
 import { getStatesForSitemap } from '../../helpers/geo.js';
-import { loadPropertySitemapPageState } from '../utils/propertyPageState.js';
+import {
+	loadHomePageState,
+	loadPropertySitemapPageState,
+	loadPropertyTrendsPageState,
+} from '../utils/propertyPageState.js';
+import { logStep } from '../controllers/realestate.js';
+
+/** "More" JSON: cached 5 min only when a section has data; all null may be an upstream failure. */
+function sendMore(res, more) {
+	const filled = Object.values(more).some(Boolean);
+	res.set('Cache-Control', filled ? 'public, max-age=300' : 'no-store');
+	res.json(more);
+}
 
 /**
  * @swagger
@@ -101,6 +113,24 @@ router.get('/geo', async (req, res) => {
 	let controller = new BaseController(req, res, 'geo');
 	let result = await controller.get();
 	controller.toData(result);
+});
+
+/**
+ * Below-fold data for one listing, loaded after the detail opens (DS-16):
+ * `{ schools, places, market, forSale, sold }`. Unknown listing → 404.
+ */
+router.get('/property/detail/:prId/more', async (req, res) => {
+	try {
+		const more = await getDetailMore(req.params.prId);
+		if (!more) {
+			res.status(404).json({ error: 'Listing not found' });
+			return;
+		}
+		sendMore(res, more);
+	} catch (error) {
+		logStep('detailMore.error', { propertyId: req.params.prId, error: String(error) });
+		res.status(500).json({ error: 'Internal server error' });
+	}
 });
 
 /**
@@ -286,6 +316,16 @@ async function sendPropertySearch(req, res) {
 	res.status(result.status).json(result.body);
 }
 
+/** Home page state for the client router (same as the HTML page `/`). */
+router.get('/home', async (req, res) => {
+	try {
+		res.json((await loadHomePageState(req)).state.uiData);
+	} catch (error) {
+		logStep('home.error', { error: String(error) });
+		res.status(500).json({ error: 'Internal server error' });
+	}
+});
+
 /**
  * Page state (title, groups, breadcrumb, footer) for a sitemap path, used by the client router.
  * `/api/property/sitemap/tx/austin` returns the same state as the HTML page `/property/sitemap/tx/austin`.
@@ -304,6 +344,37 @@ router.get(/^\/property\/sitemap(?:\/.*)?$/, async (req, res) => {
 		res.json(result.state.uiData);
 	} catch (error) {
 		console.error('Error fetching sitemap:', error);
+		res.status(500).json({ error: 'Internal server error' });
+	}
+});
+
+/**
+ * Page state for a trends path, used by the client router.
+ * `/api/property/trends/tx/austin` returns the uiData of the HTML page `/property/trends/tx/austin`.
+ */
+router.get(/^\/property\/trends\/.+$/, async (req, res) => {
+	try {
+		const result = await loadPropertyTrendsPageState(req);
+		if (!result) {
+			res.status(404).json({ error: 'Not found' });
+			return;
+		}
+		res.json(result.state.uiData);
+	} catch (error) {
+		console.error('Error fetching trends:', error);
+		res.status(500).json({ error: 'Internal server error' });
+	}
+});
+
+/**
+ * Below-fold data for a geo search page, loaded after mount (DS-15): `{ schools }`.
+ * Must stay before `/property/search/:path(*)`, which would match `.../more` too.
+ */
+router.get(/^\/property\/search\/(.+)\/more$/, async (req, res) => {
+	try {
+		sendMore(res, await getSearchMore(req.params[0]));
+	} catch (error) {
+		logStep('searchMore.error', { geoPath: req.params[0], error: String(error) });
 		res.status(500).json({ error: 'Internal server error' });
 	}
 });

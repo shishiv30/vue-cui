@@ -39,8 +39,10 @@ export const headerMock: HeaderUiModel = {
 		spellcheck: false,
 	},
 	menu: [
-		{ text: 'Document', href: '/' },
+		{ text: 'Home', href: '/' },
+		{ text: 'Document', href: '/document' },
 		{ text: 'Property', href: '/property' },
 		{ text: 'Search', href: '/property/search' },
+		{ text: 'Trends', href: '/property/trends/tx/austin' },
 	],
 };

@@ -2,8 +2,6 @@
 
 Process entry is `server/index.ts`. It serves `dist/`, renders `/property` (search) and `/property/sitemap` with Vue, and mounts TypeScript routers. `/sitemap/*` 301-redirects to `/property/sitemap/*`.
 
-
-
 ## Scope
 
 This document describes the current server runtime implemented under `server/`.
@@ -27,9 +25,11 @@ At startup it wires:
 - Session middleware
 - CORS and headers
 - SOA request log context
-- Vue SSR for `/`, `/document`, and `/property*`
+- Vue SSR for `/` (home), `/document`, and `/property*`
 - Main router (`server/routes/index.ts`)
 - Geo Fuse warmup
+
+Geo is local: `getGeoData()` (`data/index.js`, CSV → `dist/*.json`) is the only geo source at runtime. Records carry upstream ids (`cityId`, `countyId`, `nbhdId`), read by `getGeoIds` (`helpers/geo.ts`) with no upstream call. Details: [geo-data.md](geo-data.md).
 
 ## Route Topology
 
@@ -45,7 +45,6 @@ SOA prefixes currently mounted in `server/routes/api.soa.ts`:
 
 - `/api/soa/property/<named>`
 - `/api/soa/school/<named>`
-- geoarea named routes under `/api/soa/*`
 
 No catch-all proxy (it would expose `SOA_API_KEY` to any caller).
 
@@ -90,9 +89,11 @@ Listing SOA → metadata → comp models: [`docs/listing-data-pipeline.md`](docs
 
 ### SOA API (`/api/soa`)
 
-- Route adapters are split by domain (`property`, `school`, `geoarea`).
+- Route adapters are split by domain (`property`, `school`).
+- `api.soa.market.ts` (market statistics) and `api.soa.poi.ts` (nearby places) export fetch functions only: no router, no HTTP route. Page configs import them.
+- Page configs: `home` (`/`, zero upstream calls), `property`, `trends` (`/property/trends/:state/:place`), sitemap configs.
 - Upstream calls are centralized through fetch helpers in `server/controllers/realestate.ts`.
-- Some geo responses are normalized through mapper utilities before returning.
+- No geoarea route or fetch helper in the server; `GEOAREA_API_DOMAIN` is read only by `scripts/sync-geo.mjs`.
 
 ## Data Source Strategy
 

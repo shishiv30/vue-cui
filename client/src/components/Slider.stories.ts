@@ -15,8 +15,11 @@ type SliderStoryArgs = {
 	alt: string;
 	className: string;
 	showProcess: boolean;
+	processMaxCount?: number;
 	duration: number;
 	throttle: number;
+	switch?: 'hover' | 'click';
+	interval?: number;
 	imagesMeta?: SliderImageMeta[];
 	model?: SliderUiModel;
 	next: number;
@@ -67,6 +70,12 @@ const meta = {
 			description: 'Dot buttons under the frames. Shown when omitted.',
 			table: { category: 'props', type: { summary: 'boolean' } },
 		},
+		processMaxCount: {
+			control: 'number',
+			description:
+				'Most dots visible at once; the strip slides with the active dot. Defaults to 5; 0 shows all.',
+			table: { category: 'props', type: { summary: 'number' } },
+		},
 		duration: {
 			control: 'number',
 			description: 'Snap animation length in seconds.',
@@ -75,6 +84,18 @@ const meta = {
 		throttle: {
 			control: 'number',
 			description: 'Drag distance in pixels that changes the frame.',
+			table: { category: 'props', type: { summary: 'number' } },
+		},
+		switch: {
+			control: 'select',
+			options: [undefined, 'hover', 'click'],
+			description:
+				'How frames change. Omitted: drag and dots. `hover`: autoplay while hovered, dots. `click`: arrows only. Both turn off dragging.',
+			table: { category: 'props', type: { summary: "'hover' | 'click'" } },
+		},
+		interval: {
+			control: 'number',
+			description: '`switch="hover"` delay between frames in milliseconds. Defaults to 2000.',
 			table: { category: 'props', type: { summary: 'number' } },
 		},
 		imagesMeta: {
@@ -130,8 +151,10 @@ export const Default: Story = {
 				alt: args.alt,
 				className: args.className,
 				showProcess: args.showProcess,
+				processMaxCount: args.processMaxCount,
 				duration: args.duration,
 				throttle: args.throttle,
+				...(args.switch ? { switch: args.switch, interval: args.interval } : {}),
 				...(args.imagesMeta ? { imagesMeta: args.imagesMeta } : {}),
 			}));
 			watch(
@@ -154,5 +177,30 @@ export const Default: Story = {
 		const next = canvas.getByRole('button', { name: 'Go to 2' });
 		await userEvent.click(next);
 		await expect(next).toHaveClass('active');
+	},
+};
+
+/** Plays while the mouse is over it, the way property cards use it. */
+export const SwitchHover: Story = {
+	...Default,
+	play: undefined,
+	args: { ...Default.args, switch: 'hover', interval: 2000, duration: 0.5 },
+};
+
+/** Prev/next arrows only; no autoplay, no drag. */
+export const SwitchClick: Story = {
+	...Default,
+	play: undefined,
+	args: { ...Default.args, switch: 'click', duration: 0.5 },
+};
+
+/** Twelve frames, five dots visible: the dot strip slides with the active dot. */
+export const ManyImages: Story = {
+	...Default,
+	play: undefined,
+	args: {
+		...Default.args,
+		images: Array.from({ length: 12 }, (_, i) => sliderMock.images[i % sliderMock.images.length]),
+		processMaxCount: 5,
 	},
 };

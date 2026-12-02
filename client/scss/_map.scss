@@ -1,18 +1,66 @@
+@use './_mixins.scss' as *;
 .map-marker {
 	position: absolute;
+
+	// colors follow the standard pattern; a theme role only swaps the two vars
+	--color: var(--color-root-bg);
+	--color-bg: var(--color-root);
+
+	// scale per state (default, hover, dot, selected, group); the pin reads it
+	--pin-scale: 1;
 
 	&.removed {
 		display: none;
 	}
 
-	color: var(--color-root-bg);
+	&.major {
+		--color-bg: var(--color-major);
+	}
+
+	&.minor {
+		--color-bg: var(--color-minor);
+	}
+
+	&.safe {
+		--color-bg: var(--color-safe);
+	}
+
+	&.danger {
+		--color-bg: var(--color-danger);
+	}
+
+	&.tip {
+		--color-bg: var(--color-tip);
+	}
+
+	&:hover {
+		--pin-scale: 1.12;
+	}
+
+	&.dot,
+	&.dot:hover {
+		--pin-scale: 0.5;
+	}
+
+	&.on {
+		--pin-scale: 1.22;
+	}
+
+	&.dot.on {
+		--pin-scale: 1;
+	}
+
+	&.group.on,
+	&.group.active {
+		--pin-scale: 1.12;
+	}
 
 	.pin {
 		cursor: pointer;
 		position: relative;
-		border: 1px solid hsl(var(--color-root-major-hue), 4%, 58%);
-		color: var(--color-root-bg);
-		background: var(--color-root);
+		border: 1px solid var(--color-l1);
+		color: var(--color);
+		background: var(--color-bg);
 		box-shadow: 0 1px 4px hsla(220, 12%, 8%, 0.28);
 		border-radius: 50%;
 		display: block;
@@ -97,16 +145,7 @@
 		}
 
 		&:hover > * {
-			--pin-scale: 1.12;
 			filter: grayscale(0.35);
-		}
-
-		&.dot > * {
-			--pin-scale: 0.5;
-		}
-
-		&.dot:hover > * {
-			--pin-scale: 0.5;
 		}
 
 		&.on {
@@ -115,13 +154,8 @@
 		}
 
 		&.on > * {
-			--pin-scale: 1.22;
 			pointer-events: none;
 			filter: none;
-		}
-
-		&.dot.on > * {
-			--pin-scale: 1;
 		}
 
 		&.leaving > * {
@@ -158,7 +192,6 @@
 
 		&.group.on > *,
 		&.group.active > * {
-			--pin-scale: 1.12;
 			filter: none;
 		}
 
@@ -234,123 +267,64 @@
 		min-width: 18px;
 		height: 18px;
 		padding: 0 4px;
-		border: 1px solid var(--color-root);
+		border: 1px solid var(--color-bg);
 		border-radius: 9px;
-		background: var(--color-root-bg);
-		color: var(--color-root);
+		background: var(--color);
+		color: var(--color-bg);
 		font-size: 11px;
 		font-weight: 600;
 		line-height: 16px;
 		text-align: center;
 	}
 
-	.map-marker.major .pin {
-		color: hsl(var(--color-root-major-hue), var(--color-root-major-saturation), 42%);
-	}
-
-	.map-marker.minor .pin {
-		color: hsl(var(--color-root-minor-hue), var(--color-root-minor-saturation), 42%);
-	}
-
-	.map-marker.safe .pin {
-		color: hsl(var(--color-root-safe-hue), var(--color-root-safe-saturation), 36%);
-	}
-
-	.map-marker.danger .pin {
-		color: hsl(var(--color-root-danger-hue), var(--color-root-danger-saturation), 48%);
-	}
-
-	.map-marker.tip .pin {
-		color: hsl(var(--color-root-tip-hue), var(--color-root-tip-saturation), 40%);
-	}
-
-	:root.theme-dark &,
-	body.theme-dark & {
-		.map-marker .pin {
-			background: var(--color-root-bg);
-			color: var(--color-root);
-			border-color: var(--color-root);
-		}
-
-		.map-marker .pin.dot {
-			background: var(--color-root-bg);
-			border-width: 3px;
-			border-color: var(--color-root);
-		}
-
-		.map-group-count {
-			background: var(--color-root);
-			color: var(--color-root-bg);
-			border-color: var(--color-root-bg);
-		}
-
-		.map-marker.major .pin,
-		.map-marker.minor .pin,
-		.map-marker.safe .pin,
-		.map-marker.danger .pin,
-		.map-marker.tip .pin {
-			color: var(--color-root);
-		}
-	}
-
-	@media (prefers-color-scheme: dark) {
-		:root:not(.theme-light) & {
-			.map-marker .pin {
-				background: var(--color-root-bg);
-				color: var(--color-root);
-				border-color: var(--color-root);
-			}
-
-			.map-marker .pin.dot {
-				background: var(--color-root-bg);
-				border-width: 3px;
-				border-color: var(--color-root);
-			}
-
-			.map-group-count {
-				background: var(--color-root);
-				color: var(--color-root-bg);
-				border-color: var(--color-root-bg);
-			}
-		}
-	}
-
-	// Detail layer. The outer box is moved to the pin by script on every map redraw;
-	// the card inside fades and scales in from the arrow.
-	.map-pop {
+	// Floating panel for a pin or a group pin. Script sets `--pin-x`, `--pin-y`, `--arrow-x` and the
+	// classes `top|bottom` and `center|left|right`; everything else is here.
+	.map-panel {
+		--panel-gap: 12px;
+		--panel-margin: 8px;
+		--panel-arrow: 10px;
+		--panel-shift: 8px;
+		--tx: -50%;
 		position: absolute;
-		top: 0;
-		left: 0;
-		z-index: 2;
-		width: var(--map-pop-width, 280px);
-		max-width: calc(100% - 16px);
+		top: var(--pin-y, 0);
+		left: var(--pin-x, 0);
+		z-index: 3;
+		width: min(var(--map-panel-width, 360px), calc(100% - var(--panel-margin) * 2));
 		pointer-events: none;
-		--pop-shift: 8px;
-		--pop-arrow: 10px;
+		transform: translate(var(--tx), var(--ty, 0));
 
-		&[data-placement='bottom'] {
-			--pop-shift: -8px;
+		&.top {
+			--ty: calc(-100% - var(--panel-gap));
+		}
+
+		&.bottom {
+			--ty: var(--panel-gap);
+			--panel-shift: -8px;
+		}
+
+		&.left {
+			--tx: 0;
+			left: var(--panel-margin);
+		}
+
+		&.right {
+			--tx: 0;
+			left: auto;
+			right: var(--panel-margin);
 		}
 
 		// sliding from one pin to the next
 		&.glide {
-			transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+			transition:
+				top 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+				left 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 		}
 	}
 
-	.map-pop-card {
+	.map-panel-card {
 		position: relative;
 		pointer-events: auto;
 		color: var(--color);
-		transform-origin: var(--arrow-x, 50%) 100%;
-	}
-
-	.map-pop[data-placement='bottom'] .map-pop-card {
-		transform-origin: var(--arrow-x, 50%) 0;
-	}
-
-	.map-pop-body {
-		overflow: hidden;
 		background: var(--color-bg);
 		border: 1px solid var(--color-l1);
 		border-radius: var(--radius-2);
@@ -361,6 +335,29 @@
 				var(--color-root-lightness),
 				0.25
 			);
+		transform-origin: var(--arrow-x, 50%) 100%;
+	}
+
+	.map-panel.bottom .map-panel-card {
+		transform-origin: var(--arrow-x, 50%) 0;
+	}
+
+	// long group lists scroll inside the panel
+	.map-panel-list {
+		display: flex;
+		flex-direction: column;
+		gap: var(--g1);
+		max-height: min(50svh, 420px);
+		margin: 0;
+		padding: var(--g1);
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		list-style: none;
+		border-radius: inherit;
+		@include hidden-scrollbar();
+		> li {
+			cursor: pointer;
+		}
 
 		.article {
 			box-shadow: none;
@@ -373,30 +370,29 @@
 		}
 	}
 
-	.map-pop-arrow {
+	.map-panel-arrow {
 		position: absolute;
-		left: var(--arrow-x, 50%);
-		width: var(--pop-arrow);
-		height: var(--pop-arrow);
+		left: clamp(16px, var(--arrow-x, 50%), calc(100% - 16px));
+		width: var(--panel-arrow);
+		height: var(--panel-arrow);
 		background: var(--color-bg);
 		border: 1px solid var(--color-l1);
 		transform: translateX(-50%) rotate(45deg);
 	}
 
-	.map-pop[data-placement='top'] .map-pop-arrow {
-		bottom: calc(var(--pop-arrow) / -2);
+	.map-panel.top .map-panel-arrow {
+		bottom: calc(var(--panel-arrow) / -2);
 		border-top: 0;
 		border-left: 0;
 	}
 
-	.map-pop[data-placement='bottom'] .map-pop-arrow {
-		top: calc(var(--pop-arrow) / -2);
+	.map-panel.bottom .map-panel-arrow {
+		top: calc(var(--panel-arrow) / -2);
 		border-right: 0;
 		border-bottom: 0;
 	}
 
-	.map-pop-close,
-	.map-sheet-close {
+	.map-panel-close {
 		position: absolute;
 		top: 6px;
 		right: 6px;
@@ -419,81 +415,22 @@
 		}
 	}
 
-	// Group list: slides up from the bottom, half the map tall, scrolls on its own.
-	.map-sheet {
-		position: absolute;
-		right: 0;
-		bottom: 0;
-		left: 0;
-		z-index: 3;
-		display: flex;
-		flex-direction: column;
-		box-sizing: border-box;
-		width: 100%;
-		max-width: 460px;
-		height: 50%;
-		margin-inline: auto;
-		color: var(--color);
-		background: var(--color-bg);
-		border: 1px solid var(--color-l1);
-		border-bottom: 0;
-		border-radius: var(--radius-2) var(--radius-2) 0 0;
-		box-shadow: 0 -8px 24px
-			hsla(
-				var(--color-root-major-hue),
-				var(--color-root-saturation),
-				var(--color-root-lightness),
-				0.2
-			);
-		visibility: hidden;
-		transform: translateY(100%);
-		transition:
-			transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
-			visibility 0s linear 0.3s;
-
-		&.active {
-			visibility: visible;
-			transform: none;
-			transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.1);
-		}
-	}
-
-	.map-sheet-head {
-		position: relative;
-		flex: none;
-		padding: 10px 40px 10px 14px;
-		border-bottom: 1px solid var(--color-l1);
-	}
-
-	.map-sheet-close {
-		top: 50%;
-		right: 8px;
-		margin-top: -12px;
-	}
-
-	.map-sheet-body {
-		flex: 1;
-		min-height: 0;
-		overflow-y: auto;
-		overscroll-behavior: contain;
-	}
-
-	.map-pop-enter-active {
+	.map-panel-enter-active {
 		transition:
 			opacity 0.2s ease-out,
 			transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.25);
 	}
 
-	.map-pop-leave-active {
+	.map-panel-leave-active {
 		transition:
 			opacity 0.15s ease-in,
 			transform 0.15s ease-in;
 	}
 
-	.map-pop-enter-from,
-	.map-pop-leave-to {
+	.map-panel-enter-from,
+	.map-panel-leave-to {
 		opacity: 0;
-		transform: translateY(var(--pop-shift)) scale(0.88);
+		transform: translateY(var(--panel-shift)) scale(0.88);
 	}
 
 	.map-info {
@@ -588,11 +525,9 @@
 		transition: none !important;
 	}
 
-	.map .map-pop,
-	.map .map-pop-enter-active,
-	.map .map-pop-leave-active,
-	.map .map-sheet,
-	.map .map-sheet.active {
+	.map .map-panel,
+	.map .map-panel-enter-active,
+	.map .map-panel-leave-active {
 		transition: none !important;
 	}
 }

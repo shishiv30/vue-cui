@@ -2,33 +2,100 @@
 @use './_var.icon.scss' as *;
 
 .slider-processing {
+	--dot-pitch: calc(var(--g2) + var(--g1));
 	position: absolute;
-	text-align: center;
 	bottom: var(--g2);
 	left: 50%;
 	transform: translateX(-50%);
 	z-index: 3;
 	display: flex;
 	align-items: center;
-	max-width: 100%;
-	overflow-x: scroll;
-	overflow-y: hidden;
 	gap: var(--g1);
+	max-width: 100%;
+	overflow-x: auto;
 	@include hidden-scrollbar();
 
-	> button {
+	// More dots than processMaxCount: a fixed window; each dot sits at its --dot-pos slot and
+	// slides there after the highlight moves. Dots outside the window are clipped.
+	&.windowed {
+		display: block;
+		width: calc(var(--dots-visible) * var(--dot-pitch) - var(--g1));
+		height: 4px;
+		overflow: hidden;
+
+		> button {
+			position: absolute;
+			top: 0;
+			left: 0;
+			transform: translateX(calc(var(--dot-pos) * var(--dot-pitch)));
+			transition: transform calc(var(--animation-time) * 3) ease-out calc(var(--animation-time) * 2);
+		}
+
+		// A jump (wrap, far dot click): no delay, the highlight rides with the sliding group
+		&.wrapping > button {
+			transition-delay: 0s;
+		}
+	}
+
+	// Every dot is the default fill; the highlight is a ::after bar scaled 0 (default) to 1
+	// (active). All states use that one transform, so no state change can flash.
+	button {
+		position: relative;
+		overflow: hidden;
 		flex-shrink: 0;
 		display: block;
 		width: var(--g2);
 		height: 4px;
 		border-radius: 2px;
-		background-color: var(--color-bg);
-		opacity: 0.5;
+		background-color: color-mix(in srgb, var(--color-bg) 50%, transparent);
 
-		&.active,
-		&:hover {
-			opacity: 1;
+		&::after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			background-color: var(--color-bg);
+			transform: scaleX(0);
+			transform-origin: left;
+			transition: transform calc(var(--animation-time) * 2) ease-out;
 		}
+
+		&.active::after {
+			transform: scaleX(1);
+		}
+
+		@include hover {
+			&::after {
+				transform: scaleX(1);
+			}
+		}
+	}
+
+	// switch="hover" playing: the active bar drains, left to right, over the wait until the next
+	// frame (`--slider-interval`, set by Slider.vue); then the next dot lights up at once
+	.slider.playing > & > button.active::after {
+		transform-origin: right;
+		animation: slider-dot-drain var(--slider-interval) linear both;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		&.windowed > button,
+		button::after {
+			transition: none;
+		}
+
+		.slider.playing > & > button.active::after {
+			animation: none;
+		}
+	}
+}
+
+@keyframes slider-dot-drain {
+	from {
+		transform: scaleX(1);
+	}
+
+	to {
+		transform: scaleX(0);
 	}
 }
 
@@ -42,6 +109,8 @@
 	max-height: 100%;
 	position: relative;
 	overflow: hidden;
+	// clip: focus or scrollIntoView can't scroll the strip sideways
+	overflow: clip;
 
 	&[loaded='2'] {
 		.slider-list {
@@ -106,6 +175,61 @@
 		&::before {
 			@include icon();
 			content: $icon-chevron-right;
+		}
+	}
+
+	// switch="click": side arrows instead of dots; they rest inward and slide out to the edges on hover
+	> .slider-prev,
+	> .slider-next {
+		position: absolute;
+		top: 50%;
+		z-index: 3;
+		width: 44px;
+		height: 44px;
+		color: var(--color-bg);
+		font-size: var(--font-size-5);
+		background-color: hsla(
+			var(--color-root-major-hue),
+			var(--color-root-saturation),
+			var(--color-root-lightness),
+			0.3
+		);
+		border-radius: 50%;
+		opacity: 0.5;
+		transition:
+			opacity calc(var(--animation-time) * 3) ease-out,
+			transform calc(var(--animation-time) * 3) ease-out;
+
+		&:focus-visible {
+			opacity: 1;
+		}
+
+		@include hover {
+			opacity: 1;
+		}
+	}
+
+	> .slider-prev {
+		left: var(--g1);
+		transform: translate(var(--g2), -50%);
+	}
+
+	> .slider-next {
+		right: var(--g1);
+		transform: translate(calc(var(--g2) * -1), -50%);
+	}
+
+	@include hover {
+		> .slider-prev,
+		> .slider-next {
+			transform: translateY(-50%);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		> .slider-prev,
+		> .slider-next {
+			transition: none;
 		}
 	}
 
@@ -182,6 +306,9 @@
 	left: 0;
 
 	cursor: grab;
+	// Touch: the page keeps vertical scroll and pinch-zoom; horizontal drags go to the slider
+	// (without this the browser pans and cancels the pointer events)
+	touch-action: pan-y pinch-zoom;
 
 	&:focus {
 		cursor: grabbing;

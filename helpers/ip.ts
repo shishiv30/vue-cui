@@ -1,5 +1,5 @@
 import geoip from 'geoip-lite';
-import { getGeoCityByCityState, geoType } from '../helpers/geo.js';
+import { geoDistance, getGeoCityByCityState, geoType } from '../helpers/geo.js';
 import { getGeoData } from '../data/index.js';
 
 /** Skip cities farther than this (degrees, ~50 miles at mid-latitudes). */
@@ -32,27 +32,23 @@ export function getNearestCityByLatLng(lat: any, lng: any, cities: any) {
 		return null;
 	}
 
-	const cosLat = Math.cos((lat * Math.PI) / 180);
+	const point = { lat, lng };
 	let best = null;
-	let bestD2 = Infinity;
+	let bestDistance = Infinity;
 
 	for (let i = 0; i < list.length; i++) {
 		const city = list[i];
-		const cityLat = Number(city.lat);
-		const cityLng = Number(city.lng);
-		if (!Number.isFinite(cityLat) || !Number.isFinite(cityLng) || !city.city || !city.state) {
+		if (!city.city || !city.state) {
 			continue;
 		}
-		const dLat = lat - cityLat;
-		const dLng = (lng - cityLng) * cosLat;
-		const d2 = dLat * dLat + dLng * dLng;
-		if (d2 < bestD2) {
-			bestD2 = d2;
+		const distance = geoDistance(point, city);
+		if (distance < bestDistance) {
+			bestDistance = distance;
 			best = city;
 		}
 	}
 
-	if (!best || Math.sqrt(bestD2) > MAX_CITY_DISTANCE_DEG) {
+	if (!best || bestDistance > MAX_CITY_DISTANCE_DEG) {
 		return null;
 	}
 

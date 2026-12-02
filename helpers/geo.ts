@@ -102,6 +102,101 @@ export const geoType = {
 	school: 'school',
 };
 
+/**
+ * Upstream ids for a page geo from local data only (no upstream call):
+ * `{ cityId, countyId, zipcode, nbhdId, geo }` (missing id → 0; `geo` = the page geo with local
+ * city / county / neighborhood names and path). City, zip and neighborhood pages only; a
+ * neighborhood not in the data falls back to its city. Null when the geo is not in the data.
+ * Contract: docs/api/geoarea-ids.md.
+ * @param geo - page geo from `getGeoByPath`
+ * @param data - local geo data (`getGeoData()`)
+ */
+export function getGeoIds(geo: any, data: any) {
+	const isNbhd = geo?.type === geoType.neighborhood;
+	const isZip = geo?.type === geoType.zipcode;
+	if (!geo?.state || !data || !(isNbhd || isZip || geo.type === geoType.city)) {
+		return null;
+	}
+	const place = findLocalGeo(geo, data);
+	if (!place) {
+		return null;
+	}
+	const nbhdPath = isNbhd ? getNeighborhoodPath(geo.neighborhood, geo.city, geo.state) : '';
+	const nbhd = (isNbhd && data.neighborhood?.find((item: any) => item.path === nbhdPath)) || null;
+	const ids = { ...place, ...nbhd };
+	const named: Record<string, any> = { ...geo, state: geo.state.toUpperCase() };
+	named.city = ids.city || named.city;
+	named.county = place.county || named.county;
+	if (nbhd?.neighborhood) {
+		named.neighborhood = nbhd.neighborhood;
+	}
+	named.path = getPathByGeo(named) || undefined;
+	return {
+		cityId: Number(ids.cityId) || 0,
+		countyId: Number(ids.countyId) || 0,
+		zipcode: isZip ? String(place.zipcode || '') || 0 : 0,
+		nbhdId: Number(nbhd?.nbhdId) || 0,
+		geo: named,
+	};
+}
+
+/** Approximate distance in degrees between two `{ lat, lng }` (equirectangular; fine for "nearby"). */
+export function geoDistance(a: any, b: any) {
+	const dLat = Number(a.lat) - Number(b.lat);
+	const dLng = (Number(a.lng) - Number(b.lng)) * Math.cos((Number(a.lat) * Math.PI) / 180);
+	return Math.sqrt(dLat * dLat + dLng * dLng);
+}
+
+/**
+ * Nearby cities by geo info + filter (no id, no upstream call): cities within `radius` degrees
+ * of `center` (a geo object with lat / lng), closest first, without the center's own city and
+ * without duplicate names (one name can exist in two counties).
+ * @param center - local geo record with `lat`, `lng`, `city`
+ * @param cities - local city geo list (`getGeoData().city`)
+ */
+export function getNearbyCityLinks(
+	center: any,
+	cities: any,
+	basePath: string,
+	{ max = 12, radius = 0.5 } = {},
+) {
+	if (!center || !Array.isArray(cities)) {
+		return [];
+	}
+	const seen = new Set([String(center.city || '').toLowerCase()]);
+	return cities
+		.map((city: any) => ({ city, distance: geoDistance(center, city) }))
+		.filter((item: any) => item.distance <= radius && item.city.city && item.city.path)
+		.sort((a: any, b: any) => a.distance - b.distance)
+		.filter(({ city }: any) => {
+			const key = city.city.toLowerCase();
+			if (seen.has(key)) {
+				return false;
+			}
+			seen.add(key);
+			return true;
+		})
+		.slice(0, max)
+		.map(({ city }: any) => ({ href: `${basePath}/${city.path}`, text: city.city }));
+}
+
+/**
+ * Local geo record (with lat / lng) for a page geo: the zip itself on a zip page, else its city
+ * (a neighborhood uses its city). Null when not in the local data.
+ */
+export function findLocalGeo(geo: any, data: any) {
+	if (!geo?.state || !data) {
+		return null;
+	}
+	const isZip = geo.type === geoType.zipcode;
+	if (!isZip && !geo.city) {
+		return null;
+	}
+	const path = isZip ? getZipcodePath(geo.zipcode, geo.state) : getCityPath(geo.city, geo.state);
+	const list = isZip ? data.zipcode : data.city;
+	return (Array.isArray(list) && list.find((item: any) => item.path === path)) || null;
+}
+
 export function getGeoCityByCityState(city: any, state: any) {
 	let cityPath = getCityPath(city, state);
 	if (cityPath) {
@@ -115,7 +210,7 @@ export function getGeoByPath(_path: any) {
 	let segments = path.split('/');
 	let geo: Record<string, any> = {};
 	if (isValidStateCode(segments[0])) {
-		geo.state = segments[0];
+		geo.state = segments[0].toUpperCase();
 	} else {
 		return null;
 	}
@@ -169,8 +264,7 @@ export function getStatePath(state: any) {
 
 export function getCityPath(city: any, state: any) {
 	let stateCode = state.toLowerCase();
-	// Remove "City" suffix if present and trim whitespace
-	let cityName = city.replace(/\s+city$/i, '').trim();
+	let cityName = city.trim();
 	let cityCode = cityName.toLowerCase().replace(/\s+/g, '-');
 	return `${stateCode}/${cityCode}`;
 }
@@ -412,6 +506,80 @@ export function getBreadcrumbByGeo(geo: any, _path: any) {
 	};
 }
 
+/**
+ * Search-page breadcrumb from local geo data only (no upstream call): Home → state → county →
+ * city → neighborhood / zip, real display names, links under `/property`. The current item has no
+ * href. A geo not in the data keeps Home + state. For a listing page pass the listing geo
+ * (`mapAddressToGeo`) and the address as `lastText`.
+ * @param geo - page geo (`getGeoByPath`) or listing geo
+ * @param data - local geo data (`getGeoData()`)
+ * @param lastText - current item text (listing address); default: the last geo item
+ */
+export function getPropertyBreadcrumb(geo: any, data: any, lastText?: string) {
+	if (!geo?.state) {
+		return null;
+	}
+	const state = String(geo.state).toUpperCase();
+	let named: Record<string, any> = { state };
+	if (geo.type === geoType.county && geo.county) {
+		named.county = titleCase(String(geo.county).replace(/\s+county$/i, '')) + ' County';
+	} else {
+		const listing = geo.type === geoType.address;
+		const key = listing ? { ...geo, type: geoType.city } : geo;
+		const ids = listing ? getGeoIds(key, data) : getGeoIds(geo, data);
+		if (ids?.geo) {
+			named = { ...ids.geo, state };
+			// A listing keeps its own zip; a city page has none.
+			if (listing && geo.zipcode) {
+				named.zipcode = geo.zipcode;
+			}
+		}
+	}
+	const links: { text: string; href?: string }[] = getBreadcrumbByGeo(named, '/property').links;
+	links[0].href = '/';
+	const items = links.map((link) => ({ ...link }));
+	if (lastText) {
+		items.push({ text: lastText });
+	} else {
+		delete items[items.length - 1].href;
+	}
+	return { links: items };
+}
+
+/** "SOUTHEAST austin" → "Southeast Austin". */
+export function titleCase(text: string) {
+	return String(text || '')
+		.toLowerCase()
+		.replace(/(^|[\s-])\w/g, (c) => c.toUpperCase());
+}
+
+/**
+ * Place name for page headings and titles, by geo type: "Austin, TX", "Austin, TX 78744",
+ * "Southeast Austin, Austin, TX", "Travis County, TX", "Texas". Slug names (from the path)
+ * are title-cased; upstream names are kept.
+ */
+export function getGeoPlaceName(geo: any) {
+	if (!geo?.state) {
+		return '';
+	}
+	const city = geo.city ? titleCase(geo.city) : '';
+	const cityState = city ? `${city}, ${geo.state}` : geo.state;
+	if (geo.type === geoType.neighborhood && geo.neighborhood) {
+		return `${titleCase(geo.neighborhood)}, ${cityState}`;
+	}
+	if (geo.type === geoType.zipcode && geo.zipcode) {
+		return `${cityState} ${geo.zipcode}`;
+	}
+	if (geo.type === geoType.county && geo.county) {
+		const county = titleCase(geo.county);
+		return `${/ county$/i.test(county) ? county : `${county} County`}, ${geo.state}`;
+	}
+	if (geo.type === geoType.city && city) {
+		return cityState;
+	}
+	return getStateFullName(geo.state) || geo.state;
+}
+
 export function getGeoDisplayText(geo: any) {
 	if (!geo) {
 		return '';
@@ -473,6 +641,13 @@ export function mapAddressToGeo(address: any) {
 	}
 	if (zipcode) {
 		geo.zipcode = zipcode;
+	}
+	// Pin position for the search map (DS-18).
+	const lat = Number(address.latitude);
+	const lng = Number(address.longitude);
+	if (address.latitude != null && address.longitude != null && isFinite(lat) && isFinite(lng)) {
+		geo.lat = lat;
+		geo.lng = lng;
 	}
 	if (street && city) {
 		geo.address = street;
@@ -554,302 +729,4 @@ export function mapGeoPathToSOAPath(geoPath: any) {
 
 	const geo = getGeoByPath(geoPath);
 	return mapGeoToSOAPath(geo);
-}
-
-/**
- * SOA / Geoarea API → UI geo model ({ state, city?, county?, zipcode?, type, id?, path? }).
- */
-
-function pickStateCode(item: any) {
-	return item.stateCode ?? item.state ?? item.code ?? '';
-}
-
-function pickStateName(item: any) {
-	return item.stateName ?? item.name ?? item.state ?? '';
-}
-
-function pickCityName(item: any) {
-	return item.cityName ?? item.city ?? item.name ?? '';
-}
-
-function pickCountyName(item: any) {
-	return item.countyName ?? item.county ?? item.name ?? '';
-}
-
-function pickZipcode(item: any) {
-	return item.zipcode ?? item.zip ?? item.zipCode ?? item.code ?? '';
-}
-
-function pickNeighborhoodName(item: any) {
-	return item.name ?? item.neighborhood ?? item.neighborhoodName ?? '';
-}
-
-/**
- * Map a single SOA state item to UI geo model.
- * @param {Object} item - Raw state from Geoarea API (e.g. stateCode, name / stateName)
- * @returns {{ state: string, type: string, id?: string, path?: string }}
- */
-export function mapSoaStateToGeo(item: any) {
-	if (!item) return null;
-	const rawCode = pickStateCode(item).toString().trim();
-	const rawName = pickStateName(item).toString().trim();
-	const state =
-		rawCode.length === 2 ? rawCode.toUpperCase() : getStateCode(rawName) || rawCode || rawName;
-	const id = item.id ?? item.stateId ?? state;
-	const path = getStatePath(state);
-	return {
-		state,
-		type: geoType.state,
-		...(id != null && { id: String(id) }),
-		...(path && { path }),
-	};
-}
-
-/**
- * Map a single SOA city item to UI geo model.
- * @param {Object} item - Raw city from Geoarea API (e.g. cityId, cityName, stateCode)
- * @returns {{ state: string, city: string, type: string, id?: string, path?: string }}
- */
-export function mapSoaCityToGeo(item: any) {
-	if (!item) return null;
-	const rawState = (pickStateCode(item) || item.state || '').toString().trim();
-	const state = rawState.length === 2 ? rawState.toUpperCase() : getStateCode(rawState) || rawState;
-	const city = pickCityName(item).toString().trim();
-	if (!state || !city) return null;
-	const id = item.id ?? item.cityId ?? null;
-	const path = getCityPath(city, state);
-	return {
-		state,
-		city,
-		type: geoType.city,
-		...(id != null && { id: String(id) }),
-		...(path && { path }),
-	};
-}
-
-/**
- * Map a single SOA county item to UI geo model.
- * @param {Object} item - Raw county from Geoarea API (e.g. countyId, countyName, stateCode)
- * @returns {{ state: string, county: string, type: string, id?: string, path?: string }}
- */
-export function mapSoaCountyToGeo(item: any) {
-	if (!item) return null;
-	const rawState = (pickStateCode(item) || item.state || '').toString().trim();
-	const state = rawState.length === 2 ? rawState.toUpperCase() : getStateCode(rawState) || rawState;
-	const county = pickCountyName(item).toString().trim();
-	if (!state || !county) return null;
-	const id = item.id ?? item.countyId ?? null;
-	const path = getCountyPath(county, state);
-	return {
-		state,
-		county,
-		type: geoType.county,
-		...(id != null && { id: String(id) }),
-		...(path && { path }),
-	};
-}
-
-/**
- * Map a single SOA zipcode item to UI geo model.
- * @param {Object} item - Raw zipcode from Geoarea API
- * @returns {{ state: string, zipcode: string, type: string, city?: string, id?: string, path?: string }}
- */
-export function mapSoaZipcodeToGeo(item: any) {
-	if (!item) return null;
-	const rawState = (pickStateCode(item) || item.state || '').toString().trim();
-	const state = rawState.length === 2 ? rawState.toUpperCase() : getStateCode(rawState) || rawState;
-	const zipcode = pickZipcode(item).toString().trim();
-	if (!state || !zipcode) return null;
-	const id = item.id ?? zipcode;
-	const path = getZipcodePath(zipcode, state);
-	const geo: Record<string, any> = {
-		state,
-		zipcode,
-		type: geoType.zipcode,
-		...(id != null && { id: String(id) }),
-		...(path && { path }),
-	};
-	const city = pickCityName(item);
-	if (city) geo.city = city;
-	return geo;
-}
-
-/**
- * Map a single SOA neighborhood item to UI geo model.
- * @param {Object} item - Raw neighborhood from Geoarea API (name, cityName, stateCode)
- * @returns {{ state: string, city: string, neighborhood: string, type: string, id?: string, path?: string }}
- */
-export function mapSoaNeighborhoodToGeo(item: any) {
-	if (!item) return null;
-	const rawState = (pickStateCode(item) || item.state || '').toString().trim();
-	const state = rawState.length === 2 ? rawState.toUpperCase() : getStateCode(rawState) || rawState;
-	const city = pickCityName(item).toString().trim();
-	const neighborhood = pickNeighborhoodName(item).toString().trim();
-	if (!state || !city || !neighborhood) return null;
-	const id = item.id ?? item.neighborhoodId ?? null;
-	const path = getNeighborhoodPath(neighborhood, city, state);
-	return {
-		state,
-		city,
-		neighborhood,
-		type: geoType.neighborhood,
-		...(id != null && { id: String(id) }),
-		...(path && { path }),
-	};
-}
-
-/**
- * Map SOA state list to UI geo list.
- * @param {Array<Object>} items - Raw state array from Geoarea API
- * @returns {Array<{ state, type, id?, path? }>}
- */
-export function mapSoaStatesToGeo(items: any) {
-	if (!Array.isArray(items)) return [];
-	return items.map(mapSoaStateToGeo).filter(Boolean);
-}
-
-/**
- * Map SOA city list to UI geo list.
- * @param {Array<Object>} items - Raw city array from Geoarea API
- * @returns {Array<{ state, city, type, id?, path? }>}
- */
-export function mapSoaCitiesToGeo(items: any) {
-	if (!Array.isArray(items)) return [];
-	return items.map(mapSoaCityToGeo).filter(Boolean);
-}
-
-/**
- * Map SOA county list to UI geo list.
- * @param {Array<Object>} items - Raw county array from Geoarea API
- * @returns {Array<{ state, county, type, id?, path? }>}
- */
-export function mapSoaCountiesToGeo(items: any) {
-	if (!Array.isArray(items)) return [];
-	return items.map(mapSoaCountyToGeo).filter(Boolean);
-}
-
-/**
- * Map SOA zipcode list to UI geo list.
- * @param {Array<Object>} items - Raw zipcode array from Geoarea API
- * @returns {Array<{ state, zipcode, type, city?, id?, path? }>}
- */
-export function mapSoaZipcodesToGeo(items: any) {
-	if (!Array.isArray(items)) return [];
-	return items.map(mapSoaZipcodeToGeo).filter(Boolean);
-}
-
-/**
- * Map SOA neighborhood list to UI geo list.
- * @param {Array<Object>} items - Raw neighborhood array from Geoarea API
- * @returns {Array<{ state, city, neighborhood, type, id?, path? }>}
- */
-export function mapSoaNeighborhoodsToGeo(items: any) {
-	if (!Array.isArray(items)) return [];
-	return items.map(mapSoaNeighborhoodToGeo).filter(Boolean);
-}
-
-/**
- * Normalize Geoarea API response to array. Handles raw array or { data: array } or { list: array }.
- * @param {unknown} data - Raw Geoarea response
- * @returns {Array<Object>}
- */
-function ensureArray(data: any) {
-	if (Array.isArray(data)) return data;
-	if (data && typeof data === 'object' && Array.isArray(data.data)) return data.data;
-	if (data && typeof data === 'object' && Array.isArray(data.list)) return data.list;
-	return [];
-}
-
-/**
- * Map raw Geoarea states response to UI geo array.
- * @param {unknown} raw - Raw response from Geoarea /states
- * @returns {Array<{ state: string, type: string, id?: string, path?: string }>}
- */
-export function mapSoaStatesResponse(raw: any) {
-	return mapSoaStatesToGeo(ensureArray(raw));
-}
-
-/**
- * Map raw Geoarea counties response to UI geo array.
- * @param {unknown} raw - Raw response from Geoarea counties endpoints
- * @returns {Array<{ state: string, county: string, type: string, id?: string, path?: string }>}
- */
-export function mapSoaCountiesResponse(raw: any) {
-	return mapSoaCountiesToGeo(ensureArray(raw));
-}
-
-/**
- * Map raw Geoarea cities response to UI geo array.
- * @param {unknown} raw - Raw response from Geoarea cities endpoints
- * @returns {Array<{ state: string, city: string, type: string, id?: string, path?: string }>}
- */
-export function mapSoaCitiesResponse(raw: any) {
-	return mapSoaCitiesToGeo(ensureArray(raw));
-}
-
-/**
- * Map raw Geoarea neighborhoods response to UI geo array.
- * Raw payload may contain multiple neighborhood arrays:
- * - N_NEIGHBORHOOD, R_NEIGHBORHOOD, M_NEIGHBORHOOD, S_NEIGHBORHOOD
- * We should pick the first non-empty in priority order:
- * N_NEIGHBORHOOD -> R_NEIGHBORHOOD -> M_NEIGHBORHOOD, and ignore S_NEIGHBORHOOD.
- * @param {unknown} raw - Raw response from Geoarea neighborhoods endpoint
- * @returns {Array<{ state: string, city: string, neighborhood: string, type: string, id?: string, path?: string }>}
- */
-export function mapSoaNeighborhoodsResponse(raw: any) {
-	let items = [];
-	if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
-		const n = raw.N_NEIGHBORHOOD;
-		const r = raw.R_NEIGHBORHOOD;
-		const m = raw.M_NEIGHBORHOOD;
-		if (Array.isArray(n) && n.length) {
-			items = n;
-		} else if (Array.isArray(r) && r.length) {
-			items = r;
-		} else if (Array.isArray(m) && m.length) {
-			items = m;
-		}
-	} else {
-		items = ensureArray(raw);
-	}
-	return mapSoaNeighborhoodsToGeo(items);
-}
-
-/**
- * Map raw Geoarea zipcodes/postalcodes response to UI geo array.
- * @param {unknown} raw - Raw response from Geoarea postalcodes endpoints
- * @returns {Array<{ state: string, zipcode: string, type: string, city?: string, id?: string, path?: string }>}
- */
-export function mapSoaZipcodesResponse(raw: any) {
-	return mapSoaZipcodesToGeo(ensureArray(raw));
-}
-
-/**
- * Map raw Geoarea single-item response (e.g. city by IP) to UI geo object.
- * Returns null if unmappable; caller can fall back to raw.
- * @param {unknown} raw - Raw response (single object or array)
- * @returns {{ state: string, city?: string, county?: string, type: string, id?: string, path?: string } | null}
- */
-export function mapSoaSingleItemResponse(raw: any) {
-	if (!raw || Array.isArray(raw)) return null;
-	return mapSoaItemToGeo(raw);
-}
-
-/**
- * Map one SOA item to UI geo model { state, city?, county?, ... }.
- * Detects type by which of state/city/county/zipcode fields are present.
- * @param {Object} item - Raw item from Geoarea API
- * @returns {{ state: string, city?: string, county?: string, type: string, id?: string, path?: string } | null}
- */
-export function mapSoaItemToGeo(item: any) {
-	if (!item) return null;
-	const neighborhood = pickNeighborhoodName(item);
-	const county = pickCountyName(item);
-	const city = pickCityName(item);
-	const zip = pickZipcode(item);
-	if (neighborhood && city) return mapSoaNeighborhoodToGeo(item);
-	if (county && !city && !zip) return mapSoaCountyToGeo(item);
-	if (city) return mapSoaCityToGeo(item);
-	if (zip) return mapSoaZipcodeToGeo(item);
-	return mapSoaStateToGeo(item);
 }

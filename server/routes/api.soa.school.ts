@@ -57,6 +57,14 @@ export async function getNearbySchoolsByLocation(latLng, query = {}) {
 	return fetchFromSoa(domain, 'GET', path, { query });
 }
 
+/** Top public schools of a city by rating (docs/api/school.md §4.1). All 5 query params required. */
+export async function getCitySchools(cityId, size = 5) {
+	const domain = getSchoolApiDomain();
+	return fetchFromSoa(domain, 'GET', `/cities/${encodeURIComponent(cityId)}/schools/sortable`, {
+		query: { page: 1, size, type: 'PUBLIC', sort: 'RATING', order: 'DESC' },
+	});
+}
+
 async function getNearbySchoolsByLocationHandler(req, res) {
 	try {
 		sendJson(res, await getNearbySchoolsByLocation(req.params.latLng, req.query));

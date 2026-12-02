@@ -97,7 +97,7 @@ describe('mapSOADataToMetadata', () => {
 
 	test('returns raw metadata fields from SOA Pure listing', () => {
 		const meta = mapSOADataToMetadata(soaPureListing);
-		assert.equal(meta.propertyId, soaPureListing.id);
+		assert.equal(meta.propertyId, soaPureListing.mlsPublicRecordAssociation.id);
 		assert.equal(meta.geo.state, 'TX');
 		assert.equal(meta.geo.city, 'Winters');
 		assert.equal(meta.geo.county, 'Runnels County');
@@ -195,9 +195,10 @@ describe('mapPropertyToArticle', () => {
 	test('builds article card from SOA metadata', () => {
 		const meta = mapSOADataToMetadata(soaPureListing);
 		const article = mapPropertyToArticle(meta);
-		assert.equal(article.id, soaPureListing.id);
-		assert.equal(article.metadata.propertyId, soaPureListing.id);
-		assert.equal(article.metadata.prId, soaPureListing.mlsPublicRecordAssociation.id);
+		// propertyId (record id) is the only id: card id, detail URL and API calls.
+		assert.equal(article.metadata.propertyId, soaPureListing.mlsPublicRecordAssociation.id);
+		assert.equal(article.id, soaPureListing.mlsPublicRecordAssociation.id);
+		assert.ok(!('prId' in article.metadata));
 		assert.equal(article.img, meta.photos[0]);
 		assert.equal(article.path, `/property/${meta.geo.state.toLowerCase()}/${meta.geo.zipcode}/`);
 		assert.equal(article.title, '101 Mel St, Winters, Runnels County, TX 79567');
@@ -260,7 +261,7 @@ describe('mapPropertyDetailToArticle', () => {
 		assert.equal(detail.record.heading, 'Facts');
 		assert.equal(detail.record.items.length, 9);
 		assert.ok(detail.timeline);
-		assert.equal(detail.metadata.propertyId, soaPureListing.id);
+		assert.equal(detail.metadata.propertyId, soaPureListing.mlsPublicRecordAssociation.id);
 		assert.equal(detail.attrs, undefined);
 	});
 
@@ -320,7 +321,7 @@ describe('mapSOADataListToArticles', () => {
 	test('maps array and drops invalid rows', () => {
 		const articles = mapSOADataListToArticles([soaPureListing, null, { listPrice: 1 }]);
 		assert.equal(articles.length, 1);
-		assert.equal(articles[0].metadata.propertyId, soaPureListing.id);
+		assert.equal(articles[0].metadata.propertyId, soaPureListing.mlsPublicRecordAssociation.id);
 	});
 
 	test('returns empty array for non-array input', () => {

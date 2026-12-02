@@ -1,5 +1,7 @@
 import type { Request } from 'express';
 import { logStep } from '../controllers/realestate.js';
+import home from '../controllers/home.js';
+import trends from '../controllers/trends.js';
 import property from '../controllers/property.js';
 import propertySitemap from '../controllers/propertySitemap.js';
 import propertySitemapState from '../controllers/propertySitemapState.js';
@@ -18,12 +20,26 @@ type ClassifiedSitemap = {
 	heading: string;
 };
 
+type ClassifiedHome = {
+	action: 'home';
+	config: PageConfig;
+	heading: string;
+};
+
 type ClassifiedSearch = {
 	action: 'search';
 	config: PageConfig;
 	heading: string;
 	spa: NonNullable<ReturnType<typeof matchPropertySpaRoute>>;
 };
+
+type ClassifiedTrends = {
+	action: 'trends';
+	config: PageConfig;
+	heading: string;
+};
+
+type ClassifiedPage = ClassifiedHome | ClassifiedTrends | ClassifiedSitemap | ClassifiedSearch;
 
 type Classified = ClassifiedSitemap | ClassifiedSearch | { action: 'redirect' };
 
@@ -78,6 +94,14 @@ export function classifyPropertySearchPath(path: string): ClassifiedSearch | nul
 	return null;
 }
 
+/** `/property/trends/<state>/<place>` → trends config, else null. */
+export function classifyPropertyTrendsPath(path: string): ClassifiedTrends | null {
+	const spa = matchPropertySpaRoute(normalizePath(path));
+	return spa?.id === 'trends'
+		? { action: 'trends', config: trends as PageConfig, heading: '' }
+		: null;
+}
+
 export function classifyPropertyPath(path: string): Classified | null {
 	return classifyPropertySitemapPath(path) ?? classifyPropertySearchPath(path);
 }
@@ -113,10 +137,7 @@ function filterFields(component: { data?: { fields?: Record<string, unknown>[] }
 	});
 }
 
-function toPageState(
-	classified: ClassifiedSitemap | ClassifiedSearch,
-	data: Record<string, unknown> | undefined,
-) {
+function toPageState(classified: ClassifiedPage, data: Record<string, unknown> | undefined) {
 	const groups: { title: string; links: { href: string; text: string }[] }[] = [];
 	const zipcodes = data?.zipcodesComponent as
 		{ data?: { href?: string; text?: string }[] } | undefined;
@@ -159,8 +180,9 @@ function toPageState(
 
 	const seoTitle = (data?.seo as { title?: string } | undefined)?.title;
 	const title = ui?.seo?.title || (data?.title as string) || seoTitle || 'Property';
-	const kind = classified.action === 'search' ? 'search' : 'sitemap';
+	const kind = classified.action === 'sitemap' ? 'sitemap' : classified.action;
 	const pageData = ui?.data;
+	const geoPage = classified.action === 'search' || classified.action === 'trends';
 	const page = {
 		title,
 		marker: 'vue-property',
@@ -168,7 +190,11 @@ function toPageState(
 		header: pageData?.header ?? headerComponent?.data ?? null,
 		footer: pageData?.footer ?? footerComponent?.data ?? null,
 		breadcrumb: pageData?.breadcrumb ?? data?.breadcrumb ?? null,
-		groups: classified.action === 'sitemap' ? groups : [],
+		// A config may send its own groups (home); otherwise they come from the link components.
+		groups:
+			classified.action === 'search' || classified.action === 'trends'
+				? []
+				: ((pageData?.groups as typeof groups | undefined) ?? groups),
 		articles:
 			classified.action === 'search'
 				? ((pageData?.articles as unknown[]) ?? articleComponent?.data ?? [])
@@ -183,6 +209,11 @@ function toPageState(
 					})
 				: [],
 		detail: classified.action === 'search' ? (pageData?.detail ?? data?.detail ?? null) : null,
+		heading: classified.action === 'search' ? (pageData?.heading ?? null) : null,
+		market: geoPage ? (pageData?.market ?? null) : null,
+		trends: classified.action === 'trends' ? (pageData?.trends ?? null) : null,
+		nearby: geoPage ? (pageData?.nearby ?? []) : [],
+		moreUrl: classified.action === 'search' ? (pageData?.moreUrl ?? null) : null,
 	};
 	const description =
 		ui?.seo?.description ||
@@ -194,10 +225,16 @@ function toPageState(
 				...ui,
 				data: {
 					...ui.data,
+					kind: page.kind,
 					groups: page.groups,
 					articles: page.articles,
 					filters: page.filters,
 					detail: page.detail,
+					heading: page.heading,
+					market: page.market,
+					trends: page.trends,
+					nearby: page.nearby,
+					moreUrl: page.moreUrl,
 					header: page.header,
 					footer: page.footer,
 					breadcrumb: page.breadcrumb,
@@ -227,12 +264,17 @@ function toPageState(
 				articles: page.articles,
 				filters: page.filters,
 				detail: page.detail,
+				heading: page.heading,
+				market: page.market,
+				trends: page.trends,
+				nearby: page.nearby,
+				moreUrl: page.moreUrl,
 			},
 		},
 	};
 }
 
-async function loadClassified(req: Request, classified: ClassifiedSitemap | ClassifiedSearch) {
+async function loadClassified(req: Request, classified: ClassifiedPage) {
 	if (classified.action === 'search') {
 		if (classified.spa.id === 'geo') {
 			const tail = String(classified.spa.params.tail || '');
@@ -272,6 +314,15 @@ async function loadClassified(req: Request, classified: ClassifiedSitemap | Clas
 	return { action: 'page' as const, state };
 }
 
+/** Home `/` page state; `/api/home` returns its `uiData` for client navigation. */
+export async function loadHomePageState(req: Request) {
+	return loadClassified(req, {
+		action: 'home',
+		config: home as PageConfig,
+		heading: 'Homes by state',
+	});
+}
+
 export async function loadPropertySitemapPageState(req: Request) {
 	const classified = classifyPropertySitemapPath(req.path);
 	if (!classified) return null;
@@ -289,5 +340,12 @@ export async function loadPropertyPageState(req: Request) {
 	const classified = classifyPropertyPath(req.path);
 	if (!classified) return null;
 	if (classified.action === 'redirect') return classified;
+	return loadClassified(req, classified);
+}
+
+/** Trends `/property/trends/<state>/<place>`; `/api/...` returns its `uiData` for client navigation. */
+export async function loadPropertyTrendsPageState(req: Request) {
+	const classified = classifyPropertyTrendsPath(req.path);
+	if (!classified) return null;
 	return loadClassified(req, classified);
 }

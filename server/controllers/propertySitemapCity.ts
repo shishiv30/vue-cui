@@ -1,5 +1,10 @@
 // @ts-nocheck
-import { getZipcodesForSitemap, getGeoByPath, getBreadcrumbByGeo } from '../../helpers/geo.js';
+import {
+	getZipcodesForSitemap,
+	getGeoByPath,
+	getBreadcrumbByGeo,
+	getPathByGeo,
+} from '../../helpers/geo.js';
 import { getGeoData } from '../../data/index.js';
 import { sitemapUiData } from '../page/sitemapUi.js';
 
@@ -64,7 +69,7 @@ export default {
 			description: `Browse all zipcodes in ${cityName}, ${stateName}.`,
 			breadcrumb,
 			links: zipcodeLinks,
-			extra: { cityName, stateName, stateCode },
+			geo: { ...cityGeo, path: getPathByGeo(cityGeo) },
 		});
 	},
 };

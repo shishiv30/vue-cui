@@ -36,6 +36,14 @@
 		flex-wrap: wrap;
 	}
 
+	&.scroll-x {
+		@include scroll-x();
+		align-items: stretch;
+		// room for the card hover (lift / shadow); the negative margin keeps the layout height
+		padding-block: var(--scroll-x-pad, 0.75rem);
+		margin-block: calc(var(--scroll-x-pad, 0.75rem) * -1);
+	}
+
 	&.vertical {
 		flex-direction: column;
 		gap: var(--panel-gap-x) var(--panel-gap-y);

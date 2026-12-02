@@ -21,11 +21,14 @@ const config = {
 	port: parseInt(process.env.PORT || '', 10) || 3000,
 	domain: process.env.DOMAIN,
 	mode: NODE_ENV,
-	geoareaApiDomain: (process.env.GEOAREA_API_DOMAIN || '').replace(/\/$/, ''),
 	soaAPIKey: process.env.SOA_API_KEY || '',
 	propertyApiDomain: (process.env.PROPERTY_API_DOMAIN || '').replace(/\/$/, ''),
 	schoolApiDomain: (process.env.SCHOOL_API_DOMAIN || '').replace(/\/$/, ''),
 	userApiDomain: (process.env.USER_API_DOMAIN || '').replace(/\/$/, ''),
+	marketstatisticsApiDomain: (process.env.MARKETSTATISTICS_API_DOMAIN || '').replace(/\/$/, ''),
+	poiApiDomain: (process.env.POI_API_DOMAIN || '').replace(/\/$/, ''),
+	/** Upstream call timeout in ms; a timed-out call returns null like any other SOA error. */
+	soaTimeout: parseInt(process.env.SOA_TIMEOUT || '', 10) || 5000,
 	webpackMode: process.env.WEBPACK_MODE || NODE_ENV,
 	webpackDevtool:
 		process.env.WEBPACK_DEVTOOL || (NODE_ENV === 'development' ? 'source-map' : undefined),
