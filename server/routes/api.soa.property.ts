@@ -36,7 +36,6 @@ function handleSoaError(res, error) {
 export function getFilterByPayloadFilter(payload) {
 	//todo maapping
 	let filter = {
-		ojoAttribute: [],
 		coordinates: '',
 		minBed: 0,
 		maxBed: 0,
@@ -56,7 +55,6 @@ export function getFilterByPayloadFilter(payload) {
 		maxDOM: 0,
 		minHoa: -1,
 		maxHoa: -1,
-		pool: 0,
 		fixerupper: 0,
 		isActive: 1,
 		updateNew: 0,
@@ -68,7 +66,6 @@ export function getFilterByPayloadFilter(payload) {
 		propertyCriteriaForeclosed: 0,
 		hidePending: 0,
 		photos: 0,
-		garage: 0,
 		sort: null,
 		schoolHigh: 0,
 		schoolMiddle: 0,
@@ -132,16 +129,6 @@ export function getFilterByPayloadFilter(payload) {
 	}
 	if (payload.maxHoa !== undefined) {
 		filter.maxHoa = payload.maxHoa;
-	}
-	if (payload.attributesTags && payload.attributesTags.length > 0) {
-		filter.ojoAttribute = payload.attributesTags;
-		if (payload.attributesTags.indexOf('pool') > -1) {
-			filter.pool = 1;
-		}
-
-		if (payload.attributesTags.indexOf('garage') > -1) {
-			filter.garage = 1;
-		}
 	}
 	if (payload.isNewListingsOnly !== undefined) {
 		filter.updateNew = payload.isNewListingsOnly;
@@ -273,17 +260,6 @@ export function getPayloadByFilter(filter = {}) {
 	}
 	if (filter.maxHoa !== undefined) {
 		payload.maxHoa = filter.maxHoa;
-	}
-
-	const attributesTags = Array.isArray(filter.ojoAttribute) ? [...filter.ojoAttribute] : [];
-	if (filter.pool && attributesTags.indexOf('pool') === -1) {
-		attributesTags.push('pool');
-	}
-	if (filter.garage && attributesTags.indexOf('garage') === -1) {
-		attributesTags.push('garage');
-	}
-	if (attributesTags.length > 0) {
-		payload.attributesTags = attributesTags;
 	}
 
 	if (filter.updateNew !== undefined) {
