@@ -90,6 +90,9 @@ export type PropertyState = {
 	detail: PropertyDetailModel | null;
 	/** Search page heading, e.g. "Homes for sale in Austin, TX". */
 	heading: string | null;
+	/** Google encoded polylines, one per ring, of the current geo. */
+	/** Geo boundary key; the map loads the shape from /api/geo-boundary/:key. */
+	boundaryKey: string | null;
 	market: MarketModel | null;
 	trends: TrendsModel | null;
 	nearby: LinkGroup[];
@@ -116,6 +119,7 @@ const emptyState = (): PropertyState => ({
 	filters: [],
 	detail: null,
 	heading: null,
+	boundaryKey: null,
 	market: null,
 	trends: null,
 	nearby: [],
@@ -170,6 +174,9 @@ export const usePropertyStore = defineStore('property', {
 			// Per-geo sections: always replace, so a page without them clears the last geo's.
 			if ('heading' in data) {
 				this.heading = data.heading ?? null;
+			}
+			if ('boundaryKey' in data) {
+				this.boundaryKey = data.boundaryKey ?? null;
 			}
 			if ('market' in data) {
 				this.market = data.market ?? null;

@@ -140,6 +140,41 @@ export function getGeoIds(geo: any, data: any) {
 	};
 }
 
+const boundarySlug = (text: any) =>
+	String(text || '')
+		.trim()
+		.toLowerCase()
+		.replace(/\s+/g, '-');
+
+/**
+ * Boundary lookup key for a page geo (docs/api/geo-boundary.md), or null when a part is missing.
+ * City and neighborhood need `geo.county` (pass the geo from `getGeoIds`).
+ */
+export function getBoundaryKey(geo: any): string | null {
+	const state = boundarySlug(geo?.state);
+	if (!state) {
+		return null;
+	}
+	const county = boundarySlug(geo.county);
+	const countyFull = county && !county.endsWith('-county') ? `${county}-county` : county;
+	let parts: string[] = [];
+	if (geo.type === geoType.state) {
+		parts = ['state'];
+	} else if (geo.type === geoType.county) {
+		parts = ['county', countyFull];
+	} else if (geo.type === geoType.zipcode) {
+		parts = ['zipcode', boundarySlug(geo.zipcode)];
+		return parts[1] ? `${parts.join('-')}` : null;
+	} else if (geo.type === geoType.city) {
+		parts = ['city', boundarySlug(geo.city), county];
+	} else if (geo.type === geoType.neighborhood) {
+		parts = ['neighborhood', boundarySlug(geo.neighborhood), boundarySlug(geo.city), county];
+	} else {
+		return null;
+	}
+	return parts.every(Boolean) ? [...parts, state].join('-') : null;
+}
+
 /** Approximate distance in degrees between two `{ lat, lng }` (equirectangular; fine for "nearby"). */
 export function geoDistance(a: any, b: any) {
 	const dLat = Number(a.lat) - Number(b.lat);

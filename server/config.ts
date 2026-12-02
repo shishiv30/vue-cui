@@ -26,6 +26,7 @@ const config = {
 	schoolApiDomain: (process.env.SCHOOL_API_DOMAIN || '').replace(/\/$/, ''),
 	userApiDomain: (process.env.USER_API_DOMAIN || '').replace(/\/$/, ''),
 	marketstatisticsApiDomain: (process.env.MARKETSTATISTICS_API_DOMAIN || '').replace(/\/$/, ''),
+	geoBoundaryDomain: (process.env.GEO_BOUNDARY_DOMAIN || '').replace(/\/$/, ''),
 	poiApiDomain: (process.env.POI_API_DOMAIN || '').replace(/\/$/, ''),
 	/** Upstream call timeout in ms; a timed-out call returns null like any other SOA error. */
 	soaTimeout: parseInt(process.env.SOA_TIMEOUT || '', 10) || 5000,
