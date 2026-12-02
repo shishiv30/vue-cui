@@ -122,8 +122,12 @@ export const Default: Story = {
 		template: '<Header :model="model" />',
 	}),
 	play: async ({ canvas, userEvent }) => {
-		await expect(canvas.getByRole('link', { name: 'Document' })).toHaveAttribute('href', '/');
-		await expect(canvas.getByRole('link', { name: 'Sitemap' })).toHaveAttribute(
+		await expect(canvas.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
+		await expect(canvas.getByRole('link', { name: 'Document' })).toHaveAttribute(
+			'href',
+			'/document',
+		);
+		await expect(canvas.getByRole('link', { name: 'Property' })).toHaveAttribute(
 			'href',
 			'/property',
 		);

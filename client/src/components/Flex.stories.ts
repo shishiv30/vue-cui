@@ -32,6 +32,7 @@ const meta = {
 					'| `vertical-lg` | Column from 1600px up. |',
 					'| `wrap` | Items wrap onto extra lines. |',
 					'| `nowrap` | Children stay on one line. The last child ellipsizes. |',
+					'| `scroll-x` | One row that scrolls sideways, no scrollbar. Each child is `--item-width` wide. Vertical padding (`--scroll-x-pad`) keeps hover lift / shadow from being clipped. |',
 					'| `noshrink` / `singleline` | That child does not shrink. |',
 					'| `left` / `right` / `center` | Main-axis alignment. |',
 					'| `space-around` / `space-between` | Main-axis spacing. |',

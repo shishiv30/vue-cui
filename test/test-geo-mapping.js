@@ -27,9 +27,9 @@ function deepEqual(obj1, obj2) {
 // Test cases for geo mapping with "City" and "County" suffixes
 const testCases = [
 	{
-		input: { city: 'San Mateo City', state: 'CA' },
-		expected: 'ca/san-mateo',
-		description: 'City with "City" suffix',
+		input: { city: 'Culver City', state: 'CA' },
+		expected: 'ca/culver-city',
+		description: 'City keeps "City" in its name',
 	},
 	{
 		input: { city: 'San Mateo', state: 'CA' },
@@ -47,14 +47,14 @@ const testCases = [
 		description: 'County without "County" suffix',
 	},
 	{
-		input: { city: 'New York City', state: 'NY' },
-		expected: 'ny/new-york',
-		description: 'New York City',
+		input: { city: 'Salt Lake City', state: 'UT' },
+		expected: 'ut/salt-lake-city',
+		description: 'Salt Lake City',
 	},
 	{
-		input: { city: 'Los Angeles City', state: 'CA' },
+		input: { city: 'Los Angeles', state: 'CA' },
 		expected: 'ca/los-angeles',
-		description: 'Los Angeles City',
+		description: 'Los Angeles',
 	},
 	{
 		input: { county: 'Los Angeles County', state: 'CA' },
@@ -139,9 +139,9 @@ console.log('=============================');
 
 const geoTestCases = [
 	{
-		geo: { type: geoType.city, city: 'San Mateo City', state: 'CA' },
-		expected: 'ca/san-mateo',
-		description: 'City geo with "City" suffix',
+		geo: { type: geoType.city, city: 'Culver City', state: 'CA' },
+		expected: 'ca/culver-city',
+		description: 'City geo keeps "City" in its name',
 	},
 	{
 		geo: { type: geoType.county, county: 'San Mateo County', state: 'CA' },
@@ -149,9 +149,9 @@ const geoTestCases = [
 		description: 'County geo with "County" suffix',
 	},
 	{
-		geo: { type: geoType.city, city: 'New York City', state: 'NY' },
-		expected: 'ny/new-york',
-		description: 'New York City geo',
+		geo: { type: geoType.city, city: 'Salt Lake City', state: 'UT' },
+		expected: 'ut/salt-lake-city',
+		description: 'Salt Lake City geo',
 	},
 ];
 

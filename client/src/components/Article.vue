@@ -26,7 +26,9 @@
 			</template>
 		</dl>
 		<figure>
+			<Slider v-if="slider" :model="slider" />
 			<img
+				v-else
 				ref="imgEl"
 				ratio
 				:src="imgSrc"
@@ -49,6 +51,9 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import type { ArticleUiModel } from './articleModel';
+import { assetUrl } from './assetUrl';
+import type { SliderUiModel } from './sliderModel';
+import Slider from './Slider.vue';
 import { emitPhase } from './emitPhase';
 
 const props = withDefaults(
@@ -77,9 +82,21 @@ const imgEl = ref<HTMLImageElement | null>(null);
 /** Mirrors the `data-src-loaded` attribute that `v-lazyload` sets, which the card styles key on. */
 const imgLoaded = ref(false);
 const failedSrc = ref('');
+/** Horizontal cards always show an image, so they fall back to the N/A placeholder. */
+const fallbackImg = computed(
+	() =>
+		props.model.fallbackImg ||
+		(/\bhorizontal\b/.test(props.model.className ?? '') ? assetUrl('/images/n_a.svg') : ''),
+);
 const imgSrc = computed(() => {
 	const src = props.model.img;
-	return (src && src !== failedSrc.value ? src : props.model.fallbackImg) || undefined;
+	return (src && src !== failedSrc.value ? src : fallbackImg.value) || undefined;
+});
+
+/** More than one photo: a slider with prev/next arrows. */
+const slider = computed<SliderUiModel | null>(() => {
+	const images = props.model.images ?? [];
+	return images.length > 1 ? { images, alt: props.model.imgAlt, switch: 'click' } : null;
 });
 
 function onImgError() {

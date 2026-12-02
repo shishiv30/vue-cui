@@ -48,21 +48,21 @@ flowchart TB
 
 ## 1. Build / compile timeline
 
-| Phase | What actually happens | Key files |
-|-------|----------------------|-----------|
-| **Source** | Property page entry, SCSS, SPA HTML builders | [`client/pages/property/index.js`](../client/pages/property/index.js), [`client/scss/property.scss`](../client/scss/property.scss), [`detailSpa.js`](../client/pages/property/detailSpa.js) |
-| **Webpack transform (“compile”)** | Babel/SCSS; **SPA** EJS partials → client `render()` via ejs-client-loader | [`webpack.config.base.js`](../webpack.config.base.js), [`webpack.config.base.page.js`](../webpack.config.base.page.js), [`helpers/ejs-client-loader.js`](../helpers/ejs-client-loader.js) |
-| **Webpack emit (“build”)** | `dist/property.min.js`, `property.min.css`, shell `dist/property.html` | `npm run build:prod` / `build:stage` / `dev` |
-| **No separate CLI** | There is **no** `npm run compile` | — |
-| **SSR EJS** | **Not** baked into live `/property/tx` HTML at webpack time; rendered per request | Express views [`server/ejs/`](../server/ejs/) |
-| **Dev HMR** | When `webpackHotReload` is on | [`webpack.config.dev.js`](../webpack.config.dev.js), [`server/config.ts`](../server/config.ts) |
+| Phase                             | What actually happens                                                             | Key files                                                                                                                                                                                   |
+| --------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Source**                        | Property page entry, SCSS, SPA HTML builders                                      | [`client/pages/property/index.js`](../client/pages/property/index.js), [`client/scss/property.scss`](../client/scss/property.scss), [`detailSpa.js`](../client/pages/property/detailSpa.js) |
+| **Webpack transform (“compile”)** | Babel/SCSS; **SPA** EJS partials → client `render()` via ejs-client-loader        | [`webpack.config.base.js`](../webpack.config.base.js), [`webpack.config.base.page.js`](../webpack.config.base.page.js), [`helpers/ejs-client-loader.js`](../helpers/ejs-client-loader.js)   |
+| **Webpack emit (“build”)**        | `dist/property.min.js`, `property.min.css`, shell `dist/property.html`            | `npm run build:prod` / `build:stage` / `dev`                                                                                                                                                |
+| **No separate CLI**               | There is **no** `npm run compile`                                                 | —                                                                                                                                                                                           |
+| **SSR EJS**                       | **Not** baked into live `/property/tx` HTML at webpack time; rendered per request | Express views [`server/ejs/`](../server/ejs/)                                                                                                                                               |
+| **Dev HMR**                       | When `webpackHotReload` is on                                                     | [`webpack.config.dev.js`](../webpack.config.dev.js), [`server/config.ts`](../server/config.ts)                                                                                              |
 
 Live URL `http://localhost:3000/property/tx` is **Express SSR** (`property.ejs`), not the webpack HtmlWebpackPlugin shell `dist/property.html`.
 
-| Informal name | Meaning here |
-|---------------|--------------|
-| Compile | Webpack loaders transforming source (incl. SPA EJS → functions) |
-| Build | Webpack writing `dist/` assets |
+| Informal name  | Meaning here                                                                         |
+| -------------- | ------------------------------------------------------------------------------------ |
+| Compile        | Webpack loaders transforming source (incl. SPA EJS → functions)                      |
+| Build          | Webpack writing `dist/` assets                                                       |
 | Dynamic inject | Browser SPA replacing `#detail` / nearby HTML after `GET /api/property/detail/:prId` |
 
 ---
@@ -80,12 +80,12 @@ Ordered path (no `beforeRequest` / `afterResponse` hooks):
 
 Contract: [`server/controllers/configbase.ts`](../server/controllers/configbase.ts). Property implements:
 
-| Hook | Role on `/property/tx` |
-|------|--------------------|
+| Hook        | Role on `/property/tx`                                                    |
+| ----------- | ------------------------------------------------------------------------- |
 | `beforeGet` | `getGeoByPath(geoPath)` → `{ geo: { state: 'tx', type: 'state' }, prId }` |
-| `get` | Parallel SOA; map articles; return page `data` |
-| `seo` | Prefers `model.data.seo` from `get` |
-| `preload` | Welcome image preload when `welcomeImage` set |
+| `get`       | Parallel SOA; map articles; return page `data`                            |
+| `seo`       | Prefers `model.data.seo` from `get`                                       |
+| `preload`   | Welcome image preload when `welcomeImage` set                             |
 
 **Not on property (and not inventable as Express phases):** `onError`, `beforePost`/`post`/`update`/`delete`, `beforeRequest`, `afterRequest`, `afterGet`, `afterPage`.
 
@@ -98,6 +98,7 @@ Promise.all([
   searchHouse(geo),                    // runs
   getPropertyListingInfoById(prId),    // skipped (no prId)
   getPropertyHistoryById(prId),        // skipped
+  getGeoIds(geo) → getGeoSections,     // state page: no ids, no sections
 ])
 → detail = null
 → articles = mapSOADataListToArticles(nearbyRaw.listings) or []
@@ -123,13 +124,13 @@ SOA helpers live in [`server/routes/api.soa.property.ts`](../server/routes/api.s
 
 ### Status codes
 
-| Case | Result |
-|------|--------|
-| Normal (incl. empty listings) | **200** HTML |
-| `get()` throws → `code === 500` | **500** plain text: `Unable to load this page…` |
-| EJS render error | **500** plain text |
-| Non-canonical geo (e.g. `/property/austin/tx`) | **301** to canonical path |
-| `/property` alone | **301** → `/property/sitemap` |
+| Case                                           | Result                                          |
+| ---------------------------------------------- | ----------------------------------------------- |
+| Normal (incl. empty listings)                  | **200** HTML                                    |
+| `get()` throws → `code === 500`                | **500** plain text: `Unable to load this page…` |
+| EJS render error                               | **500** plain text                              |
+| Non-canonical geo (e.g. `/property/austin/tx`) | **301** to canonical path                       |
+| `/property` alone                              | **301** → `/property/sitemap`                   |
 
 ---
 
@@ -137,13 +138,13 @@ SOA helpers live in [`server/routes/api.soa.property.ts`](../server/routes/api.s
 
 ### Summary
 
-| Endpoint | Used on cold `/property/tx`? | Used after article click? | Envelope |
-|----------|--------------------------|---------------------------|----------|
-| `GET /property/tx` (HTML) | Yes | No (SPA stays on client) | HTML + `window.context` |
-| `GET /api/property/detail/:prId` | No | Yes | `{ code, data, error, cost }` |
-| `GET /api/property/:geoPath(*)` | No | No (geo SPA only switches view) | Same BaseController envelope |
-| `GET /api/property/search/:path(*)` | No | No | Ad-hoc `{ articles, totalCount }` |
-| SOA (server-only) | `searchHouse` | Detail API also hits listing + histories | Internal; not browser-visible |
+| Endpoint                            | Used on cold `/property/tx`? | Used after article click?                | Envelope                          |
+| ----------------------------------- | ---------------------------- | ---------------------------------------- | --------------------------------- |
+| `GET /property/tx` (HTML)           | Yes                          | No (SPA stays on client)                 | HTML + `window.context`           |
+| `GET /api/property/detail/:prId`    | No                           | Yes                                      | `{ code, data, error, cost }`     |
+| `GET /api/property/:geoPath(*)`     | No                           | No (geo SPA only switches view)          | Same BaseController envelope      |
+| `GET /api/property/search/:path(*)` | No                           | No                                       | Ad-hoc `{ articles, totalCount }` |
+| SOA (server-only)                   | `searchHouse`                | Detail API also hits listing + histories | Internal; not browser-visible     |
 
 ### HTML / `window.context` (`model.data` for `/property/tx`)
 
@@ -206,11 +207,11 @@ With `prId`, server SOA calls **listing + histories + nearby** (geo from detail 
 
 Not used by the property SPA Router. Ad-hoc JSON (not `code`/`cost` envelope):
 
-| Status | Body |
-|--------|------|
-| 200 | `{ articles, totalCount }` |
-| 400 | `{ error: 'Invalid geo path' }` |
-| 500 | `{ error: 'Internal server error' }` |
+| Status | Body                                 |
+| ------ | ------------------------------------ |
+| 200    | `{ articles, totalCount }`           |
+| 400    | `{ error: 'Invalid geo path' }`      |
+| 500    | `{ error: 'Internal server error' }` |
 
 ### `GET /api/property/:geoPath(*)`
 
@@ -218,11 +219,11 @@ Same `property.get()` + `toData` envelope as detail. Exists for JSON consumers; 
 
 ### Server-only SOA (not `/api/property/*` from the browser)
 
-| Function | SOA target (approx.) | On `/property/tx` SSR |
-|----------|----------------------|-------------------|
-| `searchHouse(geo)` | `POST …/listings/nearbysearch/v2` — geo `input` only; no filter. Five input methods and the 33 optional filter fields are in [`listing-data-pipeline.md`](listing-data-pipeline.md). | Yes |
-| `getPropertyListingInfoById` | `GET …/properties/{id}/primary-listing` | No |
-| `getPropertyHistoryById` | `GET …/properties/{id}/histories` | No |
+| Function                     | SOA target (approx.)                                                                                                                                                                 | On `/property/tx` SSR |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------- |
+| `searchHouse(geo)`           | `POST …/listings/nearbysearch/v2` — geo `input` only; no filter. Five input methods and the 33 optional filter fields are in [`listing-data-pipeline.md`](listing-data-pipeline.md). | Yes                   |
+| `getPropertyListingInfoById` | `GET …/properties/{id}/primary-listing`                                                                                                                                              | No                    |
+| `getPropertyHistoryById`     | `GET …/properties/{id}/histories`                                                                                                                                                    | No                    |
 
 Failures are swallowed to `null` → empty UI, still 200 HTML/JSON when `get()` does not throw.
 
@@ -247,18 +248,18 @@ Bus events that **do** exist: `dom.load`, `dom.updated`, `dom.resize`, `dom.scro
 
 ### Cold boot on `/property/tx`
 
-| Step | What runs | Where |
-|------|-----------|--------|
-| 1 | Parse SSR HTML | `property.ejs` |
-| 2 | `window.context = …` | `html_below.ejs` |
-| 3 | Load `/property.min.js` | `meta.js` |
-| 4 | `installDOMHooks()` then `main(window, property)` | [`client/js/index.js`](../client/js/index.js) |
-| 5 | Register widget plugins; `new Page` → `page.init()` | Page extends Plugin |
-| 6 | **init** — `defBool` / `defEnum`, `updateDetail`, `new Router({ linkScope: 'property' })` → click/popstate + `replace(pathname)` | [`property/index.js`](../client/pages/property/index.js), [`router.js`](../client/js/core/router.js) |
-| 7 | Register page instance on `body` + `loaded=2` | [`page.js`](../client/js/core/page.js) — prevents `dom.load` → `refreshComponents` from re-initing body/`data-role="property"` (second Router) |
-| 8 | **load** — `switchToGrid()` (no `context.detail`); resolve after **1000ms** | `property.load` |
-| 9 | **render** — `Page.eventListener()`; `emit('dom.load')` | Page wrapper; property `render` is empty |
-| 10 | Debounced `refreshComponents` → `[data-role]` widgets | `page.js` |
+| Step | What runs                                                                                                                        | Where                                                                                                                                          |
+| ---- | -------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1    | Parse SSR HTML                                                                                                                   | `property.ejs`                                                                                                                                 |
+| 2    | `window.context = …`                                                                                                             | `html_below.ejs`                                                                                                                               |
+| 3    | Load `/property.min.js`                                                                                                          | `meta.js`                                                                                                                                      |
+| 4    | `installDOMHooks()` then `main(window, property)`                                                                                | [`client/js/index.js`](../client/js/index.js)                                                                                                  |
+| 5    | Register widget plugins; `new Page` → `page.init()`                                                                              | Page extends Plugin                                                                                                                            |
+| 6    | **init** — `defBool` / `defEnum`, `updateDetail`, `new Router({ linkScope: 'property' })` → click/popstate + `replace(pathname)` | [`property/index.js`](../client/pages/property/index.js), [`router.js`](../client/js/core/router.js)                                           |
+| 7    | Register page instance on `body` + `loaded=2`                                                                                    | [`page.js`](../client/js/core/page.js) — prevents `dom.load` → `refreshComponents` from re-initing body/`data-role="property"` (second Router) |
+| 8    | **load** — `switchToGrid()` (no `context.detail`); resolve after **1000ms**                                                      | `property.load`                                                                                                                                |
+| 9    | **render** — `Page.eventListener()`; `emit('dom.load')`                                                                          | Page wrapper; property `render` is empty                                                                                                       |
+| 10   | Debounced `refreshComponents` → `[data-role]` widgets                                                                            | `page.js`                                                                                                                                      |
 
 Router rules (order): **detail** → **map** → **geo**. On `/property/tx`, `replace` matches **geo** → `loading` only calls `switchToGrid` (no fetch). Detail `loading` skips fetch only on initial `replace` (SSR detail hard load). Back/forward uses `goto` and must still `updateDetail` + `switchToDetail` because the browser already changed the URL. Contract: [`client-js-lifecycle.md` §4](client-js-lifecycle.md#4-client-router-contract).
 
@@ -286,35 +287,35 @@ Sitemap paths and modifier-clicks use **full navigation** (`shouldHandleProperty
 
 ### Cold load `GET /property/tx`
 
-| Time | Layer | Action |
-|------|-------|--------|
-| Ahead of request | Build | `property.min.js` / `.css` already in `dist/` (or webpack-dev-server) |
-| Request | Express | Geo route → `beforeGet` → `get` → SOA nearby → `toPage` → `property.ejs` |
-| Response | Browser | HTML + `window.context` |
-| After script | Client | Plugin init → Router → load (grid + 1s) → render → `dom.load` widgets |
+| Time             | Layer   | Action                                                                   |
+| ---------------- | ------- | ------------------------------------------------------------------------ |
+| Ahead of request | Build   | `property.min.js` / `.css` already in `dist/` (or webpack-dev-server)    |
+| Request          | Express | Geo route → `beforeGet` → `get` → SOA nearby → `toPage` → `property.ejs` |
+| Response         | Browser | HTML + `window.context`                                                  |
+| After script     | Client  | Plugin init → Router → load (grid + 1s) → render → `dom.load` widgets    |
 
 No browser call to `/api/property/*` on first paint.
 
 ### Click listing title (detail SPA)
 
-| Time | Layer | Action |
-|------|-------|--------|
-| Click | Router | Intercept `<a href="…/property/detail/…">` |
-| Request | Browser | **One** `GET /api/property/detail/:prId` |
-| Response | JSON | Envelope with `data.detail` + nearby, etc. |
-| After | Client | Inject HTML → view-detail → `pushState` (no full document reload) |
+| Time     | Layer   | Action                                                            |
+| -------- | ------- | ----------------------------------------------------------------- |
+| Click    | Router  | Intercept `<a href="…/property/detail/…">`                        |
+| Request  | Browser | **One** `GET /api/property/detail/:prId`                          |
+| Response | JSON    | Envelope with `data.detail` + nearby, etc.                        |
+| After    | Client  | Inject HTML → view-detail → `pushState` (no full document reload) |
 
 ---
 
 ## Quick “does not exist” checklist
 
-| Name | In this stack? |
-|------|----------------|
-| `beforeRequest` / `afterRequest` | No |
-| `beforeResponse` / `afterResponse` | No |
-| `beforeCompile` / `afterBuild` as hooks | No (only webpack scripts / loaders) |
-| `afterGet` / `onError` on property | No |
-| `page.ready` / `beforeLoad` bus events | No |
-| Plugin `initBefore` / `loadBefore` / … | Yes as **methods** on Plugin, not `emit` events |
-| `beforeGet` / `get` / `seo` / `preload` | Yes on property route config |
-| `dom.load` / `dom.updated` | Yes as custom bus events |
+| Name                                    | In this stack?                                  |
+| --------------------------------------- | ----------------------------------------------- |
+| `beforeRequest` / `afterRequest`        | No                                              |
+| `beforeResponse` / `afterResponse`      | No                                              |
+| `beforeCompile` / `afterBuild` as hooks | No (only webpack scripts / loaders)             |
+| `afterGet` / `onError` on property      | No                                              |
+| `page.ready` / `beforeLoad` bus events  | No                                              |
+| Plugin `initBefore` / `loadBefore` / …  | Yes as **methods** on Plugin, not `emit` events |
+| `beforeGet` / `get` / `seo` / `preload` | Yes on property route config                    |
+| `dom.load` / `dom.updated`              | Yes as custom bus events                        |

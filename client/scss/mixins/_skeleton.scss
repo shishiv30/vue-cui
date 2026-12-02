@@ -82,3 +82,20 @@ $blur-size: $blur-width $card-height;
 		animation: skeleton_house_loading 1.5s infinite;
 	}
 }
+
+/** Shimmer placeholder in theme colors. Keyframes `skeleton-shimmer` live in `_skeleton.scss`. */
+@mixin skeleton {
+	border-radius: var(--g0);
+	background: linear-gradient(
+		90deg,
+		var(--color-bg) 0%,
+		var(--color-bg-l1) 50%,
+		var(--color-bg) 100%
+	);
+	background-size: 200% 100%;
+	animation: skeleton-shimmer 1s infinite;
+
+	@media (prefers-reduced-motion: reduce) {
+		animation: none;
+	}
+}

@@ -16,6 +16,7 @@ const listing = {
 	bedrooms: 3,
 	currentOpenHouses: [],
 	id: '37ac59e7-2172-4e13-9676-46de3875152e',
+	mlsPublicRecordAssociation: { id: '45a6f0ff-21ec-45f6-8a35-69de1bc9368d' },
 	listPrice: 135000,
 	listingStatus: { displayName: 'Active', name: 'ACTIVE' },
 	listingUrl: 'winters-tx/101-mel-st-winters-tx-79567/pid_dh5p9ng4nh/',

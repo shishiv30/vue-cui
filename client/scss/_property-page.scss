@@ -53,7 +53,8 @@
 		top: var(--header-height);
 		display: flex;
 		align-items: center;
-		justify-content: space-between;
+		justify-content: flex-start;
+		flex-wrap: nowrap;
 		gap: var(--g1);
 		transition:
 			transform 0.5s,
@@ -74,7 +75,18 @@
 			box-shadow: none;
 			flex: 1 1 auto;
 			min-width: 0;
+			order: -1;
+			margin-right: auto;
 			justify-content: flex-start;
+		}
+
+		// no breadcrumb: the controls still sit on the right
+		> :first-child:not(.breadcrumb) {
+			margin-left: auto;
+		}
+
+		> .btn {
+			flex: none;
 		}
 
 		> .filter {
@@ -124,15 +136,7 @@
 		.property-slider:empty,
 		.property-detail-block:empty {
 			display: block;
-			border-radius: var(--g0);
-			background: linear-gradient(
-				90deg,
-				var(--color-bg) 0%,
-				var(--color-bg-l1) 50%,
-				var(--color-bg) 100%
-			);
-			background-size: 200% 100%;
-			animation: detail-skeleton-shimmer 1s infinite;
+			@include skeleton();
 		}
 
 		h1.property-title:empty {
@@ -158,14 +162,8 @@
 			display: block;
 			width: 100%;
 			height: calc(10 * var(--line) + 9 * var(--gap));
-			background: linear-gradient(
-				90deg,
-				var(--color-bg) 0%,
-				var(--color-bg-l1) 50%,
-				var(--color-bg) 100%
-			);
-			background-size: 200% 100%;
-			animation: detail-skeleton-shimmer 1s infinite;
+			@include skeleton();
+			border-radius: 0;
 			mask-image: repeating-linear-gradient(
 				to bottom,
 				#000 0 var(--line),
@@ -195,19 +193,83 @@
 		}
 	}
 
-	@keyframes detail-skeleton-shimmer {
-		0% {
-			background-position: 100% 0;
-		}
-
-		100% {
-			background-position: -100% 0;
-		}
-	}
-
 	.result {
 		margin-top: var(--g2);
 		grid-area: result;
+	}
+
+	// Search heading (h1; plain text while a listing is open, whose title is the h1).
+	.result-title {
+		grid-area: title;
+		margin: 0;
+		padding: var(--g2) var(--g3) 0;
+	}
+
+	/*
+	Section filled after mount (one "more" call per page). Height is reserved in every state,
+	so nothing below moves: set --section-min-height per section, at least the loaded height.
+	States: .loading (.skeleton shown) → .loaded (fade in) | .empty (.more-empty) | .error (.more-error).
+	*/
+	.section.more {
+		display: flex;
+		flex-direction: column;
+		gap: var(--g2);
+		min-height: var(--section-min-height, 0);
+
+		// Fills what the heading leaves, so loading and loaded keep the same height.
+		> .skeleton {
+			flex: 1 1 auto;
+			min-height: var(--comp-size-3);
+		}
+
+		> .more-empty,
+		> .more-error {
+			display: none;
+		}
+
+		&:not(.loading) > .skeleton {
+			display: none;
+		}
+
+		&.loaded > * {
+			animation: more-in var(--animation-time) ease-out;
+		}
+
+		&.empty > .more-empty,
+		&.error > .more-error {
+			display: block;
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			&.loaded > * {
+				animation: none;
+			}
+		}
+	}
+
+	// Heading + 5 list rows (normal size, sub + title + desc).
+	.section.more.schools {
+		--section-min-height: 28rem;
+	}
+
+	// Detail panel: schools + places + market + two home rows (sits low in the panel's scroll).
+	.section.more.detail-more {
+		--section-min-height: 40rem;
+
+		.flex.scroll-x article {
+			--article-width: var(--item-width);
+			width: var(--article-width);
+		}
+	}
+
+	@keyframes more-in {
+		from {
+			opacity: 0;
+		}
+
+		to {
+			opacity: 1;
+		}
 	}
 
 	.result-empty {
@@ -217,6 +279,20 @@
 		a {
 			margin-left: var(--g1);
 		}
+	}
+
+	// Search map (DS-18): only rendered in .view-map.
+	.result-map {
+		grid-area: map;
+		--map-height: calc(100dvh - var(--header-height) - var(--breadcrumb-height));
+		position: sticky;
+		top: calc(var(--header-height) + var(--breadcrumb-height));
+		align-self: start;
+	}
+
+	.geo-info {
+		grid-area: info;
+		padding: 0 var(--g3);
 	}
 
 	.footer {
@@ -229,26 +305,64 @@
 
 	--result-width: auto;
 	grid-template-columns: minmax(0, 1fr);
-	grid-template-rows: var(--header-height) var(--breadcrumb-height) auto auto;
+	grid-template-rows: var(--header-height) var(--breadcrumb-height) auto auto auto auto;
 	grid-template-areas:
 		'header'
 		'breadcrumb'
+		'title'
 		'result'
+		'info'
 		'footer';
 
 	@media screen and (min-width: $screen-sm-min) {
 		--result-width: calc(var(--item-width) * 2 + var(--g2));
 	}
 
+	// Mobile: map only (the List button goes back). sm+: map left, listings right.
+	&.view-map {
+		grid-template-areas:
+			'header'
+			'breadcrumb'
+			'title'
+			'map'
+			'info'
+			'footer';
+
+		@media screen and (max-width: $screen-xs-max) {
+			.result {
+				display: none;
+			}
+		}
+
+		@media screen and (min-width: $screen-sm-min) {
+			grid-template-columns: minmax(0, 1fr) var(--result-width);
+			grid-template-rows: var(--header-height) var(--breadcrumb-height) auto auto auto auto;
+			grid-template-areas:
+				'header header'
+				'breadcrumb breadcrumb'
+				'map title'
+				'map result'
+				'map info'
+				'map footer';
+
+			.header-close,
+			.listing-nav {
+				transform: none;
+			}
+		}
+	}
+
 	&.view-detail,
 	&.detail-leaving {
 		@media screen and (max-width: $screen-xs-max) {
-			grid-template-rows: var(--header-height) var(--breadcrumb-height) auto auto auto;
+			grid-template-rows: var(--header-height) var(--breadcrumb-height) auto auto auto auto auto;
 			grid-template-areas:
 				'header'
 				'breadcrumb'
 				'detail'
+				'title'
 				'result'
+				'info'
 				'footer';
 
 			.detail {
@@ -256,21 +370,11 @@
 				margin-right: var(--g2);
 			}
 
-			.result {
-				@include hidden-scrollbar();
-				overflow-x: auto;
+			.result > ul {
+				@include scroll-x();
 
-				> ul {
-					display: flex;
-					flex-wrap: nowrap;
-
-					> li {
-						flex: 0 0 var(--item-width);
-
-						article {
-							--article-width: var(--item-width);
-						}
-					}
+				article {
+					--article-width: var(--item-width);
 				}
 			}
 		}
@@ -280,7 +384,9 @@
 			grid-template-areas:
 				'header header'
 				'breadcrumb breadcrumb'
+				'title detail'
 				'result detail'
+				'info detail'
 				'footer detail';
 
 			.header-close {
@@ -333,7 +439,6 @@
 	width: 100%;
 	aspect-ratio: 16 / 9;
 	height: auto;
-	overflow: hidden;
 }
 
 .property-detail-block {
@@ -386,5 +491,24 @@
 
 	> .dict {
 		order: 2;
+	}
+}
+
+// Trends page: one bar per month, width from --trend-width (percent of the metric's largest value).
+.page-trends {
+	.dict.trend {
+		--dict-dt-width: 3rem;
+		--dict-dd-width: 8rem;
+		grid-template-columns: max-content 1fr;
+
+		> dd {
+			padding: var(--g1) var(--g2);
+			background: linear-gradient(
+				to right,
+				var(--panel-color-border) var(--trend-width, 0%),
+				transparent 0
+			);
+			border-radius: var(--radius-1, 4px);
+		}
 	}
 }

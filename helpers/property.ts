@@ -1,5 +1,5 @@
 import { formatNumber, formatSqft } from '../client/js/core/format.js';
-import { getCityPath, getStatePath, mapAddressToGeo } from './geo.js';
+import { mapAddressToGeo, titleCase } from './geo.js';
 import { stringToDate } from './datetime.js';
 /** SOA photo URL suffixes → preview `_p.webp` (case-insensitive). */
 const SOA_PHOTO_WEBP_SUFFIX = /(?:_r|_l|_p)?\.webp$/i;
@@ -101,7 +101,8 @@ export function mapSOADataToMetadata(soaListing: any, historiesRaw: any = null) 
 		return null;
 	}
 	const L = /** @type {Record<string, unknown>} */ soaListing;
-	const propertyId = String(L.id || '').trim();
+	// propertyId (property record id) is the only id: URLs, tracking and every property API call.
+	const propertyId = String(L.mlsPublicRecordAssociation?.id || '').trim();
 	if (!propertyId) {
 		return null;
 	}
@@ -129,7 +130,6 @@ export function mapSOADataToMetadata(soaListing: any, historiesRaw: any = null) 
 		openHouses: L.currentOpenHouses,
 		priceChange: L.priceChangeAmount,
 		grage: L.parkingGarageSpace,
-		prId: L?.mlsPublicRecordAssociation?.id,
 		mlsNumber: L.mlsNumber,
 		mlsId: L?.mls?.id,
 		mlsName: L?.mls?.name,
@@ -285,19 +285,74 @@ export function mapOpenHousesToComp(openHouses: any) {
 }
 
 /**
- * @param {{ city?: string, state?: string, fullAddress?: string, propertyId?: string }} prop
- * @param {string} [basePath]
- * @returns {{ links: Array<{ text: string, href: string }> }}
+ * City schools (`schools/sortable`) → ListUiModel, or null when there are none.
+ * Rating 0 means not rated. Third-party URLs are dropped (docs/api/school.md §6).
  */
-export function buildDetailBreadcrumb(prop: any, basePath = '/property') {
-	const base = basePath.replace(/\/$/, '') || '/property';
-	const links = [{ text: 'Home', href: base }];
-	if (prop.state) {
-		links.push({ text: prop.state, href: `${base}/${getStatePath(prop.state)}` });
+export function mapCitySchools(raw: any) {
+	const schools = Array.isArray(raw?.schools) ? raw.schools : [];
+	if (!schools.length) {
+		return null;
 	}
-	if (prop.city && prop.state) {
-		links.push({ text: prop.city, href: `${base}/${getCityPath(prop.city, prop.state)}` });
+	return {
+		items: schools.map((school: any) => ({
+			icon: 'icon-graduation-cap',
+			theme: school.rating > 0 ? 'major' : '',
+			sub: [school.level, school.districtName].filter(Boolean).join(' · '),
+			title: school.rating > 0 ? `Rating ${school.rating}/10` : 'Not rated',
+			desc: String(school.name || '').trim(),
+		})),
+	};
+}
+
+/**
+ * Assigned schools of a point (`assignedSchools`) → ListUiModel, or null when there are none.
+ * Distance is already in miles. Contract: docs/api/school.md §4.2.
+ */
+export function mapAssignedSchools(raw: any) {
+	const schools = Array.isArray(raw?.assignedSchools) ? raw.assignedSchools : [];
+	if (!schools.length) {
+		return null;
 	}
-	links.push({ text: prop.fullAddress || prop.propertyId || 'Listing', href: '' });
-	return { links };
+	return {
+		items: schools.map((school: any) => ({
+			icon: 'icon-graduation-cap',
+			theme: school.rating > 0 ? 'major' : '',
+			sub: [school.level, school.distance > 0 ? `${school.distance.toFixed(1)} mi` : '']
+				.filter(Boolean)
+				.join(' · '),
+			title: school.rating > 0 ? `Rating ${school.rating}/10` : 'Not rated',
+			desc: String(school.schoolName || '').trim(),
+		})),
+	};
+}
+
+const METERS_PER_MILE = 1609.344;
+
+/** Upstream names and addresses are ALL CAPS. */
+
+/**
+ * Nearby places → one tab per category (`{ title, list }`), ordered by `displayOrder`,
+ * closest first, one row per name, `perTab` rows. No places → null. Contract: docs/api/poi.md.
+ */
+export function mapPlaces(raw: any, perTab = 5) {
+	const places = Array.isArray(raw?.places) ? raw.places : [];
+	const categories = Array.isArray(raw?.availableCategories) ? raw.availableCategories : [];
+	const tabs = [...categories]
+		.sort((a: any, b: any) => a.displayOrder - b.displayOrder)
+		.map((category: any) => {
+			const names = new Set();
+			const items = places
+				.filter((place: any) => place.categoryId === category.categoryId)
+				.sort((a: any, b: any) => a.distance - b.distance)
+				.filter((place: any) => !names.has(place.name) && names.add(place.name))
+				.slice(0, perTab)
+				.map((place: any) => ({
+					sub: `${(place.distance / METERS_PER_MILE).toFixed(1)} mi`,
+					title: titleCase(place.poiTypeName),
+					desc: titleCase(place.name),
+				}));
+			return { title: category.categoryName, list: { items } };
+		})
+		.filter((tab: any) => tab.list.items.length);
+	return tabs.length ? tabs : null;
 }

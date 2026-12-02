@@ -33,7 +33,7 @@ const meta = {
 		docs: {
 			description: {
 				component:
-					'Listing card. Each Controls row is one field of the model. The canvas is one article, centered in a frame with a 360px max width.',
+					'Listing card. Extend: add className "horizontal" for a compact row (image left, about 38% wide; info right), used by the map group list. Each Controls row is one field of the model. The canvas is one article, centered in a frame with a 360px max width.',
 			},
 		},
 	},
@@ -170,4 +170,17 @@ export const Default: Story = {
 			/>
 		</div>`,
 	}),
+};
+
+export const Horizontal: Story = {
+	...Default,
+	args: { ...Default.args, className: 'horizontal', toggleStatus: null },
+	parameters: {
+		docs: {
+			description: {
+				story:
+					'Modifier `article horizontal` (model `className: "horizontal"`): image left, info right.',
+			},
+		},
+	},
 };

@@ -8,11 +8,11 @@ Normative coding rules: [`.claude/rules/project-standards.md`](../.claude/rules/
 
 ## Three layers (do not mix)
 
-| Layer | Module | Entry function | Output |
-|-------|--------|----------------|--------|
-| **1. Metadata** | `helpers/property.js` | `mapSOADataToMetadata(soaListing, historiesRaw?)` | Normalized `metadata` object (source of truth after mapping) |
-| **2. Comp UI models** | `helpers/article.js` | `mapPropertyToArticle(metadata)` (list), `mapPropertyDetailToArticle(listing, histories)` (detail) | Shapes for `comp_article`, `comp_article_detail` |
-| **3. Templates** | `server/ejs/comp_*.ejs` | Includes from `property.ejs`, `page.ejs`, etc. | HTML only; no SOA parsing |
+| Layer                 | Module                  | Entry function                                                                                     | Output                                                       |
+| --------------------- | ----------------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| **1. Metadata**       | `helpers/property.js`   | `mapSOADataToMetadata(soaListing, historiesRaw?)`                                                  | Normalized `metadata` object (source of truth after mapping) |
+| **2. Comp UI models** | `helpers/article.js`    | `mapPropertyToArticle(metadata)` (list), `mapPropertyDetailToArticle(listing, histories)` (detail) | Shapes for `comp_article`, `comp_article_detail`             |
+| **3. Templates**      | `server/ejs/comp_*.ejs` | Includes from `property.ejs`, `page.ejs`, etc.                                                     | HTML only; no SOA parsing                                    |
 
 ```mermaid
 flowchart LR
@@ -45,10 +45,10 @@ Example: [`server/controllers/property.ts`](../server/controllers/property.ts).
 
 ### Paths
 
-| Path | Purpose | Key files |
-|------|---------|-----------|
-| **SSR HTML** | Full property pages | `server/index.ts` Vue SSR → `server/controllers/property.ts` |
-| **JSON API** | SPA detail fetch | `GET /api/property/detail/:prId` in `server/routes/api.ts` → same `property.get()` → `toData()` |
+| Path         | Purpose                              | Key files                                                                                                                  |
+| ------------ | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| **SSR HTML** | Full property pages                  | `server/index.ts` Vue SSR → `server/controllers/property.ts`                                                               |
+| **JSON API** | SPA detail fetch                     | `GET /api/property/detail/:prId` in `server/routes/api.ts` → same `property.get()` → `toData()`                            |
 | **HTTP API** | External/tools call named SOA routes | `/api/soa/property/<named>` → `server/routes/api.soa.property.ts` → `fetchFromSoa()` in `server/controllers/realestate.ts` |
 
 ### Property controller SOA calls
@@ -56,20 +56,20 @@ Example: [`server/controllers/property.ts`](../server/controllers/property.ts).
 `property.get()` runs in parallel:
 
 - `searchHouse(geo, filter)` — nearby listings (grid). `property.get()` builds `filter` from the page query via `getFilterByQuery` (`helpers/filter.js`) and merges those SOA fields onto the body.
-- `getPropertyListingInfoById(prId)` — primary listing (detail)
-- `getPropertyHistoryById(prId)` — histories (detail)
+- `getPropertyListingInfoById(prId)` and `getPropertyHistoryById(prId)` — detail, in parallel. `prId` is the **propertyId** (property record id, `mlsPublicRecordAssociation.id`) from `detail_<propertyId>`; it is the only id for URLs, tracking and property API calls (no listing-id fallback)
+- `getGeoIds(geo, getGeoData())` → `getGeoSections` — market and nearby links (DS-14). Ids come from local geo records (no upstream call); nearby cities from local lat / lng ([geo-data.md](geo-data.md)).
 
 Imported from `server/routes/api.soa.property.ts` (not an internal HTTP hop to `/api/soa`).
 
 `searchHouse` posts to `POST /listings/nearbysearch/v2`. `getSearchInputByGeo` picks the first matching method (5):
 
-| Order | Required geo fields | `input` |
-|-------|---------------------|---------|
-| 1 | zipcode + state | `{zipcode} {state}` |
-| 2 | neighborhood + city + state | `{neighborhood} {city} {state}` |
-| 3 | city + state | `{city} {state}` |
-| 4 | county + state | `{county} {state}` |
-| 5 | state | `{state}` |
+| Order | Required geo fields         | `input`                         |
+| ----- | --------------------------- | ------------------------------- |
+| 1     | zipcode + state             | `{zipcode} {state}`             |
+| 2     | neighborhood + city + state | `{neighborhood} {city} {state}` |
+| 3     | city + state                | `{city} {state}`                |
+| 4     | county + state              | `{county} {state}`              |
+| 5     | state                       | `{state}`                       |
 
 `/property/search` has no geo path. `property.beforeGet` uses `getGeoCityByIp`: geoip city+state when present, otherwise nearest `uscities` lat/lng from the Fuse city cache, otherwise search by IP lat/lng via `GET /listings/nearbysearch/v2`. Fuse city search is name-only; nearest-city uses the `lat`/`lng` fields on that same city list.
 
@@ -130,16 +130,16 @@ mapPropertyDetailToArticle(soaListing, historiesRaw)
 
 Detail return shape (render models only):
 
-| Field | Comp template | Mapper |
-|-------|---------------|--------|
-| `metadata` | (SEO, debugging, future use) | `mapSOADataToMetadata` |
-| `title` | Page `<h1>` | from `mapPropertyToArticle` |
-| `tags` | `comp_tags` | `mapTagsToComp(card.tags)` |
-| `album` | `comp_album` | `mapAlbumToComp(metadata.photos, title)` |
-| `paragraph` | `comp_paragraph` | `mapParagraphToComp(metadata.description)` |
-| `record` | `comp_record` | `mapRecordToComp(card.attrs)` |
-| `openHouses` | `comp_open_houses` | `mapOpenHousesToComp(metadata.openHouses)` |
-| `timeline` | `comp_timeline` | `mapHistoryRowsToTimelineComp(metadata.histories)` |
+| Field        | Comp template                | Mapper                                             |
+| ------------ | ---------------------------- | -------------------------------------------------- |
+| `metadata`   | (SEO, debugging, future use) | `mapSOADataToMetadata`                             |
+| `title`      | Page `<h1>`                  | from `mapPropertyToArticle`                        |
+| `tags`       | `comp_tags`                  | `mapTagsToComp(card.tags)`                         |
+| `album`      | `comp_album`                 | `mapAlbumToComp(metadata.photos, title)`           |
+| `paragraph`  | `comp_paragraph`             | `mapParagraphToComp(metadata.description)`         |
+| `record`     | `comp_record`                | `mapRecordToComp(card.attrs)`                      |
+| `openHouses` | `comp_open_houses`           | `mapOpenHousesToComp(metadata.openHouses)`         |
+| `timeline`   | `comp_timeline`              | `mapHistoryRowsToTimelineComp(metadata.histories)` |
 
 `buildDetailSeo(detail)` reads `detail.metadata.listingStatus` and `detail.paragraph.text` — no raw listing.
 
@@ -167,14 +167,14 @@ List cards use the shared `.article` markup: `dl.dict` for `attrs` (`dt` = key/`
 
 ## BaseController: `toPage` vs `toData`
 
-| | `toPage` | `toData` |
-|---|----------|----------|
-| **Output** | HTML (`${config.name}.ejs`) | JSON `{ code, data, error, cost }` |
-| **SEO / breadcrumb** | yes | no |
-| **Theme inline CSS** | yes | no |
-| **`getHref` / `getSrc`** | on model | no |
-| **Static HTML cache** | optional write | no |
-| **Typical routes** | `property.js`, `page.js`, `default.js` | `/api/property/detail/:prId`, `/api/geo`, etc. |
+|                          | `toPage`                               | `toData`                                       |
+| ------------------------ | -------------------------------------- | ---------------------------------------------- |
+| **Output**               | HTML (`${config.name}.ejs`)            | JSON `{ code, data, error, cost }`             |
+| **SEO / breadcrumb**     | yes                                    | no                                             |
+| **Theme inline CSS**     | yes                                    | no                                             |
+| **`getHref` / `getSrc`** | on model                               | no                                             |
+| **Static HTML cache**    | optional write                         | no                                             |
+| **Typical routes**       | `property.js`, `page.js`, `default.js` | `/api/property/detail/:prId`, `/api/geo`, etc. |
 
 Both call the same `config.get()` — property SSR and SPA share one data builder.
 
@@ -217,12 +217,12 @@ See also [create-comp skill](../.cursor/skills/create-comp/SKILL.md) Pattern C (
 
 ## What belongs in `helpers/`
 
-| In `helpers/` | Elsewhere |
-|---------------|-----------|
-| SOA/geo/listing transforms (`property`, `article`, `geo`, `path`, `url`, `fuse`, `datetime`) | Raw seed data → `data/` |
-| Pure comp-shape mappers tied to SOA (`mapHistoryRowsToTimelineComp`, `mapOpenHousesToComp`) | DOM/runtime → `client/js/core/` |
-| | Controllers → `server/controllers/` |
-| | EJS → `server/ejs/` |
+| In `helpers/`                                                                                | Elsewhere                           |
+| -------------------------------------------------------------------------------------------- | ----------------------------------- |
+| SOA/geo/listing transforms (`property`, `article`, `geo`, `path`, `url`, `fuse`, `datetime`) | Raw seed data → `data/`             |
+| Pure comp-shape mappers tied to SOA (`mapHistoryRowsToTimelineComp`, `mapOpenHousesToComp`)  | DOM/runtime → `client/js/core/`     |
+|                                                                                              | Controllers → `server/controllers/` |
+|                                                                                              | EJS → `server/ejs/`                 |
 
 ---
 
@@ -260,11 +260,11 @@ No Playwright/e2e in repo; optional Lighthouse via `npm run test:lighthouse`.
 
 ```json
 {
-  "detail": {
-    "pattern": "^/property/<geoPath>/detail_<propertyId>",
-    "params": ["state", "zip", "prId"],
-    "query": { "geoPath": "{state}/{zip}", "prId": 2 }
-  }
+	"detail": {
+		"pattern": "^/property/<geoPath>/detail_<propertyId>",
+		"params": ["state", "zip", "prId"],
+		"query": { "geoPath": "{state}/{zip}", "prId": 2 }
+	}
 }
 ```
 

@@ -19,6 +19,7 @@
 		"test": "npx tsx --test test/*.test.js && npx tsx test/test-geo-mapping.js && npx tsx test/test-auto-detection.js && npx tsx test/test-dialog-plugin.js",
 		"lint": "eslint client/js/core/router.js client/js/index.js",
 		"fix": "node scripts/fix-files.mjs",
+		"sync:geo": "tsx scripts/sync-geo.mjs",
 		"storybook": "npx cross-env LAUNCH_EDITOR=./scripts/open-cursor.sh storybook dev -p 6006",
 		"build:storybook": "storybook build -o dist/storybook",
 		"test:storybook": "vitest --project=storybook",

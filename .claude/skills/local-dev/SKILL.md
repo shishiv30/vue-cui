@@ -20,7 +20,9 @@ description: Run vue-cui locally — the dev server (Express :3000 + Vite :3001)
 - **Ports:** `PORT` (3000), `WEBPACK_DEV_SERVER_PORT` (3001; the name is legacy, it is the Vite port), `DOCKER_PORT` (3002). They are read in `server/config.ts`.
 - **Run long-lived servers in the background** (`run_in_background`) or the Browser pane's `preview_start`, never in the foreground.
 - **Useful pages:**
-  - `/`, `/document`: the document catalog
+  - `/`: Home
+  - `/document`: document page
+  - `/property/trends/tx/austin`: trends
   - `/property/tx/austin`: geo search
   - `/property/sitemap`
   - `/api-docs`: Swagger UI.

@@ -8,6 +8,7 @@ import {
 	getNeighborhoodPath,
 } from '../helpers/geo.js';
 import { geoType } from '../helpers/geo.js';
+import { parseCsv } from '../helpers/geoSync.js';
 
 const rootPath = process.cwd(); // Get the root directory
 const inputFolder = path.join(rootPath, 'data/csv'); // Define the input folder
@@ -21,27 +22,31 @@ function trimValue(value) {
 	return value.replace(/^[\s"]+|[\s"]+$/g, '');
 }
 
+// Optional upstream id columns (added by `npm run sync:geo`): number, or omitted when empty.
+function geoIds(e) {
+	const ids = {};
+	const put = (key, value) => {
+		const n = Number(value);
+		if (value && n > 0) ids[key] = n;
+	};
+	put('cityId', e.geo_city_id);
+	put('countyId', e.geo_county_id);
+	put('nbhdId', e.geo_nbhd_id);
+	return ids;
+}
+
 function _csvToJson(csv) {
-	const lines = csv.split('\n');
-	const result = [];
-	const headers = lines[0].split(',').map((header) => trimValue(header));
-
-	for (let i = 1; i < lines.length; i++) {
+	// Quote-aware parse: county_weights holds commas inside quotes.
+	const [headerRow, ...rows] = parseCsv(csv);
+	const headers = headerRow.map((header) => trimValue(header));
+	return rows.map((fields) => {
 		const obj = {};
-		const currentLine = lines[i].split(',');
-
-		for (let j = 0; j < headers.length; j++) {
-			let value = trimValue(currentLine[j] ? currentLine[j].trim() : null);
-			let key = headers[j];
-			if (key && value) {
-				obj[key] = value;
-			}
-		}
-
-		result.push(obj);
-	}
-
-	return result;
+		headers.forEach((key, j) => {
+			const value = trimValue((fields[j] || '').trim());
+			if (key && value) obj[key] = value;
+		});
+		return obj;
+	});
 }
 
 function saveAsJson(name, data) {
@@ -141,6 +146,7 @@ export async function initialGeoData() {
 					lat: e.lat,
 					lng: e.lng,
 					id: e.county_fips,
+					...geoIds(e),
 					input: `${e.county_ascii} ${e.state_id}`,
 					population: e.population,
 				};
@@ -163,6 +169,7 @@ export async function initialGeoData() {
 					lat: e.lat,
 					lng: e.lng,
 					input: `${e.city_ascii} ${e.state_id}`,
+					...geoIds(e),
 					population: e.population,
 				};
 			})
@@ -182,6 +189,7 @@ export async function initialGeoData() {
 					lat: e.lat,
 					lng: e.lng,
 					id: e.id,
+					...geoIds(e),
 					input: `${e.neighborhood_ascii} ${matchedCity.city} ${e.state_id}`,
 				};
 				item.population = matchedCity.population;
@@ -205,6 +213,7 @@ export async function initialGeoData() {
 					lat: e.lat,
 					lng: e.lng,
 					input: `${e.zip} ${e.state_id}`,
+					...geoIds(e),
 					population: e.population,
 				};
 			})

@@ -10,7 +10,8 @@ export function sitemapUiData(input: {
 	description: string;
 	breadcrumb: unknown;
 	links: LinkRow[];
-	extra?: Record<string, unknown>;
+	/** Standard geo object of the page (`helpers/geo.ts`), or omitted. */
+	geo?: Record<string, unknown>;
 }) {
 	const context = pageContext(null);
 	const links = linksData(input.links) as LinkRow[];
@@ -24,7 +25,7 @@ export function sitemapUiData(input: {
 		metadata: context.metadata,
 		data: {
 			...context.data,
-			...(input.extra || {}),
+			geo: input.geo ?? null,
 			title: input.title,
 			breadcrumb: input.breadcrumb,
 			header: headerData(),

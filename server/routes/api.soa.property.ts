@@ -800,8 +800,15 @@ async function searchHouseHandler(req, res) {
  *     tags:
  *       - SOA Property
  */
+/** The upstream reads `location=lat,lng`; separate `lat` / `lng` params return 400. */
+export function withLocation(query = {}) {
+	const { lat, lng, ...rest } = query;
+	if (rest.location || lat == null || lng == null) return query;
+	return { ...rest, location: `${lat},${lng}` };
+}
+
 export async function getNearbyForSaleHouseByLocation(query = {}) {
-	return proxyToPropertyPath('GET', '/listings/nearbysearch/v2', { query });
+	return proxyToPropertyPath('GET', '/listings/nearbysearch/v2', { query: withLocation(query) });
 }
 
 async function getNearbyForSaleHouseByLocationHandler(req, res) {
@@ -849,7 +856,7 @@ async function getNearbyForSaleHouseByLocationHandler(req, res) {
  *       - SOA Property
  */
 export async function getNearbySoldHouseByLocation(query = {}) {
-	return proxyToPropertyPath('GET', '/listings/nearbysoldsearch', { query });
+	return proxyToPropertyPath('GET', '/listings/nearbysoldsearch', { query: withLocation(query) });
 }
 
 async function getNearbySoldHouseByLocationHandler(req, res) {

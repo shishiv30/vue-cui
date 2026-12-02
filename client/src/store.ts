@@ -3,6 +3,7 @@ import type { ArticleUiModel } from './components/articleModel';
 import type { PropertyDetailModel } from './components/detailModel';
 import type { GroupDropdownField } from './components/groupdropdownModel';
 import type { HeaderUiModel } from './components/headerModel';
+import type { ListUiModel } from './components/listModel';
 
 export type PageLink = {
 	href: string;
@@ -41,7 +42,39 @@ export type BreadcrumbModel = {
 	links: { text: string; href?: string }[];
 };
 
-export type PropertyKind = 'sitemap' | 'search' | '';
+/** Market section (helpers/market.ts `mapMarket`). */
+export type MarketModel = {
+	title: string;
+	month: string;
+	tiles: { label: string; value: string }[];
+	priceLinks: PageLink[];
+	faq: { q: string; a: string }[];
+};
+
+/**
+ * Below-fold data loaded after mount. Search (`moreUrl`, DS-15): `schools`.
+ * Detail (`/api/property/detail/{id}/more`, DS-16): all fields.
+ */
+export type MoreModel = {
+	schools?: ListUiModel | null;
+	places?: { title: string; list: ListUiModel }[] | null;
+	market?: MarketModel | null;
+	forSale?: ArticleUiModel[] | null;
+	sold?: ArticleUiModel[] | null;
+};
+
+/** One below-fold call per slot: the search page, and the open listing. */
+export type MoreSlot = 'search' | 'detail';
+
+export type MoreState = 'loading' | 'loaded' | 'empty' | 'error';
+
+/** One metric of the trends page: a bar list per geo line (helpers/market.ts `mapTrends`). */
+export type TrendsModel = {
+	title: string;
+	lines: { label: string; rows: { month: string; value: string; percent: number }[] }[];
+}[];
+
+export type PropertyKind = 'home' | 'sitemap' | 'search' | 'trends' | '';
 
 export type PropertyState = {
 	title: string;
@@ -55,6 +88,14 @@ export type PropertyState = {
 	articles: ArticleUiModel[];
 	filters: GroupDropdownField[];
 	detail: PropertyDetailModel | null;
+	/** Search page heading, e.g. "Homes for sale in Austin, TX". */
+	heading: string | null;
+	market: MarketModel | null;
+	trends: TrendsModel | null;
+	nearby: LinkGroup[];
+	moreUrl: string | null;
+	more: Record<MoreSlot, MoreModel | null>;
+	moreState: Record<MoreSlot, MoreState>;
 };
 
 export type UiData = {
@@ -74,7 +115,16 @@ const emptyState = (): PropertyState => ({
 	articles: [],
 	filters: [],
 	detail: null,
+	heading: null,
+	market: null,
+	trends: null,
+	nearby: [],
+	moreUrl: null,
+	more: { search: null, detail: null },
+	moreState: { search: 'loading', detail: 'loading' },
 });
+
+const moreTokens: Record<MoreSlot, number> = { search: 0, detail: 0 };
 
 export const usePropertyStore = defineStore('property', {
 	state: emptyState,
@@ -107,14 +157,57 @@ export const usePropertyStore = defineStore('property', {
 			if (data.header) {
 				this.header = data.header;
 			}
-			if (data.breadcrumb) {
-				this.breadcrumb = data.breadcrumb;
+			// Always replace, so a page without one clears the last page's.
+			if ('breadcrumb' in data) {
+				this.breadcrumb = data.breadcrumb ?? null;
 			}
 			if (data.detail) {
 				this.detail = data.detail;
 			}
 			if (data.kind) {
 				this.kind = data.kind;
+			}
+			// Per-geo sections: always replace, so a page without them clears the last geo's.
+			if ('heading' in data) {
+				this.heading = data.heading ?? null;
+			}
+			if ('market' in data) {
+				this.market = data.market ?? null;
+			}
+			if ('trends' in data) {
+				this.trends = data.trends ?? null;
+			}
+			if ('nearby' in data) {
+				this.nearby = data.nearby ?? [];
+			}
+			if ('moreUrl' in data) {
+				this.moreUrl = data.moreUrl ?? null;
+			}
+		},
+		/**
+		 * One below-fold call per slot, after mount. A newer call in the same slot wins; the
+		 * sections keep their reserved height in every state.
+		 */
+		async loadMore(url: string, slot: MoreSlot = 'search') {
+			const token = ++moreTokens[slot];
+			this.moreState[slot] = 'loading';
+			this.more[slot] = null;
+			try {
+				const response = await fetch(url);
+				const more = response.ok ? ((await response.json()) as MoreModel) : null;
+				if (token !== moreTokens[slot]) {
+					return;
+				}
+				this.more[slot] = more;
+				this.moreState[slot] = !more
+					? 'error'
+					: Object.values(more).some(Boolean)
+						? 'loaded'
+						: 'empty';
+			} catch {
+				if (token === moreTokens[slot]) {
+					this.moreState[slot] = 'error';
+				}
 			}
 		},
 		async loadPage(url: string) {

@@ -1,4 +1,4 @@
-import { mapPropertyDetailToArticle, mapSOADataListToArticles } from '../../helpers/article.js';
+import { mapPropertyDetailToArticle, mapSOADataListToCards } from '../../helpers/article.js';
 
 type NearbyRaw = {
 	listings?: unknown[];
@@ -29,7 +29,7 @@ export function apiDataToUiData(listingRaw: unknown, historiesRaw: unknown, near
 	let articles: unknown[] = [];
 	let articleTotalCount = 0;
 	if (nearbyRaw && nearbyRaw.listings && nearbyRaw.listings.length > 0) {
-		articles = mapSOADataListToArticles(nearbyRaw.listings);
+		articles = mapSOADataListToCards(nearbyRaw.listings);
 		articleTotalCount = nearbyRaw.articleTotalCount ?? nearbyRaw.totalCount ?? 0;
 	}
 	return { detail, articles, articleTotalCount };

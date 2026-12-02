@@ -3,6 +3,8 @@
 import useragent from 'express-useragent';
 import serverConfig from '../config.js';
 import geo from './geo.js';
+import home from './home.js';
+import trends from './trends.js';
 import property from './property.js';
 import propertySitemap from './propertySitemap.js';
 import propertySitemapState from './propertySitemapState.js';
@@ -13,6 +15,8 @@ const queryGroupKey = ['utm', 'hack'];
 
 const routeConfigs = [
 	geo,
+	home,
+	trends,
 	property,
 	propertySitemap,
 	propertySitemapState,

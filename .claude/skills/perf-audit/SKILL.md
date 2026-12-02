@@ -12,7 +12,7 @@ Measure first, change second, then measure again. Report the numbers before and 
 - `scripts/run-lighthouse.js` builds the Docker dev image, waits for the app on `DOCKER_PORT` (3002), and runs Lighthouse on `LIGHTHOUSE_URL` (default `/document`). It writes `LIGHTHOUSE_OUTPUT` (default `dist/lighthouse-report`).
   - The npm script for it was removed (see `docs/change-list.md`), so run it directly: `node scripts/run-lighthouse.js`.
   - If Lighthouse or Docker isn't available, say so. Do not guess scores.
-- **Pages to check:** `/document`, a geo search page (`/property/tx/austin`), and a detail page.
+- **Pages to check:** `/`, `/property/tx/austin`, a detail page, `/property/trends/tx/austin` (`/document` stays optional).
 - **Targets (mobile):**
   - Performance ≥ 90
   - LCP < 2.5s

@@ -18,10 +18,22 @@ export interface SliderUiModel {
 	className?: string;
 	/** Dot buttons under the frames. Defaults to shown. */
 	showProcess?: boolean;
-	/** Snap animation length in seconds. */
+	/** Most dots visible at once; extra dots slide in with the active one. Defaults to 5; 0 shows all. */
+	processMaxCount?: number;
+	/**
+	 * Slide animation length in seconds. Defaults to 0.2 (drag), or 0.5 with `switch`.
+	 * Fast arrow clicks shorten it, down to 25%.
+	 */
 	duration?: number;
 	/** Drag distance in pixels that changes the frame. */
 	throttle?: number;
+	/**
+	 * How frames change. Omitted: drag and dots. `hover`: plays while a mouse is over it, with dots.
+	 * `click`: prev/next arrows only, no autoplay. `hover` and `click` turn off dragging.
+	 */
+	switch?: 'hover' | 'click';
+	/** `switch="hover"` delay between frames in milliseconds. Defaults to 2000. */
+	interval?: number;
 	/** Optional caption for each image. */
 	imagesMeta?: SliderImageMeta[];
 }

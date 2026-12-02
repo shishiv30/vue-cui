@@ -1,48 +1,36 @@
 <template>
 	<div ref="rootEl" class="map" :class="model.className">
 		<div ref="canvasEl" class="map-canvas"></div>
-		<div ref="popEl" class="map-pop" :class="{ glide }" :data-placement="placement">
-			<Transition name="map-pop">
+		<div ref="popEl" class="map-panel" :class="[vPos, hPos, { glide }]" :data-placement="vPos">
+			<Transition name="map-panel">
 				<div
-					v-if="popMarker"
+					v-if="panelMarkers.length"
 					ref="cardEl"
-					class="map-pop-card"
+					class="map-panel-card"
 					role="dialog"
-					:aria-label="popMarker.title || 'Details'"
+					:aria-label="panelTitle"
 				>
-					<div class="map-pop-body">
-						<slot name="popover" :marker="popMarker">
-							<Article v-if="popMarker.article" :model="popMarker.article" />
-							<div v-else class="map-info">
-								<strong v-if="popMarker.title">{{ popMarker.title }}</strong>
-								<p v-if="popMarker.desc">{{ popMarker.desc }}</p>
-							</div>
-						</slot>
-					</div>
-					<button type="button" class="map-pop-close" aria-label="Close" @click="closePopover">
+					<ul class="map-panel-list">
+						<li v-for="m in panelMarkers" :key="m.id" @click="onRowClick(m)">
+							<slot v-if="!activeIds" name="popover" :marker="m">
+								<Article v-if="m.article" :model="sheetArticle(m.article)" />
+								<div v-else class="map-info">
+									<strong v-if="m.title">{{ m.title }}</strong>
+									<p v-if="m.desc">{{ m.desc }}</p>
+								</div>
+							</slot>
+							<template v-else>
+								<Article v-if="m.article" :model="sheetArticle(m.article)" />
+								<List v-else :model="sheetRow(m)" />
+							</template>
+						</li>
+					</ul>
+					<button type="button" class="map-panel-close" aria-label="Close" @click="closePanel">
 						&times;
 					</button>
-					<span class="map-pop-arrow"></span>
+					<span class="map-panel-arrow"></span>
 				</div>
 			</Transition>
-		</div>
-		<div
-			class="map-sheet"
-			:class="{ active: !!activeIds }"
-			role="dialog"
-			:aria-label="sheetTitle"
-			:aria-hidden="!activeIds"
-			:inert="!activeIds"
-		>
-			<div class="map-sheet-head">
-				<strong>{{ sheetTitle }}</strong>
-				<button type="button" class="map-sheet-close" aria-label="Close" @click="closeSheet">
-					&times;
-				</button>
-			</div>
-			<div class="map-sheet-body">
-				<List :model="sheetList" @click="onRowClick" />
-			</div>
 		</div>
 		<p v-if="error" class="map-error" role="alert">{{ error }}</p>
 	</div>
@@ -61,6 +49,7 @@ import {
 } from 'vue';
 import Article from './Article.vue';
 import List from './List.vue';
+import type { ArticleUiModel } from './articleModel';
 import type { ListTheme, ListUiModel } from './listModel';
 import type { MapBounds, MapLatLng, MapMarker, MapUiModel } from './mapModel';
 import { buildMergeTree, groupsAt, type MapGroup, type MapMergeTree } from './mapMerge';
@@ -97,7 +86,10 @@ const canvasEl = ref<HTMLElement | null>(null);
 const popEl = ref<HTMLElement | null>(null);
 const cardEl = ref<HTMLElement | null>(null);
 const error = ref('');
-const placement = ref<'top' | 'bottom'>('top');
+/** Panel sits above (`top`) or below (`bottom`) its pin. */
+const vPos = ref<'top' | 'bottom'>('top');
+/** Panel is centered on the pin, or snapped to the map's `left` or `right` edge. */
+const hPos = ref<'center' | 'left' | 'right'>('center');
 /** True while the popover slides from one pin to another. */
 const glide = ref(false);
 
@@ -123,7 +115,7 @@ let lastZoom = -1;
 const visibleIds = shallowRef(new Set<string>());
 /** Members of the group whose list is open; `null` when the list is closed. */
 const activeIds = shallowRef<string[] | null>(null);
-/** Last opened members, kept so the list does not empty while it slides away. */
+/** Last opened members, kept so the list does not empty while the panel fades away. */
 const sheetIds = shallowRef<string[]>([]);
 
 function maskFill() {
@@ -360,19 +352,35 @@ const sheetMarkers = computed(() => {
 	return props.model.markers.filter((m) => ids.has(m.id));
 });
 
-const sheetTitle = computed(() => `${sheetMarkers.value.length} items`);
+/** What the panel lists: the open group's members, or the one selected pin. */
+const panelMarkers = computed<MapMarker[]>(() =>
+	activeIds.value ? sheetMarkers.value : popMarker.value ? [popMarker.value] : [],
+);
 
-const sheetList = computed<ListUiModel>(() => ({
-	size: 'tiny',
-	items: sheetMarkers.value.map((m) => ({
-		title: m.title ?? m.article?.title ?? '',
-		desc: m.desc ?? '',
-		sup: m.label,
-		image: m.imgSrc ?? m.article?.img,
-		icon: m.icon,
-		theme: (pinThemeClass(m.theme) || undefined) as ListTheme | undefined,
-	})),
-}));
+const panelTitle = computed(() =>
+	activeIds.value ? `${sheetMarkers.value.length} items` : popMarker.value?.title || 'Details',
+);
+
+/** A group row: the pin's card as `article horizontal`, or a one-row list when it has no card. */
+function sheetArticle(article: ArticleUiModel): ArticleUiModel {
+	return { ...article, className: `${article.className ?? ''} horizontal`.trim() };
+}
+
+function sheetRow(m: MapMarker): ListUiModel {
+	return {
+		size: 'tiny',
+		items: [
+			{
+				title: m.title ?? '',
+				desc: m.desc ?? '',
+				sup: m.label,
+				image: m.imgSrc,
+				icon: m.icon,
+				theme: (pinThemeClass(m.theme) || undefined) as ListTheme | undefined,
+			},
+		],
+	};
+}
 
 function pinThemeClass(theme?: string) {
 	if (!theme || theme === 'default') {
@@ -477,12 +485,9 @@ function groupClick(group: MapGroup) {
 	emit('group-click', sheetMarkers.value);
 }
 
-function onRowClick(_item: unknown, index: number) {
-	const m = sheetMarkers.value[index];
-	if (m) {
-		emit('marker-click', m);
-		emit('select', m.id);
-	}
+function onRowClick(m: MapMarker) {
+	emit('marker-click', m);
+	emit('select', m.id);
 }
 
 function openSheet(ids: string[]) {
@@ -673,7 +678,7 @@ function syncSelected() {
 	const id = props.model.selectedId;
 	const active = activeGroup()?.id;
 	for (const [key, { item, el }] of shown) {
-		const on = !!id && item.memberIds.includes(id);
+		const on = (!!id && item.memberIds.includes(id)) || key === active;
 		const zIndex = item.memberIds.length === 1 ? pins.get(key)?.data.zIndex : undefined;
 		el.classList.toggle('on', on);
 		el.classList.toggle('active', key === active);
@@ -681,43 +686,57 @@ function syncSelected() {
 	}
 }
 
+/** The pin the panel hangs on: the open group, or the selected single pin. */
+function panelAnchor() {
+	const group = activeIds.value ? activeGroup() : undefined;
+	if (group) {
+		const el = shown.get(group.id)?.el;
+		return el ? { position: group.position, el, bottom: false } : null;
+	}
+	const entry = popMarker.value ? pins.get(popMarker.value.id) : undefined;
+	return entry
+		? { position: entry.data.position, el: entry.el, bottom: entry.data.anchor === 'bottom' }
+		: null;
+}
+
 /**
- * Put the popover next to the selected pin: above it, or below when there is no room above,
- * kept inside the map, with the arrow pointing at the pin. Runs on every map redraw.
+ * Pick the panel's classes from the pin's place in the map: above it when there is more room
+ * above than below, centered unless that would overflow (then snapped to the left or right
+ * edge). CSS does the positioning from `--pin-x`, `--pin-y` and `--arrow-x`.
  */
-function placePopover() {
+function placePanel() {
 	const outer = popEl.value;
 	const card = cardEl.value;
 	const canvas = canvasEl.value;
-	const entry = popMarker.value ? pins.get(popMarker.value.id) : undefined;
-	const point =
-		entry &&
-		overlay
-			?.getProjection()
-			?.fromLatLngToContainerPixel(new google.maps.LatLng(entry.data.position));
-	if (!outer || !card || !canvas || !entry || !point) {
+	const anchor = panelMarkers.value.length ? panelAnchor() : null;
+	const point = anchor
+		? overlay?.getProjection()?.fromLatLngToContainerPixel(new google.maps.LatLng(anchor.position))
+		: null;
+	if (!outer || !card || !canvas || !anchor || !point) {
 		return null;
 	}
 	const width = canvas.clientWidth;
 	const height = canvas.clientHeight;
-	const pinHeight = entry.el.offsetHeight;
-	const pinTop = point.y - (entry.data.anchor === 'bottom' ? pinHeight : pinHeight / 2);
+	const pinHeight = anchor.el.offsetHeight;
+	const pinTop = point.y - (anchor.bottom ? pinHeight : pinHeight / 2);
 	const pinBottom = pinTop + pinHeight;
 	const w = card.offsetWidth;
-	const h = card.offsetHeight;
-	const roomAbove = pinTop - POP_GAP - POP_MARGIN;
-	const roomBelow = height - pinBottom - POP_GAP - POP_MARGIN;
-	const above = roomAbove >= h || (roomBelow < h && roomAbove >= roomBelow);
-	const y = above ? pinTop - POP_GAP - h : pinBottom + POP_GAP;
-	const x = Math.min(
-		Math.max(point.x - w / 2, POP_MARGIN),
-		Math.max(width - w - POP_MARGIN, POP_MARGIN),
+	const above = pinTop > height - pinBottom;
+	const left = point.x - w / 2 < POP_MARGIN;
+	const right = point.x + w / 2 > width - POP_MARGIN;
+	const h: 'center' | 'left' | 'right' = left ? 'left' : right ? 'right' : 'center';
+	// distance from the panel's own left edge to the pin, for the arrow
+	const panelLeft =
+		h === 'left' ? POP_MARGIN : h === 'right' ? width - w - POP_MARGIN : point.x - w / 2;
+	outer.style.setProperty('--pin-x', `${Math.round(point.x)}px`);
+	outer.style.setProperty('--pin-y', `${Math.round(above ? pinTop : pinBottom)}px`);
+	outer.style.setProperty(
+		'--arrow-x',
+		h === 'center' ? '50%' : `${Math.round(point.x - panelLeft)}px`,
 	);
-	const arrow = Math.min(Math.max(point.x - x, 16), Math.max(w - 16, 16));
-	outer.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
-	outer.style.setProperty('--arrow-x', `${Math.round(arrow)}px`);
-	placement.value = above ? 'top' : 'bottom';
-	return { point, y, h, width, height };
+	vPos.value = above ? 'top' : 'bottom';
+	hPos.value = h;
+	return { point, above };
 }
 
 /** Pan (animated) so the selected pin sits fully inside the map, with a small edge inset. */
@@ -755,15 +774,6 @@ function ensureVisible() {
 	} else if (bottom > height - PIN_EDGE) {
 		dy = bottom - (height - PIN_EDGE);
 	}
-	const placed = placePopover();
-	if (placed) {
-		const { y, h } = placed;
-		if (y < POP_MARGIN) {
-			dy = Math.min(dy, y - POP_MARGIN);
-		} else if (y + h > placed.height - POP_MARGIN) {
-			dy = Math.max(dy, y + h - (placed.height - POP_MARGIN));
-		}
-	}
 	if (!dx && !dy) {
 		return;
 	}
@@ -774,7 +784,8 @@ function ensureVisible() {
 	});
 }
 
-function closePopover() {
+function closePanel() {
+	closeSheet();
 	emit('select', null);
 }
 
@@ -897,10 +908,10 @@ onMounted(async () => {
 				renderItems(true);
 			}
 			positionPins();
-			placePopover();
+			placePanel();
 		};
 		overlay.setMap(map.value);
-		resizeObserver = new ResizeObserver(placePopover);
+		resizeObserver = new ResizeObserver(placePanel);
 		document.addEventListener('keydown', onKeydown);
 		map.value.addListener('click', (e: google.maps.MapMouseEvent) => {
 			if (e.latLng) {
@@ -911,6 +922,7 @@ onMounted(async () => {
 				emit('select', null);
 			}
 		});
+		map.value.addListener('dragstart', closePanel);
 		map.value.addListener('idle', () => {
 			const bounds = map.value?.getBounds();
 			const group = activeGroup();
@@ -952,9 +964,9 @@ watch(
 		ensureVisible();
 	},
 );
-watch(popMarker, async (current, previous) => {
+watch(panelMarkers, async (current, previous) => {
 	// Moving between two pins slides the popover; opening from nothing just fades in.
-	glide.value = !!current && !!previous && current.id !== previous.id;
+	glide.value = !!current.length && !!previous?.length && current[0].id !== previous[0].id;
 	window.clearTimeout(glideTimer);
 	if (glide.value) {
 		glideTimer = window.setTimeout(() => (glide.value = false), 400);
@@ -965,6 +977,7 @@ watch(popMarker, async (current, previous) => {
 		resizeObserver?.observe(cardEl.value);
 	}
 	ensureVisible();
+	placePanel();
 });
 watch(
 	() => [props.model.autoMerge, props.model.mergeRadius, props.model.mergeMaxZoom],

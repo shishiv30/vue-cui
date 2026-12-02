@@ -60,7 +60,7 @@ const meta = {
 					'| `wrap-xs` | Child spans every column under 640px. |',
 					'| `wrap-sm` | Child spans every column from 640–959px. |',
 					'| `wrap-md` | Child spans every column from 960–1599px. |',
-					'| `wrap-lg` | Child spans every column from 960px upward. |',
+					'| `wrap-lg` | Child spans every column from 1600px upward. |',
 					'| `left` / `right` / `center` | Horizontal alignment of each item in its cell. |',
 					'| `top` / `middle` / `bottom` / `baseline` | Vertical alignment of each item in its cell. |',
 				].join('\n'),

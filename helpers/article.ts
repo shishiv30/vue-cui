@@ -7,6 +7,9 @@ import {
 	normalizeGroupedFeatures,
 } from './property.js';
 
+/** Photos a card carries for its card slider; the detail page loads the full album. */
+const CARD_PHOTO_LIMIT = 10;
+
 /**
  * @param {unknown} groupedFeatures
  * @returns {Array<{ key: string, value: string, desc: string }>}
@@ -47,6 +50,21 @@ export function mapSOADataListToArticles(soaListings: any) {
 		.map(mapSOADataToMetadata)
 		.filter(Boolean)
 		.map((meta) => mapPropertyToArticle(meta));
+}
+
+/**
+ * Listing cards for the client: the card fields plus `pin` (map position and price). The raw
+ * `metadata` (photos, attributes, agent fields; ~2.5 KB a card) stays on the server.
+ */
+export function mapSOADataListToCards(soaListings: any) {
+	return mapSOADataListToArticles(soaListings).map(({ metadata, ...card }) => {
+		const geo = metadata?.geo;
+		const pin =
+			typeof geo?.lat === 'number' && typeof geo?.lng === 'number'
+				? { lat: geo.lat, lng: geo.lng, price: Number(metadata.price) || 0 }
+				: null;
+		return { ...card, pin };
+	});
 }
 
 export function mapPropertyToAttrs(property: any, allAttrs = false) {
@@ -196,6 +214,10 @@ export function mapPropertyToArticle(property: any, isFull = false) {
 		metadata: property,
 		id: property.propertyId,
 		img: Array.isArray(property.photos) ? property.photos[0] : undefined,
+		images:
+			Array.isArray(property.photos) && property.photos.length > 1
+				? property.photos.slice(0, CARD_PHOTO_LIMIT)
+				: undefined,
 		imgTag: officeListName,
 		imgAlt: displayAddress,
 		title: displayAddress,

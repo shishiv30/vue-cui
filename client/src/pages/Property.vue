@@ -18,70 +18,92 @@
 					@input="onFilterChange"
 				/>
 			</div>
+			<a v-if="viewHref" class="btn" :href="viewHref">
+				{{ view === 'map' ? 'List' : 'Map' }}
+			</a>
 		</nav>
+		<MapView v-if="view === 'map' && mapModel.markers.length" :model="mapModel" />
 		<Detail
 			v-if="detail || detailPlaceholder || leaving"
 			:model="detail"
 			:placeholder="detailPlaceholder"
 			:reveal="detailReveal"
-		/>
+		>
+			<div v-if="detailMoreUrl" class="section more detail-more" :class="moreState.detail">
+				<div class="skeleton"></div>
+				<section v-if="more.detail?.schools" class="grid grid-xs-1">
+					<h2 class="f4 text-bold">Schools that serve this home</h2>
+					<List :model="more.detail.schools" />
+				</section>
+				<section v-if="more.detail?.places" class="grid grid-xs-1">
+					<h2 class="f4 text-bold">Nearby places</h2>
+					<div v-tab="0" class="flex wrap">
+						<button
+							v-for="(place, index) in more.detail.places"
+							:key="place.title"
+							type="button"
+							class="tab default"
+							:data-target="`place-${index}`"
+						>
+							{{ place.title }}
+						</button>
+					</div>
+					<List
+						v-for="(place, index) in more.detail.places"
+						:key="place.title"
+						:data-id="`place-${index}`"
+						:model="place.list"
+					/>
+				</section>
+				<Market v-if="more.detail?.market" :model="more.detail.market" />
+				<section v-if="more.detail?.forSale" class="grid grid-xs-1">
+					<h2 class="f4 text-bold">Nearby homes for sale</h2>
+					<ul class="flex scroll-x">
+						<li v-for="item in more.detail.forSale" :key="item.id">
+							<Article :model="item" />
+						</li>
+					</ul>
+				</section>
+				<section v-if="more.detail?.sold" class="grid grid-xs-1">
+					<h2 class="f4 text-bold">Recently sold nearby</h2>
+					<ul class="flex scroll-x">
+						<li v-for="item in more.detail.sold" :key="item.id">
+							<Article :model="item" />
+						</li>
+					</ul>
+				</section>
+				<p class="more-empty">No nearby information for this home yet.</p>
+				<p class="more-error">
+					Nearby information could not load.
+					<button type="button" class="btn" @click="loadDetailMore(detailMoreUrl)">
+						Try again
+					</button>
+				</p>
+			</div>
+		</Detail>
+		<!-- One h1 per page: the open listing's title wins, so the heading steps down to text. -->
+		<component :is="detail ? 'p' : 'h1'" v-if="heading" class="result-title f4 text-bold">
+			{{ heading }}
+		</component>
 		<Sitemap v-if="showStates" title="Browse by state" :groups="groups" />
 		<Result v-else :articles="articles" :show-reset="filtersActive" />
-		<footer v-if="footer" class="footer">
-			<section class="section small major inline bg active">
-				<div class="fixed fixed-max-xs grid grid-xs-1">
-					<div class="footer-section">
-						<div class="text-bold f4">{{ footer.contact.title }}</div>
-						<p>Email: {{ footer.contact.email }}</p>
-						<p>Phone: {{ footer.contact.phone }}</p>
-						<p>Address: {{ footer.contact.address }}</p>
-					</div>
-					<div class="footer-section">
-						<div class="text-bold f4">{{ footer.social.title }}</div>
-						<div class="footer-social-link">
-							<a
-								v-for="(link, index) in footer.social.links"
-								:key="index"
-								:href="link.href"
-								:aria-label="link.ariaLabel"
-							>
-								<i :class="`icon-${link.icon}`"></i>
-							</a>
-						</div>
-					</div>
-					<nav>
-						<ul class="flex">
-							<li v-for="(item, index) in footer.menu" :key="index">
-								<a :href="item.href">{{ item.text }}</a>
-							</li>
-						</ul>
-					</nav>
-					<div class="footer-section default bg">
-						<div class="text-bold f4">Newsletter</div>
-						<p>Stay updated with our latest news and updates.</p>
-						<form class="input minor left">
-							<input type="email" placeholder="Enter your email" required />
-							<button type="submit" class="btn primary" aria-label="Subscribe">
-								<i class="icon-envelope"></i>
-							</button>
-						</form>
-					</div>
-					<div class="footer-bottom">
-						<p>&copy; {{ footer.year }} {{ footer.appName }}. All rights reserved.</p>
-					</div>
-				</div>
+		<div v-if="market || nearby.length || moreUrl" class="geo-info fixed">
+			<Market v-if="market" :model="market" />
+			<LinkGroups :groups="nearby" />
+			<section v-if="moreUrl" class="section more schools" :class="moreState.search">
+				<h2 class="f4 text-bold">Top-rated public schools</h2>
+				<div class="skeleton"></div>
+				<List v-if="more.search?.schools" :model="more.search.schools" />
+				<p class="more-empty">No school ratings for this area yet.</p>
+				<p class="more-error">
+					Schools could not load.
+					<button type="button" class="btn" @click="moreUrl && store.loadMore(moreUrl)">
+						Try again
+					</button>
+				</p>
 			</section>
-			<section class="section small inline bg">
-				<div class="f6">
-					This website is for informational purposes only and does not constitute legal, financial,
-					or investment advice. The information provided is not intended to be a substitute for
-					professional advice. Always consult with a qualified professional before making any
-					financial decisions. &copy;
-					{{ footer.year }}
-					{{ footer.appName }}. All rights reserved.
-				</div>
-			</section>
-		</footer>
+		</div>
+		<PageFooter v-if="footer" :model="footer" />
 	</div>
 </template>
 
@@ -92,6 +114,15 @@ import { usePropertyStore } from '../store';
 import Detail from '../components/Detail.vue';
 import Filter from '../components/Filter.vue';
 import Header from '../components/Header.vue';
+import PageFooter from './PageFooter.vue';
+import LinkGroups from './LinkGroups.vue';
+import List from '../components/List.vue';
+import Article from '../components/Article.vue';
+import tab from '../directives/tab';
+import Market from './Market.vue';
+import MapView from '../components/Map.vue';
+import type { MapMarker, MapUiModel } from '../components/mapModel';
+import { shortMoney } from '../../../helpers/market';
 import Result from '../components/Result.vue';
 import Sitemap from '../components/Sitemap.vue';
 import type { ArticleUiModel } from '../components/articleModel';
@@ -113,6 +144,21 @@ const header = headerMock;
 const footer = computed(() => store.footer);
 const articles = computed(() => store.articles);
 const groups = computed(() => store.groups);
+const heading = computed(() => store.heading);
+const market = computed(() => store.market);
+const nearby = computed(() => store.nearby);
+const moreUrl = computed(() => store.moreUrl);
+const more = computed(() => store.more);
+const moreState = computed(() => store.moreState);
+const vTab = tab;
+const detailMoreUrl = computed(() => {
+	const id = listingIdFromPath(route.path);
+	return id ? `/api/property/detail/${encodeURIComponent(id)}/more` : null;
+});
+
+function loadDetailMore(url: string) {
+	void store.loadMore(url, 'detail');
+}
 const showStates = computed(
 	() => !articles.value.length && !detail.value && groups.value.length > 0,
 );
@@ -135,6 +181,52 @@ function viewFromRoute(path: string): PropertyView {
 
 const pageEl = ref<HTMLElement | null>(null);
 const view = ref<PropertyView>(viewFromRoute(route.path));
+
+type ListingPin = { lat: number; lng: number; price: number };
+
+// Search map (DS-18): one pin per listing with a position; the pin card is the listing card.
+const mapModel = computed<MapUiModel>(() => ({
+	className: 'result-map',
+	fitMarkers: true,
+	gestureHandling: 'greedy',
+	markers: articles.value.flatMap((item): MapMarker[] => {
+		const { pin, ...article } = item as ArticleUiModel & { pin?: ListingPin | null };
+		if (!pin) {
+			return [];
+		}
+		return [
+			{
+				id: String(item.id),
+				position: { lat: pin.lat, lng: pin.lng },
+				title: item.title,
+				label: pin.price > 0 ? shortMoney(pin.price) : undefined,
+				theme: 'primary',
+				article,
+			},
+		];
+	}),
+}));
+
+// Map ⇄ list on the same geo. The map URL is `/property/<state>/<slug>/@lat,lng` (center of the pins).
+const viewHref = computed(() => {
+	const query = route.fullPath.includes('?')
+		? route.fullPath.slice(route.fullPath.indexOf('?'))
+		: '';
+	if (view.value === 'map') {
+		return route.path.replace(/\/@[^/]+\/?$/, '') + query;
+	}
+	if (view.value !== 'grid') {
+		return null;
+	}
+	const pins = mapModel.value.markers;
+	if (!pins.length) {
+		return null;
+	}
+	const center = (key: 'lat' | 'lng') =>
+		(pins.reduce((sum, pin) => sum + pin.position[key], 0) / pins.length).toFixed(4);
+	const href = `${route.path.replace(/\/+$/, '')}/@${center('lat')},${center('lng')}`;
+	return matchPropertySpaRoute(href)?.id === 'map' ? href + query : null;
+});
 const animating = ref(false);
 const leaving = ref(false);
 
@@ -382,14 +474,41 @@ function detailFromArticle(article: ArticleUiModel): PropertyDetailModel {
 		title: article.title,
 		tags: article.tags?.length ? { items: article.tags } : null,
 		album: article.img
-			? { images: [article.img], initialIndex: 0, alt: article.imgAlt || article.title || '' }
+			? {
+					images: article.images ?? [article.img],
+					initialIndex: 0,
+					alt: article.imgAlt || article.title || '',
+				}
 			: null,
 		record: article.attrs?.length ? { heading: 'Facts', items: article.attrs } : null,
 	};
 }
 
+/** Full detail (all photos, description, open houses, timeline); the card has one photo only. */
+async function fetchDetail(prId: string): Promise<PropertyDetailModel | null> {
+	try {
+		const response = await fetch(`/api/property/detail/${encodeURIComponent(prId)}`);
+		const json = response.ok ? await response.json() : null;
+		return json?.data?.data?.detail ?? null;
+	} catch {
+		return null;
+	}
+}
+
 async function loadDetail(prId: string, animate: boolean) {
 	const requestId = ++detailRequest;
+	// The card shows at once; the full detail replaces it when it arrives (or is used if first).
+	let full: PropertyDetailModel | null = null;
+	let applied = false;
+	void fetchDetail(prId).then((next) => {
+		if (!next || requestId !== detailRequest) {
+			return;
+		}
+		full = next;
+		if (applied) {
+			store.detail = next;
+		}
+	});
 	const fromGrid = view.value !== 'detail';
 	const switching = animate && !fromGrid && store.detail != null;
 	const skeletonAt = Date.now();
@@ -414,11 +533,13 @@ async function loadDetail(prId: string, animate: boolean) {
 		}
 		detailPlaceholder.value = false;
 		detailReveal.value = true;
-		store.detail = nextDetail;
+		store.detail = full ?? nextDetail;
+		applied = true;
 		return;
 	}
 	detailPlaceholder.value = false;
-	store.detail = nextDetail;
+	store.detail = full ?? nextDetail;
+	applied = true;
 	if (animate && fromGrid) {
 		detailReveal.value = false;
 		await nextTick();
@@ -586,6 +707,29 @@ watch(
 		void loadSearch();
 	},
 );
+
+// Below-fold sections load after hydration, and again when navigation changes the geo.
+onMounted(() => {
+	watch(
+		moreUrl,
+		(url) => {
+			if (url) {
+				void store.loadMore(url);
+			}
+		},
+		{ immediate: true },
+	);
+	// The open listing's sections: again on every listing change (in-app navigation).
+	watch(
+		detailMoreUrl,
+		(url) => {
+			if (url) {
+				loadDetailMore(url);
+			}
+		},
+		{ immediate: true },
+	);
+});
 
 // Coming from the states list (/property): the store still holds states, not results.
 onMounted(() => {

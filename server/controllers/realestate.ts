@@ -26,95 +26,21 @@ export function getSoaLogs() {
 }
 
 /**
- * Default headers for Geoarea SOA API. Uses X-MData-Key from config (SOA_API_KEY).
+ * Parse an SOA response body. Some upstreams send raw control characters inside JSON strings;
+ * those are replaced by spaces only when the first parse fails. Returns null for an empty body
+ * and the raw text when it is not JSON.
  */
-function getGeoareaHeaders() {
-	const headers = { 'Content-Type': 'application/json' };
-	if (config.soaAPIKey) {
-		headers['X-MData-Key'] = config.soaAPIKey;
-	}
-	return headers;
-}
-
-/**
- * Fetch states from Geoarea SOA API. Returns [] on failure so callers can fall back.
- * @returns {Promise<Array<{ stateCode?: string, name?: string, [key: string]: unknown }>>}
- */
-export async function fetchStatesFromGeoarea() {
+export function parseSoaText(text) {
+	if (!text || text.trim() === '') return null;
 	try {
-		if (!config.geoareaApiDomain) {
-			throw new Error('GEOAREA_API_DOMAIN is required');
-		}
-
-		const response = await fetch(`${config.geoareaApiDomain}/states`, {
-			method: 'GET',
-			headers: getGeoareaHeaders(),
-		});
-
-		if (!response.ok) {
-			throw new Error(`Geoarea API request failed: ${response.status} ${response.statusText}`);
-		}
-
-		const result = await response.json();
-
-		// Support both { data: [...] } and direct array
-		if (Array.isArray(result)) {
-			return result;
-		}
-		if (result?.data && Array.isArray(result.data)) {
-			return result.data;
-		}
-		throw new Error('Invalid response from Geoarea API: expected array or { data: array }');
-	} catch (error) {
-		console.error('Error fetching states from Geoarea:', error);
-		return [];
-	}
-}
-
-/**
- * Call any Geoarea SOA API by method and path. Returns parsed JSON or throws.
- * @param {string} method - GET, POST, DELETE, etc.
- * @param {string} path - Path including leading slash (e.g. /state/nj/cities). Do not include query.
- * @param {Object} [options] - Optional. query: object for query string; body: object for POST body.
- * @returns {Promise<unknown>}
- */
-export async function fetchFromGeoarea(method, path, options = {}) {
-	try {
-		if (!config.geoareaApiDomain) {
-			throw new Error('GEOAREA_API_DOMAIN is required');
-		}
-		const base = config.geoareaApiDomain.replace(/\/$/, '');
-		const pathStr = path.startsWith('/') ? path : `/${path}`;
-		let urlStr = `${base}${pathStr}`;
-		if (options.query && typeof options.query === 'object') {
-			const params = new URLSearchParams();
-			Object.entries(options.query).forEach(([k, v]) => {
-				if (v !== undefined && v !== '') params.set(k, `${v}`);
-			});
-			const q = params.toString();
-			if (q) urlStr += `?${q}`;
-		}
-		const init = {
-			method: method.toUpperCase(),
-			headers: getGeoareaHeaders(),
-		};
-		if (options.body != null && (method === 'POST' || method === 'PUT' || method === 'PATCH')) {
-			init.body = JSON.stringify(options.body);
-		}
-		const response = await fetch(urlStr, init);
-		if (!response.ok) {
-			throw new Error(`Geoarea API ${method} ${path}: ${response.status} ${response.statusText}`);
-		}
-		const text = await response.text();
-		if (!text || text.trim() === '') return null;
+		return JSON.parse(text);
+	} catch {
 		try {
-			return JSON.parse(text);
+			// eslint-disable-next-line no-control-regex
+			return JSON.parse(text.replace(/[\u0000-\u001F]/g, ' '));
 		} catch {
 			return text;
 		}
-	} catch (error) {
-		console.error('Error calling Geoarea API:', error);
-		return null;
 	}
 }
 function curlForSoa(urlStr, init) {
@@ -176,18 +102,14 @@ export async function fetchFromSoa(baseUrl, method, path, options = {}) {
 			init.body = JSON.stringify(options.body);
 		}
 		recordSoaCurl(curlForSoa(urlStr, init));
-		const response = await fetch(urlStr, init);
+		const response = await fetch(urlStr, {
+			...init,
+			signal: AbortSignal.timeout(config.soaTimeout),
+		});
 		if (!response.ok) {
-			//todo debug why error
 			throw new Error(`SOA API ${method} ${path}: ${response.status} ${response.statusText}`);
 		}
-		const text = await response.text();
-		if (!text || text.trim() === '') return null;
-		try {
-			return JSON.parse(text);
-		} catch {
-			return text;
-		}
+		return parseSoaText(await response.text());
 	} catch (error) {
 		console.error('Error calling SOA API:', error);
 		return null;
@@ -195,7 +117,5 @@ export async function fetchFromSoa(baseUrl, method, path, options = {}) {
 }
 
 export default {
-	fetchStatesFromGeoarea,
-	fetchFromGeoarea,
 	fetchFromSoa,
 };

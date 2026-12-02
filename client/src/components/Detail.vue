@@ -41,6 +41,8 @@
 					:class="revealClass"
 				/>
 			</template>
+			<!-- Optional page content after the listing body, e.g. sections loaded later. -->
+			<slot v-if="!placeholder" />
 		</div>
 	</section>
 </template>

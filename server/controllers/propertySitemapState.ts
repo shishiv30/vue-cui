@@ -1,5 +1,10 @@
 // @ts-nocheck
-import { getBreadcrumbByGeo, getCountiesForSitemap, getStateFullName } from '../../helpers/geo.js';
+import {
+	getBreadcrumbByGeo,
+	getCountiesForSitemap,
+	getStateFullName,
+	getPathByGeo,
+} from '../../helpers/geo.js';
 import { getGeoData } from '../../data/index.js';
 import { sitemapUiData } from '../page/sitemapUi.js';
 
@@ -49,7 +54,7 @@ export default {
 			description: `Browse all counties in ${stateName}.`,
 			breadcrumb,
 			links: countyLinks,
-			extra: { stateName, stateCode },
+			geo: { ...geo, path: getPathByGeo(geo) },
 		});
 	},
 };
