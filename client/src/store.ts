@@ -83,6 +83,8 @@ export type PropertyState = {
 	header: HeaderUiModel | null;
 	footer: FooterModel | null;
 	breadcrumb: BreadcrumbModel | null;
+	/** Page geo (`helpers/geo.ts`). Breadcrumb links are built from this. */
+	geo: Record<string, unknown> | null;
 	groups: LinkGroup[];
 	states: PageLink[];
 	articles: ArticleUiModel[];
@@ -113,6 +115,7 @@ const emptyState = (): PropertyState => ({
 	header: null,
 	footer: null,
 	breadcrumb: null,
+	geo: null,
 	groups: [],
 	states: [],
 	articles: [],
@@ -164,6 +167,9 @@ export const usePropertyStore = defineStore('property', {
 			// Always replace, so a page without one clears the last page's.
 			if ('breadcrumb' in data) {
 				this.breadcrumb = data.breadcrumb ?? null;
+			}
+			if ('geo' in data) {
+				this.geo = data.geo ?? null;
 			}
 			if (data.detail) {
 				this.detail = data.detail;

@@ -25,7 +25,7 @@ export const PROPERTY_SPA_ROUTES = {
 		paramNames: ['state', 'place'],
 	},
 	map: {
-		source: `^/property/(${STATE})/(${GEO_SLUG})/(${MAP_COORD})/?$`,
+		source: `^/property/(${STATE})(?:/(${GEO_SLUG}))?/(${MAP_COORD})/?$`,
 		paramNames: ['state', 'geoSlug', 'coords'],
 	},
 	geo: {
@@ -95,6 +95,13 @@ export function matchPropertySpaServerRoute(pathname: any, flags = DEFAULT_FLAGS
 export function listingIdFromPath(pathname: string) {
 	const match = String(pathname || '').match(/\/detail_([^/]+)\/?$/i);
 	return match ? decodeURIComponent(match[1]) : '';
+}
+
+/** Geo part of a property path: `/property/ca/sf/detail_1` → `ca/sf`. */
+export function geoPathFromPath(pathname: string) {
+	return String(pathname || '')
+		.replace(/^\/property\//, '')
+		.replace(/\/detail_[^/]+\/?$/, '');
 }
 
 /** Old detail URLs become `/property/<geoPath>/detail_<propertyId>`. */

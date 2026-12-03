@@ -58,12 +58,14 @@ export interface MapUiModel {
 	mapStyle?: MapStyleName;
 	/** Hide Google POI icons and labels. Default true. */
 	hidePoi?: boolean;
-	/** Zoom and pan to show every marker whenever pins are added or removed. Several changes in a row fit once. */
+	/** Zoom and pan to the geo boundary (when set) or else every marker, whenever pins or boundary change. Several changes in a row fit once. */
 	fitMarkers?: boolean;
 	/** Space in px kept free around the pins when fitting. Default 48. */
 	fitPadding?: number;
 	/** Highest zoom a fit may reach, so pins close together are not shown at street level. Default 16. */
 	fitMaxZoom?: number;
+	/** Lowest zoom a fit may reach: never wider than the whole US. Default 4. */
+	fitMinZoom?: number;
 	/** Merge pins that are too close to tap into one group pin. Default true. */
 	autoMerge?: boolean;
 	/** Pins closer than this many screen px merge. `0` turns merging off. Default 48. */

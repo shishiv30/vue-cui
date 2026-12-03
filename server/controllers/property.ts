@@ -238,7 +238,7 @@ export default {
 				heading: place ? `Homes for sale in ${place}` : null,
 				market: sections.market,
 				// the map fetches the boundary itself (GET /api/geo-boundary/:key), only when shown
-				boundaryKey: prId ? null : getBoundaryKey(geoIds?.geo ?? geo),
+				boundaryKey: getBoundaryKey(geoIds?.geo ?? geo),
 				nearby: sections.nearby,
 				moreUrl: sections.moreUrl,
 				groups:

@@ -1,8 +1,164 @@
 @use './_var.screen.scss' as *;
 @use './_mixins.scss' as *;
+
+// Layout: docs/property-page-layout.md.
+// Case 1 (one column): portrait up to $screen-sm-max. Case 2 (two columns): everything else.
+$case-1: 'screen and (max-width: #{$screen-sm-max}) and (orientation: portrait)';
+$case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: landscape)';
+
 .page-property {
 	--header-height: 56px;
-	--breadcrumb-height: var(--comp-size-3);
+	--nav-height: var(--comp-size-3);
+	--result-width: calc(var(--item-width) * 2 + var(--g2));
+	--sticky-top: var(--nav-height);
+
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: var(--header-height) var(--nav-height);
+	grid-auto-rows: auto;
+
+	.header {
+		grid-area: header;
+	}
+
+	.nav {
+		grid-area: nav;
+		position: sticky;
+		top: 0;
+	}
+
+	// Header never sticks on this page; the nav is the sticky bar.
+	.header.sticky {
+		position: static;
+	}
+
+	.result-map {
+		grid-area: map;
+	}
+
+	.detail {
+		grid-area: detail;
+	}
+
+	.result {
+		grid-area: result;
+	}
+
+	.geo-info {
+		grid-area: aside;
+	}
+
+	.footer {
+		grid-area: footer;
+	}
+
+	// ---------- Case 1: one column ----------
+	@media #{$case-1} {
+		&.result-detail {
+			grid-template-areas: 'header' 'nav' 'detail' 'result' 'aside' 'footer';
+
+			.result-map,
+			.nav .filter {
+				display: none;
+			}
+		}
+
+		&.result-list.view-map {
+			grid-template-areas: 'header' 'map';
+
+			.detail,
+			.nav,
+			.result,
+			.geo-info,
+			.footer {
+				display: none;
+			}
+		}
+
+		&.result-list.view-grid {
+			grid-template-areas: 'header' 'nav' 'result' 'aside' 'footer';
+
+			.detail,
+			.result-map {
+				display: none;
+			}
+		}
+	}
+
+	// ---------- Case 2: two columns ----------
+	@media #{$case-2} {
+		grid-template-columns: minmax(0, 1fr) var(--result-width);
+
+		.result-map {
+			position: sticky;
+			top: var(--sticky-top);
+			align-self: start;
+		}
+
+		.detail {
+			position: sticky;
+			top: var(--sticky-top);
+			align-self: start;
+			max-height: calc(100dvh - var(--sticky-top));
+			overflow-y: auto;
+			overflow-x: hidden;
+			@include hidden-scrollbar();
+		}
+
+		&.result-detail.view-map {
+			grid-template-areas:
+				'header header'
+				'nav nav'
+				'map detail'
+				'map result'
+				'map aside'
+				'map footer';
+		}
+
+		&.result-detail.view-grid {
+			grid-template-areas:
+				'header header'
+				'nav nav'
+				'result detail'
+				'result aside'
+				'result footer';
+
+			.result-map,
+			.nav .filter {
+				display: none;
+			}
+		}
+
+		&.result-list.view-map {
+			grid-template-areas:
+				'header header'
+				'nav nav'
+				'map result'
+				'map aside'
+				'map footer';
+
+			.detail {
+				display: none;
+			}
+		}
+
+		&.result-list.view-grid {
+			grid-template-areas:
+				'header header'
+				'nav nav'
+				'result result'
+				'aside aside'
+				'footer footer';
+
+			.detail,
+			.result-map {
+				display: none;
+			}
+		}
+	}
+}
+
+.page-property {
 	--item-width: 260px;
 	--detail-max-width: 60%;
 
@@ -30,7 +186,7 @@
 		--detail-max-width: 40%;
 	}
 
-	&.view-detail {
+	&.result-detail {
 		@media screen and (max-width: $screen-md-max) {
 			--item-width: 260px;
 		}
@@ -42,24 +198,13 @@
 
 	@include hidden-scrollbar();
 
-	.header {
-		grid-area: header;
-	}
-
-	.listing-nav {
+	.nav {
 		z-index: calc(var(--ui-header-index) - 1);
-		grid-area: breadcrumb;
-		position: sticky;
-		top: var(--header-height);
 		display: flex;
 		align-items: center;
 		justify-content: flex-start;
 		flex-wrap: nowrap;
 		gap: var(--g1);
-		transition:
-			transform 0.5s,
-			top 0.5s;
-		transform: translateY(0%);
 		box-shadow: 0px 1px 3px
 			hsla(
 				var(--color-root-major-hue),
@@ -85,24 +230,24 @@
 			margin-left: auto;
 		}
 
-		> .btn {
-			flex: none;
-		}
-
 		> .filter {
 			margin-left: auto;
+			margin-right: var(--g2);
 			justify-content: flex-end;
 			overflow: visible;
 		}
 	}
 
-	.header.header-close + .listing-nav {
-		top: 0;
-	}
-
 	.detail {
-		grid-area: detail;
 		overflow: hidden;
+		position: relative;
+
+		.detail-close {
+			position: absolute;
+			top: var(--g2);
+			right: var(--g2);
+			z-index: 1;
+		}
 
 		&:empty {
 			display: none;
@@ -110,7 +255,7 @@
 	}
 
 	&.view-animating {
-		.result > ul > li.item {
+		.result-list > ul > li.item {
 			transition: transform 0.5s ease-in-out;
 		}
 	}
@@ -126,7 +271,7 @@
 		transform: translateX(100%);
 	}
 
-	&.view-detail:not(.detail-leaving) .detail-body {
+	&.result-detail:not(.detail-leaving) .detail-body {
 		transform: translateX(0);
 	}
 
@@ -177,6 +322,21 @@
 		}
 	}
 
+	// Listing heading: street address, then "City, ST 12345".
+	.detail-title {
+		display: grid;
+
+		> h1 {
+			margin: 0;
+		}
+
+		> sup {
+			font-size: var(--font-size-6);
+			line-height: var(--line-height-2);
+			color: color-mix(in hsl, currentColor 70%, transparent);
+		}
+	}
+
 	.detail-body .detail-reveal {
 		animation: detail-reveal-in 0.25s ease-out;
 	}
@@ -193,16 +353,29 @@
 		}
 	}
 
-	.result {
+	.result-list {
 		margin-top: var(--g2);
-		grid-area: result;
 	}
 
 	// Search heading (h1; plain text while a listing is open, whose title is the h1).
+	// Search heading + Map / List switch (right).
 	.result-title {
-		grid-area: title;
-		margin: 0;
+		display: flex;
+		align-items: center;
+		gap: var(--g2);
 		padding: var(--g2) var(--g3) 0;
+
+		> h1,
+		> p {
+			flex: 1 1 auto;
+			min-width: 0;
+			margin: 0;
+		}
+
+		> .btn {
+			flex: none;
+			margin-left: auto;
+		}
 	}
 
 	/*
@@ -281,96 +454,19 @@
 		}
 	}
 
-	// Search map (DS-18): only rendered in .view-map.
-	.result-map {
-		grid-area: map;
-		--map-height: calc(100dvh - var(--header-height) - var(--breadcrumb-height));
-		position: sticky;
-		top: calc(var(--header-height) + var(--breadcrumb-height));
-		align-self: start;
-	}
-
-	.geo-info {
-		grid-area: info;
-		padding: 0 var(--g3);
-	}
-
 	.footer {
-		grid-area: footer;
 		margin-top: var(--g4);
 	}
 
-	display: grid;
-	// transition: grid-template-columns 0.5s ease-in-out;
-
-	--result-width: auto;
-	grid-template-columns: minmax(0, 1fr);
-	grid-template-rows: var(--header-height) var(--breadcrumb-height) auto auto auto auto;
-	grid-template-areas:
-		'header'
-		'breadcrumb'
-		'title'
-		'result'
-		'info'
-		'footer';
-
-	@media screen and (min-width: $screen-sm-min) {
-		--result-width: calc(var(--item-width) * 2 + var(--g2));
-	}
-
-	// Mobile: map only (the List button goes back). sm+: map left, listings right.
-	&.view-map {
-		grid-template-areas:
-			'header'
-			'breadcrumb'
-			'title'
-			'map'
-			'info'
-			'footer';
-
-		@media screen and (max-width: $screen-xs-max) {
-			.result {
-				display: none;
-			}
-		}
-
-		@media screen and (min-width: $screen-sm-min) {
-			grid-template-columns: minmax(0, 1fr) var(--result-width);
-			grid-template-rows: var(--header-height) var(--breadcrumb-height) auto auto auto auto;
-			grid-template-areas:
-				'header header'
-				'breadcrumb breadcrumb'
-				'map title'
-				'map result'
-				'map info'
-				'map footer';
-
-			.header-close,
-			.listing-nav {
-				transform: none;
-			}
-		}
-	}
-
-	&.view-detail,
-	&.detail-leaving {
-		@media screen and (max-width: $screen-xs-max) {
-			grid-template-rows: var(--header-height) var(--breadcrumb-height) auto auto auto auto auto;
-			grid-template-areas:
-				'header'
-				'breadcrumb'
-				'detail'
-				'title'
-				'result'
-				'info'
-				'footer';
-
+	// Case 1 detail: listings scroll sideways under the detail.
+	&.result-detail {
+		@media #{$case-1} {
 			.detail {
 				margin-left: var(--g2);
 				margin-right: var(--g2);
 			}
 
-			.result > ul {
+			.result-list > ul {
 				@include scroll-x();
 
 				article {
@@ -379,43 +475,20 @@
 			}
 		}
 
-		@media screen and (min-width: $screen-sm-min) {
-			grid-template-columns: minmax(0, 1fr) min(var(--result-width), var(--detail-max-width));
-			grid-template-areas:
-				'header header'
-				'breadcrumb breadcrumb'
-				'title detail'
-				'result detail'
-				'info detail'
-				'footer detail';
-
-			.header-close {
-				transform: none;
-			}
-
-			.listing-nav {
-				transform: none;
-			}
-
+		@media #{$case-2} {
 			.detail {
-				position: sticky;
-				top: calc(var(--header-height) + var(--breadcrumb-height));
-				height: calc(100dvh - var(--header-height) - var(--breadcrumb-height));
-				overflow-y: auto;
-				overflow-x: hidden;
-				@include hidden-scrollbar();
 				margin-right: var(--g2);
 			}
-
-			.result {
-				overflow-y: auto;
-				overflow-x: hidden;
-			}
-
-			.result,
-			.footer {
-			}
 		}
+	}
+
+	.result-map {
+		--map-height: calc(100dvh - var(--sticky-top));
+	}
+
+	&.result-detail.view-map .result-map {
+		margin-top: var(--g2);
+		margin-right: var(--g2);
 	}
 }
 .property-title {
@@ -458,7 +531,7 @@
 	@include hidden-scrollbar();
 }
 
-.result {
+.result-list {
 	> ul {
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(calc(var(--item-width) - var(--g2) * 2), 1fr));
@@ -467,12 +540,6 @@
 		@include hidden-scrollbar();
 		gap: var(--g3);
 		padding: 0 var(--g3);
-	}
-}
-
-.scroll-down {
-	.listing-nav {
-		transform: translateY(calc(var(--header-height) * -1));
 	}
 }
 

@@ -11,9 +11,10 @@
 				<div class="property-detail-block"></div>
 			</template>
 			<template v-else>
-				<h1 v-if="model?.title && shown >= 0" class="h4 m-t-3" :class="revealClass">
-					{{ model.title }}
-				</h1>
+				<div v-if="model?.title && shown >= 0" class="detail-title m-t-3" :class="revealClass">
+					<h1 class="h4">{{ model.title }}</h1>
+					<sup v-if="model.subtitle">{{ model.subtitle }}</sup>
+				</div>
 				<DetailBodyTags v-if="model?.tags && shown >= 1" :model="model.tags" :class="revealClass" />
 				<DetailBodySlider
 					v-if="model?.album && shown >= 2"

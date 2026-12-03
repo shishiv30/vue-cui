@@ -4,7 +4,8 @@ import Detail from './Detail.vue';
 import type { PropertyDetailModel } from './detailModel';
 
 const model: PropertyDetailModel = {
-	title: '1200 Sample St, Austin, TX 78745',
+	title: '1200 Sample St',
+	subtitle: 'Austin, TX 78745',
 	tags: { items: [{ text: 'Active' }, { text: '3 bd' }, { text: '2 ba' }] },
 	paragraph: { text: 'Bright single-story home with a large yard and an updated kitchen.' },
 	record: {

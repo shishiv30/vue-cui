@@ -1,5 +1,13 @@
 <template>
-	<GroupDropdown ref="dropdown" v-model="model" :data="data" @change="onChange" @input="onInput" />
+	<div class="filter">
+		<GroupDropdown
+			ref="dropdown"
+			v-model="model"
+			:data="data"
+			@change="onChange"
+			@input="onInput"
+		/>
+	</div>
 </template>
 
 <script setup lang="ts">

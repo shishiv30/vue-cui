@@ -54,7 +54,10 @@ export interface DetailTimeline {
 
 /** Shape returned by mapPropertyDetailToArticle for the detail panel. */
 export interface PropertyDetailModel {
+	/** Street address (the h1). */
 	title?: string;
+	/** City, state and zipcode, shown after the address. */
+	subtitle?: string;
 	tags?: DetailTags | null;
 	album?: SliderUiModel | null;
 	paragraph?: DetailParagraph | null;

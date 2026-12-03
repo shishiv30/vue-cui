@@ -1,28 +1,71 @@
 <template>
 	<section class="result">
-		<p v-if="!articles.length" class="result-empty">
-			No homes match this search.
-			<a v-if="showReset" href="" @click.prevent="resetFilters">Reset filters</a>
-		</p>
-		<ul v-else>
-			<li v-for="(article, index) in articles" :key="article.id || index" class="item">
-				<Article :model="{ fallbackImg: '/images/n_a.svg', ...article }" />
-			</li>
-		</ul>
+		<!-- One h1 per page: the open listing's title wins, so the heading steps down to text. -->
+		<div v-if="heading || viewHref || inDetail" class="result-title">
+			<component :is="asHeading ? 'h1' : 'h2'" v-if="heading" class="f4 text-bold">
+				{{ heading }}
+			</component>
+			<button
+				v-if="inDetail && markerCount"
+				class="btn small"
+				type="button"
+				@click="emit('toggleDetailMap')"
+			>
+				{{ detailMap ? 'List' : 'Map' }}
+			</button>
+			<a v-else-if="!inDetail && viewHref" class="btn small" :href="viewHref">
+				{{ view === 'map' ? 'List' : 'Map' }}
+			</a>
+		</div>
+		<div v-show="showList" class="result-list">
+			<p v-if="!articles.length" class="result-empty">
+				No homes match this search.
+				<a v-if="showReset" href="" @click.prevent="resetFilters">Reset filters</a>
+			</p>
+			<ul v-else>
+				<li v-for="(article, index) in articles" :key="article.id || index" class="item">
+					<Article :model="{ fallbackImg: '/images/n_a.svg', ...article }" />
+				</li>
+			</ul>
+		</div>
 	</section>
 </template>
 
 <script setup lang="ts">
-import { emit } from '../../js/core/event.js';
+import { emit as emitPhase } from '../../js/core/event.js';
 import Article from './Article.vue';
 import type { ArticleUiModel } from './articleModel';
 
-defineProps<{
-	articles: ArticleUiModel[];
-	showReset?: boolean;
+withDefaults(
+	defineProps<{
+		articles: ArticleUiModel[];
+		showReset?: boolean;
+		heading?: string;
+		asHeading?: boolean;
+		inDetail?: boolean;
+		detailMap?: boolean;
+		markerCount?: number;
+		viewHref?: string | null;
+		view?: 'grid' | 'detail' | 'map';
+		showList?: boolean;
+	}>(),
+	{
+		heading: '',
+		asHeading: true,
+		inDetail: false,
+		detailMap: false,
+		markerCount: 0,
+		viewHref: null,
+		view: 'grid',
+		showList: true,
+	},
+);
+
+const emit = defineEmits<{
+	toggleDetailMap: [];
 }>();
 
 function resetFilters() {
-	emit('reset.filter');
+	emitPhase('reset.filter');
 }
 </script>

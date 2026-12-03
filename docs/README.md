@@ -34,7 +34,7 @@ Vite builds the Vue app from `client/src/main.ts`. There are no static HTML page
 - `client/src/` Vue app
 - `client/src/pages/Document.vue` Vue document catalog
 - `client/src/pages/Home.vue` Vue home (`/`)
-- `client/src/pages/Property.vue` Vue listing search and detail
+- `client/src/pages/Property.vue` Vue listing search and detail. Layout: [property-page-layout.md](property-page-layout.md)
 - `client/src/pages/PropertyTrends.vue` Vue market trends (`/property/trends/:state/:place`)
 - `client/src/pages/PropertySitemap.vue` Vue property sitemap
 - `client/scss/` CSS framework

@@ -290,7 +290,7 @@ async function loadClassified(req: Request, classified: ClassifiedPage) {
 			}
 		} else if (classified.spa.id === 'map') {
 			const { state, geoSlug, coords } = classified.spa.params;
-			req.query.geoPath = `${state}/${geoSlug}/${coords}`;
+			req.query.geoPath = [state, geoSlug, coords].filter(Boolean).join('/');
 		}
 		if (req.query.id && !req.query.prId) {
 			req.query.prId = req.query.id;
