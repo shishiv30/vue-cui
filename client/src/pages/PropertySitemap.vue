@@ -1,13 +1,8 @@
 <template>
 	<div>
 		<Header :model="header" />
-		<nav v-if="breadcrumbLinks.length" class="breadcrumb" aria-label="breadcrumb">
-			<ul>
-				<li v-for="(link, index) in breadcrumbLinks" :key="index">
-					<span v-if="!link.href">{{ link.text }}</span>
-					<a v-else :href="link.href">{{ link.text }}</a>
-				</li>
-			</ul>
+		<nav class="nav" aria-label="navigation">
+			<Breadcrumb :geo="geo" prefix="property/sitemap" />
 		</nav>
 		<Sitemap :title="title" :groups="groups" />
 		<PageFooter v-if="footer" :model="footer" />
@@ -18,6 +13,7 @@
 import { computed, onMounted, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { usePropertyStore } from '../store';
+import Breadcrumb from '../components/Breadcrumb.vue';
 import Header from '../components/Header.vue';
 import PageFooter from './PageFooter.vue';
 import Sitemap from '../components/Sitemap.vue';
@@ -29,7 +25,7 @@ const title = computed(() => store.title);
 const header = headerMock;
 const footer = computed(() => store.footer);
 const groups = computed(() => store.groups);
-const breadcrumbLinks = computed(() => store.breadcrumb?.links ?? []);
+const geo = computed(() => store.geo);
 async function loadSitemap(path: string) {
 	const pagePath = path.replace(/\/+$/, '') || '/';
 	const apiPath = pagePath === '/property' ? '/property/sitemap' : pagePath;

@@ -28,7 +28,7 @@ export interface HeaderUiModel {
 export const headerMock: HeaderUiModel = {
 	name: 'Header',
 	sticky: 'true',
-	className: 'major active',
+	className: 'default',
 	search: {
 		inputId: 'headerInput',
 		placeholder: 'Search for ...',

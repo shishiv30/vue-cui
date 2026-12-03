@@ -1,11 +1,40 @@
 import { formatPrice, formatNumber } from '../client/js/core/format.js';
-import { getCityPath, getGeoDisplayText, getZipcodePath } from './geo.js';
+import { geoDistance, getCityPath, getGeoDisplayText, getZipcodePath } from './geo.js';
 import {
 	mapHistoryRowsToTimelineComp,
 	mapOpenHousesToComp,
 	mapSOADataToMetadata,
 	normalizeGroupedFeatures,
 } from './property.js';
+
+/** A pin farther than this (degrees, ~55 km) from the page's median pin is bad position data. */
+const PIN_OUTLIER_DEGREES = 0.5;
+
+function median(values: number[]) {
+	const sorted = [...values].sort((a, b) => a - b);
+	const mid = sorted.length >> 1;
+	return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+}
+
+/**
+ * Drops the `pin` (the card stays) of listings whose position is far from the rest of the page,
+ * so a wrong lat/lng never reaches the map. Needs 3+ pins to tell the odd one out.
+ */
+export function dropOutlierPins<T extends { pin: { lat: number; lng: number } | null }>(
+	cards: T[],
+) {
+	const pins = cards.map((card) => card.pin).filter((pin) => pin !== null);
+	if (pins.length < 3) {
+		return cards;
+	}
+	const center = {
+		lat: median(pins.map((pin) => pin.lat)),
+		lng: median(pins.map((pin) => pin.lng)),
+	};
+	return cards.map((card) =>
+		card.pin && geoDistance(card.pin, center) > PIN_OUTLIER_DEGREES ? { ...card, pin: null } : card,
+	);
+}
 
 /** Photos a card carries for its card slider; the detail page loads the full album. */
 const CARD_PHOTO_LIMIT = 10;
@@ -57,7 +86,7 @@ export function mapSOADataListToArticles(soaListings: any) {
  * `metadata` (photos, attributes, agent fields; ~2.5 KB a card) stays on the server.
  */
 export function mapSOADataListToCards(soaListings: any) {
-	return mapSOADataListToArticles(soaListings).map(({ metadata, ...card }) => {
+	const cards = mapSOADataListToArticles(soaListings).map(({ metadata, ...card }) => {
 		const geo = metadata?.geo;
 		const pin =
 			typeof geo?.lat === 'number' && typeof geo?.lng === 'number'
@@ -65,6 +94,7 @@ export function mapSOADataListToCards(soaListings: any) {
 				: null;
 		return { ...card, pin };
 	});
+	return dropOutlierPins(cards);
 }
 
 export function mapPropertyToAttrs(property: any, allAttrs = false) {
@@ -301,9 +331,15 @@ export function mapPropertyDetailToArticle(soaListing: any, historiesRaw: any = 
 		tags.push({ text: String(geo.zipcode), className: 'default' });
 	}
 
+	// Heading: street address (h1) over "City, ST 12345" (sup).
+	const locality = [geo?.city, [geo?.state, geo?.zipcode].filter(Boolean).join(' ')]
+		.filter(Boolean)
+		.join(', ');
+
 	return {
 		metadata,
-		title: card.title,
+		title: geo?.address ? String(geo.address) : card.title,
+		subtitle: geo?.address ? locality : '',
 		tags: mapTagsToComp(tags),
 		album: mapAlbumToComp(metadata.photos, card.title || ''),
 		paragraph: mapParagraphToComp(metadata.description),
@@ -331,7 +367,7 @@ export function buildDetailSeo(detail: any) {
 		/** @type {Record<string, unknown>} */ listingStatus.displayName != null
 			? String(/** @type {Record<string, unknown>} */ listingStatus.displayName)
 			: '';
-	const title = detail.title || '';
+	const title = [detail.title, detail.subtitle].filter(Boolean).join(', ');
 	const description = detail.paragraph?.text || '';
 	return {
 		title: `${title}${statusLabel ? ` | ${statusLabel}` : ''} - property`,

@@ -104,7 +104,14 @@ function onImgError() {
 	failedSrc.value = props.model.img ?? '';
 }
 
-const attrs = computed(() => props.model.attrs ?? []);
+const attrs = computed(() => {
+	const all = props.model.attrs ?? [];
+	if (!/\bhorizontal\b/.test(props.model.className ?? '')) {
+		return all;
+	}
+	const last = all.at(-1);
+	return last ? [last] : [];
+});
 const tags = computed(() => (props.model.tags ?? []).filter((tag) => tag.text));
 
 const href = computed(() => {

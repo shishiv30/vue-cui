@@ -1,111 +1,49 @@
 <template>
 	<div ref="pageEl" :class="pageClass">
 		<Header :model="header" />
-		<nav class="listing-nav" aria-label="Listing">
-			<div v-if="breadcrumbLinks.length" class="breadcrumb">
-				<ul>
-					<li v-for="(link, index) in breadcrumbLinks" :key="index">
-						<span v-if="!link.href">{{ link.text }}</span>
-						<a v-else :href="link.href">{{ link.text }}</a>
-					</li>
-				</ul>
-			</div>
-			<div v-if="filters.length" class="filter">
-				<Filter
-					v-model="filterValue"
-					:data="filters"
-					@change="onFilterChange"
-					@input="onFilterChange"
-				/>
-			</div>
-			<a v-if="viewHref" class="btn" :href="viewHref">
-				{{ view === 'map' ? 'List' : 'Map' }}
-			</a>
-		</nav>
+		<Nav v-model="filterValue" :geo="geo" :filters="filters" @change="onFilterChange" />
 		<MapView
-			v-if="view === 'map' && (mapModel.markers.length || boundary.length)"
+			v-if="showMap && (markers.length || boundary.length)"
 			:model="mapModel"
+			@marker-click="openMarkerDetail"
 		/>
 		<Detail
-			v-if="detail || detailPlaceholder || leaving"
+			v-if="hasDetail"
 			:model="detail"
 			:placeholder="detailPlaceholder"
 			:reveal="detailReveal"
 		>
-			<div v-if="detailMoreUrl" class="section more detail-more" :class="moreState.detail">
-				<div class="skeleton"></div>
-				<section v-if="more.detail?.schools" class="grid grid-xs-1">
-					<h2 class="f4 text-bold">Schools that serve this home</h2>
-					<List :model="more.detail.schools" />
-				</section>
-				<section v-if="more.detail?.places" class="grid grid-xs-1">
-					<h2 class="f4 text-bold">Nearby places</h2>
-					<div v-tab="0" class="flex wrap">
-						<button
-							v-for="(place, index) in more.detail.places"
-							:key="place.title"
-							type="button"
-							class="tab default"
-							:data-target="`place-${index}`"
-						>
-							{{ place.title }}
-						</button>
-					</div>
-					<List
-						v-for="(place, index) in more.detail.places"
-						:key="place.title"
-						:data-id="`place-${index}`"
-						:model="place.list"
-					/>
-				</section>
-				<Market v-if="more.detail?.market" :model="more.detail.market" />
-				<section v-if="more.detail?.forSale" class="grid grid-xs-1">
-					<h2 class="f4 text-bold">Nearby homes for sale</h2>
-					<ul class="flex scroll-x">
-						<li v-for="item in more.detail.forSale" :key="item.id">
-							<Article :model="item" />
-						</li>
-					</ul>
-				</section>
-				<section v-if="more.detail?.sold" class="grid grid-xs-1">
-					<h2 class="f4 text-bold">Recently sold nearby</h2>
-					<ul class="flex scroll-x">
-						<li v-for="item in more.detail.sold" :key="item.id">
-							<Article :model="item" />
-						</li>
-					</ul>
-				</section>
-				<p class="more-empty">No nearby information for this home yet.</p>
-				<p class="more-error">
-					Nearby information could not load.
-					<button type="button" class="btn" @click="loadDetailMore(detailMoreUrl)">
-						Try again
-					</button>
-				</p>
-			</div>
+			<a class="detail-close btn" :href="closeHref" aria-label="Close">
+				<i class="icon-close" aria-hidden="true"></i>
+			</a>
+			<DetailMore
+				v-if="detailMoreUrl"
+				:more="more.detail"
+				:state="moreState.detail"
+				@retry="loadDetailMore(detailMoreUrl)"
+			/>
 		</Detail>
-		<!-- One h1 per page: the open listing's title wins, so the heading steps down to text. -->
-		<component :is="detail ? 'p' : 'h1'" v-if="heading" class="result-title f4 text-bold">
-			{{ heading }}
-		</component>
-		<Sitemap v-if="showStates" title="Browse by state" :groups="groups" />
-		<Result v-else :articles="articles" :show-reset="filtersActive" />
-		<div v-if="market || nearby.length || moreUrl" class="geo-info fixed">
-			<Market v-if="market" :model="market" />
-			<LinkGroups :groups="nearby" />
-			<section v-if="moreUrl" class="section more schools" :class="moreState.search">
-				<h2 class="f4 text-bold">Top-rated public schools</h2>
-				<div class="skeleton"></div>
-				<List v-if="more.search?.schools" :model="more.search.schools" />
-				<p class="more-empty">No school ratings for this area yet.</p>
-				<p class="more-error">
-					Schools could not load.
-					<button type="button" class="btn" @click="moreUrl && store.loadMore(moreUrl)">
-						Try again
-					</button>
-				</p>
-			</section>
-		</div>
+		<Result
+			:articles="articles"
+			:show-reset="filtersActive"
+			:heading="heading"
+			:as-heading="!detail"
+			:in-detail="inDetail"
+			:detail-map="detailMap"
+			:marker-count="markers.length"
+			:view-href="viewHref"
+			:view="view"
+			:show-list="!detailMap"
+			@toggle-detail-map="detailMap = !detailMap"
+		/>
+		<Aside
+			:market="market"
+			:nearby="nearby"
+			:more-url="moreUrl"
+			:schools="more.search?.schools"
+			:state="moreState.search"
+			@retry="moreUrl && store.loadMore(moreUrl)"
+		/>
 		<PageFooter v-if="footer" :model="footer" />
 	</div>
 </template>
@@ -115,24 +53,25 @@ import { computed, nextTick, onMounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { usePropertyStore } from '../store';
 import Detail from '../components/Detail.vue';
-import Filter from '../components/Filter.vue';
 import Header from '../components/Header.vue';
+import Aside from './Aside.vue';
+import Nav from './Nav.vue';
 import PageFooter from './PageFooter.vue';
-import LinkGroups from './LinkGroups.vue';
-import List from '../components/List.vue';
-import Article from '../components/Article.vue';
-import tab from '../directives/tab';
-import Market from './Market.vue';
+import DetailMore from './DetailMore.vue';
+import { useViewTransition, VIEW_FLIP_MS, type PropertyView } from './useViewTransition';
 import MapView from '../components/Map.vue';
 import type { MapMarker, MapUiModel } from '../components/mapModel';
 import { shortMoney } from '../../../helpers/market';
 import Result from '../components/Result.vue';
-import Sitemap from '../components/Sitemap.vue';
 import type { ArticleUiModel } from '../components/articleModel';
 import type { PropertyDetailModel } from '../components/detailModel';
-import type { GroupDropdownField, GroupDropdownValue } from '../components/groupdropdownModel';
-import { getQueryStringByFilter } from '../../../helpers/filter.js';
 import {
+	groupDropdownValueFromFields,
+	type GroupDropdownValue,
+} from '../components/groupdropdownModel';
+import { getFilterByDropdown, getQueryByFilter } from '../../../helpers/filter.js';
+import {
+	geoPathFromPath,
 	listingIdFromPath,
 	matchPropertySpaRoute,
 } from '../../../helpers/routes/propertySpaRoutes.js';
@@ -146,14 +85,12 @@ const detailReveal = ref(false);
 const header = headerMock;
 const footer = computed(() => store.footer);
 const articles = computed(() => store.articles);
-const groups = computed(() => store.groups);
 const heading = computed(() => store.heading);
 const market = computed(() => store.market);
 const nearby = computed(() => store.nearby);
 const moreUrl = computed(() => store.moreUrl);
 const more = computed(() => store.more);
 const moreState = computed(() => store.moreState);
-const vTab = tab;
 const detailMoreUrl = computed(() => {
 	const id = listingIdFromPath(route.path);
 	return id ? `/api/property/detail/${encodeURIComponent(id)}/more` : null;
@@ -162,15 +99,8 @@ const detailMoreUrl = computed(() => {
 function loadDetailMore(url: string) {
 	void store.loadMore(url, 'detail');
 }
-const showStates = computed(
-	() => !articles.value.length && !detail.value && groups.value.length > 0,
-);
 const filters = computed(() => store.filters);
-const breadcrumbLinks = computed(() => store.breadcrumb?.links ?? []);
-
-type PropertyView = 'grid' | 'detail' | 'map';
-
-const viewFlipMs = 500;
+const geo = computed(() => store.geo);
 
 function viewFromRoute(path: string): PropertyView {
 	if (listingIdFromPath(path)) {
@@ -185,12 +115,39 @@ function viewFromRoute(path: string): PropertyView {
 const pageEl = ref<HTMLElement | null>(null);
 const view = ref<PropertyView>(viewFromRoute(route.path));
 
+const detailMap = ref(false);
+// Query part of the current URL ("?..." or ""), kept across view links.
+const query = computed(() => {
+	const at = route.fullPath.indexOf('?');
+	return at < 0 ? '' : route.fullPath.slice(at);
+});
+// Close the open listing: back to the search list of the same geo.
+// The last search view (list or map) the user was on, so closing a listing goes back to it.
+const lastSearchHref = ref('');
+watch(
+	() => route.fullPath,
+	(fullPath) => {
+		if (!listingIdFromPath(route.path)) {
+			lastSearchHref.value = fullPath;
+		}
+	},
+	{ immediate: true },
+);
+const closeHref = computed(() => {
+	const base = route.path.replace(/\/detail_[^/]+\/?$/, '') || '/property';
+	const last = lastSearchHref.value;
+	const sameGeo = last.startsWith(base) && /^($|[/?])/.test(last.slice(base.length));
+	return sameGeo ? last : base + query.value;
+});
+
 // Geo boundary: fetched only while the map is shown; the browser caches the response.
 const boundary = ref<string[]>([]);
+// Map shown: the search map view, or the map swapped in over the list beside a listing.
+const showMap = computed(() => view.value === 'map' || detailMap.value);
 // client only (after mount), like the other "more" data
 onMounted(() =>
 	watch(
-		() => (view.value === 'map' ? store.boundaryKey : null),
+		() => (showMap.value ? store.boundaryKey : null),
 		async (key) => {
 			if (!key) {
 				boundary.value = [];
@@ -200,7 +157,7 @@ onMounted(() =>
 				.then((res) => (res.ok ? res.json() : []))
 				.catch(() => []);
 			// ignore a late answer for a geo the user has already left
-			if (key === store.boundaryKey && view.value === 'map') {
+			if (key === store.boundaryKey && showMap.value) {
 				boundary.value = Array.isArray(rings) ? rings : [];
 			}
 		},
@@ -211,12 +168,8 @@ onMounted(() =>
 type ListingPin = { lat: number; lng: number; price: number };
 
 // Search map (DS-18): one pin per listing with a position; the pin card is the listing card.
-const mapModel = computed<MapUiModel>(() => ({
-	className: 'result-map',
-	fitMarkers: true,
-	gestureHandling: 'greedy',
-	boundaryEncoded: boundary.value,
-	markers: articles.value.flatMap((item): MapMarker[] => {
+const markers = computed(() =>
+	articles.value.flatMap((item): MapMarker[] => {
 		const { pin, ...article } = item as ArticleUiModel & { pin?: ListingPin | null };
 		if (!pin) {
 			return [];
@@ -232,261 +185,58 @@ const mapModel = computed<MapUiModel>(() => ({
 			},
 		];
 	}),
+);
+const mapModel = computed<MapUiModel>(() => ({
+	className: 'result-map',
+	fitMarkers: true,
+	gestureHandling: 'greedy',
+	boundaryEncoded: boundary.value,
+	markers: markers.value,
 }));
+
+// A listing pin or a card in the map panel opens the listing, like its card link.
+function openMarkerDetail(marker: MapMarker) {
+	const href = marker.article?.href;
+	if (href && href !== route.path) {
+		void router.push(href + query.value);
+	}
+}
 
 // Map ⇄ list on the same geo. The map URL is `/property/<state>/<slug>/@lat,lng` (center of the pins).
 const viewHref = computed(() => {
-	const query = route.fullPath.includes('?')
-		? route.fullPath.slice(route.fullPath.indexOf('?'))
-		: '';
 	if (view.value === 'map') {
-		return route.path.replace(/\/@[^/]+\/?$/, '') + query;
+		return route.path.replace(/\/@[^/]+\/?$/, '') + query.value;
 	}
 	if (view.value !== 'grid') {
 		return null;
 	}
-	const pins = mapModel.value.markers;
+	const pins = markers.value;
 	if (!pins.length) {
 		return null;
 	}
 	const center = (key: 'lat' | 'lng') =>
 		(pins.reduce((sum, pin) => sum + pin.position[key], 0) / pins.length).toFixed(4);
 	const href = `${route.path.replace(/\/+$/, '')}/@${center('lat')},${center('lng')}`;
-	return matchPropertySpaRoute(href)?.id === 'map' ? href + query : null;
+	return matchPropertySpaRoute(href)?.id === 'map' ? href + query.value : null;
 });
-const animating = ref(false);
-const leaving = ref(false);
+const { animating, leaving, applyView } = useViewTransition(pageEl, view);
+const hasDetail = computed(() => !!(detail.value || detailPlaceholder.value || leaving.value));
+const inDetail = computed(() => view.value === 'detail' || hasDetail.value);
+watch(inDetail, (open) => {
+	if (!open) {
+		detailMap.value = false;
+	}
+});
 
 const pageClass = computed(() => ({
 	'page-property': true,
-	[`view-${view.value}`]: true,
+	'result-list': !hasDetail.value,
+	'result-detail': hasDetail.value,
+	'view-map': showMap.value,
+	'view-grid': !showMap.value,
 	'view-animating': animating.value,
 	'detail-leaving': leaving.value,
 }));
-
-type ItemRect = {
-	item: HTMLElement;
-	top: number;
-	left: number;
-	width: number;
-	height: number;
-};
-
-let flipToken = 0;
-let flyToken = 0;
-let pendingFlip: { target: PropertyView; from: ItemRect[]; token: number } | null = null;
-
-function resultItems() {
-	const root = pageEl.value;
-	if (!root) {
-		return [];
-	}
-	return Array.from(root.querySelectorAll<HTMLElement>('section.result li.item'));
-}
-
-function measureItems(items: HTMLElement[]) {
-	return items
-		.map((item) => {
-			const rect = item.getBoundingClientRect();
-			return {
-				item,
-				top: rect.top,
-				left: rect.left,
-				width: rect.width,
-				height: rect.height,
-			};
-		})
-		.filter((entry) => entry.width > 0 && entry.height > 0);
-}
-
-function clearItemTransforms(items: HTMLElement[]) {
-	items.forEach((item) => {
-		item.style.transition = '';
-		item.style.transform = '';
-	});
-}
-
-function endFlip(token: number, items: HTMLElement[]) {
-	if (token !== flipToken) {
-		return;
-	}
-	flipToken += 1;
-	clearItemTransforms(items);
-	animating.value = false;
-}
-
-function beginFlip(target: PropertyView) {
-	flipToken += 1;
-	const token = flipToken;
-	const from = view.value === 'grid' || view.value === 'detail' ? measureItems(resultItems()) : [];
-	clearItemTransforms(from.map((entry) => entry.item));
-	if (!from.length) {
-		pendingFlip = null;
-		animating.value = false;
-		return;
-	}
-	animating.value = true;
-	pendingFlip = { target, from, token };
-}
-
-function playFlip(target: PropertyView) {
-	const pending = pendingFlip;
-	pendingFlip = null;
-	if (!pending || pending.target !== target || pending.token !== flipToken) {
-		return;
-	}
-	const { from, token } = pending;
-	const moves: HTMLElement[] = [];
-	from.forEach((prev) => {
-		const next = prev.item.getBoundingClientRect();
-		const dx = prev.left - next.left;
-		const dy = prev.top - next.top;
-		if (dx === 0 && dy === 0) {
-			return;
-		}
-		prev.item.style.transition = 'none';
-		prev.item.style.transform = `translate(${dx}px, ${dy}px)`;
-		moves.push(prev.item);
-	});
-	if (!moves.length) {
-		endFlip(
-			token,
-			from.map((entry) => entry.item),
-		);
-		return;
-	}
-	requestAnimationFrame(() => {
-		if (token !== flipToken) {
-			return;
-		}
-		moves.forEach((item) => {
-			item.style.transition = '';
-			item.style.transform = '';
-		});
-		let remaining = moves.length;
-		let settled = false;
-		const finish = () => {
-			if (settled) {
-				return;
-			}
-			settled = true;
-			moves.forEach((item) => {
-				item.removeEventListener('transitionend', onEnd);
-			});
-			endFlip(
-				token,
-				from.map((entry) => entry.item),
-			);
-		};
-		const onEnd = (event: TransitionEvent) => {
-			if (event.propertyName !== 'transform') {
-				return;
-			}
-			remaining -= 1;
-			if (remaining <= 0) {
-				finish();
-			}
-		};
-		moves.forEach((item) => {
-			item.addEventListener('transitionend', onEnd);
-		});
-		setTimeout(finish, viewFlipMs + 80);
-	});
-}
-
-function detailBody() {
-	return pageEl.value?.querySelector<HTMLElement>('.detail-body') ?? null;
-}
-
-function pinDetailBody(transform: string) {
-	const body = detailBody();
-	if (!body) {
-		return;
-	}
-	body.style.transition = 'none';
-	body.style.transform = transform;
-}
-
-function releaseDetailBody() {
-	const body = detailBody();
-	if (!body) {
-		return;
-	}
-	body.style.transition = '';
-	body.style.transform = '';
-}
-
-function beginFly(target: 'detail' | 'grid') {
-	flyToken += 1;
-	const from = view.value;
-	if ((from !== 'grid' && from !== 'detail') || !detailBody()) {
-		leaving.value = false;
-		return;
-	}
-	if (target === 'grid' && from === 'detail') {
-		leaving.value = true;
-		pinDetailBody('translateX(0)');
-		return;
-	}
-	if (target === 'detail' && from === 'grid') {
-		leaving.value = false;
-		pinDetailBody('translateX(100%)');
-	}
-}
-
-function playFly(target: 'detail' | 'grid') {
-	const token = flyToken;
-	const body = detailBody();
-	if (!body || !body.style.transform) {
-		return;
-	}
-	requestAnimationFrame(() => {
-		if (token !== flyToken) {
-			return;
-		}
-		releaseDetailBody();
-		if (target !== 'grid') {
-			return;
-		}
-		let settled = false;
-		const finish = () => {
-			if (settled || token !== flyToken) {
-				return;
-			}
-			settled = true;
-			body.removeEventListener('transitionend', onEnd);
-			leaving.value = false;
-		};
-		const onEnd = (event: TransitionEvent) => {
-			if (event.propertyName !== 'transform') {
-				return;
-			}
-			finish();
-		};
-		body.addEventListener('transitionend', onEnd);
-		setTimeout(finish, viewFlipMs + 80);
-	});
-}
-
-async function applyView(next: PropertyView) {
-	const prev = view.value;
-	if (prev === next) {
-		return;
-	}
-	const pair = (prev === 'grid' && next === 'detail') || (prev === 'detail' && next === 'grid');
-	if (pair && (next === 'grid' || next === 'detail')) {
-		beginFlip(next);
-		beginFly(next);
-		view.value = next;
-		await nextTick();
-		playFlip(next);
-		playFly(next);
-		return;
-	}
-	leaving.value = false;
-	animating.value = false;
-	view.value = next;
-}
 
 let detailRequest = 0;
 
@@ -497,8 +247,11 @@ function wait(ms: number) {
 }
 
 function detailFromArticle(article: ArticleUiModel): PropertyDetailModel {
+	// Card title is "street, city, ST zip"; split it like the full detail until that arrives.
+	const comma = article.title.indexOf(', ');
 	return {
-		title: article.title,
+		title: comma > 0 ? article.title.slice(0, comma) : article.title,
+		subtitle: comma > 0 ? article.title.slice(comma + 2) : '',
 		tags: article.tags?.length ? { items: article.tags } : null,
 		album: article.img
 			? {
@@ -545,8 +298,7 @@ async function loadDetail(prId: string, animate: boolean) {
 	}
 	let article = store.articles.find((item) => item.id === prId);
 	if (!article) {
-		const geo = route.path.replace(/^\/property\//, '').replace(/\/detail_[^/]+\/?$/, '');
-		await store.loadPage(`/api/property/search/${geo}`);
+		await store.loadPage(`/api/property/search/${geoPathFromPath(route.path)}`);
 		article = store.articles.find((item) => item.id === prId);
 	}
 	if (requestId !== detailRequest || !article) {
@@ -590,7 +342,7 @@ watch(
 					if (view.value !== 'detail') {
 						store.detail = null;
 					}
-				}, viewFlipMs);
+				}, VIEW_FLIP_MS);
 			});
 			return;
 		}
@@ -608,103 +360,25 @@ onMounted(() => {
 	void loadDetail(id, false);
 });
 
-function modelFromFields(fields: GroupDropdownField[]): GroupDropdownValue {
-	const value: GroupDropdownValue = {};
-	fields.forEach((field) => {
-		if (field.type === 'range') {
-			value[field.id] = ['', ''];
-			return;
-		}
-		if (field.type === 'single') {
-			value[field.id] = field.options.find((option) => option.checked)?.value ?? '';
-			return;
-		}
-		value[field.id] = field.options
-			.filter((option) => option.checked)
-			.map((option) => option.value);
-	});
-	return value;
-}
-
-const filterValue = ref<GroupDropdownValue>(modelFromFields(store.filters));
-const filtersActive = computed(() => Object.keys(filterFromDropdown(filterValue.value)).length > 0);
+const filterValue = ref<GroupDropdownValue>(groupDropdownValueFromFields(store.filters));
+const activeFilter = computed(() => getFilterByDropdown(filterValue.value));
+const filtersActive = computed(() => Object.keys(activeFilter.value).length > 0);
 
 watch(filters, (fields) => {
-	filterValue.value = modelFromFields(fields);
+	filterValue.value = groupDropdownValueFromFields(fields);
 });
-
-function numberOrEmpty(value: string | undefined) {
-	if (value == null || value === '') {
-		return undefined;
-	}
-	const number = Number(value);
-	return Number.isFinite(number) ? number : undefined;
-}
-
-function pair(value: GroupDropdownValue[string]) {
-	return Array.isArray(value) ? value : ['', ''];
-}
-
-function filterFromDropdown(value: GroupDropdownValue) {
-	const filter: Record<string, unknown> = {};
-	const ranges: { id: string; min: string; max: string }[] = [
-		{ id: 'price', min: 'minPrice', max: 'maxPrice' },
-		{ id: 'bed', min: 'minBed', max: 'maxBed' },
-		{ id: 'bath', min: 'minBath', max: 'maxBath' },
-	];
-	ranges.forEach((field) => {
-		const [minText, maxText] = pair(value[field.id]);
-		const min = numberOrEmpty(minText);
-		const max = numberOrEmpty(maxText);
-		if (min !== undefined) {
-			filter[field.min] = min;
-		}
-		if (max !== undefined) {
-			filter[field.max] = max;
-		}
-	});
-	const types = value.propertyType;
-	if (Array.isArray(types) && types.length) {
-		filter.propertyTypes = types.map((item) => item.toUpperCase());
-	}
-	const status = value.propertyStatus;
-	if (status === 'sold') {
-		filter.searchPropertyStatus = 'INACTIVE';
-	} else if (status === 'rental') {
-		filter.searchPropertyStatus = 'FOR_RENT';
-	}
-	const tags = Array.isArray(value.tags) ? value.tags : [];
-	if (tags.includes('photo')) {
-		filter.hasPhoto = true;
-	}
-	if (status !== 'sold' && status !== 'rental') {
-		if (tags.includes('construction')) {
-			filter.isNewConstruction = true;
-		}
-		if (tags.includes('openhouse')) {
-			filter.isOpenHousesOnly = true;
-		}
-	}
-	return filter;
-}
 
 let filterTimer = 0;
 
 function onFilterChange() {
 	window.clearTimeout(filterTimer);
 	filterTimer = window.setTimeout(() => {
-		const current = new URLSearchParams(window.location.search);
-		const next = new URLSearchParams(getQueryStringByFilter(filterFromDropdown(filterValue.value)));
+		const query: Record<string, string | string[]> = getQueryByFilter(activeFilter.value);
 		['size', 'sort', 'order'].forEach((key) => {
-			const kept = current.get(key);
-			if (kept) {
-				next.set(key, kept);
+			const kept = route.query[key];
+			if (typeof kept === 'string' && kept) {
+				query[key] = kept;
 			}
-		});
-		const query: Record<string, string | string[]> = {};
-		new Set(next.keys()).forEach((key) => {
-			const all = next.getAll(key);
-			query[key] = all.length > 1 ? all : all[0];
 		});
 		router.replace({ path: route.path, query });
 	}, 200);
@@ -716,13 +390,8 @@ async function loadSearch() {
 	if (!isIpSearch && matchPropertySpaRoute(route.path)?.id !== 'geo') {
 		return;
 	}
-	const geo = isIpSearch
-		? ''
-		: route.path.replace(/^\/property\//, '').replace(/\/detail_[^/]+\/?$/, '');
-	const search = route.fullPath.includes('?')
-		? route.fullPath.slice(route.fullPath.indexOf('?'))
-		: '';
-	await store.loadPage(`/api/property/search${geo ? `/${geo}` : ''}${search}`);
+	const geo = isIpSearch ? '' : geoPathFromPath(route.path);
+	await store.loadPage(`/api/property/search${geo ? `/${geo}` : ''}${query.value}`);
 }
 
 watch(

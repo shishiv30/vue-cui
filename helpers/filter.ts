@@ -156,6 +156,30 @@ export function getFilterByQuery(query: Record<string, any> = {}) {
 }
 
 /**
+ * Filter dropdown value (`{ price: [min, max], propertyType: [], propertyStatus, tags: [] }`)
+ * to a search filter, through the same rules as the URL query.
+ */
+export function getFilterByDropdown(value: Record<string, string | string[]> = {}) {
+	const query: Record<string, unknown> = {
+		propertyType: value.propertyType,
+		propertyStatus: value.propertyStatus,
+	};
+	for (const field of RANGE_FIELDS) {
+		const range = value[field.key];
+		if (Array.isArray(range)) {
+			query[field.key] = formatRange(range[0], range[1]);
+		}
+	}
+	const tags = Array.isArray(value.tags) ? value.tags : [];
+	for (const field of FLAG_FIELDS) {
+		if (tags.includes(field.key)) {
+			query[field.key] = 'true';
+		}
+	}
+	return getFilterByQuery(query);
+}
+
+/**
  * @param {Record<string, unknown>} [filter]
  * @returns {Record<string, string | string[]>}
  */

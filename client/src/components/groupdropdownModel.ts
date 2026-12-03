@@ -77,6 +77,20 @@ function typeLabel(value: string) {
 }
 
 /** Listing filter from an empty `filterFields()` (server/page/filter.ts). */
+/** Dropdown value from the fields' checked options (ranges start empty). */
+export function groupDropdownValueFromFields(fields: GroupDropdownField[]): GroupDropdownValue {
+	const value: GroupDropdownValue = {};
+	fields.forEach((field) => {
+		if (field.type === 'range') {
+			value[field.id] = ['', ''];
+			return;
+		}
+		const checked = field.options.filter((option) => option.checked).map((option) => option.value);
+		value[field.id] = field.type === 'single' ? (checked[0] ?? '') : checked;
+	});
+	return value;
+}
+
 export const groupdropdownMock: GroupDropdownField[] = [
 	{
 		id: 'price',

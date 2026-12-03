@@ -356,7 +356,10 @@ const PIN_OUT_MS = 200;
 const PIN_MERGE_MS = 320;
 const GROUP_COUNT_MAX = 99;
 const FIT_DEBOUNCE_MS = 120;
+/** Regroup pins only once the zoom has settled this long (one merge / split animation, not one per step). */
+const REGROUP_DEBOUNCE_MS = 1000;
 let glideTimer = 0;
+let regroupTimer = 0;
 let fitTimer = 0;
 let fitKey = '';
 
@@ -807,17 +810,17 @@ function scheduleFit(delay = FIT_DEBOUNCE_MS) {
 	fitTimer = window.setTimeout(() => fitBounds(), delay);
 }
 
-/** Zoom and pan so every marker is visible. */
+/** Zoom and pan to the geo boundary when there is one, else to every marker. */
 function fitBounds(padding = props.model.fitPadding ?? 48) {
 	const m = map.value;
 	if (!m || (!pins.size && !ringBounds.value.length)) {
 		return;
 	}
 	const bounds = new google.maps.LatLngBounds();
-	for (const { data } of pins.values()) {
-		bounds.extend(data.position);
-	}
-	for (const point of ringBounds.value) {
+	const points = ringBounds.value.length
+		? ringBounds.value
+		: [...pins.values()].map(({ data }) => data.position);
+	for (const point of points) {
 		bounds.extend(point);
 	}
 	// One pin, or several on the same spot: fitBounds would zoom all the way in.
@@ -827,10 +830,12 @@ function fitBounds(padding = props.model.fitPadding ?? 48) {
 		return;
 	}
 	m.fitBounds(bounds, padding);
-	const cap = props.model.fitMaxZoom ?? 16;
+	const max = props.model.fitMaxZoom ?? 16;
+	const min = props.model.fitMinZoom ?? 4;
 	google.maps.event.addListenerOnce(m, 'idle', () => {
-		if ((m.getZoom() ?? 0) > cap) {
-			m.setZoom(cap);
+		const zoom = m.getZoom() ?? min;
+		if (zoom > max || zoom < min) {
+			m.setZoom(Math.min(max, Math.max(min, zoom)));
 		}
 	});
 }
@@ -912,7 +917,8 @@ onMounted(async () => {
 		};
 		overlay.draw = () => {
 			if (Math.floor(map.value?.getZoom() ?? 0) !== lastZoom) {
-				renderItems(true);
+				window.clearTimeout(regroupTimer);
+				regroupTimer = window.setTimeout(() => renderItems(true), REGROUP_DEBOUNCE_MS);
 			}
 			positionPins();
 			placePanel();
@@ -961,7 +967,13 @@ watch(
 		props.model.boundaryEncoded?.join('\n') ?? '',
 		...(props.model.boundary ?? []).map((ring) => [...ring]),
 	],
-	syncBoundary,
+	() => {
+		syncBoundary();
+		// The boundary wins over the pins for the fit, and it often arrives after them.
+		if (props.model.fitMarkers) {
+			scheduleFit();
+		}
+	},
 );
 watch(
 	() => props.model.selectedId,
@@ -1034,6 +1046,7 @@ onBeforeUnmount(() => {
 	pins.clear();
 	window.clearTimeout(fitTimer);
 	window.clearTimeout(glideTimer);
+	window.clearTimeout(regroupTimer);
 	document.removeEventListener('keydown', onKeydown);
 	themeMedia?.removeEventListener('change', applyMapStyles);
 	themeMedia = null;

@@ -57,7 +57,7 @@ Handler: `BaseController(req, res, 'property')` → [`server/controllers/propert
 | `/property/trends/:state/:place`        | Market trends (config `trends`): tiles, 6-month bars, nearby cities | `place` = city, zip, or `city/neighborhood`; matched before map and geo; unknown geo or no data → 200, sections hidden |
 | `/property/:geoPath/detail_:propertyId` | Listing on the search page                                          | Same geo path as search, with `/detail_<propertyId>`                                                                   |
 | `/property/:state/:city/:id_school`     | Homes inside that school boundary                                   | School id is the `baseInfo` id (NCES id works). Search is `POST /listings/schools/v2`                                  |
-| `/property/:state/:geoSlug/@lat,lng`    | Map view: pins + listings (`view-map`)                              | Server uses geo catch-all; Map / List button in the listing nav (state, city, zip)                                     |
+| `/property/:state[/:geoSlug]/@lat,lng`  | Map view: pins + listings (`view-map`)                              | Server uses geo catch-all; Map / List button beside the result title (state, city, zip)                                |
 | `/property/search`                      | IP-based listing search                                             | `req.ip` / `?ip=`; no geo path                                                                                         |
 | `/property/:geoPath(*)`                 | Geo grid (catch-all)                                                | Canonical redirect when path normalizes                                                                                |
 

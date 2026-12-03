@@ -284,3 +284,15 @@
 		align-items: end;
 	}
 }
+
+.sitemap-links {
+	display: flex;
+	flex-wrap: wrap;
+	@include gap-size();
+	gap: var(--panel-gap-y) var(--panel-gap-x);
+
+	> li {
+		width: fit-content;
+		max-width: 165px;
+	}
+}
