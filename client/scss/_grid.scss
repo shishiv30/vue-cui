@@ -286,13 +286,7 @@
 }
 
 .sitemap-links {
-	display: flex;
-	flex-wrap: wrap;
-	@include gap-size();
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
 	gap: var(--panel-gap-y) var(--panel-gap-x);
-
-	> li {
-		width: fit-content;
-		max-width: 165px;
-	}
 }

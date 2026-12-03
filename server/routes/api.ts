@@ -2,7 +2,13 @@
 import express from 'express';
 const router = express.Router();
 import BaseController from '../controllers/index.js';
-import propertyConfig, { getDetailMore, getSearchMore } from '../controllers/property.js';
+import propertyConfig from '../controllers/property.js';
+import {
+	getHomesSection,
+	getMarketSection,
+	getPlacesSection,
+	getSchoolsSection,
+} from '../controllers/geoSections.js';
 import { getStatesForSitemap } from '../../helpers/geo.js';
 import {
 	loadHomePageState,
@@ -11,13 +17,6 @@ import {
 } from '../utils/propertyPageState.js';
 import { logStep } from '../controllers/realestate.js';
 import { getGeoBoundary } from './api.soa.boundary.js';
-
-/** "More" JSON: cached 5 min only when a section has data; all null may be an upstream failure. */
-function sendMore(res, more) {
-	const filled = Object.values(more).some(Boolean);
-	res.set('Cache-Control', filled ? 'public, max-age=300' : 'no-store');
-	res.json(more);
-}
 
 /**
  * @swagger
@@ -122,24 +121,6 @@ router.get('/geo', async (req, res) => {
 	let controller = new BaseController(req, res, 'geo');
 	let result = await controller.get();
 	controller.toData(result);
-});
-
-/**
- * Below-fold data for one listing, loaded after the detail opens (DS-16):
- * `{ schools, places, market, forSale, sold }`. Unknown listing → 404.
- */
-router.get('/property/detail/:prId/more', async (req, res) => {
-	try {
-		const more = await getDetailMore(req.params.prId);
-		if (!more) {
-			res.status(404).json({ error: 'Listing not found' });
-			return;
-		}
-		sendMore(res, more);
-	} catch (error) {
-		logStep('detailMore.error', { propertyId: req.params.prId, error: String(error) });
-		res.status(500).json({ error: 'Internal server error' });
-	}
 });
 
 /**
@@ -376,14 +357,29 @@ router.get(/^\/property\/trends\/.+$/, async (req, res) => {
 });
 
 /**
- * Below-fold data for a geo search page, loaded after mount (DS-15): `{ schools }`.
- * Must stay before `/property/search/:path(*)`, which would match `.../more` too.
+ * Below-fold geo sections, one call each, loaded when the section scrolls into view
+ * (docs/api/geo-sections.md). Query: `path` (geo path) or `lat` + `lng`; homes also take
+ * `exclude` (a listing id to leave out). Empty → `null`.
  */
-router.get(/^\/property\/search\/(.+)\/more$/, async (req, res) => {
+const GEO_SECTIONS = {
+	schools: getSchoolsSection,
+	places: getPlacesSection,
+	market: getMarketSection,
+	forSale: (query) => getHomesSection(query, 'sale'),
+	sold: (query) => getHomesSection(query, 'sold'),
+};
+
+router.get('/geo-section/:section', async (req, res) => {
+	if (!Object.hasOwn(GEO_SECTIONS, req.params.section)) {
+		res.status(404).json({ error: 'Unknown section' });
+		return;
+	}
 	try {
-		sendMore(res, await getSearchMore(req.params[0]));
+		const data = await GEO_SECTIONS[req.params.section](req.query);
+		res.set('Cache-Control', data ? 'public, max-age=300' : 'no-store');
+		res.json(data);
 	} catch (error) {
-		logStep('searchMore.error', { geoPath: req.params[0], error: String(error) });
+		logStep('geoSection.error', { section: req.params.section, error: String(error) });
 		res.status(500).json({ error: 'Internal server error' });
 	}
 });

@@ -55,7 +55,7 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 	// ---------- Case 1: one column ----------
 	@media #{$case-1} {
 		&.result-detail {
-			grid-template-areas: 'header' 'nav' 'detail' 'result' 'aside' 'footer';
+			grid-template-areas: 'header' 'nav' 'detail' 'result' 'footer';
 
 			.result-map,
 			.nav .filter {
@@ -95,23 +95,12 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 			align-self: start;
 		}
 
-		.detail {
-			position: sticky;
-			top: var(--sticky-top);
-			align-self: start;
-			max-height: calc(100dvh - var(--sticky-top));
-			overflow-y: auto;
-			overflow-x: hidden;
-			@include hidden-scrollbar();
-		}
-
 		&.result-detail.view-map {
 			grid-template-areas:
 				'header header'
 				'nav nav'
 				'map detail'
 				'map result'
-				'map aside'
 				'map footer';
 		}
 
@@ -120,7 +109,6 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 				'header header'
 				'nav nav'
 				'result detail'
-				'result aside'
 				'result footer';
 
 			.result-map,
@@ -231,8 +219,6 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 		}
 
 		> .filter {
-			margin-left: auto;
-			margin-right: var(--g2);
 			justify-content: flex-end;
 			overflow: visible;
 		}
@@ -261,8 +247,6 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 	}
 
 	.detail-body {
-		padding-top: var(--g2);
-		padding-bottom: var(--g2);
 		transition: transform 0.5s ease-in-out;
 	}
 
@@ -273,53 +257,6 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 
 	&.result-detail:not(.detail-leaving) .detail-body {
 		transform: translateX(0);
-	}
-
-	.detail-body.placeholder {
-		h1.property-title:empty,
-		.property-detail-tags:empty,
-		.property-slider:empty,
-		.property-detail-block:empty {
-			display: block;
-			@include skeleton();
-		}
-
-		h1.property-title:empty {
-			height: var(--property-title-height);
-			width: 62%;
-		}
-
-		.property-detail-tags:empty {
-			height: var(--property-detail-tags-height);
-			width: 40%;
-			border-radius: var(--g1);
-		}
-
-		.property-slider:empty {
-			width: 100%;
-			aspect-ratio: 16 / 9;
-			height: auto;
-		}
-
-		.property-detail-description:empty {
-			--line: var(--property-detail-description-line-height);
-			--gap: var(--property-detail-description-gap);
-			display: block;
-			width: 100%;
-			height: calc(10 * var(--line) + 9 * var(--gap));
-			@include skeleton();
-			border-radius: 0;
-			mask-image: repeating-linear-gradient(
-				to bottom,
-				#000 0 var(--line),
-				transparent var(--line) calc(var(--line) + var(--gap))
-			);
-		}
-
-		.property-detail-block:empty {
-			height: var(--property-detail-block-height);
-			width: 100%;
-		}
 	}
 
 	// Listing heading: street address, then "City, ST 12345".
@@ -337,33 +274,12 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 		}
 	}
 
-	.detail-body .detail-reveal {
-		animation: detail-reveal-in 0.25s ease-out;
-	}
-
-	@keyframes detail-reveal-in {
-		from {
-			opacity: 0;
-			transform: translateX(1.25rem);
-		}
-
-		to {
-			opacity: 1;
-			transform: none;
-		}
-	}
-
-	.result-list {
-		margin-top: var(--g2);
-	}
-
 	// Search heading (h1; plain text while a listing is open, whose title is the h1).
 	// Search heading + Map / List switch (right).
 	.result-title {
 		display: flex;
 		align-items: center;
 		gap: var(--g2);
-		padding: var(--g2) var(--g3) 0;
 
 		> h1,
 		> p {
@@ -375,73 +291,6 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 		> .btn {
 			flex: none;
 			margin-left: auto;
-		}
-	}
-
-	/*
-	Section filled after mount (one "more" call per page). Height is reserved in every state,
-	so nothing below moves: set --section-min-height per section, at least the loaded height.
-	States: .loading (.skeleton shown) → .loaded (fade in) | .empty (.more-empty) | .error (.more-error).
-	*/
-	.section.more {
-		display: flex;
-		flex-direction: column;
-		gap: var(--g2);
-		min-height: var(--section-min-height, 0);
-
-		// Fills what the heading leaves, so loading and loaded keep the same height.
-		> .skeleton {
-			flex: 1 1 auto;
-			min-height: var(--comp-size-3);
-		}
-
-		> .more-empty,
-		> .more-error {
-			display: none;
-		}
-
-		&:not(.loading) > .skeleton {
-			display: none;
-		}
-
-		&.loaded > * {
-			animation: more-in var(--animation-time) ease-out;
-		}
-
-		&.empty > .more-empty,
-		&.error > .more-error {
-			display: block;
-		}
-
-		@media (prefers-reduced-motion: reduce) {
-			&.loaded > * {
-				animation: none;
-			}
-		}
-	}
-
-	// Heading + 5 list rows (normal size, sub + title + desc).
-	.section.more.schools {
-		--section-min-height: 28rem;
-	}
-
-	// Detail panel: schools + places + market + two home rows (sits low in the panel's scroll).
-	.section.more.detail-more {
-		--section-min-height: 40rem;
-
-		.flex.scroll-x article {
-			--article-width: var(--item-width);
-			width: var(--article-width);
-		}
-	}
-
-	@keyframes more-in {
-		from {
-			opacity: 0;
-		}
-
-		to {
-			opacity: 1;
 		}
 	}
 
@@ -461,11 +310,6 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 	// Case 1 detail: listings scroll sideways under the detail.
 	&.result-detail {
 		@media #{$case-1} {
-			.detail {
-				margin-left: var(--g2);
-				margin-right: var(--g2);
-			}
-
 			.result-list > ul {
 				@include scroll-x();
 
@@ -476,8 +320,12 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 		}
 
 		@media #{$case-2} {
-			.detail {
-				margin-right: var(--g2);
+			&.view-grid .result {
+				position: sticky;
+				top: var(--sticky-top);
+				align-self: start;
+				height: calc(100dvh - var(--sticky-top));
+				overflow-y: auto;
 			}
 		}
 	}
@@ -485,23 +333,8 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 	.result-map {
 		--map-height: calc(100dvh - var(--sticky-top));
 	}
-
-	&.result-detail.view-map .result-map {
-		margin-top: var(--g2);
-		margin-right: var(--g2);
-	}
 }
-.property-title {
-	--property-title-height: 30px;
-}
-
-.property-detail-tags {
-	--property-detail-tags-height: 25.5px;
-}
-
 .property-detail-description {
-	--property-detail-description-line-height: 14px;
-	--property-detail-description-gap: 6px;
 	line-height: 1.5;
 }
 
@@ -512,10 +345,6 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 	width: 100%;
 	aspect-ratio: 16 / 9;
 	height: auto;
-}
-
-.property-detail-block {
-	--property-detail-block-height: 400px;
 }
 
 .filter {
@@ -531,6 +360,12 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 	@include hidden-scrollbar();
 }
 
+.result-pagination {
+	display: flex;
+	justify-content: center;
+	padding: var(--g3) 0 var(--g2);
+}
+
 .result-list {
 	> ul {
 		display: grid;
@@ -539,7 +374,6 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 		z-index: 2;
 		@include hidden-scrollbar();
 		gap: var(--g3);
-		padding: 0 var(--g3);
 	}
 }
 
@@ -576,6 +410,156 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 				transparent 0
 			);
 			border-radius: var(--radius-1, 4px);
+		}
+	}
+}
+
+// Geo sections (`.geo-section`: GeoSection.vue shell of GeoSchools, GeoPlaces, GeoMarket, GeoHomes) and Faq: lazy below the fold, in
+// the detail and the aside. No placeholder (the final height is unknown): the section is empty
+// while loading. On its turn in the `sectionReveal.ts` queue it gets `.reveal`: CSS only, in two
+// phases of one animation: on screen (`.grow`) the section grows from 0 to its content height, then
+// the content flies in from the right. The section's own animation ends the turn
+// (`animationend.self`), after both phases.
+:root {
+	--section-reveal-time: calc(var(--animation-time) * 12);
+}
+
+.geo-section,
+.faq {
+
+	&.reveal {
+		overflow-x: clip;
+		animation: section-fade var(--section-reveal-time) ease-out both;
+
+		> * {
+			animation: geo-fly-in var(--section-reveal-time) ease-out both;
+		}
+	}
+}
+
+.faq {
+	row-gap: 0;
+	.faq-item {
+		margin: 0;
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.faq-question {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--g2);
+		width: 100%;
+		padding: var(--g2) 0;
+		text-align: left;
+
+		i {
+			flex: none;
+			transition: transform var(--animation-time) ease;
+		}
+	}
+
+	// Closed: 0fr row, no space, hidden from screen readers and focus. Open: 1fr row, answer
+	// padding fades in.
+	.faq-answer {
+		display: grid;
+		grid-template-rows: 0fr;
+		margin: 0;
+		opacity: 0;
+		visibility: hidden;
+		transition:
+			grid-template-rows var(--animation-time) ease,
+			opacity var(--animation-time) ease,
+			visibility var(--animation-time);
+
+		> div {
+			overflow: hidden;
+			min-height: 0;
+			transition: padding var(--animation-time) ease;
+		}
+	}
+
+	.faq-item.shown {
+		.faq-question i {
+			transform: rotate(-90deg);
+		}
+
+		.faq-answer {
+			grid-template-rows: 1fr;
+			opacity: 1;
+			visibility: visible;
+
+			> div {
+				padding-bottom: var(--g2);
+			}
+		}
+	}
+}
+
+// `.grow` (on screen at its turn): height 0 → auto first. Needs `interpolate-size`; without it,
+// or off screen (no `.grow`), the section takes its height at once and keeps the fly-in only.
+@supports (interpolate-size: allow-keywords) {
+	.geo-section,
+	.faq {
+		&.reveal.grow {
+			interpolate-size: allow-keywords;
+			overflow: clip;
+			animation-name: section-grow;
+		}
+	}
+}
+
+// Phase 1 (first half): grow to the content height, then hold.
+@keyframes section-grow {
+	from {
+		height: 0;
+	}
+
+	50%,
+	to {
+		height: auto;
+	}
+}
+
+// Fallback turn marker (no height change).
+@keyframes section-fade {
+	from {
+		opacity: 0.99;
+	}
+
+	to {
+		opacity: 1;
+	}
+}
+
+// Phase 2 (second half): wait hidden off to the right, then fly in.
+@keyframes geo-fly-in {
+	from,
+	50% {
+		opacity: 0;
+		transform: translateX(100%);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.geo-section,
+	.faq {
+		&,
+		> * {
+			animation: none !important;
+		}
+	}
+
+	.faq {
+		.faq-question i,
+		.faq-answer,
+		.faq-answer > div {
+			transition: none;
 		}
 	}
 }

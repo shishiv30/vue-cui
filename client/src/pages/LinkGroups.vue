@@ -1,5 +1,5 @@
 <template>
-	<section v-for="group in groups" :key="group.title" class="section grid grid-xs-1">
+	<section v-for="group in groups" :key="group.title" class="grid grid-xs-1">
 		<h2 class="f4 text-bold">{{ group.title }}</h2>
 		<ul class="grid grid-xs-2 grid-sm-3 grid-md-4">
 			<li v-for="link in group.links" :key="link.href">

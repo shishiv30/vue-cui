@@ -316,7 +316,8 @@
 			top: var(--g3);
 			left: var(--g1);
 			z-index: 3;
-			> *:nth-child(n + 3) {
+			// the card shows only the most important tag
+			> *:nth-child(n + 2) {
 				display: none;
 			}
 		}

@@ -41,9 +41,9 @@
 			<figcaption>{{ model.imgTag }}</figcaption>
 		</figure>
 		<div v-if="tags.length" class="tags">
-			<span v-for="(tag, index) in tags" :key="index" class="attr" :class="tag.className">{{
-				tag.text
-			}}</span>
+			<span v-for="(tag, index) in tags" :key="index" class="attr" :class="tag.className"
+				><i v-if="tag.icon" :class="tag.icon"></i>{{ tag.text }}</span
+			>
 		</div>
 	</article>
 </template>
@@ -61,8 +61,10 @@ const props = withDefaults(
 		model: ArticleUiModel;
 		toggleStatus?: boolean | null;
 		toggleStyle?: 'heart' | 'star' | 'bookmark';
+		/** Show only the first photo, never the photo slider (dense lists, map panel). */
+		noSlider?: boolean;
 	}>(),
-	{ toggleStatus: null, toggleStyle: 'heart' },
+	{ toggleStatus: null, toggleStyle: 'heart', noSlider: false },
 );
 
 const emit = defineEmits<{ (e: 'toggle', status: boolean): void }>();
@@ -93,8 +95,11 @@ const imgSrc = computed(() => {
 	return (src && src !== failedSrc.value ? src : fallbackImg.value) || undefined;
 });
 
-/** More than one photo: a slider with prev/next arrows. */
+/** More than one photo: a slider with prev/next arrows, unless `noSlider`. */
 const slider = computed<SliderUiModel | null>(() => {
+	if (props.noSlider) {
+		return null;
+	}
 	const images = props.model.images ?? [];
 	return images.length > 1 ? { images, alt: props.model.imgAlt, switch: 'click' } : null;
 });
@@ -112,7 +117,7 @@ const attrs = computed(() => {
 	const last = all.at(-1);
 	return last ? [last] : [];
 });
-const tags = computed(() => (props.model.tags ?? []).filter((tag) => tag.text));
+const tags = computed(() => (props.model.tags ?? []).filter((tag) => tag.text || tag.icon));
 
 const href = computed(() => {
 	const item = props.model;

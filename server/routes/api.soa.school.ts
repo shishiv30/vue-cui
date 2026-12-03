@@ -65,6 +65,14 @@ export async function getCitySchools(cityId, size = 5) {
 	});
 }
 
+/** Top public schools of a zipcode or neighborhood (docs/api/geo-sections.md); same query as cities. */
+export async function getGeoSchools(level: 'zipcodes' | 'neighborhoods', id, size = 5) {
+	const domain = getSchoolApiDomain();
+	return fetchFromSoa(domain, 'GET', `/${level}/${encodeURIComponent(id)}/schools/sortable`, {
+		query: { page: 1, size, type: 'PUBLIC', sort: 'RATING', order: 'DESC' },
+	});
+}
+
 async function getNearbySchoolsByLocationHandler(req, res) {
 	try {
 		sendJson(res, await getNearbySchoolsByLocation(req.params.latLng, req.query));

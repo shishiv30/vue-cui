@@ -1,6 +1,6 @@
 <template>
-	<div class="detail-body-slider">
-		<Slider :model="slider" />
+	<div v-if="model" class="detail-body-slider">
+		<Slider v-if="model" :model="slider" />
 	</div>
 </template>
 
@@ -9,10 +9,12 @@ import { computed } from 'vue';
 import Slider from './Slider.vue';
 import type { SliderUiModel } from './sliderModel';
 
-const props = defineProps<{ model: SliderUiModel }>();
+const props = defineProps<{
+	model?: SliderUiModel | null;
+}>();
 
 const slider = computed<SliderUiModel>(() => ({
-	...props.model,
+	...(props.model ?? { images: [] }),
 	className: 'property-slider',
 }));
 </script>

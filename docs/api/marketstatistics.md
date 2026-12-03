@@ -8,7 +8,7 @@ Verified 2026-12-01 (DS-02). Sample: Austin TX, cityId `56860`, countyId `56859`
 - **Base URL:** `{MARKETSTATISTICS_API_DOMAIN}` (includes the service path prefix; no trailing slash).
 - **Environment:** verified against the host currently set in `MARKETSTATISTICS_API_DOMAIN`. The stage host built from the geoarea stage pattern did not answer (timeout / 503). Confirm the env of that host with the user.
 - **Used by (REQ §2, §18.4):**
-  - `dpp-data3` → market tiles + FAQ text on geo search (city / zip / nbhd) and property detail "more".
+  - `dpp-data3` → market tiles + FAQ text on geo search (city / zip / nbhd) and property detail (`GET /api/geo-section/market`).
   - `*-statistics-monthly-data-v2` → trends page charts (period switch).
 
 ## 2. Auth and config
@@ -232,7 +232,7 @@ export function mapMarketTrend(raw: any, geo: Record<string, any>): MarketTrend 
 }
 ```
 
-No own route / Swagger (REQ §4). Data reaches the client through SSR state and `GET /api/property/detail/:prId/more` → `{ market }`.
+No own route / Swagger (REQ §4). Data reaches the client through SSR state and `GET /api/geo-section/market` (see [geo-sections.md](geo-sections.md)) → `{ market }`.
 
 ## 8. Downstream impact
 

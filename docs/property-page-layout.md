@@ -1,11 +1,15 @@
 # Property page layout
 
-Page classes come from `pageClass` in `client/src/pages/Property.vue`. The page always has one class from each pair:
+Page classes come from `pageStatus` in `client/src/pages/Property.vue`. The page always has one class from each pair:
 
 - `result-list` or `result-detail`
 - `view-grid` or `view-map`
 
 Areas are `header`, `nav`, `detail`, `result`, `map`, `aside`, `footer`. The result heading stays inside `result`. `aside` is the geo info block.
+
+Geo sections (aside: market, links, schools; detail: schools, places, market, homes) load lazily when scrolled into view (`v-inview`, 200px margin) via `GET /api/geo-section/:section`. No placeholder: the section stays empty until loaded, then grows to its height (only when on screen, `.grow`; off screen it takes its height at once so nothing below wobbles) and its content flies in from the right (CSS `section-grow` then `geo-fly-in`, off for reduced motion). See [api/geo-sections.md](api/geo-sections.md).
+
+Detail sections (title, tags, photos, description, facts, open houses, timeline) come with the listing data: SSR on a direct load; in-app, the card data renders at once and the full detail (`/api/property/detail/:id`, one call) replaces it. They render directly: no placeholder, no animation.
 
 ## Sticky
 
@@ -78,7 +82,7 @@ result aside
 result footer
 ```
 
-Nav sticky at `top: 0`.
+Nav sticky at `top: 0`. Result sticky at `top: var(--nav-height)`, height `100dvh - var(--nav-height)`, scrolling on `overflow-y`.
 
 **Map and result** (`.result-list.view-map`):
 

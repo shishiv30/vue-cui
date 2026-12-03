@@ -127,6 +127,8 @@ export function mapSOADataToMetadata(soaListing: any, historiesRaw: any = null) 
 		attributes: L.attributesTags,
 		price,
 		listingStatus: L.listingStatus,
+		// consumer-web `isRentals`: FOR_RENT status or rental details on the listing.
+		isRental: L.listingStatus?.name === 'FOR_RENT' || !!L.rentalDetails,
 		openHouses: L.currentOpenHouses,
 		priceChange: L.priceChangeAmount,
 		grage: L.parkingGarageSpace,
@@ -328,6 +330,14 @@ export function mapAssignedSchools(raw: any) {
 
 const METERS_PER_MILE = 1609.344;
 
+/** POI category id (`POI_CATEGORY_IDS`) → row icon and theme. Unknown ids: `icon-map-marker`, no theme. */
+const POI_STYLES: Record<number, { icon: string; theme: string }> = {
+	2: { icon: 'icon-glass', theme: 'major' },
+	3: { icon: 'icon-shopping-basket', theme: 'minor' },
+	5: { icon: 'icon-tree', theme: 'safe' },
+	6: { icon: 'icon-coffee', theme: 'tip' },
+};
+
 /** Upstream names and addresses are ALL CAPS. */
 
 /**
@@ -350,6 +360,8 @@ export function mapPlaces(raw: any, perTab = 5) {
 					sub: `${(place.distance / METERS_PER_MILE).toFixed(1)} mi`,
 					title: titleCase(place.poiTypeName),
 					desc: titleCase(place.name),
+					icon: POI_STYLES[category.categoryId]?.icon || 'icon-map-marker',
+					theme: POI_STYLES[category.categoryId]?.theme,
 				}));
 			return { title: category.categoryName, list: { items } };
 		})

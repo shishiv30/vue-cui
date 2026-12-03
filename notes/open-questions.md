@@ -16,6 +16,7 @@ Entry format: `- [ ] YYYY-MM-DD, to <who>, from <who>: <question>? A (recommende
 - [ ] 2026-12-01, to user, from main: show AVM on detail pages when `permitAvm` is false? No, follow the reference rule (recommended) / Yes for the demo. Context: REQ §18.3
 - [ ] 2026-11-20, to component-developer, from docs-maintainer: keep the new bus events `show` / `hide` / `select.autocomplete`, which the legacy plugin never fired? Yes, add an exception line to `docs/component-conversion.md` (recommended) / No, remove them and keep only the DOM event `autocomplete-select`. Context: [REQ-20261120-autocomplete-directive](requirements/REQ-20261120-autocomplete-directive.md)
 
+- [ ] 2026-12-03, to user, from main: card tag MLS compliance (`hideNew`, `showPendingBackupOffer` from consumer-web `_propertyMapper.js`) — deferred by user. Needs a source for MLS compliance rules; SOA `listingCompliance` has only `showListPrice` / `showOnMarketTime` / `showSoldPrice`. Context: `helpers/article.ts` `getPriorityTag`
 ## Answered
 
 - [x] 2026-12-01, to application-developer, from api-specialist: fix `getCityPath` ` city` suffix strip (`Culver City` → `culver`, upstream `culver-city-ca`)? Context: docs/geo-data.md 8 **Answer: fixed. `getCityPath` no longer strips ` City`.**

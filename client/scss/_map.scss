@@ -1,8 +1,11 @@
 @use './_mixins.scss' as *;
+
+// pin colors: theme class (`major`, `safe`, …) + `active` for solid, like `btn` / `attr`
+@include comp-color('map-pin');
 .map-marker {
 	position: absolute;
 
-	// colors follow the standard pattern; a theme role only swaps the two vars
+	// a pin with no theme: dark solid (a theme class on `.map-pin` sets its own vars)
 	--color: var(--color-root-bg);
 	--color-bg: var(--color-root);
 
@@ -11,26 +14,6 @@
 
 	&.removed {
 		display: none;
-	}
-
-	&.major {
-		--color-bg: var(--color-major);
-	}
-
-	&.minor {
-		--color-bg: var(--color-minor);
-	}
-
-	&.safe {
-		--color-bg: var(--color-safe);
-	}
-
-	&.danger {
-		--color-bg: var(--color-danger);
-	}
-
-	&.tip {
-		--color-bg: var(--color-tip);
 	}
 
 	&:hover {
@@ -51,16 +34,16 @@
 	}
 
 	&.group.on,
-	&.group.active {
+	&.group.open {
 		--pin-scale: 1.12;
 	}
 
 	.pin {
 		cursor: pointer;
 		position: relative;
-		border: 1px solid var(--color-l1);
-		color: var(--color);
-		background: var(--color-bg);
+		border: var(--map-pin-border-weight) solid var(--map-pin-color-border);
+		color: var(--map-pin-color);
+		background: var(--map-pin-color-bg);
 		box-shadow: 0 1px 4px hsla(220, 12%, 8%, 0.28);
 		border-radius: 50%;
 		display: block;
@@ -129,10 +112,7 @@
 		> * {
 			transform: scale(var(--pin-scale, 1));
 			transform-origin: 50% 50%;
-			filter: grayscale(0.85);
-			transition:
-				transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.4),
-				filter 0.2s ease;
+			transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.4);
 			animation: mapPinDrop 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
 			animation-delay: calc(var(--i, 0) * 70ms);
 		}
@@ -146,10 +126,6 @@
 			animation: none;
 		}
 
-		&:hover > * {
-			filter: grayscale(0.35);
-		}
-
 		&.on {
 			pointer-events: none;
 			z-index: 2147483646;
@@ -157,7 +133,6 @@
 
 		&.on > * {
 			pointer-events: none;
-			filter: none;
 		}
 
 		&.leaving > * {
@@ -192,12 +167,19 @@
 			pointer-events: auto;
 		}
 
-		&.group.on > *,
-		&.group.active > * {
-			filter: none;
+		// pulse ring around the selected pin, in the pin's theme color (minor when no theme)
+		.pin {
+			--map-pin-pulse: var(--color-minor);
 		}
 
-		// pulse ring around the selected round pin
+		.pin:is(.major, .minor, .safe, .danger, .tip, .gray) {
+			--map-pin-pulse: var(--color);
+		}
+
+		&.group .pin {
+			--map-pin-pulse: var(--color-bg);
+		}
+
 		&.on .pin::after {
 			content: '';
 			position: absolute;
@@ -236,6 +218,26 @@
 			padding: 0;
 			line-height: var(--comp-size-1);
 			border-radius: 50%;
+		}
+
+		// icon before the price (open house, price up / down)
+		&.has-prefix i {
+			margin-right: var(--g1);
+		}
+
+		// New / Coming Soon badge on the top-right corner
+		.pin-sub {
+			position: absolute;
+			bottom: 100%;
+			right: 0;
+			transform: translate(25%, 40%);
+			padding: 0 var(--g1);
+			font-size: 9px;
+			line-height: 14px;
+			font-weight: bold;
+			text-transform: uppercase;
+			border-radius: 7px;
+			box-shadow: 0 0 0 1px var(--color-root-bg);
 		}
 
 		// icon only: a true circle, the glyph sized to the height
@@ -497,23 +499,11 @@
 
 @keyframes mapPinPulse {
 	0% {
-		box-shadow: 0 0 0 0
-			hsla(
-				var(--color-root-minor-hue),
-				var(--color-root-minor-saturation),
-				var(--color-root-minor-lightness),
-				0.55
-			);
+		box-shadow: 0 0 0 0 color-mix(in srgb, var(--map-pin-pulse) 55%, transparent);
 	}
 
 	100% {
-		box-shadow: 0 0 0 16px
-			hsla(
-				var(--color-root-minor-hue),
-				var(--color-root-minor-saturation),
-				var(--color-root-minor-lightness),
-				0
-			);
+		box-shadow: 0 0 0 16px color-mix(in srgb, var(--map-pin-pulse) 0%, transparent);
 	}
 }
 

@@ -14,7 +14,9 @@
 			tabindex="0"
 			@scroll="onScroll"
 		>
-			<div v-for="item in model.items" :key="item">{{ item }}</div>
+			<div v-for="(item, index) in model.items" :key="itemKey(item, index)">
+				<slot :item="item" :index="index">{{ item }}</slot>
+			</div>
 		</div>
 		<button type="button" class="arrow next circle small" aria-label="Next" @click="next">
 			<i class="icon-angle-right" role="img" aria-label="Next items"></i>
@@ -31,6 +33,14 @@ const props = defineProps<{
 	/** Configuration for the shifter. An empty `items` list renders nothing. */
 	model: ShifterUiModel;
 }>();
+
+/** Object items key by their `id`; strings key by themselves. */
+function itemKey(item: unknown, index: number) {
+	if (item && typeof item === 'object' && 'id' in item) {
+		return (item as { id: string | number }).id;
+	}
+	return typeof item === 'string' || typeof item === 'number' ? item : index;
+}
 
 const rootEl = ref<HTMLElement | null>(null);
 const scrollerEl = ref<HTMLElement | null>(null);

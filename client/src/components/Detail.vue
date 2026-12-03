@@ -1,94 +1,75 @@
 <template>
 	<section class="detail" id="detail">
-		<div class="detail-body grid grid-xs-1" :class="{ placeholder }">
-			<template v-if="placeholder">
-				<h1 class="property-title"></h1>
-				<div class="filter property-detail-tags"></div>
-				<div class="slider property-slider"></div>
-				<div class="property-detail-description"></div>
-				<div class="property-detail-block"></div>
-				<div class="property-detail-block"></div>
-				<div class="property-detail-block"></div>
-			</template>
-			<template v-else>
-				<div v-if="model?.title && shown >= 0" class="detail-title m-t-3" :class="revealClass">
-					<h1 class="h4">{{ model.title }}</h1>
-					<sup v-if="model.subtitle">{{ model.subtitle }}</sup>
-				</div>
-				<DetailBodyTags v-if="model?.tags && shown >= 1" :model="model.tags" :class="revealClass" />
-				<DetailBodySlider
-					v-if="model?.album && shown >= 2"
-					:model="model.album"
-					:class="revealClass"
-				/>
-				<DetailBodyDescription
-					v-if="model?.paragraph && shown >= 3"
-					:model="model.paragraph"
-					:class="revealClass"
-				/>
-				<DetailBodyFacts
-					v-if="model?.record && shown >= 4"
-					:model="model.record"
-					:class="revealClass"
-				/>
-				<DetailBodyOpenHouses
-					v-if="model?.openHouses && shown >= 5"
-					:model="model.openHouses"
-					:class="revealClass"
-				/>
-				<DetailBodyTimeline
-					v-if="model?.timeline && shown >= 6"
-					:model="model.timeline"
-					:class="revealClass"
-				/>
-			</template>
-			<!-- Optional page content after the listing body, e.g. sections loaded later. -->
-			<slot v-if="!placeholder" />
+		<div class="detail-body grid grid-xs-1">
+			<a v-if="closeHref" class="detail-close btn" :href="closeHref" aria-label="Close">
+				<i class="icon-close" aria-hidden="true"></i>
+			</a>
+			<DetailTitle :title="model?.title" :subtitle="model?.subtitle" />
+			<DetailBodyTags :model="model?.tags" />
+			<DetailBodySlider :model="model?.album" />
+			<DetailBodyDescription :model="model?.paragraph" />
+			<DetailBodyFacts :model="model?.record" />
+			<DetailBodyOpenHouses :model="model?.openHouses" />
+			<DetailBodyTimeline :model="model?.timeline" />
+			<GeoSchools
+				heading="Schools that serve this home"
+				:model="geo?.schools.model"
+				:loading="geoLoading('schools')"
+				@visible="emit('section', 'schools')"
+			/>
+			<GeoPlaces
+				:model="geo?.places.model"
+				:loading="geoLoading('places')"
+				@visible="emit('section', 'places')"
+			/>
+			<GeoMarket
+				:model="geo?.market.model"
+				:loading="geoLoading('market')"
+				@visible="emit('section', 'market')"
+			/>
+			<Faq :items="geo?.market.model?.faq" />
+			<GeoHomes
+				heading="Nearby homes for sale"
+				:model="geo?.forSale.model"
+				:loading="geoLoading('forSale')"
+				@visible="emit('section', 'forSale')"
+			/>
+			<GeoHomes
+				class="geo-homes-sold"
+				heading="Recently sold nearby"
+				:model="geo?.sold.model"
+				:loading="geoLoading('sold')"
+				@visible="emit('section', 'sold')"
+			/>
 		</div>
 	</section>
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
+import DetailTitle from './DetailTitle.vue';
 import DetailBodyDescription from './DetailBodyDescription.vue';
 import DetailBodyFacts from './DetailBodyFacts.vue';
 import DetailBodyOpenHouses from './DetailBodyOpenHouses.vue';
 import DetailBodySlider from './DetailBodySlider.vue';
 import DetailBodyTags from './DetailBodyTags.vue';
 import DetailBodyTimeline from './DetailBodyTimeline.vue';
+import GeoSchools from './GeoSchools.vue';
+import GeoPlaces from './GeoPlaces.vue';
+import GeoHomes from './GeoHomes.vue';
+import Faq from './Faq.vue';
+import GeoMarket from './GeoMarket.vue';
+import type { GeoSection, GeoSectionView } from '../store';
 import type { PropertyDetailModel } from './detailModel';
 
 const props = defineProps<{
 	model: PropertyDetailModel | null;
-	placeholder?: boolean;
-	reveal?: boolean;
+	closeHref?: string;
+	/** Geo sections below the fold, each loaded when it scrolls into view (`section` event). */
+	geo?: GeoSectionView | null;
 }>();
+const emit = defineEmits<{ section: [GeoSection] }>();
 
-const shown = ref(6);
-const revealClass = computed(() => (props.reveal ? 'detail-reveal' : undefined));
-let revealTimer = 0;
-
-watch(
-	() => props.reveal,
-	(reveal, previous) => {
-		clearTimeout(revealTimer);
-		if (!reveal || previous === undefined) {
-			shown.value = 6;
-			return;
-		}
-		shown.value = -1;
-		stepReveal(0);
-	},
-);
-
-function stepReveal(step: number) {
-	if (!props.reveal) {
-		return;
-	}
-	shown.value = step;
-	if (step >= 6) {
-		return;
-	}
-	revealTimer = setTimeout(() => stepReveal(step + 1), 250);
+function geoLoading(section: GeoSection) {
+	return !!props.geo?.[section].loading;
 }
 </script>

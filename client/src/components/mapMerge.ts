@@ -14,7 +14,7 @@ export interface MapMergeTree {
 	maxZoom: number;
 	/** `levels[z]` is what to draw at zoom `z`. Empty when merging is off. */
 	levels: MapGroup[][];
-	/** Every marker on its own, drawn above `maxZoom`. */
+	/** Drawn above `maxZoom`: every marker on its own, except pins at the same spot stay one group. */
 	singles: MapGroup[];
 }
 
@@ -108,7 +108,18 @@ export function buildMergeTree(
 	radius: number,
 	maxZoom: number,
 ): MapMergeTree {
-	let nodes: Node[] = markers.map((m) => ({ ...project(m.position), ids: [m.id] }));
+	// pins at the exact same spot never split: no zoom can separate them
+	const spots = new Map<string, Node>();
+	for (const m of markers) {
+		const key = `${m.position.lat},${m.position.lng}`;
+		const spot = spots.get(key);
+		if (spot) {
+			spot.ids.push(m.id);
+		} else {
+			spots.set(key, { ...project(m.position), ids: [m.id] });
+		}
+	}
+	let nodes: Node[] = [...spots.values()];
 	const singles = nodes.map(toGroup);
 	const levels: MapGroup[][] = [];
 	if (radius > 0 && maxZoom >= 0) {

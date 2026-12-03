@@ -7,6 +7,7 @@ import GroupDropdown from '../components/GroupDropdown.vue';
 import Header from '../components/Header.vue';
 import Layout from '../components/Layout.vue';
 import Map from '../components/Map.vue';
+import Pagination from '../components/Pagination.vue';
 import Player from '../components/Player.vue';
 import Radio from '../components/Radio.vue';
 import RangeSlider from '../components/RangeSlider.vue';
@@ -36,6 +37,7 @@ export {
 	Header,
 	Layout,
 	Map,
+	Pagination,
 	Player,
 	Radio,
 	RangeSlider,
@@ -59,6 +61,7 @@ export {
 
 export type { FormEnumOption } from '../components/formEnumOption';
 export type { ArticleUiModel, ArticleAttr, ArticleTag } from '../components/articleModel';
+export type { PaginationUiModel, PaginationItem } from '../components/paginationModel';
 export type {
 	MapUiModel,
 	MapMarker,
