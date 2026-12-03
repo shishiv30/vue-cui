@@ -6,7 +6,7 @@ Verified 2026-12-01 on the poi **stage** host (DS-02). Sample point `30.1506,-97
 
 - **Purpose:** nearby places by category (restaurants, groceries, parks, cafes) for the detail page "Nearby places" tabs.
 - **Base URL:** `{POI_API_DOMAIN}` (includes the service path prefix).
-- **Used by (REQ §2.3, §3):** detail `GET /api/property/detail/:prId/more` → `{ places }` (`{ title, list }[]`, 5 per tab).
+- **Used by (REQ §2.3, §3):** `GET /api/geo-section/places?lat&lng` (see [geo-sections.md](geo-sections.md)) → `{ places }` (`{ title, list }[]`, 5 per tab).
 
 ## 2. Auth and config
 

@@ -1,8 +1,10 @@
+import type { ListUiModel } from './listModel';
 import type { SliderUiModel } from './sliderModel';
 
 export interface DetailTagItem {
 	text?: string;
 	value?: string;
+	/** Full font icon class, e.g. `icon-level-up`. */
 	icon?: string;
 	className?: string;
 }
@@ -54,6 +56,12 @@ export interface DetailTimeline {
 
 /** Shape returned by mapPropertyDetailToArticle for the detail panel. */
 export interface PropertyDetailModel {
+	/** Property id and listing geo (`mapAddressToGeo`); the geo point feeds the geo sections below the fold. */
+	metadata?: {
+		/** Property record id (`mlsPublicRecordAssociation.id`), also the `detail_<id>` URL segment. */
+		propertyId?: string;
+		geo?: { lat?: number; lng?: number; zipcode?: string; state?: string } | null;
+	};
 	/** Street address (the h1). */
 	title?: string;
 	/** City, state and zipcode, shown after the address. */

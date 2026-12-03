@@ -6,6 +6,7 @@ import { defaultMapStyle, mapStyleList } from './mapStyles';
 import {
 	mapMock,
 	type MapMarker,
+	type MapPinTheme,
 	type MapStyleName,
 	type MapType,
 	type MapUiModel,
@@ -22,6 +23,7 @@ type MapStoryArgs = {
 	mergeRadius: number;
 	mergeMaxZoom: number;
 	hidePoi: boolean;
+	disablePoi: boolean;
 	inverseBoundary: boolean;
 	className: string;
 	markerClick?: (marker: MapMarker) => void;
@@ -41,7 +43,7 @@ const meta = {
 		docs: {
 			description: {
 				component:
-					'Map with custom pins (icon, price label, image or your own HTML element). Boundary mask paths are `[outerMapBounds, ...boundaryPath]` unless `inverseBoundary` is set. Clicking a pin emits `marker-click`. With `autoMerge` (default on), pins closer than `mergeRadius` px merge into a group pin up to `mergeMaxZoom`, with a fly-in and fly-out animation on zoom. Clicking a group pin emits `group-click` and opens a bottom list of its pins; the list follows the group on zoom out and closes when the group splits or leaves the map. The current driver is Google Maps and needs a Maps JavaScript API key from `.env.local` when `apiKey` is not passed.',
+					'Map with custom pins (icon, price label, image or your own HTML element). Boundary mask paths are `[outerMapBounds, ...boundaryPath]` unless `inverseBoundary` is set. Clicking a pin emits `marker-click`; a pin with an `article` first opens its horizontal card in the float panel, and clicking the card emits `marker-click`. With `autoMerge` (default on), pins closer than `mergeRadius` px merge into a group pin up to `mergeMaxZoom`, with a fly-in and fly-out animation on zoom. Clicking a group pin emits `group-click` and opens a bottom list of its pins; the list follows the group on zoom out and closes when the group splits or leaves the map. The current driver is Google Maps and needs a Maps JavaScript API key from `.env.local` when `apiKey` is not passed.',
 			},
 		},
 	},
@@ -92,6 +94,11 @@ const meta = {
 			description: 'Above this zoom pins never merge. Default 16.',
 			table: { category: 'props' },
 		},
+		disablePoi: {
+			control: 'boolean',
+			description: 'Google POI and label icons cannot be clicked. Default false.',
+			table: { category: 'props' },
+		},
 		hidePoi: {
 			control: 'boolean',
 			description: 'Hide Google points of interest. Default true.',
@@ -132,6 +139,7 @@ const meta = {
 		mergeRadius: 48,
 		mergeMaxZoom: 16,
 		hidePoi: true,
+		disablePoi: false,
 		inverseBoundary: false,
 		className: '',
 		markerClick: fn(),
@@ -160,6 +168,7 @@ export const Default: Story = {
 				mergeRadius: args.mergeRadius,
 				mergeMaxZoom: args.mergeMaxZoom,
 				hidePoi: args.hidePoi,
+				disablePoi: args.disablePoi,
 				boundaryEncoded: mapMock.boundaryEncoded,
 				inverseBoundary: args.inverseBoundary,
 				className: args.className,
@@ -205,4 +214,32 @@ export const AutoMerge: Story = {
 			},
 		},
 	},
+};
+
+type StatusRow = [string, MapPinTheme, string?, string?, string?];
+
+/** Listing pins by status: for sale, pending, sold, rental, with prefix icon and New / Coming Soon badge. */
+const statusRows: StatusRow[] = [
+	['Open house + New + for sale', 'major active', 'icon-calendar', 'New', 'safe'],
+	['Price down, for sale', 'danger active', 'icon-level-down'],
+	['Price up, for sale', 'safe active', 'icon-level-up'],
+	['Coming soon', 'major active', undefined, 'Soon', 'info'],
+	['Pending', 'major'],
+	['Sold', 'gray'],
+	['Rental + New', 'tip', undefined, 'New', 'safe'],
+];
+const statusMarkers: MapMarker[] = statusRows.map(([title, theme, icon, sub, subTheme], i) => ({
+	id: `status-${i}`,
+	position: { lat: 30.2672 + (i % 3) * 0.01, lng: -97.7431 + Math.floor(i / 3) * 0.015 },
+	title,
+	label: `$${525 + i * 25}K`,
+	theme,
+	icon,
+	sub,
+	subTheme,
+}));
+
+export const ListingStatus: Story = {
+	...Default,
+	args: { markers: statusMarkers, zoom: 13 },
 };

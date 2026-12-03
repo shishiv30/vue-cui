@@ -13,14 +13,14 @@
 					<ul class="map-panel-list">
 						<li v-for="m in panelMarkers" :key="m.id" @click="onRowClick(m)">
 							<slot v-if="!activeIds" name="popover" :marker="m">
-								<Article v-if="m.article" :model="sheetArticle(m.article)" />
+								<Article v-if="m.article" :model="sheetArticle(m.article)" no-slider />
 								<div v-else class="map-info">
 									<strong v-if="m.title">{{ m.title }}</strong>
 									<p v-if="m.desc">{{ m.desc }}</p>
 								</div>
 							</slot>
 							<template v-else>
-								<Article v-if="m.article" :model="sheetArticle(m.article)" />
+								<Article v-if="m.article" :model="sheetArticle(m.article)" no-slider />
 								<List v-else :model="sheetRow(m)" />
 							</template>
 						</li>
@@ -409,13 +409,13 @@ function pinThemeClass(theme?: string) {
 	if (!theme || theme === 'default') {
 		return '';
 	}
-	return theme === 'primary' ? 'major' : theme;
+	return theme === 'primary' ? 'major active' : theme;
 }
 
 function pinElement(data: MapMarker): HTMLElement {
 	const wrap = document.createElement('div');
 	const theme = pinThemeClass(data.theme);
-	wrap.className = `map-marker${theme ? ` ${theme}` : ''}${data.anchor === 'bottom' ? ' anchor-bottom' : ''}`;
+	wrap.className = `map-marker${data.anchor === 'bottom' ? ' anchor-bottom' : ''}`;
 	const custom = typeof data.html === 'function' ? data.html(data) : data.html;
 	if (custom) {
 		wrap.classList.add('custom');
@@ -423,12 +423,17 @@ function pinElement(data: MapMarker): HTMLElement {
 		return wrap;
 	}
 	const pin = document.createElement('span');
-	pin.className = `pin ${data.className ?? ''}`.trim();
+	pin.className = `pin map-pin ${theme} ${data.className ?? ''}`.replace(/\s+/g, ' ').trim();
 	if (data.imgSrc) {
 		const img = document.createElement('img');
 		img.src = data.imgSrc;
 		img.alt = '';
 		pin.append(img);
+	} else if (data.icon && data.label) {
+		const i = document.createElement('i');
+		i.className = data.icon;
+		pin.append(i, data.label);
+		pin.classList.add('has-label', 'has-prefix');
 	} else if (data.icon) {
 		const i = document.createElement('i');
 		i.className = data.icon;
@@ -440,6 +445,12 @@ function pinElement(data: MapMarker): HTMLElement {
 	} else {
 		pin.classList.add('dot');
 		wrap.classList.add('dot');
+	}
+	if (data.sub) {
+		const badge = document.createElement('span');
+		badge.className = `pin-sub attr active ${data.subTheme || 'safe'}`;
+		badge.textContent = data.sub;
+		pin.append(badge);
 	}
 	wrap.append(pin);
 	return wrap;
@@ -453,6 +464,8 @@ function sameLook(a: MapMarker, b: MapMarker) {
 		a.imgSrc === b.imgSrc &&
 		a.theme === b.theme &&
 		a.className === b.className &&
+		a.sub === b.sub &&
+		a.subTheme === b.subTheme &&
 		a.html === b.html &&
 		a.anchor === b.anchor
 	);
@@ -465,7 +478,7 @@ function groupElement(group: MapGroup): HTMLElement {
 	const count = group.memberIds.length;
 	wrap.title = `${count} items`;
 	const pin = document.createElement('span');
-	pin.className = 'pin';
+	pin.className = 'pin map-pin';
 	const i = document.createElement('i');
 	i.className = 'icon-th-list';
 	const badge = document.createElement('span');
@@ -495,6 +508,14 @@ function retire(el: HTMLElement, cls: 'leaving' | 'merging' = 'leaving', ms = PI
 
 function pinClick(id: string, data: MapMarker) {
 	const current = pins.get(id)?.data ?? data;
+	// a property pin opens its card first, like a group; the card's row opens the detail
+	if (current.article) {
+		openSheet([id]);
+		if (props.model.selectedId) {
+			emit('select', null);
+		}
+		return;
+	}
 	closeSheet();
 	emit('marker-click', current);
 	emit('select', current.id);
@@ -540,7 +561,7 @@ function syncActive() {
 	const group = activeGroup();
 	const members = new Set(group?.memberIds);
 	const live = ids.filter((id) => pins.has(id));
-	if (!group || members.size < 2 || !live.length || !live.every((id) => members.has(id))) {
+	if (!group || (members.size < 2 && ids.length > 1) || !live.length || !live.every((id) => members.has(id))) {
 		closeSheet();
 	} else if (group.memberIds.length !== ids.length) {
 		openSheet(group.memberIds);
@@ -695,7 +716,7 @@ function positionPins() {
 	}
 }
 
-/** `on`: holds the selected pin. `active`: the group whose list is open. */
+/** `on`: holds the selected pin. `open`: the group whose list is open. */
 function syncSelected() {
 	const id = props.model.selectedId;
 	const active = activeGroup()?.id;
@@ -703,7 +724,7 @@ function syncSelected() {
 		const on = (!!id && item.memberIds.includes(id)) || key === active;
 		const zIndex = item.memberIds.length === 1 ? pins.get(key)?.data.zIndex : undefined;
 		el.classList.toggle('on', on);
-		el.classList.toggle('active', key === active);
+		el.classList.toggle('open', key === active);
 		el.style.zIndex = on ? '2147483646' : zIndex != null ? String(zIndex) : '';
 	}
 }
@@ -858,6 +879,7 @@ function mapOptions(): google.maps.MapOptions {
 		mapTypeControl: m.controls?.mapType ?? false,
 		fullscreenControl: m.controls?.fullscreen ?? false,
 		streetViewControl: m.controls?.streetView ?? false,
+		clickableIcons: !m.disablePoi,
 	};
 	// A mapId turns on cloud vector styling and Google then ignores JSON `styles`.
 	if (m.mapId) {
@@ -1010,6 +1032,10 @@ watch(
 watch(
 	() => props.model.fitMarkers,
 	(on) => on && scheduleFit(0),
+);
+watch(
+	() => props.model.disablePoi,
+	(off) => map.value?.setOptions({ clickableIcons: !off }),
 );
 watch(
 	() => [props.model.mapStyle ?? defaultMapStyle, props.model.hidePoi !== false],

@@ -4,9 +4,22 @@ import { defaultMapStyle, type MapStyleName } from './mapStyles';
 
 export type MapType = 'roadmap' | 'satellite' | 'hybrid' | 'terrain';
 export type { MapStyleName };
-/** Palette class on a pin. `primary` is the same as `major`. */
+/** Palette class on a pin. `primary` is the same as `major active`. A theme without `active` is the outline look. */
 export type MapPinTheme =
-	'default' | 'gray' | 'primary' | 'major' | 'minor' | 'danger' | 'safe' | 'tip';
+	| 'default'
+	| 'gray'
+	| 'primary'
+	| 'major'
+	| 'minor'
+	| 'danger'
+	| 'safe'
+	| 'tip'
+	| 'major active'
+	/** Solid themes; without `active` a theme is the outline look. */
+	| 'minor active'
+	| 'tip active'
+	| 'safe active'
+	| 'danger active';
 
 export interface MapLatLng {
 	lat: number;
@@ -33,8 +46,12 @@ export interface MapMarker {
 	html?: HTMLElement | ((marker: MapMarker) => HTMLElement);
 	/** Which point of the pin sits on the position. `center` suits round pins, `bottom` suits pins with a tail. Default `center`. */
 	anchor?: 'center' | 'bottom';
-	/** Palette: `primary`/`major`, `minor`, `danger`, `safe` (also `default`, `gray`, `tip`). */
+	/** Palette: `major`, `minor`, `danger`, `safe`, `tip` (outline), add ` active` for solid; also `primary` (= `major active`), `default`, `gray`. */
 	theme?: MapPinTheme;
+	/** Small badge on the pin's top-right corner, e.g. `New`. */
+	sub?: string;
+	/** Badge palette, e.g. `safe` or `info`. Default `safe`. */
+	subTheme?: string;
 	/** Extra classes on the pin. */
 	className?: string;
 	/** Stacking order. Selected pins are always on top. */
@@ -58,6 +75,8 @@ export interface MapUiModel {
 	mapStyle?: MapStyleName;
 	/** Hide Google POI icons and labels. Default true. */
 	hidePoi?: boolean;
+	/** Google POI and label icons can't be clicked (no Google info window). Default false. */
+	disablePoi?: boolean;
 	/** Zoom and pan to the geo boundary (when set) or else every marker, whenever pins or boundary change. Several changes in a row fit once. */
 	fitMarkers?: boolean;
 	/** Space in px kept free around the pins when fitting. Default 48. */

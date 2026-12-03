@@ -16,6 +16,8 @@ export interface ArticleTag {
 	text?: string;
 	/** Extra class on the tag, for example major active. */
 	className?: string;
+	/** Font icon before the text, e.g. `icon-level-up`. A tag may be icon only. */
+	icon?: string;
 }
 
 /**

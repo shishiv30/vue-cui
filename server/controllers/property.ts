@@ -3,7 +3,6 @@ import { logStep } from './realestate.js';
 import {
 	getGeoPlaceName,
 	getGeoByPath,
-	getCityPath,
 	findLocalGeo,
 	getGeoIds,
 	getNearbyCityLinks,
@@ -11,27 +10,18 @@ import {
 	getPropertyBreadcrumb,
 	getStatesForSitemap,
 	getZipcodesForSitemap,
-	mapAddressToGeo,
 } from '../../helpers/geo.js';
-import { mapMarket } from '../../helpers/market.js';
 import { getGeoData } from '../../data/index.js';
 import { getGeoCityByIp } from '../../helpers/ip.js';
 import { buildDetailSeo } from '../../helpers/article.js';
 import { apiDataToUiData, uiPayloadToPayload } from '../page/mapProperty.js';
 import { pageContext } from '../page/pageContext.js';
 import {
-	getNearbyForSaleHouseByLocation,
-	getNearbySoldHouseByLocation,
 	getPropertyHistoryById,
 	getPropertyListingInfoById,
 	searchHouse,
 } from '../routes/api.soa.property.js';
-import { getNearbyPlaces } from '../routes/api.soa.poi.js';
-import { mapSOADataListToCards } from '../../helpers/article.js';
 import { getBoundaryKey } from '../../helpers/geo.js';
-import { getMarketData } from '../routes/api.soa.market.js';
-import { getCitySchools, getNearbySchoolsByLocation } from '../routes/api.soa.school.js';
-import { mapAssignedSchools, mapCitySchools, mapPlaces } from '../../helpers/property.js';
 import { headerData } from '../page/header.js';
 import { footerData } from '../page/footer.js';
 import { getImgCdnUrl } from '../../helpers/url.js';
@@ -58,95 +48,18 @@ function getNearbyGroups(geo) {
 }
 
 /**
- * Market section and nearby links for a city / zip / nbhd page (DS-14). Runs after the id
- * lookup, in parallel with the listing search. No ids → no market and no `moreUrl`.
+ * Nearby links and the geo path of a city / zip / nbhd page (DS-14). Below-fold geo sections
+ * (market, schools) load on the client from `geoPath` when they scroll into view.
  */
-async function getGeoSections(geo, geoIds) {
+function getGeoSections(geo, geoIds) {
 	const nearby = geo && geo.type !== 'state' && geo.type !== 'county' ? getNearbyGroups(geo) : [];
-	if (!geoIds) {
-		return { market: null, nearby, moreUrl: null, geo };
-	}
-	const geoPath = getPathByGeo(geo);
+	const named = geoIds?.geo ?? geo;
 	return {
 		// Page geo with upstream display names ("Round Rock", "Travis County").
-		geo: geoIds.geo,
-		market: mapMarket(await getMarketData(geoIds), geoIds.geo, `/property/${geoPath}`),
+		geo: named,
 		nearby,
-		// Below-fold sections load after mount from here (DS-15); only when the city is known.
-		moreUrl: geoIds.cityId ? `/api/property/search/${geoPath}/more` : null,
+		geoPath: named ? getPathByGeo(named) || null : null,
 	};
-}
-
-/**
- * Below-fold data for a geo search page (`GET /api/property/search/{geoPath}/more`, DS-15).
- * Unknown geo or no city id → `{ schools: null }`.
- */
-export async function getSearchMore(geoPath) {
-	const geo = getGeoByPath(String(geoPath || ''));
-	// Not a place in local data → no upstream call (junk paths never reach geoarea).
-	if (!findLocalGeo(geo, getGeoData())) {
-		return { schools: null };
-	}
-	const geoIds = getGeoIds(geo, getGeoData());
-	const schools = geoIds?.cityId ? mapCitySchools(await getCitySchools(geoIds.cityId)) : null;
-	logStep('searchMore', { geoPath, cityId: geoIds?.cityId ?? null, schools: !!schools });
-	return { schools };
-}
-
-/** Nearby listings → article cards (no `metadata`) without this property; none → null. */
-function nearbyArticles(listings, propertyId, max = 6) {
-	const others = (Array.isArray(listings) ? listings : []).filter(
-		(item) => item?.mlsPublicRecordAssociation?.id !== propertyId,
-	);
-	const articles = mapSOADataListToCards(others).slice(0, max);
-	return articles.length ? articles : null;
-}
-
-/**
- * Below-fold data for a property (`GET /api/property/detail/{propertyId}/more`, DS-16): one
- * primary-listing lookup (its address has lat / lng and the geo ids), then schools, places,
- * market and nearby homes in parallel. Each is null when empty. Unknown → null (route 404).
- */
-export async function getDetailMore(propertyId) {
-	const listing = await getPropertyListingInfoById(propertyId);
-	const address = listing?.address;
-	if (!address) {
-		return null;
-	}
-	const { latitude: lat, longitude: lng } = address;
-	const hasPoint = Boolean(lat && lng);
-	const hasIds = Boolean(address.cityGeoId || address.countyGeoId);
-	const [schoolsRaw, placesRaw, marketRaw, saleRaw, soldRaw] = await Promise.all([
-		hasPoint ? getNearbySchoolsByLocation(`${lat},${lng}`) : null,
-		hasPoint ? getNearbyPlaces(lat, lng) : null,
-		hasIds
-			? getMarketData({
-					cityId: address.cityGeoId,
-					zipcode: address.zipCode,
-					nbhdId: address.neighborhoodMGeoId,
-					countyId: address.countyGeoId,
-				})
-			: null,
-		hasPoint ? getNearbyForSaleHouseByLocation({ lat, lng, size: 7 }) : null,
-		hasPoint ? getNearbySoldHouseByLocation({ lat, lng, size: 6 }) : null,
-	]);
-	// Standard geo object from the listing address; the listing neighborhood is the M level.
-	const geo = { ...mapAddressToGeo(address), neighborhood: address.neighborhoodM };
-	const cityPath = geo.city && geo.state ? getCityPath(geo.city, geo.state) : '';
-	const more = {
-		schools: mapAssignedSchools(schoolsRaw),
-		places: mapPlaces(placesRaw),
-		market: mapMarket(marketRaw, geo, `/property/${cityPath}`),
-		forSale: nearbyArticles(saleRaw?.listings, propertyId),
-		sold: nearbyArticles(soldRaw, propertyId),
-	};
-	logStep('detailMore', {
-		propertyId,
-		hasPoint,
-		hasIds,
-		empty: Object.keys(more).filter((key) => !more[key]),
-	});
-	return more;
 }
 
 function getSeo(geo, placeName) {
@@ -201,7 +114,7 @@ export default {
 			geo ? searchHouse(geo, filter) : Promise.resolve(null),
 			prId ? getPropertyListingInfoById(prId) : Promise.resolve(null),
 			prId ? getPropertyHistoryById(prId) : Promise.resolve(null),
-			getGeoSections(geo, geoIds),
+			Promise.resolve(getGeoSections(geo, geoIds)),
 		]);
 
 		const { detail, articles, articleTotalCount } = apiDataToUiData(
@@ -236,11 +149,10 @@ export default {
 				articleTotalCount,
 				filters: filterFields,
 				heading: place ? `Homes for sale in ${place}` : null,
-				market: sections.market,
 				// the map fetches the boundary itself (GET /api/geo-boundary/:key), only when shown
 				boundaryKey: getBoundaryKey(geoIds?.geo ?? geo),
 				nearby: sections.nearby,
-				moreUrl: sections.moreUrl,
+				geoPath: sections.geoPath,
 				groups:
 					!geo && !prId
 						? [{ title: 'Browse by state', links: getStatesForSitemap('/property') }]

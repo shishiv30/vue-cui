@@ -28,15 +28,24 @@
 				</li>
 			</ul>
 		</div>
+		<Pagination
+			v-show="showList"
+			class="result-pagination"
+			:model="pagination"
+			@change="emit('page', $event)"
+		/>
 	</section>
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue';
 import { emit as emitPhase } from '../../js/core/event.js';
 import Article from './Article.vue';
 import type { ArticleUiModel } from './articleModel';
+import Pagination from './Pagination.vue';
+import type { PaginationUiModel } from './paginationModel';
 
-withDefaults(
+const props = withDefaults(
 	defineProps<{
 		articles: ArticleUiModel[];
 		showReset?: boolean;
@@ -48,6 +57,12 @@ withDefaults(
 		viewHref?: string | null;
 		view?: 'grid' | 'detail' | 'map';
 		showList?: boolean;
+		pageIndex?: number;
+		pageSize?: number;
+		totalCount?: number;
+		/** Link template passed to Pagination. `{0}` is the page number. */
+		hrefTemplate?: string;
+		maxLinks?: number;
 	}>(),
 	{
 		heading: '',
@@ -58,12 +73,26 @@ withDefaults(
 		viewHref: null,
 		view: 'grid',
 		showList: true,
+		pageIndex: 1,
+		pageSize: 50,
+		totalCount: 0,
+		hrefTemplate: '',
+		maxLinks: undefined,
 	},
 );
 
 const emit = defineEmits<{
 	toggleDetailMap: [];
+	page: [pageIndex: number];
 }>();
+
+const pagination = computed<PaginationUiModel>(() => ({
+	pageIndex: props.pageIndex,
+	pageSize: props.pageSize,
+	totalCount: props.totalCount,
+	hrefTemplate: props.hrefTemplate || undefined,
+	maxLinks: props.maxLinks,
+}));
 
 function resetFilters() {
 	emitPhase('reset.filter');

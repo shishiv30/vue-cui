@@ -1,5 +1,5 @@
 <template>
-	<div ref="pageEl" :class="pageClass">
+	<div ref="pageEl" :class="pageStatus">
 		<Header :model="header" />
 		<Nav v-model="filterValue" :geo="geo" :filters="filters" @change="onFilterChange" />
 		<MapView
@@ -9,20 +9,12 @@
 		/>
 		<Detail
 			v-if="hasDetail"
+			:key="propertyId"
 			:model="detail"
-			:placeholder="detailPlaceholder"
-			:reveal="detailReveal"
-		>
-			<a class="detail-close btn" :href="closeHref" aria-label="Close">
-				<i class="icon-close" aria-hidden="true"></i>
-			</a>
-			<DetailMore
-				v-if="detailMoreUrl"
-				:more="more.detail"
-				:state="moreState.detail"
-				@retry="loadDetailMore(detailMoreUrl)"
-			/>
-		</Detail>
+			:close-href="closeHref"
+			:geo="detailGeo"
+			@section="(section) => loadSection(detailGeoUrls, section)"
+		/>
 		<Result
 			:articles="articles"
 			:show-reset="filtersActive"
@@ -34,33 +26,35 @@
 			:view-href="viewHref"
 			:view="view"
 			:show-list="!detailMap"
+			:page-index="pageIndex"
+			:page-size="pageSize"
+			:total-count="articleTotalCount"
+			:href-template="hrefTemplate"
 			@toggle-detail-map="detailMap = !detailMap"
+			@page="onPage"
 		/>
 		<Aside
-			:market="market"
+			v-if="!hasDetail"
 			:nearby="nearby"
-			:more-url="moreUrl"
-			:schools="more.search?.schools"
-			:state="moreState.search"
-			@retry="moreUrl && store.loadMore(moreUrl)"
+			:geo="asideGeo"
+			@section="(section) => loadSection(asideGeoUrls, section)"
 		/>
 		<PageFooter v-if="footer" :model="footer" />
 	</div>
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref, watch } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import { usePropertyStore } from '../store';
+import { geoSectionUrl, usePropertyStore, type GeoSection, type GeoSectionView } from '../store';
 import Detail from '../components/Detail.vue';
 import Header from '../components/Header.vue';
 import Aside from './Aside.vue';
 import Nav from './Nav.vue';
 import PageFooter from './PageFooter.vue';
-import DetailMore from './DetailMore.vue';
 import { useViewTransition, VIEW_FLIP_MS, type PropertyView } from './useViewTransition';
 import MapView from '../components/Map.vue';
-import type { MapMarker, MapUiModel } from '../components/mapModel';
+import type { MapMarker, MapPinTheme, MapUiModel } from '../components/mapModel';
 import { shortMoney } from '../../../helpers/market';
 import Result from '../components/Result.vue';
 import type { ArticleUiModel } from '../components/articleModel';
@@ -70,6 +64,8 @@ import {
 	type GroupDropdownValue,
 } from '../components/groupdropdownModel';
 import { getFilterByDropdown, getQueryByFilter } from '../../../helpers/filter.js';
+import { getHref } from '../../../helpers/url.js';
+import { getZipcodePath, MARKET_GEO_TYPES, SCHOOLS_GEO_TYPES } from '../../../helpers/geo';
 import {
 	geoPathFromPath,
 	listingIdFromPath,
@@ -80,25 +76,95 @@ const store = usePropertyStore();
 const route = useRoute();
 const router = useRouter();
 const detail = computed(() => store.detail);
-const detailPlaceholder = ref(false);
-const detailReveal = ref(false);
 const header = headerMock;
 const footer = computed(() => store.footer);
 const articles = computed(() => store.articles);
+const articleTotalCount = computed(() => store.articleTotalCount);
+const pageIndex = computed(() => {
+	const index = Number(route.query.index);
+	return Number.isFinite(index) && index > 0 ? index : 1;
+});
+const pageSize = computed(() => {
+	const size = Number(route.query.size);
+	return Number.isFinite(size) && size > 0 ? size : 50;
+});
+// `{0}` is the page number. Other query params stay; `index` is filled by the pager.
+const hrefTemplate = computed(() => {
+	const params = new URLSearchParams();
+	for (const [key, value] of Object.entries(route.query)) {
+		if (key === 'index' || value == null || value === '') {
+			continue;
+		}
+		const values = Array.isArray(value) ? value : [value];
+		values.forEach((item) => {
+			if (item) {
+				params.append(key, item);
+			}
+		});
+	}
+	const query = params.toString();
+	return `${route.path}${query ? `?${query}&` : '?'}index={0}`;
+});
 const heading = computed(() => store.heading);
-const market = computed(() => store.market);
 const nearby = computed(() => store.nearby);
-const moreUrl = computed(() => store.moreUrl);
-const more = computed(() => store.more);
-const moreState = computed(() => store.moreState);
-const detailMoreUrl = computed(() => {
-	const id = listingIdFromPath(route.path);
-	return id ? `/api/property/detail/${encodeURIComponent(id)}/more` : null;
+type GeoUrls = Record<GeoSection, string | null>;
+const GEO_SECTIONS: GeoSection[] = ['schools', 'places', 'market', 'forSale', 'sold'];
+
+// Open property id (from its data): keys <Detail> so a new property remounts it with fresh state.
+const propertyId = computed(() => detail.value?.metadata?.propertyId ?? '');
+
+// Open listing: its point (geo = address); market from its zipcode. Aside: the search geo path.
+const detailGeoUrls = computed<GeoUrls>(() => {
+	const point = detail.value?.metadata?.geo;
+	const id = propertyId.value;
+	const hasPoint = typeof point?.lat === 'number' && typeof point?.lng === 'number';
+	const at = hasPoint ? { lat: point.lat as number, lng: point.lng as number } : null;
+	const zipPath = point?.zipcode && point?.state ? getZipcodePath(point.zipcode, point.state) : '';
+	return {
+		schools: at && geoSectionUrl('schools', at),
+		places: at && geoSectionUrl('places', at),
+		market: zipPath ? geoSectionUrl('market', { path: zipPath }) : null,
+		forSale: at && geoSectionUrl('forSale', { ...at, exclude: id }),
+		sold: at && geoSectionUrl('sold', { ...at, exclude: id }),
+	};
+});
+// Aside: only the sections the upstream supports for the geo type natively; others are hidden.
+const asideGeoUrls = computed<GeoUrls>(() => {
+	const path = store.geoPath;
+	const type = String(store.geo?.type ?? '');
+	return {
+		schools: path && SCHOOLS_GEO_TYPES.includes(type) ? geoSectionUrl('schools', { path }) : null,
+		places: null,
+		market: path && MARKET_GEO_TYPES.includes(type) ? geoSectionUrl('market', { path }) : null,
+		forSale: null,
+		sold: null,
+	};
 });
 
-function loadDetailMore(url: string) {
-	void store.loadMore(url, 'detail');
+/** Section models for the current urls: loading until its url is fetched. No url → hidden. */
+function geoView(urls: GeoUrls) {
+	return Object.fromEntries(
+		GEO_SECTIONS.map((section) => {
+			const entry = store.geoSections[section];
+			const url = urls[section];
+			const current = !!url && entry.url === url;
+			return [
+				section,
+				{ model: current ? entry.model : null, loading: !!url && !(current && entry.done) },
+			];
+		}),
+	) as GeoSectionView;
 }
+const detailGeo = computed(() => geoView(detailGeoUrls.value));
+const asideGeo = computed(() => geoView(asideGeoUrls.value));
+
+function loadSection(urls: GeoUrls, section: GeoSection) {
+	const url = urls[section];
+	if (url) {
+		void store.loadGeoSection(section, url);
+	}
+}
+
 const filters = computed(() => store.filters);
 const geo = computed(() => store.geo);
 
@@ -144,7 +210,7 @@ const closeHref = computed(() => {
 const boundary = ref<string[]>([]);
 // Map shown: the search map view, or the map swapped in over the list beside a listing.
 const showMap = computed(() => view.value === 'map' || detailMap.value);
-// client only (after mount), like the other "more" data
+// client only (after mount)
 onMounted(() =>
 	watch(
 		() => (showMap.value ? store.boundaryKey : null),
@@ -165,7 +231,12 @@ onMounted(() =>
 	),
 );
 
-type ListingPin = { lat: number; lng: number; price: number };
+type ListingPin = {
+	lat: number;
+	lng: number;
+	price: number;
+	status?: { pinTheme: MapPinTheme; icon?: string; sub?: string; subTheme?: string } | null;
+};
 
 // Search map (DS-18): one pin per listing with a position; the pin card is the listing card.
 const markers = computed(() =>
@@ -180,7 +251,10 @@ const markers = computed(() =>
 				position: { lat: pin.lat, lng: pin.lng },
 				title: item.title,
 				label: pin.price > 0 ? shortMoney(pin.price) : undefined,
-				theme: 'primary',
+				theme: pin.status?.pinTheme ?? 'major active',
+				icon: pin.status?.icon || undefined,
+				sub: pin.status?.sub || undefined,
+				subTheme: pin.status?.subTheme,
 				article,
 			},
 		];
@@ -190,15 +264,16 @@ const mapModel = computed<MapUiModel>(() => ({
 	className: 'result-map',
 	fitMarkers: true,
 	gestureHandling: 'greedy',
+	disablePoi: true,
 	boundaryEncoded: boundary.value,
 	markers: markers.value,
 }));
 
 // A listing pin or a card in the map panel opens the listing, like its card link.
 function openMarkerDetail(marker: MapMarker) {
-	const href = marker.article?.href;
+	const href = getHref(marker.article);
 	if (href && href !== route.path) {
-		void router.push(href + query.value);
+		void router.push(href);
 	}
 }
 
@@ -220,7 +295,7 @@ const viewHref = computed(() => {
 	return matchPropertySpaRoute(href)?.id === 'map' ? href + query.value : null;
 });
 const { animating, leaving, applyView } = useViewTransition(pageEl, view);
-const hasDetail = computed(() => !!(detail.value || detailPlaceholder.value || leaving.value));
+const hasDetail = computed(() => !!(detail.value || leaving.value));
 const inDetail = computed(() => view.value === 'detail' || hasDetail.value);
 watch(inDetail, (open) => {
 	if (!open) {
@@ -228,7 +303,7 @@ watch(inDetail, (open) => {
 	}
 });
 
-const pageClass = computed(() => ({
+const pageStatus = computed(() => ({
 	'page-property': true,
 	'result-list': !hasDetail.value,
 	'result-detail': hasDetail.value,
@@ -239,12 +314,6 @@ const pageClass = computed(() => ({
 }));
 
 let detailRequest = 0;
-
-function wait(ms: number) {
-	return new Promise((resolve) => {
-		window.setTimeout(resolve, ms);
-	});
-}
 
 function detailFromArticle(article: ArticleUiModel): PropertyDetailModel {
 	// Card title is "street, city, ST zip"; split it like the full detail until that arrives.
@@ -289,13 +358,6 @@ async function loadDetail(prId: string, animate: boolean) {
 			store.detail = next;
 		}
 	});
-	const fromGrid = view.value !== 'detail';
-	const switching = animate && !fromGrid && store.detail != null;
-	const skeletonAt = Date.now();
-	if (switching) {
-		detailReveal.value = false;
-		detailPlaceholder.value = true;
-	}
 	let article = store.articles.find((item) => item.id === prId);
 	if (!article) {
 		await store.loadPage(`/api/property/search/${geoPathFromPath(route.path)}`);
@@ -304,29 +366,12 @@ async function loadDetail(prId: string, animate: boolean) {
 	if (requestId !== detailRequest || !article) {
 		return;
 	}
-	const nextDetail = detailFromArticle(article);
-	if (switching) {
-		await wait(Math.max(0, 1500 - (Date.now() - skeletonAt)));
-		if (requestId !== detailRequest) {
-			return;
-		}
-		detailPlaceholder.value = false;
-		detailReveal.value = true;
-		store.detail = full ?? nextDetail;
-		applied = true;
-		return;
-	}
-	detailPlaceholder.value = false;
-	store.detail = full ?? nextDetail;
+	// Card data (or the full detail, if it came first) renders directly: no placeholder.
+	store.detail = full ?? detailFromArticle(article);
 	applied = true;
-	if (animate && fromGrid) {
-		detailReveal.value = false;
-		await nextTick();
-		detailReveal.value = true;
+	if (animate && view.value !== 'detail') {
 		await applyView('detail');
-		return;
 	}
-	detailReveal.value = false;
 }
 
 watch(
@@ -335,8 +380,6 @@ watch(
 		const next = viewFromRoute(path);
 		const id = listingIdFromPath(path);
 		if (next !== 'detail') {
-			detailPlaceholder.value = false;
-			detailReveal.value = false;
 			void applyView(next).then(() => {
 				window.setTimeout(() => {
 					if (view.value !== 'detail') {
@@ -369,6 +412,16 @@ watch(filters, (fields) => {
 });
 
 let filterTimer = 0;
+
+function onPage(index: number) {
+	const query = { ...route.query };
+	if (index <= 1) {
+		delete query.index;
+	} else {
+		query.index = String(index);
+	}
+	void router.push({ path: route.path, query });
+}
 
 function onFilterChange() {
 	window.clearTimeout(filterTimer);
@@ -404,32 +457,13 @@ watch(
 	},
 );
 
-// Below-fold sections load after hydration, and again when navigation changes the geo.
-onMounted(() => {
-	watch(
-		moreUrl,
-		(url) => {
-			if (url) {
-				void store.loadMore(url);
-			}
-		},
-		{ immediate: true },
-	);
-	// The open listing's sections: again on every listing change (in-app navigation).
-	watch(
-		detailMoreUrl,
-		(url) => {
-			if (url) {
-				loadDetailMore(url);
-			}
-		},
-		{ immediate: true },
-	);
-});
-
 // Coming from the states list (/property): the store still holds states, not results.
 onMounted(() => {
-	if (store.groups.length && !listingIdFromPath(route.path)) {
+	if (listingIdFromPath(route.path)) {
+		return;
+	}
+	// A search page rendered before the total was on the page state still has the cards.
+	if (store.groups.length || (store.articles.length > 0 && !store.articleTotalCount)) {
 		void loadSearch();
 	}
 });

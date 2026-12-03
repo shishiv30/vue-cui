@@ -310,6 +310,11 @@
 	// (without this the browser pans and cancels the pointer events)
 	touch-action: pan-y pinch-zoom;
 
+	// A prev frame renders first (CSS order 1): start on the current frame before JS mounts.
+	&:has(> img.prev) {
+		transform: translateX(-100%);
+	}
+
 	&:focus {
 		cursor: grabbing;
 	}

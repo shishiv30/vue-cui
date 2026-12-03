@@ -31,6 +31,8 @@ export default defineConfig({
 				'client/src/components/mapModel.ts',
 				'client/src/components/mapMerge.ts',
 				'client/src/components/mapStyles.ts',
+				'client/src/components/Pagination.vue',
+				'client/src/components/paginationModel.ts',
 				'client/src/components/Player.vue',
 				'client/src/components/playerModel.ts',
 				'client/src/components/Radio.vue',

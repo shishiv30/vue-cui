@@ -38,46 +38,27 @@ test('vue ssr search renders market and nearby sections (DS-14)', async () => {
 		appType: 'custom',
 	});
 	try {
-		const { mapMarket } = await vite.ssrLoadModule('/helpers/market.ts');
-		const market = mapMarket(
-			{
-				dailyCityStatisticsList: [
-					{
-						monthYear: '2026/11',
-						allTypeMedianListPrice: 400000,
-						allTypeMedianPricePerSqftHouse: 250,
-						allTypeMedianDom: 40,
-						allTypeTotalInventory: 1200,
-					},
-				],
-			},
-			{ city: 'Austin' },
-			'/property/tx/austin',
-		);
 		const state = {
 			kind: 'search',
-			market,
 			nearby: [
 				{
 					title: 'Nearby cities',
 					links: [{ href: '/property/tx/round-rock', text: 'Round Rock' }],
 				},
 			],
-			moreUrl: '/api/property/search/tx/austin/more',
+			geoPath: 'tx/austin',
+			geo: { state: 'TX', city: 'austin', type: 'city' },
 		};
 		const mod = await vite.ssrLoadModule('/client/src/entry-server.ts');
 		const rendered = await mod.render('/property/tx/austin', state);
-		assert.match(rendered.html, /<h2[^>]*>Austin real estate market<\/h2>/);
-		assert.match(rendered.html, /\$400,000/);
-		assert.match(rendered.html, /href="\/property\/tx\/austin\?price=_300000"/);
-		assert.match(rendered.html, /<summary[^>]*>How much does a home cost in Austin\?<\/summary>/);
 		assert.match(
 			rendered.html,
 			/<a class="link" href="\/property\/tx\/round-rock">Round Rock<\/a>/,
 		);
-		// DS-15: the schools section is in the HTML with its skeleton, filled after mount.
-		assert.match(rendered.html, /<section class="loading section more schools">/);
-		assert.match(rendered.html, /<div class="skeleton"><\/div>/);
+		// Market and schools are lazy: skeletons in the HTML, data only once scrolled into view.
+		assert.match(rendered.html, /<section class="geo-market grid grid-xs-1 loading">/);
+		assert.match(rendered.html, /<section class="geo-schools grid grid-xs-1 loading">/);
+		assert.doesNotMatch(rendered.html, /real estate market<\/h2>/);
 	} finally {
 		await vite.close();
 	}

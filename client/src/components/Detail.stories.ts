@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { expect } from 'storybook/test';
 import Detail from './Detail.vue';
 import type { PropertyDetailModel } from './detailModel';
 
@@ -25,32 +24,14 @@ const meta = {
 		docs: {
 			description: {
 				component:
-					'Listing body: title, tags, photos, description, facts, open houses and history. `placeholder` shows the skeleton. The optional default slot renders page content after the body (hidden while `placeholder`).',
+					'Listing body: title, tags, photos, description, facts, open houses, history, then schools, places, market and nearby homes from `model`. `closeHref` shows the close control.',
 			},
 		},
 	},
-	args: { model, placeholder: false },
+	args: { model },
 } satisfies Meta<typeof Detail>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
-
-/** Page sections after the body go in the default slot. */
-export const WithSlot: Story = {
-	render: (args) => ({
-		components: { Detail },
-		setup: () => ({ args }),
-		template: `
-<Detail v-bind="args">
-	<section class="section">
-		<h2 class="f4 text-bold">Nearby places</h2>
-		<p>Page content rendered after the listing body.</p>
-	</section>
-</Detail>`,
-	}),
-	play: async ({ canvas }) => {
-		await expect(canvas.getByRole('heading', { name: 'Nearby places' })).toBeInTheDocument();
-	},
-};

@@ -203,7 +203,7 @@ describe('mapPropertyToArticle', () => {
 		assert.equal(article.path, `/property/${meta.geo.state.toLowerCase()}/${meta.geo.zipcode}/`);
 		assert.equal(article.title, '101 Mel St, Winters, Runnels County, TX 79567');
 		assert.equal(article.imgTag, 'Hunter Ranch and Realty');
-		assert.deepEqual(article.tags, [{ text: 'Pending', className: 'tip' }]);
+		assert.deepEqual(article.tags, [{ className: 'major', text: 'Active Under Contract' }]);
 		assert.deepEqual(article.attrs, [
 			{ key: 'Est', value: '$135,000', desc: 'Estimate Price' },
 			{ key: 'Bd', value: 3, desc: 'Bedrooms' },

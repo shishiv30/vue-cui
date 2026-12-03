@@ -52,21 +52,41 @@ export type MarketModel = {
 };
 
 /**
- * Below-fold data loaded after mount. Search (`moreUrl`, DS-15): `schools`.
- * Detail (`/api/property/detail/{id}/more`, DS-16): all fields.
+ * Below-fold geo sections, one call each (`/api/geo-section/:section`), made when the section
+ * scrolls into view. Input is geo info: a geo path (search page) or the open listing's point.
  */
-export type MoreModel = {
-	schools?: ListUiModel | null;
-	places?: { title: string; list: ListUiModel }[] | null;
-	market?: MarketModel | null;
-	forSale?: ArticleUiModel[] | null;
-	sold?: ArticleUiModel[] | null;
+export type GeoSectionModels = {
+	schools: ListUiModel | null;
+	places: { title: string; list: ListUiModel }[] | null;
+	market: MarketModel | null;
+	forSale: ArticleUiModel[] | null;
+	sold: ArticleUiModel[] | null;
 };
 
-/** One below-fold call per slot: the search page, and the open listing. */
-export type MoreSlot = 'search' | 'detail';
+export type GeoSection = keyof GeoSectionModels;
 
-export type MoreState = 'loading' | 'loaded' | 'empty' | 'error';
+/** What a page passes to the section components: each section's model and loading flag. */
+export type GeoSectionView = {
+	[K in GeoSection]: { model: GeoSectionModels[K]; loading: boolean };
+};
+
+/** `/api/geo-section/:section` url for a geo path or a point; extra params (e.g. `exclude`). */
+export function geoSectionUrl(section: GeoSection, query: Record<string, string | number>) {
+	const params = new URLSearchParams();
+	Object.entries(query).forEach(([key, value]) => {
+		if (value !== '' && value != null) {
+			params.set(key, String(value));
+		}
+	});
+	return `/api/geo-section/${section}?${params}`;
+}
+
+/** Last request per section: `done` false while it is in flight. */
+export type GeoSectionEntry<K extends GeoSection = GeoSection> = {
+	url: string | null;
+	done: boolean;
+	model: GeoSectionModels[K];
+};
 
 /** One metric of the trends page: a bar list per geo line (helpers/market.ts `mapTrends`). */
 export type TrendsModel = {
@@ -88,6 +108,8 @@ export type PropertyState = {
 	groups: LinkGroup[];
 	states: PageLink[];
 	articles: ArticleUiModel[];
+	/** Listings matching the search, across every page. */
+	articleTotalCount: number;
 	filters: GroupDropdownField[];
 	detail: PropertyDetailModel | null;
 	/** Search page heading, e.g. "Homes for sale in Austin, TX". */
@@ -98,9 +120,9 @@ export type PropertyState = {
 	market: MarketModel | null;
 	trends: TrendsModel | null;
 	nearby: LinkGroup[];
-	moreUrl: string | null;
-	more: Record<MoreSlot, MoreModel | null>;
-	moreState: Record<MoreSlot, MoreState>;
+	/** Search page geo path: input of the aside's geo sections. */
+	geoPath: string | null;
+	geoSections: { [K in GeoSection]: GeoSectionEntry<K> };
 };
 
 export type UiData = {
@@ -119,6 +141,7 @@ const emptyState = (): PropertyState => ({
 	groups: [],
 	states: [],
 	articles: [],
+	articleTotalCount: 0,
 	filters: [],
 	detail: null,
 	heading: null,
@@ -126,12 +149,15 @@ const emptyState = (): PropertyState => ({
 	market: null,
 	trends: null,
 	nearby: [],
-	moreUrl: null,
-	more: { search: null, detail: null },
-	moreState: { search: 'loading', detail: 'loading' },
+	geoPath: null,
+	geoSections: {
+		schools: { url: null, done: false, model: null },
+		places: { url: null, done: false, model: null },
+		market: { url: null, done: false, model: null },
+		forSale: { url: null, done: false, model: null },
+		sold: { url: null, done: false, model: null },
+	},
 });
-
-const moreTokens: Record<MoreSlot, number> = { search: 0, detail: 0 };
 
 export const usePropertyStore = defineStore('property', {
 	state: emptyState,
@@ -154,6 +180,9 @@ export const usePropertyStore = defineStore('property', {
 			}
 			if (Array.isArray(data.articles)) {
 				this.articles = data.articles;
+			}
+			if ('articleTotalCount' in data) {
+				this.articleTotalCount = data.articleTotalCount ?? 0;
 			}
 			if (Array.isArray(data.groups)) {
 				this.groups = data.groups;
@@ -193,34 +222,29 @@ export const usePropertyStore = defineStore('property', {
 			if ('nearby' in data) {
 				this.nearby = data.nearby ?? [];
 			}
-			if ('moreUrl' in data) {
-				this.moreUrl = data.moreUrl ?? null;
+			if ('geoPath' in data) {
+				this.geoPath = data.geoPath ?? null;
 			}
 		},
-		/**
-		 * One below-fold call per slot, after mount. A newer call in the same slot wins; the
-		 * sections keep their reserved height in every state.
-		 */
-		async loadMore(url: string, slot: MoreSlot = 'search') {
-			const token = ++moreTokens[slot];
-			this.moreState[slot] = 'loading';
-			this.more[slot] = null;
+		/** One geo section call; skipped when `url` is already loaded or loading. A newer url wins; a failure can retry. */
+		async loadGeoSection(section: GeoSection, url: string) {
+			const entry = this.geoSections[section];
+			if (entry.url === url) {
+				return;
+			}
+			Object.assign(entry, { url, done: false, model: null });
+			let model = null;
+			let failed = false;
 			try {
 				const response = await fetch(url);
-				const more = response.ok ? ((await response.json()) as MoreModel) : null;
-				if (token !== moreTokens[slot]) {
-					return;
-				}
-				this.more[slot] = more;
-				this.moreState[slot] = !more
-					? 'error'
-					: Object.values(more).some(Boolean)
-						? 'loaded'
-						: 'empty';
+				failed = !response.ok;
+				model = failed ? null : await response.json();
 			} catch {
-				if (token === moreTokens[slot]) {
-					this.moreState[slot] = 'error';
-				}
+				failed = true;
+			}
+			if (entry.url === url) {
+				// A failed call is not remembered: the same url can load again later (e.g. back to that listing).
+				Object.assign(entry, { url: failed ? null : url, done: true, model });
 			}
 		},
 		async loadPage(url: string) {

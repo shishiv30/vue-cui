@@ -22,6 +22,7 @@ type ArticleStoryArgs = {
 	className: string;
 	toggleStatus: boolean | null;
 	toggleStyle: 'heart' | 'star' | 'bookmark';
+	noSlider: boolean;
 	model?: ArticleUiModel;
 };
 
@@ -110,6 +111,11 @@ const meta = {
 			description: 'Icon of the toggle button.',
 			table: { category: 'props', type: { summary: "'heart' | 'star' | 'bookmark'" } },
 		},
+		noSlider: {
+			control: 'boolean',
+			description: 'Show only the first photo, never the photo slider.',
+			table: { category: 'props', type: { summary: 'boolean' } },
+		},
 	},
 } satisfies Meta<ArticleStoryArgs>;
 
@@ -131,6 +137,7 @@ export const Default: Story = {
 		className: articleMock.className ?? '',
 		toggleStatus: true,
 		toggleStyle: 'heart',
+		noSlider: false,
 	},
 	render: (args) => ({
 		components: { Article },
@@ -166,6 +173,7 @@ export const Default: Story = {
 				:model="model"
 				:toggle-status="status"
 				:toggle-style="args.toggleStyle"
+				:no-slider="args.noSlider"
 				@toggle="onToggle"
 			/>
 		</div>`,

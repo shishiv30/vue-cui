@@ -1,4 +1,5 @@
-import { formatPrice, formatNumber } from '../client/js/core/format.js';
+import { formatNumber } from '../client/js/core/format.js';
+import { shortMoney } from './market.js';
 import { geoDistance, getCityPath, getGeoDisplayText, getZipcodePath } from './geo.js';
 import {
 	mapHistoryRowsToTimelineComp,
@@ -90,7 +91,12 @@ export function mapSOADataListToCards(soaListings: any) {
 		const geo = metadata?.geo;
 		const pin =
 			typeof geo?.lat === 'number' && typeof geo?.lng === 'number'
-				? { lat: geo.lat, lng: geo.lng, price: Number(metadata.price) || 0 }
+				? {
+						lat: geo.lat,
+						lng: geo.lng,
+						price: Number(metadata.price) || 0,
+						status: getListingStatus(metadata),
+					}
 				: null;
 		return { ...card, pin };
 	});
@@ -168,66 +174,96 @@ export function mapPropertyToAttrs(property: any, allAttrs = false) {
 }
 
 /**
+ * Listing status for the map pin and the card tags (one source of truth).
+ * `theme`: for sale `major active`, pending `major`, sold `gray`, rental `tip`.
+ * `icon` (for sale only): open house, else price up (`safe active`) / down (`danger active`). `sub`: New or Coming Soon.
+ */
+export function getListingStatus(property: any) {
+	const name = String(property.listingStatus?.name || '').toUpperCase();
+	const displayName = String(property.listingStatus?.displayName || '');
+	const rental = !!property.isRental;
+	const active = name === 'ACTIVE';
+	const comingSoon = active && displayName === 'Coming Soon';
+	const dom = Number(property.daysOnMarket);
+	const isNew =
+		!comingSoon && (active || rental) && property.daysOnMarket != null && dom >= 0 && dom <= 7;
+	const priceChange = Number(property.priceChange) || 0;
+	const showPriceChange =
+		active && !comingSoon && priceChange !== 0 && property.price - priceChange > 0;
+
+	let status: { theme: string; text: string } | null = null;
+	if (rental) {
+		status = { theme: 'tip', text: 'For Rent' };
+	} else if (name === 'SOLD') {
+		status = { theme: 'gray', text: 'Sold' };
+	} else if (name === 'PENDING') {
+		status = {
+			theme: 'major',
+			text: displayName === 'Active Under Contract' ? 'Active Under Contract' : 'Pending',
+		};
+	} else if (active) {
+		status = { theme: 'major active', text: 'For Sale' };
+	}
+	if (!status) {
+		return null;
+	}
+
+	let icon = '';
+	let iconText = '';
+	let iconTheme = status.theme;
+	if (active && !rental) {
+		if (property.openHouses?.length > 0) {
+			icon = 'icon-calendar';
+			iconText = 'Open House';
+		} else if (showPriceChange) {
+			icon = priceChange > 0 ? 'icon-level-up' : 'icon-level-down';
+			iconText = shortMoney(Math.abs(priceChange));
+			iconTheme = priceChange > 0 ? 'safe active' : 'danger active';
+		}
+	}
+	const sub = comingSoon ? 'Soon' : isNew ? 'New' : '';
+	return {
+		...status,
+		// price up / down forces the pin to safe / danger
+		pinTheme: iconTheme,
+		icon,
+		iconTheme,
+		iconText,
+		sub,
+		subTheme: comingSoon ? 'info' : 'safe',
+	};
+}
+
+/**
+ * Listing tags, most important first: open house / price change, New / Soon, then status
+ * (For Sale, Pending, Sold, For Rent). The card shows only the first; the detail shows all.
+ */
+function getStatusTags(property: any) {
+	const s = getListingStatus(property);
+	if (!s) {
+		return [];
+	}
+	const tags: { className: string; text?: string; icon?: string }[] = [];
+	if (s.icon) {
+		tags.push({ className: s.iconTheme, icon: s.icon, text: s.iconText || undefined });
+	}
+	if (s.sub) {
+		tags.push({ className: `${s.subTheme} active`, text: s.sub });
+	}
+	tags.push({ className: s.theme, text: s.text });
+	return tags;
+}
+
+/**
  * Map normalized property metadata to the article card shape used by the `Article` component.
  *
  * @param {object} property — metadata from `mapSOADataToMetadata`
  * @returns {object}
  */
 export function mapPropertyToArticle(property: any, isFull = false) {
-	const listingStatus = property.listingStatus;
-	const status =
-		listingStatus &&
-		typeof listingStatus === 'object' &&
-		/** @type {Record<string, unknown>} */ listingStatus.name != null
-			? String(/** @type {Record<string, unknown>} */ listingStatus.name)
-			: '';
-	const daysOnMarket = property.daysOnMarket;
 	const officeListName = property.officeListName;
 
-	let tags = [];
-
-	switch (status.toUpperCase()) {
-		case 'ACTIVE': {
-			const openHouse = property.openHouses;
-			const dom = daysOnMarket;
-			if (openHouse && openHouse.length > 0) {
-				tags.push({ className: 'safe active', text: 'Open House' });
-			} else if ((dom && parseInt(dom, 10) <= 7) || dom === 0) {
-				tags.push({ className: 'safe active', text: 'New' });
-			} else {
-				tags.push({ className: 'safe active', text: 'For Sale' });
-			}
-			break;
-		}
-		case 'PENDING':
-			tags.push({
-				text: 'Pending',
-				className: 'tip',
-			});
-			break;
-		case 'SOLD':
-			tags.push({ className: 'minor', text: 'Sold' });
-			break;
-
-		case 'OFF_MARKET':
-			tags.push({ className: 'minor', text: 'Off Market' });
-			break;
-
-		case 'REMOVED':
-			tags.push({ className: 'minor', text: 'Removed' });
-			break;
-	}
-
-	if (property.priceChange && status.toUpperCase() === 'ACTIVE') {
-		if (property.priceChange > 0) {
-			tags.push({ className: 'safe', text: `Increased ${formatPrice(property.priceChange)}` });
-		} else if (property.priceChange < 0) {
-			tags.push({
-				className: 'danger',
-				text: `Reduced ${formatPrice(Math.abs(property.priceChange))}`,
-			});
-		}
-	}
+	const tags = getStatusTags(property);
 
 	let attrs = mapPropertyToAttrs(property, isFull);
 

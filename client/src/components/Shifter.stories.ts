@@ -10,7 +10,7 @@ type ShifterExposed = {
 };
 
 type ShifterStoryArgs = {
-	items: string[];
+	items: unknown[];
 	step: number;
 	className: string;
 	model?: ShifterUiModel;

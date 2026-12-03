@@ -199,6 +199,8 @@ function toPageState(classified: ClassifiedPage, data: Record<string, unknown> |
 			classified.action === 'search'
 				? ((pageData?.articles as unknown[]) ?? articleComponent?.data ?? [])
 				: [],
+		articleTotalCount:
+			classified.action === 'search' ? Number(pageData?.articleTotalCount) || 0 : 0,
 		filters:
 			classified.action === 'search'
 				? filterFields({
@@ -210,11 +212,15 @@ function toPageState(classified: ClassifiedPage, data: Record<string, unknown> |
 				: [],
 		detail: classified.action === 'search' ? (pageData?.detail ?? data?.detail ?? null) : null,
 		heading: classified.action === 'search' ? (pageData?.heading ?? null) : null,
-		boundaryKey: classified.action === 'search' ? ((pageData?.boundaryKey as string) ?? null) : null,
+		boundaryKey:
+			classified.action === 'search' ? ((pageData?.boundaryKey as string) ?? null) : null,
 		market: geoPage ? (pageData?.market ?? null) : null,
 		trends: classified.action === 'trends' ? (pageData?.trends ?? null) : null,
 		nearby: geoPage ? (pageData?.nearby ?? []) : [],
-		moreUrl: classified.action === 'search' ? (pageData?.moreUrl ?? null) : null,
+		geoPath: classified.action === 'search' ? ((pageData?.geoPath as string) ?? null) : null,
+		// Page geo (type decides which aside geo sections the upstream supports).
+		geo:
+			classified.action === 'search' ? ((pageData?.geo as Record<string, unknown>) ?? null) : null,
 	};
 	const description =
 		ui?.seo?.description ||
@@ -229,6 +235,7 @@ function toPageState(classified: ClassifiedPage, data: Record<string, unknown> |
 					kind: page.kind,
 					groups: page.groups,
 					articles: page.articles,
+					articleTotalCount: page.articleTotalCount,
 					filters: page.filters,
 					detail: page.detail,
 					heading: page.heading,
@@ -236,7 +243,7 @@ function toPageState(classified: ClassifiedPage, data: Record<string, unknown> |
 					market: page.market,
 					trends: page.trends,
 					nearby: page.nearby,
-					moreUrl: page.moreUrl,
+					geoPath: page.geoPath,
 					header: page.header,
 					footer: page.footer,
 					breadcrumb: page.breadcrumb,
@@ -264,6 +271,7 @@ function toPageState(classified: ClassifiedPage, data: Record<string, unknown> |
 				breadcrumb: page.breadcrumb,
 				groups: page.groups,
 				articles: page.articles,
+				articleTotalCount: page.articleTotalCount,
 				filters: page.filters,
 				detail: page.detail,
 				heading: page.heading,
@@ -271,7 +279,7 @@ function toPageState(classified: ClassifiedPage, data: Record<string, unknown> |
 				market: page.market,
 				trends: page.trends,
 				nearby: page.nearby,
-				moreUrl: page.moreUrl,
+				geoPath: page.geoPath,
 			},
 		},
 	};

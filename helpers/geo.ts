@@ -232,6 +232,33 @@ export function findLocalGeo(geo: any, data: any) {
 	return (Array.isArray(list) && list.find((item: any) => item.path === path)) || null;
 }
 
+/** Geo types with a native schools input upstream (top-rated by geo; docs/api/geo-sections.md). */
+export const SCHOOLS_GEO_TYPES = [geoType.city, geoType.zipcode, geoType.neighborhood];
+/** Geo types the market upstream supports. */
+export const MARKET_GEO_TYPES = [
+	geoType.city,
+	geoType.zipcode,
+	geoType.county,
+	geoType.neighborhood,
+];
+
+/**
+ * Local geo record (state, county, city, neighborhood or zipcode) whose `path` matches, or null.
+ * Records carry `lat` / `lng` (the geo's default point) and the upstream ids (`data/index.js`).
+ */
+export function findGeoByPath(path: string, data: any) {
+	if (!path || !data) {
+		return null;
+	}
+	for (const key of ['city', 'zipcode', 'neighborhood', 'county', 'state']) {
+		const found = Array.isArray(data[key]) && data[key].find((item: any) => item.path === path);
+		if (found) {
+			return found;
+		}
+	}
+	return null;
+}
+
 export function getGeoCityByCityState(city: any, state: any) {
 	let cityPath = getCityPath(city, state);
 	if (cityPath) {

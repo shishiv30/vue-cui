@@ -10,7 +10,8 @@
 			</ul>
 		</nav>
 		<main class="fixed">
-			<Market v-if="market" :model="market" h1 />
+			<GeoMarket v-if="market" :model="market" h1 />
+			<Faq v-if="market" :items="market.faq" />
 			<h1 v-else class="f2 text-bold">{{ title }}</h1>
 			<section v-for="block in trends" :key="block.title" class="section trends grid grid-xs-1">
 				<h2 class="f4 text-bold">{{ block.title }}</h2>
@@ -37,10 +38,11 @@ import { usePropertyStore } from '../store';
 import Header from '../components/Header.vue';
 import { headerMock } from '../components/headerModel';
 import LinkGroups from './LinkGroups.vue';
-import Market from './Market.vue';
+import Faq from '../components/Faq.vue';
+import GeoMarket from '../components/GeoMarket.vue';
 import PageFooter from './PageFooter.vue';
 
-/** Market trends: tiles (Market), 6-month CSS bars per metric and geo, nearby cities. */
+/** Market trends: tiles (GeoMarket), 6-month CSS bars per metric and geo, nearby cities. */
 const store = usePropertyStore();
 const route = useRoute();
 const header = headerMock;

@@ -6,7 +6,7 @@ Verified 2026-12-01 on the school **stage** host (DS-02). Sample: Austin TX city
 
 - **Purpose:** top-rated public schools of a city (geo search "more"); assigned schools of a point (detail page).
 - **Base URL:** `{SCHOOL_API_DOMAIN}` (includes the service path prefix).
-- **Used by (REQ §2):** city schools → geo search `GET /api/property/search/:geoPath(*)/more` → `{ schools }`; assigned schools → detail `GET /api/property/detail/:prId/more` → `{ schools }`.
+- **Used by (REQ §2):** `GET /api/geo-section/schools` (see [geo-sections.md](geo-sections.md)): city/zip/nbhd path → native schools; county/state/point or listing → assigned schools of lat/lng.
 
 ## 2. Auth and config
 

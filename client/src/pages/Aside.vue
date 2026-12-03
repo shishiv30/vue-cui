@@ -1,37 +1,41 @@
 <template>
-	<aside v-if="market || nearby.length || moreUrl" class="geo-info fixed">
-		<Market v-if="market" :model="market" />
+	<aside
+		v-if="
+			nearby.length ||
+			geo.market.loading ||
+			geo.market.model ||
+			geo.schools.loading ||
+			geo.schools.model
+		"
+		class="geo-info fixed"
+	>
 		<LinkGroups :groups="nearby" />
-		<section v-if="moreUrl" class="section more schools" :class="state">
-			<h2 class="f4 text-bold">Top-rated public schools</h2>
-			<div class="skeleton"></div>
-			<List v-if="schools" :model="schools" />
-			<p class="more-empty">No school ratings for this area yet.</p>
-			<p class="more-error">
-				Schools could not load.
-				<button type="button" class="btn" @click="emit('retry')">Try again</button>
-			</p>
-		</section>
+		<GeoMarket
+			:model="geo.market.model"
+			:loading="geo.market.loading"
+			@visible="emit('section', 'market')"
+		/>
+		<Faq :items="geo.market.model?.faq" />
+		<GeoSchools
+			heading="Top-rated public schools"
+			:model="geo.schools.model"
+			:loading="geo.schools.loading"
+			@visible="emit('section', 'schools')"
+		/>
 	</aside>
 </template>
 
 <script setup lang="ts">
-import List from '../components/List.vue';
-import type { ListUiModel } from '../components/listModel';
+import Faq from '../components/Faq.vue';
+import GeoMarket from '../components/GeoMarket.vue';
+import GeoSchools from '../components/GeoSchools.vue';
 import LinkGroups from './LinkGroups.vue';
-import Market from './Market.vue';
-import type { LinkGroup, MarketModel, MoreState } from '../store';
+import type { GeoSection, GeoSectionView, LinkGroup } from '../store';
 
-/** Search-page aside: market, nearby links, and top-rated schools. */
+/** Search-page aside: market, nearby links and top-rated schools, each geo section lazy. */
 defineProps<{
-	market: MarketModel | null;
 	nearby: LinkGroup[];
-	moreUrl: string | null;
-	schools?: ListUiModel | null;
-	state: MoreState;
+	geo: GeoSectionView;
 }>();
-
-const emit = defineEmits<{
-	retry: [];
-}>();
+const emit = defineEmits<{ section: [GeoSection] }>();
 </script>

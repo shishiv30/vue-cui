@@ -6,20 +6,14 @@
 	@include gap-size();
 	color: var(--panel-color);
 	background-color: var(--panel-color-bg);
-	margin-top: var(--panel-gap-y);
-	margin-bottom: var(--panel-gap-y);
 	padding-left: var(--panel-gap-x);
 	padding-right: var(--panel-gap-x);
 	padding-top: var(--panel-gap-y);
 	padding-bottom: var(--panel-gap-y);
+	border: var(--panel-border-weight) solid transparent;
+	border-radius: var(--panel-radius);
+	@include box-shadow();
 
-	&.inline {
-		margin-top: 0;
-		margin-bottom: 0;
-		padding-top: var(--panel-gap-y);
-		padding-bottom: var(--panel-gap-y);
-		@include box-shadow();
-	}
 	&.outline {
 		border: var(--panel-border-weight) solid transparent;
 		border-color: var(--panel-color-border);
