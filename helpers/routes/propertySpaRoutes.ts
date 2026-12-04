@@ -18,15 +18,15 @@ const { STATE, GEO_SLUG, MAP_COORD, GEO_TAIL } = PROPERTY_SEG;
 /** Trends place: a city, a zip, or `<city>/<neighborhood>` (same slugs as the geo search). */
 const TRENDS_PLACE = '[^/@]+(?:/[^/@]+)?';
 
-/** Search is `/property/<geoPath>/`. A listing is `/property/<geoPath>/detail_<propertyId>`. */
+/** Search is `/property/<geoPath>[/sold|/rentals]`. A listing is `/property/detail_<propertyId>`. */
 export const PROPERTY_SPA_ROUTES = {
 	trends: {
 		source: `^/property/trends/(${STATE})/(${TRENDS_PLACE})/?$`,
 		paramNames: ['state', 'place'],
 	},
 	map: {
-		source: `^/property/(${STATE})(?:/(${GEO_SLUG}))?/(${MAP_COORD})/?$`,
-		paramNames: ['state', 'geoSlug', 'coords'],
+		source: `^/property/(${STATE})(?:/(${GEO_SLUG}))?(?:/(sold|rentals))?/(${MAP_COORD})/?$`,
+		paramNames: ['state', 'geoSlug', 'status', 'coords'],
 	},
 	geo: {
 		source: `^/property(${GEO_TAIL})/?$`,
@@ -104,35 +104,61 @@ export function geoPathFromPath(pathname: string) {
 		.replace(/\/detail_[^/]+\/?$/, '');
 }
 
-/** Old detail URLs become `/property/<geoPath>/detail_<propertyId>`. */
+/** Listing status in the path: for sale `''`, sold `/sold`, rental `/rentals`. Keys match `propertyStatus[]`. */
+export const STATUS_PATH: Record<string, string> = { sold: '/sold', rental: '/rentals' };
+
+/** `ca/sf/sold/@1,2` → `{ geoPath: 'ca/sf/@1,2', status: 'sold' }`. */
+export function splitStatusFromGeoPath(geoPath: string) {
+	const segments = String(geoPath || '')
+		.replace(/^\/+|\/+$/g, '')
+		.split('/');
+	const index = segments.findIndex(
+		(segment, i) => i > 0 && (segment === 'sold' || segment === 'rentals'),
+	);
+	if (index < 0) {
+		return { geoPath: segments.join('/'), status: '' };
+	}
+	const status = segments[index] === 'sold' ? 'sold' : 'rental';
+	segments.splice(index, 1);
+	return { geoPath: segments.join('/'), status };
+}
+
+/** Search canonical: `/property/<geoPath>` + status suffix, no query. */
+export function searchCanonicalPath(geoPath: string, status = '') {
+	const trimmed = String(geoPath || '').replace(/^\/+|\/+$/g, '');
+	return `/property${trimmed ? `/${trimmed}` : ''}${STATUS_PATH[status] || ''}`;
+}
+
+/**
+ * Redirect target for old URLs (301), or the url itself.
+ * A listing is always `/property/detail_<propertyId>`: geo-prefixed, `/property/detail/...` and `?id=` forms move there.
+ * Search status moves from `?propertyStatus[]=` into the path (`/sold`, `/rentals`).
+ */
 export function canonicalPropertyUrl(url: string) {
 	const [path, search = ''] = String(url || '').split('?');
 	const params = new URLSearchParams(search);
-	const queryId = params.get('id');
-	const legacy = path.match(/^\/property\/detail\/([a-z]{2})\/([^/]+)\/([^/]+)\/?$/i);
-	if (legacy) {
-		const id = encodeURIComponent(legacy[3]);
-		return `/property/${legacy[1].toLowerCase()}/${legacy[2]}/detail_${id}`;
+	const legacy = path.match(/^\/property\/detail\/(?:[a-z]{2}\/[^/]+\/)?([^/]+)\/?$/i);
+	const listingId = legacy ? legacy[1] : listingIdFromPath(path);
+	const queryId = /^\/property(\/|$)/i.test(path) ? params.get('id') : null;
+	const id = listingId || queryId;
+	if (id && /^\/property(\/|$)/i.test(path)) {
+		const target = propertyListingHref(id);
+		return target === path ? url : target;
 	}
-	const short = path.match(/^\/property\/detail\/([^/]+)\/?$/i);
-	if (short && !path.includes('/detail_')) {
-		return `/property/detail_${encodeURIComponent(short[1])}`;
-	}
-	if (queryId && !listingIdFromPath(path)) {
-		params.delete('id');
+	const status = params.get('propertyStatus[]') || params.get('propertyStatus') || '';
+	if (STATUS_PATH[status] && /^\/property\/[a-z]{2}(\/|$)/i.test(path)) {
+		params.delete('propertyStatus[]');
+		params.delete('propertyStatus');
+		const { geoPath } = splitStatusFromGeoPath(path.replace(/^\/property\//, ''));
+		const coords = geoPath.match(/\/(@[^/]+)$/);
+		const base = searchCanonicalPath(geoPath.replace(/\/@[^/]+$/, ''), status);
 		const rest = params.toString();
-		const base = path.replace(/\/+$/, '');
-		return `${base}/detail_${encodeURIComponent(queryId)}${rest ? `?${rest}` : ''}`;
+		return `${base}${coords ? `/${coords[1]}` : ''}${rest ? `?${rest}` : ''}`;
 	}
-	return search ? `${path}?${search}` : path;
+	return url;
 }
 
-/** `/property/<geoPath>/detail_<propertyId>` */
-export function propertyListingHref(geoPath: string, propertyId: string) {
-	const trimmed = String(geoPath || '').replace(/^\/+|\/+$/g, '');
-	const path = trimmed ? `/property/${trimmed}` : '/property';
-	if (!propertyId) {
-		return `${path}/`;
-	}
-	return `${path}/detail_${encodeURIComponent(propertyId)}`;
+/** A listing: `/property/detail_<propertyId>`, whatever search it was opened from. */
+export function propertyListingHref(propertyId: string) {
+	return `/property/detail_${encodeURIComponent(propertyId)}`;
 }

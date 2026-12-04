@@ -218,6 +218,9 @@ function toPageState(classified: ClassifiedPage, data: Record<string, unknown> |
 		trends: classified.action === 'trends' ? (pageData?.trends ?? null) : null,
 		nearby: geoPage ? (pageData?.nearby ?? []) : [],
 		geoPath: classified.action === 'search' ? ((pageData?.geoPath as string) ?? null) : null,
+		// `<link rel="canonical">` path; the SSR shell falls back to the request path without query.
+		canonical: (pageData?.canonical as string) || null,
+		status: classified.action === 'search' ? ((pageData?.status as string) ?? '') : '',
 		// Page geo (type decides which aside geo sections the upstream supports).
 		geo:
 			classified.action === 'search' ? ((pageData?.geo as Record<string, unknown>) ?? null) : null,
@@ -244,6 +247,7 @@ function toPageState(classified: ClassifiedPage, data: Record<string, unknown> |
 					trends: page.trends,
 					nearby: page.nearby,
 					geoPath: page.geoPath,
+					status: page.status,
 					header: page.header,
 					footer: page.footer,
 					breadcrumb: page.breadcrumb,
@@ -293,12 +297,15 @@ async function loadClassified(req: Request, classified: ClassifiedPage) {
 			if (listing) {
 				req.query.geoPath = listing[1];
 				req.query.prId = decodeURIComponent(listing[2]);
+				if (!listing[1]) {
+					req.query.listingCity = 'true';
+				}
 			} else {
 				req.query.geoPath = tail;
 			}
 		} else if (classified.spa.id === 'map') {
-			const { state, geoSlug, coords } = classified.spa.params;
-			req.query.geoPath = [state, geoSlug, coords].filter(Boolean).join('/');
+			const { state, geoSlug, status, coords } = classified.spa.params;
+			req.query.geoPath = [state, geoSlug, status, coords].filter(Boolean).join('/');
 		}
 		if (req.query.id && !req.query.prId) {
 			req.query.prId = req.query.id;

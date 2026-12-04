@@ -6,7 +6,9 @@ import {
 	findLocalGeo,
 	getGeoIds,
 	getNearbyCityLinks,
+	getCityPath,
 	getPathByGeo,
+	getZipcodePath,
 	getPropertyBreadcrumb,
 	getStatesForSitemap,
 	getZipcodesForSitemap,
@@ -26,6 +28,11 @@ import { headerData } from '../page/header.js';
 import { footerData } from '../page/footer.js';
 import { getImgCdnUrl } from '../../helpers/url.js';
 import { getFilterByQuery } from '../../helpers/filter.js';
+import {
+	propertyListingHref,
+	searchCanonicalPath,
+	splitStatusFromGeoPath,
+} from '../../helpers/routes/propertySpaRoutes.js';
 import { filterFields as buildFilterFields } from '../page/filter.js';
 
 /**
@@ -62,6 +69,15 @@ function getGeoSections(geo, geoIds) {
 	};
 }
 
+/** Listing status in search-filter terms: rental, for sale (active / pending) or sold (anything else). */
+function listingStatusOf(meta) {
+	if (meta.isRental) {
+		return 'rental';
+	}
+	const name = String(meta.listingStatus?.name || '').toUpperCase();
+	return name && name !== 'ACTIVE' && name !== 'PENDING' ? 'sold' : '';
+}
+
 function getSeo(geo, placeName) {
 	const place = placeName || 'Property';
 	const typePart = geo && geo.type ? `${geo.type} ` : '';
@@ -80,7 +96,12 @@ export default {
 		let geo;
 		const prId = req.query.id || req.query.prId;
 
-		const geoPathRaw = String(req.query.geoPath || '').replace(/^\/+|\/+$/g, '');
+		// `/sold` and `/rentals` in the path are the status filter, not part of the geo.
+		const split = splitStatusFromGeoPath(String(req.query.geoPath || ''));
+		const geoPathRaw = split.geoPath;
+		if (split.status) {
+			req.query['propertyStatus[]'] = split.status;
+		}
 		if (geoPathRaw && geoPathRaw !== 'search') {
 			geo = getGeoByPath(geoPathRaw);
 		} else if ((req.query.ip || req.ip) && !prId) {
@@ -93,6 +114,9 @@ export default {
 			geo,
 			prId,
 			filter: getFilterByQuery(req.query),
+			status: split.status || String(req.query['propertyStatus[]'] || ''),
+			// `/property/detail_<id>` page: the list beside it is the listing's zip (or city) + status.
+			listingCity: !geo && !!prId && req.query.listingCity === 'true',
 		};
 	},
 	preload: function (_req, model) {
@@ -103,18 +127,42 @@ export default {
 		return [{ as: 'image', href }];
 	},
 	get: async function (payload) {
-		const { geo, prId, filter } = uiPayloadToPayload(payload);
+		let { geo, prId, filter } = uiPayloadToPayload(payload);
+		let status = payload.status || '';
+		let listingRaw = null;
+		let historiesRaw = null;
+		if (payload.listingCity) {
+			// Listing first: its address decides the search geo (one extra upstream round trip).
+			[listingRaw, historiesRaw] = await Promise.all([
+				getPropertyListingInfoById(prId),
+				getPropertyHistoryById(prId),
+			]);
+			const meta = apiDataToUiData(listingRaw, historiesRaw, null).detail?.metadata;
+			// Zip search (smaller area, more likely to hold the listing); city when there is no zip.
+			const listGeoPath = meta?.geo?.zipcode
+				? getZipcodePath(meta.geo.zipcode, meta.geo.state)
+				: meta?.geo?.city
+					? getCityPath(meta.geo.city, meta.geo.state)
+					: '';
+			if (listGeoPath) {
+				geo = getGeoByPath(listGeoPath);
+				status = listingStatusOf(meta);
+				filter = getFilterByQuery({ 'propertyStatus[]': status });
+			}
+		}
 		const context = pageContext(geo ?? null);
 		const welcomeImage = getImgCdnUrl(context.metadata.cdnHost, '/welcome.webp');
 
 		// geoIds feed market, nearby links and schools (DS-15); ids stay server-side.
 		// prId is the propertyId from `detail_<propertyId>`.
 		const geoIds = getGeoIds(geo, getGeoData());
-		let [nearbyRaw, listingRaw, historiesRaw, sections] = await Promise.all([
+		const sections = getGeoSections(geo, geoIds);
+		const fetchListing = prId && !listingRaw;
+		let nearbyRaw;
+		[nearbyRaw, listingRaw, historiesRaw] = await Promise.all([
 			geo ? searchHouse(geo, filter) : Promise.resolve(null),
-			prId ? getPropertyListingInfoById(prId) : Promise.resolve(null),
-			prId ? getPropertyHistoryById(prId) : Promise.resolve(null),
-			Promise.resolve(getGeoSections(geo, geoIds)),
+			fetchListing ? getPropertyListingInfoById(prId) : Promise.resolve(listingRaw),
+			fetchListing ? getPropertyHistoryById(prId) : Promise.resolve(historiesRaw),
 		]);
 
 		const { detail, articles, articleTotalCount } = apiDataToUiData(
@@ -129,6 +177,12 @@ export default {
 		const place = geo ? getGeoPlaceName(sections.geo || geo) : '';
 		const seoSource = buildDetailSeo(detail) || getSeo(geo, place);
 		const title = seoSource.title || 'Property';
+		// One url per listing, one per geo search (status, no filters).
+		const canonical = prId
+			? propertyListingHref(prId)
+			: sections.geoPath
+				? searchCanonicalPath(sections.geoPath, status)
+				: null;
 		const description = seoSource.description || seoSource.desc || '';
 
 		return {
@@ -153,6 +207,9 @@ export default {
 				boundaryKey: getBoundaryKey(geoIds?.geo ?? geo),
 				nearby: sections.nearby,
 				geoPath: sections.geoPath,
+				// list status (`sold` / `rental` / ''): with geoPath, the search url a listing closes to
+				status,
+				canonical,
 				groups:
 					!geo && !prId
 						? [{ title: 'Browse by state', links: getStatesForSitemap('/property') }]

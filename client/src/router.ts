@@ -31,8 +31,7 @@ export function createPropertyRouter(history: RouterHistory = createWebHistory()
 			},
 			{
 				path: '/property/detail/:state/:place/:propertyId',
-				redirect: (to) =>
-					`/property/${String(to.params.state).toLowerCase()}/${to.params.place}/detail_${encodeURIComponent(String(to.params.propertyId))}`,
+				redirect: (to) => `/property/detail_${encodeURIComponent(String(to.params.propertyId))}`,
 			},
 			{
 				path: '/property/detail/:propertyId',

@@ -141,15 +141,16 @@ app.use(async (req, res, next) => {
 		const title = pageState?.title || (isDocument ? 'Document' : 'Property');
 		template = template.replace('<title>Property</title>', `<title>${title}</title>`);
 		const rendered = await render(url, pageState);
+		// SSR-only head tags (canonical, preload); the client does not update them.
+		const attr = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+		const canonical = (pageState as { canonical?: string } | undefined)?.canonical || req.path;
+		const head = [`<link rel="canonical" href="${attr(config.appHost + canonical)}" />`];
 		const preloadImage = listingPreload(rendered.state as ListingPreloadState);
 		if (preloadImage) {
-			const href = preloadImage.replace(/"/g, '%22');
-			template = template.replace(
-				'</head>',
-				`\t<link rel="preload" href="${href}" as="image" />\n</head>`,
-			);
+			head.push(`<link rel="preload" href="${attr(preloadImage)}" as="image" />`);
 		}
 		const page = template
+			.replace('<!--app-head-->', head.join('\n\t'))
 			.replace('<!--app-html-->', rendered.html)
 			.replace('<!--app-state-->', JSON.stringify(rendered.state).replace(/</g, '\\u003c'));
 		res.status(200).set({ 'Content-Type': 'text/html' }).end(page);

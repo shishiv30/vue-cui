@@ -1,6 +1,6 @@
 import { formatNumber } from '../client/js/core/format.js';
 import { shortMoney } from './market.js';
-import { geoDistance, getCityPath, getGeoDisplayText, getZipcodePath } from './geo.js';
+import { geoDistance, getGeoDisplayText } from './geo.js';
 import {
 	mapHistoryRowsToTimelineComp,
 	mapOpenHousesToComp,
@@ -269,12 +269,6 @@ export function mapPropertyToArticle(property: any, isFull = false) {
 
 	const geo = property.geo;
 	const displayAddress = getGeoDisplayText(geo);
-	const geoPath =
-		geo?.zipcode && geo?.state
-			? getZipcodePath(geo.zipcode, geo.state)
-			: geo?.city && geo?.state
-				? getCityPath(geo.city, geo.state)
-				: '';
 
 	return {
 		metadata: property,
@@ -287,7 +281,8 @@ export function mapPropertyToArticle(property: any, isFull = false) {
 		imgTag: officeListName,
 		imgAlt: displayAddress,
 		title: displayAddress,
-		path: geoPath ? `/property/${geoPath}/` : '/property/',
+		// One url per listing: `/property/detail_<id>` (getHref appends the id).
+		path: '/property/',
 		tags,
 		attrs,
 	};
