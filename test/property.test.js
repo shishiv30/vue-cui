@@ -200,7 +200,7 @@ describe('mapPropertyToArticle', () => {
 		assert.equal(article.id, soaPureListing.mlsPublicRecordAssociation.id);
 		assert.ok(!('prId' in article.metadata));
 		assert.equal(article.img, meta.photos[0]);
-		assert.equal(article.path, `/property/${meta.geo.state.toLowerCase()}/${meta.geo.zipcode}/`);
+		assert.equal(article.path, '/property/');
 		assert.equal(article.title, '101 Mel St, Winters, Runnels County, TX 79567');
 		assert.equal(article.imgTag, 'Hunter Ranch and Realty');
 		assert.deepEqual(article.tags, [{ className: 'major', text: 'Active Under Contract' }]);

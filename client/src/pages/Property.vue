@@ -70,28 +70,42 @@ import {
 	geoPathFromPath,
 	listingIdFromPath,
 	matchPropertySpaRoute,
+	searchCanonicalPath,
+	splitStatusFromGeoPath,
 } from '../../../helpers/routes/propertySpaRoutes.js';
 import { headerMock } from '../components/headerModel';
 const store = usePropertyStore();
 const route = useRoute();
 const router = useRouter();
+// The current search (`{geoPath}?{filter}`, list or map): what the list shows and where a listing closes to.
+// A listing opened directly (`/property/detail_<id>`) starts from its zip (or city) + status search.
+const searchHref = ref(
+	listingIdFromPath(route.path)
+		? store.geoPath
+			? searchCanonicalPath(store.geoPath, store.status)
+			: '/property'
+		: route.fullPath,
+);
+// Every search url (pager, filters, map ⇄ list) builds from the current search, never from a listing url.
+const search = computed(() => router.resolve(searchHref.value));
+const closeHref = computed(() => searchHref.value);
 const detail = computed(() => store.detail);
 const header = headerMock;
 const footer = computed(() => store.footer);
 const articles = computed(() => store.articles);
 const articleTotalCount = computed(() => store.articleTotalCount);
 const pageIndex = computed(() => {
-	const index = Number(route.query.index);
+	const index = Number(search.value.query.index);
 	return Number.isFinite(index) && index > 0 ? index : 1;
 });
 const pageSize = computed(() => {
-	const size = Number(route.query.size);
+	const size = Number(search.value.query.size);
 	return Number.isFinite(size) && size > 0 ? size : 50;
 });
 // `{0}` is the page number. Other query params stay; `index` is filled by the pager.
 const hrefTemplate = computed(() => {
 	const params = new URLSearchParams();
-	for (const [key, value] of Object.entries(route.query)) {
+	for (const [key, value] of Object.entries(search.value.query)) {
 		if (key === 'index' || value == null || value === '') {
 			continue;
 		}
@@ -103,7 +117,7 @@ const hrefTemplate = computed(() => {
 		});
 	}
 	const query = params.toString();
-	return `${route.path}${query ? `?${query}&` : '?'}index={0}`;
+	return `${search.value.path}${query ? `?${query}&` : '?'}index={0}`;
 });
 const heading = computed(() => store.heading);
 const nearby = computed(() => store.nearby);
@@ -182,28 +196,10 @@ const pageEl = ref<HTMLElement | null>(null);
 const view = ref<PropertyView>(viewFromRoute(route.path));
 
 const detailMap = ref(false);
-// Query part of the current URL ("?..." or ""), kept across view links.
+// Query part of the current search ("?..." or ""), kept across view links.
 const query = computed(() => {
-	const at = route.fullPath.indexOf('?');
-	return at < 0 ? '' : route.fullPath.slice(at);
-});
-// Close the open listing: back to the search list of the same geo.
-// The last search view (list or map) the user was on, so closing a listing goes back to it.
-const lastSearchHref = ref('');
-watch(
-	() => route.fullPath,
-	(fullPath) => {
-		if (!listingIdFromPath(route.path)) {
-			lastSearchHref.value = fullPath;
-		}
-	},
-	{ immediate: true },
-);
-const closeHref = computed(() => {
-	const base = route.path.replace(/\/detail_[^/]+\/?$/, '') || '/property';
-	const last = lastSearchHref.value;
-	const sameGeo = last.startsWith(base) && /^($|[/?])/.test(last.slice(base.length));
-	return sameGeo ? last : base + query.value;
+	const at = searchHref.value.indexOf('?');
+	return at < 0 ? '' : searchHref.value.slice(at);
 });
 
 // Geo boundary: fetched only while the map is shown; the browser caches the response.
@@ -280,7 +276,7 @@ function openMarkerDetail(marker: MapMarker) {
 // Map ⇄ list on the same geo. The map URL is `/property/<state>/<slug>/@lat,lng` (center of the pins).
 const viewHref = computed(() => {
 	if (view.value === 'map') {
-		return route.path.replace(/\/@[^/]+\/?$/, '') + query.value;
+		return search.value.path.replace(/\/@[^/]+\/?$/, '') + query.value;
 	}
 	if (view.value !== 'grid') {
 		return null;
@@ -291,7 +287,7 @@ const viewHref = computed(() => {
 	}
 	const center = (key: 'lat' | 'lng') =>
 		(pins.reduce((sum, pin) => sum + pin.position[key], 0) / pins.length).toFixed(4);
-	const href = `${route.path.replace(/\/+$/, '')}/@${center('lat')},${center('lng')}`;
+	const href = `${search.value.path.replace(/\/+$/, '')}/@${center('lat')},${center('lng')}`;
 	return matchPropertySpaRoute(href)?.id === 'map' ? href + query.value : null;
 });
 const { animating, leaving, applyView } = useViewTransition(pageEl, view);
@@ -358,16 +354,14 @@ async function loadDetail(prId: string, animate: boolean) {
 			store.detail = next;
 		}
 	});
-	let article = store.articles.find((item) => item.id === prId);
-	if (!article) {
-		await store.loadPage(`/api/property/search/${geoPathFromPath(route.path)}`);
-		article = store.articles.find((item) => item.id === prId);
-	}
-	if (requestId !== detailRequest || !article) {
+	// The list stays as it is: a listing not in it waits for its full detail.
+	const article = store.articles.find((item) => item.id === prId);
+	const shown = full ?? (article ? detailFromArticle(article) : await fetchDetail(prId));
+	if (requestId !== detailRequest || !shown) {
 		return;
 	}
 	// Card data (or the full detail, if it came first) renders directly: no placeholder.
-	store.detail = full ?? detailFromArticle(article);
+	store.detail = full ?? shown;
 	applied = true;
 	if (animate && view.value !== 'detail') {
 		await applyView('detail');
@@ -414,13 +408,13 @@ watch(filters, (fields) => {
 let filterTimer = 0;
 
 function onPage(index: number) {
-	const query = { ...route.query };
+	const query = { ...search.value.query };
 	if (index <= 1) {
 		delete query.index;
 	} else {
 		query.index = String(index);
 	}
-	void router.push({ path: route.path, query });
+	void router.push({ path: search.value.path, query });
 }
 
 function onFilterChange() {
@@ -428,12 +422,21 @@ function onFilterChange() {
 	filterTimer = window.setTimeout(() => {
 		const query: Record<string, string | string[]> = getQueryByFilter(activeFilter.value);
 		['size', 'sort', 'order'].forEach((key) => {
-			const kept = route.query[key];
+			const kept = search.value.query[key];
 			if (typeof kept === 'string' && kept) {
 				query[key] = kept;
 			}
 		});
-		router.replace({ path: route.path, query });
+		// Status lives in the path (`/sold`, `/rentals`), not the query.
+		const status = [query['propertyStatus[]']].flat()[0] || '';
+		delete query['propertyStatus[]'];
+		const { geoPath } = splitStatusFromGeoPath(search.value.path.replace(/^\/property\/?/, ''));
+		const coords = geoPath.match(/\/@[^/]+$/)?.[0] || '';
+		const path =
+			searchCanonicalPath(geoPath.slice(0, geoPath.length - coords.length), status) + coords;
+		// On a listing url, push: the listing stays in history.
+		const go = listingIdFromPath(route.path) ? router.push : router.replace;
+		void go({ path, query });
 	}, 200);
 }
 
@@ -443,14 +446,19 @@ async function loadSearch() {
 	if (!isIpSearch && matchPropertySpaRoute(route.path)?.id !== 'geo') {
 		return;
 	}
+	searchHref.value = route.fullPath;
 	const geo = isIpSearch ? '' : geoPathFromPath(route.path);
 	await store.loadPage(`/api/property/search${geo ? `/${geo}` : ''}${query.value}`);
 }
 
+// A listing url never reloads the list; closing back to the current search does not either.
 watch(
 	() => route.fullPath,
 	(fullPath, previous) => {
 		if (fullPath === previous || previous === undefined) {
+			return;
+		}
+		if (listingIdFromPath(route.path) || fullPath === searchHref.value) {
 			return;
 		}
 		void loadSearch();

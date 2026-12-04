@@ -122,6 +122,8 @@ export type PropertyState = {
 	nearby: LinkGroup[];
 	/** Search page geo path: input of the aside's geo sections. */
 	geoPath: string | null;
+	/** Search list status (`sold` / `rental` / ''): with geoPath, the url a listing closes to. */
+	status: string;
 	geoSections: { [K in GeoSection]: GeoSectionEntry<K> };
 };
 
@@ -150,6 +152,7 @@ const emptyState = (): PropertyState => ({
 	trends: null,
 	nearby: [],
 	geoPath: null,
+	status: '',
 	geoSections: {
 		schools: { url: null, done: false, model: null },
 		places: { url: null, done: false, model: null },
@@ -224,6 +227,9 @@ export const usePropertyStore = defineStore('property', {
 			}
 			if ('geoPath' in data) {
 				this.geoPath = data.geoPath ?? null;
+			}
+			if ('status' in data) {
+				this.status = data.status ?? '';
 			}
 		},
 		/** One geo section call; skipped when `url` is already loaded or loading. A newer url wins; a failure can retry. */

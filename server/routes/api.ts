@@ -136,7 +136,7 @@ router.get('/geo', async (req, res) => {
  *         schema:
  *           type: string
  *           example: "45a6f0ff-21ec-45f6-8a35-69de1bc9368d"
- *         description: Property id. The page URL is /property/{geoPath}/detail_{propertyId}
+ *         description: Property id. The page URL is /property/detail_{propertyId}
  *     responses:
  *       200:
  *         description: BaseController JSON envelope
@@ -236,7 +236,7 @@ router.get('/property/detail/:prId', async (req, res) => {
  *                       path:
  *                         type: string
  *                         description: Property SPA detail route
- *                         example: "/property/tx/79567/detail_45a6f0ff-21ec-45f6-8a35-69de1bc9368d"
+ *                         example: "/property/detail_45a6f0ff-21ec-45f6-8a35-69de1bc9368d"
  *                       tags:
  *                         type: array
  *                         description: Status and price-change badges (className/text)
