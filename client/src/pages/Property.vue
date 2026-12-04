@@ -6,7 +6,22 @@
 			v-if="showMap && (markers.length || boundary.length)"
 			:model="mapModel"
 			@marker-click="openMarkerDetail"
-		/>
+		>
+			<!-- Map → list, the same cases as the switch in Result.vue (List side only). -->
+			<template #actions>
+				<button
+					v-if="inDetail && detailMap"
+					class="btn small"
+					type="button"
+					@click="detailMap = false"
+				>
+					List
+				</button>
+				<a v-else-if="!inDetail && view === 'map' && viewHref" class="btn small" :href="viewHref">
+					List
+				</a>
+			</template>
+		</MapView>
 		<Detail
 			v-if="hasDetail"
 			:key="propertyId"
@@ -290,8 +305,14 @@ const viewHref = computed(() => {
 	const href = `${search.value.path.replace(/\/+$/, '')}/@${center('lat')},${center('lng')}`;
 	return matchPropertySpaRoute(href)?.id === 'map' ? href + query.value : null;
 });
-const { animating, leaving, applyView } = useViewTransition(pageEl, view);
-const hasDetail = computed(() => !!(detail.value || leaving.value));
+const { animating, applyView } = useViewTransition(pageEl, view);
+
+// New page (link or button): back to the top of the list. Wide screens scroll `.result` itself.
+watch(pageIndex, () => {
+	pageEl.value?.querySelector('.result')?.scrollTo({ top: 0 });
+	window.scrollTo({ top: 0 });
+});
+const hasDetail = computed(() => !!detail.value);
 const inDetail = computed(() => view.value === 'detail' || hasDetail.value);
 watch(inDetail, (open) => {
 	if (!open) {
@@ -306,7 +327,6 @@ const pageStatus = computed(() => ({
 	'view-map': showMap.value,
 	'view-grid': !showMap.value,
 	'view-animating': animating.value,
-	'detail-leaving': leaving.value,
 }));
 
 let detailRequest = 0;

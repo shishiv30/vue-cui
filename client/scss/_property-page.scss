@@ -9,48 +9,15 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 .page-property {
 	--header-height: 56px;
 	--nav-height: var(--comp-size-3);
-	--result-width: calc(var(--item-width) * 2 + var(--g2));
+	--layout-panel-gap: var(--g2);
+	--layout-panel-gap-large: var(--g5);
+	--result-width: calc(var(--item-width) * 2 + var(--layout-panel-gap));
 	--sticky-top: var(--nav-height);
 
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	grid-template-rows: var(--header-height) var(--nav-height);
 	grid-auto-rows: auto;
-
-	.header {
-		grid-area: header;
-	}
-
-	.nav {
-		grid-area: nav;
-		position: sticky;
-		top: 0;
-	}
-
-	// Header never sticks on this page; the nav is the sticky bar.
-	.header.sticky {
-		position: static;
-	}
-
-	.result-map {
-		grid-area: map;
-	}
-
-	.detail {
-		grid-area: detail;
-	}
-
-	.result {
-		grid-area: result;
-	}
-
-	.geo-info {
-		grid-area: aside;
-	}
-
-	.footer {
-		grid-area: footer;
-	}
 
 	// ---------- Case 1: one column ----------
 	@media #{$case-1} {
@@ -144,6 +111,54 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 			}
 		}
 	}
+}
+.header {
+	grid-area: header;
+}
+
+.nav {
+	grid-area: nav;
+}
+
+.detail {
+	grid-area: detail;
+	display: flex;
+	flex-direction: column;
+	padding: var(--layout-panel-gap);
+	gap: var(--layout-panel-gap-large);
+	@media #{$case-2} {
+		padding-left: 0;
+	}
+}
+
+.result {
+	grid-area: result;
+	display: flex;
+	flex-direction: column;
+	padding: var(--layout-panel-gap);
+	gap: var(--layout-panel-gap);
+}
+
+.result-map {
+	grid-area: map;
+}
+
+.geo-info {
+	grid-area: aside;
+	display: flex;
+	flex-direction: column;
+	padding: var(--layout-panel-gap);
+	gap: var(--layout-panel-gap-large);
+}
+
+.footer {
+	grid-area: footer;
+}
+
+.nav {
+	grid-area: nav;
+	position: sticky;
+	top: 0;
 }
 
 .page-property {
@@ -246,23 +261,9 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 		}
 	}
 
-	.detail-body {
-		transition: transform 0.5s ease-in-out;
-	}
-
-	&.view-grid .detail-body,
-	&.detail-leaving .detail-body {
-		transform: translateX(100%);
-	}
-
-	&.result-detail:not(.detail-leaving) .detail-body {
-		transform: translateX(0);
-	}
-
 	// Listing heading: street address, then "City, ST 12345".
 	.detail-title {
 		display: grid;
-
 		> h1 {
 			margin: 0;
 		}
@@ -272,6 +273,13 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 			line-height: var(--line-height-2);
 			color: color-mix(in hsl, currentColor 70%, transparent);
 		}
+	}
+
+	// Price headline: big price (+ `/Mo`) and status line, then Bed / Bath / Sqft. Wraps when narrow.
+	.detail-summary {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--g1) min(var(--g4), 5cqw);
 	}
 
 	// Search heading (h1; plain text while a listing is open, whose title is the h1).
@@ -303,10 +311,6 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 		}
 	}
 
-	.footer {
-		margin-top: var(--g4);
-	}
-
 	// Case 1 detail: listings scroll sideways under the detail.
 	&.result-detail {
 		@media #{$case-1} {
@@ -324,14 +328,15 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 				position: sticky;
 				top: var(--sticky-top);
 				align-self: start;
-				height: calc(100dvh - var(--sticky-top));
+				height: calc(100dvh - var(--sticky-top) - var(--header-height));
 				overflow-y: auto;
+				@include hidden-scrollbar();
 			}
 		}
 	}
 
 	.result-map {
-		--map-height: calc(100dvh - var(--sticky-top));
+		--map-height: calc(100dvh - var(--sticky-top) - var(--header-height));
 	}
 }
 .property-detail-description {
@@ -426,7 +431,6 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 
 .geo-section,
 .faq {
-
 	&.reveal {
 		overflow-x: clip;
 		animation: section-fade var(--section-reveal-time) ease-out both;
@@ -560,6 +564,70 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 		.faq-answer,
 		.faq-answer > div {
 			transition: none;
+		}
+	}
+}
+
+.detail-body-open-houses {
+	.open-house-days-wrap {
+		position: relative;
+	}
+
+	.open-house-days {
+		display: flex;
+		gap: 0.75rem;
+		margin: 0;
+		padding: 0;
+		overflow-x: auto;
+		list-style: none;
+		scroll-snap-type: x proximity;
+		scrollbar-width: none;
+	}
+
+	.open-house-day {
+		display: flex;
+		flex: 0 0 auto;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.25rem;
+		min-width: 5.5rem;
+		padding: 0.75rem 0.5rem;
+		border: 1px solid var(--color-border);
+		border-radius: 1rem;
+		cursor: pointer;
+		scroll-snap-align: start;
+
+		&.openhouse {
+			border-color: var(--color-root-major);
+		}
+
+		&.selected {
+			background-color: var(--color-bg);
+			border-color: var(--color-root-major);
+		}
+	}
+
+	.open-house-time {
+		font-size: 0.75rem;
+	}
+
+	.open-house-shifter {
+		position: absolute;
+		top: 50%;
+		width: 2rem;
+		height: 2rem;
+		border: 1px solid var(--color-border);
+		border-radius: 50%;
+		background: var(--color-bg);
+		cursor: pointer;
+		transform: translateY(-50%);
+
+		&.prev {
+			left: 0;
+		}
+
+		&.next {
+			right: 0;
 		}
 	}
 }

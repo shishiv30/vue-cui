@@ -1,5 +1,6 @@
 import { formatNumber } from '../client/js/core/format.js';
 import { shortMoney } from './market.js';
+import { dateToString, durationText } from './datetime.js';
 import { geoDistance, getGeoDisplayText } from './geo.js';
 import {
 	mapHistoryRowsToTimelineComp,
@@ -347,6 +348,50 @@ export function mapRecordToComp(attrs: any, heading = 'Facts') {
  * @param {unknown} [historiesRaw]
  * @returns {object|null}
  */
+const NA = 'N/A';
+
+/**
+ * Price headline for the detail title: price (`/Mo` for rentals), one status line, and
+ * Bed / Bath / Sqft. Missing values show "N/A". Durations use the server clock, so SSR and
+ * hydration agree.
+ * - Sold: "last sold 12/03/2026 after 21 hours" (on market to sold).
+ * - Rental: no status line.
+ * - Others: "Single Family for sale 7 minutes" (on market to now).
+ */
+export function mapDetailSummary(metadata: any) {
+	const price = Number(metadata.price) || 0;
+	const sqft = Number(metadata.sqftTotal) || 0;
+	const perSqft = price && sqft ? price / sqft : 0;
+	const perSqftText = perSqft
+		? `$${perSqft < 100 ? perSqft.toFixed(1) : formatNumber(Math.round(perSqft))}/Sqft`
+		: '';
+	const sold = String(metadata.listingStatus?.name || '').toUpperCase() === 'SOLD';
+	let note = '';
+	if (sold) {
+		const date = dateToString(metadata.soldDate, 'MM/DD/YYYY') || NA;
+		const after = durationText(metadata.onMarketDate, metadata.soldDate) || NA;
+		note = `last sold ${date} after ${after}`;
+	} else if (!metadata.isRental) {
+		const status = getListingStatus(metadata)?.text.toLowerCase() || NA;
+		const since = durationText(metadata.onMarketDate) || NA;
+		note = `${metadata.listingTypeDisplay || 'House'} ${status} ${since}`;
+	}
+	const count = (value: any) => (Number(value) > 0 ? String(value) : NA);
+	return {
+		price: price ? `$${formatNumber(price)}` : NA,
+		unit: metadata.isRental && price ? '/Mo' : '',
+		note,
+		facts: [
+			{ value: count(metadata.bed), label: 'Bed' },
+			{ value: count(metadata.bath), label: 'Bath' },
+			{
+				value: sqft ? formatNumber(sqft) : NA,
+				label: perSqftText ? `Sqft (${perSqftText})` : 'Sqft',
+			},
+		],
+	};
+}
+
 export function mapPropertyDetailToArticle(soaListing: any, historiesRaw: any = null) {
 	const metadata = mapSOADataToMetadata(soaListing, historiesRaw);
 	if (!metadata || !metadata.listingUrl) {
@@ -371,6 +416,7 @@ export function mapPropertyDetailToArticle(soaListing: any, historiesRaw: any = 
 		metadata,
 		title: geo?.address ? String(geo.address) : card.title,
 		subtitle: geo?.address ? locality : '',
+		summary: mapDetailSummary(metadata),
 		tags: mapTagsToComp(tags),
 		album: mapAlbumToComp(metadata.photos, card.title || ''),
 		paragraph: mapParagraphToComp(metadata.description),

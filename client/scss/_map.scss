@@ -85,6 +85,17 @@
 		z-index: 1;
 	}
 
+	// Top right overlay controls (`actions` slot): above the canvas and street view, under the panel.
+	.map-actions {
+		position: absolute;
+		top: var(--g2);
+		right: var(--g2);
+		z-index: 2;
+		display: flex;
+		gap: var(--g1);
+		width: fit-content;
+	}
+
 	.map-error {
 		position: absolute;
 		inset: 0;

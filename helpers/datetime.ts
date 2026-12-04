@@ -182,3 +182,36 @@ export function timeDiff(date: any, compareDate = null) {
 	const years = calendarYearGap(earlier, later);
 	return `${years} years ago`;
 }
+
+/**
+ * Plain length of time between two dates, no suffix: "7 minutes", "21 hours", "3 days",
+ * "2 months", "1 year". Empty when a date is missing.
+ * @param {Date|string|number} from
+ * @param {Date|string|number|null} [to] defaults to now
+ * @returns {string}
+ */
+export function durationText(from: any, to: any = null) {
+	const start = toDate(from);
+	const end = to == null ? new Date() : toDate(to);
+	if (!start || !end) {
+		return '';
+	}
+	const [earlier, later] = start <= end ? [start, end] : [end, start];
+	const ms = later.getTime() - earlier.getTime();
+	const unit = (count: number, name: string) => `${count} ${name}${count === 1 ? '' : 's'}`;
+	if (ms < HOUR_MS) {
+		return unit(Math.max(1, Math.floor(ms / MINUTE_MS)), 'minute');
+	}
+	if (ms < DAY_MS) {
+		return unit(Math.floor(ms / HOUR_MS), 'hour');
+	}
+	const days = Math.floor(ms / DAY_MS);
+	if (days < 30) {
+		return unit(days, 'day');
+	}
+	const months = calendarMonthGap(earlier, later);
+	if (months < 12) {
+		return unit(Math.max(1, months), 'month');
+	}
+	return unit(calendarYearGap(earlier, later), 'year');
+}

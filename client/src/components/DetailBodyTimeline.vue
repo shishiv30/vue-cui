@@ -4,17 +4,16 @@
 			<h2 v-if="model.heading" class="f4">{{ model.heading }}</h2>
 			<div v-if="model.intro">{{ model.intro }}</div>
 			<ul class="section-timeline">
-				<li v-for="(entry, index) in model.entries" :key="index" :class="entry.type">
-					<template v-if="entry.type === 'title'">
+				<template v-for="(entry, index) in model.entries" :key="index">
+					<li v-if="entry.type === 'title'" class="title">
 						<b>{{ entry.label }}</b>
-						<div></div>
-					</template>
-					<template v-else>
-						<span>{{ entry.date }}</span>
-						<span>{{ entry.text }}</span>
-						<div></div>
-					</template>
-				</li>
+					</li>
+					<li v-else class="desc">
+						<span class="date">{{ entry.date }}</span>
+						<span class="status">{{ entry.text }}</span>
+						<span class="price">{{ entry.price || '—' }}</span>
+					</li>
+				</template>
 			</ul>
 		</div>
 	</section>

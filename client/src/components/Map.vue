@@ -33,6 +33,10 @@
 			</Transition>
 		</div>
 		<p v-if="error" class="map-error" role="alert">{{ error }}</p>
+		<!-- Overlay controls in the top right corner (e.g. a map ⇄ list switch). -->
+		<div v-if="$slots.actions" class="map-actions">
+			<slot name="actions"></slot>
+		</div>
 	</div>
 </template>
 
@@ -561,7 +565,12 @@ function syncActive() {
 	const group = activeGroup();
 	const members = new Set(group?.memberIds);
 	const live = ids.filter((id) => pins.has(id));
-	if (!group || (members.size < 2 && ids.length > 1) || !live.length || !live.every((id) => members.has(id))) {
+	if (
+		!group ||
+		(members.size < 2 && ids.length > 1) ||
+		!live.length ||
+		!live.every((id) => members.has(id))
+	) {
 		closeSheet();
 	} else if (group.memberIds.length !== ids.length) {
 		openSheet(group.memberIds);

@@ -177,74 +177,48 @@
 
 .section-timeline {
 	display: grid;
-	padding-right: var(--g2);
-	grid-template-columns: minmax(max-content, 40%) auto minmax(max-content, 30%);
-	row-gap: var(--g3);
-	justify-items: start;
-	line-height: 1;
+	grid-template-columns: max-content 1fr max-content;
+	column-gap: var(--g3);
+	row-gap: var(--g2);
 	align-items: center;
-	padding-bottom: var(--g2);
-	margin-left: var(--g2);
+	margin: 0 0 var(--g2) var(--g2);
 	border-left: 1px dotted var(--color-major);
+	line-height: 1;
+	font-size: var(--font-size-6);
 
 	li {
-		display: contents;
-		font-size: var(--font-size-6);
+		display: grid;
+		grid-column: 1 / -1;
+		grid-template-columns: subgrid;
+		align-items: center;
 
 		&.title {
-			&:first-of-type {
-				b {
-					margin-top: 0;
-				}
+			margin-top: var(--g2);
+
+			&:first-child {
+				margin-top: 0;
 			}
 
 			b {
-				margin-top: var(--g2);
 				font-size: var(--font-size-5);
+
+				&:before {
+					content: ' ';
+					display: inline-block;
+					height: var(--g0);
+					width: var(--g0);
+					margin: 0 var(--g1) 0 calc(-1 * var(--g2) - var(--g0) / 2);
+					outline: 2px solid var(--color-major);
+					border-radius: 50%;
+				}
 			}
-		}
-
-		> *:nth-child(3n + 1):last-child {
-			grid-column: span 3;
-		}
-
-		> *:nth-child(3n + 2):last-child {
-			grid-column: span 2;
 		}
 
 		&.desc {
 			color: var(--color-l1);
 
-			> span:first-child {
-				text-indent: var(--g2);
-
-				&:before {
-					content: ' ';
-					position: relative;
-					transform: translate(-6px, -4px);
-					height: var(--g0);
-					width: var(--g0);
-					background-color: var(--color-bg);
-					border-radius: 50%;
-					display: inline-block;
-				}
-			}
-		}
-
-		&.title {
-			b {
-				text-indent: var(--g0);
-
-				&:before {
-					content: ' ';
-					position: relative;
-					transform: translate(-6px, -4px);
-					height: var(--g0);
-					width: var(--g0);
-					outline: 2px solid var(--color-major);
-					border-radius: 50%;
-					display: inline-block;
-				}
+			.price {
+				text-align: right;
 			}
 		}
 	}
