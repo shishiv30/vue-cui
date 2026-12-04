@@ -309,7 +309,8 @@ describe('mapHistoryRowsToTimelineComp', () => {
 		assert.equal(comp.entries.length, 1);
 		assert.equal(comp.entries[0].type, 'desc');
 		assert.equal(comp.entries[0].date, '2024-01-15');
-		assert.equal(comp.entries[0].text, 'Sold — $128,000');
+		assert.equal(comp.entries[0].text, 'Sold');
+		assert.equal(comp.entries[0].price, '$128,000');
 	});
 
 	test('returns null when rows are empty', () => {

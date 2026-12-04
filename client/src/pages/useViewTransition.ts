@@ -33,19 +33,15 @@ function onTransformEnd(els: HTMLElement[], done: () => void) {
 }
 
 /**
- * Grid ⇄ detail switch on the property page: the result cards FLIP to their new place,
- * and the detail body flies in from (or out to) the right.
- * CSS states: `.view-animating` while cards move, `.detail-leaving` while the body flies out.
+ * Grid ⇄ detail switch on the property page: the result cards FLIP to their new place.
+ * CSS state: `.view-animating` while cards move.
  */
 export function useViewTransition(pageEl: Ref<HTMLElement | null>, view: Ref<PropertyView>) {
 	const animating = ref(false);
-	const leaving = ref(false);
 	let flipToken = 0;
-	let flyToken = 0;
 
 	const resultItems = () =>
 		Array.from(pageEl.value?.querySelectorAll<HTMLElement>('section.result li.item') ?? []);
-	const detailBody = () => pageEl.value?.querySelector<HTMLElement>('.detail-body') ?? null;
 
 	function measureItems(): ItemRect[] {
 		return resultItems()
@@ -93,37 +89,6 @@ export function useViewTransition(pageEl: Ref<HTMLElement | null>, view: Ref<Pro
 		});
 	}
 
-	// Pin the body where it starts; playFly releases it so the CSS transition runs.
-	function beginFly(from: PropertyView, target: 'detail' | 'grid') {
-		flyToken += 1;
-		const body = detailBody();
-		leaving.value = !!body && from === 'detail' && target === 'grid';
-		if (body) {
-			setMotion(body, 'none', target === 'grid' ? 'translateX(0)' : 'translateX(100%)');
-		}
-	}
-
-	function playFly(target: 'detail' | 'grid') {
-		const token = flyToken;
-		const body = detailBody();
-		if (!body || !body.style.transform) {
-			return;
-		}
-		requestAnimationFrame(() => {
-			if (token !== flyToken) {
-				return;
-			}
-			setMotion(body, '', '');
-			if (target === 'grid') {
-				onTransformEnd([body], () => {
-					if (token === flyToken) {
-						leaving.value = false;
-					}
-				});
-			}
-		});
-	}
-
 	async function applyView(next: PropertyView) {
 		const prev = view.value;
 		if (prev === next) {
@@ -134,19 +99,16 @@ export function useViewTransition(pageEl: Ref<HTMLElement | null>, view: Ref<Pro
 			const token = flipToken;
 			const from = measureItems();
 			animating.value = from.length > 0;
-			beginFly(prev, next);
 			view.value = next;
 			await nextTick();
 			if (from.length) {
 				playFlip(from, token);
 			}
-			playFly(next);
 			return;
 		}
-		leaving.value = false;
 		animating.value = false;
 		view.value = next;
 	}
 
-	return { animating, leaving, applyView };
+	return { animating, applyView };
 }

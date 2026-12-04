@@ -46,12 +46,21 @@ export interface DetailTimelineEntry {
 	label?: string;
 	date?: string;
 	text?: string;
+	price?: string;
 }
 
 export interface DetailTimeline {
 	heading?: string;
 	intro?: string;
 	entries: DetailTimelineEntry[];
+}
+
+/** Price, `/Mo` for rentals, one status line, and Bed / Bath / Sqft. Missing values are "N/A". */
+export interface DetailSummary {
+	price: string;
+	unit?: string;
+	note?: string;
+	facts: { value: string; label: string }[];
 }
 
 /** Shape returned by mapPropertyDetailToArticle for the detail panel. */
@@ -66,6 +75,8 @@ export interface PropertyDetailModel {
 	title?: string;
 	/** City, state and zipcode, shown after the address. */
 	subtitle?: string;
+	/** Price headline under the title (`mapDetailSummary`). */
+	summary?: DetailSummary | null;
 	tags?: DetailTags | null;
 	album?: SliderUiModel | null;
 	paragraph?: DetailParagraph | null;

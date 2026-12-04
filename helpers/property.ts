@@ -1,6 +1,23 @@
 import { formatNumber, formatSqft } from '../client/js/core/format.js';
 import { mapAddressToGeo, titleCase } from './geo.js';
 import { stringToDate } from './datetime.js';
+
+/**
+ * SOA `listingType.name` → our short label. Unknown → "Other".
+ */
+const LISTING_TYPE_DISPLAY: Record<string, string> = {
+	SINGLE_FAMILY_HOUSE: 'House',
+	MULTI_FAMILY: 'Multi-family',
+	COMMERCIAL: 'Commercial',
+	LAND: 'Lot/Land',
+	MOBILE: 'Mobile',
+	CONDO: 'Condo/Townhouse',
+};
+/** Rentals: units read as apartments. Falls back to LISTING_TYPE_DISPLAY. */
+const RENTAL_TYPE_DISPLAY: Record<string, string> = {
+	CONDO: 'Apartment',
+	MULTI_FAMILY: 'Apartment',
+};
 /** SOA photo URL suffixes → preview `_p.webp` (case-insensitive). */
 const SOA_PHOTO_WEBP_SUFFIX = /(?:_r|_l|_p)?\.webp$/i;
 
@@ -118,6 +135,9 @@ export function mapSOADataToMetadata(soaListing: any, historiesRaw: any = null) 
 	const areaUnit = 'Sqft';
 	const areaDisplay = area > 0 ? formatSqft(Number(area)) : '';
 	const pricePerArea = area > 0 && price > 0 ? price / area : null;
+	// consumer-web `isRentals`: FOR_RENT status or rental details on the listing.
+	const isRental = L.listingStatus?.name === 'FOR_RENT' || !!L.rentalDetails;
+	const listingType = L.listingType?.name;
 
 	const meta: Record<string, any> = {
 		propertyId,
@@ -127,8 +147,7 @@ export function mapSOADataToMetadata(soaListing: any, historiesRaw: any = null) 
 		attributes: L.attributesTags,
 		price,
 		listingStatus: L.listingStatus,
-		// consumer-web `isRentals`: FOR_RENT status or rental details on the listing.
-		isRental: L.listingStatus?.name === 'FOR_RENT' || !!L.rentalDetails,
+		isRental,
 		openHouses: L.currentOpenHouses,
 		priceChange: L.priceChangeAmount,
 		grage: L.parkingGarageSpace,
@@ -148,6 +167,14 @@ export function mapSOADataToMetadata(soaListing: any, historiesRaw: any = null) 
 		soldDate: L.soldDate ? stringToDate(L.soldDate) : null,
 		createDate: L.createdAt ? stringToDate(L.createdAt) : null,
 		listDate: L.listDate ? stringToDate(L.listDate) : null,
+		// On-market time (to the second): "for sale 7 minutes", "sold after 21 hours".
+		onMarketDate: L.onMarketDateTime ? stringToDate(L.onMarketDateTime) : null,
+		// Our own simple type from the enum: SINGLE_FAMILY_HOUSE → "Single Family", CONDO → "Condo".
+		listingType,
+		listingTypeDisplay:
+			(isRental && RENTAL_TYPE_DISPLAY[listingType]) ||
+			LISTING_TYPE_DISPLAY[listingType] ||
+			'Other',
 		officeListName: L.officeListName,
 		daysOnMarket: L.daysOnMarket,
 		listingUrl: L.listingUrl,
@@ -262,7 +289,8 @@ export function mapHistoryRowsToTimelineComp(rows: any) {
 		entries: rows.map((row) => ({
 			type: 'desc',
 			date: row.date,
-			text: row.subtitle ? `${row.title} — ${row.subtitle}` : row.title,
+			text: row.title,
+			price: row.subtitle || '',
 		})),
 	};
 }

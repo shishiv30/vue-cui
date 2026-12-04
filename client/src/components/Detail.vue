@@ -1,47 +1,47 @@
 <template>
 	<section class="detail" id="detail">
-		<div class="detail-body grid grid-xs-1">
+		<div class="grid grid-xs-1">
 			<a v-if="closeHref" class="detail-close btn" :href="closeHref" aria-label="Close">
 				<i class="icon-close" aria-hidden="true"></i>
 			</a>
-			<DetailTitle :title="model?.title" :subtitle="model?.subtitle" />
+			<DetailTitle :title="model?.title" :subtitle="model?.subtitle" :summary="model?.summary" />
 			<DetailBodyTags :model="model?.tags" />
 			<DetailBodySlider :model="model?.album" />
 			<DetailBodyDescription :model="model?.paragraph" />
-			<DetailBodyFacts :model="model?.record" />
-			<DetailBodyOpenHouses :model="model?.openHouses" />
-			<DetailBodyTimeline :model="model?.timeline" />
-			<GeoSchools
-				heading="Schools that serve this home"
-				:model="geo?.schools.model"
-				:loading="geoLoading('schools')"
-				@visible="emit('section', 'schools')"
-			/>
-			<GeoPlaces
-				:model="geo?.places.model"
-				:loading="geoLoading('places')"
-				@visible="emit('section', 'places')"
-			/>
-			<GeoMarket
-				:model="geo?.market.model"
-				:loading="geoLoading('market')"
-				@visible="emit('section', 'market')"
-			/>
-			<Faq :items="geo?.market.model?.faq" />
-			<GeoHomes
-				heading="Nearby homes for sale"
-				:model="geo?.forSale.model"
-				:loading="geoLoading('forSale')"
-				@visible="emit('section', 'forSale')"
-			/>
-			<GeoHomes
-				class="geo-homes-sold"
-				heading="Recently sold nearby"
-				:model="geo?.sold.model"
-				:loading="geoLoading('sold')"
-				@visible="emit('section', 'sold')"
-			/>
 		</div>
+		<DetailBodyFacts :model="model?.record" />
+		<DetailBodyOpenHouses :model="model?.openHouses" />
+		<DetailBodyTimeline :model="model?.timeline" />
+		<GeoSchools
+			heading="Schools that serve this home"
+			:model="geo?.schools.model"
+			:loading="geoLoading('schools')"
+			@visible="emit('section', 'schools')"
+		/>
+		<GeoPlaces
+			:model="geo?.places.model"
+			:loading="geoLoading('places')"
+			@visible="emit('section', 'places')"
+		/>
+		<GeoMarket
+			:model="geo?.market.model"
+			:loading="geoLoading('market')"
+			@visible="emit('section', 'market')"
+		/>
+		<Faq :items="geo?.market.model?.faq" />
+		<GeoHomes
+			heading="Nearby homes for sale"
+			:model="geo?.forSale.model"
+			:loading="geoLoading('forSale')"
+			@visible="emit('section', 'forSale')"
+		/>
+		<GeoHomes
+			class="geo-homes-sold"
+			heading="Recently sold nearby"
+			:model="geo?.sold.model"
+			:loading="geoLoading('sold')"
+			@visible="emit('section', 'sold')"
+		/>
 	</section>
 </template>
 
