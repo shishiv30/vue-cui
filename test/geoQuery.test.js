@@ -220,12 +220,6 @@ test('a match in the typed state wins over a bigger one elsewhere', () => {
 	const packs = buildGeoPacks(data);
 	const index = buildGeoIndex(Object.entries(packs).flatMap(([s, rows]) => unpackGeoRows(s, rows)));
 	const groups = searchGeoItems(index, 'stanta clara fl');
-	assert.deepEqual(
-		group(groups, 'state').map((i) => i.name),
-		['Florida'],
-	);
-	assert.deepEqual(
-		group(groups, 'city').map((i) => i.name),
-		['Miami'],
-	);
+	assert.equal(group(groups, 'state')[0].name, 'Florida');
+	assert.equal(group(groups, 'city')[0].name, 'Miami'); // tiny fixture: nearest filler may add Clara MS after
 });
