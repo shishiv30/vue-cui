@@ -182,7 +182,6 @@ export function buildGeoIndex(items: GeoItem[]): GeoIndex {
 function relatedLists(index: GeoIndex, anchor: GeoItem, type: GeoType): GeoItem[][] {
 	const { state } = anchor;
 	if (anchor.type === 'state') return [index.byStateType.get(`${state}|${type}`) || []];
-	if (type === 'state') return [(index.byStateType.get(`${state}|state`) || []).slice(0, 1)];
 	const city =
 		anchor.type === 'city'
 			? anchor
@@ -237,23 +236,29 @@ function prefillGroups(
 	top: Map<GeoType, GeoResult[]>,
 	size: number,
 ) {
-	for (const type of GEO_TYPES) {
+	const fill = (type: GeoType, lists: GeoItem[][]) => {
 		const list = top.get(type)!;
 		const seen = new Set(list.map((i) => i.path));
 		seen.add(anchor.path);
-		const add = (item: GeoItem) => {
-			if (list.length >= size || seen.has(item.path)) return;
+		for (const item of lists.flat()) {
+			if (list.length >= size) break;
+			if (seen.has(item.path)) continue;
 			seen.add(item.path);
 			list.push({ ...item, suggested: true });
-		};
-		for (const related of relatedLists(index, anchor, type)) {
-			for (const item of related) {
-				if (list.length >= size) break;
-				add(item);
-			}
 		}
-		if (list.length < size) nearest(index, anchor, type, size * 2).forEach(add);
+	};
+	for (const type of GEO_TYPES) {
+		if (type === 'state') continue;
+		fill(type, relatedLists(index, anchor, type));
+		if (top.get(type)!.length < size) fill(type, [nearest(index, anchor, type, size * 2)]);
 	}
+	// State row: no filler, just the states the other rows show, in the order they appear.
+	const states = GEO_TYPES.filter((type) => type !== 'state').flatMap((type) =>
+		top.get(type)!.map((item) => index.byStateType.get(`${item.state}|state`)?.[0]),
+	);
+	fill('state', [
+		[anchor.type === 'state' ? anchor : null, ...states].filter(Boolean) as GeoItem[],
+	]);
 }
 
 /**
