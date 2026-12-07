@@ -223,3 +223,18 @@ test('a match in the typed state wins over a bigger one elsewhere', () => {
 	assert.equal(group(groups, 'state')[0].name, 'Florida');
 	assert.equal(group(groups, 'city')[0].name, 'Miami'); // tiny fixture: nearest filler may add Clara MS after
 });
+
+test('an exact zip or county FIPS beats a wrong typed state', () => {
+	const zipGroups = searchGeoItems(txIndex, '78701 ca');
+	assert.equal(group(zipGroups, 'zipcode')[0].name, '78701');
+	assert.equal(group(zipGroups, 'state')[0].name, 'Texas');
+	assert.equal(group(zipGroups, 'city')[0].name, 'Austin');
+	const fipsData = {
+		...tx,
+		county: [{ ...tx.county[0], id: '48453' }, tx.county[1]],
+	};
+	const fipsIndex = buildGeoIndex(unpackGeoRows('TX', buildGeoPacks(fipsData).TX));
+	const fipsGroups = searchGeoItems(fipsIndex, '48453 ca');
+	assert.equal(group(fipsGroups, 'county')[0].name, 'Travis County');
+	assert.equal(group(fipsGroups, 'state')[0].name, 'Texas');
+});
