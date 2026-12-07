@@ -198,5 +198,6 @@ npm run sync:profile -- --state TX --city Austin
 
 - The best direct match is the **anchor**. Direct matches stay only if they match as many query words as the anchor.
 - Free slots per type are filled from the anchor's relations (same state, biggest population first): state → its top counties / cities / zips / neighborhoods; county → its cities and their zips / neighborhoods; city / zip / neighborhood → its city, county, and the city's zips / neighborhoods. Then nearest places of that type (any state) until 5.
+- State row: no filler. It lists the states of the places shown in the other rows (in order), after any directly typed state, so it can hold fewer than 5.
 - Prefilled items carry `suggested: true` (card class `.geo-page-item.suggested`).
 - `buildGeoIndex` sorts all geos by population once; every derived list (`byType`, `byStateType`, `children`) keeps that order, so prefill never sorts. ~40 ms to build for 71,690 geos; search + prefill ≤ 15 ms.
