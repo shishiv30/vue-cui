@@ -10,6 +10,11 @@ import {
 	getSchoolsSection,
 } from '../controllers/geoSections.js';
 import { getStatesForSitemap } from '../../helpers/geo.js';
+import { buildGeoPacks, GEO_PACK_FORMAT, type GeoRow } from '../../helpers/geoQuery.js';
+import { getGeoData } from '../../data/index.js';
+import { createHash } from 'crypto';
+import fs from 'fs/promises';
+import path from 'path';
 import {
 	loadHomePageState,
 	loadPropertySitemapPageState,
@@ -114,6 +119,53 @@ router.get('/geo-boundary/:key', async (req, res) => {
 	const rings = await getGeoBoundary(key);
 	res.set('Cache-Control', rings ? 'public, max-age=604800' : 'no-store');
 	res.status(rings ? 200 : 404).json(rings ?? []);
+});
+
+/** Client geo cache (docs/geo-data.md): per-state pack versions, then one pack per state. */
+let geoPacks: { manifest: any; packs: Record<string, GeoRow[]> } | null = null;
+function getGeoPacks() {
+	if (geoPacks) return geoPacks;
+	const data = getGeoData();
+	if (!data) return null;
+	const packs = buildGeoPacks(data);
+	const states: Record<string, string> = {};
+	for (const [state, rows] of Object.entries(packs)) {
+		states[state] = createHash('md5').update(JSON.stringify(rows)).digest('hex').slice(0, 12);
+	}
+	geoPacks = { manifest: { format: GEO_PACK_FORMAT, states }, packs };
+	return geoPacks;
+}
+
+router.get('/geo/manifest', (_req, res) => {
+	const cache = getGeoPacks();
+	if (!cache) return res.status(503).json({ error: 'geo data not loaded' });
+	res.set('Cache-Control', 'no-cache');
+	res.json(cache.manifest);
+});
+
+router.get('/geo/pack/:state', (req, res) => {
+	const cache = getGeoPacks();
+	const state = String(req.params.state).toUpperCase();
+	const rows = cache?.packs[state];
+	if (!rows) return res.status(404).json({ error: 'unknown state' });
+	res.set('ETag', cache.manifest.states[state]);
+	res.set('Cache-Control', 'public, max-age=86400');
+	res.json({ format: GEO_PACK_FORMAT, state, version: cache.manifest.states[state], rows });
+});
+
+/** One geo's profile by geo path (`/api/geo/profile/tx/austin`), from data/geo-profile/<path>.json. 404 when none. */
+const GEO_PROFILE_DIR = path.join(process.cwd(), 'data/geo-profile');
+router.get(/^\/geo\/profile\/(.+)$/, async (req, res) => {
+	const geoPath = String(req.params[0]).toLowerCase();
+	if (!/^[a-z]{2}(\/[a-z0-9_-]+){0,2}$/.test(geoPath)) {
+		return res.status(400).json({ error: 'bad geo path' });
+	}
+	const text = await fs
+		.readFile(path.join(GEO_PROFILE_DIR, `${geoPath}.json`), 'utf8')
+		.catch(() => null);
+	if (!text) return res.status(404).json({ error: 'no profile' });
+	res.set('Cache-Control', 'public, max-age=86400');
+	res.type('json').send(text);
 });
 
 router.get('/geo', async (req, res) => {

@@ -320,6 +320,38 @@ export function getGeoByPath(_path: any) {
 	return geo;
 }
 
+/**
+ * One URL-safe path segment from a name: accents folded, `.` `'` `(` `)` dropped,
+ * anything else outside a-z0-9 becomes `-` (`St. Louis` → `st-louis`).
+ */
+export function geoSlug(name: any) {
+	return String(name ?? '')
+		.normalize('NFD')
+		.replace(/[\u0300-\u036f]/g, '')
+		.toLowerCase()
+		.replace(/[.'’()]/g, '')
+		.replace(/[^a-z0-9]+/g, '-')
+		.replace(/^-+|-+$/g, '');
+}
+
+/** Old geo path → clean path (`mo/st.-louis` → `mo/st-louis`). Keeps `@lat,lng` and `_address` segments. */
+export function cleanGeoPath(path: string) {
+	return String(path || '')
+		.split('/')
+		.map((segment) => {
+			if (!segment || segment.startsWith('@') || segment.endsWith('_address')) return segment;
+			let text = segment;
+			try {
+				text = decodeURIComponent(segment);
+			} catch {
+				// malformed escape: clean the raw text
+			}
+			const match = text.match(/^(.*?)(_county|_neighborhood|_school)?$/);
+			return geoSlug(match?.[1]) + (match?.[2] || '');
+		})
+		.join('/');
+}
+
 export function getStatePath(state: any) {
 	let stateCode = state.toLowerCase();
 	return stateCode;
@@ -328,7 +360,7 @@ export function getStatePath(state: any) {
 export function getCityPath(city: any, state: any) {
 	let stateCode = state.toLowerCase();
 	let cityName = city.trim();
-	let cityCode = cityName.toLowerCase().replace(/\s+/g, '-');
+	let cityCode = geoSlug(cityName);
 	return `${stateCode}/${cityCode}`;
 }
 
@@ -336,7 +368,7 @@ export function getCountyPath(county: any, state: any) {
 	let stateCode = state.toLowerCase();
 	// Remove "County" suffix if present and trim whitespace
 	let countyName = county.replace(/\s+county$/i, '').trim();
-	let countyCode = countyName.toLowerCase().replace(/\s+/g, '-');
+	let countyCode = geoSlug(countyName);
 	return `${stateCode}/${countyCode}_county`;
 }
 
@@ -349,7 +381,7 @@ export function getAddressPath(address: any, city: any, state: any) {
 	let stateCode = state.toLowerCase();
 	// Remove "City" suffix if present for city
 	let cityName = city.replace(/\s+city$/i, '').trim();
-	let cityCode = cityName.toLowerCase().replace(/\s+/g, '-');
+	let cityCode = geoSlug(cityName);
 	let addressCode = address.toLowerCase().replace(/\s+/g, '-');
 	return `${stateCode}/${cityCode}/${addressCode}_address`;
 }
@@ -357,7 +389,7 @@ export function getAddressPath(address: any, city: any, state: any) {
 export function getSchoolPath(schoolId: any, city: any, state: any) {
 	let stateCode = state.toLowerCase();
 	let cityName = city.replace(/\s+city$/i, '').trim();
-	let cityCode = cityName.toLowerCase().replace(/\s+/g, '-');
+	let cityCode = geoSlug(cityName);
 	return `${stateCode}/${cityCode}/${schoolId}_school`;
 }
 
@@ -365,8 +397,8 @@ export function getNeighborhoodPath(neighborhood: any, city: any, state: any) {
 	let stateCode = state.toLowerCase();
 	// Remove "City" suffix if present for city
 	let cityName = city.replace(/\s+city$/i, '').trim();
-	let cityCode = cityName.toLowerCase().replace(/\s+/g, '-');
-	let neighborhoodCode = neighborhood.toLowerCase().replace(/\s+/g, '-');
+	let cityCode = geoSlug(cityName);
+	let neighborhoodCode = geoSlug(neighborhood);
 	return `${stateCode}/${cityCode}/${neighborhoodCode}_neighborhood`;
 }
 

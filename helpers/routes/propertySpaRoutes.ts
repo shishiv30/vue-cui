@@ -1,3 +1,4 @@
+import { cleanGeoPath } from '../geo.js';
 /**
  * Shared property SPA URL patterns for server routes and client Router.
  * Sitemap, detail, map, and geo HTML are Vue SSR. These patterns classify those URLs.
@@ -154,6 +155,12 @@ export function canonicalPropertyUrl(url: string) {
 		const base = searchCanonicalPath(geoPath.replace(/\/@[^/]+$/, ''), status);
 		const rest = params.toString();
 		return `${base}${coords ? `/${coords[1]}` : ''}${rest ? `?${rest}` : ''}`;
+	}
+	// Old geo paths with `.` `'` `(` `)` or accents (`/property/mo/st.-louis`) → clean path.
+	const geoMatch = path.match(/^\/property\/([a-z]{2}(?:\/.*)?)$/i);
+	if (geoMatch) {
+		const clean = `/property/${cleanGeoPath(geoMatch[1])}`;
+		if (clean !== path) return `${clean}${search ? `?${search}` : ''}`;
 	}
 	return url;
 }

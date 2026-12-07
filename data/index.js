@@ -154,6 +154,10 @@ export async function initialGeoData() {
 			.sort((a, b) => {
 				return b.population - a.population;
 			});
+		// Zips filed under each city / neighborhood (CSV `zips`), kept only when in uszips.
+		const zipRows = await csvToJson('uszips');
+		const zipSet = new Set(zipRows.map((e) => e.zip));
+		const zipList = (value) => (value || '').split(/\s+/).filter((z) => zipSet.has(z));
 		city = await csvToJson('uscities');
 		city = city
 			.map((e) => {
@@ -165,10 +169,12 @@ export async function initialGeoData() {
 					city: e.city_ascii,
 					path: getCityPath(e.city_ascii, e.state_id),
 					county: matchedCounty ? matchedCounty.county : e.county_name,
+					countyName: e.county_name,
 					state: e.state_id,
 					lat: e.lat,
 					lng: e.lng,
 					input: `${e.city_ascii} ${e.state_id}`,
+					zips: zipList(e.zips),
 					...geoIds(e),
 					population: e.population,
 				};
@@ -176,6 +182,17 @@ export async function initialGeoData() {
 			.sort((a, b) => {
 				return b.population - a.population;
 			});
+		// Same city name twice in one state: the bigger one keeps the path, the smaller gets
+		// `-<county>` (`ca/lakeside-kern`) and a display name `Lakeside Kern`.
+		const cityPaths = new Set();
+		for (const item of city) {
+			if (cityPaths.has(item.path)) {
+				item.name = `${item.city} ${item.countyName}`;
+				item.path = getCityPath(item.name, item.state);
+				item.input = `${item.name} ${item.state}`;
+			}
+			cityPaths.add(item.path);
+		}
 
 		neighborhood = await csvToJson('usneighborhoods');
 		neighborhood = neighborhood
@@ -189,6 +206,7 @@ export async function initialGeoData() {
 					lat: e.lat,
 					lng: e.lng,
 					id: e.id,
+					zips: zipList(e.zips),
 					...geoIds(e),
 					input: `${e.neighborhood_ascii} ${matchedCity.city} ${e.state_id}`,
 				};
@@ -200,8 +218,7 @@ export async function initialGeoData() {
 				return b.population - a.population;
 			});
 
-		zipcode = await csvToJson('uszips');
-		zipcode = zipcode
+		zipcode = zipRows
 			.map((e) => {
 				return {
 					type: geoType.zipcode,

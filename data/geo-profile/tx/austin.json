@@ -1,0 +1,535 @@
+{
+	"id": "ci:1840019590",
+	"path": "tx/austin",
+	"aka": [
+		"ATX",
+		"Live Music Capital of the World",
+		"Silicon Hills",
+		"City of the Violet Crown",
+		"Austin, Texas",
+		"Austin, TX"
+	],
+	"tags": [
+		"state-capital",
+		"county-seat",
+		"major-metro",
+		"university",
+		"international"
+	],
+	"description": "capital city of the U.S. state of Texas and seat of Travis County",
+	"sources": {
+		"basicInfo.name": [
+			{
+				"name": "simplemaps US cities (data/csv/uscities.csv)",
+				"url": "data/csv/uscities.csv"
+			}
+		],
+		"basicInfo.state": [
+			{
+				"name": "simplemaps US cities (data/csv/uscities.csv)",
+				"url": "data/csv/uscities.csv"
+			}
+		],
+		"basicInfo.county": [
+			{
+				"name": "simplemaps US cities (data/csv/uscities.csv)",
+				"url": "data/csv/uscities.csv"
+			}
+		],
+		"basicInfo.countyFips": [
+			{
+				"name": "simplemaps US cities (data/csv/uscities.csv)",
+				"url": "data/csv/uscities.csv"
+			}
+		],
+		"basicInfo.lat": [
+			{
+				"name": "simplemaps US cities (data/csv/uscities.csv)",
+				"url": "data/csv/uscities.csv"
+			}
+		],
+		"basicInfo.lng": [
+			{
+				"name": "simplemaps US cities (data/csv/uscities.csv)",
+				"url": "data/csv/uscities.csv"
+			}
+		],
+		"basicInfo.timezone": [
+			{
+				"name": "simplemaps US cities (data/csv/uscities.csv)",
+				"url": "data/csv/uscities.csv"
+			}
+		],
+		"basicInfo.population": [
+			{
+				"name": "simplemaps US cities (data/csv/uscities.csv)",
+				"url": "data/csv/uscities.csv"
+			},
+			{
+				"name": "Census ACS 5-year 2024",
+				"url": "https://api.census.gov/data/2024/acs/acs5",
+				"year": 2024
+			}
+		],
+		"basicInfo.placeGeoid": [
+			{
+				"name": "Census Gazetteer 2024 places",
+				"url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_gaz_place_48.txt",
+				"year": 2024
+			}
+		],
+		"basicInfo.areaLandSqmi": [
+			{
+				"name": "Census Gazetteer 2024 places",
+				"url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_gaz_place_48.txt",
+				"year": 2024
+			}
+		],
+		"basicInfo.areaWaterSqmi": [
+			{
+				"name": "Census Gazetteer 2024 places",
+				"url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_gaz_place_48.txt",
+				"year": 2024
+			}
+		],
+		"aka": [
+			{
+				"name": "Wikidata Q16559",
+				"url": "http://www.wikidata.org/entity/Q16559"
+			},
+			{
+				"name": "hand-kept aliases (data/geo-aka.csv)",
+				"url": "data/geo-aka.csv"
+			}
+		],
+		"description": [
+			{
+				"name": "Wikidata Q16559",
+				"url": "http://www.wikidata.org/entity/Q16559"
+			}
+		],
+		"basicInfo.wikidataId": [
+			{
+				"name": "Wikidata Q16559",
+				"url": "http://www.wikidata.org/entity/Q16559"
+			}
+		],
+		"basicInfo.elevationM": [
+			{
+				"name": "Wikidata Q16559",
+				"url": "http://www.wikidata.org/entity/Q16559"
+			}
+		],
+		"tags": [
+			{
+				"name": "rules over profile facts (helpers/geoProfile.ts)",
+				"url": "http://www.wikidata.org/entity/Q16559"
+			}
+		],
+		"basicInfo.foundedYear": [
+			{
+				"name": "Wikidata Q16559",
+				"url": "http://www.wikidata.org/entity/Q16559"
+			}
+		],
+		"basicInfo.areaCodes": [
+			{
+				"name": "Wikidata Q16559",
+				"url": "http://www.wikidata.org/entity/Q16559"
+			}
+		],
+		"basicInfo.website": [
+			{
+				"name": "Wikidata Q16559",
+				"url": "http://www.wikidata.org/entity/Q16559"
+			}
+		],
+		"basicInfo.sisterCities": [
+			{
+				"name": "Wikidata Q16559",
+				"url": "http://www.wikidata.org/entity/Q16559"
+			}
+		],
+		"qualityOfLife.landmarks": [
+			{
+				"name": "Wikidata Q16559",
+				"url": "http://www.wikidata.org/entity/Q16559"
+			}
+		],
+		"basicInfo.metroArea": [
+			{
+				"name": "Census Geocoder (current vintage)",
+				"url": "https://geocoding.geo.census.gov/geocoder/"
+			}
+		],
+		"basicInfo.metroCbsa": [
+			{
+				"name": "Census Geocoder (current vintage)",
+				"url": "https://geocoding.geo.census.gov/geocoder/"
+			}
+		],
+		"demographics.population": [
+			{
+				"name": "Census ACS 5-year 2024",
+				"url": "https://api.census.gov/data/2024/acs/acs5",
+				"year": 2024
+			}
+		],
+		"demographics.medianAge": [
+			{
+				"name": "Census ACS 5-year 2024",
+				"url": "https://api.census.gov/data/2024/acs/acs5",
+				"year": 2024
+			}
+		],
+		"demographics.households": [
+			{
+				"name": "Census ACS 5-year 2024",
+				"url": "https://api.census.gov/data/2024/acs/acs5",
+				"year": 2024
+			}
+		],
+		"demographics.hispanicPct": [
+			{
+				"name": "Census ACS 5-year 2024",
+				"url": "https://api.census.gov/data/2024/acs/acs5",
+				"year": 2024
+			}
+		],
+		"demographics.whitePct": [
+			{
+				"name": "Census ACS 5-year 2024",
+				"url": "https://api.census.gov/data/2024/acs/acs5",
+				"year": 2024
+			}
+		],
+		"demographics.blackPct": [
+			{
+				"name": "Census ACS 5-year 2024",
+				"url": "https://api.census.gov/data/2024/acs/acs5",
+				"year": 2024
+			}
+		],
+		"demographics.asianPct": [
+			{
+				"name": "Census ACS 5-year 2024",
+				"url": "https://api.census.gov/data/2024/acs/acs5",
+				"year": 2024
+			}
+		],
+		"economy.medianHouseholdIncome": [
+			{
+				"name": "Census ACS 5-year 2024",
+				"url": "https://api.census.gov/data/2024/acs/acs5",
+				"year": 2024
+			}
+		],
+		"economy.povertyPct": [
+			{
+				"name": "Census ACS 5-year 2024",
+				"url": "https://api.census.gov/data/2024/acs/acs5",
+				"year": 2024
+			}
+		],
+		"economy.unemploymentPct": [
+			{
+				"name": "Census ACS 5-year 2024",
+				"url": "https://api.census.gov/data/2024/acs/acs5",
+				"year": 2024
+			}
+		],
+		"education.bachelorOrHigherPct": [
+			{
+				"name": "Census ACS 5-year 2024",
+				"url": "https://api.census.gov/data/2024/acs/acs5",
+				"year": 2024
+			}
+		],
+		"realEstateMarket.medianHomeValue": [
+			{
+				"name": "Census ACS 5-year 2024",
+				"url": "https://api.census.gov/data/2024/acs/acs5",
+				"year": 2024
+			}
+		],
+		"realEstateMarket.medianGrossRent": [
+			{
+				"name": "Census ACS 5-year 2024",
+				"url": "https://api.census.gov/data/2024/acs/acs5",
+				"year": 2024
+			}
+		],
+		"realEstateMarket.ownerOccupiedPct": [
+			{
+				"name": "Census ACS 5-year 2024",
+				"url": "https://api.census.gov/data/2024/acs/acs5",
+				"year": 2024
+			}
+		],
+		"realEstateMarket.housingUnits": [
+			{
+				"name": "Census ACS 5-year 2024",
+				"url": "https://api.census.gov/data/2024/acs/acs5",
+				"year": 2024
+			}
+		],
+		"transportation.meanCommuteMin": [
+			{
+				"name": "Census ACS 5-year 2024",
+				"url": "https://api.census.gov/data/2024/acs/acs5",
+				"year": 2024
+			}
+		],
+		"transportation.driveAlonePct": [
+			{
+				"name": "Census ACS 5-year 2024",
+				"url": "https://api.census.gov/data/2024/acs/acs5",
+				"year": 2024
+			}
+		],
+		"transportation.publicTransitPct": [
+			{
+				"name": "Census ACS 5-year 2024",
+				"url": "https://api.census.gov/data/2024/acs/acs5",
+				"year": 2024
+			}
+		],
+		"transportation.workFromHomePct": [
+			{
+				"name": "Census ACS 5-year 2024",
+				"url": "https://api.census.gov/data/2024/acs/acs5",
+				"year": 2024
+			}
+		],
+		"taxesAndCosts.medianRealEstateTaxes": [
+			{
+				"name": "Census ACS 5-year 2024",
+				"url": "https://api.census.gov/data/2024/acs/acs5",
+				"year": 2024
+			}
+		],
+		"taxesAndCosts.effectivePropertyTaxPct": [
+			{
+				"name": "Census ACS 5-year 2024",
+				"url": "https://api.census.gov/data/2024/acs/acs5",
+				"year": 2024
+			}
+		],
+		"development.populationGrowth5yPct": [
+			{
+				"name": "Census ACS 5-year 2024",
+				"url": "https://api.census.gov/data/2024/acs/acs5",
+				"year": 2024
+			}
+		],
+		"basicInfo.metroPopulation": [
+			{
+				"name": "Census ACS 5-year 2024",
+				"url": "https://api.census.gov/data/2024/acs/acs5",
+				"year": 2024
+			}
+		],
+		"qualityOfLife.avgTempF": [
+			{
+				"name": "NOAA Climate Normals 1991-2020, station USW00013958 (AUSTIN-CAMP MABRY, TX US)",
+				"url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=normals-annualseasonal-1991-2020&stations=USW00013958&dataTypes=ANN-TAVG-NORMAL,JJA-TMAX-NORMAL,DJF-TMIN-NORMAL,ANN-TMAX-AVGNDS-GRTH090,ANN-TMIN-AVGNDS-LSTH032,ANN-PRCP-NORMAL,ANN-PRCP-AVGNDS-GE010HI,ANN-SNOW-NORMAL&format=json",
+				"year": 2020
+			}
+		],
+		"qualityOfLife.summerHighF": [
+			{
+				"name": "NOAA Climate Normals 1991-2020, station USW00013958 (AUSTIN-CAMP MABRY, TX US)",
+				"url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=normals-annualseasonal-1991-2020&stations=USW00013958&dataTypes=ANN-TAVG-NORMAL,JJA-TMAX-NORMAL,DJF-TMIN-NORMAL,ANN-TMAX-AVGNDS-GRTH090,ANN-TMIN-AVGNDS-LSTH032,ANN-PRCP-NORMAL,ANN-PRCP-AVGNDS-GE010HI,ANN-SNOW-NORMAL&format=json",
+				"year": 2020
+			}
+		],
+		"qualityOfLife.winterLowF": [
+			{
+				"name": "NOAA Climate Normals 1991-2020, station USW00013958 (AUSTIN-CAMP MABRY, TX US)",
+				"url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=normals-annualseasonal-1991-2020&stations=USW00013958&dataTypes=ANN-TAVG-NORMAL,JJA-TMAX-NORMAL,DJF-TMIN-NORMAL,ANN-TMAX-AVGNDS-GRTH090,ANN-TMIN-AVGNDS-LSTH032,ANN-PRCP-NORMAL,ANN-PRCP-AVGNDS-GE010HI,ANN-SNOW-NORMAL&format=json",
+				"year": 2020
+			}
+		],
+		"qualityOfLife.hotDays": [
+			{
+				"name": "NOAA Climate Normals 1991-2020, station USW00013958 (AUSTIN-CAMP MABRY, TX US)",
+				"url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=normals-annualseasonal-1991-2020&stations=USW00013958&dataTypes=ANN-TAVG-NORMAL,JJA-TMAX-NORMAL,DJF-TMIN-NORMAL,ANN-TMAX-AVGNDS-GRTH090,ANN-TMIN-AVGNDS-LSTH032,ANN-PRCP-NORMAL,ANN-PRCP-AVGNDS-GE010HI,ANN-SNOW-NORMAL&format=json",
+				"year": 2020
+			}
+		],
+		"qualityOfLife.freezeDays": [
+			{
+				"name": "NOAA Climate Normals 1991-2020, station USW00013958 (AUSTIN-CAMP MABRY, TX US)",
+				"url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=normals-annualseasonal-1991-2020&stations=USW00013958&dataTypes=ANN-TAVG-NORMAL,JJA-TMAX-NORMAL,DJF-TMIN-NORMAL,ANN-TMAX-AVGNDS-GRTH090,ANN-TMIN-AVGNDS-LSTH032,ANN-PRCP-NORMAL,ANN-PRCP-AVGNDS-GE010HI,ANN-SNOW-NORMAL&format=json",
+				"year": 2020
+			}
+		],
+		"qualityOfLife.rainIn": [
+			{
+				"name": "NOAA Climate Normals 1991-2020, station USW00013958 (AUSTIN-CAMP MABRY, TX US)",
+				"url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=normals-annualseasonal-1991-2020&stations=USW00013958&dataTypes=ANN-TAVG-NORMAL,JJA-TMAX-NORMAL,DJF-TMIN-NORMAL,ANN-TMAX-AVGNDS-GRTH090,ANN-TMIN-AVGNDS-LSTH032,ANN-PRCP-NORMAL,ANN-PRCP-AVGNDS-GE010HI,ANN-SNOW-NORMAL&format=json",
+				"year": 2020
+			}
+		],
+		"qualityOfLife.rainyDays": [
+			{
+				"name": "NOAA Climate Normals 1991-2020, station USW00013958 (AUSTIN-CAMP MABRY, TX US)",
+				"url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=normals-annualseasonal-1991-2020&stations=USW00013958&dataTypes=ANN-TAVG-NORMAL,JJA-TMAX-NORMAL,DJF-TMIN-NORMAL,ANN-TMAX-AVGNDS-GRTH090,ANN-TMIN-AVGNDS-LSTH032,ANN-PRCP-NORMAL,ANN-PRCP-AVGNDS-GE010HI,ANN-SNOW-NORMAL&format=json",
+				"year": 2020
+			}
+		],
+		"qualityOfLife.snowIn": [
+			{
+				"name": "NOAA Climate Normals 1991-2020, station USW00013958 (AUSTIN-CAMP MABRY, TX US)",
+				"url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=normals-annualseasonal-1991-2020&stations=USW00013958&dataTypes=ANN-TAVG-NORMAL,JJA-TMAX-NORMAL,DJF-TMIN-NORMAL,ANN-TMAX-AVGNDS-GRTH090,ANN-TMIN-AVGNDS-LSTH032,ANN-PRCP-NORMAL,ANN-PRCP-AVGNDS-GE010HI,ANN-SNOW-NORMAL&format=json",
+				"year": 2020
+			}
+		],
+		"qualityOfLife.weatherLevel": [
+			{
+				"name": "NOAA Climate Normals 1991-2020, station USW00013958 (AUSTIN-CAMP MABRY, TX US)",
+				"url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=normals-annualseasonal-1991-2020&stations=USW00013958&dataTypes=ANN-TAVG-NORMAL,JJA-TMAX-NORMAL,DJF-TMIN-NORMAL,ANN-TMAX-AVGNDS-GRTH090,ANN-TMIN-AVGNDS-LSTH032,ANN-PRCP-NORMAL,ANN-PRCP-AVGNDS-GE010HI,ANN-SNOW-NORMAL&format=json",
+				"year": 2020
+			}
+		],
+		"qualityOfLife.weatherStation": [
+			{
+				"name": "NOAA Climate Normals 1991-2020, station USW00013958 (AUSTIN-CAMP MABRY, TX US)",
+				"url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=normals-annualseasonal-1991-2020&stations=USW00013958&dataTypes=ANN-TAVG-NORMAL,JJA-TMAX-NORMAL,DJF-TMIN-NORMAL,ANN-TMAX-AVGNDS-GRTH090,ANN-TMIN-AVGNDS-LSTH032,ANN-PRCP-NORMAL,ANN-PRCP-AVGNDS-GE010HI,ANN-SNOW-NORMAL&format=json",
+				"year": 2020
+			}
+		],
+		"education.colleges": [
+			{
+				"name": "IPEDS directory 2024 (Urban Institute Education Data API)",
+				"url": "https://educationdata.urban.org/api/v1/college-university/ipeds/directory/2024/?fips=48",
+				"year": 2024
+			}
+		],
+		"education.fourYearColleges": [
+			{
+				"name": "IPEDS directory 2024 (Urban Institute Education Data API)",
+				"url": "https://educationdata.urban.org/api/v1/college-university/ipeds/directory/2024/?fips=48",
+				"year": 2024
+			}
+		],
+		"education.largeUniversities": [
+			{
+				"name": "IPEDS directory 2024 (Urban Institute Education Data API)",
+				"url": "https://educationdata.urban.org/api/v1/college-university/ipeds/directory/2024/?fips=48",
+				"year": 2024
+			}
+		],
+		"education.largeUniversityNames": [
+			{
+				"name": "IPEDS directory 2024 (Urban Institute Education Data API)",
+				"url": "https://educationdata.urban.org/api/v1/college-university/ipeds/directory/2024/?fips=48",
+				"year": 2024
+			}
+		]
+	},
+	"updatedAt": "2026-12-07T20:22:15.896Z",
+	"basicInfo": {
+		"name": "Austin",
+		"state": "TX",
+		"county": "Travis",
+		"countyFips": "48453",
+		"lat": 30.3005,
+		"lng": -97.7522,
+		"timezone": "America/Chicago",
+		"population": 979539,
+		"placeGeoid": "4805000",
+		"areaLandSqmi": 326.386,
+		"areaWaterSqmi": 6.557,
+		"wikidataId": "Q16559",
+		"elevationM": 149,
+		"foundedYear": 1835,
+		"areaCodes": [
+			"512"
+		],
+		"website": "https://austintexas.gov",
+		"sisterCities": [
+			"Angers",
+			"Antalya",
+			"Edmonton",
+			"Koblenz",
+			"Lima",
+			"London Borough of Hackney",
+			"Maseru",
+			"Saltillo",
+			"Taichung",
+			"Ōita-shi"
+		],
+		"metroArea": "Austin-Round Rock-San Marcos, TX Metro Area",
+		"metroCbsa": "12420",
+		"metroPopulation": 2426592
+	},
+	"realEstateMarket": {
+		"medianHomeValue": 555300,
+		"medianGrossRent": 1729,
+		"ownerOccupiedPct": 43.4,
+		"housingUnits": 483071
+	},
+	"demographics": {
+		"population": 979539,
+		"medianAge": 34.7,
+		"households": 456113,
+		"hispanicPct": 31.9,
+		"whitePct": 47,
+		"blackPct": 7.3,
+		"asianPct": 9
+	},
+	"economy": {
+		"medianHouseholdIncome": 93658,
+		"povertyPct": 12,
+		"unemploymentPct": 4.7
+	},
+	"education": {
+		"bachelorOrHigherPct": 59.6,
+		"colleges": 15,
+		"fourYearColleges": 10,
+		"largeUniversities": 2,
+		"largeUniversityNames": [
+			"Austin Community College District",
+			"The University of Texas at Austin"
+		]
+	},
+	"qualityOfLife": {
+		"landmarks": [
+			"Circuit of the Americas",
+			"Austin-Bergstrom International Airport",
+			"Texas State Capitol",
+			"Q2 Stadium",
+			"Darrell K Royal–Texas Memorial Stadium",
+			"Frank Erwin Center",
+			"Moody Center",
+			"Texas State Cemetery",
+			"Frost Bank Tower"
+		],
+		"avgTempF": 70,
+		"summerHighF": 95.9,
+		"winterLowF": 43.7,
+		"hotDays": 122.8,
+		"freezeDays": 11.9,
+		"rainIn": 36.25,
+		"rainyDays": 49.7,
+		"snowIn": 0.2,
+		"weatherLevel": 4,
+		"weatherStation": "AUSTIN-CAMP MABRY, TX US"
+	},
+	"transportation": {
+		"meanCommuteMin": 23.7,
+		"driveAlonePct": 56,
+		"publicTransitPct": 2,
+		"workFromHomePct": 30.7
+	},
+	"safety": {},
+	"taxesAndCosts": {
+		"medianRealEstateTaxes": 8024,
+		"effectivePropertyTaxPct": 1.44
+	},
+	"environment": {},
+	"development": {
+		"populationGrowth5yPct": 3
+	}
+}
