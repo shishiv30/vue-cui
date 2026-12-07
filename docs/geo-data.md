@@ -198,7 +198,7 @@ npm run sync:profile -- --state TX --city Austin
 
 - The best direct match is the **anchor**. Direct matches stay only if they match as many query words as the anchor.
 - Free slots per type are filled from the anchor's relations (same state, biggest population first): state → its top counties / cities / zips / neighborhoods; county → its cities and their zips / neighborhoods; city / zip / neighborhood → its city, county, and the city's zips / neighborhoods. Then nearest places of that type (any state) until 5.
-- State row: no filler. It lists the states of the places shown in the other rows (in order), after any directly typed state, so it can hold fewer than 5.
-- An exact 5-digit zip or county FIPS decides the state and beats a typed state ("78717 ca" → Texas); the typed state code is then ignored. A code that is both a zip and a FIPS is read as the zip. Pack rows carry the county FIPS (`GEO_PACK_FORMAT` 2).
+- State row: no filler. The best match's state first, then the states of the places shown in the other rows (in order), so it can hold fewer than 5.
+- An exact 5-digit zip or county FIPS decides the state and beats a typed state ("78717 ca" → Texas); the typed state code is then ignored. A code that is both a zip and a FIPS uses the one in the typed state ("06085 ca" → Santa Clara County CA), else the zip ("06085" → Unionville CT). Pack rows carry the county FIPS (`GEO_PACK_FORMAT` 2).
 - Prefilled items carry `suggested: true` (card class `.geo-page-item.suggested`).
 - `buildGeoIndex` sorts all geos by population once; every derived list (`byType`, `byStateType`, `children`) keeps that order, so prefill never sorts. ~40 ms to build for 71,690 geos; search + prefill ≤ 15 ms.
