@@ -13,6 +13,7 @@
 					v-for="item in group.items.slice(0, MAX)"
 					:key="item.path || item.input"
 					class="panel inline corner-1 geo-page-item"
+					:class="{ suggested: item.suggested }"
 				>
 					<header>
 						<h3 class="f5">{{ label(item) }}</h3>
