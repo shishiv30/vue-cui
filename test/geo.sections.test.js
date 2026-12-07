@@ -70,7 +70,13 @@ describe('detail mappers', () => {
 			['Grocery Stores', 'Restaurants'],
 		);
 		assert.deepEqual(tabs[1].list.items, [
-			{ sub: '0.2 mi', title: 'Eating Places', desc: "Beto's Bar" },
+			{
+				sub: '0.2 mi',
+				title: 'Eating Places',
+				desc: "Beto's Bar",
+				icon: 'icon-glass',
+				theme: 'major',
+			},
 		]);
 		assert.equal(mapPlaces({ availableCategories: [], places: [] }), null);
 	});
