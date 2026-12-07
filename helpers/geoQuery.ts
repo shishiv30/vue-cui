@@ -297,7 +297,8 @@ export function searchGeoItems(
 		if (!hits) continue;
 		if (covered) score += (10 * covered) / item.words.length;
 		if (query.state && item.state.toLowerCase() === query.state) score += 5;
-		score += Math.log10(item.population + 1);
+		// A neighborhood carries its whole city's population, so it gets no size boost.
+		if (item.type !== 'neighborhood') score += Math.log10(item.population + 1);
 		const total = score + hits * 100;
 		if (!anchor || total > anchor.score) anchor = { item, score: total, hits };
 		const list = top.get(item.type)!;

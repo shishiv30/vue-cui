@@ -7,42 +7,60 @@
 	overflow: hidden;
 	background: var(--color-bg);
 
+	// One row per type (5), each row: label + 5 cards. Rows share the height, so 25 cards always fit.
 	.geo-page-results {
+		min-height: 0;
 		overflow: hidden;
-		padding: 16px;
+		padding: 12px;
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
-		align-content: start;
-		gap: 16px;
+		grid-template-rows: repeat(5, minmax(0, 1fr));
+		gap: 8px;
 	}
 
 	.geo-page-hint {
-		grid-column: 1 / -1;
+		grid-row: 1 / -1;
 		align-self: center;
 		text-align: center;
 		opacity: 0.5;
-		margin-top: 30svh;
 	}
 
 	.geo-page-type {
+		align-self: center;
+		margin: 0;
 		font-size: 0.75rem;
 		text-transform: uppercase;
 		letter-spacing: 0.08em;
 		opacity: 0.6;
-		margin-bottom: 8px;
+		overflow: hidden;
+		text-overflow: ellipsis;
 	}
 
 	.geo-page-group {
-		display: flex;
-		flex-direction: column;
+		min-height: 0;
+		display: grid;
+		grid-template-columns: 7rem repeat(5, minmax(0, 1fr));
 		gap: 8px;
 	}
 
 	.geo-page-item {
+		min-width: 0;
+		min-height: 0;
+		overflow: hidden;
 		display: flex;
 		flex-direction: column;
-		gap: 4px;
+		justify-content: center;
+		gap: 2px;
+		padding: 8px 10px;
 		border: 1px solid var(--color-border);
+
+		h3,
+		p,
+		footer {
+			margin: 0;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
 		animation: geoPageIn var(--animation-time) ease-out;
 
 		p,
@@ -54,6 +72,7 @@
 		footer {
 			display: flex;
 			justify-content: space-between;
+			gap: 8px;
 		}
 
 		// Prefilled from the best match, not a direct name match: secondary.
@@ -92,6 +111,22 @@
 @keyframes geoPageBlink {
 	50% {
 		opacity: 0;
+	}
+}
+
+// Narrow screens: 5 cards don't fit across, so each row scrolls sideways (the page itself still never scrolls).
+@media (max-width: 640px) {
+	.geo-page .geo-page-group {
+		grid-template-columns: 4.5rem;
+		grid-auto-flow: column;
+		grid-auto-columns: 62%;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+
+		.geo-page-type,
+		.geo-page-item {
+			scroll-snap-align: start;
+		}
 	}
 }
 
