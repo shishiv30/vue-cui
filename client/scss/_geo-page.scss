@@ -1,3 +1,6 @@
+@use './_var.screen.scss' as *;
+@use './_mixins.scss' as *;
+
 // /geo page: full screen, no page scroll; typed text shows in the bottom bar.
 .geo-page {
 	position: fixed;
@@ -31,8 +34,7 @@
 		text-transform: uppercase;
 		letter-spacing: 0.08em;
 		opacity: 0.6;
-		overflow: hidden;
-		text-overflow: ellipsis;
+		@include singleline;
 	}
 
 	.geo-page-group {
@@ -52,16 +54,14 @@
 		gap: 2px;
 		padding: 8px 10px;
 		border: 1px solid var(--color-border);
+		animation: geoPageIn var(--animation-time) ease-out;
 
 		h3,
 		p,
 		footer {
 			margin: 0;
-			white-space: nowrap;
-			overflow: hidden;
-			text-overflow: ellipsis;
+			@include singleline;
 		}
-		animation: geoPageIn var(--animation-time) ease-out;
 
 		p,
 		footer {
@@ -115,7 +115,7 @@
 }
 
 // Narrow screens: 5 cards don't fit across, so each row scrolls sideways (the page itself still never scrolls).
-@media (max-width: 640px) {
+@media (max-width: $screen-xs-max) {
 	.geo-page .geo-page-group {
 		grid-template-columns: 4.5rem;
 		grid-auto-flow: column;

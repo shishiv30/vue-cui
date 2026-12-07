@@ -24,9 +24,13 @@ let index: GeoIndex = buildGeoIndex([]);
 let loading: Promise<number> | null = null;
 
 let builtAt = 0;
+let dirty = false;
 
-function rebuild() {
+/** Rebuild the search index (~40 ms) if states changed, at most once per `throttleMs`. */
+function rebuild(throttleMs = 0) {
+	if (!dirty || Date.now() - builtAt < throttleMs) return;
 	builtAt = Date.now();
+	dirty = false;
 	index = buildGeoIndex([...byState.values()].flat());
 }
 
@@ -39,6 +43,7 @@ export function loadGeo(): Promise<number> {
 				if (pack?.format !== GEO_PACK_FORMAT) return;
 				byState.set(state, unpackGeoRows(state, pack.rows));
 				versions.set(state, pack.version);
+				dirty = true;
 			});
 		} catch {
 			// storage blocked: memory only
@@ -60,6 +65,7 @@ export async function syncGeo(onProgress?: (done: number, total: number) => void
 	removed.forEach((state) => {
 		byState.delete(state);
 		versions.delete(state);
+		dirty = true;
 	});
 	const writes: Promise<unknown>[] = removed.map((state) => db.removeItem(state));
 	const todo = Object.keys(latest).filter((state) => versions.get(state) !== latest[state]);
@@ -71,14 +77,14 @@ export async function syncGeo(onProgress?: (done: number, total: number) => void
 			);
 			byState.set(state, unpackGeoRows(state, pack.rows));
 			versions.set(state, pack.version);
-			// search sees new states while syncing; the index (~40 ms) is rebuilt at most every 250 ms
-			if (Date.now() - builtAt > 250) rebuild();
+			dirty = true;
+			rebuild(250); // search sees new states while syncing
 			writes.push(db.setItem(state, pack));
 			onProgress?.(++done, done + todo.length);
 		}
 	};
 	await Promise.all([worker(), worker(), worker(), worker()]);
-	if (done || removed.length) rebuild();
+	rebuild();
 	// quota or private mode: the memory copy still works
 	await Promise.allSettled(writes);
 	return index.items.length;

@@ -131,7 +131,11 @@ function getGeoPacks() {
 	const states: Record<string, string> = {};
 	const packs: Record<string, string> = {};
 	for (const [state, rows] of Object.entries(buildGeoPacks(data))) {
-		const version = createHash('md5').update(JSON.stringify(rows)).digest('hex').slice(0, 12);
+		// The format is in the hash, so a new format is a new URL (never an old cached body).
+		const version = createHash('md5')
+			.update(`${GEO_PACK_FORMAT}:${JSON.stringify(rows)}`)
+			.digest('hex')
+			.slice(0, 12);
 		states[state] = version;
 		packs[state] = JSON.stringify({ format: GEO_PACK_FORMAT, state, version, rows });
 	}

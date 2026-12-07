@@ -3,7 +3,7 @@
  * A pack is one state's geos as compact rows; the client keeps every pack in IndexedDB.
  * Docs: docs/geo-data.md (Client geo cache).
  */
-import { foldGeoText, stateDict } from './geo.js';
+import { foldGeoText, geoDistance, stateDict } from './geo.js';
 
 /** Bump when the row shape changes: clients drop their cache on mismatch. */
 export const GEO_PACK_FORMAT = 3;
@@ -189,10 +189,15 @@ export function buildGeoIndex(items: GeoItem[]): GeoIndex {
 	return index;
 }
 
-/** Lists to fill a type group from, closest relation first (see docs/geo-data.md, Prefill). */
-function relatedLists(index: GeoIndex, anchor: GeoItem, type: GeoType): GeoItem[][] {
+const ofStateType = (index: GeoIndex, state: string, type: GeoType) =>
+	index.byStateType.get(`${state}|${type}`) || [];
+const childrenOf = (index: GeoIndex, state: string, parentType: GeoType, name: string) =>
+	index.children.get(geoKey(state, parentType, name)) || [];
+
+/** Items to fill a type group from, closest relation first (see docs/geo-data.md, Prefill). */
+function related(index: GeoIndex, anchor: GeoItem, type: GeoType): GeoItem[] {
 	const { state } = anchor;
-	if (anchor.type === 'state') return [index.byStateType.get(`${state}|${type}`) || []];
+	if (anchor.type === 'state') return ofStateType(index, state, type);
 	const city =
 		anchor.type === 'city'
 			? anchor
@@ -203,34 +208,22 @@ function relatedLists(index: GeoIndex, anchor: GeoItem, type: GeoType): GeoItem[
 		anchor.type === 'county'
 			? anchor
 			: city && index.byKey.get(geoKey(state, 'county', city.parent));
-	if (type === 'county') return county ? [[county]] : [];
+	if (type === 'county') return county ? [county] : [];
 	if (type === 'city') {
-		if (anchor.type === 'county')
-			return [index.children.get(geoKey(state, 'county', anchor.name)) || []];
-		return city ? [[city]] : [];
+		if (anchor.type === 'county') return childrenOf(index, state, 'county', anchor.name);
+		return city ? [city] : [];
 	}
-	// zipcode / neighborhood
-	if (city) {
-		return [
-			(index.children.get(geoKey(state, 'city', city.name)) || []).filter((i) => i.type === type),
-		];
-	}
-	const countyCities = new Set(
-		(index.children.get(geoKey(state, 'county', anchor.name)) || []).map((c) => c.name),
-	);
-	return [
-		(index.byStateType.get(`${state}|${type}`) || []).filter((i) => countyCities.has(i.parent)),
-	];
+	// zipcode / neighborhood: of the city, or of every city in the county (state list keeps population order)
+	if (city) return childrenOf(index, state, 'city', city.name).filter((i) => i.type === type);
+	const countyCities = new Set(childrenOf(index, state, 'county', anchor.name).map((c) => c.name));
+	return ofStateType(index, state, type).filter((i) => countyCities.has(i.parent));
 }
 
 /** The `count` geos of a type closest to the anchor (any state). */
 function nearest(index: GeoIndex, anchor: GeoItem, type: GeoType, count: number): GeoItem[] {
-	const cos = Math.cos((anchor.lat * Math.PI) / 180);
 	const best: { item: GeoItem; d: number }[] = [];
 	for (const item of index.byType.get(type) || []) {
-		const dx = (item.lng - anchor.lng) * cos;
-		const dy = item.lat - anchor.lat;
-		const d = dx * dx + dy * dy;
+		const d = geoDistance(anchor, item);
 		if (best.length === count && d >= best[count - 1].d) continue;
 		let at = best.length;
 		while (at > 0 && best[at - 1].d > d) at--;
@@ -247,11 +240,11 @@ function prefillGroups(
 	top: Map<GeoType, GeoResult[]>,
 	size: number,
 ) {
-	const fill = (type: GeoType, lists: GeoItem[][]) => {
+	const fill = (type: GeoType, items: GeoItem[]) => {
 		const list = top.get(type)!;
 		const seen = new Set(list.map((i) => i.path));
 		seen.add(anchor.path);
-		for (const item of lists.flat()) {
+		for (const item of items) {
 			if (list.length >= size) break;
 			if (seen.has(item.path)) continue;
 			seen.add(item.path);
@@ -260,17 +253,21 @@ function prefillGroups(
 	};
 	for (const type of GEO_TYPES) {
 		if (type === 'state') continue;
-		fill(type, relatedLists(index, anchor, type));
-		if (top.get(type)!.length < size) fill(type, [nearest(index, anchor, type, size * 2)]);
+		fill(type, related(index, anchor, type));
+		if (top.get(type)!.length < size) fill(type, nearest(index, anchor, type, size * 2));
 	}
 	// State row: no filler. The anchor's state first, then the states the other rows show, in order.
-	const states = GEO_TYPES.filter((type) => type !== 'state').flatMap((type) =>
-		top.get(type)!.map((item) => index.byStateType.get(`${item.state}|state`)?.[0]),
+	const stateCodes = [
+		anchor.state,
+		...GEO_TYPES.flatMap((type) => top.get(type)!.map((i) => i.state)),
+	];
+	fill(
+		'state',
+		stateCodes.flatMap((code) => ofStateType(index, code, 'state').slice(0, 1)),
 	);
-	fill('state', [
-		[index.byStateType.get(`${anchor.state}|state`)?.[0], ...states].filter(Boolean) as GeoItem[],
-	]);
 }
+
+type Scored = { item: GeoItem; score: number; hits: number };
 
 /**
  * Score every item (noise words match nothing), keep the top `size` per type, then prefill every
@@ -293,11 +290,10 @@ export function searchGeoItems(
 	}
 	// Top `size` per type, kept while scoring (no sort of every hit). Items come biggest first,
 	// so on equal score the bigger place stays ahead.
-	const top = new Map<GeoType, { item: GeoItem; score: number; hits: number }[]>(
-		GEO_TYPES.map((t) => [t, []]),
-	);
-	const inTypedState = (item: GeoItem) => !!query.state && item.state.toLowerCase() === query.state;
-	let anchor: { item: GeoItem; score: number; hits: number } | null = null;
+	const top = new Map<GeoType, Scored[]>(GEO_TYPES.map((t) => [t, []]));
+	const typedState = query.state.toUpperCase(); // '' when none
+	const inTypedState = (item: GeoItem) => !!typedState && item.state === typedState;
+	let anchor: (Scored & { typed: boolean }) | null = null;
 	for (const item of index.items) {
 		let hits = 0;
 		let score = 0;
@@ -308,11 +304,10 @@ export function searchGeoItems(
 		let covered = 0;
 		for (const word of query.words) {
 			const exact = item.words.includes(word);
-			const prefix =
-				!exact &&
-				word === query.partial &&
-				word.length >= 2 &&
-				item.words.some((w) => w.startsWith(word));
+			let prefix = false;
+			if (!exact && word === query.partial && word.length >= 2) {
+				for (const w of item.words) if ((prefix = w.startsWith(word))) break;
+			}
 			if (exact || prefix) {
 				hits++;
 				covered++;
@@ -321,17 +316,14 @@ export function searchGeoItems(
 		}
 		if (!hits) continue;
 		if (covered) score += (10 * covered) / item.words.length;
-		if (query.state && item.state.toLowerCase() === query.state) score += 5;
+		const typed = inTypedState(item);
+		if (typed) score += 5;
 		// A neighborhood carries its whole city's population, so it gets no size boost.
 		if (item.type !== 'neighborhood') score += Math.log10(item.population + 1);
 		const total = score + hits * 100;
 		// A match in the typed state always beats one elsewhere ("clara fl": Santa Clara FL over Clara MS).
-		const better =
-			!anchor ||
-			(inTypedState(item) === inTypedState(anchor.item)
-				? total > anchor.score
-				: inTypedState(item));
-		if (better) anchor = { item, score: total, hits };
+		const better = !anchor || (typed === anchor.typed ? total > anchor.score : typed);
+		if (better) anchor = { item, score: total, hits, typed };
 		const list = top.get(item.type)!;
 		if (list.length === size && total <= list[size - 1].score) continue;
 		let at = list.length;
@@ -351,7 +343,7 @@ export function searchGeoItems(
 					(s) =>
 						s.hits >= anchor!.hits &&
 						// A typed state that the anchor is in: direct matches elsewhere give way.
-						(!inTypedState(anchor!.item) || inTypedState(s.item)),
+						(!anchor!.typed || inTypedState(s.item)),
 				)
 				.map((s) => s.item),
 		]),
