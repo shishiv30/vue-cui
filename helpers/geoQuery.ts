@@ -6,15 +6,15 @@
 import { foldGeoText, stateDict } from './geo.js';
 
 /** Bump when the row shape changes: clients drop their cache on mismatch. */
-export const GEO_PACK_FORMAT = 2;
+export const GEO_PACK_FORMAT = 3;
 export const GEO_TYPES = ['state', 'county', 'city', 'zipcode', 'neighborhood'] as const;
 export type GeoType = (typeof GEO_TYPES)[number];
 
 /**
- * [typeIndex, name, path, lat, lng, population, parent, fips]
- * parent: county of a city, city of a zip/neighborhood. fips: county FIPS (counties only, else '').
+ * [typeIndex, name, path, lat, lng, population, parent]
+ * parent: county of a city, city of a zip/neighborhood.
  */
-export type GeoRow = [number, string, string, number, number, number, string, string];
+export type GeoRow = [number, string, string, number, number, number, string];
 
 export type GeoItem = {
 	type: GeoType;
@@ -25,8 +25,6 @@ export type GeoItem = {
 	lng: number;
 	population: number;
 	parent: string;
-	/** County FIPS (`48453`); '' for other types. */
-	fips: string;
 	words: string[];
 };
 
@@ -85,7 +83,6 @@ export function buildGeoPacks(data: Record<string, any[]>): Record<string, GeoRo
 				Number(item.lng) || 0,
 				Number(item.population) || 0,
 				String(item[PARENT_KEY[type] || ''] || ''),
-				type === 'county' ? String(item.id || '') : '',
 			];
 			(packs[item.state] ||= []).push(row);
 		}
@@ -95,11 +92,11 @@ export function buildGeoPacks(data: Record<string, any[]>): Record<string, GeoRo
 
 /** Client: rows of one state → searchable items (words precomputed once). */
 export function unpackGeoRows(state: string, rows: GeoRow[]): GeoItem[] {
-	return rows.map(([index, name, path, lat, lng, population, parent, fips = '']) => {
+	return rows.map(([index, name, path, lat, lng, population, parent]) => {
 		const type = GEO_TYPES[index];
 		const words = nameWords(name);
 		if (type === 'state') words.push(state.toLowerCase());
-		return { type, name, state, path, lat, lng, population, parent, fips, words };
+		return { type, name, state, path, lat, lng, population, parent, words };
 	});
 }
 
@@ -154,8 +151,8 @@ export type GeoIndex = {
 	children: Map<string, GeoItem[]>;
 	/** `TX|city|Austin` → the biggest geo with that name. */
 	byKey: Map<string, GeoItem>;
-	/** Exact codes: zip `78717` → [zip], county FIPS `06085` → [county]; a code that is both → [zip, county]. */
-	byCode: Map<string, GeoItem[]>;
+	/** Exact zip `78717` → the zip. */
+	byZip: Map<string, GeoItem>;
 };
 export type GeoResult = GeoItem & { suggested?: boolean };
 
@@ -176,15 +173,14 @@ export function buildGeoIndex(items: GeoItem[]): GeoIndex {
 		byStateType: new Map(),
 		children: new Map(),
 		byKey: new Map(),
-		byCode: new Map(),
+		byZip: new Map(),
 	};
 	for (const item of sorted) {
 		pushTo(index.byType, item.type, item);
 		pushTo(index.byStateType, `${item.state}|${item.type}`, item);
 		const key = geoKey(item.state, item.type, item.name);
 		if (!index.byKey.has(key)) index.byKey.set(key, item);
-		if (item.type === 'zipcode') pushTo(index.byCode, item.name, item);
-		if (item.fips) pushTo(index.byCode, item.fips, item);
+		if (item.type === 'zipcode') index.byZip.set(item.name, item);
 		if (item.parent) {
 			const parentType: GeoType = item.type === 'city' ? 'county' : 'city';
 			pushTo(index.children, geoKey(item.state, parentType, item.parent), item);
@@ -287,15 +283,10 @@ export function searchGeoItems(
 ): { type: GeoType; items: GeoResult[] }[] {
 	const query = parseGeoQuery(text);
 	if (!query.words.length && !query.zip) return [];
-	// An exact zip or county FIPS knows its own state; it beats a typed state ("78717 ca" → TX).
-	// Both a zip and a FIPS ("06085": Unionville CT zip, Santa Clara CA county): the typed state picks; else the zip.
-	const codes = (query.zip.length === 5 && index.byCode.get(query.zip)) || [];
-	const exactCode =
-		codes.find((i) => i.state.toLowerCase() === query.state) ||
-		codes.find((i) => i.type === 'zipcode') ||
-		codes[0];
-	if (exactCode) {
-		query.state = exactCode.state.toLowerCase();
+	// An exact zip knows its own state; it beats a typed state ("78717 ca" → TX).
+	const exactZip = query.zip.length === 5 ? index.byZip.get(query.zip) : undefined;
+	if (exactZip) {
+		query.state = exactZip.state.toLowerCase();
 		// A typed state code is then just a (wrong or redundant) hint: drop it as a word too.
 		query.words = query.words.filter((w) => !(w.length === 2 && isStateCode(w)));
 		if (!query.words.includes(query.partial)) query.partial = '';
@@ -313,9 +304,6 @@ export function searchGeoItems(
 		if (query.zip && item.type === 'zipcode' && item.name.startsWith(query.zip)) {
 			hits++;
 			score += item.name === query.zip ? 40 : 20;
-		} else if (query.zip && item.fips === query.zip) {
-			hits++;
-			score += 40;
 		}
 		let covered = 0;
 		for (const word of query.words) {
