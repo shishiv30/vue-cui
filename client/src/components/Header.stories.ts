@@ -131,9 +131,9 @@ export const Default: Story = {
 			'href',
 			'/property',
 		);
-		await expect(canvas.getByRole('link', { name: 'Search' })).toHaveAttribute(
+		await expect(canvas.getByRole('link', { name: 'Geo' })).toHaveAttribute(
 			'href',
-			'/property/search',
+			'/geo',
 		);
 		const input = canvas.getByRole('combobox');
 		await userEvent.click(input);

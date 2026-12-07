@@ -42,7 +42,7 @@ export const headerMock: HeaderUiModel = {
 		{ text: 'Home', href: '/' },
 		{ text: 'Document', href: '/document' },
 		{ text: 'Property', href: '/property' },
-		{ text: 'Search', href: '/property/search' },
+		{ text: 'Geo', href: '/geo' },
 		{ text: 'Trends', href: '/property/trends/tx/austin' },
 	],
 };
