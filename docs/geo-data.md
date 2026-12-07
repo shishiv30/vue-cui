@@ -192,4 +192,4 @@ npm run sync:profile -- --state TX --city Austin
 - All path builders (`getCityPath`, `getCountyPath`, `getNeighborhoodPath`, …) use it, so pages, the search packs, profiles and sitemaps share one path.
 - Old paths 301-redirect: `canonicalPropertyUrl` runs `cleanGeoPath` on `/property/<geo path>` (`/property/mo/st.-louis` → `/property/mo/st-louis`).
 - Same city name twice in one state: the bigger city keeps the path; the smaller gets `-<county>` (`ca/lakeside-kern`, display name `Lakeside Kern`). Set in `data/index.js`; the property page searches by the real city name.
-- Known gap: 6 county paths are still shared (e.g. `va/fairfax_county`: the county and the independent city).
+- A county and an independent city with the same name (6 pairs, e.g. Fairfax County / Fairfax City, VA): both are real county-equivalents with their own FIPS, never merged. The county keeps `va/fairfax_county`; the city gets `va/fairfax-city_county`. Set in `data/index.js`.

@@ -154,6 +154,15 @@ export async function initialGeoData() {
 			.sort((a, b) => {
 				return b.population - a.population;
 			});
+		// A county and an independent city with the same name (`va/fairfax_county`): the city
+		// record (`Fairfax City`) gets `-city` (`va/fairfax-city_county`).
+		const countyPathCount = new Map();
+		county.forEach((c) => countyPathCount.set(c.path, (countyPathCount.get(c.path) || 0) + 1));
+		for (const c of county) {
+			if (countyPathCount.get(c.path) > 1 && / city$/i.test(c.county)) {
+				c.path = getCountyPath(`${c.countyCode} city`, c.state);
+			}
+		}
 		// Zips filed under each city / neighborhood (CSV `zips`), kept only when in uszips.
 		const zipRows = await csvToJson('uszips');
 		const zipSet = new Set(zipRows.map((e) => e.zip));
