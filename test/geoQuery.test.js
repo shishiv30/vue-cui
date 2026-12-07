@@ -41,7 +41,7 @@ test('pack groups rows by state', () => assert.equal(packs.CA.length, 5));
 
 test('noisy query keeps place words, zip and state', () => {
 	const q = parseGeoQuery('2br homes for sale near san luis obispo ca 93401 cheap');
-	assert.deepEqual(q.words, ['san', 'luis', 'obispo', 'ca']);
+	assert.deepEqual(q.words, ['san', 'luis', 'obispo']);
 	assert.equal(q.zip, '93401');
 	assert.equal(q.state, 'ca');
 });
@@ -180,4 +180,11 @@ test('zip query prefills its city and county', () => {
 	assert.equal(group(groups, 'city')[0].name, 'Austin');
 	assert.equal(group(groups, 'county')[0].name, 'Travis County');
 	assert.equal(group(groups, 'zipcode')[1].name, '78704'); // other zips of the same city
+});
+
+test('typed state code is not a word and keeps other states out', () => {
+	const q = parseGeoQuery('san jose ca');
+	assert.deepEqual(q.words, ['san', 'jose']);
+	assert.equal(q.state, 'ca');
+	assert.deepEqual(parseGeoQuery('ca').words, ['ca']); // alone it may still be a name prefix
 });
