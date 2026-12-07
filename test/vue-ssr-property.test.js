@@ -26,7 +26,7 @@ test('vue ssr property search renders listing page', async () => {
 		const mod = await vite.ssrLoadModule('/client/src/entry-server.ts');
 		const rendered = await mod.render('/property/tx');
 		assert.match(rendered.html, /page-property/);
-		assert.match(rendered.html, /aria-label="Listing"/);
+		assert.match(rendered.html, /class="result-list"/);
 	} finally {
 		await vite.close();
 	}
@@ -56,8 +56,8 @@ test('vue ssr search renders market and nearby sections (DS-14)', async () => {
 			/<a class="link" href="\/property\/tx\/round-rock">Round Rock<\/a>/,
 		);
 		// Market and schools are lazy: skeletons in the HTML, data only once scrolled into view.
-		assert.match(rendered.html, /<section class="geo-market grid grid-xs-1 loading">/);
-		assert.match(rendered.html, /<section class="geo-schools grid grid-xs-1 loading">/);
+		assert.match(rendered.html, /<section class="geo-section grid grid-xs-1 loading geo-market">/);
+		assert.match(rendered.html, /<section class="geo-section grid grid-xs-1 loading geo-schools">/);
 		assert.doesNotMatch(rendered.html, /real estate market<\/h2>/);
 	} finally {
 		await vite.close();
@@ -103,25 +103,25 @@ test('vue ssr search map toggle and map view (DS-18)', async () => {
 		);
 		assert.match(
 			list.html,
-			/<a class="btn" href="\/property\/tx\/austin\/@30\.3000,-97\.8000">\s*Map\s*<\/a>/,
+			/<a class="btn small" href="\/property\/tx\/austin\/@30\.3000,-97\.8000">\s*Map\s*<\/a>/,
 		);
 		const map = await mod.render('/property/tx/austin/@30.3000,-97.8000', state);
-		assert.match(map.html, /page-property view-map/);
+		assert.match(map.html, /page-property result-list view-map/);
 		assert.match(map.html, /class="map result-map"/);
-		assert.match(map.html, /<a class="btn" href="\/property\/tx\/austin">\s*List\s*<\/a>/);
+		assert.match(map.html, /<a class="btn small" href="\/property\/tx\/austin">\s*List\s*<\/a>/);
 		// Open listing: Map/List swaps in place (a button, no navigation).
 		const listing = await mod.render('/property/tx/austin/detail_P1', state);
-		assert.match(listing.html, /<button class="btn" type="button">\s*Map\s*<\/button>/);
-		assert.doesNotMatch(listing.html, /<a class="btn" href="[^"]*@/);
+		assert.match(listing.html, /<button class="btn small" type="button">\s*Map\s*<\/button>/);
+		assert.doesNotMatch(listing.html, /<a class="btn small" href="[^"]*@/);
 		// State search: the map URL has no slug (`/property/<state>/@lat,lng`).
 		const stateList = await mod.render('/property/tx', state);
 		assert.match(
 			stateList.html,
-			/<a class="btn" href="\/property\/tx\/@30\.3000,-97\.8000">\s*Map\s*<\/a>/,
+			/<a class="btn small" href="\/property\/tx\/@30\.3000,-97\.8000">\s*Map\s*<\/a>/,
 		);
 		const stateMap = await mod.render('/property/tx/@30.3000,-97.8000', state);
-		assert.match(stateMap.html, /page-property view-map/);
-		assert.match(stateMap.html, /<a class="btn" href="\/property\/tx">\s*List\s*<\/a>/);
+		assert.match(stateMap.html, /page-property result-list view-map/);
+		assert.match(stateMap.html, /<a class="btn small" href="\/property\/tx">\s*List\s*<\/a>/);
 		const { getGeoByPath } = await vite.ssrLoadModule('/helpers/geo.ts');
 		assert.deepEqual(getGeoByPath('tx/@30.3,-97.8'), {
 			state: 'TX',
