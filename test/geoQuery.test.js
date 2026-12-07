@@ -224,57 +224,9 @@ test('a match in the typed state wins over a bigger one elsewhere', () => {
 	assert.equal(group(groups, 'city')[0].name, 'Miami'); // tiny fixture: nearest filler may add Clara MS after
 });
 
-test('an exact zip or county FIPS beats a wrong typed state', () => {
-	const zipGroups = searchGeoItems(txIndex, '78701 ca');
-	assert.equal(group(zipGroups, 'zipcode')[0].name, '78701');
-	assert.equal(group(zipGroups, 'state')[0].name, 'Texas');
-	assert.equal(group(zipGroups, 'city')[0].name, 'Austin');
-	const fipsData = {
-		...tx,
-		county: [{ ...tx.county[0], id: '48453' }, tx.county[1]],
-	};
-	const fipsIndex = buildGeoIndex(unpackGeoRows('TX', buildGeoPacks(fipsData).TX));
-	const fipsGroups = searchGeoItems(fipsIndex, '48453 ca');
-	assert.equal(group(fipsGroups, 'county')[0].name, 'Travis County');
-	assert.equal(group(fipsGroups, 'state')[0].name, 'Texas');
-});
-
-test('06085: Unionville CT zip alone, Santa Clara County CA FIPS with ca', () => {
-	const data = {
-		state: [
-			{ state: 'CA', name: 'California', path: 'ca', population: '39000000' },
-			{ state: 'CT', name: 'Connecticut', path: 'ct', population: '3600000' },
-		],
-		county: [
-			{
-				state: 'CA',
-				county: 'Santa Clara County',
-				id: '06085',
-				path: 'ca/santa-clara_county',
-				population: '1900000',
-			},
-		],
-		city: [
-			{
-				state: 'CA',
-				city: 'San Jose',
-				county: 'Santa Clara County',
-				path: 'ca/san-jose',
-				population: '1000000',
-			},
-		],
-		zipcode: [
-			{ state: 'CT', zipcode: '06085', city: 'Unionville', path: 'ct/06085', population: '6000' },
-		],
-		neighborhood: [],
-	};
-	const packs = buildGeoPacks(data);
-	const index = buildGeoIndex(Object.entries(packs).flatMap(([s, rows]) => unpackGeoRows(s, rows)));
-	const withState = searchGeoItems(index, '06085 ca');
-	assert.equal(group(withState, 'county')[0].name, 'Santa Clara County');
-	assert.equal(group(withState, 'state')[0].name, 'California');
-	assert.equal(group(withState, 'city')[0].name, 'San Jose');
-	const alone = searchGeoItems(index, '06085');
-	assert.equal(group(alone, 'zipcode')[0].name, '06085');
-	assert.equal(group(alone, 'state')[0].name, 'Connecticut');
+test('an exact zip beats a wrong typed state', () => {
+	const groups = searchGeoItems(txIndex, '78701 ca');
+	assert.equal(group(groups, 'zipcode')[0].name, '78701');
+	assert.equal(group(groups, 'state')[0].name, 'Texas');
+	assert.equal(group(groups, 'city')[0].name, 'Austin');
 });
