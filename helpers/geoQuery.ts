@@ -128,8 +128,12 @@ export function parseGeoQuery(text: string): Query {
 		words.push(EXPAND[part] && next ? EXPAND[part] : part);
 	});
 	// A 2-letter code is a state only as the last place word (numbers and noise may follow).
+	// After other place words it is only a state, not a word ("san jose ca" must not match "Ca-rlos").
 	const last = words[words.length - 1];
-	if (last && last.length === 2 && isStateCode(last)) state ||= last;
+	if (last && last.length === 2 && isStateCode(last)) {
+		state ||= last;
+		if (words.length > 1) words.pop();
+	}
 	const partial = /\s$/.test(text) ? '' : words[words.length - 1] || '';
 	return { words, partial, zip, state };
 }
@@ -314,6 +318,7 @@ export function searchGeoItems(
 		if (list.length > size) list.pop();
 	}
 	if (!anchor) return [];
+	const inTypedState = (item: GeoItem) => !!query.state && item.state.toLowerCase() === query.state;
 	const groups = new Map<GeoType, GeoResult[]>(
 		// A direct match stays only if it matches as many query words as the anchor
 		// ("baltimore city": Kansas City matched "city" alone, so it gives way to related places).
@@ -321,7 +326,12 @@ export function searchGeoItems(
 			type,
 			top
 				.get(type)!
-				.filter((s) => s.hits >= anchor!.hits)
+				.filter(
+					(s) =>
+						s.hits >= anchor!.hits &&
+						// A typed state that the anchor is in: direct matches elsewhere give way.
+						(!inTypedState(anchor!.item) || inTypedState(s.item)),
+				)
 				.map((s) => s.item),
 		]),
 	);
