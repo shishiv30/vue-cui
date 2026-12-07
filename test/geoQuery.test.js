@@ -188,3 +188,44 @@ test('typed state code is not a word and keeps other states out', () => {
 	assert.equal(q.state, 'ca');
 	assert.deepEqual(parseGeoQuery('ca').words, ['ca']); // alone it may still be a name prefix
 });
+
+test('a match in the typed state wins over a bigger one elsewhere', () => {
+	const data = {
+		state: [
+			{ state: 'MS', name: 'Mississippi', path: 'ms', population: '2900000' },
+			{ state: 'FL', name: 'Florida', path: 'fl', population: '22000000' },
+		],
+		county: [],
+		city: [
+			{ state: 'MS', city: 'Clara', path: 'ms/clara', population: '1000' },
+			{
+				state: 'FL',
+				city: 'Miami',
+				county: 'Miami-Dade County',
+				path: 'fl/miami',
+				population: '440000',
+			},
+		],
+		zipcode: [],
+		neighborhood: [
+			{
+				state: 'FL',
+				neighborhood: 'Santa Clara',
+				city: 'Miami',
+				path: 'fl/miami/santa-clara_neighborhood',
+				population: '440000',
+			},
+		],
+	};
+	const packs = buildGeoPacks(data);
+	const index = buildGeoIndex(Object.entries(packs).flatMap(([s, rows]) => unpackGeoRows(s, rows)));
+	const groups = searchGeoItems(index, 'stanta clara fl');
+	assert.deepEqual(
+		group(groups, 'state').map((i) => i.name),
+		['Florida'],
+	);
+	assert.deepEqual(
+		group(groups, 'city').map((i) => i.name),
+		['Miami'],
+	);
+});

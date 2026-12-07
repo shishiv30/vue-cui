@@ -281,6 +281,7 @@ export function searchGeoItems(
 	const top = new Map<GeoType, { item: GeoItem; score: number; hits: number }[]>(
 		GEO_TYPES.map((t) => [t, []]),
 	);
+	const inTypedState = (item: GeoItem) => !!query.state && item.state.toLowerCase() === query.state;
 	let anchor: { item: GeoItem; score: number; hits: number } | null = null;
 	for (const item of index.items) {
 		let hits = 0;
@@ -309,7 +310,13 @@ export function searchGeoItems(
 		// A neighborhood carries its whole city's population, so it gets no size boost.
 		if (item.type !== 'neighborhood') score += Math.log10(item.population + 1);
 		const total = score + hits * 100;
-		if (!anchor || total > anchor.score) anchor = { item, score: total, hits };
+		// A match in the typed state always beats one elsewhere ("clara fl": Santa Clara FL over Clara MS).
+		const better =
+			!anchor ||
+			(inTypedState(item) === inTypedState(anchor.item)
+				? total > anchor.score
+				: inTypedState(item));
+		if (better) anchor = { item, score: total, hits };
 		const list = top.get(item.type)!;
 		if (list.length === size && total <= list[size - 1].score) continue;
 		let at = list.length;
@@ -318,7 +325,6 @@ export function searchGeoItems(
 		if (list.length > size) list.pop();
 	}
 	if (!anchor) return [];
-	const inTypedState = (item: GeoItem) => !!query.state && item.state.toLowerCase() === query.state;
 	const groups = new Map<GeoType, GeoResult[]>(
 		// A direct match stays only if it matches as many query words as the anchor
 		// ("baltimore city": Kansas City matched "city" alone, so it gives way to related places).
