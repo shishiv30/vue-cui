@@ -154,8 +154,8 @@ export type GeoIndex = {
 	children: Map<string, GeoItem[]>;
 	/** `TX|city|Austin` → the biggest geo with that name. */
 	byKey: Map<string, GeoItem>;
-	/** Exact codes: zip `78717` → zip, county FIPS `48453` → county. */
-	byCode: Map<string, GeoItem>;
+	/** Exact codes: zip `78717` → [zip], county FIPS `06085` → [county]; a code that is both → [zip, county]. */
+	byCode: Map<string, GeoItem[]>;
 };
 export type GeoResult = GeoItem & { suggested?: boolean };
 
@@ -183,8 +183,8 @@ export function buildGeoIndex(items: GeoItem[]): GeoIndex {
 		pushTo(index.byStateType, `${item.state}|${item.type}`, item);
 		const key = geoKey(item.state, item.type, item.name);
 		if (!index.byKey.has(key)) index.byKey.set(key, item);
-		if (item.type === 'zipcode') index.byCode.set(item.name, item);
-		if (item.fips && !index.byCode.has(item.fips)) index.byCode.set(item.fips, item);
+		if (item.type === 'zipcode') pushTo(index.byCode, item.name, item);
+		if (item.fips) pushTo(index.byCode, item.fips, item);
 		if (item.parent) {
 			const parentType: GeoType = item.type === 'city' ? 'county' : 'city';
 			pushTo(index.children, geoKey(item.state, parentType, item.parent), item);
@@ -267,12 +267,12 @@ function prefillGroups(
 		fill(type, relatedLists(index, anchor, type));
 		if (top.get(type)!.length < size) fill(type, [nearest(index, anchor, type, size * 2)]);
 	}
-	// State row: no filler, just the states the other rows show, in the order they appear.
+	// State row: no filler. The anchor's state first, then the states the other rows show, in order.
 	const states = GEO_TYPES.filter((type) => type !== 'state').flatMap((type) =>
 		top.get(type)!.map((item) => index.byStateType.get(`${item.state}|state`)?.[0]),
 	);
 	fill('state', [
-		[anchor.type === 'state' ? anchor : null, ...states].filter(Boolean) as GeoItem[],
+		[index.byStateType.get(`${anchor.state}|state`)?.[0], ...states].filter(Boolean) as GeoItem[],
 	]);
 }
 
@@ -288,7 +288,12 @@ export function searchGeoItems(
 	const query = parseGeoQuery(text);
 	if (!query.words.length && !query.zip) return [];
 	// An exact zip or county FIPS knows its own state; it beats a typed state ("78717 ca" → TX).
-	const exactCode = query.zip.length === 5 ? index.byCode.get(query.zip) : undefined;
+	// Both a zip and a FIPS ("06085": Unionville CT zip, Santa Clara CA county): the typed state picks; else the zip.
+	const codes = (query.zip.length === 5 && index.byCode.get(query.zip)) || [];
+	const exactCode =
+		codes.find((i) => i.state.toLowerCase() === query.state) ||
+		codes.find((i) => i.type === 'zipcode') ||
+		codes[0];
 	if (exactCode) {
 		query.state = exactCode.state.toLowerCase();
 		// A typed state code is then just a (wrong or redundant) hint: drop it as a word too.
