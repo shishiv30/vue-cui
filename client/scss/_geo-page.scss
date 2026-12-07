@@ -55,6 +55,12 @@
 			display: flex;
 			justify-content: space-between;
 		}
+
+		// Prefilled from the best match, not a direct name match: secondary.
+		&.suggested {
+			border-style: dashed;
+			opacity: 0.75;
+		}
 	}
 
 	.geo-page-input {

@@ -193,3 +193,10 @@ npm run sync:profile -- --state TX --city Austin
 - Old paths 301-redirect: `canonicalPropertyUrl` runs `cleanGeoPath` on `/property/<geo path>` (`/property/mo/st.-louis` → `/property/mo/st-louis`).
 - Same city name twice in one state: the bigger city keeps the path; the smaller gets `-<county>` (`ca/lakeside-kern`, display name `Lakeside Kern`). Set in `data/index.js`; the property page searches by the real city name.
 - A county and an independent city with the same name (6 pairs, e.g. Fairfax County / Fairfax City, VA): both are real county-equivalents with their own FIPS, never merged. The county keeps `va/fairfax_county`; the city gets `va/fairfax-city_county`. Set in `data/index.js`.
+
+### Prefill (every type group shows 5)
+
+- The best direct match is the **anchor**. Direct matches stay only if they match as many query words as the anchor.
+- Free slots per type are filled from the anchor's relations (same state, biggest population first): state → its top counties / cities / zips / neighborhoods; county → its cities and their zips / neighborhoods; city / zip / neighborhood → its city, county, and the city's zips / neighborhoods. Then nearest places of that type (any state) until 5.
+- Prefilled items carry `suggested: true` (card class `.geo-page-item.suggested`).
+- `buildGeoIndex` sorts all geos by population once; every derived list (`byType`, `byStateType`, `children`) keeps that order, so prefill never sorts. ~40 ms to build for 71,690 geos; search + prefill ≤ 15 ms.

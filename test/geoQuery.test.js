@@ -1,19 +1,41 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildGeoPacks, unpackGeoRows, searchGeoItems, parseGeoQuery } from '../helpers/geoQuery.js';
+import {
+	buildGeoPacks,
+	buildGeoIndex,
+	unpackGeoRows,
+	searchGeoItems,
+	parseGeoQuery,
+} from '../helpers/geoQuery.js';
 
 const data = {
 	state: [{ state: 'CA', name: 'California', path: 'ca', population: '39000000' }],
-	county: [{ state: 'CA', county: 'San Luis Obispo County', path: 'ca/slo-county', population: '280000' }],
+	county: [
+		{ state: 'CA', county: 'San Luis Obispo County', path: 'ca/slo-county', population: '280000' },
+	],
 	city: [
-		{ state: 'CA', city: 'San Luis Obispo', county: 'San Luis Obispo County', path: 'ca/san-luis-obispo', population: '47000' },
+		{
+			state: 'CA',
+			city: 'San Luis Obispo',
+			county: 'San Luis Obispo County',
+			path: 'ca/san-luis-obispo',
+			population: '47000',
+		},
 		{ state: 'CA', city: 'San Diego', path: 'ca/san-diego', population: '1380000' },
 	],
-	zipcode: [{ state: 'CA', zipcode: '93401', city: 'San Luis Obispo', path: 'ca/93401', population: '28000' }],
+	zipcode: [
+		{
+			state: 'CA',
+			zipcode: '93401',
+			city: 'San Luis Obispo',
+			path: 'ca/93401',
+			population: '28000',
+		},
+	],
 	neighborhood: [],
 };
 const packs = buildGeoPacks(data);
-const items = unpackGeoRows('CA', packs.CA);
+const items = buildGeoIndex(unpackGeoRows('CA', packs.CA));
 
 test('pack groups rows by state', () => assert.equal(packs.CA.length, 5));
 
@@ -38,3 +60,124 @@ test('prefix on last word', () => {
 });
 
 test('junk returns nothing', () => assert.deepEqual(searchGeoItems(items, 'asdf qwer'), []));
+
+const tx = {
+	state: [{ state: 'TX', name: 'Texas', path: 'tx', population: '29000000', lat: 31, lng: -97 }],
+	county: [
+		{
+			state: 'TX',
+			county: 'Travis County',
+			path: 'tx/travis_county',
+			population: '1300000',
+			lat: 30.3,
+			lng: -97.7,
+		},
+		{
+			state: 'TX',
+			county: 'Harris County',
+			path: 'tx/harris_county',
+			population: '4700000',
+			lat: 29.8,
+			lng: -95.4,
+		},
+	],
+	city: [
+		{
+			state: 'TX',
+			city: 'Houston',
+			county: 'Harris County',
+			path: 'tx/houston',
+			population: '2300000',
+			lat: 29.8,
+			lng: -95.4,
+		},
+		{
+			state: 'TX',
+			city: 'Austin',
+			county: 'Travis County',
+			path: 'tx/austin',
+			population: '980000',
+			lat: 30.3,
+			lng: -97.7,
+		},
+		{
+			state: 'TX',
+			city: 'Texas City',
+			county: 'Galveston County',
+			path: 'tx/texas-city',
+			population: '50000',
+			lat: 29.4,
+			lng: -94.9,
+		},
+	],
+	zipcode: [
+		{
+			state: 'TX',
+			zipcode: '78701',
+			city: 'Austin',
+			path: 'tx/78701',
+			population: '10000',
+			lat: 30.27,
+			lng: -97.74,
+		},
+		{
+			state: 'TX',
+			zipcode: '78704',
+			city: 'Austin',
+			path: 'tx/78704',
+			population: '45000',
+			lat: 30.24,
+			lng: -97.76,
+		},
+		{
+			state: 'TX',
+			zipcode: '77002',
+			city: 'Houston',
+			path: 'tx/77002',
+			population: '15000',
+			lat: 29.75,
+			lng: -95.36,
+		},
+	],
+	neighborhood: [],
+};
+const txIndex = buildGeoIndex(unpackGeoRows('TX', buildGeoPacks(tx).TX));
+const group = (groups, type) => groups.find((g) => g.type === type)?.items || [];
+
+test("state query prefills the state's biggest places", () => {
+	const groups = searchGeoItems(txIndex, 'texas');
+	assert.equal(group(groups, 'state')[0].name, 'Texas');
+	const cities = group(groups, 'city').map((i) => i.name);
+	assert.equal(cities[0], 'Texas City'); // direct name match first
+	assert.deepEqual(cities.slice(1), ['Houston', 'Austin']);
+	assert.ok(group(groups, 'city')[1].suggested);
+	assert.deepEqual(
+		group(groups, 'county').map((i) => i.name),
+		['Harris County', 'Travis County'],
+	);
+	assert.deepEqual(
+		group(groups, 'zipcode').map((i) => i.name),
+		['78704', '77002', '78701'],
+	);
+});
+
+test('city query prefills its zips, county and state', () => {
+	const groups = searchGeoItems(txIndex, 'austin tx');
+	assert.equal(group(groups, 'city')[0].name, 'Austin');
+	assert.deepEqual(
+		group(groups, 'zipcode')
+			.slice(0, 2)
+			.map((i) => i.name),
+		['78704', '78701'],
+	);
+	assert.equal(group(groups, 'county')[0].name, 'Travis County');
+	assert.equal(group(groups, 'state')[0].name, 'Texas');
+});
+
+test('zip query prefills its city and county', () => {
+	const groups = searchGeoItems(txIndex, '78701');
+	assert.equal(group(groups, 'zipcode')[0].name, '78701');
+	assert.equal(group(groups, 'city')[0].name, 'Austin');
+	assert.equal(group(groups, 'county')[0].name, 'Travis County');
+	assert.equal(group(groups, 'zipcode')[1].name, '78704'); // other zips of the same city
+});

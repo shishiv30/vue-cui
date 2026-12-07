@@ -1,8 +1,10 @@
 import localforage from 'localforage';
 import {
 	GEO_PACK_FORMAT,
+	buildGeoIndex,
 	searchGeoItems,
 	unpackGeoRows,
+	type GeoIndex,
 	type GeoItem,
 	type GeoRow,
 } from '../../../helpers/geoQuery';
@@ -18,11 +20,14 @@ const db = hasWindow ? localforage.createInstance({ name: 'vue-cui', storeName: 
 const byState = new Map<string, GeoItem[]>();
 // Version of each stored pack, recorded while loading so a sync needs no second read.
 const versions = new Map<string, string>();
-let items: GeoItem[] = [];
+let index: GeoIndex = buildGeoIndex([]);
 let loading: Promise<number> | null = null;
 
+let builtAt = 0;
+
 function rebuild() {
-	items = [...byState.values()].flat();
+	builtAt = Date.now();
+	index = buildGeoIndex([...byState.values()].flat());
 }
 
 /** Read every stored pack into memory. Returns the geo count. */
@@ -39,7 +44,7 @@ export function loadGeo(): Promise<number> {
 			// storage blocked: memory only
 		}
 		rebuild();
-		return items.length;
+		return index.items.length;
 	})();
 	return loading;
 }
@@ -49,7 +54,7 @@ export async function syncGeo(onProgress?: (done: number, total: number) => void
 	if (!db) return 0;
 	await loadGeo();
 	const manifest = await fetch('/api/geo/manifest').then((r) => r.json());
-	if (manifest.format !== GEO_PACK_FORMAT) return items.length;
+	if (manifest.format !== GEO_PACK_FORMAT) return index.items.length;
 	const latest: Record<string, string> = manifest.states;
 	const removed = [...byState.keys()].filter((state) => !latest[state]);
 	removed.forEach((state) => {
@@ -66,21 +71,23 @@ export async function syncGeo(onProgress?: (done: number, total: number) => void
 			);
 			byState.set(state, unpackGeoRows(state, pack.rows));
 			versions.set(state, pack.version);
-			rebuild(); // search sees each state as soon as it arrives
+			// search sees new states while syncing; the index (~40 ms) is rebuilt at most every 250 ms
+			if (Date.now() - builtAt > 250) rebuild();
 			writes.push(db.setItem(state, pack));
 			onProgress?.(++done, done + todo.length);
 		}
 	};
 	await Promise.all([worker(), worker(), worker(), worker()]);
+	if (done || removed.length) rebuild();
 	// quota or private mode: the memory copy still works
 	await Promise.allSettled(writes);
-	return items.length;
+	return index.items.length;
 }
 
 export function geoCount() {
-	return items.length;
+	return index.items.length;
 }
 
 export function searchGeoOffline(text: string, size = 5) {
-	return searchGeoItems(items, text, size);
+	return searchGeoItems(index, text, size);
 }
