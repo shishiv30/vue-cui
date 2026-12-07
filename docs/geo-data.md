@@ -173,7 +173,7 @@ npm run sync:profile -- --state TX --city Austin
 ## Client geo cache (offline search)
 
 - `GET /api/geo/manifest` → `{ format, states: { TX: <version> } }` (version = hash of the state's rows).
-- `GET /api/geo/pack/:state` → `{ format, state, version, rows }`. Row: `[typeIndex, name, path, lat, lng, population, parent]`.
+- `GET /api/geo/pack/:state?v=<version>` (the version in the URL keeps the 1-day browser cache correct) → `{ format, state, version, rows }`. Row: `[typeIndex, name, path, lat, lng, population, parent]`.
 - Client: `client/src/utils/geoCache.ts` stores each state pack in IndexedDB via localforage (`vue-cui` / `geo`, key = state code).
   `loadGeo()` reads the stored packs into memory; `syncGeo()` downloads only states whose version changed (4 in parallel) and drops removed states.
 - Search: `helpers/geoQuery.ts` (`searchGeoItems`), shared code. The `/geo` page always searches the local copy; it calls `/api/geo` only while nothing is stored yet.

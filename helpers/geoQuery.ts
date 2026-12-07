@@ -3,7 +3,7 @@
  * A pack is one state's geos as compact rows; the client keeps every pack in IndexedDB.
  * Docs: docs/geo-data.md (Client geo cache).
  */
-import { stateDict } from './geo.js';
+import { foldGeoText, stateDict } from './geo.js';
 
 /** Bump when the row shape changes: clients drop their cache on mismatch. */
 export const GEO_PACK_FORMAT = 1;
@@ -44,16 +44,14 @@ const NOISE = new Set(
 	),
 );
 const EXPAND: Record<string, string> = { st: 'saint', ft: 'fort', mt: 'mount' };
-const STATE_NAMES = Object.entries(stateDict).map(([code, name]) => [
-	code.toLowerCase(),
-	normalizeGeoText(String(name)),
-]);
+// Multi-word state names ("new york") are found in the whole text; regexes built once.
+const MULTI_WORD_STATES = Object.entries(stateDict)
+	.map(([code, name]) => [code.toLowerCase(), normalizeGeoText(String(name))] as const)
+	.filter(([, name]) => name.includes(' '))
+	.map(([code, name]) => [code, new RegExp(`\\b${name}\\b`)] as const);
 
 export function normalizeGeoText(text: string): string {
-	return String(text || '')
-		.normalize('NFD')
-		.replace(/[̀-ͯ]/g, '')
-		.toLowerCase()
+	return foldGeoText(text)
 		.replace(/['’]/g, '')
 		.replace(/[^a-z0-9,]+/g, ' ')
 		.replace(/\s+/g, ' ')
@@ -107,14 +105,15 @@ type Query = { words: string[]; partial: string; zip: string; state: string };
 export function parseGeoQuery(text: string): Query {
 	let norm = normalizeGeoText(text);
 	let state = '';
-	for (const [code, name] of STATE_NAMES) {
-		if (name.includes(' ') && new RegExp(`\\b${name}\\b`).test(norm)) {
+	for (const [code, pattern] of MULTI_WORD_STATES) {
+		if (pattern.test(norm)) {
 			state = code;
 			break;
 		}
 	}
 	const parts = norm.split(/\s*,\s*|\s+/).filter(Boolean);
 	const commaAt = norm.lastIndexOf(',');
+	const afterCommaText = commaAt >= 0 ? norm.slice(commaAt + 1).trim() : '';
 	let zip = '';
 	const words: string[] = [];
 	parts.forEach((part, i) => {
@@ -123,7 +122,7 @@ export function parseGeoQuery(text: string): Query {
 			return;
 		}
 		if (/\d/.test(part) || NOISE.has(part)) return;
-		const afterComma = commaAt >= 0 && norm.slice(commaAt + 1).trim().startsWith(part);
+		const afterComma = !!afterCommaText && afterCommaText.startsWith(part);
 		if (part.length === 2 && afterComma && isStateCode(part)) state ||= part;
 		const next = parts[i + 1];
 		words.push(EXPAND[part] && next ? EXPAND[part] : part);
@@ -143,7 +142,8 @@ export function searchGeoItems(
 ): { type: GeoType; items: GeoItem[] }[] {
 	const query = parseGeoQuery(text);
 	if (!query.words.length && !query.zip) return [];
-	const scored: { item: GeoItem; score: number }[] = [];
+	// Top `size` per type, kept while scoring (no sort of every hit).
+	const top = new Map<GeoType, { item: GeoItem; score: number }[]>(GEO_TYPES.map((t) => [t, []]));
 	for (const item of items) {
 		let hits = 0;
 		let score = 0;
@@ -169,14 +169,15 @@ export function searchGeoItems(
 		if (covered) score += (10 * covered) / item.words.length;
 		if (query.state && item.state.toLowerCase() === query.state) score += 5;
 		score += Math.log10(item.population + 1);
-		scored.push({ item, score: score + hits * 100 });
+		const list = top.get(item.type)!;
+		const total = score + hits * 100;
+		if (list.length === size && total <= list[size - 1].score) continue;
+		let at = list.length;
+		while (at > 0 && list[at - 1].score < total) at--;
+		list.splice(at, 0, { item, score: total });
+		if (list.length > size) list.pop();
 	}
-	scored.sort((a, b) => b.score - a.score);
-	return GEO_TYPES.map((type) => ({
-		type,
-		items: scored
-			.filter((s) => s.item.type === type)
-			.slice(0, size)
-			.map((s) => s.item),
-	})).filter((group) => group.items.length);
+	return GEO_TYPES.map((type) => ({ type, items: top.get(type)!.map((s) => s.item) })).filter(
+		(group) => group.items.length,
+	);
 }

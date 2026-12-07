@@ -10,7 +10,7 @@ import {
 	getSchoolsSection,
 } from '../controllers/geoSections.js';
 import { getStatesForSitemap } from '../../helpers/geo.js';
-import { buildGeoPacks, GEO_PACK_FORMAT, type GeoRow } from '../../helpers/geoQuery.js';
+import { buildGeoPacks, GEO_PACK_FORMAT } from '../../helpers/geoQuery.js';
 import { getGeoData } from '../../data/index.js';
 import { createHash } from 'crypto';
 import fs from 'fs/promises';
@@ -122,17 +122,20 @@ router.get('/geo-boundary/:key', async (req, res) => {
 });
 
 /** Client geo cache (docs/geo-data.md): per-state pack versions, then one pack per state. */
-let geoPacks: { manifest: any; packs: Record<string, GeoRow[]> } | null = null;
+// Built once from the loaded geo data: each state's pack as a ready-to-send JSON string.
+let geoPacks: { manifest: string; packs: Record<string, string> } | null = null;
 function getGeoPacks() {
 	if (geoPacks) return geoPacks;
 	const data = getGeoData();
 	if (!data) return null;
-	const packs = buildGeoPacks(data);
 	const states: Record<string, string> = {};
-	for (const [state, rows] of Object.entries(packs)) {
-		states[state] = createHash('md5').update(JSON.stringify(rows)).digest('hex').slice(0, 12);
+	const packs: Record<string, string> = {};
+	for (const [state, rows] of Object.entries(buildGeoPacks(data))) {
+		const version = createHash('md5').update(JSON.stringify(rows)).digest('hex').slice(0, 12);
+		states[state] = version;
+		packs[state] = JSON.stringify({ format: GEO_PACK_FORMAT, state, version, rows });
 	}
-	geoPacks = { manifest: { format: GEO_PACK_FORMAT, states }, packs };
+	geoPacks = { manifest: JSON.stringify({ format: GEO_PACK_FORMAT, states }), packs };
 	return geoPacks;
 }
 
@@ -140,17 +143,16 @@ router.get('/geo/manifest', (_req, res) => {
 	const cache = getGeoPacks();
 	if (!cache) return res.status(503).json({ error: 'geo data not loaded' });
 	res.set('Cache-Control', 'no-cache');
-	res.json(cache.manifest);
+	res.type('json').send(cache.manifest);
 });
 
 router.get('/geo/pack/:state', (req, res) => {
 	const cache = getGeoPacks();
 	const state = String(req.params.state).toUpperCase();
-	const rows = cache?.packs[state];
-	if (!rows) return res.status(404).json({ error: 'unknown state' });
-	res.set('ETag', cache.manifest.states[state]);
+	const pack = cache?.packs[state];
+	if (!pack) return res.status(404).json({ error: 'unknown state' });
 	res.set('Cache-Control', 'public, max-age=86400');
-	res.json({ format: GEO_PACK_FORMAT, state, version: cache.manifest.states[state], rows });
+	res.type('json').send(pack);
 });
 
 /** One geo's profile by geo path (`/api/geo/profile/tx/austin`), from data/geo-profile/<path>.json. 404 when none. */

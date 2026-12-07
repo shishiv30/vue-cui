@@ -34,8 +34,8 @@
 <script setup lang="ts">
 import { ref, watch, onMounted, onBeforeUnmount } from 'vue';
 import { loadGeo, syncGeo, geoCount, searchGeoOffline } from '../utils/geoCache';
+import { GEO_TYPES } from '../../../helpers/geoQuery';
 
-const TYPES = ['state', 'county', 'city', 'zipcode', 'neighborhood'];
 const MAX = 5;
 const text = ref('');
 const status = ref('Loading offline geo data…');
@@ -64,7 +64,7 @@ async function search(value: string) {
 		return;
 	}
 	const lists = await Promise.all(
-		TYPES.map((type) =>
+		GEO_TYPES.map((type) =>
 			fetch(`/api/geo?type=${type}&size=${MAX}&text=${encodeURIComponent(value)}`)
 				.then((r) => r.json())
 				.then((r) => ({ type, items: r.data || [] }))
@@ -95,7 +95,9 @@ onMounted(async () => {
 		});
 		status.value = `${total.toLocaleString()} geos offline`;
 	} catch {
-		status.value = stored ? `${stored.toLocaleString()} geos offline (sync failed)` : 'Offline data unavailable';
+		status.value = stored
+			? `${stored.toLocaleString()} geos offline (sync failed)`
+			: 'Offline data unavailable';
 	}
 	if (text.value.trim()) search(text.value.trim());
 });
