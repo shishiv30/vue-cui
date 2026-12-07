@@ -66,8 +66,8 @@
 		},
 		"county": {
 			"local": 67,
-			"matched": 66,
-			"unmatched": 1,
+			"matched": 67,
+			"unmatched": 0,
 			"duplicate": 0
 		},
 		"zip": {
@@ -98,9 +98,7 @@
 				"Underwood-Petersville",
 				"West End-Cobb Town"
 			],
-			"county": [
-				"St. Clair County"
-			],
+			"county": [],
 			"zip": [],
 			"nbhd": []
 		}
@@ -114,8 +112,8 @@
 		},
 		"county": {
 			"local": 75,
-			"matched": 74,
-			"unmatched": 1,
+			"matched": 75,
+			"unmatched": 0,
 			"duplicate": 0
 		},
 		"zip": {
@@ -150,9 +148,7 @@
 				"Urbana",
 				"Wayton"
 			],
-			"county": [
-				"St. Francis County"
-			],
+			"county": [],
 			"zip": [
 				"72405"
 			],
@@ -721,8 +717,8 @@
 		},
 		"county": {
 			"local": 67,
-			"matched": 65,
-			"unmatched": 2,
+			"matched": 67,
+			"unmatched": 0,
 			"duplicate": 0
 		},
 		"zip": {
@@ -795,10 +791,7 @@
 				"West Canaveral Groves",
 				"Winding Cypress"
 			],
-			"county": [
-				"St. Johns County",
-				"St. Lucie County"
-			],
+			"county": [],
 			"zip": [],
 			"nbhd": [
 				"36Th Street Strip, Miami",
@@ -1112,8 +1105,8 @@
 		},
 		"county": {
 			"local": 102,
-			"matched": 101,
-			"unmatched": 1,
+			"matched": 102,
+			"unmatched": 0,
 			"duplicate": 0
 		},
 		"zip": {
@@ -1182,9 +1175,7 @@
 				"Westlake Village",
 				"Willow Lake"
 			],
-			"county": [
-				"St. Clair County"
-			],
+			"county": [],
 			"zip": [
 				"61735"
 			],
@@ -1597,8 +1588,8 @@
 		},
 		"county": {
 			"local": 24,
-			"matched": 22,
-			"unmatched": 2,
+			"matched": 24,
+			"unmatched": 0,
 			"duplicate": 0
 		},
 		"zip": {
@@ -1639,10 +1630,7 @@
 				"Wildewood",
 				"Wilson-Conococheague"
 			],
-			"county": [
-				"Baltimore City",
-				"St. Mary's County"
-			],
+			"county": [],
 			"zip": [],
 			"nbhd": [
 				"Bayview, Baltimore",
@@ -1772,8 +1760,8 @@
 		},
 		"county": {
 			"local": 83,
-			"matched": 81,
-			"unmatched": 2,
+			"matched": 83,
+			"unmatched": 0,
 			"duplicate": 0
 		},
 		"zip": {
@@ -1812,10 +1800,7 @@
 				"Three Lakes",
 				"Trimountain"
 			],
-			"county": [
-				"St. Clair County",
-				"St. Joseph County"
-			],
+			"county": [],
 			"zip": [],
 			"nbhd": [
 				"Airport Sub, Detroit",
@@ -1867,8 +1852,8 @@
 		},
 		"county": {
 			"local": 87,
-			"matched": 86,
-			"unmatched": 1,
+			"matched": 87,
+			"unmatched": 0,
 			"duplicate": 0
 		},
 		"zip": {
@@ -1905,9 +1890,7 @@
 				"St. Stephen",
 				"West St. Paul"
 			],
-			"county": [
-				"St. Louis County"
-			],
+			"county": [],
 			"zip": [],
 			"nbhd": [
 				"Ecco, Minneapolis",
@@ -1928,8 +1911,8 @@
 		},
 		"county": {
 			"local": 115,
-			"matched": 109,
-			"unmatched": 6,
+			"matched": 114,
+			"unmatched": 1,
 			"duplicate": 0
 		},
 		"zip": {
@@ -1995,11 +1978,6 @@
 				"Whiting"
 			],
 			"county": [
-				"St. Charles County",
-				"St. Clair County",
-				"St. Francois County",
-				"St. Louis City",
-				"St. Louis County",
 				"Ste. Genevieve County"
 			],
 			"zip": [],
@@ -2666,8 +2644,8 @@
 		},
 		"county": {
 			"local": 17,
-			"matched": 16,
-			"unmatched": 1,
+			"matched": 17,
+			"unmatched": 0,
 			"duplicate": 0
 		},
 		"zip": {
@@ -2684,9 +2662,7 @@
 		},
 		"unmatched": {
 			"city": [],
-			"county": [
-				"Carson City"
-			],
+			"county": [],
 			"zip": [],
 			"nbhd": [
 				"18b Las Vegas Arts, Las Vegas",
@@ -2770,8 +2746,8 @@
 		},
 		"county": {
 			"local": 62,
-			"matched": 61,
-			"unmatched": 1,
+			"matched": 62,
+			"unmatched": 0,
 			"duplicate": 0
 		},
 		"zip": {
@@ -2838,9 +2814,7 @@
 				"Willsboro Point",
 				"Wurtsboro Hills"
 			],
-			"county": [
-				"St. Lawrence County"
-			],
+			"county": [],
 			"zip": [],
 			"nbhd": [
 				"Allerton, New York",
@@ -4498,8 +4472,8 @@
 		},
 		"county": {
 			"local": 72,
-			"matched": 71,
-			"unmatched": 1,
+			"matched": 72,
+			"unmatched": 0,
 			"duplicate": 0
 		},
 		"zip": {
@@ -4534,9 +4508,7 @@
 				"St. Nazianz",
 				"Village of Waukesha"
 			],
-			"county": [
-				"St. Croix County"
-			],
+			"county": [],
 			"zip": [],
 			"nbhd": []
 		}

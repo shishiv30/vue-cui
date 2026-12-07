@@ -3,6 +3,7 @@ import { logStep } from './realestate.js';
 import {
 	getGeoPlaceName,
 	getGeoByPath,
+	findGeoByPath,
 	findLocalGeo,
 	getGeoIds,
 	getNearbyCityLinks,
@@ -104,6 +105,9 @@ export default {
 		}
 		if (geoPathRaw && geoPathRaw !== 'search') {
 			geo = getGeoByPath(geoPathRaw);
+			// A renamed duplicate city (`ca/lakeside-kern`): search by its real name, not the path.
+			const local = geo && findGeoByPath(geoPathRaw.replace(/\/@[^/]+$/, ''), getGeoData());
+			if (local?.name && local.city) geo.city = local.city;
 		} else if ((req.query.ip || req.ip) && !prId) {
 			const ip = req.query.ip || req.ip;
 			geo = getGeoCityByIp(ip);

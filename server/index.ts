@@ -65,6 +65,7 @@ if (!isProd) {
 			pagePath.startsWith('/property/') ||
 			pagePath === '/document' ||
 			pagePath === '/document.html' ||
+			pagePath === '/geo' ||
 			pagePath.startsWith('/api') ||
 			pagePath === '/llms.txt';
 		if (handledByApp) {
@@ -88,7 +89,7 @@ app.use(async (req, res, next) => {
 		return;
 	}
 	const pagePath = req.path.replace(/\/+$/, '') || '/';
-	const isDocument = pagePath === '/document';
+	const isDocument = pagePath === '/document' || pagePath === '/geo';
 	let propertyPage:
 		| Awaited<ReturnType<typeof loadPropertySearchPageState>>
 		| Awaited<ReturnType<typeof loadPropertySitemapPageState>>
@@ -138,7 +139,7 @@ app.use(async (req, res, next) => {
 			propertyPage && propertyPage.action === 'page'
 				? (propertyPage.state as { title?: string })
 				: undefined;
-		const title = pageState?.title || (isDocument ? 'Document' : 'Property');
+		const title = pageState?.title || (pagePath === '/geo' ? 'Geo' : isDocument ? 'Document' : 'Property');
 		template = template.replace('<title>Property</title>', `<title>${title}</title>`);
 		const rendered = await render(url, pageState);
 		// SSR-only head tags (canonical, preload); the client does not update them.

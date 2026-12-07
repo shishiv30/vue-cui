@@ -28,7 +28,8 @@
 		"clean": "rm -rf dist",
 		"prebuild": "npm run clean",
 		"build:lib": "vite build -c vite.lib.config.ts && node scripts/build-lib-css.mjs",
-		"prepack": "npm run build:lib"
+		"prepack": "npm run build:lib",
+		"sync:profile": "tsx scripts/sync-geo-profile.mjs"
 	},
 	"license": "MIT",
 	"engines": {
@@ -105,8 +106,8 @@
 		"./style.css": "./dist-lib/style.css"
 	},
 	"peerDependencies": {
-		"vue": "^3.5.0",
-		"@types/google.maps": "^3.0.0"
+		"@types/google.maps": "^3.0.0",
+		"vue": "^3.5.0"
 	},
 	"peerDependenciesMeta": {
 		"@types/google.maps": {

@@ -147,3 +147,49 @@ npm run sync:geo                          # all states (~3 min, ~600 MB)
 - Payloads are big (up to 8 MB per call). Never call at runtime.
 - 4.4 neighborhood match is only ~71 to 78%. Pages for unmatched nbhds keep `nbhdId` empty (`0`).
 - Data quality: upstream `Mc Leod`, `De Witt County` spelled differently from the local dataset.
+
+## Geo profile (`npm run sync:profile`)
+
+A rich profile for one geo, kept apart from the search data. Requirement: `notes/requirements/REQ-20261207-geo-profile.md`.
+
+```bash
+npm run sync:profile -- --state TX --city Austin
+```
+
+- Output: `data/geo-profile/<geo path>.json` (e.g. `tx/austin.json`). The profile keeps `id` (`ci:<simplemaps id>`) and `path`.
+- Shape and rules: `helpers/geoProfile.ts`. Every field lists its sources in `sources` (one or more per field).
+- Sources:
+  - Census Gazetteer: land and water area, place GEOID.
+  - Wikidata, looked up by GNIS id: description, aka, elevation, capital and county-seat tags.
+  - `data/geo-aka.csv`: hand-kept nicknames.
+  - NOAA Climate Normals 1991-2020 from the nearest station: temperature, rain, snow, extreme days, weather level 1-5 (no key).
+  - IPEDS 2024 directory (Urban Institute Education Data API, no key): colleges, large universities.
+  - CMS hospitals: read from a hand-downloaded `data/sources/cms-hospitals.csv` (CMS blocks scripted requests).
+  - Wikidata facts: founded year, area codes, website, sister cities, top landmarks.
+  - Census Geocoder: metro area (CBSA); metro population from ACS.
+  - Census ACS 5-year: demographics, economy, education, housing, commute and property tax (needs `CENSUS_API_KEY` in `.env.local`; the key is never logged or cached).
+- Raw responses are cached in `dist/geo-profile-raw/`. Needs network access.
+
+## Client geo cache (offline search)
+
+- `GET /api/geo/manifest` → `{ format, states: { TX: <version> } }` (version = hash of the state's rows).
+- `GET /api/geo/pack/:state` → `{ format, state, version, rows }`. Row: `[typeIndex, name, path, lat, lng, population, parent]`.
+- Client: `client/src/utils/geoCache.ts` stores each state pack in IndexedDB via localforage (`vue-cui` / `geo`, key = state code).
+  `loadGeo()` reads the stored packs into memory; `syncGeo()` downloads only states whose version changed (4 in parallel) and drops removed states.
+- Search: `helpers/geoQuery.ts` (`searchGeoItems`), shared code. The `/geo` page always searches the local copy; it calls `/api/geo` only while nothing is stored yet.
+- Noisy input: numbers other than a 3–5 digit zip, and words like "homes", "for sale", "near" are dropped. A 2-letter state code counts only as the last place word or after a comma, and only boosts the score.
+- Bump `GEO_PACK_FORMAT` when the row shape changes; clients then ignore and re-download old packs.
+
+## Geo profile API
+
+- `GET /api/geo/profile/<geo path>` (e.g. `/api/geo/profile/tx/austin`, the same path as the search rows) → the profile JSON from `data/geo-profile/<geo path>.json`.
+- 404 when the geo has no profile yet; 400 for a malformed path. Cached 1 day.
+- Meant to be lazy-loaded by the client only when a search result needs the detail; never part of the search pack.
+
+## Geo path rules
+
+- Every geo path uses only `a-z`, `0-9`, `-`, `_` and `/`. `geoSlug` (`helpers/geo.ts`) builds each name segment: accents folded, `.` `'` `(` `)` dropped, anything else becomes `-` (`St. Louis` → `st-louis`).
+- All path builders (`getCityPath`, `getCountyPath`, `getNeighborhoodPath`, …) use it, so pages, the search packs, profiles and sitemaps share one path.
+- Old paths 301-redirect: `canonicalPropertyUrl` runs `cleanGeoPath` on `/property/<geo path>` (`/property/mo/st.-louis` → `/property/mo/st-louis`).
+- Same city name twice in one state: the bigger city keeps the path; the smaller gets `-<county>` (`ca/lakeside-kern`, display name `Lakeside Kern`). Set in `data/index.js`; the property page searches by the real city name.
+- Known gap: 6 county paths are still shared (e.g. `va/fairfax_county`: the county and the independent city).

@@ -9,6 +9,7 @@ import Property from './pages/Property.vue';
 import PropertyTrends from './pages/PropertyTrends.vue';
 import PropertySitemap from './pages/PropertySitemap.vue';
 import Document from './pages/Document.vue';
+import Geo from './pages/Geo.vue';
 
 export function createPropertyRouter(history: RouterHistory = createWebHistory()) {
 	return createRouter({
@@ -56,6 +57,11 @@ export function createPropertyRouter(history: RouterHistory = createWebHistory()
 				path: '/document',
 				name: 'document',
 				component: Document,
+			},
+			{
+				path: '/geo',
+				name: 'geo',
+				component: Geo,
 			},
 		],
 	});
