@@ -320,15 +320,20 @@ export function getGeoByPath(_path: any) {
 	return geo;
 }
 
+/** Accents folded and lowercased (`Cañon` → `canon`): shared by path slugs and search text. */
+export function foldGeoText(text: any) {
+	return String(text ?? '')
+		.normalize('NFD')
+		.replace(/[\u0300-\u036f]/g, '')
+		.toLowerCase();
+}
+
 /**
  * One URL-safe path segment from a name: accents folded, `.` `'` `(` `)` dropped,
  * anything else outside a-z0-9 becomes `-` (`St. Louis` → `st-louis`).
  */
 export function geoSlug(name: any) {
-	return String(name ?? '')
-		.normalize('NFD')
-		.replace(/[\u0300-\u036f]/g, '')
-		.toLowerCase()
+	return foldGeoText(name)
 		.replace(/[.'’()]/g, '')
 		.replace(/[^a-z0-9]+/g, '-')
 		.replace(/^-+|-+$/g, '');

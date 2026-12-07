@@ -16,6 +16,8 @@ type Pack = { format: number; version: string; rows: GeoRow[] };
 const hasWindow = typeof window !== 'undefined';
 const db = hasWindow ? localforage.createInstance({ name: 'vue-cui', storeName: 'geo' }) : null;
 const byState = new Map<string, GeoItem[]>();
+// Version of each stored pack, recorded while loading so a sync needs no second read.
+const versions = new Map<string, string>();
 let items: GeoItem[] = [];
 let loading: Promise<number> | null = null;
 
@@ -29,7 +31,9 @@ export function loadGeo(): Promise<number> {
 	loading ||= (async () => {
 		try {
 			await db.iterate<Pack, void>((pack, state) => {
-				if (pack?.format === GEO_PACK_FORMAT) byState.set(state, unpackGeoRows(state, pack.rows));
+				if (pack?.format !== GEO_PACK_FORMAT) return;
+				byState.set(state, unpackGeoRows(state, pack.rows));
+				versions.set(state, pack.version);
 			});
 		} catch {
 			// storage blocked: memory only
@@ -46,33 +50,30 @@ export async function syncGeo(onProgress?: (done: number, total: number) => void
 	await loadGeo();
 	const manifest = await fetch('/api/geo/manifest').then((r) => r.json());
 	if (manifest.format !== GEO_PACK_FORMAT) return items.length;
-	const versions: Record<string, string> = manifest.states;
-	const stored: Record<string, string> = {};
-	await db.iterate<Pack, void>((pack, state) => {
-		stored[state] = pack?.format === GEO_PACK_FORMAT ? pack.version : '';
+	const latest: Record<string, string> = manifest.states;
+	const removed = [...byState.keys()].filter((state) => !latest[state]);
+	removed.forEach((state) => {
+		byState.delete(state);
+		versions.delete(state);
 	});
-	for (const state of Object.keys(stored)) {
-		if (!versions[state]) {
-			byState.delete(state);
-			await db.removeItem(state);
-		}
-	}
-	const todo = Object.keys(versions).filter((state) => stored[state] !== versions[state]);
+	const writes: Promise<unknown>[] = removed.map((state) => db.removeItem(state));
+	const todo = Object.keys(latest).filter((state) => versions.get(state) !== latest[state]);
 	let done = 0;
 	const worker = async () => {
 		for (let state = todo.shift(); state; state = todo.shift()) {
-			const pack: Pack = await fetch(`/api/geo/pack/${state}`).then((r) => r.json());
+			const pack: Pack = await fetch(`/api/geo/pack/${state}?v=${latest[state]}`).then((r) =>
+				r.json(),
+			);
 			byState.set(state, unpackGeoRows(state, pack.rows));
-			try {
-				await db.setItem(state, { format: pack.format, version: pack.version, rows: pack.rows });
-			} catch {
-				// quota or private mode: keep the memory copy
-			}
+			versions.set(state, pack.version);
+			rebuild(); // search sees each state as soon as it arrives
+			writes.push(db.setItem(state, pack));
 			onProgress?.(++done, done + todo.length);
 		}
 	};
 	await Promise.all([worker(), worker(), worker(), worker()]);
-	rebuild();
+	// quota or private mode: the memory copy still works
+	await Promise.allSettled(writes);
 	return items.length;
 }
 
