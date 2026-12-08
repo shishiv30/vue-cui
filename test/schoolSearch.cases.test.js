@@ -5,7 +5,7 @@ import { initialGeoData, getGeoData } from '../data/index.js';
 import { buildGeoPacks, unpackGeoRows, buildGeoIndex } from '../helpers/geoQuery.ts';
 import { extractQuery } from '../helpers/geoCanvas/extract.ts';
 import { CsvTable } from '../helpers/geoSync.ts';
-import { SCHOOL_COLUMNS } from '../helpers/schoolSync.ts';
+import { SCHOOL_COLUMNS, readSchoolCell } from '../helpers/schoolSync.ts';
 import {
 	parseSchoolQuery,
 	searchSchools,
@@ -23,7 +23,9 @@ function schoolsOf(state) {
 		const t = new CsvTable(fs.readFileSync(`${SCHOOL_DIR}/${state.toLowerCase()}.csv`, 'utf8'));
 		schoolsByState.set(
 			state,
-			t.rows.map((r) => Object.fromEntries(SCHOOL_COLUMNS.map((c) => [c, t.get(r, c) || '']))),
+			t.rows.map((r) =>
+				Object.fromEntries(SCHOOL_COLUMNS.map((c) => [c, readSchoolCell(t.get(r, c))])),
+			),
 		);
 	}
 	return schoolsByState.get(state);

@@ -13,7 +13,7 @@ import { getStatesForSitemap } from '../../helpers/geo.js';
 import { buildGeoPacks, GEO_PACK_FORMAT } from '../../helpers/geoQuery.js';
 import { getGeoData } from '../../data/index.js';
 import { CsvTable } from '../../helpers/geoSync.js';
-import { SCHOOL_COLUMNS, SCHOOL_PACK_FORMAT } from '../../helpers/schoolSync.js';
+import { SCHOOL_COLUMNS, SCHOOL_PACK_FORMAT, readSchoolCell } from '../../helpers/schoolSync.js';
 import { createHash } from 'crypto';
 import fs from 'fs/promises';
 import { readdirSync, readFileSync } from 'fs';
@@ -215,7 +215,7 @@ function getSchoolPack(state: string) {
 		const table = new CsvTable(
 			readFileSync(path.join(SCHOOL_DIR, `${state.toLowerCase()}.csv`), 'utf8'),
 		);
-		const rows = table.rows.map((r) => SCHOOL_COLUMNS.map((c) => table.get(r, c) || ''));
+		const rows = table.rows.map((r) => SCHOOL_COLUMNS.map((c) => readSchoolCell(table.get(r, c))));
 		pack = JSON.stringify({ format: SCHOOL_PACK_FORMAT, state, version, rows });
 		schoolPacks.set(state, pack);
 	}

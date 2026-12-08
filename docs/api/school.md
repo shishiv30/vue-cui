@@ -204,3 +204,4 @@ Same flow as the geo cache (`docs/geo-data.md`):
 
 - Heading (`searchHeading`, `helpers/filter.ts`): `<type | Homes> <for sale | sold | for rent> nearby <school name>`; a geo search: `... in <place>`. One selected property type names it ("Condo for rent in Austin, TX").
 - Map button: `/property/<st>/<city>/<soaId>_school/@lat,lng`. The map shows the listings, the school pin (`data.poi` from `/baseInfo` `location`) and, for a school with one, its boundary: `data.boundaryKey` = `/baseInfo` `boundaryId` (e.g. `school-elsa-england-elementary-school-tx-p-4819534`), a valid key for `/api/geo-boundary/:key` (verified 2026-12-08).
+- CSV formula guard: a text cell starting with `= + - @` (or tab/CR) is written with a leading `'` and read back without it (`readSchoolCell`); numbers stay as-is.

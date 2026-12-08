@@ -26,7 +26,6 @@ export type ResultInput = {
 export type LinkNodeInput = { id: string; geoId: string; label: string };
 export type Hit = { type: 'result' | 'bench' | 'node'; id: string };
 
-
 export const STATUS: Record<Phase, string> = {
 	idle: 'LISTENING',
 	typing: 'INPUT DETECTED',
@@ -97,7 +96,11 @@ type ResultChip = {
 type Bubble = { t0: number; x: number; text: string; sub: string };
 type Rect = { x: number; y: number; w: number; h: number } & Hit;
 
-export function createScene(canvas: HTMLCanvasElement, reducedMotion: boolean, cfg: SceneConfig = SCENE_CONFIG) {
+export function createScene(
+	canvas: HTMLCanvasElement,
+	reducedMotion: boolean,
+	cfg: SceneConfig = SCENE_CONFIG,
+) {
 	const MOTION = Object.fromEntries(
 		Object.entries(cfg.motion).map(([k, v]) => [k, v / cfg.speed]),
 	) as SceneConfig['motion'];
@@ -108,7 +111,8 @@ export function createScene(canvas: HTMLCanvasElement, reducedMotion: boolean, c
 	let H = 0;
 	const color: Record<string, string> = {};
 	let graph: Box = { x: 0, y: 0, w: 0, h: 0 };
-	let col = { x: 0, w: 0, label: 96 };
+	// `label`: the left gutter of the three rows, room for the busy spinner (keep in sync: --gc-label)
+	let col = { x: 0, w: 0, label: 28 };
 	let rows: number[] = [];
 
 	let phase: Phase = 'idle';
@@ -172,7 +176,7 @@ export function createScene(canvas: HTMLCanvasElement, reducedMotion: boolean, c
 		const w = Math.min(900, W - 32);
 		const top = Math.round(H * 0.7);
 		graph = { x: (W - w) / 2, y: 16, w, h: top - 24 };
-		col = { x: graph.x, w, label: W < 600 ? 64 : 96 };
+		col = { x: graph.x, w, label: 28 };
 		const rowH = (H - top - 8) / 3;
 		rows = [0, 1, 2].map((i) => top + rowH * i + rowH / 2);
 		ctx.font = font(15, true);
@@ -471,7 +475,11 @@ export function createScene(canvas: HTMLCanvasElement, reducedMotion: boolean, c
 			const p = streamSlot(Number(n.id.slice(2)));
 			[n.x, n.y, n.tx, n.ty] = [p.x, p.y, p.x, p.y];
 		}
-		const list = [...nodes.values()].filter((n) => (n.kind === 'place' || n.kind === 'metric' || n.kind === 'dimension') && n.died === Infinity);
+		const list = [...nodes.values()].filter(
+			(n) =>
+				(n.kind === 'place' || n.kind === 'metric' || n.kind === 'dimension') &&
+				n.died === Infinity,
+		);
 		// Inset so edge labels stay inside the box on narrow screens.
 		const inset = Math.min(48, graph.w * 0.08);
 		const gap = (graph.w - inset * 2) / Math.max(1, list.length - 1);
@@ -585,7 +593,10 @@ export function createScene(canvas: HTMLCanvasElement, reducedMotion: boolean, c
 		const c =
 			(((((now - doneAt) / MOTION.cometPeriod + e.phase) % 1) + 1) % 1) * MOTION.cometPeriod;
 		if (c < MOTION.cometTravel) return { head: ease.inOutSine(c / MOTION.cometTravel), glow: 0 };
-		return { head: null, glow: Math.sin(Math.PI * clamp01((c - MOTION.cometTravel) / MOTION.glow)) };
+		return {
+			head: null,
+			glow: Math.sin(Math.PI * clamp01((c - MOTION.cometTravel) / MOTION.glow)),
+		};
 	}
 
 	/** A light comet: white-hot head, tail fading back along the link. */
@@ -618,8 +629,6 @@ export function createScene(canvas: HTMLCanvasElement, reducedMotion: boolean, c
 	function drawGraph(now: number) {
 		ctx.strokeStyle = color.line;
 		ctx.lineWidth = 1;
-		roundRect(graph.x, graph.y, graph.w, graph.h, 12);
-		ctx.stroke();
 		ctx.font = font(11, true);
 		ctx.fillStyle = color.muted;
 		ctx.textAlign = 'left';
@@ -753,27 +762,10 @@ export function createScene(canvas: HTMLCanvasElement, reducedMotion: boolean, c
 
 	// ---------- timelines ----------
 
-	function drawRowLabel(
-		i: number,
-		num: string,
-		name: string,
-		busy: 'wave' | 'spin' | null,
-		now: number,
-	) {
+	/** Busy mark in the row's gutter (the rows have no label text or rule). */
+	function drawRowBusy(i: number, busy: 'wave' | 'spin' | null, now: number) {
 		const y = rows[i];
-		ctx.font = font(10, true);
-		ctx.textAlign = 'left';
-		ctx.fillStyle = color.muted;
-		ctx.fillText(num, col.x, y - 6);
-		ctx.fillStyle = color.fg;
-		ctx.fillText(name, col.x, y + 8);
 		const ix = col.x + col.label - 20;
-		ctx.strokeStyle = color.line;
-		ctx.lineWidth = 1;
-		ctx.beginPath();
-		ctx.moveTo(col.x + col.label - 4, y + 16);
-		ctx.lineTo(col.x + col.w, y + 16);
-		ctx.stroke();
 		if (busy === 'wave') {
 			// Three bars breathing in sequence: an audio-level look while keys arrive.
 			for (let d = 0; d < 3; d++) {
@@ -951,8 +943,7 @@ export function createScene(canvas: HTMLCanvasElement, reducedMotion: boolean, c
 					: state === 'none'
 						? `✕ ${r.label}`
 						: `✓ ${r.label}${state === 'detail' ? ' ↗' : ''}`;
-			const c =
-				state === 'none' ? color.miss : state === 'searching' ? color.muted : color.match;
+			const c = state === 'none' ? color.miss : state === 'searching' ? color.muted : color.match;
 			const w = chip(x, y, text, c, {
 				muted: state === 'none' || state === 'searching',
 				underline: state === 'detail',
@@ -1014,15 +1005,9 @@ export function createScene(canvas: HTMLCanvasElement, reducedMotion: boolean, c
 		drawGraph(now);
 		drawStats();
 		const recent = now - typedAt < 700;
-		drawRowLabel(
-			0,
-			'01',
-			'ACTIVE',
-			phase === 'matching' || phase === 'propagating' ? 'spin' : null,
-			now,
-		);
-		drawRowLabel(1, '02', 'BENCH', phase === 'converting' ? 'spin' : null, now);
-		drawRowLabel(2, '03', 'RAW', phase === 'typing' && recent ? 'wave' : null, now);
+		drawRowBusy(0, phase === 'matching' || phase === 'propagating' ? 'spin' : null, now);
+		drawRowBusy(1, phase === 'converting' ? 'spin' : null, now);
+		drawRowBusy(2, phase === 'typing' && recent ? 'wave' : null, now);
 		drawRaw(now);
 		drawBench(now);
 		drawActive(now);
