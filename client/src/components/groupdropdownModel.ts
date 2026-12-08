@@ -19,6 +19,8 @@ export interface GroupDropdownRangeField {
 	label: string;
 	format: SliderFormat;
 	stops: string;
+	/** Selected `[min, max]` (`''` is unbounded). Missing means unbounded. */
+	value?: [string, string];
 }
 
 /** Type, status, or tags. `single` is a radio. `multi` and `tags` are checkboxes. */
@@ -77,12 +79,12 @@ function typeLabel(value: string) {
 }
 
 /** Listing filter from an empty `filterFields()` (server/page/filter.ts). */
-/** Dropdown value from the fields' checked options (ranges start empty). */
+/** Dropdown value from the fields' checked options and range values. */
 export function groupDropdownValueFromFields(fields: GroupDropdownField[]): GroupDropdownValue {
 	const value: GroupDropdownValue = {};
 	fields.forEach((field) => {
 		if (field.type === 'range') {
-			value[field.id] = ['', ''];
+			value[field.id] = field.value ? [...field.value] : ['', ''];
 			return;
 		}
 		const checked = field.options.filter((option) => option.checked).map((option) => option.value);

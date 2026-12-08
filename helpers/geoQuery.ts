@@ -153,6 +153,10 @@ export type GeoIndex = {
 	byKey: Map<string, GeoItem>;
 	/** Exact zip `78717` → the zip. */
 	byZip: Map<string, GeoItem>;
+	/** Normalized full name (`san luis obispo`, `travis county`, `travis`, `tx`) → geos, biggest first. */
+	byName: Map<string, GeoItem[]>;
+	/** Every name word (3+ letters) → the biggest population carrying it (typo correction). */
+	vocab: Map<string, number>;
 };
 export type GeoResult = GeoItem & { suggested?: boolean };
 
@@ -174,15 +178,28 @@ export function buildGeoIndex(items: GeoItem[]): GeoIndex {
 		children: new Map(),
 		byKey: new Map(),
 		byZip: new Map(),
+		byName: new Map(),
+		vocab: new Map(),
 	};
 	for (const item of sorted) {
+		const name = nameWords(item.name).join(' ');
+		pushTo(index.byName, name, item);
+		if (item.type === 'county' && name.endsWith(' county'))
+			pushTo(index.byName, name.slice(0, -7), item);
+		if (item.type === 'state') pushTo(index.byName, item.state.toLowerCase(), item);
+		// "new york city", "kansas city" already ends so; others also answer to "<name> city".
+		if (item.type === 'city' && !name.endsWith(' city')) pushTo(index.byName, `${name} city`, item);
+		for (const word of item.words) {
+			if (word.length >= 3 && !/\d/.test(word) && !index.vocab.has(word))
+				index.vocab.set(word, item.population);
+		}
 		pushTo(index.byType, item.type, item);
 		pushTo(index.byStateType, `${item.state}|${item.type}`, item);
 		const key = geoKey(item.state, item.type, item.name);
 		if (!index.byKey.has(key)) index.byKey.set(key, item);
 		if (item.type === 'zipcode') index.byZip.set(item.name, item);
 		if (item.parent) {
-			const parentType: GeoType = item.type === 'city' ? 'county' : 'city';
+			const parentType = PARENT_KEY[item.type] as GeoType;
 			pushTo(index.children, geoKey(item.state, parentType, item.parent), item);
 		}
 	}
@@ -273,13 +290,9 @@ type Scored = { item: GeoItem; score: number; hits: number };
  * Score every item (noise words match nothing), keep the top `size` per type, then prefill every
  * type group from the best match (the anchor). Returns all types when anything matched.
  */
-export function searchGeoItems(
-	index: GeoIndex,
-	text: string,
-	size = 5,
-): { type: GeoType; items: GeoResult[] }[] {
+function scoreGeoItems(index: GeoIndex, text: string, size: number) {
 	const query = parseGeoQuery(text);
-	if (!query.words.length && !query.zip) return [];
+	if (!query.words.length && !query.zip) return null;
 	// An exact zip knows its own state; it beats a typed state ("78717 ca" → TX).
 	const exactZip = query.zip.length === 5 ? index.byZip.get(query.zip) : undefined;
 	if (exactZip) {
@@ -331,7 +344,41 @@ export function searchGeoItems(
 		list.splice(at, 0, { item, score: total, hits });
 		if (list.length > size) list.pop();
 	}
-	if (!anchor) return [];
+	if (!anchor) return null;
+	return { anchor: anchor as Scored & { typed: boolean }, top, inTypedState };
+}
+
+/** The best match for a text (the anchor every search group is filled from), or null. */
+export function findGeoAnchor(index: GeoIndex, text: string): GeoItem | null {
+	return scoreGeoItems(index, text, 1)?.anchor.item ?? null;
+}
+
+/** A geo's county and state (city → county → state; zip / neighborhood → city → …), nearest first. */
+export function geoParents(index: GeoIndex, item: GeoItem): GeoItem[] {
+	const list: GeoItem[] = [];
+	let cur: GeoItem | undefined = item;
+	while (cur && cur.type !== 'state') {
+		const parentType = PARENT_KEY[cur.type] as GeoType | undefined;
+		cur =
+			parentType && cur.parent
+				? index.byKey.get(geoKey(cur.state, parentType, cur.parent))
+				: undefined;
+		if (cur) list.push(cur);
+		else break;
+	}
+	const state = ofStateType(index, item.state, 'state')[0];
+	if (state && item.type !== 'state') list.push(state);
+	return list;
+}
+
+export function searchGeoItems(
+	index: GeoIndex,
+	text: string,
+	size = 5,
+): { type: GeoType; items: GeoResult[] }[] {
+	const scored = scoreGeoItems(index, text, size);
+	if (!scored) return [];
+	const { anchor, top, inTypedState } = scored;
 	const groups = new Map<GeoType, GeoResult[]>(
 		// A direct match stays only if it matches as many query words as the anchor
 		// ("baltimore city": Kansas City matched "city" alone, so it gives way to related places).
@@ -352,4 +399,135 @@ export function searchGeoItems(
 	return GEO_TYPES.map((type) => ({ type, items: groups.get(type)! })).filter(
 		(group) => group.items.length,
 	);
+}
+
+/** A run of query words that is the full name of one or more geos. `from`/`to` index the word list. */
+export type GeoCandidate = {
+	from: number;
+	to: number;
+	items: GeoItem[];
+	upper: boolean;
+	corrected: boolean;
+};
+export type GeoMention = { item: GeoItem; score: number; parts: GeoCandidate[] };
+export type MentionWord = { norm: string; upper: boolean; corrected: boolean } | null;
+
+// Two-letter state codes that are also everyday words: a state only when typed in capitals.
+const WORD_CODES = new Set('al co de hi id in la ma me mo ne oh ok or pa'.split(' '));
+/** A mention must score at least this (≈ a 10k town, or a small town in a named state). */
+const MIN_MENTION_SCORE = 4;
+/** Mentions this far below the best one are side noise ("happy" in "so happy … austin tx"). */
+const MENTION_SPREAD = 1.5;
+
+/**
+ * Longest-first runs (up to 4 words) of consecutive words that name a geo. A null word breaks runs.
+ * `minWords` > 1 finds only multi-word names (they win over vocabulary words: "salt lake city").
+ */
+export function geoCandidates(index: GeoIndex, words: MentionWord[], minWords = 1): GeoCandidate[] {
+	const found: GeoCandidate[] = [];
+	for (let i = 0; i < words.length; i++) {
+		for (let n = Math.min(4, words.length - i); n >= minWords; n--) {
+			const run = words.slice(i, i + n);
+			if (run.some((w) => !w)) continue;
+			const text = run.map((w) => w!.norm).join(' ');
+			const zip = n === 1 && /^\d{5}$/.test(text) ? index.byZip.get(text) : undefined;
+			const items = zip ? [zip] : index.byName.get(text);
+			if (!items) continue;
+			const code = n === 1 && run[0]!.norm.length === 2;
+			if (code && WORD_CODES.has(run[0]!.norm) && !run[0]!.upper) {
+				// Lowercase "mo" / "or" counts only right after a place of that state ("springfield mo").
+				const prev = found[found.length - 1];
+				const st = run[0]!.norm.toUpperCase();
+				if (!prev || prev.to !== i - 1 || !prev.items.some((g) => g.state === st)) continue;
+			}
+			found.push({
+				from: i,
+				to: i + n - 1,
+				items,
+				upper: run.some((w) => w!.upper),
+				corrected: run.some((w) => w!.corrected),
+			});
+			i += n - 1;
+			break;
+		}
+	}
+	return found;
+}
+
+/**
+ * The places a free sentence is about. Each candidate takes its best geo: population (log), +3 when
+ * the sentence also names its state, +0.5 for a city; a neighborhood carries its city's population,
+ * so it counts as small; an exact zip +2; a corrected word costs 1. Weak and far-behind mentions are dropped, and a
+ * state named only to place a kept geo joins that geo ("tx … austin … texas" → Austin, TX).
+ */
+/** `prior` adds a learned score per geo (e.g. how often the user picked it). */
+export function pickGeoMentions(
+	cands: GeoCandidate[],
+	prior: (item: GeoItem) => number = () => 0,
+	/** Receives real places (score ≥ MIN) that lost to a stronger one; callers may show them as replaced. */
+	dropped?: GeoMention[],
+	/** Score added per candidate from its context (e.g. "prefer X" +, "not X" −). */
+	boost: (c: GeoCandidate, item: GeoItem) => number = () => 0,
+): GeoMention[] {
+	const states = new Set(
+		cands.flatMap((c) => c.items.filter((i) => i.type === 'state').map((i) => i.state)),
+	);
+	const score = (item: GeoItem, c: GeoCandidate) =>
+		(item.type === 'neighborhood' ? 1 : Math.log10(item.population + 1)) +
+		(item.type !== 'state' && states.has(item.state) ? 3 : 0) +
+		(item.type === 'city' ? 0.5 : 0) +
+		(item.type === 'zipcode' ? 2 : 0) +
+		(c.upper ? 0.5 : 0) -
+		(c.corrected ? 1 : 0) +
+		prior(item) +
+		boost(c, item);
+	const best = cands.map((c) => {
+		// A word that names a state means the state ("utah", not Utah County).
+		const state = c.items.find((i) => i.type === 'state');
+		if (state) return { item: state, score: score(state, c), parts: [c] };
+		let item = c.items[0];
+		let top = -Infinity;
+		for (const i of c.items) {
+			const v = score(i, c);
+			if (v > top) [item, top] = [i, v];
+		}
+		return { item, score: top, parts: [c] };
+	});
+	const places = best.filter((m) => m.item.type !== 'state');
+	const pool = places.length ? places : best;
+	const top = Math.max(...pool.map((m) => m.score));
+	const kept: GeoMention[] = [];
+	for (const m of pool) {
+		if (m.score < MIN_MENTION_SCORE && m.item.type !== 'state') continue;
+		if (m.score < top - MENTION_SPREAD) {
+			// Only a place strong on its own (not just from a state named elsewhere): "austin", not "happy".
+			const own =
+				m.score -
+				(m.item.type !== 'state' && states.has(m.item.state) ? 3 : 0) -
+				// Context (−3 "not X") may still show it struck; a guard (−20 noise) never does.
+				Math.max(-3, Math.min(0, boost(m.parts[0], m.item)));
+			if (dropped && own >= MIN_MENTION_SCORE && !dropped.some((d) => d.item.path === m.item.path))
+				dropped.push({ ...m, parts: [...m.parts] });
+			continue;
+		}
+		const same = kept.find((k) => k.item.path === m.item.path);
+		if (same) same.parts.push(...m.parts);
+		else kept.push({ ...m, parts: [...m.parts] });
+	}
+	// States that only place a kept geo join it. When every such geo is unwanted ("texas except
+	// houston"), the state stays a place of its own.
+	if (places.length) {
+		for (const m of best) {
+			if (m.item.type !== 'state') continue;
+			const inState = kept.filter((k) => k.item.state === m.item.state);
+			const host = inState.find((k) => boost(k.parts[0], k.item) > -3);
+			if (host) host.parts.push(...m.parts);
+			else if (inState.length) kept.push({ ...m, parts: [...m.parts] });
+		}
+	}
+	if (dropped) {
+		for (let i = dropped.length - 1; i >= 0; i--)
+			if (kept.some((k) => k.item.path === dropped[i].item.path)) dropped.splice(i, 1);
+	}
+	return kept;
 }

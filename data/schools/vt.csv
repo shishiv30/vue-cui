@@ -1,0 +1,366 @@
+id,nces_id,soa_id,name,level,grades,mode,type,district_id,district_name,street,city,state,zip,county_fips,lat,lng,rating,review_count,enrollment,source
+01421913,01421913,5000396,St. Francis Xavier School,combined,PK-8,private,,,,5 Saint Peter Street,Winooski,VT,05404,,44.496819,-73.188385,,13,,soa
+01421924,01421924,5000397,Mount St Joseph Academy,high,9-12,private,,,,127 Convent Avenue,Rutland,VT,05701,,43.603172,-72.984344,,12,,soa
+01421935,01421935,5000398,Christ The King School,combined,PK-8,private,,,,60 South Main Street,Rutland,VT,05701,,43.604458,-72.971184,,,,soa
+01421957,01421957,5000488,Central Vermont Catholic School,elementary,"PK, K-5",private,,,,46 Barre St,Montpelier,VT,05602,,44.257542,-72.574928,,1,,soa
+01421968,01421968,5000399,St. Joseph School,combined,"PK, K-8",private,,,,20 Allen St,Burlington,VT,05401,,44.483929,-73.215111,,,,soa
+01422021,01422021,5000400,Mater Christi School,combined,PK-8,private,,,,50 Mansfield Avenue,Burlington,VT,05401,,44.482334,-73.198364,,24,,soa
+01422032,01422032,5000401,Christ The King School,combined,PK-8,private,,,,136 Locust Street,Burlington,VT,05401,,44.463802,-73.209198,,4,,soa
+01422076,01422076,5000405,St Monica-St. Michael School,combined,PK-8,private,,,,79 Summer Street,Barre,VT,05641,,44.201515,-72.503937,,2,,soa
+01422087,01422087,5000406,Sacred Heart School,combined,"PK, K-8",private,,,,47 Clermont Ter,Newport,VT,05855,,44.931152,-72.216309,,2,,soa
+01422112,01422112,5000407,Rock Point School,high,10-12,private,,,,1 ROCK POINT RD,Burlington,VT,05408,,45.069012,-92.777946,,6,,soa
+01422291,01422291,5000156,Lyndon Institute,high,9-12,private,,,,PO BOX 127,Lyndon Center,VT,05850,,44.558483,-72.031258,,3,,soa
+01422655,01422655,5000425,Central Vermont Academy,combined,K-12,private,,,,317 Vine Street,Barre,VT,05641,,44.222847,-72.538261,,10,,soa
+02063127,02063127,5000431,The Riverside School,combined,PK-8,private,,,,30 LILY POND RD,Lyndonville,VT,05851,,44.537201,-72.083672,,,,soa
+02063138,02063138,5000432,The Schoolhouse Learning Center,combined,K-8,private,,,,8 Catkin Drive,South Burlington,VT,05403,,44.414635,-73.178864,,7,,soa
+02063284,02063284,5000438,Sheldon Academy Of Vermont Achievement Center,combined,PK-11,private,,,,88 Park Street,Rutland,VT,05701,,43.594425,-72.977707,,,,soa
+02063331,02063331,5000439,Websterville Baptist Christian School,combined,PK-12,private,,,,PO BOX 1,Barre,VT,05678,,44.156979,-72.476425,,5,,soa
+500002100099,500002100099,,Patricia A. Hannaford Career Center,high,9-12,public,vocational,5000021,Patricia Hannaford Career Center,51 Charles Avenue,Middlebury,VT,05753,50001,44.00555,-73.162392,,,,ccd
+500002200103,500002200103,,Southwest Tech,high,9-12,public,vocational,5000022,Southwest Tech,321 Park Street,Bennington,VT,05201,50003,42.886582,-73.192165,,,,ccd
+500002400131,500002400131,,Samuel Morey Elementary School,elementary,PK-5,public,regular,5000024,Rivendell Interstate School District,214 School Street,Fairlee,VT,05045,50017,43.908031,-72.145998,,,112,ccd
+500002400180,500002400180,,Rivendell Academy,high,6-12,public,regular,5000024,Rivendell Interstate School District,2972 Route 25A,Orford,NH,03777,33009,43.900146,-72.13748,,,234,ccd
+500002400250,500002400250,,Westshire Elementary School,elementary,PK-5,public,regular,5000024,Rivendell Interstate School District,744 VT Route 113,West Fairlee,VT,05083,50017,43.907505,-72.261451,,,68,ccd
+500037100097,500037100097,,River Valley Technical Center,high,9-12,public,vocational,5000371,River Valley Technical Center,307 South Street,Springfield,VT,05156,50027,43.280731,-72.477906,,,,ccd
+500039009274,500039009274,5000395,Barstow Memorial School,elementary,PK-8,public,regular,5000390,Barstow Unified Union School District #49,223 Chittenden Road,Chittenden,VT,05737,50021,43.701049,-72.952462,,1,161,ccd+soa
+500039200234,500039200234,,Otter Valley Union High School,high,7-12,public,regular,5000392,Otter Valley Unified Union School District #53,2997 Franklin Street,Brandon,VT,05733,50021,43.767193,-73.051539,,,493,ccd
+500039200239,500039200239,,Lothrop School,elementary,PK-6,public,regular,5000392,Otter Valley Unified Union School District #53,3447 U.S. Route 7,Pittsford,VT,05763,50021,43.70553,-73.018756,,,185,ccd
+500039200411,500039200411,,Neshobe School,elementary,PK-6,public,regular,5000392,Otter Valley Unified Union School District #53,17 Neshobe Circle,Brandon,VT,05733,50021,43.826441,-73.055335,,,420,ccd
+500039200544,500039200544,,Otter Creek Academy at Leicester Sudbury and Whiting,elementary,PK-6,public,regular,5000392,Otter Valley Unified Union School District #53,87 South Main Street,Whiting,VT,05778,50001,43.858215,-73.201458,,,89,ccd
+500039300086,500039300086,,Clarendon Elementary School,elementary,PK-6,public,regular,5000393,Mill River Unified Union School District #52,84 Grange Hall Road,North Clarendon,VT,05759,50021,43.56332,-72.967861,,,154,ccd
+500039300326,500039300326,,Tinmouth Elementary School,elementary,PK-6,public,regular,5000393,Mill River Unified Union School District #52,573 Route 140,Tinmouth,VT,05773,50021,43.44949,-73.051071,,,66,ccd
+500039300344,500039300344,,Mill River Union High School,high,7-12,public,regular,5000393,Mill River Unified Union School District #52,2321 Middle Road,North Clarendon,VT,05759,50021,43.54703,-72.971401,,,380,ccd
+500039300358,500039300358,,Wallingford Village School,elementary,PK-6,public,regular,5000393,Mill River Unified Union School District #52,126 School Street,Wallingford,VT,05773,50021,43.47054,-72.975151,,,124,ccd
+500039300446,500039300446,,Shrewsbury Mountain School,elementary,PK-6,public,regular,5000393,Mill River Unified Union School District #52,300 Mountain School Road,Cuttingsville,VT,05738,50021,43.525621,-72.830602,,,73,ccd
+500039500115,500039500115,5000099,Albert D. Lawton School,middle,6-8,public,regular,5000395,Essex Westford Educational Community Unified Union SD #51,104 Maple Street,Essex Junction,VT,05452,50007,44.486996,-73.098456,,13,326,ccd+soa
+500039500117,500039500117,5000100,Hiawatha Elementary School,elementary,PK-3,public,regular,5000395,Essex Westford Educational Community Unified Union SD #51,30 Hiawatha Avenue,Essex Junction,VT,05452,50007,44.489028,-73.127892,,2,207,ccd+soa
+500039500120,500039500120,5000006,Essex High School,high,9-12,public,regular,5000395,Essex Westford Educational Community Unified Union SD #51,2 Educational Drive,Essex Junction,VT,05452,50007,44.497632,-73.108507,8,,1248,ccd+soa
+500039500121,500039500121,5000103,Essex Middle School,middle,6-8,public,regular,5000395,Essex Westford Educational Community Unified Union SD #51,60 Founders Road,Essex Junction,VT,05452,50007,44.499157,-73.05874,7,6,358,ccd+soa
+500039500122,500039500122,5000007,The Center for Technology - Essex,high,9-12,public,vocational,5000395,Essex Westford Educational Community Unified Union SD #51,2 Educational Drive Suite 200,Essex Junction,VT,05452,50007,44.498251,-73.110177,,2,,ccd+soa
+500039500123,500039500123,5000104,Essex Elementary School,elementary,PK-2,public,regular,5000395,Essex Westford Educational Community Unified Union SD #51,1 Bixby Hill Road,Essex Junction,VT,05452,50007,44.513022,-73.055516,,6,492,ccd+soa
+500039500373,500039500373,5000312,Westford Elementary School,elementary,PK-8,public,regular,5000395,Essex Westford Educational Community Unified Union SD #51,146 Brookside Road,Westford,VT,05494,50007,44.602809,-73.018852,,6,200,ccd+soa
+500039500403,500039500403,5000105,Founders Memorial School,elementary,3-5,public,regular,5000395,Essex Westford Educational Community Unified Union SD #51,33 Founders Road,Essex Junction,VT,05452,50007,44.500441,-73.055317,6,6,351,ccd+soa
+500039500452,500039500452,5000101,Summit Street School,elementary,PK-3,public,regular,5000395,Essex Westford Educational Community Unified Union SD #51,17 Summit Street,Essex Junction,VT,05452,50007,44.493302,-73.113589,4,4,310,ccd+soa
+500039500453,500039500453,5000102,Thomas Fleming School,elementary,4-5,public,regular,5000395,Essex Westford Educational Community Unified Union SD #51,21 Prospect Street,Essex Junction,VT,05452,50007,44.494817,-73.113651,6,4,197,ccd+soa
+500039600082,500039600082,,Champlain Valley Union High School,high,9-12,public,regular,5000396,Champlain Valley Unified Union School District #56,396 CVU Road,Hinesburg,VT,05461,50007,44.344715,-73.109922,,,1291,ccd
+500039600084,500039600084,,Charlotte Central School,elementary,PK-8,public,regular,5000396,Champlain Valley Unified Union School District #56,408 Hinesburg Road,Charlotte,VT,05445,50007,44.315141,-73.226777,,,679,ccd
+500039600158,500039600158,,Hinesburg Community School,elementary,PK-8,public,regular,5000396,Champlain Valley Unified Union School District #56,10888 Route 116,Hinesburg,VT,05461,50007,44.326291,-73.107773,,,485,ccd
+500039600243,500039600243,,Williston Schools,elementary,PK-8,public,regular,5000396,Champlain Valley Unified Union School District #56,195 Central School Drive,Williston,VT,05495,50007,44.440664,-73.073592,,,937,ccd
+500039600284,500039600284,,Shelburne Community School,elementary,PK-8,public,regular,5000396,Champlain Valley Unified Union School District #56,345 Harbor Road,Shelburne,VT,05482,50007,44.380593,-73.235159,,,727,ccd
+500039700106,500039700106,,Green Mountain Technology and Career Center,high,9-12,public,vocational,5000397,Lamoille North Modified Union School District #058B,738 VT Route 15 West,Hyde Park,VT,05655,50015,44.601958,-72.63065,,,,ccd
+500039700171,500039700171,,Lamoille Union High School,high,9-12,public,regular,5000397,Lamoille North Modified Union School District #058B,736 VT Route 15 West,Hyde Park,VT,05655,50015,44.601384,-72.630704,,,495,ccd
+500039700198,500039700198,,Lamoille Union Middle School,middle,7-8,public,regular,5000397,Lamoille North Modified Union School District #058B,736 VT Route 15 West,Hyde Park,VT,05655,50015,44.601384,-72.630704,,,247,ccd
+500039800133,500039800133,,Ferrisburgh Central School,elementary,PK-6,public,regular,5000398,Addison Northwest Unified Union School District #54,56 Little Chicago Road,Ferrisburgh,VT,05456,50001,44.206839,-73.247926,,,236,ccd
+500039800349,500039800349,5000294,Vergennes Union Elementary School,elementary,PK-6,public,regular,5000398,Addison Northwest Unified Union School District #54,43 East Street,Vergennes,VT,05491,50001,44.167093,-73.248341,,3,303,ccd+soa
+500039800350,500039800350,5000295,Vergennes Union High School,high,9-12,public,regular,5000398,Addison Northwest Unified Union School District #54,50 Monkton Road,Vergennes,VT,05491,50001,44.170009,-73.243357,7,6,242,ccd+soa
+500039809276,500039809276,,Vergennes Union Middle School,middle,7-8,public,regular,5000398,Addison Northwest Unified Union School District #54,50 Monkton Road,Vergennes,VT,05491,50001,44.170009,-73.243357,,,128,ccd
+500039900205,500039900205,,Bellows Free Academy (St. Albans),high,9-12,public,regular,5000399,Maple Run Unified Union School District #57,71 South Main Street,Saint Albans,VT,05478,50011,44.808131,-73.083243,,,891,ccd
+500039900215,500039900215,,Northwest Technical Center,high,9-12,public,vocational,5000399,Maple Run Unified Union School District #57,71 South Main Street,Saint Albans,VT,05478,50011,44.807773,-73.082471,,,,ccd
+500039900304,500039900304,,St. Albans City Elementary School,elementary,PK-8,public,regular,5000399,Maple Run Unified Union School District #57,29 Bellows Street,Saint Albans,VT,05478,50011,44.82033,-73.091505,,,684,ccd
+500039900306,500039900306,,St. Albans Town Educational Center,elementary,PK-8,public,regular,5000399,Maple Run Unified Union School District #57,169 South Main Street,Saint Albans,VT,05478,50011,44.801499,-73.086096,,,764,ccd
+500039900432,500039900432,,Fairfield Center School,elementary,PK-8,public,regular,5000399,Maple Run Unified Union School District #57,57 Park Street,Fairfield,VT,05455,50011,44.800548,-72.947902,,,251,ccd
+500040000042,500040000042,,Randolph Union High School,high,7-12,public,regular,5000400,Orange Southwest Unified Union School District #59,15 Forest Street,Randolph,VT,05060,50017,43.930947,-72.6597,,,337,ccd
+500040000057,500040000057,,Brookfield School,elementary,K-6,public,regular,5000400,Orange Southwest Unified Union School District #59,1728 Ridge Road,Brookfield,VT,05036,50017,44.016323,-72.606722,,,64,ccd
+500040000098,500040000098,,Randolph Technical Career Center,high,9-12,public,vocational,5000400,Orange Southwest Unified Union School District #59,17 Forest Street,Randolph,VT,05060,50017,43.931733,-72.659177,,,,ccd
+500040000422,500040000422,,Braintree School,elementary,PK-6,public,regular,5000400,Orange Southwest Unified Union School District #59,66 Bent Hill Road,Braintree,VT,05060,50017,43.955703,-72.722354,,,88,ccd
+500040000443,500040000443,,Randolph Elementary School,elementary,PK-6,public,regular,5000400,Orange Southwest Unified Union School District #59,40 Ayers Brook Road,Randolph,VT,05060,50017,43.934005,-72.660394,,,336,ccd
+500040100111,500040100111,,Eden Central School,elementary,PK-6,public,regular,5000401,Lamoille North Modified Union School District #058A,140 Knowles Flat Road,Eden,VT,05652,50015,44.70412,-72.563679,,,127,ccd
+500040100161,500040100161,,Hyde Park Elementary School,elementary,PK-6,public,regular,5000401,Lamoille North Modified Union School District #058A,50 East Main Street,Hyde Park,VT,05655,50015,44.59206,-72.613596,,,202,ccd
+500040100168,500040100168,,Johnson Elementary School,elementary,PK-6,public,regular,5000401,Lamoille North Modified Union School District #058A,57 College Hill,Johnson,VT,05656,50015,44.637133,-72.675154,,,204,ccd
+500040100364,500040100364,,Waterville Elementary School,elementary,PK-6,public,regular,5000401,Lamoille North Modified Union School District #058A,3414 VT Route 109,Waterville,VT,05492,50015,44.726819,-72.748367,,,78,ccd
+500040200052,500040200052,,Bridport Central School,elementary,PK-5,public,regular,5000402,Addison Central Unified Union School District #55,3442 VT Route 22A,Bridport,VT,05734,50001,43.981087,-73.315811,,,68,ccd
+500040200095,500040200095,,Bingham Memorial School,elementary,PK-5,public,regular,5000402,Addison Central Unified Union School District #55,112 School Road,Cornwall,VT,05753,50001,43.964007,-73.206508,,,91,ccd
+500040200187,500040200187,,Middlebury ID #4 School,elementary,PK-5,public,regular,5000402,Addison Central Unified Union School District #55,201 Mary Hogan Drive,Middlebury,VT,05753,50001,44.010536,-73.161607,,,506,ccd
+500040200189,500040200189,,Middlebury Union High School,high,9-12,public,regular,5000402,Addison Central Unified Union School District #55,73 Charles Avenue,Middlebury,VT,05753,50001,44.006781,-73.163426,,,488,ccd
+500040200259,500040200259,,Ripton Elementary School,elementary,PK-5,public,regular,5000402,Addison Central Unified Union School District #55,753 Lincoln Road,Ripton,VT,05766,50001,43.985243,-73.038241,,,36,ccd
+500040200288,500040200288,,Shoreham Elementary School,elementary,PK-5,public,regular,5000402,Addison Central Unified Union School District #55,130 School Road,Shoreham,VT,05770,50001,43.891845,-73.316388,,,75,ccd
+500040200376,500040200376,,Weybridge Elementary School,elementary,PK-5,public,regular,5000402,Addison Central Unified Union School District #55,210 Quaker Village Road,Middlebury,VT,05753,50001,44.04176,-73.212303,,,48,ccd
+500040200445,500040200445,,Salisbury Community School,elementary,PK-5,public,regular,5000402,Addison Central Unified Union School District #55,286 Kelly Cross Road,Salisbury,VT,05769,50001,43.919843,-73.117921,,,55,ccd
+500040200469,500040200469,,Middlebury Union Middle School,middle,6-8,public,regular,5000402,Addison Central Unified Union School District #55,48 Deerfield Lane,Middlebury,VT,05753,50001,43.998307,-73.152574,,,384,ccd
+500040300130,500040300130,,Brookside Primary School,elementary,PK-4,public,regular,5000403,Harwood Unified Union School District #60,47 Stowe Street,Waterbury,VT,05676,50023,44.339149,-72.753211,,,409,ccd
+500040300132,500040300132,,Fayston Elementary School,elementary,PK-6,public,regular,5000403,Harwood Unified Union School District #60,782 German Flats Road,Fayston,VT,05673,50023,44.179191,-72.884179,,,109,ccd
+500040300146,500040300146,,Crossett Brook Middle School,middle,5-8,public,regular,5000403,Harwood Unified Union School District #60,5672 VT Route 100,Duxbury,VT,05676,50023,44.321112,-72.752843,,,272,ccd
+500040300148,500040300148,,Harwood Union Middle/High School,high,7-12,public,regular,5000403,Harwood Unified Union School District #60,458 VT Route 100,Moretown,VT,05660,50023,44.254059,-72.786484,,,550,ccd
+500040300202,500040300202,,Moretown Elementary School,elementary,PK-6,public,regular,5000403,Harwood Unified Union School District #60,940 Route 100B,Moretown,VT,05660,50023,44.247506,-72.762611,,,166,ccd
+500040300353,500040300353,,Waitsfield Elementary School,elementary,PK-6,public,regular,5000403,Harwood Unified Union School District #60,3951 Main Street,Waitsfield,VT,05673,50023,44.19438,-72.819349,,,164,ccd
+500040300360,500040300360,,Warren Elementary School,elementary,PK-6,public,regular,5000403,Harwood Unified Union School District #60,293 School Road,Warren,VT,05674,50023,44.116433,-72.852699,,,119,ccd
+500040800227,500040800227,,Northfield Middle/High School,high,6-12,public,regular,5000408,Paine Mountain Union School District #68,37 Cross Street Unit 2,Northfield,VT,05663,50023,44.153538,-72.660477,,,243,ccd
+500040800379,500040800379,,Williamstown Elementary School,elementary,PK-5,public,regular,5000408,Paine Mountain Union School District #68,100 Brush Hill Road,Williamstown,VT,05679,50017,44.12368,-72.545636,,,232,ccd
+500040800380,500040800380,,Williamstown Middle/High School,high,6-12,public,regular,5000408,Paine Mountain Union School District #68,120 Hebert Road,Williamstown,VT,05679,50017,44.12624,-72.546727,,,266,ccd
+500040800440,500040800440,,Northfield Elementary School,elementary,PK-5,public,regular,5000408,Paine Mountain Union School District #68,10 Cross Street,Northfield,VT,05663,50023,44.154631,-72.662229,,,283,ccd
+500040900191,500040900191,5000165,Middletown Springs Elementary School,elementary,PK-6,public,regular,5000409,Wells Spring Unified Union School District #69,15 Schoolhouse Road,Middletown Springs,VT,05757,50021,43.48395,-73.12076,,3,62,ccd+soa
+500040900367,500040900367,,Wells Village School,elementary,PK-6,public,regular,5000409,Wells Spring Unified Union School District #69,36 MWA Loop,Wells,VT,05774,50021,43.417975,-73.206615,,,78,ccd
+500041000199,500041000199,5000172,Montpelier High School,high,9-12,public,regular,5000410,Montpelier Roxbury Unified Union School District #71,5 High School Drive,Montpelier,VT,05602,50023,44.260537,-72.587015,9,1,371,ccd+soa
+500041000200,500041000200,5000173,Main Street Middle School,middle,5-8,public,regular,5000410,Montpelier Roxbury Unified Union School District #71,170 Main Street,Montpelier,VT,05602,50023,44.262961,-72.5697,7,1,335,ccd+soa
+500041000201,500041000201,5000174,Union Elementary School,elementary,PK-4,public,regular,5000410,Montpelier Roxbury Unified Union School District #71,1 Park Avenue,Montpelier,VT,05602,50023,44.259606,-72.571012,,4,436,ccd+soa
+500041000265,500041000265,,Roxbury Village School,elementary,PK-4,public,regular,5000410,Montpelier Roxbury Unified Union School District #71,1559 Roxbury Road,Roxbury,VT,05669,50023,44.092228,-72.73288,,,42,ccd
+500041100244,500041100244,,Poultney Elementary School,elementary,PK-6,public,regular,5000411,Quarry Valley Unified Union School District #70,96 School Circle,Poultney,VT,05764,50021,43.524437,-73.237676,,,271,ccd
+500041100245,500041100245,,Poultney High School,high,7-12,public,regular,5000411,Quarry Valley Unified Union School District #70,154 East Main Street,Poultney,VT,05764,50021,43.516567,-73.229974,,,229,ccd
+500041100247,500041100247,5000210,Proctor Elementary School,elementary,PK-6,public,regular,5000411,Quarry Valley Unified Union School District #70,14 School Street,Proctor,VT,05765,50021,43.661836,-73.038943,,1,146,ccd+soa
+500041100248,500041100248,5000211,Proctor Junior/Senior High School,high,7-12,public,regular,5000411,Quarry Valley Unified Union School District #70,4 Park Street,Proctor,VT,05765,50021,43.655029,-73.029322,2,7,121,ccd+soa
+500041100370,500041100370,,West Rutland School,combined,PK-12,public,regular,5000411,Quarry Valley Unified Union School District #70,713 Main Street,West Rutland,VT,05777,50021,43.595506,-73.05142,,,340,ccd
+500041200363,500041200363,,Waterford Elementary School,elementary,PK-8,public,regular,5000412,Caledonia Cooperative Unified School District #78,276 Duck Pond Road,Waterford,VT,05819,50005,44.402843,-71.927776,,,149,ccd
+500041200421,500041200421,,Barnet Elementary School,elementary,PK-8,public,regular,5000412,Caledonia Cooperative Unified School District #78,163 Kid Row,Barnet,VT,05821,50005,44.307382,-72.080727,,,150,ccd
+500041200448,500041200448,,Walden School,elementary,PK-8,public,regular,5000412,Caledonia Cooperative Unified School District #78,135 Cahoon Farm Road,Walden,VT,05873,50005,44.452927,-72.219336,,,76,ccd
+500041700104,500041700104,,Dorset Elementary School,elementary,PK-8,public,regular,5000417,Taconic and Green Regional School District #63,130 School Drive,Dorset,VT,05251,50003,43.221943,-73.065892,,,184,ccd
+500041700185,500041700185,,Manchester Elementary/Middle School,elementary,PK-8,public,regular,5000417,Taconic and Green Regional School District #63,80 Memorial Avenue,Manchester Center,VT,05255,50003,43.179056,-73.05371,,,413,ccd
+500041700321,500041700321,,Sunderland Elementary School,elementary,PK-6,public,regular,5000417,Taconic and Green Regional School District #63,98 Bear Ridge Road,Arlington,VT,05250,50003,43.084578,-73.127567,,,61,ccd
+500041700337,500041700337,5000281,Flood Brook School,elementary,PK-8,public,regular,5000417,Taconic and Green Regional School District #63,91 VT Route 11,Londonderry,VT,05148,50025,43.23677,-72.847971,6,,309,ccd+soa
+500041700341,500041700341,5000284,Currier Memorial Union School,elementary,PK-5,public,regular,5000417,Taconic and Green Regional School District #63,234 North Main Street,Danby,VT,05739,50021,43.350051,-72.995124,,2,65,ccd+soa
+500041800382,500041800382,,Twin Valley Elementary School,elementary,PK-5,public,regular,5000418,Twin Valley Unified School District #75,360 Route 100 North,Wilmington,VT,05363,50025,42.8895,-72.862487,,,199,ccd
+500041800540,500041800540,5001204,Twin Valley Middle High School,high,6-12,public,regular,5000418,Twin Valley Unified School District #75,4299 VT Route 100,Whitingham,VT,05361,50025,42.78797,-72.840176,4,,189,ccd+soa
+500041900177,500041900177,,Mettawee Community School,elementary,PK-6,public,regular,5000419,Mettawee School District #84,5788 VT Route 153,West Pawlet,VT,05775,50021,43.38572,-73.223681,,,130,ccd
+500042100212,500042100212,,Newark School,elementary,PK-8,public,regular,5000421,Kingdom East Unified Union School District #64,1448 Newark Street,Newark,VT,05871,50005,44.690257,-71.950661,,,60,ccd
+500042100322,500042100322,5000268,Sutton Village School,elementary,PK-8,public,regular,5000421,Kingdom East Unified Union School District #64,95 Underpass Road,Sutton,VT,05867,50005,44.633612,-72.027853,,2,107,ccd+soa
+500042100336,500042100336,5000280,Millers Run School,elementary,PK-8,public,regular,5000421,Kingdom East Unified Union School District #64,3249 VT Route 122,Sheffield,VT,05866,50005,44.602911,-72.119445,3,5,146,ccd+soa
+500042100424,500042100424,,Burke Town School,elementary,PK-8,public,regular,5000421,Kingdom East Unified Union School District #64,3293 Burke Hollow Road,West Burke,VT,05871,50005,44.624605,-71.959915,,,266,ccd
+500042100427,500042100427,,Concord Graded/Middle School,elementary,PK-8,public,regular,5000421,Kingdom East Unified Union School District #64,173 School Street,Concord,VT,05824,50009,44.4267,-71.8905,,,134,ccd
+500042100435,500042100435,5000155,Lunenburg & Gilman Schools,elementary,PK-5,public,regular,5000421,Kingdom East Unified Union School District #64,2720 River Road,Gilman,VT,05904,50009,44.414754,-71.714539,,3,56,ccd+soa
+500042100436,500042100436,5000157,Lyndon Town School,elementary,PK-8,public,regular,5000421,Kingdom East Unified Union School District #64,2591 Lily Pond Road,Lyndonville,VT,05851,50005,44.5464,-71.985215,5,15,451,ccd+soa
+500042200176,500042200176,,Ludlow Elementary School,elementary,PK-6,public,regular,5000422,Ludlow Mt. Holly Unified Union School District #83,45 Main Street,Ludlow,VT,05149,50027,43.397573,-72.688791,,,87,ccd
+500042200209,500042200209,,Mt. Holly School,elementary,PK-6,public,regular,5000422,Ludlow Mt. Holly Unified Union School District #83,150 School Street,Mount Holly,VT,05758,50021,43.44586,-72.823237,,,110,ccd
+500042300408,500042300408,,Stockbridge Central School,elementary,PK-6,public,regular,5000423,Rochester Stockbridge Unified School District #81,2933 VT Route 107,Stockbridge,VT,05772,50027,43.764117,-72.717957,,,39,ccd
+500042300549,500042300549,,Rochester School,elementary,PK-6,public,regular,5000423,Rochester Stockbridge Unified School District #81,222 South Main Street,Rochester,VT,05767,50027,43.871073,-72.808909,,,89,ccd
+500042500174,500042500174,5000152,Lincoln Community School,elementary,"PK, K-6",public,,5000425,Mt. Abraham Unified School District,795 East River Road,Lincoln,VT,05443,,44.097538,-72.986015,,1,,soa
+500042500196,500042500196,,Monkton Central School,elementary,PK-6,public,regular,5000425,Mt. Abraham Unified School District #61,1036 Monkton Road,Monkton,VT,05469,50001,44.244239,-73.138498,,,131,ccd
+500042500211,500042500211,5000187,Beeman Elementary School,elementary,PK-6,public,regular,5000425,Mt. Abraham Unified School District #61,50 North Street,New Haven,VT,05472,50001,44.125339,-73.153248,,1,81,ccd+soa
+500042500317,500042500317,,Robinson School,elementary,PK-6,public,regular,5000425,Mt. Abraham Unified School District #61,41 Parsonage Road,Starksboro,VT,05487,50001,44.223464,-73.057463,,,96,ccd
+500042500338,500042500338,,Mt. Abraham Union High School,high,7-12,public,regular,5000425,Mt. Abraham Unified School District #61,220 Airport Drive,Bristol,VT,05443,50001,44.135449,-73.093979,,,570,ccd
+500042500423,500042500423,,Bristol Elementary School,elementary,PK-6,public,regular,5000425,Mt. Abraham Unified School District #61,57 Mountain Street,Bristol,VT,05443,50001,44.138211,-73.077096,,,394,ccd
+500042600036,500042600036,,Bethel Elementary School,elementary,PK-5,public,regular,5000426,White River Unified School District #79,273 Pleasant Street,Bethel,VT,05032,50027,43.83343,-72.643707,,,123,ccd
+500042600543,500042600543,,White River Valley High School,high,9-12,public,regular,5000426,White River Unified School District #79,223 South Winsor Street,South Royalton,VT,05068,50027,43.8193,-72.5174,,,205,ccd
+500042600545,500042600545,,White River Valley Middle School,middle,6-8,public,regular,5000426,White River Unified School District #79,273 Pleasant Street,Bethel,VT,05032,50027,43.83343,-72.643707,,,126,ccd
+500042600547,500042600547,,South Royalton Elementary School,elementary,PK-5,public,regular,5000426,White River Unified School District #79,223 South Winsor Street,South Royalton,VT,05068,50027,43.8193,-72.5174,,,161,ccd
+500042700081,500042700081,,Cavendish Town Elementary School,elementary,PK-6,public,regular,5000427,Green Mountain Unified School District #77,573 Main Street,Proctorsville,VT,05153,50027,43.383971,-72.637241,,,84,ccd
+500042700345,500042700345,,Chester Andover Elementary School,elementary,PK-6,public,regular,5000427,Green Mountain Unified School District #77,72 Main Street,Chester,VT,05143,50027,43.264731,-72.59559,,,282,ccd
+500042700348,500042700348,,Green Mountain Union High School,high,7-12,public,regular,5000427,Green Mountain Unified School District #77,716 VT Route 103 South,Chester,VT,05143,50027,43.25355,-72.581533,,,293,ccd
+500042900330,500042900330,,First Branch Elementary School,elementary,PK-4,public,regular,5000429,First Branch Unified School District #82,523 VT Route 110,Tunbridge,VT,05077,50017,43.917021,-72.474811,,,157,ccd
+500042900550,500042900550,,First Branch Middle School,middle,5-8,public,regular,5000429,First Branch Unified School District #82,6 School Street,Chelsea,VT,05038,50017,43.986898,-72.446582,,,92,ccd
+500043000548,500043000548,,Washington Village School,elementary,PK-4,public,regular,5000430,Echo Valley Community Union School District #67,72 School Lane,Washington,VT,05675,50017,44.107958,-72.43163,,,128,ccd
+500043000551,500043000551,,Orange Center School,middle,5-8,public,regular,5000430,Echo Valley Community Union School District #67,357 U.S. Route 302,East Barre,VT,05649,50017,44.1491,-72.4037,,,77,ccd
+500043100051,500043100051,,Brattleboro Union High School,high,9-12,public,regular,5000431,Windham Southeast Unified Union School District #96,131 Fairground Road,Brattleboro,VT,05301,50025,42.836578,-72.561761,,,729,ccd
+500043100056,500043100056,,Oak Grove School,elementary,PK-6,public,regular,5000431,Windham Southeast Unified Union School District #96,15 Moreland Avenue,Brattleboro,VT,05301,50025,42.840143,-72.558118,,,130,ccd
+500043100061,500043100061,,Green Street School,elementary,PK-6,public,regular,5000431,Windham Southeast Unified Union School District #96,164 Green Street,Brattleboro,VT,05301,50025,42.851762,-72.564973,,,256,ccd
+500043100079,500043100079,,Academy School,elementary,PK-6,public,regular,5000431,Windham Southeast Unified Union School District #96,860 Western Avenue,Brattleboro,VT,05301,50025,42.851218,-72.598111,,,407,ccd
+500043100102,500043100102,,Windham Regional Career Center,high,9-12,public,vocational,5000431,Windham Southeast Unified Union School District #96,80 Atwood Street,Brattleboro,VT,05301,50025,42.835911,-72.562249,,,,ccd
+500043100144,500043100144,,Guilford Central School,elementary,PK-6,public,regular,5000431,Windham Southeast Unified Union School District #96,374 School Road,Guilford,VT,05301,50025,42.800716,-72.622421,,,140,ccd
+500043100249,500043100249,,Putney Central School,elementary,PK-8,public,regular,5000431,Windham Southeast Unified Union School District #96,182 Westminster Road,Putney,VT,05346,50025,42.986183,-72.528759,,,192,ccd
+500043100430,500043100430,,Dummerston Schools,elementary,PK-8,public,regular,5000431,Windham Southeast Unified Union School District #96,52 Schoolhouse Road,East Dummerston,VT,05346,50025,42.933618,-72.538021,,,162,ccd
+500043100485,500043100485,,Brattleboro Area Middle School,middle,7-8,public,regular,5000431,Windham Southeast Unified Union School District #96,109 Sunny Acres,Brattleboro,VT,05301,50025,42.835607,-72.561339,,,270,ccd
+500043200173,500043200173,5000151,Leland & Gray Union Middle & High School,high,6-12,public,regular,5000432,West River Valley Union Education District #72B,2042 VT Route 30,Townshend,VT,05353,50025,43.046606,-72.667091,3,6,243,ccd+soa
+500043300049,500043300049,,Swanton School,elementary,PK-6,public,regular,5000433,Missisquoi Valley School District #89,24 Fourth Street,Swanton,VT,05488,50011,44.915386,-73.113019,,,677,ccd
+500043300135,500043300135,,Franklin Central School,elementary,PK-6,public,regular,5000433,Missisquoi Valley School District #89,15 School Street,Franklin,VT,05457,50011,44.984168,-72.920248,,,145,ccd
+500043300195,500043300195,,Missisquoi Valley Union High School,high,7-12,public,regular,5000433,Missisquoi Valley School District #89,175 Thunderbird Drive,Swanton,VT,05488,50011,44.927807,-73.101846,,,741,ccd
+500043300434,500043300434,,Highgate Elementary School,elementary,PK-6,public,regular,5000433,Missisquoi Valley School District #89,219 Gore Road,Highgate Center,VT,05459,50011,44.941422,-73.044055,,,274,ccd
+500043400028,500043400028,,Bennington Elementary School,elementary,PK-5,public,regular,5000434,Southwest Vermont Union Elementary School District #87,128 Park Street,Bennington,VT,05201,50003,42.880806,-73.193496,,,271,ccd
+500043400031,500043400031,,Molly Stark School,elementary,PK-5,public,regular,5000434,Southwest Vermont Union Elementary School District #87,181 Orchard Street,Bennington,VT,05201,50003,42.898346,-73.202418,,,423,ccd
+500043400032,500043400032,,Monument Elementary School,elementary,PK-5,public,regular,5000434,Southwest Vermont Union Elementary School District #87,66 Main Street,Bennington,VT,05201,50003,42.884971,-73.210634,,,155,ccd
+500043400246,500043400246,5000209,Pownal Elementary School,elementary,PK-6,public,regular,5000434,Southwest Vermont Union Elementary School District #87,94 School House Road,Pownal,VT,05261,50003,42.800196,-73.218058,1,2,261,ccd+soa
+500043400282,500043400282,,Shaftsbury Elementary School,elementary,PK-6,public,regular,5000434,Southwest Vermont Union Elementary School District #87,150 Buck Hill Road,Shaftsbury,VT,05262,50003,42.944799,-73.208264,,,236,ccd
+500043400393,500043400393,,Woodford Hollow School,elementary,PK-6,public,regular,5000434,Southwest Vermont Union Elementary School District #87,995 VT Route 9,Bennington,VT,05201,50003,42.894092,-73.137005,,,28,ccd
+500043500140,500043500140,,Grand Isle School,elementary,PK-6,public,regular,5000435,Champlain Islands Unified Union School District #66,224 U.S. Route 2,Grand Isle,VT,05458,50013,44.725502,-73.291388,,,172,ccd
+500043500221,500043500221,,North Hero School,elementary,PK-6,public,regular,5000435,Champlain Islands Unified Union School District #66,6441 U.S. Route 2,North Hero,VT,05474,50013,44.850891,-73.263501,,,62,ccd
+500043600025,500043600025,,Barton Graded School,elementary,PK-8,public,regular,5000436,Lake Region Union Elementary Middle School District,137 Church Street,Barton,VT,05822,50019,44.748804,-72.179804,,,135,ccd
+500043600059,500043600059,,Brownington Central School,elementary,PK-8,public,regular,5000436,Lake Region Union Elementary Middle School District,103 Chase Road,Brownington,VT,05860,50019,44.819962,-72.137867,,,111,ccd
+500043600137,500043600137,,Glover Community School,elementary,PK-8,public,regular,5000436,Lake Region Union Elementary Middle School District,100 School Street,Glover,VT,05839,50019,44.705906,-72.189648,,,91,ccd
+500043600163,500043600163,,Irasburg Village School,elementary,PK-8,public,regular,5000436,Lake Region Union Elementary Middle School District,292 Route 58 East,Irasburg,VT,05845,50019,44.803603,-72.272929,,,69,ccd
+500043600232,500043600232,,Orleans Elementary School,elementary,PK-8,public,regular,5000436,Lake Region Union Elementary Middle School District,53 School Street,Orleans,VT,05860,50019,44.810071,-72.197071,,,106,ccd
+500043600420,500043600420,,Albany Community School,elementary,PK-8,public,regular,5000436,Lake Region Union Elementary Middle School District,351 Main Street,Albany,VT,05820,50019,44.738173,-72.376681,,,172,ccd
+500043700039,500043700039,,Bradford Elementary School,elementary,PK-6,public,regular,5000437,Oxbow Unified Union School District #91,143 Fairground Road,Bradford,VT,05033,50017,44.002602,-72.122429,,,240,ccd
+500043700118,500043700118,,River Bend Career & Technical Center,high,9-12,public,vocational,5000437,Oxbow Unified Union School District #91,36 Oxbow Drive,Bradford,VT,05033,50017,44.00777,-72.113933,,,,ccd
+500043700213,500043700213,,Newbury Elementary School,elementary,PK-6,public,regular,5000437,Oxbow Unified Union School District #91,214 Pulaski Street,Newbury,VT,05051,50017,44.079151,-72.060044,,,101,ccd
+500043709272,500043709272,,Oxbow Union High School,high,7-12,public,regular,5000437,Oxbow Unified Union School District #91,36 Oxbow Drive,Bradford,VT,05033,50017,44.00777,-72.113933,,,357,ccd
+500043800147,500043800147,,Hardwick Elementary School,elementary,PK-6,public,regular,5000438,Mountain View Union Elementary School District #94,135 South Main Street,Hardwick,VT,05843,50005,44.503248,-72.36811,,,234,ccd
+500043800392,500043800392,,Woodbury Elementary School,elementary,PK-6,public,regular,5000438,Mountain View Union Elementary School District #94,63 Valley Lake Road,Woodbury,VT,05681,50023,44.439998,-72.416243,,,56,ccd
+500043800461,500043800461,,Lakeview Union School,elementary,PK-6,public,regular,5000438,Mountain View Union Elementary School District #94,189 Lauredon Avenue,Greensboro,VT,05841,50019,44.580781,-72.293988,,,34,ccd
+500043900035,500043900035,,Berlin Elementary School,elementary,PK-6,public,regular,5000439,Washington Central Unified Union School District #92,372 Paine Turnpike North,Berlin,VT,05602,50023,44.214456,-72.571758,,,195,ccd
+500043900076,500043900076,,Calais Elementary School,elementary,PK-6,public,regular,5000439,Washington Central Unified Union School District #92,321 Lightening Ridge Road,Plainfield,VT,05667,50023,44.31961,-72.451864,,,92,ccd
+500043900110,500043900110,,East Montpelier Elementary School,elementary,PK-6,public,regular,5000439,Washington Central Unified Union School District #92,665 Vincent Flats Road,East Montpelier,VT,05651,50023,44.286849,-72.495317,,,216,ccd
+500043900190,500043900190,,Rumney Memorial School,elementary,PK-6,public,regular,5000439,Washington Central Unified Union School District #92,433 Shady Rill Road,Middlesex,VT,05602,50023,44.350932,-72.602789,,,122,ccd
+500043900339,500043900339,5000283,U-32 Middle & High School,high,7-12,public,regular,5000439,Washington Central Unified Union School District #92,930 Gallison Hill Road,Montpelier,VT,05602,50023,44.244516,-72.526714,5,5,692,ccd+soa
+500043900396,500043900396,,Doty Memorial School,elementary,PK-6,public,regular,5000439,Washington Central Unified Union School District #92,24 Calais Road,Worcester,VT,05682,50023,44.373319,-72.548003,,,75,ccd
+500044000033,500044000033,,Benson Village School,elementary,PK-6,public,regular,5000440,Slate Valley Unified Union School District #62,32 School Street,Benson,VT,05743,50021,43.707035,-73.302231,,,98,ccd
+500044000126,500044000126,,Fair Haven Grade School,elementary,PK-6,public,regular,5000440,Slate Valley Unified Union School District #62,115 North Main Street,Fair Haven,VT,05743,50021,43.5949,-73.2645,,,250,ccd
+500044000127,500044000127,,Fair Haven Union Middle and High School,high,7-12,public,regular,5000440,Slate Valley Unified Union School District #62,33 Mechanic Street,Fair Haven,VT,05743,50021,43.603511,-73.270145,,,508,ccd
+500044000233,500044000233,,Orwell Village School,elementary,PK-6,public,regular,5000440,Slate Valley Unified Union School District #62,494 Main Street,Orwell,VT,05760,50001,43.80459,-73.299114,,,118,ccd
+500044000542,500044000542,,Castleton Elementary School,elementary,PK-6,public,regular,5000440,Slate Valley Unified Union School District #62,263 Elementary School Road,Castleton,VT,05735,50021,43.6198,-73.2119,,,240,ccd
+500044100009,500044100009,5000018,Bakersfield School,elementary,PK-8,public,regular,5000441,Northern Mountain Valley Unified Union School District #85,82 Academy Drive,Bakersfield,VT,05441,50011,44.78436,-72.802865,,1,147,ccd+soa
+500044100034,500044100034,,Berkshire Elementary School,elementary,PK-8,public,regular,5000441,Northern Mountain Valley Unified Union School District #85,4850 Water Tower Road,Richford,VT,05476,50011,44.972262,-72.766353,,,189,ccd
+500044100197,500044100197,,Montgomery Elementary School,elementary,PK-8,public,regular,5000441,Northern Mountain Valley Unified Union School District #85,249 School Drive,Montgomery Center,VT,05471,50011,44.886415,-72.61627,,,142,ccd
+500044100286,500044100286,,Sheldon Elementary School,elementary,PK-8,public,regular,5000441,Northern Mountain Valley Unified Union School District #85,78 Poor Farm Road,Sheldon,VT,05483,50011,44.900623,-72.969393,,,353,ccd
+500044200371,500044200371,,Albert Bridge School (West Windsor),elementary,PK-6,public,regular,5000442,Mount Ascutney School District #86,108 Brownsville Hartland Road,Brownsville,VT,05037,50027,43.469509,-72.470764,,,71,ccd
+500044200539,500044200539,,Windsor School,combined,PK-12,public,regular,5000442,Mount Ascutney School District #86,127 State Street,Windsor,VT,05089,50027,43.480583,-72.394275,,,584,ccd
+500044300038,500044300038,5000035,Smilie Memorial Elementary School,elementary,PK-4,public,regular,5000443,Mount Mansfield Unified Union School District #401,2712 Theodore Roosevelt Hwy.,Bolton,VT,05676,50007,44.373983,-72.876924,,2,69,ccd+soa
+500044300160,500044300160,5000139,Brewster Pierce School,elementary,PK-4,public,regular,5000443,Mount Mansfield Unified Union School District #401,120 School Street,Huntington,VT,05462,50007,44.295692,-72.963676,,1,112,ccd+soa
+500044300167,500044300167,,Jericho Elementary School,elementary,PK-4,public,regular,5000443,Mount Mansfield Unified Union School District #401,90 VT Route 15,Jericho,VT,05465,50007,44.50577,-72.990161,,,420,ccd
+500044300210,500044300210,,Mt. Mansfield Union High School,high,9-12,public,regular,5000443,Mount Mansfield Unified Union School District #401,211 Browns Trace Road,Jericho,VT,05465,50007,44.48618,-72.962041,,,702,ccd
+500044300258,500044300258,,Richmond Elementary School,elementary,PK-4,public,regular,5000443,Mount Mansfield Unified Union School District #401,125 School Street,Richmond,VT,05477,50007,44.412479,-72.993697,,,388,ccd
+500044300333,500044300333,,Underhill Central School,elementary,PK-4,public,regular,5000443,Mount Mansfield Unified Union School District #401,6 Irish Settlement Road,Underhill Center,VT,05490,50007,44.510392,-72.893606,,,197,ccd
+500044300398,500044300398,,Browns River Middle School,middle,5-8,public,regular,5000443,Mount Mansfield Unified Union School District #401,20 River Road,Jericho,VT,05465,50007,44.51918,-72.944481,,,367,ccd
+500044300399,500044300399,,Camels Hump Middle School,middle,5-8,public,regular,5000443,Mount Mansfield Unified Union School District #401,173 School Street,Richmond,VT,05477,50007,44.413577,-72.994475,,,328,ccd
+500044400022,500044400022,,Enosburg Falls Middle/High School,high,6-12,public,regular,5000444,Enosburgh-Richford Unified Union School District #88,65 Dickenson Avenue,Enosburg Falls,VT,05450,50011,44.905214,-72.803951,,,399,ccd
+500044400089,500044400089,,Cold Hollow Career Center,high,9-12,public,vocational,5000444,Enosburgh-Richford Unified Union School District #88,184 Missisquoi Street,Enosburg Falls,VT,05450,50011,44.906519,-72.801486,,,,ccd
+500044400113,500044400113,,Enosburg Falls Elementary School,elementary,PK-5,public,regular,5000444,Enosburgh-Richford Unified Union School District #88,303 Dickenson Avenue,Enosburg Falls,VT,05450,50011,44.904307,-72.801397,,,264,ccd
+500044400255,500044400255,,Richford Elementary School,elementary,PK-5,public,regular,5000444,Enosburgh-Richford Unified Union School District #88,1 Elementary School Road,Richford,VT,05476,50011,44.983513,-72.678552,,,187,ccd
+500044400256,500044400256,,Richford Junior/Senior High School,high,6-12,public,regular,5000444,Enosburgh-Richford Unified Union School District #88,1 Corliss Heights,Richford,VT,05476,50011,44.994956,-72.669901,,,241,ccd
+500044500024,500044500024,5000022,Barre Town Elementary & Middle School,elementary,PK-8,public,regular,5000445,Barre Unified Union School District #97,70 Websterville Road,Barre,VT,05641,50023,44.168053,-72.485399,3,3,852,ccd+soa
+500044500055,500044500055,5000021,Barre City Elementary/Middle School,elementary,PK-8,public,regular,5000445,Barre Unified Union School District #97,50 Parkside Terrace,Barre,VT,05641,50023,44.184474,-72.504763,3,10,757,ccd+soa
+500044500419,500044500419,5000003,Spaulding Union High School,high,9-12,public,regular,5000445,Barre Unified Union School District #97,155 Ayers Street,Barre,VT,05641,50023,44.189275,-72.49398,5,3,601,ccd+soa
+500044600138,500044600138,5000118,Grafton Elementary School,elementary,PK-6,public,regular,5000446,Athens Grafton School District,58 School Street,Grafton,VT,05146,50025,43.170223,-72.609096,,6,38,ccd+soa
+500044700105,500044700105,,Dover Elementary School,elementary,PK-6,public,regular,5000447,River Valleys Unified School District #73,9 Schoolhouse Road,East Dover,VT,05341,50025,42.93887,-72.810033,,,90,ccd
+500044700359,500044700359,5000301,Wardsboro Central School,elementary,PK-6,public,regular,5000447,River Valleys Unified School District #73,70 School Road,Wardsboro,VT,05355,50025,43.048294,-72.78734,,2,46,ccd+soa
+500044800112,500044800112,5000095,Elmore School,elementary,1-3,public,regular,5000448,Elmore-Morristown Unified Union School District #90,1199 VT Route 12,Lake Elmore,VT,05657,50015,44.540664,-72.522972,,,11,ccd+soa
+500044800157,500044800157,,Peoples Academy Middle School,middle,5-8,public,regular,5000448,Elmore-Morristown Unified Union School District #90,202 Copley Avenue,Morrisville,VT,05661,50015,44.562781,-72.590199,,,238,ccd
+500044800207,500044800207,,Peoples Academy,high,9-12,public,regular,5000448,Elmore-Morristown Unified Union School District #90,202 Copley Avenue,Morrisville,VT,05661,50015,44.562781,-72.590199,,,267,ccd
+500044800438,500044800438,,Morristown Elementary School,elementary,PK-4,public,regular,5000448,Elmore-Morristown Unified Union School District #90,548 Park Street,Morrisville,VT,05661,50015,44.563872,-72.585299,,,310,ccd
+500044900165,500044900165,5000143,Jamaica Village School,elementary,PK-5,public,regular,5000449,West River Valley Union Education District #72A,347 Depot Street,Jamaica,VT,05343,50025,43.104155,-72.77516,,,17,ccd+soa
+500044900327,500044900327,5000273,Townshend Village School,elementary,PK-5,public,regular,5000449,West River Valley Union Education District #72A,66 Common Road,Townshend,VT,05353,50025,43.046682,-72.669588,,,94,ccd+soa
+500044900537,500044900537,,Newbrook Elementary School,elementary,PK-5,public,regular,5000449,West River Valley Union Education District #72A,14 School Road,Newfane,VT,05345,50025,42.95993,-72.650051,,,89,ccd
+500045000011,500045000011,,Barnard Academy,elementary,PK-6,public,regular,5000450,Mountain Views Unified Union School District #76,5979 Route 12,Barnard,VT,05031,50027,43.726353,-72.620503,,,71,ccd
+500045000253,500045000253,,Reading Elementary School,elementary,PK-4,public,regular,5000450,Mountain Views Unified Union School District #76,632 VT Route 106,Reading,VT,05062,50027,43.453141,-72.536554,,,32,ccd
+500045000287,500045000287,,Killington Elementary School,elementary,PK-6,public,regular,5000450,Mountain Views Unified Union School District #76,686 School House Road,Killington,VT,05751,50021,43.644332,-72.794034,,,110,ccd
+500045000394,500045000394,,Woodstock Elementary School,elementary,PK-6,public,regular,5000450,Mountain Views Unified Union School District #76,15 South Street,Woodstock,VT,05091,50027,43.622034,-72.519762,,,274,ccd
+500045000395,500045000395,,Woodstock Union Middle/High School,high,7-12,public,regular,5000450,Mountain Views Unified Union School District #76,100 Amsden Way,Woodstock,VT,05091,50027,43.612359,-72.54571,,,456,ccd
+500045000538,500045000538,,Prosper Valley School,middle,5-6,public,regular,5000450,Mountain Views Unified Union School District #76,1071 Pomfret Road,South Pomfret,VT,05067,50027,43.653476,-72.52885,,,75,ccd
+500177000004,500177000004,,Alburgh Community Education Center,elementary,PK-8,public,regular,5001770,Alburgh School District,45 Champlain Street,Alburgh,VT,05440,50013,44.979,-73.298023,,,183,ccd
+500183000005,500183000005,,Arlington Memorial,high,6-12,public,regular,5001830,Arlington School District,529 East Arlington Road,Arlington,VT,05250,50003,43.065508,-73.151246,,,210,ccd
+500183000006,500183000006,,Fisher School,elementary,PK-5,public,regular,5001830,Arlington School District,504 East Arlington Road,Arlington,VT,05250,50003,43.066106,-73.154103,,,209,ccd
+500261000054,500261000054,,Brighton Elementary School,elementary,PK-8,public,regular,5002610,Brighton School District,825 Railroad Street,Island Pond,VT,05846,50009,44.821503,-71.893971,,,122,ccd
+500282000063,500282000063,5000056,Burlington High School,high,9-12,public,regular,5002820,Burlington School District,52 Institute Road,Burlington,VT,05408,50007,44.496268,-73.23539,5,1,989,ccd+soa
+500282000064,500282000064,5000057,C. P. Smith School,elementary,PK-5,public,regular,5002820,Burlington School District,332 Ethan Allen Parkway,Burlington,VT,05401,50007,44.513217,-73.242876,6,5,260,ccd+soa
+500282000065,500282000065,5000058,Champlain School,elementary,PK-5,public,regular,5002820,Burlington School District,800 Pine Street,Burlington,VT,05401,50007,44.456879,-73.213244,6,2,544,ccd+soa
+500282000066,500282000066,5000059,Edmunds Middle School,middle,6-8,public,regular,5002820,Burlington School District,275 Main Street,Burlington,VT,05401,50007,44.475489,-73.208135,5,2,353,ccd+soa
+500282000068,500282000068,5000060,J. J. Flynn School,elementary,PK-5,public,regular,5002820,Burlington School District,1645 North Avenue,Burlington,VT,05401,50007,44.517032,-73.260005,2,2,310,ccd+soa
+500282000069,500282000069,5000061,Sustainability Academy at Lawrence Barnes,elementary,PK-5,public,regular,5002820,Burlington School District,123 North Street,Burlington,VT,05401,50007,44.484173,-73.216744,3,1,200,ccd+soa
+500282000070,500282000070,5000062,Lyman C. Hunt Middle School,middle,6-8,public,regular,5002820,Burlington School District,1364 North Avenue,Burlington,VT,05401,50007,44.513304,-73.249172,3,3,329,ccd+soa
+500282000071,500282000071,5000063,Edmunds Elementary School,elementary,PK-5,public,regular,5002820,Burlington School District,299 Main Street,Burlington,VT,05401,50007,44.475481,-73.207325,5,6,241,ccd+soa
+500282000073,500282000073,5000064,Integrated Arts Academy at H. O. Wheeler,elementary,PK-5,public,regular,5002820,Burlington School District,6 Archibald Street,Burlington,VT,05401,50007,44.488372,-73.213807,2,3,251,ccd+soa
+500282000080,500282000080,5000065,Burlington Technical Center,high,9-12,public,vocational,5002820,Burlington School District,52 Institute Road,Burlington,VT,05401,50007,44.496498,-73.23671,,,,ccd+soa
+500285000074,500285000074,,Cabot School,combined,PK-12,public,regular,5002850,Cabot School District,25 Common Road,Cabot,VT,05647,50023,44.403326,-72.30928,,,152,ccd
+500291000077,500291000077,,Cambridge Elementary School,elementary,PK-6,public,regular,5002910,Cambridge School District,186 School Street,Jeffersonville,VT,05464,50015,44.644488,-72.826789,,,325,ccd
+500294000426,500294000426,,Canaan Schools,combined,PK-12,public,regular,5002940,Canaan School District,99 School Street,Canaan,VT,05903,50009,44.99539,-71.537579,,,158,ccd
+500294009275,500294009275,,Canaan High School CTE Program,high,9-12,public,vocational,5002940,Canaan School District,99 School Street,Canaan,VT,05903,50009,44.99539,-71.537579,,,,ccd
+500306000083,500306000083,,Charleston Elementary School,elementary,PK-8,public,regular,5003060,Charleston School District,255 Center School Road,West Charleston,VT,05872,50019,44.843044,-72.019614,,,121,ccd
+500324000087,500324000087,,Colchester High School,high,9-12,public,regular,5003240,Colchester School District,131 Laker Lane,Colchester,VT,05446,50007,44.539546,-73.213414,,,718,ccd
+500324000088,500324000088,,Colchester Middle School,middle,6-8,public,regular,5003240,Colchester School District,425 Blakely Road,Colchester,VT,05446,50007,44.540435,-73.209485,,,482,ccd
+500324000090,500324000090,,Malletts Bay School,elementary,3-5,public,regular,5003240,Colchester School District,609 Blakely Road,Colchester,VT,05446,50007,44.538696,-73.207705,,,494,ccd
+500324000091,500324000091,,Porters Point School,elementary,PK-2,public,regular,5003240,Colchester School District,490 Porters Point Road,Colchester,VT,05446,50007,44.541306,-73.255345,,,497,ccd
+500324000092,500324000092,,Union Memorial School,elementary,PK-2,public,regular,5003240,Colchester School District,253 Main Street,Colchester,VT,05446,50007,44.549168,-73.160029,,,211,ccd
+500336000096,500336000096,,Coventry Village School,elementary,PK-8,public,regular,5003360,Coventry School District,348 Route 5,Coventry,VT,05825,50019,44.862564,-72.264947,,,131,ccd
+500339000428,500339000428,,Craftsbury Schools,combined,PK-12,public,regular,5003390,Craftsbury Town School District,1422 North Craftsbury Road,Craftsbury Common,VT,05827,50019,44.654321,-72.381671,,,198,ccd
+500345000451,500345000451,,Danville School,combined,PK-12,public,regular,5003450,Danville School District,143 Peacham Road,Danville,VT,05828,50005,44.41086,-72.143871,,,338,ccd
+500348000429,500348000429,5000088,Derby Elementary School,elementary,PK-6,public,regular,5003480,Derby School District,907 Elm Street,Derby Line,VT,05830,50019,45.001345,-72.118414,4,3,508,ccd+soa
+500393000204,500393000204,,Bellows Free Academy Middle/High School (Fairfax),high,7-12,public,regular,5003930,Fairfax School District,75 Hunt Street,Fairfax,VT,05454,50011,44.663641,-73.012958,,,396,ccd
+500393000206,500393000206,,Bellows Free Academy Elementary (Fairfax),elementary,PK-6,public,regular,5003930,Fairfax School District,75 Hunt Street,Fairfax,VT,05454,50011,44.663641,-73.012958,,,602,ccd
+500408000134,500408000134,,Fletcher Elementary School,elementary,PK-6,public,regular,5004080,Fletcher School District,340 School Road,Cambridge,VT,05444,50011,44.670365,-72.923861,,,122,ccd
+500414000136,500414000136,,Georgia Elementary & Middle School,elementary,PK-8,public,regular,5004140,Georgia School District,4416 Ethan Allen Highway,Saint Albans,VT,05478,50011,44.735401,-73.114517,,,603,ccd
+500450000145,500450000145,,Halifax West School,elementary,PK-8,public,regular,5004500,Halifax School District,246 Branch Road,West Halifax,VT,05358,50025,42.784308,-72.768605,,,74,ccd
+500459000047,500459000047,,Dothan Brook School,elementary,PK-5,public,regular,5004590,Hartford School District,2300 Christian Street,White River Junction,VT,05001,50027,43.687624,-72.321753,,,235,ccd
+500459000062,500459000062,5000130,Ottauquechee School,elementary,PK-5,public,regular,5004590,Hartford School District,304 Dody Lane,Quechee,VT,05059,50027,43.649324,-72.416816,7,5,219,ccd+soa
+500459000093,500459000093,5000131,Hartford Area Career & Technology Center,high,9-12,public,vocational,5004590,Hartford School District,1 Gifford Road,White River Junction,VT,05001,50027,43.657983,-72.319217,,3,,ccd+soa
+500459000150,500459000150,5000132,Hartford Memorial Middle School,middle,6-8,public,regular,5004590,Hartford School District,245 Highland Avenue,White River Junction,VT,05001,50027,43.656386,-72.320182,5,4,290,ccd+soa
+500459000151,500459000151,,Hartford High School,high,9-12,public,regular,5004590,Hartford School District,37 Highland Avenue,White River Junction,VT,05001,50027,43.657556,-72.319029,,,505,ccd
+500459000153,500459000153,5000134,White River School,elementary,PK-5,public,regular,5004590,Hartford School District,102 Pine Street,White River Junction,VT,05001,50027,43.65341,-72.317981,7,4,206,ccd+soa
+500462000155,500462000155,,Hartland Elementary School,elementary,PK-8,public,regular,5004620,Hartland School District,97 Martinsville Road,Hartland,VT,05048,50027,43.538024,-72.394123,,,284,ccd
+500471000159,500471000159,5000138,Holland Elementary School,elementary,"PK, K-6",public,,5004710,Holland School District,26 School Road,Derby Line,VT,05830,,44.973152,-72.012764,,,,soa
+500496000015,500496000015,,Jay/Westfield Joint Elementary School,elementary,PK-6,public,regular,5004960,Jay/Westfield Joint Elementary School District,257 Revoir Flats Road,Jay,VT,05859,50019,44.952625,-72.434856,,,87,ccd
+500505000170,500505000170,,Lake Region Union High School,high,9-12,public,regular,5005050,Lake Region Union High School District #24,317 Lake Region Road,Orleans,VT,05860,50019,44.782634,-72.220225,,,348,ccd
+500516000174,500516000174,,Lincoln Community School,elementary,PK-6,public,regular,5005160,Lincoln Town School District,795 East River Road,Lincoln,VT,05443,50001,44.097488,-72.985971,,,98,ccd
+500522000175,500522000175,,Lowell Graded School,elementary,PK-8,public,regular,5005220,Lowell School District,52 Gelo Park Road,Lowell,VT,05847,50019,44.805374,-72.448814,,,79,ccd
+500540000186,500540000186,,Marlboro Elementary School,elementary,PK-8,public,regular,5005400,Marlboro School District,2669 Route 9,Marlboro,VT,05344,50025,42.868726,-72.719597,,,80,ccd
+500561000125,500561000125,,Milton Senior High School,high,9-12,public,regular,5005610,Milton School District,17 Rebecca Lander Drive,Milton,VT,05468,50007,44.629059,-73.118942,,,412,ccd
+500561000193,500561000193,,Milton Middle School,middle,5-8,public,regular,5005610,Milton School District,17 Rebecca Lander Drive,Milton,VT,05468,50007,44.632436,-73.110081,,,401,ccd
+500561000437,500561000437,,Milton Elementary School,elementary,PK-4,public,regular,5005610,Milton School District,42 Herrick Avenue,Milton,VT,05468,50007,44.632436,-73.110081,,,659,ccd
+500581000208,500581000208,,Mt. Anthony Senior Union High School,high,9-12,public,regular,5005810,Mount Anthony Union High School District #14,301 Park Street Extension,Bennington,VT,05201,50003,42.885808,-73.191203,,,890,ccd
+500581000463,500581000463,,Mt. Anthony Union Middle School,middle,6-8,public,regular,5005810,Mount Anthony Union High School District #14,747 East Road,Bennington,VT,05201,50003,42.90544,-73.187741,,,464,ccd
+500600000439,500600000439,5000191,Newport City Elementary School,elementary,PK-6,public,regular,5006000,Newport City School District,166 Sias Avenue,Newport,VT,05855,50019,44.94494,-72.191782,,,305,ccd+soa
+500603000218,500603000218,5000192,Newport Town School,elementary,PK-6,public,regular,5006030,Newport Town School District,4212 VT Route 105,Newport Center,VT,05857,50019,44.95163,-72.306445,2,2,131,ccd+soa
+500618000230,500618000230,,Marion W. Cross School,elementary,PK-6,public,regular,5006180,Norwich School District,22 Church Street,Norwich,VT,05055,50027,43.713337,-72.306555,,,335,ccd
+500639000237,500639000237,5000203,Peacham Elementary School,elementary,PK-6,public,regular,5006390,Peacham School District,340 Bailey Hazen Road,Peacham,VT,05862,50005,44.326028,-72.166493,,8,60,ccd+soa
+500678000254,500678000254,,Readsboro Elementary School,elementary,PK-6,public,regular,5006780,Readsboro School District,301 Phelps Lane,Readsboro,VT,05350,50003,42.771921,-72.940514,,,40,ccd
+500693000262,500693000262,5000221,Bellows Falls Middle School,middle,5-8,public,regular,5006930,Rockingham School District,15 School Street,Bellows Falls,VT,05101,50025,43.13335,-72.446291,1,1,237,ccd+soa
+500693000263,500693000263,5000222,Central Elementary School,elementary,PK-4,public,regular,5006930,Rockingham School District,50 School Street Extension,Bellows Falls,VT,05101,50025,43.132305,-72.450478,4,1,180,ccd+soa
+500693000264,500693000264,5000223,Saxton River Elementary School,elementary,PK-4,public,regular,5006930,Rockingham School District,15 School Street,Saxtons River,VT,05154,50025,43.140491,-72.509387,,,78,ccd+soa
+500705000075,500705000075,5000227,Rutland Intermediate School,elementary,3-6,public,regular,5007050,Rutland City School District,63-65 Library Avenue,Rutland,VT,05701,50021,43.613181,-72.97972,2,4,490,ccd+soa
+500705000094,500705000094,5000228,Stafford Technical Center,high,9-12,public,vocational,5007050,Rutland City School District,8 Stratton Road,Rutland,VT,05701,50021,43.618425,-72.953992,,,,ccd+soa
+500705000271,500705000271,5000229,Rutland Senior High School,high,9-12,public,regular,5007050,Rutland City School District,22 Stratton Road,Rutland,VT,05701,50021,43.617774,-72.954565,5,1,749,ccd+soa
+500705000274,500705000274,5000230,Northeast Primary School,elementary,PK-2,public,regular,5007050,Rutland City School District,117 Temple Street,Rutland,VT,05701,50021,43.618064,-72.96188,,1,261,ccd+soa
+500705000275,500705000275,5000231,Northwest Primary School,elementary,PK-2,public,regular,5007050,Rutland City School District,80 Pierpoint Avenue,Rutland,VT,05701,50021,43.612574,-72.99134,,2,203,ccd+soa
+500705000468,500705000468,5000232,Rutland Middle School,middle,7-8,public,regular,5007050,Rutland City School District,67 Library Avenue,Rutland,VT,05701,50021,43.612947,-72.980991,2,1,236,ccd+soa
+500708000279,500708000279,5000233,Rutland Town Elementary School,elementary,PK-8,public,regular,5007080,Rutland Town School District,1612 Post Road,Rutland Town,VT,05701,50021,43.638551,-72.96349,,,380,ccd+soa
+500726000283,500726000283,,Sharon Elementary School,elementary,PK-6,public,regular,5007260,Sharon School District,75 VT Route 132,Sharon,VT,05065,50027,43.78496,-72.456347,,,167,ccd
+500747000291,500747000291,5000242,Chamberlin School,elementary,PK-5,public,regular,5007470,South Burlington School District,262 White Street,South Burlington,VT,05403,50007,44.471464,-73.165483,9,1,480,ccd+soa
+500747000292,500747000292,5000243,Orchard School,elementary,PK-5,public,regular,5007470,South Burlington School District,2 Baldwin Avenue,South Burlington,VT,05403,50007,44.439678,-73.207678,5,5,433,ccd+soa
+500747000293,500747000293,5000244,Rick Marcotte Central School,elementary,PK-5,public,regular,5007470,South Burlington School District,200 Market Street,South Burlington,VT,05403,50007,44.467154,-73.17681,7,6,421,ccd+soa
+500747000294,500747000294,5000245,South Burlington High School,high,9-12,public,regular,5007470,South Burlington School District,550 Dorset Street,South Burlington,VT,05403,50007,44.454968,-73.17793,8,7,820,ccd+soa
+500747000295,500747000295,5000246,Frederick H. Tuttle Middle School,middle,6-8,public,regular,5007470,South Burlington School District,500 Dorset Street,South Burlington,VT,05403,50007,44.456733,-73.177403,7,9,527,ccd+soa
+500750000296,500750000296,5000247,Folsom Education & Community Center,elementary,PK-8,public,regular,5007500,South Hero School District,75 South Street,South Hero,VT,05486,50013,44.636221,-73.302114,,4,158,ccd+soa
+500753000298,500753000298,,Riverside Middle School,middle,6-8,public,regular,5007530,Springfield School District,13 Fairgrounds Road,Springfield,VT,05156,50027,43.304107,-72.496726,,,249,ccd
+500753000299,500753000299,,Elm Hill School,elementary,PK-2,public,regular,5007530,Springfield School District,10 Hoover Street,Springfield,VT,05156,50027,43.306264,-72.484746,,,370,ccd
+500753000300,500753000300,,Springfield High School,high,9-12,public,regular,5007530,Springfield School District,303 South Street,Springfield,VT,05156,50027,43.281344,-72.478197,,,319,ccd
+500753000303,500753000303,,Union Street School,elementary,3-5,public,regular,5007530,Springfield School District,43 Union Street,Springfield,VT,05156,50027,43.295462,-72.48806,,,256,ccd
+500765000181,500765000181,,St. Johnsbury School,elementary,PK-8,public,regular,5007650,Saint Johnsbury School District,257 Western Avenue,Saint Johnsbury,VT,05819,50005,44.416493,-72.024436,,,662,ccd
+500768000316,500768000316,5000260,Stamford Elementary School,elementary,PK-8,public,regular,5007680,Stamford School District,986 Main Road,Stramford,VT,05352,50003,42.754743,-73.067562,,2,78,ccd+soa
+500780000318,500780000318,,Stowe Elementary School,elementary,PK-5,public,regular,5007800,Stowe Town School District,254 Park Street,Stowe,VT,05672,50015,44.463147,-72.684295,,,363,ccd
+500780000552,500780000552,,Stowe Middle School,middle,6-8,public,regular,5007800,Stowe Town School District,413 Barrows Road,Stowe,VT,05672,50015,44.465295,-72.726442,,,179,ccd
+500780000553,500780000553,,Stowe High School,high,9-12,public,regular,5007800,Stowe Town School District,413 Barrows Road,Stowe,VT,05672,50015,44.465295,-72.726442,,,213,ccd
+500783000320,500783000320,,Newton School,elementary,PK-8,public,regular,5007830,Strafford School District,243 VT Route 132,South Strafford,VT,05070,50017,43.835021,-72.365638,,,130,ccd
+500801000325,500801000325,,Thetford Elementary School,elementary,PK-6,public,regular,5008010,Thetford School District,2689 Route 113,Thetford,VT,05074,50017,43.819375,-72.23133,,,189,ccd
+500813000328,500813000328,,Troy School,elementary,PK-8,public,regular,5008130,Troy School District,126 Main Street,North Troy,VT,05859,50019,44.995788,-72.405405,,,188,ccd
+500822400334,500822400334,5000278,Blue Mountain Union School,combined,PK-12,public,regular,5008224,Blue Mountain Union School District #21,2420 Route 302,Wells River,VT,05081,50017,44.155568,-72.083384,1,4,393,ccd+soa
+500822500335,500822500335,,Twinfield Union School,combined,PK-12,public,regular,5008225,Twinfield Union School District #33,106 Nasmith Brook Road,Plainfield,VT,05667,50023,44.297973,-72.395034,,,311,ccd
+500824200340,500824200340,,Waits River Valley Union School,elementary,PK-8,public,regular,5008242,Waits River Union High District #36,6 Waits River Valley Road,East Corinth,VT,05040,50017,44.079622,-72.261325,,,272,ccd
+500824300343,500824300343,,Hazen Union High School,high,7-12,public,regular,5008243,Hazen Union High School District #26,126 Hazen Union Drive,Hardwick,VT,05843,50005,44.508753,-72.365156,,,281,ccd
+500824600346,500824600346,,Bellows Falls Union High School,high,9-12,public,regular,5008246,Bellows Falls Union High School District #27,406 High School Road,Bellows Falls,VT,05158,50025,43.118713,-72.443495,,,329,ccd
+500831000351,500831000351,,Vernon Elementary School,elementary,PK-6,public,regular,5008310,Vernon School District,381 Governor Hunt Road,Vernon,VT,05354,50025,42.776224,-72.518354,,,179,ccd
+500870000536,500870000536,,Weathersfield School,elementary,PK-8,public,regular,5008700,Weathersfield School District,1355 Schoolhouse Road,Ascutney,VT,05030,50027,43.411345,-72.409916,,,263,ccd
+500897000460,500897000460,,Westminster Schools,elementary,PK-6,public,regular,5008970,Westminster School District,301 School Street,Westminster,VT,05158,50025,43.070283,-72.463806,,,179,ccd
+500927000384,500927000384,,Windham Elementary School,elementary,PK-6,public,regular,5009270,Windham School District,5940 Windham Hill Road,Windham,VT,05359,50025,43.165774,-72.725291,,,16,ccd
+500936000183,500936000183,5000566,Winooski Middle School,middle,6-8,public,regular,5009360,Winooski Incorporated School District,60 Normand Street,Winooski,VT,05404,50007,44.500708,-73.180325,1,1,145,ccd+soa
+500936000388,500936000388,5000326,J. F. Kennedy Elementary School,elementary,PK-5,public,regular,5009360,Winooski Incorporated School District,60 Normand Street,Winooski,VT,05404,50007,44.500708,-73.180325,3,11,408,ccd+soa
+500936000389,500936000389,5000327,Winooski High School,high,9-12,public,regular,5009360,Winooski Incorporated School District,60 Normand Street,Winooski,VT,05404,50007,44.500708,-73.180325,1,3,197,ccd+soa
+500939000391,500939000391,5000328,Wolcott Elementary School,elementary,PK-6,public,regular,5009390,Wolcott School District,320 School Hill Drive,Wolcott,VT,05680,50015,44.538219,-72.453115,,2,110,ccd+soa
+500957000470,500957000470,,North Country Union Junior High School,middle,7-8,public,regular,5009570,North Country Union Junior High School District,57 Junior High Drive,Derby,VT,05829,50019,44.949248,-72.131382,,,240,ccd
+500960000107,500960000107,5000336,North Country Career Center,high,9-12,public,vocational,5009600,North Country Union High School District,209 Veterans Avenue,Newport,VT,05855,50019,44.945956,-72.203423,,,,ccd+soa
+500960000220,500960000220,5000337,North Country Union High School,high,9-12,public,regular,5009600,North Country Union High School District,209 Veterans Avenue,Newport,VT,05855,50019,44.946575,-72.203385,4,3,692,ccd+soa
+509996200119,509996200119,5000002,Central Vermont Career Center,high,9-12,public,vocational,5099962,Central Vermont Career Center,155 Ayers Street Suite #2,Barre,VT,05641,50023,44.189275,-72.49398,,1,,ccd+soa
+A0109582,A0109582,5000544,Champlain Valley Christian School,combined,K-8,private,,,,2 Church Street,Vergennes,VT,05491,,44.161552,-73.240746,,8,,soa
+A0109592,A0109592,5000553,Creative Solutions School,combined,8-12,private,,,,Easter Seals of Vt.,Rutland,VT,05702,,43.604401,-73.013397,,,,soa
+A0109593,A0109593,5000554,Dorr Drive Christian Academy,combined,n/a,private,,,,67 Dorr Dr,Rutland,VT,05701,,43.601364,-72.995811,,,,soa
+A0109610,A0109610,5000520,New Testament Christian Academy,combined,K-12,private,,,,2071 Franklin Rd.,Highgate Center,VT,05459,,44.9645,-72.982002,,,,soa
+A0109615,A0109615,5000523,Rutland Area Christian School,combined,PK-12,private,,,,112 LINCOLN AVE,Rutland,VT,05701,,43.271843,-96.642433,,,,soa
+A0109621,A0109621,5000525,The Stevens School,combined,PK-8,private,,,,PO BOX 274,Lyndon Center,VT,05850,,44.558483,-72.031258,,1,,soa
+A0303179,A0303179,5000568,Ark Preschool/Kindergarten,elementary,PK-K,private,,,,Po Box 160,Vergennes,VT,05491,,44.167278,-73.254013,,1,,soa
+A0303184,A0303184,5000573,Easter Seals Of Vermont,high,10-11,private,,,,Po Box 854,Rutland,VT,05702,,43.607571,-72.983604,,,,soa
+A0303185,A0303185,5000574,Green Mountain Christian School,middle,"6, 9",private,,,,158 Stratton Rd,Rutland,VT,05701,,43.607006,-72.955971,,1,,soa
+A0503523,A0503523,5000591,The New School Of Montpelier,combined,3-12,private,,,,11 West Street,Montpelier,VT,05602,,44.256645,-72.567947,,1,,soa
+A0503527,A0503527,5000592,Augmentative Learning/Movement Center,combined,2-12,private,,,,72 Ethan Allen Drive,South Burlington,VT,05403,,44.483379,-73.158699,,1,,soa
+A0702325,A0702325,5000561,The Baird School,combined,1-8,private,,,,1138 PINE ST,Burlington,VT,05401,,44.964462,-92.450523,,2,,soa
+A0702327,A0702327,5000990,Centerpoint School,combined,7-12,private,,,,1025 Airport Drive,South Burlington,VT,05403,,44.464195,-73.154724,,1,,soa
+A0702330,A0702330,5000991,Choice Academy,combined,5-12,private,,,,579 South Barre Road,Barre,VT,05641,,44.170803,-72.509438,,,,soa
+A0903665,A0903665,5001006,River Rock School,combined,n/a,private,,,,46 Barre Street,Montpelier,VT,05602,,44.257694,-72.574615,,2,,soa
+A0903666,A0903666,5001007,Valley Ridge Student Center,combined,n/a,private,,,,1620 Vt Route 30,Jamaica,VT,05343,,43.083118,-72.749466,,,,soa
+A0971700,A0971700,5001012,Montpelier Montessori School,elementary,PK-5,private,,,,84 Pine Hill Road,Barre,VT,05641,,44.221577,-72.498817,,1,,soa
+A1503906,A1503906,5001214,Fay Honey Knopp Memorial School,high,9-12,private,,,,77 Park Street,Rutland,VT,05701,,43.59544,-72.977165,,,,soa
+A1503915,A1503915,5001220,The Pacem School,combined,6-11,private,,,,32 College Street,Montpelier,VT,05602,,44.254681,-72.567635,,,,soa
+A1503918,A1503918,5001224,Village School of North Bennington,elementary,"PK, K-6",private,,,,9 School Street,North Bennington,VT,05257,,42.930019,-73.244514,,,,soa
+A1904513,A1904513,5001324,The Barn School,elementary,K-4,private,,,,217 Brookside Road,Westford,VT,05494,,44.599468,-73.024109,,,,soa
+A9106755,A9106755,5000444,Cornerstone Christian School,high,9-12,private,,,,PO BOX 1188,Lyndonville,VT,05851,,44.537201,-72.083672,,,,soa
+A9106770,A9106770,5000856,Mountain View Community School,elementary,"PK, K-2, 4",private,,,,261 N Church St,Rutland,VT,05701,,43.629414,-72.981422,,,,soa
+A9106772,A9106772,5000451,North Avenue Christian School,elementary,"PK, K-2",private,,,,901 North Ave,Burlington,VT,05408,,44.501152,-73.238197,,,,soa
+A9106776,A9106776,5000454,St. Albert School,combined,1-8,private,,,,P.O. Box 177,Beecher Falls,VT,05902,,45.009102,-71.507103,,,,soa
+A9304133,A9304133,5000462,International Children's School,elementary,"PK, K-3",private,,,,Po Box 9435,South Burlington,VT,05407,,44.470001,-73.169998,,11,,soa
+A9504236,A9504236,5000546,Montpelier Waldorf Child's Garden,elementary,"PK, K-6",private,,,,155 Northfield St,Montpelier,VT,05602,,44.248123,-72.584778,,,,soa
+A9703433,A9703433,5000477,North Country Christian Academ,combined,"PK, K-8",private,,,,134 Main St,Essex Junction,VT,05452,,44.495399,-73.103203,,,,soa
+A9703436,A9703436,5000479,Rice Memorial High School,high,9-12,private,,,,99 Proctor Avenue,South Burlington,VT,05403,,44.452724,-73.200256,,4,,soa
+A9703445,A9703445,5000483,United Christian Academy,combined,K-12,private,,,,65 School Street,Newport,VT,05855,,44.935627,-72.212929,,1,,soa
+A9704616,A9704616,5000548,South Burlington Montessori School,combined,n/a,private,,,,1516 Williston Road,South Burlington,VT,05403,,44.466473,-73.164017,,,,soa
+A9904339,A9904339,5000497,Hull Crest School,high,9-12,private,,,,455 North St,Burlington,VT,05401,,44.484852,-73.203079,,,,soa
+A9904345,A9904345,5000502,Mountain View Christian Academy,combined,3-7,private,,,,103 Danby Pawlet Road,Danby,VT,05739,,43.355011,-73.049637,,,,soa
+A9904357,A9904357,5000507,Rutland Academy,combined,8-12,private,,,,1 Scale Ave Ste 51,Rutland,VT,05701,,43.598022,-72.974838,,,,soa
+A9904364,A9904364,5000508,Vermont Commons School,combined,6-12,private,,,,75 Green Mountain Drive,South Burlington,VT,05403,,44.431122,-73.206795,,5,,soa
+BB081738,BB081738,5000995,Lamoille Valley Learning Together,high,"9, 12",private,,,,480 Cadys Falls Rd,Morrisville,VT,05661,,44.562248,-72.614311,,,,soa
+K9306220,K9306220,5000557,Turtle Island Children's Center,elementary,"PK, K-6",private,,,,659 Elm Street,Montpelier,VT,05602,,44.2803,-72.572502,,11,,soa
+soa-5000589,,5000589,Sugarwood School,elementary,K-2,private,,,,744 Sugarwood Hill Road,Rutland,VT,05701,,43.666599,-72.985397,,2,,soa
+soa-5001000,,5001000,K12 International Academy,combined,K-12,private,,,,120 State Street,Montpelier,VT,05620,,44.26115,-72.581306,,,,soa
+soa-5001001,,5001001,The Keystone School,combined,6-12,private,,,,120 State Street,Montpelier,VT,05620,,44.26115,-72.581306,,,,soa
+soa-5001014,,5001014,Thaddeus Stevens School,combined,"PK, K-8",private,,,,39 Luther Circle,Lyndon Center,VT,05850,,44.537991,-72.011383,,3,,soa

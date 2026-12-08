@@ -11,14 +11,20 @@
 			<template #actions>
 				<button
 					v-if="inDetail && detailMap"
-					class="btn small"
+					class="btn"
 					type="button"
+					aria-label="Close map"
 					@click="detailMap = false"
 				>
-					List
+					<i class="icon-close" aria-hidden="true"></i>
 				</button>
-				<a v-else-if="!inDetail && view === 'map' && viewHref" class="btn small" :href="viewHref">
-					List
+				<a
+					v-else-if="!inDetail && view === 'map' && viewHref"
+					class="btn"
+					:href="viewHref"
+					aria-label="Close map"
+				>
+					<i class="icon-close" aria-hidden="true"></i>
 				</a>
 			</template>
 		</MapView>
@@ -105,7 +111,8 @@ const searchHref = ref(
 const search = computed(() => router.resolve(searchHref.value));
 const closeHref = computed(() => searchHref.value);
 const detail = computed(() => store.detail);
-const header = headerMock;
+// The header stays put here: the list and map scroll under it.
+const header = { ...headerMock, autoHide: false };
 const footer = computed(() => store.footer);
 const articles = computed(() => store.articles);
 const articleTotalCount = computed(() => store.articleTotalCount);
@@ -271,17 +278,33 @@ const markers = computed(() =>
 		];
 	}),
 );
+// Point-of-interest search (a school): its pin with the listings, so the map fits both.
+const poiMarker = computed<MapMarker[]>(() => {
+	const poi = store.poi;
+	if (!poi) return [];
+	return [
+		{
+			id: 'poi',
+			position: { lat: poi.lat, lng: poi.lng },
+			title: poi.name,
+			icon: 'icon-graduation-cap',
+			theme: 'tip active',
+			zIndex: 1000,
+		},
+	];
+});
 const mapModel = computed<MapUiModel>(() => ({
 	className: 'result-map',
 	fitMarkers: true,
 	gestureHandling: 'greedy',
 	disablePoi: true,
 	boundaryEncoded: boundary.value,
-	markers: markers.value,
+	markers: [...poiMarker.value, ...markers.value],
 }));
 
 // A listing pin or a card in the map panel opens the listing, like its card link.
 function openMarkerDetail(marker: MapMarker) {
+	if (!marker.article) return; // the school pin only shows its name
 	const href = getHref(marker.article);
 	if (href && href !== route.path) {
 		void router.push(href);

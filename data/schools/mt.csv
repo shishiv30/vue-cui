@@ -1,0 +1,1009 @@
+id,nces_id,soa_id,name,level,grades,mode,type,district_id,district_name,street,city,state,zip,county_fips,lat,lng,rating,review_count,enrollment,source
+00791453,00791453,3000979,St Charles Mission School,combined,PK-8,private,,,,PO BOX 29,Pryor,MT,59066,,45.270927,-108.480499,,,,soa
+00791464,00791464,3000894,St Marys Catholic School,combined,PK-8,private,,,,511 South F Street,Livingston,MT,59047,,45.659958,-110.548988,,,,soa
+00791486,00791486,3000895,St Jude Thaddeus School,combined,PK-8,private,,,,430 7th Avenue,Havre,MT,59501,,48.549625,-109.673073,,,,soa
+00791497,00791497,3000896,St Paul Mission Grade School,elementary,K-6,private,,,,PO BOX 40,Hays,MT,59527,,48.038132,-108.766869,,,,soa
+00791544,00791544,3000897,Our Lady Of Lourdes School,combined,PK-8,private,,,,1305 5th Avenue South,Great Falls,MT,59405,,47.499908,-111.284042,,,,soa
+00791555,00791555,3000898,Holy Spirit Catholic School,combined,PK-8,private,,,,2820 Central Avenue,Great Falls,MT,59401,,47.504665,-111.257812,,1,,soa
+00791613,00791613,3000899,Billings Central Catholic High School,high,9-12,private,,,,3 Broadwater Avenue,Billings,MT,59101,,45.776981,-108.520828,,2,,soa
+00791657,00791657,3000900,Butte Central Catholic Schools,combined,"PK, K-8",private,,,,1100 Delaware Avenue,Butte,MT,59701,,46.000694,-112.531891,,,,soa
+00791679,00791679,3000901,St Joseph School,combined,PK-8,private,,,,503 Edith Street,Missoula,MT,59801,,46.860886,-114.005165,,7,,soa
+00791704,00791704,3000902,Loyola Sacred Heart High School,combined,PK-12,private,,,,320 Edith Street,Missoula,MT,59801,,46.86219,-114.002197,,1,,soa
+00791715,00791715,3000903,St Matthew's School,combined,PK-8,private,,,,602 South Main Street,Kalispell,MT,59901,,48.192539,-114.312714,,5,,soa
+00791781,00791781,3000904,Trinity Lutheran School,combined,PK-8,private,,,,2802 Belvedere Drive,Billings,MT,59102,,45.781887,-108.587387,,7,,soa
+00791792,00791792,3000905,Trinity Lutheran School,combined,PK-8,private,,,,495 5th Avenue West North,Kalispell,MT,59901,,48.203499,-114.322479,,9,,soa
+00791828,00791828,3000906,Manhattan Christian School,combined,PK-12,private,,,,8000 Churchill Road,Manhattan,MT,59741,,45.752293,-111.302551,,14,,soa
+00791839,00791839,3000907,Yellowstone Valley Christian School,combined,1-12,private,,,,400 7th Avenue,Laurel,MT,59044,,45.6726,-108.780701,,,,soa
+00792005,00792005,3000909,Pines Academy,elementary,K-6,private,,,,PO BOX 410128,Pinesdale,MT,59841,,46.327911,-114.217957,,1,,soa
+00792093,00792093,3000911,Hilldale Colony Elementary School,combined,K-8,private,,,,P.O. Box 628,Havre,MT,59501,,48.305199,-109.844101,,,,soa
+00792151,00792151,3000913,Heritage Christian School,combined,PK-12,private,,,,4310 Durston Road,Bozeman,MT,59718,,45.685158,-111.098198,,10,,soa
+00792253,00792253,3000914,Mountain View Elementary School,combined,"K, 2-8",private,,,,1010 Clements Rd,Missoula,MT,59804,,46.862244,-114.081406,,2,,soa
+00792264,00792264,3000915,Mount Ellis Academy,high,9-12,private,,,,3641 Bozeman Trail Road,Bozeman,MT,59715,,45.653816,-110.954399,,5,,soa
+00792322,00792322,3000916,Valley Adventist Christian School,combined,K-8,private,,,,1275 Helena Flats Road,Kalispell,MT,59901,,48.268291,-114.253525,,,,soa
+01602853,01602853,3000917,Sacred Heart Elementary School,combined,PK-8,private,,,,519 North Center Avenue,Miles City,MT,59301,,46.412556,-105.842003,,1,,soa
+01930909,01930909,3001035,Treasure State Academy,combined,PK-9,private,,,,100 46th Street North,Great Falls,MT,59405,,47.506184,-111.229332,,1,,soa
+01930942,01930942,3000918,Whitefish Christian Academy,combined,PK-8,private,,,,820 Ashar Avenue,Whitefish,MT,59937,,48.404667,-114.326958,,19,,soa
+02041872,02041872,3000920,Stillwater Christian School,combined,PK-12,private,,,,255 F.F.A. Drive,Kalispell,MT,59901,,48.174019,-114.281563,,4,,soa
+02041941,02041941,3000921,Glacier View Sda Christian School,combined,1-7,private,,,,36332 Mud Creek Lane,Ronan,MT,59864,,47.570393,-114.120308,,,,soa
+02042005,02042005,3000923,Northwest Indian Bible School,combined,2-12,private,,,,32485 Bible Lane,Alberton,MT,59820,,46.994659,-114.462891,,,,soa
+02042016,02042016,3000924,Valley Christian School,combined,PK-12,private,,,,2526 Sunset Lane,Missoula,MT,59804,,46.858204,-114.041031,,2,,soa
+02042038,02042038,3000925,Conrad Christian School,combined,"PK, K-8",private,,,,1079 Conrad Dupuyer Road,Conrad,MT,59425,,48.173996,-111.993568,,,,soa
+02042082,02042082,3000926,Liberty Christian School,combined,K-12,private,,,,109 5th Street Southeast,Sidney,MT,59270,,47.71106,-104.15937,,,,soa
+02042151,02042151,3000927,Billings Christian Schools,combined,PK-12,private,,,,4519 Grand Avenue,Billings,MT,59106,,45.78455,-108.629639,,6,,soa
+02189092,02189092,3000930,St Francis Primary School,elementary,"PK, K-2",private,,,,511 Custer Avenue,Billings,MT,59101,,45.77615,-108.528725,,,,soa
+02189106,02189106,3000931,St Francis Intermediate School,elementary,3-5,private,,,,1734 Yellowstone Avenue,Billings,MT,59102,,45.77869,-108.561188,,1,,soa
+02189117,02189117,3000932,St. Francis Upper School,middle,6-8,private,,,,205 N 32nd St,Billings,MT,59101,,45.780617,-108.511536,,,,soa
+02861319,02861319,3000933,Butte Central Catholic Elementary-Jr High Schools,combined,"PK, K-8",private,,,,1100 Delaware Avenue,Butte,MT,59701,,46.000721,-112.531845,,1,,soa
+300000200705,300000200705,3000002,Lakeside Elementary School,elementary,PK-4,public,regular,3000002,Somers Elem,255 Adams Street,Lakeside,MT,59922,30029,48.020315,-114.226944,8,5,279,ccd+soa
+300000200965,300000200965,3000003,Somers Middle School,middle,5-8,public,regular,3000002,Somers Elem,315 School Addition Rd,Somers,MT,59932,30029,48.08754,-114.222066,8,,254,ccd+soa
+300000300018,300000300018,3000004,Glacier Elementary School,elementary,PK-8,public,regular,3000003,Cut Bank Elem,451 Tipville Road,Cut Bank,MT,59427,30035,48.83189,-112.219155,,,8,ccd+soa
+300000300233,300000300233,3000005,Anna Jeffries Elementary,elementary,4-5,public,regular,3000003,Cut Bank Elem,105 2nd Street NW,Cut Bank,MT,59427,30035,48.640888,-112.329465,3,1,116,ccd+soa
+300000300234,300000300234,3000006,Cut Bank Middle School,middle,6-8,public,regular,3000003,Cut Bank Elem,101 3rd Avenue SE,Cut Bank,MT,59427,30035,48.632572,-112.330059,2,,159,ccd+soa
+300000300242,300000300242,3000007,Hidden Lake Elementary,elementary,PK-8,public,regular,3000003,Cut Bank Elem,100 Welch Road,Cut Bank,MT,59427,30035,48.600761,-112.603046,,,23,ccd+soa
+300000301104,300000301104,3001372,Zenith Elementary,elementary,PK-8,public,regular,3000003,Cut Bank Elem,Zenith Colony Road,Cut Bank,MT,59427,30035,48.870534,-112.342695,,,10,ccd+soa
+300000301106,300000301106,3001358,H C Davis Elementary,elementary,PK-3,public,regular,3000003,Cut Bank Elem,15 2nd Avenue SE,Cut Bank,MT,59427,30035,48.634094,-112.330616,5,,211,ccd+soa
+300000301107,300000301107,3001384,Horizon Elementary,elementary,PK-8,public,regular,3000003,Cut Bank Elem,100 Horizon Road,Cut Bank,MT,59427,30035,48.717471,-112.2236,,,14,ccd+soa
+300000400899,300000400899,3000008,Mountain View Elementary,elementary,PK-8,public,regular,3000004,Mountain View Elem,Pardue Road-Seville,Cut Bank,MT,59427,30035,48.702875,-112.591387,,,9,ccd+soa
+300000500337,300000500337,3001011,Kessler Elementary School,elementary,PK-5,public,regular,3000005,Helena Elem,2420 Choteau Street,Helena,MT,59601,30049,46.606733,-112.07373,6,5,248,ccd+soa
+300000500415,300000500415,3000009,Broadwater School,elementary,PK-5,public,regular,3000005,Helena Elem,900 Hollins,Helena,MT,59601,30049,46.603039,-112.046063,3,5,247,ccd+soa
+300000500416,300000500416,3000010,Bryant School,elementary,PK-5,public,regular,3000005,Helena Elem,1529 Boulder,Helena,MT,59601,30049,46.596909,-112.01353,2,6,336,ccd+soa
+300000500418,300000500418,3000011,Central School,elementary,PK-5,public,regular,3000005,Helena Elem,1325 Poplar,Helena,MT,59601,30049,46.604319,-112.017812,5,,284,ccd+soa
+300000500419,300000500419,3000012,Four Georgians School,elementary,PK-5,public,regular,3000005,Helena Elem,555 Custer Avenue,Helena,MT,59601,30049,46.615828,-112.034744,5,3,459,ccd+soa
+300000500420,300000500420,3000013,Hawthorne School,elementary,PK-5,public,regular,3000005,Helena Elem,430 Madison Avenue,Helena,MT,59601,30049,46.591333,-112.04502,8,1,210,ccd+soa
+300000500421,300000500421,3000014,Jefferson School,elementary,PK-5,public,regular,3000005,Helena Elem,1023 Broadway,Helena,MT,59601,30049,46.583979,-112.022649,8,6,247,ccd+soa
+300000500424,300000500424,3000015,Rossiter School,elementary,PK-5,public,regular,3000005,Helena Elem,1497 Sierra Road East,Helena,MT,59602,30049,46.659999,-112.014103,5,2,370,ccd+soa
+300000500425,300000500425,3000016,Smith School,elementary,PK-5,public,regular,3000005,Helena Elem,2320 5th Avenue,Helena,MT,59601,30049,46.586803,-111.998472,5,1,292,ccd+soa
+300000500505,300000500505,3000017,Jim Darcy School,elementary,PK-5,public,regular,3000005,Helena Elem,990 Lincoln Road West,Helena,MT,59602,30049,46.70491,-112.02522,5,5,486,ccd+soa
+300000500506,300000500506,3000018,Warren School,elementary,PK-5,public,regular,3000005,Helena Elem,2690 Old York Road,Helena,MT,59602,30049,46.634995,-111.953126,6,1,307,ccd+soa
+300000500885,300000500885,3000019,Helena Middle School,middle,6-8,public,regular,3000005,Helena Elem,1025 North Rodney,Helena,MT,59601,30049,46.59528,-112.025745,5,3,671,ccd+soa
+300000500886,300000500886,3000020,C R Anderson Middle Schl,middle,6-8,public,regular,3000005,Helena Elem,1200 Knight St,Helena,MT,59601,30049,46.599631,-112.054207,6,6,1016,ccd+soa
+300000600120,300000600120,3000021,Broadus School,elementary,PK-6,public,regular,3000006,Broadus Elem,518 N Trautman,Broadus,MT,59317,30075,45.4489,-105.404303,4,,115,ccd+soa
+300000601035,300000601035,3000022,Broadus 7-8,middle,7-8,public,regular,3000006,Broadus Elem,500 N Trautman,Broadus,MT,59317,30075,45.447138,-105.40453,,,35,ccd+soa
+300000700707,300000700707,,South Stacey School,elementary,PK-8,public,regular,3000007,South Stacey Elem,124 Stacey Road,Volborg,MT,59351,30075,45.698804,-105.888898,,,4,ccd
+300000800023,300000800023,,Ashland School,elementary,PK-6,public,regular,3000008,Ashland Elem,8 Old Mission Road,Ashland,MT,59003,30087,45.594903,-106.271119,,,62,ccd
+300000801051,300000801051,,Ashland 7-8,middle,7-8,public,regular,3000008,Ashland Elem,8 Old Mission Road,Ashland,MT,59003,30087,45.594903,-106.271119,,,14,ccd
+300009000599,300009000599,3000028,Noxon School,elementary,PK-6,public,regular,3000090,Noxon Elem,300 Noxon Avenue,Noxon,MT,59853,30089,47.993318,-115.776576,4,1,78,ccd+soa
+300009001053,300009001053,3000029,Noxon 7-8,middle,7-8,public,regular,3000090,Noxon Elem,300 Noxon Avenue,Noxon,MT,59853,30089,47.993318,-115.776576,,,20,ccd+soa
+300009100138,300009100138,3000030,Pine Hills Youth Corr Facil El,middle,6-8,public,alternative,3000091,Dept of Corrections-Youth,4 N Haynes Ave,Miles City,MT,59301,30017,46.409049,-105.820629,,,1,ccd+soa
+300009100861,300009100861,3000031,Pine Hills Youth Corr Facil HS,high,9-12,public,alternative,3000091,Dept of Corrections-Youth,4 N Haynes Ave,Miles City,MT,59301,30017,46.409049,-105.820629,,,29,ccd+soa
+300009300081,300009300081,3000782,Hillside Colony School,combined,"PK, K-8",public,,3000093,Liberty Elementary School District,1880 Loop Road,Sunburst,MT,59482,,48.978355,-112.069969,,,,soa
+300009300089,300009300089,3000783,Rimrock Colony School,combined,"PK, K-8",public,,3000093,Liberty Elementary School District,1214 Rim Road,Sunburst,MT,59482,,48.895733,-112.09671,,,,soa
+300009300920,300009300920,,Liberty Elementary School,elementary,PK-8,public,regular,3000093,Liberty Elem,No Address,Galata,MT,59444,30051,48.700082,-111.199843,,,16,ccd
+300009400919,300009400919,3000033,West Glacier School,elementary,PK-6,public,regular,3000094,West Glacier Elem,160 Old Bridge Road,West Glacier,MT,59936,30029,48.497165,-113.979031,,,73,ccd+soa
+300009500137,300009500137,3000034,Lame Deer High School,high,9-12,public,regular,3000095,Lame Deer H S,3 Mi South of Lame Deer,Lame Deer,MT,59043,30087,45.590116,-106.656212,1,3,196,ccd+soa
+300009600441,300009600441,3000730,North Star 7-8,middle,7-8,public,regular,3000096,North Star Elem,105 3rd Ave NE,Rudyard,MT,59540,30041,48.562567,-110.552255,5,,29,ccd+soa
+300009600485,300009600485,3000515,North Star School,elementary,PK-8,public,regular,3000096,North Star Elem,205 3rd St East,Gildford,MT,59525,30041,48.572104,-110.301379,8,,113,ccd+soa
+300009700679,300009700679,3000732,North Star High School,high,9-12,public,regular,3000097,North Star HS,105 3rd Ave NE,Rudyard,MT,59540,30041,48.562567,-110.552255,7,,57,ccd+soa
+300009800178,300009800178,3000214,Chester-Joplin-Inverness Schl,elementary,PK-6,public,regular,3000098,Chester-Joplin-Inverness El,101 School Street,Chester,MT,59522,30051,48.508806,-110.96487,6,,134,ccd+soa
+300009800329,300009800329,3001013,Sage Creek Elementary,elementary,PK-8,public,regular,3000098,Chester-Joplin-Inverness El,494 South 1346 East,Chester,MT,59522,30051,48.929442,-110.972385,,,6,ccd+soa
+300009800998,300009800998,3000215,Chester-Joplin-Inverness 7-8,middle,7-8,public,regular,3000098,Chester-Joplin-Inverness El,101 School Street,Chester,MT,59522,30051,48.508806,-110.96487,9,,37,ccd+soa
+300009801113,300009801113,3001388,Cool Spring Colony School,combined,"PK, K-8",public,,3000098,Chester-Joplin-Inverness El School District,140 North,Rudyard,MT,59540,,48.771751,-110.582245,,,,soa
+300009900414,300009900414,3000455,Heart Butte Elementary,elementary,PK-6,public,regular,3000099,Heart Butte K-12 Schools,1 School Road,Heart Butte,MT,59448,30073,48.274771,-112.83446,,1,96,ccd+soa
+300009900924,300009900924,3000035,Heart Butte High School,high,9-12,public,regular,3000099,Heart Butte K-12 Schools,1 School Rd,Heart Butte,MT,59448,30073,48.274771,-112.83446,2,1,73,ccd+soa
+300009901031,300009901031,3000456,Heart Butte 6-8,middle,6-8,public,regular,3000099,Heart Butte K-12 Schools,1 School Rd,Heart Butte,MT,59448,30073,48.274771,-112.83446,,,28,ccd+soa
+300010000114,300010000114,3000036,MT Sch For Deaf & Blnd HS,high,9-12,public,special,3000100,Mont Sch for Deaf Blind,3911 Central Ave,Great Falls,MT,59405,30013,47.505504,-111.239535,,,13,ccd+soa
+300010001084,300010001084,3000037,MT Sch For Deaf & Blnd El,elementary,PK-8,public,special,3000100,Mont Sch for Deaf Blind,3911 Central Ave,Great Falls,MT,59405,30013,47.505504,-111.239535,,,19,ccd+soa
+300010100179,300010100179,3000216,Chester-Joplin-Inverness HS,high,9-12,public,regular,3000101,Chester-Joplin-Inverness HS,101 School Street,Chester,MT,59522,30051,48.508806,-110.96487,7,2,62,ccd+soa
+300010200265,300010200265,3000303,Dutton/Brady Elementary,elementary,PK-8,public,regular,3000102,Dutton/Brady K-12 Schools,101 2nd St NE,Dutton,MT,59433,30099,47.851317,-111.713839,,,47,ccd+soa
+300010200266,300010200266,3000304,Dutton/Brady High School,high,9-12,public,regular,3000102,Dutton/Brady K-12 Schools,101 2nd St NE,Dutton,MT,59433,30099,47.851317,-111.713839,3,,32,ccd+soa
+300010201034,300010201034,3000160,Dutton/Brady Middle School,middle,7-8,public,regular,3000102,Dutton/Brady K-12 Schools,101 2nd ST NE,Dutton,MT,59433,30099,47.851317,-111.713839,,,13,ccd+soa
+300010201094,300010201094,3001229,Midway Colony,elementary,PK-8,public,regular,3000102,Dutton/Brady K-12 Schools,605 Healy Spring Rd.,Conrad,MT,59425,30073,48.068075,-111.996474,,,18,ccd+soa
+300010201116,300010201116,3001399,Pondera Colony School,elementary,PK-8,public,regular,3000102,Dutton/Brady K-12 Schools,300 Pondera Colony Rd,Valier,MT,59486,30073,48.237977,-112.418775,,,,ccd+soa
+300065201091,300065201091,3001223,Mount Developmental Center,combined,7-12,public,,3000652,Mt Developmental Center,310 4th Ave,Boulder,MT,59632,,46.234737,-112.122749,,,,soa
+300065400135,300065400135,3000639,Ophir 7-8,middle,6-8,public,regular,3000654,Big Sky School K-12,45465 Gallatin Rd-30 miles S. G.Gateway,Gallatin Gateway,MT,59730,30031,45.229036,-111.251902,6,1,88,ccd+soa
+300065400604,300065400604,3000640,Ophir Elementary School,elementary,PK-5,public,regular,3000654,Big Sky School K-12,45465 Gallatin Rd-30 miles S. G.Gateway,Gallatin Gateway,MT,59730,30031,45.231193,-111.252556,6,4,195,ccd+soa
+300065401099,300065401099,3001236,Lone Peak High School,high,9-12,public,regular,3000654,Big Sky School K-12,45465 Gallatin Rd-30 miles S. G.Gateway,Gallatin Gateway,MT,59730,30031,45.229036,-111.251902,10,1,113,ccd+soa
+300065500268,300065500268,3000307,Radley Elementary School,elementary,3-5,public,regular,3000655,East Helena K-12,226 E Clinton,East Helena,MT,59635,30049,46.592848,-111.917072,5,12,421,ccd+soa
+300065500908,300065500908,3000308,Eastgate School,elementary,PK-K,public,regular,3000655,East Helena K-12,4010 Gradestake,East Helena,MT,59635,30049,46.595967,-111.892716,,1,149,ccd+soa
+300065500995,300065500995,3000309,East Valley Middle School,middle,6-8,public,regular,3000655,East Helena K-12,401 E Kalispell,East Helena,MT,59635,30049,46.593563,-111.906569,5,5,478,ccd+soa
+300065501122,300065501122,3001407,Prickly Pear Elem,elementary,1-2,public,regular,3000655,East Helena K-12,2520 Valley Drive,East Helena,MT,59635,30049,46.595856,-111.915986,,,285,ccd+soa
+300065501126,300065501126,3001440,East Helena High School,high,9-12,public,regular,3000655,East Helena K-12,2760 Valley Drive,East Helena,MT,59635,30049,46.603668,-111.916008,,,582,ccd+soa
+300065600529,300065600529,3000560,Lockwood Intermediate,elementary,3-5,public,regular,3000656,Lockwood K-12,1932 US Highway 87 E.,Lockwood,MT,59101,30111,45.797095,-108.435872,3,3,339,ccd+soa
+300065600530,300065600530,3000561,Lockwood Primary,elementary,PK-2,public,regular,3000656,Lockwood K-12,1932 US Highway 87 E.,Lockwood,MT,59101,30111,45.797095,-108.435872,,,387,ccd+soa
+300065600912,300065600912,3000562,Lockwood Middle School,middle,6-8,public,regular,3000656,Lockwood K-12,1932 US Highway 87,Lockwood,MT,59101,30111,45.797095,-108.435872,2,3,401,ccd+soa
+300065601125,300065601125,3001442,Lockwood High School,high,9-12,public,regular,3000656,Lockwood K-12,1932 US Hwy 87 E,Lockwood,MT,59101,30111,45.797095,-108.435872,,,556,ccd+soa
+300093201024,300093201024,3000038,Shields Valley Elementary,elementary,PK-6,public,regular,3000932,Shields Valley Elem,308 S. Hannaford,Wilsall,MT,59086,30067,45.990573,-110.662924,7,1,111,ccd+soa
+300093201025,300093201025,3000039,Shields Valley 7-8,middle,7-8,public,regular,3000932,Shields Valley Elem,405 1st Street East,Clyde Park,MT,59018,30067,45.887466,-110.597836,,,30,ccd+soa
+300093301026,300093301026,3000040,Shields Valley High Schl,high,9-12,public,regular,3000933,Shields Valley H S,405 1st St East,Clyde Park,MT,59018,30067,45.887466,-110.597836,4,,59,ccd+soa
+300171000001,300171000001,3000041,Absarokee School,elementary,PK-5,public,regular,3001710,Absarokee Elem,327 S. Woodard Ave,Absarokee,MT,59001,30095,45.513868,-109.447207,4,1,80,ccd+soa
+300171001063,300171001063,3000042,Absarokee 6-8,middle,6-8,public,regular,3001710,Absarokee Elem,327 S Woodard Ave,Absarokee,MT,59001,30095,45.513868,-109.447207,3,3,45,ccd+soa
+300174000002,300174000002,3000043,Absarokee High School,high,9-12,public,regular,3001740,Absarokee H S,327 S Woodard Ave,Absarokee,MT,59001,30095,45.513868,-109.447207,6,5,79,ccd+soa
+300186000003,300186000003,3000044,Alberton Elementary,elementary,PK-5,public,regular,3001860,Alberton K-12 Schools,306 Railroad Ave,Alberton,MT,59820,30061,47.004462,-114.480836,,1,70,ccd+soa
+300186000004,300186000004,3000045,Alberton High School,high,9-12,public,regular,3001860,Alberton K-12 Schools,306 Railroad Ave,Alberton,MT,59820,30061,47.004462,-114.480836,5,4,36,ccd+soa
+300186001007,300186001007,3000046,Alberton Middle School,middle,6-8,public,regular,3001860,Alberton K-12 Schools,306 Railroad Ave,Alberton,MT,59820,30061,47.004462,-114.480836,,,36,ccd+soa
+300195000006,300195000006,3000048,Alzada School,elementary,PK-8,public,regular,3001950,Alzada Elem,236 Spring Street,Alzada,MT,59311,30011,45.020852,-104.412955,,,11,ccd+soa
+300198000007,300198000007,3000049,Amsterdam School,elementary,PK-6,public,regular,3001980,Amsterdam Elem,6360 Camp Creek Road,Manhattan,MT,59741,30031,45.754496,-111.321445,,1,166,ccd+soa
+300201000010,300201000010,3000050,Fred Moodry Intermediate,elementary,3-6,public,regular,3002010,Anaconda Elem,219 East 3rd,Anaconda,MT,59711,30023,46.127708,-112.951036,2,1,274,ccd+soa
+300201000011,300201000011,3000051,Lincoln Primary,elementary,PK-2,public,regular,3002010,Anaconda Elem,506 Chestnut Street,Anaconda,MT,59711,30023,46.124809,-112.948862,,,286,ccd+soa
+300201000014,300201000014,3000053,Anaconda Jr High School,middle,7-8,public,regular,3002010,Anaconda Elem,515 Main Street,Anaconda,MT,59711,30023,46.125812,-112.953788,2,,168,ccd+soa
+300203000015,300203000015,3000055,Anaconda Sr High School,high,9-12,public,regular,3002030,Anaconda H S,515 Main Street,Anaconda,MT,59711,30023,46.125824,-112.953891,3,3,298,ccd+soa
+300207000016,300207000016,3000056,Anderson School,elementary,PK-6,public,regular,3002070,Anderson Elem,10040 Cottonwood Road,Bozeman,MT,59718,30031,45.599692,-111.103035,7,3,168,ccd+soa
+300207000976,300207000976,3000057,Anderson 7-8,middle,7-8,public,regular,3002070,Anderson Elem,10040 Cottonwood Road,Bozeman,MT,59718,30031,45.599692,-111.103035,,2,50,ccd+soa
+300222000019,300222000019,3000058,Arlee Elementary,elementary,PK-6,public,regular,3002220,Arlee Elem,72220 Fyant Street,Arlee,MT,59821,30047,47.163638,-114.081806,3,,193,ccd+soa
+300222000900,300222000900,3000059,Arlee 7-8,middle,7-8,public,regular,3002220,Arlee Elem,72220 Fyant Street,Arlee,MT,59821,30047,47.164441,-114.082497,1,,54,ccd+soa
+300225000020,300225000020,3000060,Arlee High School,high,9-12,public,regular,3002250,Arlee H S,72220 Fyant Street,Arlee,MT,59821,30047,47.164518,-114.082458,1,1,140,ccd+soa
+300230000022,300230000022,3000061,Arrowhead School,elementary,PK-6,public,regular,3002300,Arrowhead Elem,1489 East River Rd,Pray,MT,59065,30067,45.395016,-110.672182,,1,72,ccd+soa
+300230000199,300230000199,3000062,Arrowhead 7-8,middle,7-8,public,regular,3002300,Arrowhead Elem,1489 East River Rd,Pray,MT,59065,30067,45.395016,-110.672182,,,7,ccd+soa
+300243000024,300243000024,3000063,Augusta Elementary School,elementary,PK-8,public,regular,3002430,Augusta Elem,410  Broadway,Augusta,MT,59410,30049,47.491344,-112.398058,,,80,ccd+soa
+300243000997,300243000997,3000064,Augusta 7-8,middle,7-8,public,regular,3002430,Augusta Elem,410  Broadway,Augusta,MT,59410,30049,47.491344,-112.398058,,,12,ccd+soa
+300245000025,300245000025,3000065,Augusta High School,high,9-12,public,regular,3002450,Augusta H S,410  Broadway,Augusta,MT,59410,30049,47.491344,-112.398058,10,1,29,ccd+soa
+300249000026,300249000026,3000066,Auchard Creek School,elementary,PK-8,public,regular,3002490,Auchard Creek Elem,9605 Hwy 287,Wolf Creek,MT,59648,30049,47.329889,-112.210832,,,16,ccd+soa
+300255000027,300255000027,3000067,Avon School,elementary,PK-8,public,regular,3002550,Avon Elem,603 Main Street E.,Avon,MT,59713,30077,46.598286,-112.590781,,1,27,ccd+soa
+300257000028,300257000028,3000068,Ayers School,elementary,PK-8,public,regular,3002570,Ayers Elem,106007 Highway 87 W,Grass Range,MT,59032,30027,47.049975,-108.949474,,1,10,ccd+soa
+300264000029,300264000029,3000069,Bainville School,elementary,PK-6,public,regular,3002640,Bainville K-12 Schools,409 Tubman,Bainville,MT,59212,30085,48.139484,-104.225959,,3,98,ccd+soa
+300264000030,300264000030,3000070,Bainville High School,high,9-12,public,regular,3002640,Bainville K-12 Schools,409 Tubman,Bainville,MT,59212,30085,48.139484,-104.225959,7,1,50,ccd+soa
+300264001047,300264001047,3000071,Bainville 7-8,middle,7-8,public,regular,3002640,Bainville K-12 Schools,409 Tubman,Bainville,MT,59212,30085,48.139484,-104.225959,,1,24,ccd+soa
+300273000031,300273000031,3000072,Baker 7-8,middle,7-8,public,regular,3002730,Baker K-12 Schools,1015 South 3rd West,Baker,MT,59313,30025,46.356578,-104.280811,2,,70,ccd+soa
+300273000032,300273000032,3000073,Lincoln School,elementary,PK-2,public,regular,3002730,Baker K-12 Schools,10 W Center Avenue,Baker,MT,59313,30025,46.357617,-104.275928,,,106,ccd+soa
+300273000033,300273000033,3000074,Longfellow School,elementary,3-6,public,regular,3002730,Baker K-12 Schools,115 West Lincoln,Baker,MT,59313,30025,46.360456,-104.277847,5,,152,ccd+soa
+300273000035,300273000035,3000076,Baker High School,high,9-12,public,regular,3002730,Baker K-12 Schools,1015 South 3rd West,Baker,MT,59313,30025,46.356578,-104.280811,6,1,122,ccd+soa
+300282000036,300282000036,3000077,Basin School,elementary,PK-6,public,regular,3002820,Basin Elem,30 North Quartz,Basin,MT,59631,30043,46.272891,-112.264558,,1,19,ccd+soa
+300285000037,300285000037,3000078,Smith Valley Primary Schl,elementary,PK-6,public,regular,3002850,Smith Valley Elem,2901 Hwy 2 West,Kalispell,MT,59901,30029,48.174129,-114.423792,4,5,155,ccd+soa
+300285000101,300285000101,3000079,Smith Valley 7-8,middle,7-8,public,regular,3002850,Smith Valley Elem,2901 Highway 2 West,Kalispell,MT,59901,30029,48.174129,-114.423792,6,,45,ccd+soa
+300300000039,300300000039,3000080,Bear Paw School,elementary,PK-8,public,regular,3003000,Bear Paw Elem,29815 Clear Creek Rd,Chinook,MT,59523,30005,48.25,-109.5212,,,11,ccd+soa
+300309000041,300309000041,3000082,Beaverhead Co High School,high,9-12,public,regular,3003090,Beaverhead County H S,104 North Pacific Street,Dillon,MT,59725,30001,45.21686,-112.63313,6,7,336,ccd+soa
+300327000042,300327000042,3000083,Belfry School,elementary,PK-6,public,regular,3003270,Belfry K-12 Schools,200 Wisconsin,Belfry,MT,59008,30009,45.142984,-109.005327,,1,30,ccd+soa
+300327000043,300327000043,3000084,Belfry High School,high,9-12,public,regular,3003270,Belfry K-12 Schools,200 Wisconsin,Belfry,MT,59008,30009,45.142984,-109.005327,10,4,14,ccd+soa
+300327000939,300327000939,3000085,Belfry 7-8,middle,7-8,public,regular,3003270,Belfry K-12 Schools,200 Wisconsin,Belfry,MT,59008,30009,45.142984,-109.005327,,1,13,ccd+soa
+300329000044,300329000044,3000086,Belgrade Middle School,middle,5-8,public,regular,3003290,Belgrade Elem,410 Triple Crown Road,Belgrade,MT,59714,30031,45.784417,-111.181735,4,11,980,ccd+soa
+300329000342,300329000342,3001018,Ridge View Elementary,elementary,PK-4,public,regular,3003290,Belgrade Elem,117 Green Belt Drive,Belgrade,MT,59714,30031,45.774267,-111.215487,9,11,454,ccd+soa
+300329001111,300329001111,3001382,Saddle Peak Elementary,elementary,PK-4,public,regular,3003290,Belgrade Elem,400 N. Jackrabbit Lane,Belgrade,MT,59714,30031,45.786574,-111.184074,7,,438,ccd+soa
+300329001131,300329001131,3001446,Story Creek Elem,elementary,PK-4,public,regular,3003290,Belgrade Elem,807 Bolinger Road,Belgrade,MT,59714,30031,45.801523,-111.202484,,,431,ccd+soa
+300333000046,300333000046,3000088,Belgrade High School,high,9-12,public,regular,3003330,Belgrade H S,303 North Hoffman,Belgrade,MT,59714,30031,45.782661,-111.178593,5,2,994,ccd+soa
+300342000047,300342000047,3000089,Belt School,elementary,PK-6,public,regular,3003420,Belt Elem,1 Church Street,Belt,MT,59412,30013,47.38942,-110.927979,9,,195,ccd+soa
+300342000925,300342000925,3000090,Pleasant Valley School,elementary,PK-8,public,regular,3003420,Belt Elem,1 Church Street,Belt,MT,59412,30013,47.38942,-110.927979,,,25,ccd+soa
+300342000943,300342000943,3000091,Belt 7-8,middle,7-8,public,regular,3003420,Belt Elem,1 Church Street,Belt,MT,59412,30013,47.38942,-110.927979,10,,49,ccd+soa
+300345000048,300345000048,3000092,Belt High School,high,9-12,public,regular,3003450,Belt H S,1 Church Street,Belt,MT,59412,30013,47.38942,-110.927979,10,1,98,ccd+soa
+300348000084,300348000084,3000093,Benton Lake School,elementary,PK-8,public,regular,3003480,Benton Lake Elem,17557 Bootlegger Trail,Floweree,MT,59440,30015,47.755108,-111.32442,,,8,ccd+soa
+300360000051,300360000051,3000095,Biddle School,elementary,PK-8,public,regular,3003600,Biddle Elem,Hwy 59 N in Biddle,Biddle,MT,59314,30075,45.101791,-105.33884,,,10,ccd+soa
+300366000053,300366000053,,Spring Creek School,elementary,PK-8,public,regular,3003660,Spring Creek Elem,Lakeshore Drive,Decker,MT,59025,30003,45.107515,-106.808869,,,5,ccd
+300375000054,300375000054,3000097,Big Sandy High School,high,9-12,public,regular,3003750,Big Sandy K-12,398 First Ave,Big Sandy,MT,59520,30015,48.179367,-110.116549,8,1,54,ccd+soa
+300375000055,300375000055,3000098,F E Miley School,elementary,PK-6,public,regular,3003750,Big Sandy K-12,342 Vernon Ave,Big Sandy,MT,59520,30015,48.173426,-110.112587,7,2,111,ccd+soa
+300375000868,300375000868,3000099,Big Sandy 7-8,middle,7-8,public,regular,3003750,Big Sandy K-12,398 First Ave,Big Sandy,MT,59520,30015,48.179367,-110.116549,6,,27,ccd+soa
+300380000056,300380000056,3000100,Big Timber School,elementary,PK-6,public,regular,3003800,Big Timber Elem,5th and Anderson,Big Timber,MT,59011,30097,45.832463,-109.949867,3,,235,ccd+soa
+300380001064,300380001064,3000101,Big Timber 7-8,middle,7-8,public,regular,3003800,Big Timber Elem,5th and Anderson,Big Timber,MT,59011,30097,45.832463,-109.949867,8,,70,ccd+soa
+300382000057,300382000057,3000102,Bigfork Elementary,elementary,PK-6,public,regular,3003820,Bigfork Elem,600 Commerce St,Bigfork,MT,59911,30029,48.064599,-114.078263,6,8,445,ccd+soa
+300382000966,300382000966,3000103,Bigfork 7-8,middle,7-8,public,regular,3003820,Bigfork Elem,600 Commerce St,Bigfork,MT,59911,30029,48.064599,-114.078263,5,4,153,ccd+soa
+300384000058,300384000058,3000104,Bigfork High School,high,9-12,public,regular,3003840,Bigfork H S,600 Commerce St,Bigfork,MT,59911,30029,48.064599,-114.078263,6,3,352,ccd+soa
+300387000059,300387000059,3000105,Arrowhead School,elementary,PK-5,public,regular,3003870,Billings Elem,2510 38th Street West,Billings,MT,59102,30111,45.795231,-108.612412,7,7,428,ccd+soa
+300387000061,300387000061,3000107,Bench School,elementary,PK-5,public,regular,3003870,Billings Elem,505 Milton Road,Billings,MT,59105,30111,45.815412,-108.473705,4,,314,ccd+soa
+300387000062,300387000062,3000108,Bitterroot School,elementary,PK-5,public,regular,3003870,Billings Elem,1801 Bench Blvd,Billings,MT,59105,30111,45.831426,-108.465273,5,3,289,ccd+soa
+300387000063,300387000063,3000109,Boulder School,elementary,PK-5,public,regular,3003870,Billings Elem,2202 32nd Street West,Billings,MT,59102,30111,45.792002,-108.596619,5,4,508,ccd+soa
+300387000064,300387000064,3000110,Broadwater School,elementary,PK-5,public,regular,3003870,Billings Elem,415 Broadwater,Billings,MT,59102,30111,45.777532,-108.52654,2,3,301,ccd+soa
+300387000065,300387000065,3000111,Burlington School,elementary,PK-5,public,regular,3003870,Billings Elem,2135 Lewis Avenue,Billings,MT,59102,30111,45.781349,-108.571417,5,3,274,ccd+soa
+300387000067,300387000067,3000112,Central Heights School,elementary,PK-5,public,regular,3003870,Billings Elem,120 Lexington,Billings,MT,59102,30111,45.767208,-108.573622,8,2,283,ccd+soa
+300387000071,300387000071,3000114,Highland School,elementary,PK-5,public,regular,3003870,Billings Elem,729 Parkhill,Billings,MT,59102,30111,45.790175,-108.534844,5,3,271,ccd+soa
+300387000072,300387000072,3000115,McKinley School,elementary,PK-5,public,regular,3003870,Billings Elem,820 North 31st Street,Billings,MT,59101,30111,45.786545,-108.516491,4,3,299,ccd+soa
+300387000073,300387000073,3000116,Meadowlark School,elementary,PK-5,public,regular,3003870,Billings Elem,221 29th Street West,Billings,MT,59102,30111,45.77283,-108.587585,7,3,707,ccd+soa
+300387000074,300387000074,3000117,Miles Avenue School,elementary,PK-5,public,regular,3003870,Billings Elem,1601 Miles Avenue,Billings,MT,59102,30111,45.774554,-108.557016,3,3,269,ccd+soa
+300387000075,300387000075,3000118,Newman School,elementary,PK-5,public,regular,3003870,Billings Elem,605 South Billings Blvd,Billings,MT,59101,30111,45.758707,-108.535074,3,3,227,ccd+soa
+300387000077,300387000077,3000119,Orchard School,elementary,PK-5,public,regular,3003870,Billings Elem,120 Jackson Street,Billings,MT,59101,30111,45.76787,-108.516023,3,2,290,ccd+soa
+300387000078,300387000078,3000120,Poly Drive School,elementary,PK-5,public,regular,3003870,Billings Elem,2410 Poly Drive,Billings,MT,59102,30111,45.794412,-108.576721,5,5,298,ccd+soa
+300387000079,300387000079,3000121,Ponderosa School,elementary,PK-5,public,regular,3003870,Billings Elem,4188 King Avenue East,Billings,MT,59101,30111,45.754358,-108.519398,3,2,297,ccd+soa
+300387000082,300387000082,3000123,Rose Park School,elementary,PK-5,public,regular,3003870,Billings Elem,1812 19th Street West,Billings,MT,59102,30111,45.78845,-108.565022,4,3,263,ccd+soa
+300387000083,300387000083,3000124,Sandstone School,elementary,PK-5,public,regular,3003870,Billings Elem,1440 Nutter Blvd,Billings,MT,59105,30111,45.824446,-108.497098,4,4,390,ccd+soa
+300387000085,300387000085,3000125,Washington School,elementary,PK-5,public,regular,3003870,Billings Elem,1044 Cook Avenue,Billings,MT,59102,30111,45.77167,-108.542746,4,1,208,ccd+soa
+300387000808,300387000808,3000126,Alkali Creek School,elementary,PK-5,public,regular,3003870,Billings Elem,681 Alkali Creek Road,Billings,MT,59105,30111,45.811405,-108.505718,6,6,321,ccd+soa
+300387000869,300387000869,3000127,Castle Rock Middle School,middle,6-8,public,regular,3003870,Billings Elem,1441 Governors Blvd,Billings,MT,59105,30111,45.824731,-108.505177,3,2,742,ccd+soa
+300387000870,300387000870,3000128,Lewis & Clark Middle School,middle,6-8,public,regular,3003870,Billings Elem,1315 Lewis Avenue,Billings,MT,59101,30111,45.781475,-108.549942,2,2,727,ccd+soa
+300387000901,300387000901,3000129,Big Sky Elementary,elementary,PK-5,public,regular,3003870,Billings Elem,3231 Granger Avenue East,Billings,MT,59102,30111,45.759301,-108.598714,5,6,341,ccd+soa
+300387000902,300387000902,3000130,Eagle Cliffs Elementary,elementary,PK-5,public,regular,3003870,Billings Elem,1201 Kootenai,Billings,MT,59105,30111,45.821053,-108.518786,5,4,423,ccd+soa
+300387000903,300387000903,3000131,Riverside Middle School,middle,6-8,public,regular,3003870,Billings Elem,3700 Madison Avenue,Billings,MT,59101,30111,45.764991,-108.511097,3,1,460,ccd+soa
+300387000904,300387000904,3000132,Will James Middle School,middle,6-8,public,regular,3003870,Billings Elem,1200 30th Street West,Billings,MT,59102,30111,45.78146,-108.593443,4,5,601,ccd+soa
+300387001092,300387001092,3001221,Beartooth School,elementary,PK-5,public,regular,3003870,Billings Elem,1345 Elaine Street,Billings,MT,59105,30111,45.831836,-108.451947,4,2,352,ccd+soa
+300387001115,300387001115,3001391,Medicine Crow Middle School,middle,6-8,public,regular,3003870,Billings Elem,900 Barrett Road,Billings,MT,59105,30111,45.833946,-108.463732,5,2,468,ccd+soa
+300387001118,300387001118,3001405,Ben Steele Middle School,middle,6-8,public,regular,3003870,Billings Elem,5640 Grand Avenue,Billings,MT,59106,30111,45.78334,-108.661431,3,,738,ccd+soa
+300390000090,300390000090,3000133,Billings Sr High School,high,9-12,public,regular,3003900,Billings H S,425 Grand Avenue,Billings,MT,59101,30111,45.784773,-108.525942,2,5,1675,ccd+soa
+300390000091,300390000091,3000134,Billings West High School,high,9-12,public,regular,3003900,Billings H S,2201 St Johns Avenue,Billings,MT,59102,30111,45.772173,-108.571012,3,8,2210,ccd+soa
+300390000871,300390000871,3000135,Skyview High School,high,9-12,public,regular,3003900,Billings H S,1775 High Sierra Blvd,Billings,MT,59105,30111,45.831996,-108.515363,2,1,1596,ccd+soa
+300399000093,300399000093,3000136,Birney School,elementary,PK-8,public,regular,3003990,Birney Elem,205 Commercial Street,Birney,MT,59012,30087,45.321967,-106.514391,,,8,ccd+soa
+300405000094,300405000094,3000137,Cleveland School,elementary,PK-8,public,regular,3004050,Cleveland Elem,Highway 240 (25 mile south of Chinook),Chinook,MT,59523,30005,48.269892,-109.151772,,,7,ccd+soa
+300420000098,300420000098,3000139,Bloomfield School,elementary,PK-8,public,regular,3004200,Bloomfield Elem,2285 Fas 470,Bloomfield,MT,59315,30021,47.413382,-104.920015,,1,7,ccd+soa
+300423000099,300423000099,3000140,Blue Creek School,elementary,PK-6,public,regular,3004230,Blue Creek Elem,3652 Blue Creek Road,Billings,MT,59101,30111,45.701384,-108.506549,5,4,177,ccd+soa
+300426000100,300426000100,,Bonner School,elementary,PK-5,public,regular,3004260,Bonner Elem,9045 Hwy 200 E,Bonner,MT,59823,30063,46.869339,-113.872267,,,229,ccd
+300426001012,300426001012,,Bonner 6-8,middle,6-8,public,regular,3004260,Bonner Elem,9045 Hwy 200 E,Bonner,MT,59823,30063,46.869339,-113.872267,,,109,ccd
+300438000102,300438000102,3000143,Boulder Elementary School,elementary,PK-6,public,regular,3004380,Boulder Elem,205 So Washington,Boulder,MT,59632,30043,46.235438,-112.122182,8,2,166,ccd+soa
+300438000989,300438000989,3000144,Boulder 7-8,middle,7-8,public,regular,3004380,Boulder Elem,205 S Washington,Boulder,MT,59632,30043,46.235438,-112.122182,8,,53,ccd+soa
+300444000103,300444000103,3000145,Box Elder School,elementary,PK-6,public,regular,3004440,Box Elder Elem,205 Main Street,Box Elder,MT,59521,30041,48.316556,-110.009714,3,3,234,ccd+soa
+300444000985,300444000985,3000146,Box Elder 7-8,middle,7-8,public,regular,3004440,Box Elder Elem,205 Main Street,Box Elder,MT,59521,30041,48.316556,-110.009714,5,,58,ccd+soa
+300450000104,300450000104,3000147,Box Elder High School,high,9-12,public,regular,3004500,Box Elder H S,205 Main Street,Box Elder,MT,59521,30041,48.316556,-110.009714,1,1,100,ccd+soa
+300456000017,300456000017,3000149,Emily Dickinson School,elementary,PK-5,public,regular,3004560,Bozeman Elem,2435 Annie Street,Bozeman,MT,59715,30031,45.689819,-111.069393,7,5,527,ccd+soa
+300456000106,300456000106,3000150,Morning Star School,elementary,PK-5,public,regular,3004560,Bozeman Elem,830 Arnold St,Bozeman,MT,59715,30031,45.651755,-111.048626,8,13,422,ccd+soa
+300456000107,300456000107,3000151,Hawthorne School,elementary,PK-5,public,regular,3004560,Bozeman Elem,405 E Mendenhall,Bozeman,MT,59715,30031,45.680973,-111.031478,8,2,334,ccd+soa
+300456000108,300456000108,3000152,Irving School,elementary,PK-5,public,regular,3004560,Bozeman Elem,811 W Alderson St,Bozeman,MT,59715,30031,45.67301,-111.048533,6,1,184,ccd+soa
+300456000109,300456000109,3000153,Longfellow School,elementary,PK-5,public,regular,3004560,Bozeman Elem,516 S Tracy,Bozeman,MT,59715,30031,45.672913,-111.036865,8,5,273,ccd+soa
+300456000110,300456000110,3000154,Whittier School,elementary,PK-5,public,regular,3004560,Bozeman Elem,511 N 5th,Bozeman,MT,59715,30031,45.684976,-111.04439,6,5,277,ccd+soa
+300456000112,300456000112,3000155,Chief Joseph Middle School,middle,6-8,public,regular,3004560,Bozeman Elem,4255 Kimberwicke,Bozeman,MT,59718,30031,45.705701,-111.094773,6,2,757,ccd+soa
+300456000165,300456000165,3000156,Sacajawea Middle School,middle,6-8,public,regular,3004560,Bozeman Elem,3525 So 3rd Ave,Bozeman,MT,59715,30031,45.643105,-111.048201,6,8,809,ccd+soa
+300456001096,300456001096,3001228,Hyalite Elementary,elementary,PK-5,public,regular,3004560,Bozeman Elem,3600 West Babcock,Bozeman,MT,59718,30031,45.677594,-111.087167,7,7,553,ccd+soa
+300456001108,300456001108,3001383,Meadowlark Elementary,elementary,PK-5,public,regular,3004560,Bozeman Elem,4415 Durston,Bozeman,MT,59718,30031,45.68667,-111.099821,8,1,511,ccd+soa
+300456001130,300456001130,3001447,Bozeman Online Charter School,elementary,K-8,public,regular,3004560,Bozeman Elem,404 W Main St,Bozeman,MT,59715,30031,45.678865,-111.042665,,,32,ccd+soa
+300459000113,300459000113,3000157,Bozeman High School,high,9-12,public,regular,3004590,Bozeman H S,205 N 11th Avenue,Bozeman,MT,59715,30031,45.680361,-111.053124,7,10,1265,ccd+soa
+300459001128,300459001128,3001445,Gallatin High School,high,9-12,public,regular,3004590,Bozeman H S,4450 Annie Street,Bozeman,MT,59718,30031,45.691798,-111.100851,,1,1479,ccd+soa
+300480000117,300480000117,3000161,Bridger Elementary School,elementary,PK-6,public,regular,3004800,Bridger K-12 Schools,106 North 4th Street,Bridger,MT,59014,30009,45.296016,-108.919761,3,,125,ccd+soa
+300480000118,300480000118,3000162,Bridger High School,high,9-12,public,regular,3004800,Bridger K-12 Schools,429 West Park Avenue,Bridger,MT,59014,30009,45.297316,-108.919466,5,,55,ccd+soa
+300480000936,300480000936,3000163,Bridger 7-8,middle,7-8,public,regular,3004800,Bridger K-12 Schools,106 North 4th Street,Bridger,MT,59014,30009,45.296016,-108.919761,,,30,ccd+soa
+300486000119,300486000119,3000164,Powder River Co Dist High,high,9-12,public,regular,3004860,Powder River Co Dist H S,500 N Trautman,Broadus,MT,59317,30075,45.447138,-105.40453,8,1,63,ccd+soa
+300489000121,300489000121,3000165,Broadview School,elementary,PK-8,public,regular,3004890,Broadview Elem,13935 1st Street,Broadview,MT,59015,30111,46.103016,-108.877796,9,,99,ccd+soa
+300489001082,300489001082,3000166,Broadview 7-8,middle,7-8,public,regular,3004890,Broadview Elem,13935 1st Street,Broadview,MT,59015,30111,46.103016,-108.877796,,,24,ccd+soa
+300492000122,300492000122,3000167,Broadview High School,high,9-12,public,regular,3004920,Broadview H S,13935 1st Street,Broadview,MT,59015,30111,46.103016,-108.877796,8,1,57,ccd+soa
+300498000123,300498000123,3000168,Broadwater High School,high,9-12,public,regular,3004980,Townsend K-12 Schools,201 N Spruce,Townsend,MT,59644,30007,46.321984,-111.5192,6,5,182,ccd+soa
+300498000743,300498000743,3000169,Cecelia Hazelton School,elementary,PK-6,public,regular,3004980,Townsend K-12 Schools,201 N Spruce,Townsend,MT,59644,30007,46.321864,-111.52053,6,3,399,ccd+soa
+300498000935,300498000935,3000170,Townsend 7-8,middle,7-8,public,regular,3004980,Townsend K-12 Schools,201 N Spruce,Townsend,MT,59644,30007,46.321864,-111.52053,5,1,119,ccd+soa
+300501000124,300501000124,3000171,Barbara Gilligan School,elementary,PK-6,public,regular,3005010,Brockton Elem,530 5th St.,Brockton,MT,59213,30085,48.151585,-104.914601,,,79,ccd+soa
+300501001046,300501001046,3000172,Barbara Gilligan 7-8,middle,7-8,public,regular,3005010,Brockton Elem,540 5th St.,Brockton,MT,59213,30085,48.151585,-104.914601,,,16,ccd+soa
+300504000125,300504000125,3000173,Brockton High School,high,9-12,public,regular,3005040,Brockton H S,540 5th St.,Brockton,MT,59213,30085,48.151585,-104.914601,2,1,56,ccd+soa
+300513000128,300513000128,3000174,Brorson School,elementary,PK-6,public,regular,3005130,Brorson Elem,7 miles NW of Sidney Hwy 200,Sidney,MT,59270,30083,47.779268,-104.293657,,,5,ccd+soa
+300514000129,300514000129,3000175,Babb School,elementary,PK-6,public,regular,3005140,Browning Elem,4063 Hwy 89 N,Babb,MT,59411,30035,48.867157,-113.437584,,1,22,ccd+soa
+300514000131,300514000131,3000176,KW-VC Elementary,elementary,PK-1,public,regular,3005140,Browning Elem,210 1st Ave SW,Browning,MT,59417,30035,48.55447,-113.016415,,,330,ccd+soa
+300514000132,300514000132,3000177,Napi School,elementary,4-5,public,regular,3005140,Browning Elem,112 1st Ave. SE,Browning,MT,59417,30035,48.554303,-113.012728,1,1,270,ccd+soa
+300514000134,300514000134,3000178,Vina Chattin School,elementary,"PK, K-1",public,,3005140,Browning Elementary School District,208 1st Avenue Southwest,Browning,MT,59417,,48.55463,-113.016411,,1,,soa
+300514000812,300514000812,3000179,Big Sky School,elementary,PK-8,public,regular,3005140,Browning Elem,1657 Merriweather Road,Cut Bank,MT,59427,30035,48.841095,-112.76519,,,24,ccd+soa
+300514000813,300514000813,3000180,Glendale School,elementary,PK-8,public,regular,3005140,Browning Elem,2151 Chaulk Butte Road,Cut Bank,MT,59427,30035,48.839204,-112.544084,,,12,ccd+soa
+300514000872,300514000872,3000181,Browning Middle School,middle,6-8,public,regular,3005140,Browning Elem,900 S. Piegan,Browning,MT,59417,30035,48.547543,-113.014811,1,,371,ccd+soa
+300514001100,300514001100,3001237,Browning Elementary,elementary,2-3,public,regular,3005140,Browning Elem,112 First Ave South West,Browning,MT,59417,30035,48.554431,-113.014813,1,,287,ccd+soa
+300519000136,300519000136,3000182,Browning High School,high,9-12,public,regular,3005190,Browning H S,105 Highway 89,Browning,MT,59417,30035,48.552358,-113.03981,1,1,611,ccd+soa
+300528000140,300528000140,3000183,Emerson School,elementary,PK-6,public,regular,3005280,Butte Elem,1924 Phillips Ave,Butte,MT,59701,30093,45.994488,-112.515738,4,4,405,ccd+soa
+300528000143,300528000143,3000185,Hillcrest School,elementary,PK-6,public,regular,3005280,Butte Elem,3000 Continental Drive,Butte,MT,59701,30093,45.983171,-112.485197,6,2,418,ccd+soa
+300528000144,300528000144,3000186,Kennedy School,elementary,PK-6,public,regular,3005280,Butte Elem,1000 N Emmett,Butte,MT,59701,30093,46.020397,-112.553516,4,2,223,ccd+soa
+300528000148,300528000148,3000188,Margaret Leary School,elementary,PK-6,public,regular,3005280,Butte Elem,1301 4 Mile Vue Rd,Butte,MT,59701,30093,45.961258,-112.521368,6,7,361,ccd+soa
+300528000153,300528000153,3000189,Whittier School,elementary,PK-6,public,regular,3005280,Butte Elem,2500 Sherman,Butte,MT,59701,30093,45.988828,-112.495649,8,3,394,ccd+soa
+300528000905,300528000905,3000190,East Middle School,middle,7-8,public,regular,3005280,Butte Elem,2600 Grand Avenue,Butte,MT,59701,30093,45.999423,-112.49662,4,2,659,ccd+soa
+300528000906,300528000906,3000191,West Elementary School,elementary,PK-6,public,regular,3005280,Butte Elem,800 S Emmett,Butte,MT,59701,30093,46.005496,-112.551959,6,2,489,ccd+soa
+300531000156,300531000156,3000192,Butte High School,high,9-12,public,regular,3005310,Butte H S,401 S Wyoming,Butte,MT,59701,30093,46.008654,-112.532903,3,5,1272,ccd+soa
+300533000157,300533000157,3000193,Bynum School,elementary,PK-8,public,regular,3005330,Bynum Elem,210 Central Ave,Bynum,MT,59419,30099,47.977297,-112.315475,,,8,ccd+soa
+300540000158,300540000158,3000194,Camas Prairie School,combined,n/a,public,,3005400,Camas Prairie Elementary School District,781 Montana Hwy 382,Plains,MT,59859,,47.462753,-114.606567,,,,soa
+300546000160,300546000160,3000195,Canyon Creek School,elementary,PK-5,public,regular,3005460,Canyon Creek Elem,3139 Duck Creek Road,Billings,MT,59101,30111,45.71231,-108.637386,7,,148,ccd+soa
+300546001079,300546001079,3000196,Canyon Creek 6-8,middle,6-8,public,regular,3005460,Canyon Creek Elem,3139 Duck Creek Road,Billings,MT,59101,30111,45.71231,-108.637386,10,1,47,ccd+soa
+300555000161,300555000161,3000197,Cardwell School,elementary,PK-8,public,regular,3005550,Cardwell Elem,80 Highway 359,Cardwell,MT,59721,30043,45.856874,-111.952275,,2,37,ccd+soa
+300561000162,300561000162,3000198,Carter County High School,high,9-12,public,regular,3005610,Carter County H S,111 W Speelmon St,Ekalaka,MT,59324,30011,45.890644,-104.551801,10,2,37,ccd+soa
+300576000167,300576000167,3000199,Carter School,elementary,PK-8,public,regular,3005760,Carter Elem,438 2nd Ave.,Carter,MT,59420,30015,47.782868,-110.95827,,,2,ccd+soa
+300585000168,300585000168,3000200,Vaughn School,elementary,PK-6,public,regular,3005850,Vaughn Elem,480 Central Avenue,Vaughn,MT,59487,30013,47.560092,-111.549589,2,3,112,ccd+soa
+300585000944,300585000944,3000201,Vaughn 7-8,middle,7-8,public,regular,3005850,Vaughn Elem,480 Central Avenue,Vaughn,MT,59487,30013,47.560092,-111.549589,3,,19,ccd+soa
+300585001109,300585001109,3001390,Hillcrest Colony Elementary,elementary,PK-8,public,regular,3005850,Vaughn Elem,1124 Wilson Road,Power,MT,59468,30013,47.631213,-111.50249,,,12,ccd+soa
+300588000169,300588000169,3000202,Cascade School,elementary,PK-5,public,regular,3005880,Cascade Elem,321 Central Ave W,Cascade,MT,59421,30013,47.271936,-111.705388,9,2,137,ccd+soa
+300588000941,300588000941,3000203,Cascade 6-8,middle,6-8,public,regular,3005880,Cascade Elem,321 Central Ave W,Cascade,MT,59421,30013,47.271936,-111.705388,9,,63,ccd+soa
+300591000170,300591000170,3000204,Cascade High School,high,9-12,public,regular,3005910,Cascade H S,321 Central Ave W,Cascade,MT,59421,30013,47.271936,-111.705388,8,2,110,ccd+soa
+300599000172,300599000172,3000205,Cayuse Prairie School,elementary,PK-6,public,regular,3005990,Cayuse Prairie Elem,897 Lake Blaine Road,Kalispell,MT,59901,30029,48.22623,-114.122411,5,7,259,ccd+soa
+300599000963,300599000963,3000206,Cayuse Prairie 7-8,middle,7-8,public,regular,3005990,Cayuse Prairie Elem,897 Lake Blaine Road,Kalispell,MT,59901,30029,48.22623,-114.122411,4,,47,ccd+soa
+300603000173,300603000173,3000207,McCormick School,elementary,PK-8,public,regular,3006030,McCormick Elem,1564 Old Highway 2 North,Troy,MT,59935,30053,48.627682,-116.025636,,1,18,ccd+soa
+300611000174,300611000174,,St Ignatius Elementary School,elementary,PK-5,public,regular,3006110,St Ignatius K-12 Schools,300 Blaine,St Ignatius,MT,59865,30047,47.319031,-114.092254,,,217,ccd
+300611000175,300611000175,,St Ignatius High School,high,9-12,public,regular,3006110,St Ignatius K-12 Schools,76 3rd Avenue,St Ignatius,MT,59865,30047,47.319043,-114.091354,,,135,ccd
+300611000994,300611000994,,St Ignatius Middle School,middle,6-8,public,regular,3006110,St Ignatius K-12 Schools,76 3rd Avenue,St Ignatius,MT,59865,30047,47.319043,-114.091354,,,110,ccd
+300611200176,300611200176,3000211,Charlo Elementary,elementary,PK-5,public,regular,3006112,Charlo Elem,404 1st Ave West,Charlo,MT,59824,30047,47.440414,-114.174398,7,,99,ccd+soa
+300611200814,300611200814,3000212,Charlo 6-8,middle,6-8,public,regular,3006112,Charlo Elem,404 1st Ave West,Charlo,MT,59824,30047,47.440414,-114.174398,,,59,ccd+soa
+300611500177,300611500177,3000213,Charlo High School,high,9-12,public,regular,3006115,Charlo H S,404 1st Ave West,Charlo,MT,59824,30047,47.440414,-114.174398,2,1,82,ccd+soa
+300626000181,300626000181,3000217,Meadowlark School,elementary,PK-6,public,regular,3006260,Chinook Elem,623 New York,Chinook,MT,59523,30005,48.589572,-109.235325,4,2,149,ccd+soa
+300626000339,300626000339,3001014,Hartland Elementary School,elementary,PK-8,public,regular,3006260,Chinook Elem,2105 Woodpile Road,Havre,MT,59501,30005,48.951221,-109.447004,,,7,ccd+soa
+300626000932,300626000932,3000218,Chinook 7-8,middle,7-8,public,regular,3006260,Chinook Elem,528 Ohio,Chinook,MT,59523,30005,48.590252,-109.229072,7,,55,ccd+soa
+300627000182,300627000182,3000219,Chinook High School,high,9-12,public,regular,3006270,Chinook H S,528 Ohio,Chinook,MT,59523,30005,48.590252,-109.229072,2,2,118,ccd+soa
+300632000183,300632000183,3000220,Choteau School,elementary,PK-8,public,regular,3006320,Choteau Elem,102 7th Ave NW,Choteau,MT,59422,30099,47.810548,-112.189044,6,1,268,ccd+soa
+300632001065,300632001065,3000221,Choteau 7-8,middle,7-8,public,regular,3006320,Choteau Elem,204 7th Ave NW,Choteau,MT,59422,30099,47.811335,-112.189745,8,,54,ccd+soa
+300633000184,300633000184,3000222,Choteau High School,high,9-12,public,regular,3006330,Choteau H S,204 7th Ave NW,Choteau,MT,59422,30099,47.811335,-112.189745,6,,110,ccd+soa
+300679000185,300679000185,3000223,Bo Peep School,elementary,PK-3,public,regular,3006790,Circle Elem,1105 F Avenue,Circle,MT,59215,30055,47.416911,-105.591773,,,59,ccd+soa
+300679000186,300679000186,3000224,Redwater School,middle,4-6,public,regular,3006790,Circle Elem,1105 F Avenue,Circle,MT,59215,30055,47.416911,-105.591773,,,34,ccd+soa
+300679001005,300679001005,3000225,Redwater 7-8,middle,7-8,public,regular,3006790,Circle Elem,1105 F Avenue,Circle,MT,59215,30055,47.416911,-105.591773,4,1,34,ccd+soa
+300681000187,300681000187,3000226,Circle High School,high,9-12,public,regular,3006810,Circle H S,1105 F Avenue,Circle,MT,59215,30055,47.416911,-105.591773,5,,64,ccd+soa
+300684000188,300684000188,3000227,Clancy School,elementary,PK-6,public,regular,3006840,Clancy Elem,18 Clancy Creek Rd,Clancy,MT,59634,30043,46.465367,-111.989992,9,5,300,ccd+soa
+300684000988,300684000988,3000228,Clancy 7-8,middle,7-8,public,regular,3006840,Clancy Elem,18 Clancy Creek Road,Clancy,MT,59634,30043,46.465322,-111.990602,8,1,87,ccd+soa
+300687000189,300687000189,3000229,Clinton School,elementary,PK-6,public,regular,3006870,Clinton Elem,20397 E Mullan Rd,Clinton,MT,59825,30063,46.772939,-113.713984,4,3,188,ccd+soa
+300687001016,300687001016,3000230,Clinton 7-8,middle,7-8,public,regular,3006870,Clinton Elem,20397E Mullan Rd,Clinton,MT,59825,30063,46.772939,-113.713984,6,,37,ccd+soa
+300703000192,300703000192,,Cohagen School,elementary,PK-8,public,regular,3007030,Cohagen Elem,19 3rd St. E.,Cohagen,MT,59322,30033,47.055752,-106.614475,,,11,ccd
+300705000873,300705000873,3000233,Pine Butte Elementary Sch,elementary,PK-5,public,regular,3007050,Colstrip Elem,2800 Durango Drive,Colstrip,MT,59323,30087,45.909137,-106.625688,4,2,225,ccd+soa
+300705000874,300705000874,3000234,Frank Brattin Middle Schl,middle,6-8,public,regular,3007050,Colstrip Elem,216 Olive Drive,Colstrip,MT,59323,30087,45.884128,-106.629308,4,1,126,ccd+soa
+300708000194,300708000194,3000235,Colstrip High School,high,9-12,public,regular,3007080,Colstrip H S,5000 Pine Butte Drive,Colstrip,MT,59323,30087,45.914373,-106.634415,3,1,157,ccd+soa
+300711000195,300711000195,3000236,Columbia Falls Jr HS,middle,6-8,public,regular,3007110,Columbia Falls Elem,1805 Talbot Road,Columbia Falls,MT,59912,30029,48.36426,-114.206488,7,3,543,ccd+soa
+300711000196,300711000196,3000237,Glacier Gateway Elem,elementary,PK-5,public,regular,3007110,Columbia Falls Elem,440 4th Avenue West,Columbia Falls,MT,59912,30029,48.37465,-114.187161,4,6,496,ccd+soa
+300711000198,300711000198,3000239,Ruder Elementary,elementary,PK-5,public,regular,3007110,Columbia Falls Elem,1500 12th Avenue West,Columbia Falls,MT,59912,30029,48.364731,-114.198761,6,4,546,ccd+soa
+300711000200,300711000200,3000240,Canyon Elementary School,elementary,"PK, K-5",public,,3007110,Columbia Falls Elementary School District,200 North St,Hungry Horse,MT,59919,,48.380917,-114.058762,,,,soa
+300714000203,300714000203,3000242,Columbia Falls High Schl,high,9-12,public,regular,3007140,Columbia Falls H S,610 13th Street West,Columbia Falls,MT,59912,30029,48.366543,-114.191511,5,,688,ccd+soa
+300719000204,300719000204,3000243,Columbus Elem School,elementary,PK-5,public,regular,3007190,Columbus Elem,218 E 1st Ave N,Columbus,MT,59019,30095,45.639582,-109.256972,6,2,320,ccd+soa
+300719001060,300719001060,3000244,Columbus Middle School,middle,6-8,public,regular,3007190,Columbus Elem,415 N 3rd St,Columbus,MT,59019,30095,45.64232,-109.255706,5,1,176,ccd+soa
+300720000205,300720000205,3000245,Columbus High School,high,9-12,public,regular,3007200,Columbus H S,433 N 3rd St,Columbus,MT,59019,30095,45.6429,-109.255378,8,6,240,ccd+soa
+300732000210,300732000210,3000247,Conrad High School,high,9-12,public,regular,3007320,Conrad H S,308 South Illinois St,Conrad,MT,59425,30073,48.172398,-111.954217,2,,144,ccd+soa
+300733000207,300733000207,3000248,Meadowlark School,elementary,PK-3,public,regular,3007330,Conrad Elem,17 3rd Avenue Southwest,Conrad,MT,59425,30073,48.171154,-111.946902,6,1,162,ccd+soa
+300733000209,300733000209,3000250,Utterback 7-8,middle,7-8,public,regular,3007330,Conrad Elem,24 2nd Avenue Southwest,Conrad,MT,59425,30073,48.171794,-111.948192,,1,77,ccd+soa
+300733001032,300733001032,3000251,Utterback 4-6,middle,4-6,public,regular,3007330,Conrad Elem,24 2nd Avenue Southwest,Conrad,MT,59425,30073,48.171845,-111.948059,5,1,111,ccd+soa
+300735001023,300735001023,3000252,Cooke City School,elementary,PK-8,public,regular,3007350,Cooke City Elem,101 Broadway,Cooke City,MT,59020,30067,45.020537,-109.935384,,,5,ccd+soa
+300741000212,300741000212,3000253,Quentin Brown Primary K-4,elementary,PK-4,public,regular,3007410,Corvallis K-12 Schools,1088 Eastside Hwy,Corvallis,MT,59828,30081,46.3137,-114.113081,8,,530,ccd+soa
+300741000213,300741000213,3000254,Corvallis 7-8,middle,7-8,public,regular,3007410,Corvallis K-12 Schools,1045 Main,Corvallis,MT,59828,30081,46.317757,-114.115419,6,,237,ccd+soa
+300741000214,300741000214,3000255,Edna Thomas School,middle,5-6,public,regular,3007410,Corvallis K-12 Schools,1045 Main,Corvallis,MT,59828,30081,46.316959,-114.116143,6,2,199,ccd+soa
+300741000215,300741000215,3000256,Corvallis High School,high,9-12,public,regular,3007410,Corvallis K-12 Schools,1045 Main,Corvallis,MT,59828,30081,46.316282,-114.115473,7,4,446,ccd+soa
+300750000353,300750000353,3001022,Cottonwood School,elementary,PK-8,public,regular,3007500,Cottonwood Elem,13233 Cottonwood Road,Bozeman,MT,59718,30031,45.56944,-111.125791,,1,19,ccd+soa
+300771000221,300771000221,3000259,Creston School,elementary,PK-6,public,regular,3007710,Creston Elem,4495 Montana 35,Kalispell,MT,59901,30029,48.189629,-114.138123,9,6,104,ccd+soa
+300783000224,300783000224,3000260,Culbertson School,elementary,PK-5,public,regular,3007830,Culbertson Elem,423 1st Avenue West,Culbertson,MT,59218,30085,48.147457,-104.520486,5,,131,ccd+soa
+300783001045,300783001045,3000261,Culbertson Junior High,middle,6-8,public,regular,3007830,Culbertson Elem,423 1st Avenue West,Culbertson,MT,59218,30085,48.147457,-104.520486,,,58,ccd+soa
+300786000225,300786000225,3000262,Culbertson High School,high,9-12,public,regular,3007860,Culbertson H S,423 1st Avenue West,Culbertson,MT,59218,30085,48.147457,-104.520486,7,,91,ccd+soa
+300793000226,300793000226,3000263,Custer Co District High,high,9-12,public,regular,3007930,Custer County H S,20 South Center Ave,Miles City,MT,59301,30017,46.4068,-105.840387,3,3,492,ccd+soa
+300798000228,300798000228,,Kinsey School,elementary,PK-6,public,regular,3007980,Kinsey Elem,7 Mastin Road,Kinsey,MT,59338,30017,46.57043,-105.65654,,,63,ccd
+300801000229,300801000229,3000266,S Y School,elementary,PK-8,public,regular,3008010,S Y Elem,1 Road 664,Miles City,MT,59301,30017,45.960531,-105.63412,,,5,ccd+soa
+300813000231,300813000231,3000268,Custer School,elementary,PK-6,public,regular,3008130,Custer K-12 Schools,304 4th Avenue,Custer,MT,59024,30111,46.126677,-107.55672,,,42,ccd+soa
+300813000232,300813000232,3000269,Custer High School,high,9-12,public,regular,3008130,Custer K-12 Schools,304 4th Avenue,Custer,MT,59024,30111,46.126677,-107.55672,9,1,30,ccd+soa
+300813001081,300813001081,3000270,Custer 7-8,middle,7-8,public,regular,3008130,Custer K-12 Schools,304 4th Avenue,Custer,MT,59024,30111,46.126677,-107.55672,,,16,ccd+soa
+300819000236,300819000236,3000271,Cut Bank High School,high,9-12,public,regular,3008190,Cut Bank H S,101 3rd Ave SE,Cut Bank,MT,59427,30035,48.632572,-112.330059,2,3,198,ccd+soa
+300828000237,300828000237,3000272,Darby School,elementary,PK-6,public,regular,3008280,Darby K-12 Schools,209 School Drive,Darby,MT,59829,30081,46.027149,-114.178455,4,3,175,ccd+soa
+300828000238,300828000238,3000273,Darby High School,high,9-12,public,regular,3008280,Darby K-12 Schools,209 School Drive,Darby,MT,59829,30081,46.027125,-114.180709,1,2,112,ccd+soa
+300828001038,300828001038,3000274,Darby 7-8,middle,7-8,public,regular,3008280,Darby K-12 Schools,209 School Drive,Darby,MT,59829,30081,46.026649,-114.178425,,,50,ccd+soa
+300831000239,300831000239,3000275,Davey Elementary,elementary,PK-8,public,regular,3008310,Davey Elem,56182 Clear Creek Rd 7 Miles SE,Havre,MT,59501,30041,48.502315,-109.543068,,1,12,ccd+soa
+300834000240,300834000240,3000276,Dawson High School,high,9-12,public,regular,3008340,Dawson H S,900 North Merrill Avenue,Glendive,MT,59330,30021,47.112513,-104.706269,5,3,336,ccd+soa
+300840000243,300840000243,3000277,Lindsay School,elementary,PK-8,public,regular,3008400,Lindsay Elem,25 miles W Glendive Hwy 200 Main Street,Lindsay,MT,59339,30021,47.222745,-105.153519,,,9,ccd+soa
+300847000244,300847000244,3000278,Deer Creek School,elementary,PK-8,public,regular,3008470,Deer Creek Elem,12 Road 564,Glendive,MT,59330,30021,47.165979,-104.6992,,,15,ccd+soa
+300867000246,300867000246,3000280,E F Duvall 7-8,middle,7-8,public,regular,3008670,Deer Lodge Elem,444 Montana Avenue,Deer Lodge,MT,59722,30077,46.394353,-112.729673,7,1,98,ccd+soa
+300867000248,300867000248,3000281,O D Speer School,elementary,PK-6,public,regular,3008670,Deer Lodge Elem,444 Montana Avenue,Deer Lodge,MT,59722,30077,46.395176,-112.73156,5,,326,ccd+soa
+300870000249,300870000249,3000282,Deer Park School,elementary,PK-5,public,regular,3008700,Deer Park Elem,2105 Middle Road,Columbia Falls,MT,59912,30029,48.290903,-114.174004,5,7,125,ccd+soa
+300870000960,300870000960,3000283,Deer Park 6-8,middle,6-8,public,regular,3008700,Deer Park Elem,2105 Middle Road,Columbia Falls,MT,59912,30029,48.290903,-114.174004,,1,46,ccd+soa
+300873000250,300873000250,3000284,Deerfield School,elementary,PK-8,public,regular,3008730,Deerfield Elem,Deerfield Colony,Lewistown,MT,59457,30027,47.261025,-109.670427,,,13,ccd+soa
+300885000252,300885000252,3000285,Denton High School,high,9-12,public,regular,3008850,Denton H S,1200 Lehman,Denton,MT,59430,30027,47.316794,-109.939819,9,1,10,ccd+soa
+300886000253,300886000253,3000286,Denton School,elementary,PK-5,public,regular,3008860,Denton Elem,1200 Lehman,Denton,MT,59430,30027,47.316794,-109.939819,,,30,ccd+soa
+300886000958,300886000958,3000287,Denton 6-8,middle,6-8,public,regular,3008860,Denton Elem,1200 Lehman,Denton,MT,59430,30027,47.316794,-109.939819,,,11,ccd+soa
+300888000254,300888000254,3000288,DeSmet School,elementary,PK-5,public,regular,3008880,DeSmet Elem,6355 Padre Lane,Missoula,MT,59802,30063,46.932286,-114.092722,5,8,92,ccd+soa
+300888001014,300888001014,3000289,DeSmet 6-8,middle,6-8,public,regular,3008880,DeSmet Elem,6355 Padre Lane,Missoula,MT,59802,30063,46.932286,-114.092722,4,1,37,ccd+soa
+300891000256,300891000256,3000291,Dillon Middle School,middle,6-8,public,regular,3008910,Dillon Elem,22 N Cottom,Dillon,MT,59725,30001,45.213909,-112.625247,8,2,267,ccd+soa
+300891000257,300891000257,3000292,Parkview School,elementary,PK-5,public,regular,3008910,Dillon Elem,22 N Cottom,Dillon,MT,59725,30001,45.215288,-112.624792,7,,516,ccd+soa
+300900000258,300900000258,,Divide School,elementary,PK-8,public,regular,3009000,Divide Elem,50 Schoolhouse Road,Divide,MT,59727,30093,45.750142,-112.754136,,,11,ccd
+300903000222,300903000222,3000294,Dixon 7-8,middle,7-8,public,regular,3009030,Dixon Elem,411 B Street,Dixon,MT,59831,30089,47.315764,-114.319853,,1,9,ccd+soa
+300903000259,300903000259,3000295,Dixon Elementary,elementary,PK-6,public,regular,3009030,Dixon Elem,411 B Street,Dixon,MT,59831,30089,47.315764,-114.319853,,1,35,ccd+soa
+300912000260,300912000260,3000296,Dodson School,elementary,PK-6,public,regular,3009120,Dodson K-12,124 First Ave W,Dodson,MT,59524,30071,48.396225,-108.249384,,1,41,ccd+soa
+300912000261,300912000261,3000298,Dodson High School,high,9-12,public,regular,3009120,Dodson K-12,124 First Ave W,Dodson,MT,59524,30071,48.396225,-108.249384,2,,32,ccd+soa
+300912001028,300912001028,3000297,Dodson 7-8,middle,7-8,public,regular,3009120,Dodson K-12,124 First Ave W,Dodson,MT,59524,30071,48.396225,-108.249384,,,22,ccd+soa
+300918000262,300918000262,3000299,Drummond School,elementary,PK-6,public,regular,3009180,Drummond Elem,108 W Edwards,Drummond,MT,59832,30039,46.670609,-113.148245,,1,85,ccd+soa
+300918000984,300918000984,3000300,Drummond 7-8,middle,7-8,public,regular,3009180,Drummond Elem,108 W Edwards,Drummond,MT,59832,30039,46.670609,-113.148245,,,30,ccd+soa
+300921000263,300921000263,3000301,Drummond High School,high,9-12,public,regular,3009210,Drummond H S,108 W Edwards,Drummond,MT,59832,30039,46.670609,-113.148245,6,4,71,ccd+soa
+300933000264,300933000264,3000302,Dupuyer School,elementary,PK-8,public,regular,3009330,Dupuyer Elem,319 Columbus Loop,Dupuyer,MT,59432,30073,48.194327,-112.497526,,,46,ccd+soa
+300951000267,300951000267,3000306,East Glacier Park School,elementary,PK-8,public,regular,3009510,East Glacier Park Elem,125 Washington St,E Glacier Park,MT,59434,30035,48.440155,-113.218014,,2,50,ccd+soa
+300967000271,300967000271,3000311,Ekalaka Elementary School,elementary,PK-6,public,regular,3009670,Ekalaka Elem,106 E Park St,Ekalaka,MT,59324,30011,45.88833,-104.550104,,,77,ccd+soa
+300967000940,300967000940,3000312,Ekalaka 7-8,middle,7-8,public,regular,3009670,Ekalaka Elem,111 W Speelmon,Ekalaka,MT,59324,30011,45.890644,-104.551801,,,21,ccd+soa
+300972000273,300972000273,3000313,Elder Grove School,elementary,PK-5,public,regular,3009720,Elder Grove Elem,1532 South 64 Street W,Billings,MT,59106,30111,45.741029,-108.680234,4,2,485,ccd+soa
+300972001080,300972001080,3000314,Elder Grove 7-8,middle,6-8,public,regular,3009720,Elder Grove Elem,1532 South 64 Street W,Billings,MT,59106,30111,45.741029,-108.680234,5,1,226,ccd+soa
+300978000274,300978000274,3000315,Elliston School,elementary,PK-8,public,regular,3009780,Elliston Elem,205 W Main St,Elliston,MT,59728,30077,46.562954,-112.432571,,1,23,ccd+soa
+300984000276,300984000276,3000316,Elysian School,elementary,PK-5,public,regular,3009840,Elysian Elem,6416 Elysian Road,Billings,MT,59101,30111,45.740312,-108.577278,5,11,286,ccd+soa
+300984000293,300984000293,3001019,Elysian Middle School,middle,6-8,public,regular,3009840,Elysian Elem,6416 Elysian Road,Billings,MT,59101,30111,45.740312,-108.577278,7,1,130,ccd+soa
+300993000277,300993000277,3000317,Ennis High School,high,9-12,public,regular,3009930,Ennis K-12 Schools,223 Charles Ave,Ennis,MT,59729,30057,45.346633,-111.733056,8,4,120,ccd+soa
+300993000278,300993000278,3000318,Ennis School,elementary,PK-6,public,regular,3009930,Ennis K-12 Schools,223 S. Charles Ave,Ennis,MT,59729,30057,45.348161,-111.733149,7,1,243,ccd+soa
+300993001004,300993001004,3000319,Ennis 7-8,middle,7-8,public,regular,3009930,Ennis K-12 Schools,223 S. Charles Ave,Ennis,MT,59729,30057,45.348453,-111.732649,8,1,73,ccd+soa
+301008000279,301008000279,3000320,Eureka Elementary School,elementary,PK-4,public,regular,3010080,Eureka Elem,235 7th St. E.,Eureka,MT,59917,30053,48.885401,-115.051284,5,,289,ccd+soa
+301008001000,301008001000,3000321,Eureka Middle School 5-8,middle,5-8,public,regular,3010080,Eureka Elem,335 6th St E,Eureka,MT,59917,30053,48.884822,-115.049598,5,3,226,ccd+soa
+301014000280,301014000280,3000322,Fairfield Elementary School,elementary,PK-6,public,regular,3010140,Fairfield Elem,13 7th Street,Fairfield,MT,59436,30099,47.615788,-111.975763,,,168,ccd+soa
+301014001066,301014001066,3000323,Fairfield 7-8,middle,7-8,public,regular,3010140,Fairfield Elem,13 7th Street,Fairfield,MT,59436,30099,47.615788,-111.975763,10,,40,ccd+soa
+301017000281,301017000281,3000324,Fairfield High School,high,9-12,public,regular,3010170,Fairfield H S,13 7th Street,Fairfield,MT,59436,30099,47.615788,-111.975763,8,3,116,ccd+soa
+301021000282,301021000282,3000325,Fairview School,elementary,PK-5,public,regular,3010210,Fairview Elem,713 S Western Ave,Fairview,MT,59221,30083,47.849735,-104.048297,3,,122,ccd+soa
+301021001041,301021001041,3000326,Fairview 6-8,middle,6-8,public,regular,3010210,Fairview Elem,713 S Western Ave,Fairview,MT,59221,30083,47.849735,-104.048297,,,57,ccd+soa
+301023000283,301023000283,3000327,Fair-Mont-Egan School,elementary,PK-5,public,regular,3010230,Fair-Mont-Egan Elem,797 Fairmont Road,Kalispell,MT,59901,30029,48.197153,-114.221942,4,6,101,ccd+soa
+301023000961,301023000961,3000328,Fair-Mont-Egan Middle School,middle,6-8,public,regular,3010230,Fair-Mont-Egan Elem,797 Fairmont Road,Kalispell,MT,59901,30029,48.197153,-114.221942,6,,42,ccd+soa
+301029000284,301029000284,3000329,Fairview High School,high,9-12,public,regular,3010290,Fairview H S,713 S Western Ave,Fairview,MT,59221,30083,47.849735,-104.048297,8,,104,ccd+soa
+301053000287,301053000287,3000330,Fergus High School,high,9-12,public,regular,3010530,Fergus H S,1001 Casino Creek Drive,Lewistown,MT,59457,30027,47.053332,-109.423514,3,4,355,ccd+soa
+301080000289,301080000289,3000331,Fishtail School,elementary,PK-8,public,regular,3010800,Fishtail Elem,119 Easton Avenue,Fishtail,MT,59028,30095,45.451606,-109.503278,,,15,ccd+soa
+301082000794,301082000794,3000332,Wise River School,elementary,PK-8,public,regular,3010820,Wise River Elem,175 Swamp Creek Road,Wise River,MT,59762,30001,45.788461,-112.951313,,1,8,ccd+soa
+301092000292,301092000292,3000333,East Evergreen School,elementary,PK-4,public,regular,3010920,Evergreen Elem,585 E. Evergreen,Kalispell,MT,59901,30029,48.2272,-114.256971,5,4,351,ccd+soa
+301092000967,301092000967,3000335,Evergreen Junior High,middle,5-8,public,regular,3010920,Evergreen Elem,20 West Evergreen Drive,Kalispell,MT,59901,30029,48.224344,-114.278787,6,2,292,ccd+soa
+301095000296,301095000296,3000336,Bissell School,elementary,PK-6,public,regular,3010950,Olney-Bissell Elem,5955 Farm To Market Road,Whitefish,MT,59937,30029,48.36949,-114.457972,,3,74,ccd+soa
+301095000969,301095000969,3000337,Bissell 7-8,middle,7-8,public,regular,3010950,Olney-Bissell Elem,5955 Farm To Market Road,Whitefish,MT,59937,30029,48.36949,-114.457972,,,18,ccd+soa
+301110000300,301110000300,3000341,Florence-Carlton El Schl,elementary,PK-5,public,regular,3011100,Florence-Carlton K-12 Schls,5602 Old Highway 93,Florence,MT,59833,30081,46.640754,-114.076686,7,3,344,ccd+soa
+301110000301,301110000301,3000342,Florence-Carlton HS,high,9-12,public,regular,3011100,Florence-Carlton K-12 Schls,5602 Old Highway 93,Florence,MT,59833,30081,46.640754,-114.076686,4,3,249,ccd+soa
+301110001039,301110001039,3000343,Florence-Carlton 6-8,middle,6-8,public,regular,3011100,Florence-Carlton K-12 Schls,5602 Old Highway 93,Florence,MT,59833,30081,46.640754,-114.076686,5,1,201,ccd+soa
+301116000302,301116000302,3000344,Forsyth 7-8,middle,7-8,public,regular,3011160,Forsyth Elem,917 Park,Forsyth,MT,59327,30087,46.269047,-106.681011,8,,44,ccd+soa
+301116000303,301116000303,3000345,Forsyth Elementary School,elementary,PK-6,public,regular,3011160,Forsyth Elem,1850 Cedar,Forsyth,MT,59327,30087,46.271005,-106.667591,6,,143,ccd+soa
+301119000304,301119000304,3000346,Forsyth High School,high,9-12,public,regular,3011190,Forsyth H S,917 Park,Forsyth,MT,59327,30087,46.268779,-106.681475,6,3,100,ccd+soa
+301124000305,301124000305,3000347,Fort Benton 7-8,middle,7-8,public,regular,3011240,Fort Benton Elem,1820 Washington,Fort Benton,MT,59442,30015,47.823062,-110.667379,9,1,55,ccd+soa
+301124000306,301124000306,3000348,Fort Benton School,elementary,PK-6,public,regular,3011240,Fort Benton Elem,1406 Franklin,Fort Benton,MT,59442,30015,47.818567,-110.670599,8,3,179,ccd+soa
+301126000307,301126000307,3000349,Fort Benton High School,high,9-12,public,regular,3011260,Fort Benton H S,1820 Washington,Fort Benton,MT,59442,30015,47.823062,-110.667379,7,2,111,ccd+soa
+301134000309,301134000309,3000350,Fortine School,elementary,PK-6,public,regular,3011340,Fortine Elem,358 Meadow Creek Rd.,Fortine,MT,59918,30053,48.764417,-114.90491,,6,50,ccd+soa
+301134001103,301134001103,3001357,Fortine 7-8,middle,7-8,public,regular,3011340,Fortine Elem,358 Meadow Creek Road,Fortine,MT,59918,30053,48.764417,-114.90491,,,14,ccd+soa
+301142000310,301142000310,3000351,Frazer Elementary,elementary,PK-6,public,regular,3011420,Frazer Elem,325 6th Street,Frazer,MT,59225,30105,48.058335,-106.046958,,,52,ccd+soa
+301142001072,301142001072,3000352,Frazer 7-8,middle,7-8,public,regular,3011420,Frazer Elem,325 6th Street,Frazer,MT,59225,30105,48.058335,-106.046958,,,14,ccd+soa
+301146000311,301146000311,3000353,Frazer High School,high,9-12,public,regular,3011460,Frazer H S,325 6th Street,Frazer,MT,59225,30105,48.058335,-106.046958,2,2,29,ccd+soa
+301152000312,301152000312,3000354,Frenchtown Elementary School,elementary,PK-3,public,regular,3011520,Frenchtown K-12 Schools,16495 Main Street,Frenchtown,MT,59834,30063,47.011367,-114.226655,4,,439,ccd+soa
+301152000313,301152000313,3000355,Frenchtown High School,high,9-12,public,regular,3011520,Frenchtown K-12 Schools,17620 Frontage Road,Frenchtown,MT,59834,30063,47.021655,-114.242095,8,5,453,ccd+soa
+301152001019,301152001019,3000356,Frenchtown 6-8,middle,6-8,public,regular,3011520,Frenchtown K-12 Schools,17620 Frontage Road,Frenchtown,MT,59834,30063,47.021655,-114.242095,3,,319,ccd+soa
+301152001105,301152001105,3001359,Frenchtown Intermediate School,elementary,4-5,public,regular,3011520,Frenchtown K-12 Schools,16495 Main Street,Frenchtown,MT,59834,30063,47.011791,-114.22629,1,2,174,ccd+soa
+301155000314,301155000314,3000357,Froid Elementary School,elementary,PK-6,public,regular,3011550,Froid Elem,408 1st Street S,Froid,MT,59226,30085,48.335885,-104.48815,,,30,ccd+soa
+301155001048,301155001048,3000358,Froid 7-8,middle,7-8,public,regular,3011550,Froid Elem,408 1st Street S,Froid,MT,59226,30085,48.335885,-104.48815,,,14,ccd+soa
+301158000315,301158000315,3000359,Froid High School,high,9-12,public,regular,3011580,Froid H S,408 1st Street S,Froid,MT,59226,30085,48.335885,-104.48815,10,,38,ccd+soa
+301165000316,301165000316,3000360,Fromberg School,elementary,PK-5,public,regular,3011650,Fromberg K-12,319 School Street,Fromberg,MT,59029,30009,45.39319,-108.912264,,1,44,ccd+soa
+301165000317,301165000317,3000362,Fromberg High School,high,9-12,public,regular,3011650,Fromberg K-12,319 School Street,Fromberg,MT,59029,30009,45.39319,-108.912264,9,2,23,ccd+soa
+301165000938,301165000938,3000361,Fromberg Middle School,middle,6-8,public,regular,3011650,Fromberg K-12,319 School Street,Fromberg,MT,59029,30009,45.39319,-108.912264,,1,18,ccd+soa
+301167000318,301167000318,3000363,Frontier School,elementary,PK-6,public,regular,3011670,Frontier Elem,6996 Roy St.,Wolf Point,MT,59201,30085,48.093408,-105.559871,6,,90,ccd+soa
+301167001043,301167001043,3000364,Frontier 7-8,middle,7-8,public,regular,3011670,Frontier Elem,6996 Roy St.,Wolf Point,MT,59201,30085,48.093408,-105.559871,3,,23,ccd+soa
+301173000319,301173000319,,Galata School,elementary,PK-8,public,regular,3011730,Galata Elem,10 Divison Avenue,Galata,MT,59444,30101,48.478069,-111.352126,,,1,ccd
+301179000320,301179000320,3000366,Gallatin Gateway School,elementary,PK-6,public,regular,3011790,Gallatin Gateway Elem,100 Mill Street,Gallatin Gateway,MT,59730,30031,45.590746,-111.200426,5,6,107,ccd+soa
+301179000975,301179000975,3000367,Gallatin Gateway 7-8,middle,7-8,public,regular,3011790,Gallatin Gateway Elem,100 Mill Street,Gallatin Gateway,MT,59730,30031,45.590746,-111.200426,,,27,ccd+soa
+301182000321,301182000321,3000368,Gardiner School,elementary,PK-6,public,regular,3011820,Gardiner Elem,510 Stone Street,Gardiner,MT,59030,30067,45.03178,-110.7112,,,62,ccd+soa
+301182001022,301182001022,3000369,Gardiner 7-8,middle,7-8,public,regular,3011820,Gardiner Elem,510 Stone Street,Gardiner,MT,59030,30067,45.03178,-110.7112,,,27,ccd+soa
+301185000322,301185000322,3000370,Gardiner High School,high,9-12,public,regular,3011850,Gardiner H S,510 Stone Street,Gardiner,MT,59030,30067,45.03178,-110.7112,7,2,48,ccd+soa
+301188000323,301188000323,3000371,Garfield Co Dist HS,high,9-12,public,regular,3011880,Garfield County H S,324 Marguerite St,Jordan,MT,59337,30033,47.318563,-106.907222,8,,57,ccd+soa
+301199000328,301199000328,,Ross School,elementary,PK-8,public,regular,3011990,Ross Elem,1491 Old Stage Road,Mosby,MT,59058,30033,47.1819,-107.923348,,,2,ccd
+301221000332,301221000332,3000375,Geraldine Elementary,elementary,PK-6,public,regular,3012210,Geraldine K-12,238 Brewster St,Geraldine,MT,59446,30015,47.603175,-110.269623,,,40,ccd+soa
+301221000333,301221000333,3000377,Geraldine High School,high,9-12,public,regular,3012210,Geraldine K-12,238 Brewster St,Geraldine,MT,59446,30015,47.603175,-110.269623,9,1,16,ccd+soa
+301221000948,301221000948,3000376,Geraldine Middle School,middle,7-8,public,regular,3012210,Geraldine K-12,238 Brewster St,Geraldine,MT,59446,30015,47.603175,-110.269623,,,12,ccd+soa
+301230000334,301230000334,3000378,Geyser School,elementary,PK-6,public,regular,3012300,Geyser K-12 Schools,103 3rd St East,Geyser,MT,59447,30045,47.25753,-110.492905,,,16,ccd+soa
+301230000335,301230000335,3000381,Geyser High School,high,9-12,public,regular,3012300,Geyser K-12 Schools,103 3rd St East,Geyser,MT,59447,30045,47.25753,-110.492905,10,,16,ccd+soa
+301230000993,301230000993,3000380,Geyser 7-8,middle,7-8,public,regular,3012300,Geyser K-12 Schools,103 3rd St East,Geyser,MT,59447,30045,47.25753,-110.492905,,,4,ccd+soa
+301235000336,301235000336,3000382,Gildford Colony School,elementary,PK-8,public,regular,3012350,Gildford Colony Elem,21719 Road 160 N,Gildford,MT,59525,30041,48.802565,-110.287384,,,15,ccd+soa
+301242000340,301242000340,3000383,Irle Elementary School,elementary,PK-5,public,regular,3012420,Glasgow K-12 Schools,825 8th North,Glasgow,MT,59230,30105,48.20463,-106.636675,3,1,375,ccd+soa
+301242000343,301242000343,3000385,Glasgow High School,high,9-12,public,regular,3012420,Glasgow K-12 Schools,175 Aberdeen Street,Glasgow,MT,59230,30105,48.203641,-106.613115,4,1,228,ccd+soa
+301242000880,301242000880,3000386,Glasgow Middle School,middle,6-8,public,regular,3012420,Glasgow K-12 Schools,11 Lasar Drive,Glasgow,MT,59230,30105,48.195835,-106.618862,3,,174,ccd+soa
+301251000344,301251000344,3000388,Jefferson School,elementary,PK-2,public,regular,3012510,Glendive Elem,800 Jefferson School Road,Glendive,MT,59330,30021,47.108909,-104.748022,,1,269,ccd+soa
+301251000345,301251000345,3000389,Lincoln School,elementary,3-5,public,regular,3012510,Glendive Elem,213 South Nowlan,Glendive,MT,59330,30021,47.100248,-104.708853,3,2,259,ccd+soa
+301251000952,301251000952,3000390,Washington Middle School,middle,6-8,public,regular,3012510,Glendive Elem,505 North Meade Ave,Glendive,MT,59330,30021,47.109668,-104.71284,2,3,236,ccd+soa
+301260000348,301260000348,3000392,Golden Ridge School,elementary,PK-8,public,regular,3012600,Golden Ridge Elem,1374 Hiway 408,Fairfield,MT,59436,30099,47.567382,-112.227534,,,7,ccd+soa
+301284000349,301284000349,3000393,Granite High School,high,9-12,public,regular,3012840,Philipsburg K-12 Schools,407 Schnepel St,Philipsburg,MT,59858,30039,46.32893,-113.296482,7,,55,ccd+soa
+301284000616,301284000616,3000394,Philipsburg School,elementary,PK-6,public,regular,3012840,Philipsburg K-12 Schools,501 Schnepel St,Philipsburg,MT,59858,30039,46.329475,-113.296396,,,103,ccd+soa
+301284000983,301284000983,3000395,Philipsburg 7-8,middle,7-8,public,regular,3012840,Philipsburg K-12 Schools,407 Schnepel St,Philipsburg,MT,59858,30039,46.32893,-113.296482,9,,23,ccd+soa
+301290000350,301290000350,3000396,Grant School,elementary,PK-8,public,regular,3012900,Grant Elem,12420 MT Hwy 324,Dillon,MT,59725,30001,45.007739,-113.064428,,,9,ccd+soa
+301296000351,301296000351,3000397,Grass Range School,elementary,PK-6,public,regular,3012960,Grass Range Elem,310 East 2nd Street,Grass Range,MT,59032,30027,47.024035,-108.800521,,,45,ccd+soa
+301296000955,301296000955,3000398,Grass Range 7-8,middle,7-8,public,regular,3012960,Grass Range Elem,310 East 2nd Street,Grass Range,MT,59032,30027,47.024035,-108.800521,,,10,ccd+soa
+301299000352,301299000352,3000399,Grass Range High School,high,9-12,public,regular,3012990,Grass Range H S,310 East 2nd Street,Grass Range,MT,59032,30027,47.024035,-108.800521,9,,28,ccd+soa
+301304000357,301304000357,3000400,Chief Joseph School,elementary,PK-6,public,regular,3013040,Great Falls Elem,5305 3rd Avenue South,Great Falls,MT,59405,30013,47.502404,-111.219458,7,2,262,ccd+soa
+301304000361,301304000361,3000401,Lewis & Clark School,elementary,PK-6,public,regular,3013040,Great Falls Elem,3800 1st Avenue South,Great Falls,MT,59405,30013,47.504022,-111.240678,4,3,326,ccd+soa
+301304000362,301304000362,3000402,Lincoln School,elementary,PK-6,public,regular,3013040,Great Falls Elem,624 27th Street South,Great Falls,MT,59405,30013,47.497455,-111.261481,6,4,384,ccd+soa
+301304000363,301304000363,3000403,Longfellow School,elementary,PK-6,public,regular,3013040,Great Falls Elem,1100 6th Ave So,Great Falls,MT,59405,30013,47.498209,-111.288606,2,5,316,ccd+soa
+301304000365,301304000365,3000404,Loy School,elementary,PK-6,public,regular,3013040,Great Falls Elem,501 57th Street North,Great Falls,MT,59405,30013,47.510951,-111.214286,6,6,405,ccd+soa
+301304000367,301304000367,3000405,Meadow Lark School,elementary,PK-6,public,regular,3013040,Great Falls Elem,2204 Fox Farm Road,Great Falls,MT,59404,30013,47.482623,-111.328456,9,3,531,ccd+soa
+301304000368,301304000368,3000406,Morningside School,elementary,PK-6,public,regular,3013040,Great Falls Elem,4119 7th Avenue North,Great Falls,MT,59401,30013,47.513132,-111.235316,4,4,204,ccd+soa
+301304000369,301304000369,3000407,Mountain View School,elementary,PK-6,public,regular,3013040,Great Falls Elem,3420 15th Avenue South,Great Falls,MT,59405,30013,47.487273,-111.245037,5,,330,ccd+soa
+301304000370,301304000370,3000408,Riverview School,elementary,PK-6,public,regular,3013040,Great Falls Elem,100 Smelter Avenue,Great Falls,MT,59404,30013,47.523939,-111.314737,6,1,449,ccd+soa
+301304000371,301304000371,3000409,Roosevelt School,elementary,"PK, K-6",public,,3013040,Great Falls Elementary School District,2501 2nd Avenue North,Great Falls,MT,59401,,47.508041,-111.26355,,3,,soa
+301304000373,301304000373,3000410,Sacajawea School,elementary,PK-6,public,regular,3013040,Great Falls Elem,630 Sacajawea Drive,Great Falls,MT,59404,30013,47.532475,-111.298548,6,8,398,ccd+soa
+301304000376,301304000376,3000411,Sunnyside School,elementary,PK-6,public,regular,3013040,Great Falls Elem,1800 19th Street South,Great Falls,MT,59405,30013,47.485728,-111.275867,6,4,406,ccd+soa
+301304000377,301304000377,3000412,Valley View School,elementary,PK-6,public,regular,3013040,Great Falls Elem,900 Avenue A NW,Great Falls,MT,59404,30013,47.518326,-111.327352,5,7,304,ccd+soa
+301304000378,301304000378,3000413,Whittier School,elementary,PK-6,public,regular,3013040,Great Falls Elem,305 8th Street North,Great Falls,MT,59401,30013,47.508867,-111.293394,3,3,189,ccd+soa
+301304000881,301304000881,3000414,West Elementary,elementary,PK-6,public,regular,3013040,Great Falls Elem,1205 1st Avenue NW,Great Falls,MT,59404,30013,47.509236,-111.3328,4,5,463,ccd+soa
+301304000882,301304000882,3000415,East Middle School,middle,7-8,public,regular,3013040,Great Falls Elem,4040 Central Avenue,Great Falls,MT,59405,30013,47.503635,-111.236669,4,2,773,ccd+soa
+301304000883,301304000883,3000416,North Middle School,middle,7-8,public,regular,3013040,Great Falls Elem,2601 8th Street NE,Great Falls,MT,59404,30013,47.529734,-111.29291,5,5,720,ccd+soa
+301304001121,301304001121,3001404,Giant Springs Elementary,elementary,PK-6,public,regular,3013040,Great Falls Elem,520 32nd Street North,Great Falls,MT,59401,30013,47.510581,-111.253032,2,4,439,ccd+soa
+301305000379,301305000379,3000418,C M Russell High School,high,9-12,public,regular,3013050,Great Falls H S,228 17th Avenue NW,Great Falls,MT,59404,30013,47.520265,-111.319233,4,8,1452,ccd+soa
+301305000380,301305000380,3000419,Great Falls High School,high,9-12,public,regular,3013050,Great Falls H S,1900 2nd Avenue South,Great Falls,MT,59405,30013,47.501853,-111.273834,2,4,1612,ccd+soa
+301311000068,301311000068,3000420,Greenfield 7-8,middle,7-8,public,regular,3013110,Greenfield Elem,590 Hwy 431,Fairfield,MT,59436,30099,47.638851,-111.86137,,,22,ccd+soa
+301311000381,301311000381,3000421,Greenfield School,elementary,PK-6,public,regular,3013110,Greenfield Elem,590 Hwy 431,Fairfield,MT,59436,30099,47.638869,-111.861328,5,,62,ccd+soa
+301314000382,301314000382,3000422,Greycliff School,elementary,PK-8,public,regular,3013140,Greycliff Elem,301 A Street,Greycliff,MT,59033,30097,45.762077,-109.785473,,,2,ccd+soa
+301320000383,301320000383,3000423,Hall School,elementary,PK-8,public,regular,3013200,Hall Elem,109 West Main,Hall,MT,59837,30039,46.585801,-113.197922,,1,19,ccd+soa
+301326000384,301326000384,3000424,Daly School,elementary,K-4,public,regular,3013260,Hamilton K-12 Schools,208 Daly Avenue,Hamilton,MT,59840,30081,46.239923,-114.148622,4,7,554,ccd+soa
+301326000387,301326000387,3000426,Washington School,elementary,PK-K,public,regular,3013260,Hamilton K-12 Schools,225 North 5th Street,Hamilton,MT,59840,30081,46.248585,-114.162292,,5,67,ccd+soa
+301326000388,301326000388,3000427,Hamilton Middle School,middle,5-8,public,regular,3013260,Hamilton K-12 Schools,209 South 5th St,Hamilton,MT,59840,30081,46.245022,-114.162448,3,3,484,ccd+soa
+301326000389,301326000389,3000428,Hamilton High School,high,9-12,public,regular,3013260,Hamilton K-12 Schools,327 Fairgrounds Road,Hamilton,MT,59840,30081,46.25429,-114.141661,8,3,555,ccd+soa
+301328000338,301328000338,,Hammond School,elementary,PK-8,public,regular,3013280,Hawks Home Elem,10851 Highway 212,Hammond,MT,59332,30011,45.22625,-104.916378,,,9,ccd
+301328001095,301328001095,,Hawks Home School,elementary,PK-8,public,regular,3013280,Hawks Home Elem,1461 Hammond Road,Hammond,MT,59332,30011,45.391996,-104.650847,,,4,ccd
+301331000392,301331000392,3000430,Crow Agency School,elementary,PK-5,public,regular,3013310,Hardin Elem,Ammaachimuua Street,Crow Agency,MT,59022,30003,45.605624,-107.458672,,,279,ccd+soa
+301331000393,301331000393,3000431,Fort Smith School,elementary,PK-5,public,regular,3013310,Hardin Elem,502 Avenue C,Fort Smith,MT,59035,30003,45.308113,-107.932308,,,19,ccd+soa
+301331000394,301331000394,3000432,Hardin Middle School,middle,6-8,public,regular,3013310,Hardin Elem,611 W 5th Street,Hardin,MT,59034,30003,45.734275,-107.615667,2,3,370,ccd+soa
+301331000395,301331000395,3000433,Hardin Intermediate,elementary,3-5,public,regular,3013310,Hardin Elem,631 W 5th Street,Hardin,MT,59034,30003,45.73376,-107.616338,3,1,280,ccd+soa
+301331000396,301331000396,3000434,Hardin Primary,elementary,PK-2,public,regular,3013310,Hardin Elem,314 W 3rd Street,Hardin,MT,59034,30003,45.730897,-107.611486,,2,304,ccd+soa
+301334000397,301334000397,3000435,Hardin High School,high,9-12,public,regular,3013340,Hardin H S,702 N Terry Avenue,Hardin,MT,59034,30003,45.734987,-107.615632,1,4,540,ccd+soa
+301336000398,301336000398,3000436,Plenty Coups High School,high,9-12,public,regular,3013360,Plenty Coups H S,1 High School Lane,Pryor,MT,59066,30003,45.426072,-108.536404,1,,51,ccd+soa
+301339500399,301339500399,3000437,Harlem Elementary School,elementary,PK-6,public,regular,3013395,Harlem Elem,110 3rd Ave SW,Harlem,MT,59526,30005,48.530424,-108.78854,5,,364,ccd+soa
+301339500909,301339500909,3000438,Harlem 7-8,middle,7-8,public,regular,3013395,Harlem Elem,610 1st Ave SE,Harlem,MT,59526,30005,48.529761,-108.776692,1,,92,ccd+soa
+301340000400,301340000400,3000439,Harlem High School,high,9-12,public,regular,3013400,Harlem H S,610 1st Ave SE,Harlem,MT,59526,30005,48.529761,-108.776692,1,2,165,ccd+soa
+301347000401,301347000401,3000440,Hillcrest School,elementary,PK-8,public,regular,3013470,Harlowton K-12,500 B Avenue NE,Harlowton,MT,59036,30107,46.440364,-109.830575,4,,169,ccd+soa
+301347000402,301347000402,3000442,Harlowton High School,high,9-12,public,regular,3013470,Harlowton K-12,304 Division St,Harlowton,MT,59036,30107,46.436026,-109.82866,3,2,70,ccd+soa
+301347001076,301347001076,3000441,Hillcrest 7-8,middle,7-8,public,regular,3013470,Harlowton K-12,304 Division St,Harlowton,MT,59036,30107,46.436026,-109.82866,,,28,ccd+soa
+301353000403,301353000403,3000443,Harrison School,elementary,PK-6,public,regular,3013530,Harrison K-12 Schools,120 Harrison St,Harrison,MT,59735,30057,45.699379,-111.784913,,2,62,ccd+soa
+301353000404,301353000404,3000444,Harrison High School,high,9-12,public,regular,3013530,Harrison K-12 Schools,120 Harrison St,Harrison,MT,59735,30057,45.699379,-111.784913,4,2,28,ccd+soa
+301353001003,301353001003,3000445,Harrison 7-8,middle,7-8,public,regular,3013530,Harrison K-12 Schools,120 Harrison St,Harrison,MT,59735,30057,45.699379,-111.784913,,,9,ccd+soa
+301356000406,301356000406,3000447,Havre Middle School,middle,6-8,public,regular,3013560,Havre Elem,1441 11th Street West,Havre,MT,59501,30041,48.544448,-109.707881,5,1,377,ccd+soa
+301356000408,301356000408,3000448,Highland Park School,elementary,PK-1,public,regular,3013560,Havre Elem,1207 Washington,Havre,MT,59501,30041,48.541153,-109.699119,,,273,ccd+soa
+301356000409,301356000409,3000449,Lincoln-McKinley School,elementary,2-3,public,regular,3013560,Havre Elem,801 4th Street,Havre,MT,59501,30041,48.550215,-109.6703,5,1,295,ccd+soa
+301356000410,301356000410,3000450,Sunnyside School,elementary,K-8,public,regular,3013560,Havre Elem,601 14th Street,Havre,MT,59501,30041,48.540075,-109.676221,5,,325,ccd+soa
+301359000411,301359000411,3000451,Havre High School,high,9-12,public,regular,3013590,Havre H S,900 18th Street,Havre,MT,59501,30041,48.534728,-109.672358,2,,515,ccd+soa
+301366000097,301366000097,3000452,Lodge Pole School,elementary,PK-6,public,regular,3013660,Hays-Lodge Pole K-12 Schls,197 School Road,Hays,MT,59527,30005,47.997681,-108.688427,3,,140,ccd+soa
+301366000413,301366000413,3000453,Hays-Lodge Pole High Sch,high,9-12,public,regular,3013660,Hays-Lodge Pole K-12 Schls,197 School Road,Hays,MT,59527,30005,47.997681,-108.688427,1,,94,ccd+soa
+301366000934,301366000934,3000454,Hays-Lodge Pole 7-8,middle,7-8,public,regular,3013660,Hays-Lodge Pole K-12 Schls,197 School Road,Hays,MT,59527,30005,47.997681,-108.688427,1,,32,ccd+soa
+301380000426,301380000426,3000457,Helena Flats School,elementary,PK-6,public,regular,3013800,Helena Flats Elem,1000 Helena Flats Road,Kalispell,MT,59901,30029,48.255403,-114.25601,4,4,240,ccd+soa
+301380000964,301380000964,3000458,Helena Flats 7-8,middle,7-8,public,regular,3013800,Helena Flats Elem,1000 Helena Flats Road,Kalispell,MT,59901,30029,48.255403,-114.25601,5,,46,ccd+soa
+301383000429,301383000429,3000459,Capital High School,high,9-12,public,regular,3013830,Helena H S,100 Valley Drive,Helena,MT,59601,30049,46.614442,-112.048434,7,2,1367,ccd+soa
+301383000430,301383000430,3000460,Helena High School,high,9-12,public,regular,3013830,Helena H S,1300 Billings Avenue,Helena,MT,59601,30049,46.595137,-112.018548,9,3,1087,ccd+soa
+301386000432,301386000432,3000461,Hellgate Elem Lower Grades,elementary,2-3,public,regular,3013860,Hellgate Elem,2365 Flynn Lane,Missoula,MT,59808,30063,46.892952,-114.05876,,4,343,ccd+soa
+301386001010,301386001010,3000462,Hellgate Middle School,middle,7-8,public,regular,3013860,Hellgate Elem,2375 Flynn Lane,Missoula,MT,59802,30063,46.89408,-114.059375,5,3,300,ccd+soa
+301386001119,301386001119,3001403,Hellgate El Intermediate,middle,4-6,public,regular,3013860,Hellgate Elem,2355 Flynn Lane,Missoula,MT,59808,30063,46.894237,-114.057577,6,,525,ccd+soa
+301386001127,301386001127,3001441,Hellgate El Primary Grades,elementary,PK-1,public,regular,3013860,Hellgate Elem,2365 Flynne Lane,Missoula,MT,59808,30063,46.892985,-114.055907,,,292,ccd+soa
+301389000433,301389000433,3000463,Helmville School,elementary,PK-8,public,regular,3013890,Helmville Elem,201 Schoolhouse Rd,Helmville,MT,59843,30077,46.865727,-112.959855,,,12,ccd+soa
+301407000436,301407000436,3000464,Highwood School,elementary,PK-5,public,regular,3014070,Highwood K-12,160 West Street South,Highwood,MT,59450,30015,47.5842,-110.7973,,1,60,ccd+soa
+301407000437,301407000437,3000466,Highwood High School,high,9-12,public,regular,3014070,Highwood K-12,160 West Street South,Highwood,MT,59450,30015,47.5842,-110.7973,2,,32,ccd+soa
+301407000947,301407000947,3000465,Highwood Middle School,middle,6-8,public,regular,3014070,Highwood K-12,160 West Street South,Highwood,MT,59450,30015,47.5842,-110.7973,,,16,ccd+soa
+301415000439,301415000439,3000467,Cottonwood School,elementary,PK-8,public,regular,3014150,Cottonwood Elem,14627 Wildhorse Road,Havre,MT,59501,30041,48.779758,-109.988368,,,19,ccd+soa
+301434000443,301434000443,3000468,Hinsdale School,elementary,PK-6,public,regular,3014340,Hinsdale Elem,600 North Montana,Hinsdale,MT,59241,30105,48.394822,-107.084446,,,30,ccd+soa
+301434001073,301434001073,3000469,Hinsdale 7-8,middle,7-8,public,regular,3014340,Hinsdale Elem,600 North Montana,Hinsdale,MT,59241,30105,48.394822,-107.084446,,1,4,ccd+soa
+301437000444,301437000444,3000470,Hinsdale High School,high,9-12,public,regular,3014370,Hinsdale H S,600 North Montana,Hinsdale,MT,59241,30105,48.394822,-107.084446,10,,19,ccd+soa
+301443000445,301443000445,3000471,Hobson School,elementary,PK-5,public,regular,3014430,Hobson K-12 Schools,108 6th Street E,Hobson,MT,59452,30045,46.998286,-109.873491,,,60,ccd+soa
+301443000446,301443000446,3000472,Hobson High School,high,9-12,public,regular,3014430,Hobson K-12 Schools,108 6th Street E,Hobson,MT,59452,30045,46.998286,-109.873491,10,,39,ccd+soa
+301443000992,301443000992,3000473,Hobson 6-8,middle,6-8,public,regular,3014430,Hobson K-12 Schools,108 6th Street E,Hobson,MT,59452,30045,46.998286,-109.873491,,,30,ccd+soa
+301464000448,301464000448,3000474,Hot Springs School,elementary,PK-6,public,regular,3014640,Hot Springs K-12,301 Broadway,Hot Springs,MT,59845,30089,47.608584,-114.664771,,,90,ccd+soa
+301464000449,301464000449,3000476,Hot Springs High School,high,9-12,public,regular,3014640,Hot Springs K-12,301 Broadway,Hot Springs,MT,59845,30089,47.608584,-114.664771,1,,51,ccd+soa
+301464001054,301464001054,3000475,Hot Springs 7-8,middle,7-8,public,regular,3014640,Hot Springs K-12,301 Broadway,Hot Springs,MT,59845,30089,47.608584,-114.664771,,,18,ccd+soa
+301470000450,301470000450,3000477,Huntley Project Elem K-6,elementary,PK-6,public,regular,3014700,Huntley Project K-12 Schools,1477 Ash Street,Worden,MT,59088,30111,45.959961,-108.166374,4,1,427,ccd+soa
+301470000452,301470000452,3000478,Huntley Project High Schl,high,9-12,public,regular,3014700,Huntley Project K-12 Schools,1477 Ash Street,Worden,MT,59088,30111,45.960751,-108.165783,4,1,218,ccd+soa
+301470000887,301470000887,3000479,Huntley Project 7-8,middle,7-8,public,regular,3014700,Huntley Project K-12 Schools,1477 Ash Street,Worden,MT,59088,30111,45.960751,-108.165783,2,,128,ccd+soa
+301476000453,301476000453,3000480,Hysham School,elementary,PK-6,public,regular,3014760,Hysham K-12 Schools,115 Summit Street,Hysham,MT,59038,30103,46.292668,-107.231398,,,59,ccd+soa
+301476000454,301476000454,3000481,Hysham High School,high,9-12,public,regular,3014760,Hysham K-12 Schools,115 Summit Street,Hysham,MT,59038,30103,46.292668,-107.231398,9,2,14,ccd+soa
+301476001070,301476001070,3000482,Hysham 7-8,middle,7-8,public,regular,3014760,Hysham K-12 Schools,115 Summit Street,Hysham,MT,59038,30103,46.292668,-107.231398,,,12,ccd+soa
+301482000455,301482000455,3000483,Independent School,elementary,PK-6,public,regular,3014820,Independent Elem,2907 Roundup Road,Billings,MT,59105,30111,45.851107,-108.46532,6,2,299,ccd+soa
+301506000459,301506000459,3000487,Jackson School,elementary,PK-8,public,regular,3015060,Jackson Elem,415 Jardine,Jackson,MT,59736,30001,45.370542,-113.410082,,3,2,ccd+soa
+301512000461,301512000461,3000489,Jefferson High School,high,9-12,public,regular,3015120,Jefferson H S,312 South Main,Boulder,MT,59632,30043,46.233668,-112.11948,3,3,297,ccd+soa
+301520000463,301520000463,3000491,Joliet School,elementary,PK-5,public,regular,3015200,Joliet Elem,300 N Park St,Joliet,MT,59041,30009,45.487427,-108.973982,4,,166,ccd+soa
+301520000910,301520000910,3000492,Joliet Middle School,middle,6-8,public,regular,3015200,Joliet Elem,300 N Park St,Joliet,MT,59041,30009,45.487427,-108.973982,4,,102,ccd+soa
+301526000464,301526000464,3000493,Joliet High School,high,9-12,public,regular,3015260,Joliet H S,300 N Park St,Joliet,MT,59041,30009,45.487427,-108.973982,7,3,140,ccd+soa
+301534000467,301534000467,3000494,Jordan Elementary School,elementary,PK-6,public,regular,3015340,Jordan Elem,324 Marguerite St,Jordan,MT,59337,30033,47.318563,-106.907222,,1,83,ccd+soa
+301534000979,301534000979,3000495,Jordan 7-8,middle,7-8,public,regular,3015340,Jordan Elem,324 Marguerite St,Jordan,MT,59337,30033,47.318563,-106.907222,,,23,ccd+soa
+301536000468,301536000468,3000496,Judith Gap School,elementary,PK-6,public,regular,3015360,Judith Gap Elem,306 4th Avenue,Judith Gap,MT,59453,30107,46.679495,-109.753104,,,22,ccd+soa
+301536001077,301536001077,3000497,Judith Gap 7-8,middle,7-8,public,regular,3015360,Judith Gap Elem,306 4th Avenue,Judith Gap,MT,59453,30107,46.679495,-109.753104,,,4,ccd+soa
+301539000469,301539000469,3000498,Judith Gap High School,high,9-12,public,regular,3015390,Judith Gap H S,306 4th Avenue,Judith Gap,MT,59453,30107,46.679495,-109.753104,10,,6,ccd+soa
+301542000358,301542000358,3001214,Glacier High School,high,9-12,public,regular,3015420,Flathead H S,375 Wolfpack Way,Kalispell,MT,59901,30029,48.23917,-114.3452,5,7,1477,ccd+soa
+301542000470,301542000470,3000499,Flathead High School,high,9-12,public,regular,3015420,Flathead H S,644 4th Avenue West,Kalispell,MT,59901,30029,48.191289,-114.317879,3,8,1628,ccd+soa
+301545000086,301545000086,3000501,Kalispell Middle School,middle,6-8,public,regular,3015450,Kalispell Elem,205 NW Lane,Kalispell,MT,59901,30029,48.216209,-114.332932,7,6,1024,ccd+soa
+301545000471,301545000471,3000502,Cornelius Hedges School,elementary,PK-5,public,regular,3015450,Kalispell Elem,827 4th Avenue E,Kalispell,MT,59901,30029,48.191607,-114.30399,5,2,320,ccd+soa
+301545000472,301545000472,3000503,Edgerton School,elementary,PK-5,public,regular,3015450,Kalispell Elem,1400 Whitefish Stage,Kalispell,MT,59901,30029,48.229334,-114.310132,6,4,509,ccd+soa
+301545000473,301545000473,3000504,Elrod School,elementary,PK-5,public,regular,3015450,Kalispell Elem,412 3rd Avenue W,Kalispell,MT,59901,30029,48.193683,-114.3171,4,8,211,ccd+soa
+301545000474,301545000474,3000505,Lillian Peterson School,elementary,PK-5,public,regular,3015450,Kalispell Elem,1119 2nd Street W,Kalispell,MT,59901,30029,48.19361,-114.329707,6,3,351,ccd+soa
+301545000475,301545000475,3000506,Russell School,elementary,PK-5,public,regular,3015450,Kalispell Elem,227 West Nevada,Kalispell,MT,59901,30029,48.205737,-114.320405,9,7,216,ccd+soa
+301545001120,301545001120,3001402,Jeannette Rankin Elementary Sc,elementary,PK-5,public,regular,3015450,Kalispell Elem,2155 Airport Road,Kalispell,MT,59901,30029,48.170797,-114.30826,5,,426,ccd+soa
+301551000478,301551000478,3000509,Kester School,elementary,PK-8,public,regular,3015510,Kester Elem,2031 Haxby Rd,Jordan,MT,59337,30033,47.573228,-106.666715,,,3,ccd+soa
+301557000130,301557000130,3000510,Kila 7-8,middle,7-8,public,regular,3015570,Kila Elem,395 Kila Road,Kila,MT,59920,30029,48.121569,-114.457395,,,39,ccd+soa
+301557000480,301557000480,3000511,Kila School,elementary,PK-6,public,regular,3015570,Kila Elem,395 Kila Road,Kila,MT,59920,30029,48.121569,-114.457395,8,2,135,ccd+soa
+301561000481,301561000481,3000512,King Colony School,elementary,PK-8,public,regular,3015610,King Colony Elem,2370 King Colony Rd,Lewistown,MT,59457,30027,47.054492,-109.63863,,,7,ccd+soa
+301564000482,301564000482,3000513,Kircher School,elementary,PK-8,public,regular,3015640,Kircher Elem,331 Kircher Creek Road,Miles City,MT,59301,30017,46.447497,-105.781554,,,65,ccd+soa
+301569000483,301569000483,3000514,Knees School,elementary,PK-8,public,regular,3015690,Knees Elem,4177 Beaver Slide Rd,Carter,MT,59420,30015,48.031249,-111.323018,,,8,ccd+soa
+301590000487,301590000487,3000518,Dayton School,elementary,PK-6,public,regular,3015900,Upper West Shore Elem,506 B Street,Dayton,MT,59914,30047,47.865724,-114.279878,,,49,ccd+soa
+301593000489,301593000489,3000520,Salmon Prairie School,elementary,PK-8,public,regular,3015930,Swan Lake-Salmon Elem,40224 Salmon Prairie Rd,Swan Lake,MT,59911,30047,47.630843,-113.785274,,,4,ccd+soa
+301599000492,301599000492,,Lambert School,elementary,PK-6,public,regular,3015990,Lambert Elem,121 3rd Ave NW,Lambert,MT,59243,30083,47.68527,-104.621835,,,55,ccd
+301599001042,301599001042,,Lambert 7-8,middle,7-8,public,regular,3015990,Lambert Elem,121 3rd Ave NW,Lambert,MT,59243,30083,47.68527,-104.621835,,,17,ccd
+301602000493,301602000493,,Lambert High School,high,9-12,public,regular,3016020,Lambert H S,121 3rd Ave NW,Lambert,MT,59243,30083,47.68527,-104.621835,,,40,ccd
+301605000494,301605000494,3000524,Lame Deer School,elementary,PK-6,public,regular,3016050,Lame Deer Elem,103 Old School Street,Lame Deer,MT,59043,30087,45.61991,-106.669661,,2,309,ccd+soa
+301605001049,301605001049,3000525,Lame Deer 7-8,middle,7-8,public,regular,3016050,Lame Deer Elem,South Highway 39,Lame Deer,MT,59043,30087,45.590116,-106.656212,,,90,ccd+soa
+301611000241,301611000241,3000526,LaMotte 6-8,middle,6-8,public,regular,3016110,LaMotte Elem,841 Bear Canyon Road,Bozeman,MT,59715,30031,45.644069,-110.944657,,,14,ccd+soa
+301611000495,301611000495,3000527,LaMotte School,elementary,PK-5,public,regular,3016110,LaMotte Elem,841 Bear Canyon Road,Bozeman,MT,59715,30031,45.644069,-110.944657,,,34,ccd+soa
+301620000497,301620000497,3000529,Fred W Graff School,elementary,3-4,public,regular,3016200,Laurel Elem,417 East Sixth St,Laurel,MT,59044,30111,45.67488,-108.766028,3,2,237,ccd+soa
+301620000499,301620000499,3000531,West School,elementary,1-2,public,regular,3016200,Laurel Elem,502 Eighth Avenue,Laurel,MT,59044,30111,45.673964,-108.782447,,,264,ccd+soa
+301620000890,301620000890,3000532,Laurel Middle School,middle,5-8,public,regular,3016200,Laurel Elem,725 Washington Avenue,Laurel,MT,59044,30111,45.676575,-108.762705,2,4,551,ccd+soa
+301620001124,301620001124,3001443,South School,elementary,PK-K,public,regular,3016200,Laurel Elem,606 SW Fifth,Laurel,MT,59044,30111,45.661962,-108.779463,,,152,ccd+soa
+301623000501,301623000501,3000533,Laurel High School,high,9-12,public,regular,3016230,Laurel H S,203 East 8th Street,Laurel,MT,59044,30111,45.677216,-108.769536,3,1,609,ccd+soa
+301629000502,301629000502,3000534,Lavina Elementary,elementary,PK-5,public,regular,3016290,Lavina K-12 Schools,214 1st St East,Lavina,MT,59046,30037,46.292852,-108.93595,,2,37,ccd+soa
+301629000503,301629000503,3000535,Lavina High School,high,9-12,public,regular,3016290,Lavina K-12 Schools,214 1st St East,Lavina,MT,59046,30037,46.292852,-108.93595,9,,19,ccd+soa
+301629000982,301629000982,3000536,Lavina Middle School,middle,6-8,public,regular,3016290,Lavina K-12 Schools,214 1st St East,Lavina,MT,59046,30037,46.292852,-108.93595,,,17,ccd+soa
+301649000507,301649000507,3000538,Garfield School,elementary,PK-1,public,regular,3016490,Lewistown Elem,415 East Boulevard,Lewistown,MT,59457,30027,47.070898,-109.42189,,,188,ccd+soa
+301649000508,301649000508,3000539,Highland Park School,elementary,2-4,public,regular,3016490,Lewistown Elem,1312 7th Avenue North,Lewistown,MT,59457,30027,47.069646,-109.440757,4,,283,ccd+soa
+301649000509,301649000509,3000540,Lewis & Clark School,middle,5-6,public,regular,3016490,Lewistown Elem,212 Crystal Drive,Lewistown,MT,59457,30027,47.054551,-109.426591,6,1,204,ccd+soa
+301649000510,301649000510,3000541,Lewistown 7-8,middle,7-8,public,regular,3016490,Lewistown Elem,914 West Main,Lewistown,MT,59457,30027,47.061056,-109.433372,4,1,195,ccd+soa
+301653000512,301653000512,3000542,Libby Elementary School,elementary,PK-6,public,regular,3016530,Libby K-12 Schools,101 Ski Road,Libby,MT,59923,30053,48.384108,-115.571123,7,3,621,ccd+soa
+301653000517,301653000517,3000545,Libby Middle School,middle,7-8,public,regular,3016530,Libby K-12 Schools,150 Education Way,Libby,MT,59923,30053,48.394397,-115.57133,4,,180,ccd+soa
+301653000518,301653000518,3000546,Libby High School,high,9-12,public,regular,3016530,Libby K-12 Schools,150 Education Way,Libby,MT,59923,30053,48.394397,-115.57133,4,1,339,ccd+soa
+301671000519,301671000519,3000547,Lima School,elementary,PK-6,public,regular,3016710,Lima K-12 Schools,1 North Harrison,Lima,MT,59739,30001,44.634879,-112.592748,,,37,ccd+soa
+301671000520,301671000520,3000548,Lima High School,high,9-12,public,regular,3016710,Lima K-12 Schools,1 North Harrison,Lima,MT,59739,30001,44.634879,-112.592748,3,,18,ccd+soa
+301671000929,301671000929,3000549,Lima 7-8,middle,7-8,public,regular,3016710,Lima K-12 Schools,1 North Harrison,Lima,MT,59739,30001,44.634879,-112.592748,,,6,ccd+soa
+301677000521,301677000521,3000550,Lincoln Co High School,high,9-12,public,regular,3016770,Lincoln County H S,340 9th Street,Eureka,MT,59917,30053,48.886312,-115.051811,2,1,305,ccd+soa
+301681000522,301681000522,3000551,Lincoln Elementary School,elementary,PK-6,public,regular,3016810,Lincoln K-12 Schools,808 Main Street,Lincoln,MT,59639,30049,46.95609,-112.674092,6,1,85,ccd+soa
+301681000892,301681000892,3000552,Lincoln High School,high,9-12,public,regular,3016810,Lincoln K-12 Schools,808 Main Street,Lincoln,MT,59639,30049,46.95609,-112.674092,4,,46,ccd+soa
+301681000996,301681000996,3000553,Lincoln 7-8,middle,7-8,public,regular,3016810,Lincoln K-12 Schools,808 Main Street,Lincoln,MT,59639,30049,46.95609,-112.674092,,,18,ccd+soa
+301688000523,301688000523,3000554,B A Winans School,elementary,PK-2,public,regular,3016880,Livingston Elem,1015 West Clark,Livingston,MT,59047,30067,45.653128,-110.568616,,1,301,ccd+soa
+301688000524,301688000524,3000555,East Side School,elementary,3-5,public,regular,3016880,Livingston Elem,401 View Vista Dr,Livingston,MT,59047,30067,45.658649,-110.550563,3,1,248,ccd+soa
+301688001021,301688001021,3000557,Sleeping Giant Middle Sch,middle,6-8,public,regular,3016880,Livingston Elem,301 View Vista Dr,Livingston,MT,59047,30067,45.658221,-110.552044,5,2,268,ccd+soa
+301701000533,301701000533,3000563,Lodge Grass School,elementary,PK-6,public,regular,3017010,Lodge Grass Elem,124 N St George,Lodge Grass,MT,59050,30003,45.317115,-107.370948,,,178,ccd+soa
+301701000931,301701000931,3000564,Lodge Grass 7-8,middle,7-8,public,regular,3017010,Lodge Grass Elem,124 N St George,Lodge Grass,MT,59050,30003,45.317115,-107.370948,,,80,ccd+soa
+301704000534,301704000534,3000565,Lodge Grass High School,high,9-12,public,regular,3017040,Lodge Grass H S,124 N St George,Lodge Grass,MT,59050,30003,45.317115,-107.370948,1,1,175,ccd+soa
+301713000536,301713000536,3000566,Lolo Elementary,elementary,PK-4,public,regular,3017130,Lolo Elem,11395 Highway 93 South,Lolo,MT,59847,30063,46.75753,-114.070152,4,3,306,ccd+soa
+301713000821,301713000821,3000567,Lolo Middle School,middle,5-8,public,regular,3017130,Lolo Elem,11395 Highway 93 South,Lolo,MT,59847,30063,46.761712,-114.083429,3,1,217,ccd+soa
+301719000251,301719000251,3001001,Lone Rock Middle School,middle,6-8,public,regular,3017190,Lone Rock Elem,1112 Three Mile Creek Rd,Stevensville,MT,59870,30081,46.56706,-113.98351,6,2,69,ccd+soa
+301719000538,301719000538,3000569,Lone Rock School,elementary,PK-5,public,regular,3017190,Lone Rock Elem,1112 Three Mile Creek Rd,Stevensville,MT,59870,30081,46.56706,-113.98351,8,3,194,ccd+soa
+301734000539,301734000539,3000570,Lustre School,elementary,PK-8,public,regular,3017340,Lustre Elem,282 Lustre Road,Frazer,MT,59225,30105,48.407934,-105.93951,,,49,ccd+soa
+301737000540,301737000540,3000571,Luther School,elementary,PK-8,public,regular,3017370,Luther Elem,4 Luther Roscoe Rd,Luther,MT,59068,30009,45.284687,-109.425012,,1,4,ccd+soa
+301746000541,301746000541,3000572,Alder School,elementary,PK-8,public,regular,3017460,Alder Elem,36 Upper Ruby River Rd,Alder,MT,59710,30057,45.319492,-112.10963,,1,15,ccd+soa
+301752000354,301752000354,3001023,Malmborg School,elementary,PK-8,public,regular,3017520,Malmborg Elem,375 Jackson Creek Road,Bozeman,MT,59715,30031,45.671212,-110.83734,,2,7,ccd+soa
+301758000544,301758000544,3001002,Malta 6-7-8,middle,6-8,public,regular,3017580,Malta K-12 Schools,1 High School Lane,Malta,MT,59538,30071,48.352929,-107.879317,5,,115,ccd+soa
+301758000545,301758000545,3001003,Malta K-5,elementary,PK-8,public,regular,3017580,Malta K-12 Schools,706 South 3rd Avenue East,Malta,MT,59538,30071,48.352924,-107.869747,4,2,242,ccd+soa
+301758000546,301758000546,3000579,Malta High School,high,9-12,public,regular,3017580,Malta K-12 Schools,1 High School Lane,Malta,MT,59538,30071,48.352929,-107.879317,3,,122,ccd+soa
+301758000895,301758000895,,Loring Colony School,elementary,PK-8,public,regular,3017580,Malta K-12 Schools,6888 Turner Cutacross Rd,Loring,MT,59537,30071,48.786341,-107.973326,,,6,ccd
+301761000547,301761000547,3000580,Manhattan Elem,elementary,PK-5,public,regular,3017610,Manhattan School,416 North Broadway,Manhattan,MT,59741,30031,45.86197,-111.33,7,2,259,ccd+soa
+301761000971,301761000971,3000581,Manhattan 6-8,middle,6-8,public,regular,3017610,Manhattan School,416 North Broadway,Manhattan,MT,59741,30031,45.86197,-111.33,6,,186,ccd+soa
+301764000548,301764000548,3000582,Manhattan H S,high,9-12,public,regular,3017640,Manhattan High School,416 North Broadway,Manhattan,MT,59741,30031,45.86197,-111.33,6,3,241,ccd+soa
+301770000549,301770000549,3000583,Marion School,elementary,PK-6,public,regular,3017700,Marion Elem,205 Gopher Lane,Marion,MT,59925,30029,48.103392,-114.662519,,4,141,ccd+soa
+301770000968,301770000968,3000584,Marion 7-8,middle,7-8,public,regular,3017700,Marion Elem,205 Gopher Lane,Marion,MT,59925,30029,48.103392,-114.662519,7,2,37,ccd+soa
+301806000550,301806000550,,McLeod School,elementary,PK-8,public,regular,3018060,McLeod Elem,23 Main Street,McLeod,MT,59052,30097,45.662285,-110.115989,,,7,ccd
+301817000551,301817000551,3001007,Medicine Lake School,elementary,PK-6,public,regular,3018170,Medicine Lake K-12 Schools,311 Young St,Medicine Lake,MT,59247,30091,48.503544,-104.502379,,,48,ccd+soa
+301817000552,301817000552,3000586,Medicine Lake High School,high,9-12,public,regular,3018170,Medicine Lake K-12 Schools,311 Young St,Medicine Lake,MT,59247,30091,48.503544,-104.502379,4,,22,ccd+soa
+301817001055,301817001055,3001008,Medicine Lake 7-8,middle,7-8,public,regular,3018170,Medicine Lake K-12 Schools,311 Young St,Medicine Lake,MT,59247,30091,48.503544,-104.502379,,,13,ccd+soa
+301821000553,301821000553,,Melrose School,elementary,PK-8,public,regular,3018210,Melrose Elem,Hecla Street,Melrose,MT,59743,30093,45.631488,-112.687475,,,5,ccd
+301824000554,301824000554,3000588,Melstone School,elementary,PK-6,public,regular,3018240,Melstone Elem,5 6th Avenue N,Melstone,MT,59054,30065,46.600955,-107.86752,,,27,ccd+soa
+301824001020,301824001020,3000589,Melstone Middle School,middle,7-8,public,regular,3018240,Melstone Elem,5 6th Avenue N,Melstone,MT,59054,30065,46.600955,-107.86752,,,8,ccd+soa
+301827000555,301827000555,3000590,Melstone High School,high,9-12,public,regular,3018270,Melstone H S,5 6th Avenue N,Melstone,MT,59054,30065,46.600955,-107.86752,9,,32,ccd+soa
+301829000556,301829000556,,Melville School,elementary,PK-8,public,regular,3018290,Melville Elem,50 Melville Main St,Melville,MT,59055,30097,46.097057,-109.948079,,,25,ccd
+301841000557,301841000557,3000592,Highland Park School,elementary,PK-2,public,regular,3018410,Miles City Elem,716 South Cale,Miles City,MT,59301,30017,46.401427,-105.829777,,,122,ccd+soa
+301841000558,301841000558,3000593,Jefferson School,elementary,PK-2,public,regular,3018410,Miles City Elem,106 North Strevell Ave,Miles City,MT,59301,30017,46.409916,-105.832423,,,99,ccd+soa
+301841000559,301841000559,3000594,Lincoln School,elementary,3-5,public,regular,3018410,Miles City Elem,210 South Lake Ave,Miles City,MT,59301,30017,46.405759,-105.837657,5,,153,ccd+soa
+301841000561,301841000561,3000595,Washington Middle School 6-8,middle,6-8,public,regular,3018410,Miles City Elem,210 North 9th,Miles City,MT,59301,30017,46.41024,-105.848218,4,,343,ccd+soa
+301841000823,301841000823,3000596,Garfield School,elementary,K-5,public,regular,3018410,Miles City Elem,1015 Milwaukee,Miles City,MT,59301,30017,46.416745,-105.847221,4,2,240,ccd+soa
+301854000562,301854000562,3000597,Hellgate High School,high,9-12,public,regular,3018540,Missoula H S,925 Gerald Ave,Missoula,MT,59801,30063,46.86272,-113.996336,3,3,1312,ccd+soa
+301854000563,301854000563,3000598,Seeley-Swan High School,high,9-12,public,regular,3018540,Missoula H S,456 Airport Road,Seeley Lake,MT,59868,30063,47.174472,-113.467566,6,2,101,ccd+soa
+301854000564,301854000564,3000599,Sentinel High School,high,9-12,public,regular,3018540,Missoula H S,901 South Avenue West,Missoula,MT,59801,30063,46.846912,-114.010223,5,6,1386,ccd+soa
+301854000824,301854000824,3000600,Big Sky High School,high,9-12,public,regular,3018540,Missoula H S,3100 South Avenue West,Missoula,MT,59804,30063,46.850462,-114.057906,2,2,1227,ccd+soa
+301857000164,301857000164,3000601,Chief Charlo School,elementary,PK-5,public,regular,3018570,Missoula Elem,5600 Longview Dr,Missoula,MT,59803,30063,46.818772,-114.031204,5,1,417,ccd+soa
+301857000565,301857000565,3000602,Porter Middle School,middle,6-8,public,regular,3018570,Missoula Elem,2510 Central Avenue,Missoula,MT,59804,30063,46.851122,-114.041047,5,1,590,ccd+soa
+301857000567,301857000567,3000603,Jeannette Rankin El,elementary,PK-5,public,regular,3018570,Missoula Elem,5150 Bigfork Rd.,Missoula,MT,59803,30063,46.81692,-114.070064,8,4,463,ccd+soa
+301857000569,301857000569,3000605,Franklin School,elementary,PK-5,public,regular,3018570,Missoula Elem,1910 S. 11th St,Missoula,MT,59801,30063,46.860158,-114.026669,5,2,282,ccd+soa
+301857000570,301857000570,3000606,Hawthorne School,elementary,PK-5,public,regular,3018570,Missoula Elem,550 Hiberta St.,Missoula,MT,59804,30063,46.866452,-114.052107,8,4,377,ccd+soa
+301857000572,301857000572,3000607,Lewis & Clark School,elementary,PK-5,public,regular,3018570,Missoula Elem,2901 Park,Missoula,MT,59801,30063,46.844474,-114.003341,6,,423,ccd+soa
+301857000574,301857000574,3000608,Lowell School,elementary,PK-5,public,regular,3018570,Missoula Elem,1215 Phillips St,Missoula,MT,59802,30063,46.880705,-114.008808,3,5,325,ccd+soa
+301857000575,301857000575,3000609,Meadow Hill Middle School,middle,6-8,public,regular,3018570,Missoula Elem,4210 Reserve,Missoula,MT,59803,30063,46.832112,-114.039605,5,2,408,ccd+soa
+301857000576,301857000576,3000610,Paxson School,elementary,PK-5,public,regular,3018570,Missoula Elem,101 Evans,Missoula,MT,59801,30063,46.855612,-113.996875,7,7,418,ccd+soa
+301857000578,301857000578,3000612,Rattlesnake Elementary School,elementary,PK-5,public,regular,3018570,Missoula Elem,1220 Pineview Drive,Missoula,MT,59802,30063,46.891786,-113.967086,8,2,407,ccd+soa
+301857000580,301857000580,3000614,Russell School,elementary,PK-5,public,regular,3018570,Missoula Elem,3216 Russell Street,Missoula,MT,59801,30063,46.840971,-114.017378,7,3,385,ccd+soa
+301857000581,301857000581,3000615,Washington Middle School,middle,6-8,public,regular,3018570,Missoula Elem,645 West Central Ave,Missoula,MT,59801,30063,46.850032,-114.00696,6,5,682,ccd+soa
+301875000585,301875000585,3000618,Monforton School,elementary,3-5,public,regular,3018750,Monforton Elem,6001 Monforton School Rd,Bozeman,MT,59718,30031,45.675823,-111.170489,8,4,262,ccd+soa
+301875000826,301875000826,3000619,Monforton Primary,elementary,PK-2,public,regular,3018750,Monforton Elem,6001 Monforton School Rd,Bozeman,MT,59718,30031,45.675823,-111.170489,,,206,ccd+soa
+301875000974,301875000974,3000620,Monforton 6-8,middle,6-8,public,regular,3018750,Monforton Elem,6001 Monforton School Rd,Bozeman,MT,59718,30031,45.675823,-111.170489,10,,212,ccd+soa
+301878000586,301878000586,3000621,Montana City School,elementary,PK-5,public,regular,3018780,Montana City Elem,11 McClellan Creek Road,Clancy,MT,59634,30043,46.538263,-111.934761,5,2,284,ccd+soa
+301878000990,301878000990,3000622,Montana City Middle Schl,middle,6-8,public,regular,3018780,Montana City Elem,11 McClellan Creek Road,Clancy,MT,59634,30043,46.538263,-111.934761,6,1,170,ccd+soa
+301887000588,301887000588,3000624,Moore School,elementary,PK-5,public,regular,3018870,Moore Elem,509 Highland Ave,Moore,MT,59464,30027,46.971735,-109.692903,,1,32,ccd+soa
+301887000956,301887000956,3000625,Moore 6-8,middle,6-8,public,regular,3018870,Moore Elem,509 Highland Ave,Moore,MT,59464,30027,46.971735,-109.692903,,1,15,ccd+soa
+301890000589,301890000589,3000626,Moore High School,high,9-12,public,regular,3018900,Moore H S,509 Highland Ave,Moore,MT,59464,30027,46.971735,-109.692903,2,1,18,ccd+soa
+301896000590,301896000590,3000627,Morin School,elementary,PK-6,public,regular,3018960,Morin Elem,8824 Pryor Road,Billings,MT,59101,30111,45.637758,-108.401403,,1,36,ccd+soa
+301917000593,301917000593,3000629,Nashua School,elementary,PK-5,public,regular,3019170,Nashua K-12 Schools,222 Mabel,Nashua,MT,59248,30105,48.135643,-106.354139,,,43,ccd+soa
+301917000594,301917000594,3000630,Nashua High School,high,9-12,public,regular,3019170,Nashua K-12 Schools,222 Mabel,Nashua,MT,59248,30105,48.135643,-106.354139,4,,31,ccd+soa
+301917001075,301917001075,3000631,Nashua 6-8,middle,6-8,public,regular,3019170,Nashua K-12 Schools,222 Mabel,Nashua,MT,59248,30105,48.135643,-106.354139,,,27,ccd+soa
+301931000597,301931000597,3000632,North Harlem Elementary,elementary,PK-8,public,regular,3019310,North Harlem Colony Elem,755 Hillcrest Road,Harlem,MT,59526,30005,48.585405,-108.754392,,,3,ccd+soa
+301950000600,301950000600,3000634,Noxon High School,high,9-12,public,regular,3019500,Noxon H S,300 Noxon Avenue,Noxon,MT,59853,30089,47.993318,-115.776576,6,,69,ccd+soa
+301953000601,301953000601,3000635,Nye School,elementary,PK-6,public,regular,3019530,Nye Elem,1970 Nye Road,Nye,MT,59061,30095,45.436459,-109.794193,,,4,ccd+soa
+301974000602,301974000602,3000636,Opheim School,elementary,PK-6,public,regular,3019740,Opheim K-12 Schools,100 Rock St,Opheim,MT,59250,30105,48.858271,-106.411409,,,28,ccd+soa
+301974000603,301974000603,3000637,Opheim High School,high,9-12,public,regular,3019740,Opheim K-12 Schools,100 Rock St,Opheim,MT,59250,30105,48.858271,-106.411409,10,,8,ccd+soa
+301974001074,301974001074,3000638,Opheim 7-8,middle,7-8,public,regular,3019740,Opheim K-12 Schools,100 Rock St,Opheim,MT,59250,30105,48.858271,-106.411409,,,4,ccd+soa
+301995000607,301995000607,3000644,Ovando School,elementary,PK-8,public,regular,3019950,Ovando Elem,108 Birch Street,Ovando,MT,59854,30077,47.019644,-113.128148,,,19,ccd+soa
+302004000609,302004000609,3000646,Park City School,elementary,PK-6,public,regular,3020040,Park City Elem,10 2nd Ave SW,Park City,MT,59063,30095,45.63009,-108.91575,4,,171,ccd+soa
+302004001059,302004001059,3000647,Park City 7-8,middle,7-8,public,regular,3020040,Park City Elem,10 2nd Ave SW,Park City,MT,59063,30095,45.63009,-108.91575,,,47,ccd+soa
+302007000610,302007000610,3000648,Park City High School,high,9-12,public,regular,3020070,Park City H S,10 2nd Avenue SW,Park City,MT,59063,30095,45.63009,-108.91575,6,2,96,ccd+soa
+302010000611,302010000611,3000649,Park High School,high,9-12,public,regular,3020100,Park H S,102 View Vista Drive,Livingston,MT,59047,30067,45.656789,-110.553916,5,8,438,ccd+soa
+302017000612,302017000612,3000650,Pass Creek School,elementary,PK-8,public,regular,3020170,Pass Creek Elem,3747 Pass Creek Road,Belgrade,MT,59714,30031,45.977249,-111.098345,,,13,ccd+soa
+302022000613,302022000613,3000651,Peerless School,elementary,"PK, K-6",public,,3020220,Peerless K-12 Schools,213 Main St,Peerless,MT,59253,,48.782539,-105.831123,,,,soa
+302022000614,302022000614,3000652,Peerless High School,high,9-12,public,,3020220,Peerless K-12 Schools,213 Main St,Peerless,MT,59253,,48.782539,-105.831123,,,,soa
+302022000950,302022000950,3000653,Peerless 7-8,middle,7-8,public,,3020220,Peerless K-12 Schools,213 Main St,Peerless,MT,59253,,48.782539,-105.831123,,,,soa
+302024000615,302024000615,3000654,Pendroy School,elementary,PK-8,public,regular,3020240,Pendroy Elem,700 W Pendroy Rd,Pendroy,MT,59467,30099,48.067692,-112.475095,,,11,ccd+soa
+302067000166,302067000166,3000655,Pine Creek 6-8,middle,6-8,public,regular,3020670,Pine Creek Elem,2575 East River Rd,Livingston,MT,59047,30067,45.518988,-110.563836,,,12,ccd+soa
+302067000619,302067000619,3000656,Pine Creek School,elementary,PK-5,public,regular,3020670,Pine Creek Elem,2575 East River Rd,Livingston,MT,59047,30067,45.518988,-110.563836,,2,25,ccd+soa
+302069000620,302069000620,,Pine Grove School,elementary,PK-8,public,regular,3020690,Pine Grove Elem,9 Seven Blackfoot Road,Brusett,MT,59318,30033,47.531076,-107.535645,,,6,ccd
+302079000621,302079000621,3000659,Pioneer School,elementary,PK-8,public,regular,3020790,Pioneer Elem,1937 Dover Road,Billings,MT,59105,30111,45.856444,-108.41517,,4,84,ccd+soa
+302085000622,302085000622,3000660,Plains Elementary School,elementary,PK-6,public,regular,3020850,Plains K-12,412 Rittenour,Plains,MT,59859,30089,47.465175,-114.885237,6,1,235,ccd+soa
+302085000623,302085000623,3000662,Plains High School,high,9-12,public,regular,3020850,Plains K-12,412 Rittenour,Plains,MT,59859,30089,47.465175,-114.885237,2,5,133,ccd+soa
+302085000896,302085000896,3000661,Plains 7-8,middle,7-8,public,regular,3020850,Plains K-12,412 Rittenour,Plains,MT,59859,30089,47.465175,-114.885237,5,1,59,ccd+soa
+302088000624,302088000624,3001042,Pleasant Valley School,elementary,PK-8,public,regular,3020880,Pleasant Valley Elem,7975 Pleasant Valley Road,Marion,MT,59925,30029,48.149648,-114.956742,,1,9,ccd+soa
+302096000625,302096000625,3000666,Plentywood School,elementary,PK-6,public,regular,3020960,Plentywood K-12 Schools,100 East Laurel Avenue,Plentywood,MT,59254,30091,48.778228,-104.55497,4,,197,ccd+soa
+302096000626,302096000626,3000667,Plentywood High School,high,9-12,public,regular,3020960,Plentywood K-12 Schools,100 East Laurel Avenue,Plentywood,MT,59254,30091,48.778231,-104.554912,8,1,102,ccd+soa
+302096001056,302096001056,3000668,Plentywood 7-8,middle,7-8,public,regular,3020960,Plentywood K-12 Schools,100 East Laurel Avenue,Plentywood,MT,59254,30091,48.778267,-104.554995,7,2,51,ccd+soa
+302100000627,302100000627,3000669,Plevna School,elementary,PK-6,public,regular,3021000,Plevna K-12 Schools,327 N Main St,Plevna,MT,59344,30025,46.418939,-104.517954,,1,73,ccd+soa
+302100000628,302100000628,3000670,Plevna High School,high,9-12,public,regular,3021000,Plevna K-12 Schools,327 N Main St,Plevna,MT,59344,30025,46.418939,-104.517954,3,,26,ccd+soa
+302100000954,302100000954,3000671,Plevna 7-8,middle,7-8,public,regular,3021000,Plevna K-12 Schools,327 N Main St,Plevna,MT,59344,30025,46.418939,-104.517954,,,13,ccd+soa
+302103000629,302103000629,,Polaris School,elementary,PK-8,public,regular,3021030,Polaris Elem,4210 Pioneer Mnt Scenic Byway,Polaris,MT,59746,30001,45.338588,-113.12008,,,7,ccd
+302106000630,302106000630,3000673,Cherry Valley School,elementary,PK-1,public,regular,3021060,Polson Elem,107 8th Avenue West,Polson,MT,59860,30047,47.687817,-114.165834,,,268,ccd+soa
+302106000631,302106000631,3000674,Linderman School,elementary,2-4,public,regular,3021060,Polson Elem,312 4th Avenue East,Polson,MT,59860,30047,47.692026,-114.158214,3,1,361,ccd+soa
+302106000632,302106000632,3000675,Polson Middle School,middle,5-8,public,regular,3021060,Polson Elem,1602 2nd Street West,Polson,MT,59860,30047,47.680107,-114.168427,5,,495,ccd+soa
+302109000633,302109000633,3000677,Polson High School,high,9-12,public,regular,3021090,Polson H S,1712 2nd Street West,Polson,MT,59860,30047,47.678396,-114.167537,5,4,547,ccd+soa
+302115000634,302115000634,3000678,Miami School,elementary,PK-8,public,regular,3021150,Miami Elem,400 New Miami Colony Lane,Conrad,MT,59425,30073,48.190967,-112.282057,,,41,ccd+soa
+302124000636,302124000636,3000679,Poplar 7-8,middle,7-8,public,regular,3021240,Poplar Elem,400 4th Avenue West,Poplar,MT,59255,30085,48.111445,-105.203227,1,,123,ccd+soa
+302124000637,302124000637,3000680,Poplar School,elementary,PK-4,public,regular,3021240,Poplar Elem,400 4th Avenue West,Poplar,MT,59255,30085,48.111445,-105.203227,2,,334,ccd+soa
+302124001044,302124001044,3000681,Poplar 5-6 School,middle,5-6,public,regular,3021240,Poplar Elem,400 4th Avenue West,Poplar,MT,59255,30085,48.111445,-105.203227,1,,126,ccd+soa
+302127000638,302127000638,3000682,Poplar High School,high,9-12,public,regular,3021270,Poplar H S,400 4th Avenue West,Poplar,MT,59255,30085,48.111445,-105.203227,1,1,272,ccd+soa
+302133000639,302133000639,3000683,Potomac School,elementary,PK-6,public,regular,3021330,Potomac Elem,29750 Potomac Road,Bonner,MT,59823,30063,46.881565,-113.579598,9,1,81,ccd+soa
+302133001011,302133001011,3000684,Potomac 7-8,middle,7-8,public,regular,3021330,Potomac Elem,29750 Potomac Road,Bonner,MT,59823,30063,46.881565,-113.579598,,,15,ccd+soa
+302145000641,302145000641,3000685,Powell County High School,high,9-12,public,regular,3021450,Powell County H S,709 Missouri Avenue,Deer Lodge,MT,59722,30077,46.39933,-112.728385,3,3,183,ccd+soa
+302148000642,302148000642,3000686,Garrison School,elementary,PK-6,public,regular,3021480,Garrison Elem,33 School House Rd,Garrison,MT,59731,30077,46.524979,-112.807276,,,17,ccd+soa
+302151000643,302151000643,3000687,Power School,elementary,PK-6,public,regular,3021510,Power Elem,402 Teton Ave,Power,MT,59468,30099,47.716526,-111.68835,,,49,ccd+soa
+302151001068,302151001068,3000688,Power 7-8,middle,7-8,public,regular,3021510,Power Elem,402 Teton Ave,Power,MT,59468,30099,47.716526,-111.68835,,,15,ccd+soa
+302154000644,302154000644,3000689,Power High School,high,9-12,public,regular,3021540,Power H S,402 Teton Ave,Power,MT,59468,30099,47.716526,-111.68835,9,2,35,ccd+soa
+302172000647,302172000647,3000690,Arrow Creek Elem School,elementary,PK-6,public,regular,3021720,Pryor Elem,612 Away Kurwak St.,Pryor,MT,59066,30003,45.429212,-108.532595,,,54,ccd+soa
+302172000930,302172000930,3000691,Pryor 7-8,middle,7-8,public,regular,3021720,Pryor Elem,1 High School Lane,Pryor,MT,59066,30003,45.426072,-108.536404,,,26,ccd+soa
+302185000648,302185000648,,Ramsay School,elementary,PK-5,public,regular,3021850,Ramsay Elem,3 Russell St,Ramsay,MT,59748,30093,46.005012,-112.687368,,,121,ccd
+302185001058,302185001058,,Ramsay Middle School,middle,6-8,public,regular,3021850,Ramsay Elem,3 Russell St,Ramsay,MT,59748,30093,46.005012,-112.687368,,,45,ccd
+302187000649,302187000649,3000694,Rapelje School,elementary,PK-6,public,regular,3021870,Rapelje Elem,714 Main Street,Rapelje,MT,59067,30095,45.972794,-109.260947,,,35,ccd+soa
+302187001062,302187001062,3000695,Rapelje 7-8,middle,7-8,public,regular,3021870,Rapelje Elem,714 Main Street,Rapelje,MT,59067,30095,45.972794,-109.260947,,,11,ccd+soa
+302190000650,302190000650,3000696,Rapelje High School,high,9-12,public,regular,3021900,Rapelje H S,714 Main Street,Rapelje,MT,59067,30095,45.972794,-109.260947,9,1,20,ccd+soa
+302196000651,302196000651,3000697,Rau School,elementary,PK-6,public,regular,3021960,Rau Elem,12138 County Rd 350,Sidney,MT,59270,30083,47.665527,-104.145782,,,72,ccd+soa
+302208000653,302208000653,3000699,Mountain View School,elementary,PK-5,public,regular,3022080,Red Lodge Elem,311 South Oakes,Red Lodge,MT,59068,30009,45.183664,-109.24955,4,,194,ccd+soa
+302208000654,302208000654,3000700,Roosevelt School,elementary,4-6,public,,3022080,Red Lodge Elementary School District,311 South Oakes,Red Lodge,MT,59068,,45.18288,-109.249649,,,,soa
+302208000913,302208000913,3000701,Roosevelt Junior High,middle,6-8,public,regular,3022080,Red Lodge Elem,413 S. Oakes,Red Lodge,MT,59068,30009,45.182636,-109.24973,4,,123,ccd+soa
+302211000655,302211000655,3000702,Red Lodge High School,high,9-12,public,regular,3022110,Red Lodge H S,800 N. Chambers Ave.,Red Lodge,MT,59068,30009,45.1954,-109.24077,10,5,176,ccd+soa
+302223000656,302223000656,3000703,Reed Point Elementary,elementary,PK-6,public,regular,3022230,Reed Point Elem,105 Central Ave,Reed Point,MT,59069,30095,45.706845,-109.543774,,1,27,ccd+soa
+302223001061,302223001061,3000704,Reed Point 7-8,middle,7-8,public,regular,3022230,Reed Point Elem,308 Central Ave,Reed Point,MT,59069,30095,45.705667,-109.548368,,,13,ccd+soa
+302226000657,302226000657,3000705,Reed Point High School,high,9-12,public,regular,3022260,Reed Point H S,308 Central Ave,Reed Point,MT,59069,30095,45.705667,-109.548368,10,1,16,ccd+soa
+302229000658,302229000658,3000706,Reichle School,elementary,PK-8,public,regular,3022290,Reichle Elem,6715 Schoolhouse Rd,Glen,MT,59732,30001,45.461703,-112.706595,,1,15,ccd+soa
+302237000659,302237000659,3000707,Richey School,elementary,PK-6,public,regular,3022370,Richey Elem,202 Royal Avenue,Richey,MT,59259,30021,47.642556,-105.067179,,,44,ccd+soa
+302237000953,302237000953,3000708,Richey 7-8,middle,7-8,public,regular,3022370,Richey Elem,202 Royal Avenue,Richey,MT,59259,30021,47.642556,-105.067179,,,10,ccd+soa
+302241000660,302241000660,3000709,Richey High School,high,9-12,public,regular,3022410,Richey H S,202 Royal Avenue,Richey,MT,59259,30021,47.642556,-105.067179,9,1,24,ccd+soa
+302271000664,302271000664,3000712,Roberts School,elementary,PK-6,public,regular,3022710,Roberts K-12 Schools,106 Maple St,Roberts,MT,59070,30009,45.361235,-109.165291,,1,39,ccd+soa
+302271000665,302271000665,3000713,Roberts High School,high,9-12,public,regular,3022710,Roberts K-12 Schools,106 Maple St,Roberts,MT,59070,30009,45.361235,-109.165291,9,1,39,ccd+soa
+302271000937,302271000937,3000714,Roberts 7-8,middle,7-8,public,regular,3022710,Roberts K-12 Schools,106 Maple St,Roberts,MT,59070,30009,45.361235,-109.165291,,1,19,ccd+soa
+302275000666,302275000666,3000715,Rocky Boy School,elementary,PK-8,public,regular,3022750,Rocky Boy Elem,81 Mission Taylor Road,Box Elder,MT,59521,30041,48.257452,-109.784278,1,,367,ccd+soa
+302275000986,302275000986,3000716,Rocky Boy 7-8,middle,7-8,public,regular,3022750,Rocky Boy Elem,81 Mission Taylor Road,Box Elder,MT,59521,30041,48.257452,-109.784278,2,,67,ccd+soa
+302279000667,302279000667,3000717,Pablo Elementary,elementary,PK-4,public,regular,3022790,Ronan Elem,42080 4th Ave. E.,Pablo,MT,59855,30047,47.601474,-114.116724,4,,236,ccd+soa
+302279000668,302279000668,3000718,Ronan Middle School,middle,5-8,public,regular,3022790,Ronan Elem,35885 Round Butte Road W,Ronan,MT,59864,30047,47.530293,-114.100932,4,,435,ccd+soa
+302279000669,302279000669,3000719,K William Harvey Elem,elementary,PK-4,public,regular,3022790,Ronan Elem,221 4th Ave NW,Ronan,MT,59864,30047,47.532097,-114.104462,3,,401,ccd+soa
+302280000670,302280000670,3000720,Ronan High School,high,9-12,public,regular,3022800,Ronan H S,130 3rd Ave NW,Ronan,MT,59864,30047,47.531378,-114.100698,2,3,373,ccd+soa
+302292000671,302292000671,3000721,Rosebud School,elementary,PK-6,public,regular,3022920,Rosebud K-12,601 Main Street,Rosebud,MT,59347,30087,46.275528,-106.442122,,,35,ccd+soa
+302292000672,302292000672,3000723,Rosebud High School,high,9-12,public,regular,3022920,Rosebud K-12,601 Main Street,Rosebud,MT,59347,30087,46.275528,-106.442122,1,1,12,ccd+soa
+302292001050,302292001050,3000722,Rosebud 7-8,middle,7-8,public,regular,3022920,Rosebud K-12,601 Main Street,Rosebud,MT,59347,30087,46.275528,-106.442122,,,12,ccd+soa
+302304000673,302304000673,3000724,Roundup Elementary,elementary,PK-6,public,regular,3023040,Roundup Elem,401 11th Ave East,Roundup,MT,59072,30065,46.45297,-108.534905,6,3,309,ccd+soa
+302304000914,302304000914,3000725,Roundup 7-8,middle,7-8,public,regular,3023040,Roundup Elem,525 6th Ave W,Roundup,MT,59072,30065,46.447367,-108.550023,2,1,88,ccd+soa
+302307000675,302307000675,3000726,Roundup H S,high,9-12,public,regular,3023070,Roundup High School,525 6th Ave W,Roundup,MT,59072,30065,46.447349,-108.55,2,,171,ccd+soa
+302316000676,302316000676,3000727,Roy School,elementary,PK-5,public,regular,3023160,Roy K-12 Schools,500 Davis,Roy,MT,59471,30027,47.33086,-108.955197,,,17,ccd+soa
+302316000677,302316000677,3000728,Roy High School,high,9-12,public,regular,3023160,Roy K-12 Schools,500 Davis,Roy,MT,59471,30027,47.33086,-108.955197,9,1,9,ccd+soa
+302316000957,302316000957,3000729,Roy 6-8,middle,6-8,public,regular,3023160,Roy K-12 Schools,500 Davis,Roy,MT,59471,30027,47.33086,-108.955197,,,3,ccd+soa
+302334000680,302334000680,3000733,Ryegate School,elementary,PK-8,public,regular,3023340,Ryegate K-12 Schools,207 2nd Ave W,Ryegate,MT,59074,30037,46.298872,-109.258576,,,41,ccd+soa
+302334000681,302334000681,3000734,Ryegate High School,high,9-12,public,regular,3023340,Ryegate K-12 Schools,207 2nd Avenue West,Ryegate,MT,59074,30037,46.298872,-109.258576,2,1,12,ccd+soa
+302334000981,302334000981,3000735,Ryegate 7-8,middle,7-8,public,regular,3023340,Ryegate K-12 Schools,207 2nd Ave W,Ryegate,MT,59074,30037,46.298872,-109.258576,,,10,ccd+soa
+302337000682,302337000682,3000736,Saco School,elementary,PK-6,public,regular,3023370,Saco Elem,321 Hwy 243,Saco,MT,59261,30071,48.460524,-107.344656,,,30,ccd+soa
+302337001030,302337001030,3000737,Saco 7-8,middle,7-8,public,regular,3023370,Saco Elem,321 Hwy 243,Saco,MT,59261,30071,48.460524,-107.344656,,,5,ccd+soa
+302340000683,302340000683,3000738,Saco High School,high,9-12,public,regular,3023400,Saco H S,321 Hwy 243,Saco,MT,59261,30071,48.460524,-107.344656,10,,14,ccd+soa
+302352000685,302352000685,3000739,Savage School,elementary,PK-6,public,regular,3023520,Savage Elem,368 Mesa South,Savage,MT,59262,30083,47.450605,-104.342245,,1,73,ccd+soa
+302352001040,302352001040,3000740,Savage 7-8,middle,7-8,public,regular,3023520,Savage Elem,368 Mesa South,Savage,MT,59262,30083,47.450605,-104.342245,,,22,ccd+soa
+302355000686,302355000686,3000741,Savage High School,high,9-12,public,regular,3023550,Savage H S,368 Mesa South,Savage,MT,59262,30083,47.450605,-104.342245,9,,35,ccd+soa
+302367000687,302367000687,3000742,Scobey School,elementary,PK-6,public,regular,3023670,Scobey K-12 Schools,205 2nd Avenue East,Scobey,MT,59263,30019,48.791518,-105.416603,7,,149,ccd+soa
+302367000688,302367000688,3000743,Scobey High School,high,9-12,public,regular,3023670,Scobey K-12 Schools,205 2nd Avenue East,Scobey,MT,59263,30019,48.791518,-105.416603,9,,77,ccd+soa
+302367000949,302367000949,3000744,Scobey 7-8,middle,7-8,public,regular,3023670,Scobey K-12 Schools,205 2nd Avenue East,Scobey,MT,59263,30019,48.791518,-105.416603,6,,51,ccd+soa
+302373000689,302373000689,3000745,Seeley Lake Elementary,elementary,PK-6,public,regular,3023730,Seeley Lake Elem,200 School Lane,Seeley Lake,MT,59868,30063,47.175883,-113.478191,4,1,139,ccd+soa
+302373001018,302373001018,3000746,Seeley Lake 7-8,middle,7-8,public,regular,3023730,Seeley Lake Elem,200 School Lane,Seeley Lake,MT,59868,30063,47.175883,-113.478191,2,1,35,ccd+soa
+302385000690,302385000690,3000747,Shawmut School,elementary,"PK, K-6",public,,3023850,Shawmut Elementary School District,1 Main St,Shawmut,MT,59078,,46.346966,-109.522659,,,,soa
+302390000288,302390000288,3001021,Cam Rose School,elementary,PK-8,public,regular,3023900,Shelby Elem,253 Union School Road,Shelby,MT,59474,30101,48.310856,-111.613726,,,26,ccd+soa
+302390000692,302390000692,3000749,Shelby Elementary School,elementary,PK-6,public,regular,3023900,Shelby Elem,901 Valley Street,Shelby,MT,59474,30101,48.515156,-111.862249,4,1,294,ccd+soa
+302390000693,302390000693,3000750,Shelby 7-8,middle,7-8,public,regular,3023900,Shelby Elem,1001 Valley Street,Shelby,MT,59474,30101,48.515344,-111.862994,,1,69,ccd+soa
+302390001129,302390001129,3001444,Big Rose Colony School,elementary,PK-8,public,regular,3023900,Shelby Elem,24 Big Rose Colony Lane,Shelby,MT,59474,30101,48.605291,-111.920185,,,14,ccd+soa
+302391000694,302391000694,3000751,Shelby High School,high,9-12,public,regular,3023910,Shelby H S,1001 Valley Street,Shelby,MT,59474,30101,48.515194,-111.863264,5,1,129,ccd+soa
+302394000695,302394000695,3000752,Shepherd Elementary,elementary,PK-5,public,regular,3023940,Shepherd Elem,7842 Shepherd Road,Shepherd,MT,59079,30111,45.942057,-108.344567,5,3,371,ccd+soa
+302394001083,302394001083,3000753,Shepherd Middle School,middle,6-8,public,regular,3023940,Shepherd Elem,7842 Shepherd Road,Shepherd,MT,59079,30111,45.942057,-108.344567,4,1,200,ccd+soa
+302397000696,302397000696,3000754,Shepherd High School,high,9-12,public,regular,3023970,Shepherd H S,7842 Shepherd Road,Shepherd,MT,59079,30111,45.942057,-108.344567,5,3,244,ccd+soa
+302415000697,302415000697,3000755,Sheridan Elementary Schl,elementary,PK-6,public,regular,3024150,Sheridan Elem,211 Madison St,Sheridan,MT,59749,30057,45.45393,-112.19118,,1,145,ccd+soa
+302415001001,302415001001,3000756,Sheridan 7-8,middle,7-8,public,regular,3024150,Sheridan Elem,107 Madison Street,Sheridan,MT,59749,30057,45.455436,-112.192401,,,34,ccd+soa
+302418000698,302418000698,3000757,Sheridan High School,high,9-12,public,regular,3024180,Sheridan H S,107 Madison St,Sheridan,MT,59749,30057,45.455436,-112.192401,3,2,57,ccd+soa
+302420000699,302420000699,3000758,Central Elementary,elementary,3-5,public,regular,3024200,Sidney Elem,200 3rd Avenue SE,Sidney,MT,59270,30083,47.7131,-104.154811,3,1,256,ccd+soa
+302420000897,302420000897,3000759,Sidney Middle School,middle,6-8,public,regular,3024200,Sidney Elem,415 South Central Ave,Sidney,MT,59270,30083,47.712049,-104.15979,4,1,285,ccd+soa
+302420001110,302420001110,3001389,West Side Elementary,elementary,PK-2,public,regular,3024200,Sidney Elem,1100 5th Street SW,Sidney,MT,59270,30083,47.712348,-104.171191,4,,311,ccd+soa
+302423000702,302423000702,3000760,Sidney High School,high,9-12,public,regular,3024230,Sidney H S,1012 4th Avenue SE,Sidney,MT,59270,30083,47.705426,-104.156344,5,3,378,ccd+soa
+302430000703,302430000703,3000761,Fort Shaw Elem School,elementary,PK-5,public,regular,3024300,Sun River Valley Elem,School Loop Road,Fort Shaw,MT,59443,30013,47.509564,-111.822046,8,,106,ccd+soa
+302430000724,302430000724,3000762,Sun River Middle School,middle,6-8,public,regular,3024300,Sun River Valley Elem,123 Walker Street,Simms,MT,59477,30013,47.491464,-111.928133,5,,55,ccd+soa
+302430000928,302430000928,3000763,Cascade Colony School,elementary,PK-8,public,regular,3024300,Sun River Valley Elem,508 Birdtail Road,Sun River,MT,59483,30013,47.439226,-111.820234,,,14,ccd+soa
+302433000704,302433000704,3000764,Simms High School,high,9-12,public,regular,3024330,Simms H S,123 Walker Street,Simms,MT,59477,30013,47.491464,-111.928133,2,4,101,ccd+soa
+302469000710,302469000710,3000766,Spring Creek Colony Schl,elementary,PK-8,public,regular,3024690,Spring Creek Colony Elem,8992 Hanover Road,Lewistown,MT,59457,30027,47.153386,-109.62093,,,2,ccd+soa
+302478000712,302478000712,3000767,Springdale School,combined,"PK, K-8",public,,3024780,Springdale Elementary School District,First St,Springdale,MT,59082,,45.738113,-110.224213,,,,soa
+302481000713,302481000713,3000768,Springhill School,elementary,PK-8,public,regular,3024810,Springhill Elem,6020 Springhill Comm Road,Belgrade,MT,59714,30031,45.839105,-111.035214,,,15,ccd+soa
+302493000714,302493000714,,St Regis School,elementary,PK-6,public,regular,3024930,St Regis K-12 Schools,90 Tiger Street,St Regis,MT,59866,30061,47.300097,-115.100864,,,93,ccd
+302493000715,302493000715,,St Regis High School,high,9-12,public,regular,3024930,St Regis K-12 Schools,90 Tiger Street,St Regis,MT,59866,30061,47.300097,-115.100864,,,64,ccd
+302493001009,302493001009,,St Regis 7-8,middle,7-8,public,regular,3024930,St Regis K-12 Schools,90 Tiger Street,St Regis,MT,59866,30061,47.300097,-115.100864,,,30,ccd
+302499000021,302499000021,3000772,Stanford School,elementary,PK-6,public,regular,3024990,Stanford K-12 Schools,104 4th Avenue South,Stanford,MT,59479,30045,47.148716,-110.218441,,,51,ccd+soa
+302499000716,302499000716,3000773,Stanford 7-8,middle,7-8,public,regular,3024990,Stanford K-12 Schools,104 4th Avenue South,Stanford,MT,59479,30045,47.148716,-110.218441,,,19,ccd+soa
+302499000717,302499000717,3000774,Stanford High School,high,9-12,public,regular,3024990,Stanford K-12 Schools,104 4th Avenue South,Stanford,MT,59479,30045,47.148716,-110.218441,7,,33,ccd+soa
+302502000718,302502000718,3000775,Stevensville 7-8,middle,7-8,public,regular,3025020,Stevensville Elem,300 Park Street,Stevensville,MT,59870,30081,46.506336,-114.084273,4,,145,ccd+soa
+302502000719,302502000719,3000776,Stevensville K-6,elementary,PK-6,public,regular,3025020,Stevensville Elem,300 Park Street,Stevensville,MT,59870,30081,46.506336,-114.084273,3,2,510,ccd+soa
+302505000720,302505000720,3000777,Stevensville High School,high,9-12,public,regular,3025050,Stevensville H S,300 Park Street,Stevensville,MT,59870,30081,46.506336,-114.084273,7,4,367,ccd+soa
+302513000721,302513000721,3000778,Centerville School,elementary,PK-5,public,regular,3025130,Centerville Elem,693 Stockett Rd,Sand Coulee,MT,59472,30013,47.388781,-111.141685,,,124,ccd+soa
+302513000922,302513000922,3000779,Big Stone School,elementary,PK-8,public,regular,3025130,Centerville Elem,251 Goonhill Road,Sand Coulee,MT,59472,30013,47.400636,-111.206524,,,20,ccd+soa
+302513000942,302513000942,3000780,Centerville 6-8,middle,6-8,public,regular,3025130,Centerville Elem,693 Stockett Rd,Sand Coulee,MT,59472,30013,47.388781,-111.141685,6,,66,ccd+soa
+302513001117,302513001117,3001400,Hill Top Colony School,elementary,PK-8,public,regular,3025130,Centerville Elem,909 Spring Creek Road,Stockett,MT,59480,30013,47.38887,-111.096437,,,22,ccd+soa
+302513001123,302513001123,3001406,Grass Land Colony School,elementary,PK-8,public,regular,3025130,Centerville Elem,714 Eden Rd,Great Falls,MT,59405,30013,47.341537,-111.287963,,,23,ccd+soa
+302514000722,302514000722,3000781,Centerville High School,high,9-12,public,regular,3025140,Centerville H S,693 Stockett Rd,Sand Coulee,MT,59472,30013,47.388781,-111.141685,5,,76,ccd+soa
+302532000725,302532000725,3000784,Sunburst Elementary,elementary,PK-8,public,regular,3025320,Sunburst K-12 Schools,220 1st St South,Sunburst,MT,59482,30101,48.88253,-111.911879,,4,87,ccd+soa
+302532000726,302532000726,3000785,Sunburst High School,high,9-12,public,regular,3025320,Sunburst K-12 Schools,414 3rd St South,Sunburst,MT,59482,30101,48.880079,-111.915113,4,,49,ccd+soa
+302532001069,302532001069,3000786,Sunburst  7 - 8,middle,7-8,public,regular,3025320,Sunburst K-12 Schools,220 1st St South,Sunburst,MT,59482,30101,48.880079,-111.915113,9,2,23,ccd+soa
+302538000727,302538000727,,Sunset School,elementary,PK-8,public,regular,3025380,Sunset Elem,5024 Sunset Hill Road,Greenough,MT,59823,30063,46.916353,-113.42842,,,11,ccd
+302547000728,302547000728,3000788,Superior Elementary,elementary,PK-6,public,regular,3025470,Superior K-12 Schools,1003 5th Ave E,Superior,MT,59872,30061,47.186978,-114.878442,2,1,188,ccd+soa
+302547000729,302547000729,3000789,Superior High School,high,9-12,public,regular,3025470,Superior K-12 Schools,410 Arizona Avenue,Superior,MT,59872,30061,47.188661,-114.879908,3,2,103,ccd+soa
+302547001008,302547001008,3000790,Superior 7-8,middle,7-8,public,regular,3025470,Superior K-12 Schools,410 1/2 Arizona Ave,Superior,MT,59872,30061,47.188661,-114.879908,8,,42,ccd+soa
+302550000730,302550000730,3000791,Swan River School,elementary,PK-5,public,regular,3025500,Swan River Elem,1205 Swan Highway,Bigfork,MT,59911,30029,48.095963,-114.028048,7,3,111,ccd+soa
+302550000962,302550000962,3000792,Swan River 6-8,middle,6-8,public,regular,3025500,Swan River Elem,1205 Swan Highway,Bigfork,MT,59911,30029,48.095963,-114.028048,6,,69,ccd+soa
+302553000731,302553000731,3000793,Swan Valley School,elementary,PK-6,public,regular,3025530,Swan Valley Elem,6423 Highway 83,Condon,MT,59826,30063,47.490289,-113.679065,,,26,ccd+soa
+302553001017,302553001017,3000794,Swan Valley 7-8,middle,7-8,public,regular,3025530,Swan Valley Elem,6423 Highway 83,Condon,MT,59826,30063,47.490289,-113.679065,,,3,ccd+soa
+302556000732,302556000732,3000795,Sweet Grass Co High Schl,high,9-12,public,regular,3025560,Sweet Grass County H S,501 W 5th Ave,Big Timber,MT,59011,30097,45.827617,-109.956037,7,,152,ccd+soa
+302580000733,302580000733,3000796,Sylvanite School,elementary,K-5,public,,3025800,Sylvanite Elementary School District,11784 Yaak River Rd,Troy,MT,59935,,48.902943,-115.663818,,,,soa
+302589000734,302589000734,3000797,Target Range School,elementary,PK-6,public,regular,3025890,Target Range Elem,4095 South Avenue West,Missoula,MT,59804,30063,46.848219,-114.080501,5,2,415,ccd+soa
+302589001015,302589001015,3000798,Target Range 7-8,middle,7-8,public,regular,3025890,Target Range Elem,4095 South Avenue West,Missoula,MT,59804,30063,46.848219,-114.080501,7,6,129,ccd+soa
+302595000735,302595000735,3000799,Terry School,elementary,PK-6,public,regular,3025950,Terry K-12 Schools,215 East Park,Terry,MT,59349,30079,46.792101,-105.309435,,,87,ccd+soa
+302595000736,302595000736,3000800,Terry High School,high,9-12,public,regular,3025950,Terry K-12 Schools,215 East Park,Terry,MT,59349,30079,46.791357,-105.307498,10,,40,ccd+soa
+302595001036,302595001036,3000801,Terry Middle School,middle,7-8,public,regular,3025950,Terry K-12 Schools,215 East Park,Terry,MT,59349,30079,46.791304,-105.309197,,,26,ccd+soa
+302607000737,302607000737,3000802,Thompson Falls Elem Schl,elementary,PK-6,public,regular,3026070,Thompson Falls Elem,315 Columbia,Thompson Falls,MT,59873,30089,47.597835,-115.344451,5,,247,ccd+soa
+302607001052,302607001052,3000803,Thompson Falls 7-8,middle,7-8,public,regular,3026070,Thompson Falls Elem,306 Haley,Thompson Falls,MT,59873,30089,47.596919,-115.342437,5,,68,ccd+soa
+302610000738,302610000738,3000804,Thompson Falls High Schl,high,9-12,public,regular,3026100,Thompson Falls H S,601 Golf,Thompson Falls,MT,59873,30089,47.595272,-115.322267,4,2,185,ccd+soa
+302616000740,302616000740,3000805,Three Forks Elem School,elementary,PK-5,public,regular,3026160,Three Forks Elem,212 East Neal,Three Forks,MT,59752,30031,45.896371,-111.547692,4,3,370,ccd+soa
+302616000973,302616000973,3000806,Three Forks 7-8,middle,6-8,public,regular,3026160,Three Forks Elem,210 East Neal,Three Forks,MT,59752,30031,45.896371,-111.547692,4,1,175,ccd+soa
+302619000741,302619000741,3000807,Three Forks High School,high,9-12,public,regular,3026190,Three Forks H S,210 East Neal,Three Forks,MT,59752,30031,45.896371,-111.547692,6,,255,ccd+soa
+302640000744,302640000744,3000809,Riverview School,elementary,PK-8,public,regular,3026400,Trail Creek Elem,1734 Road 506,Miles City,MT,59301,30017,46.243875,-105.272673,,,4,ccd+soa
+302646000745,302646000745,3000810,Trego School,elementary,PK-8,public,regular,3026460,Trego Elem,64 Loon Lake Rd,Trego,MT,59934,30053,48.702981,-114.876819,,,21,ccd+soa
+302649000746,302649000746,3000811,Trinity School,elementary,PK-8,public,regular,3026490,Trinity Elem,7435 Duffy Lane,Canyon Creek,MT,59633,30049,46.805306,-112.245279,,2,41,ccd+soa
+302652000211,302652000211,3000812,Trout Creek 7-8,middle,7-8,public,regular,3026520,Trout Creek Elem,4 School Lane,Trout Creek,MT,59874,30089,47.83775,-115.598806,,,7,ccd+soa
+302652000747,302652000747,3000813,Trout Creek School,elementary,PK-6,public,regular,3026520,Trout Creek Elem,4 School Lane,Trout Creek,MT,59874,30089,47.83775,-115.598806,,,24,ccd+soa
+302655000748,302655000748,3000814,W F Morrison School,elementary,PK-6,public,regular,3026550,Troy Elem,501 East Kalispell,Troy,MT,59935,30053,48.460172,-115.890926,6,1,197,ccd+soa
+302655000999,302655000999,3000815,Troy 7-8,middle,7-8,public,regular,3026550,Troy Elem,116 East Missoula,Troy,MT,59935,30053,48.463568,-115.897857,5,,50,ccd+soa
+302658000749,302658000749,3000816,Troy High School,high,9-12,public,regular,3026580,Troy H S,116 East Missoula,Troy,MT,59935,30053,48.463533,-115.897809,4,,138,ccd+soa
+302664000750,302664000750,3000817,Turner School,elementary,PK-6,public,regular,3026640,Turner Elem,190 First Street East,Turner,MT,59542,30005,48.846995,-108.403426,,1,30,ccd+soa
+302664000933,302664000933,3000818,Turner 7-8,middle,7-8,public,regular,3026640,Turner Elem,190 First Street East,Turner,MT,59542,30005,48.846995,-108.403426,,,4,ccd+soa
+302667000751,302667000751,3000819,Turner High School,high,9-12,public,regular,3026670,Turner H S,190 First Street East,Turner,MT,59542,30005,48.846995,-108.403426,9,,23,ccd+soa
+302673000752,302673000752,3000820,Twin Bridges School,elementary,PK-4,public,regular,3026730,Twin Bridges K-12 Schools,216 West 6th St,Twin Bridges,MT,59754,30057,45.546269,-112.333311,6,,88,ccd+soa
+302673000753,302673000753,3000821,Twin Bridges High School,high,9-12,public,regular,3026730,Twin Bridges K-12 Schools,216 West 6th St,Twin Bridges,MT,59754,30057,45.546269,-112.333311,7,1,58,ccd+soa
+302673001002,302673001002,3000822,Twin Bridges Middle School,middle,5-8,public,regular,3026730,Twin Bridges K-12 Schools,216 West 6th St,Twin Bridges,MT,59754,30057,45.546269,-112.333311,8,,61,ccd+soa
+302676000754,302676000754,3000823,Twin Buttes School,combined,n/a,public,,3026760,Twin Buttes Elementary School District,Crow Rock Stage,Miles City,MT,59301,,46.406719,-105.848671,,,,soa
+302688000756,302688000756,3000825,Ulm School,elementary,PK-5,public,regular,3026880,Ulm Elem,6 Ulm-Vaughn Road,Ulm,MT,59485,30013,47.436148,-111.507353,,,84,ccd+soa
+302688000923,302688000923,3000826,Fairhaven Colony,elementary,PK-8,public,regular,3026880,Ulm Elem,9 Miles SW of Ulm,Ulm,MT,59485,30013,47.403749,-111.627874,,,33,ccd+soa
+302688000945,302688000945,3000827,Ulm Junior High,middle,6-8,public,regular,3026880,Ulm Elem,6 Ulm Vaughn Road,Ulm,MT,59485,30013,47.436148,-111.507353,,2,18,ccd+soa
+302706000758,302706000758,3000828,Valier School,elementary,PK-6,public,regular,3027060,Valier Elem,723 4th Street,Valier,MT,59486,30073,48.305362,-112.253759,,,66,ccd+soa
+302706001033,302706001033,3000829,Valier 7-8,middle,7-8,public,regular,3027060,Valier Elem,723 4th Street,Valier,MT,59486,30073,48.305332,-112.253773,,,19,ccd+soa
+302706001088,302706001088,3000830,Kingsbury Colony Attn Ctr,elementary,PK-8,public,regular,3027060,Valier Elem,804 4th Street,Valier,MT,59486,30073,48.302431,-112.48716,,,22,ccd+soa
+302709000759,302709000759,3000831,Valier High School,high,9-12,public,regular,3027090,Valier H S,804 4th Street,Valier,MT,59486,30073,48.30465,-112.255551,6,,38,ccd+soa
+302715000760,302715000760,3000832,Valley View School,elementary,PK-6,public,regular,3027150,Valley View Elem,42448 Valley View Road,Polson,MT,59860,30047,47.631507,-114.284416,,,33,ccd+soa
+302718000918,302718000918,3000833,Van Norman School,combined,n/a,public,,3027180,Van Norman Elementary School District,26 Miles East,Jordan,MT,59337,,47.338718,-106.372269,,,,soa
+302727000762,302727000762,3000834,Victor School,elementary,PK-5,public,regular,3027270,Victor K-12 Schools,425 4th Avenue,Victor,MT,59875,30081,46.41495,-114.150667,1,,114,ccd+soa
+302727000763,302727000763,3000835,Victor High School,high,9-12,public,regular,3027270,Victor K-12 Schools,425 4th Avenue,Victor,MT,59875,30081,46.41495,-114.150667,1,3,80,ccd+soa
+302727001037,302727001037,3000836,Victor Middle School,middle,6-8,public,regular,3027270,Victor K-12 Schools,425 4th Avenue,Victor,MT,59875,30081,46.41495,-114.150667,3,,45,ccd+soa
+302734000764,302734000764,3000837,Vida School,elementary,PK-8,public,regular,3027340,Vida Elem,200 Shell Street,Vida,MT,59274,30055,47.83495,-105.49348,,,45,ccd+soa
+302734001090,302734001090,3001226,Prairie Elk Colony School,combined,"PK, K-8",public,,3027340,Vida Elementary School District,1438 Highway 528,Vida,MT,59274,,48.05666,-105.610123,,,,soa
+302757000767,302757000767,3000839,West Valley School,elementary,PK-4,public,regular,3027570,West Valley Elem,2290 Farm To Market Road,Kalispell,MT,59901,30029,48.239272,-114.418765,6,3,422,ccd+soa
+302757000970,302757000970,3000840,West Valley Middle School,middle,5-8,public,regular,3027570,West Valley Elem,2290 Farm To Market Road,Kalispell,MT,59901,30029,48.239272,-114.418765,6,1,342,ccd+soa
+302763000768,302763000768,3000841,West Yellowstone School,elementary,K-5,public,regular,3027630,West Yellowstone K-12,411 N Geyser,West Yellowstone,MT,59758,30031,44.666195,-111.108201,5,2,140,ccd+soa
+302763000769,302763000769,3000842,West Yellowstone HS,high,9-12,public,regular,3027630,West Yellowstone K-12,411 N Geyser,West Yellowstone,MT,59758,30031,44.666195,-111.108201,4,3,70,ccd+soa
+302763000977,302763000977,3000843,West Yellowstone 6-8,middle,6-8,public,regular,3027630,West Yellowstone K-12,411 N Geyser,West Yellowstone,MT,59758,30031,44.666195,-111.108201,,,63,ccd+soa
+302773000770,302773000770,3001009,Westby School,elementary,PK-6,public,regular,3027730,Westby K-12 Schools,101 5th Ave East,Westby,MT,59275,30091,48.866921,-104.050164,,,28,ccd+soa
+302773000771,302773000771,3000846,Westby High School,high,9-12,public,regular,3027730,Westby K-12 Schools,101 5th Ave East,Westby,MT,59275,30091,48.866921,-104.050164,10,1,19,ccd+soa
+302773001089,302773001089,3001010,Westby 7-8,middle,7-8,public,regular,3027730,Westby K-12 Schools,101 5th Ave East,Westby,MT,59275,30091,48.866921,-104.050164,,,5,ccd+soa
+302774000772,302774000772,3000847,Whitefish Middle 5-6,elementary,5-6,public,,3027740,Whitefish Elementary School District,600 East Second St,Whitefish,MT,59937,,48.41119,-114.33461,,,,soa
+302774000773,302774000773,3000848,L A Muldown School,elementary,PK-4,public,regular,3027740,Whitefish Elem,1300 East 7th St.,Whitefish,MT,59937,30029,48.406018,-114.323485,7,4,672,ccd+soa
+302774000830,302774000830,3000849,Whitefish Middle 5-8,middle,5-8,public,regular,3027740,Whitefish Elem,600 East Second Street,Whitefish,MT,59937,30029,48.411968,-114.334796,6,5,661,ccd+soa
+302779000775,302779000775,3000850,Whitefish High School,high,9-12,public,regular,3027790,Whitefish H S,1143 East 4th St.,Whitefish,MT,59937,30029,48.407675,-114.326301,8,6,630,ccd+soa
+302781000776,302781000776,3000851,Whitehall 6-8,middle,6-8,public,regular,3027810,Whitehall Elem,401 N Division,Whitehall,MT,59759,30043,45.874399,-112.09778,8,,112,ccd+soa
+302781000777,302781000777,3000852,Whitehall Elementary,elementary,PK-5,public,regular,3027810,Whitehall Elem,401 N Division,Whitehall,MT,59759,30043,45.874399,-112.09778,6,,201,ccd+soa
+302784000778,302784000778,3000853,Whitehall High School,high,9-12,public,regular,3027840,Whitehall H S,1 W Yellowstone,Whitehall,MT,59759,30043,45.874399,-112.09778,5,2,152,ccd+soa
+302793000779,302793000779,3000854,Whitewater School,elementary,PK-5,public,regular,3027930,Whitewater K-12 Schools,1 Main Street,Whitewater,MT,59544,30071,48.761697,-107.630096,,,20,ccd+soa
+302793000780,302793000780,3000855,Whitewater High School,high,9-12,public,regular,3027930,Whitewater K-12 Schools,1 Main Street,Whitewater,MT,59544,30071,48.761697,-107.630096,9,2,10,ccd+soa
+302793001029,302793001029,3000856,Whitewater 6-8,middle,6-8,public,regular,3027930,Whitewater K-12 Schools,1 Main Street,Whitewater,MT,59544,30071,48.761697,-107.630096,,1,8,ccd+soa
+302802000783,302802000783,3000858,Wibaux High School,high,9-12,public,regular,3028020,Wibaux K-12 Schools,121 F Street North,Wibaux,MT,59353,30109,46.990405,-104.196048,10,1,37,ccd+soa
+302802000784,302802000784,3000859,Wibaux Elementary School,elementary,PK-6,public,regular,3028020,Wibaux K-12 Schools,415 West Nolan,Wibaux,MT,59353,30109,46.989599,-104.192397,,,89,ccd+soa
+302802001078,302802001078,3000860,Wibaux 7-8,middle,7-8,public,regular,3028020,Wibaux K-12 Schools,121 F Street North,Wibaux,MT,59353,30109,46.990405,-104.196048,,,22,ccd+soa
+302814000785,302814000785,3000861,Willow Creek School,elementary,PK-6,public,regular,3028140,Willow Creek Elem,407 Main,Willow Creek,MT,59760,30031,45.824504,-111.645477,,2,34,ccd+soa
+302814000972,302814000972,3000862,Willow Creek 7-8,middle,7-8,public,regular,3028140,Willow Creek Elem,407 Main Street,Willow Creek,MT,59760,30031,45.824504,-111.645477,,,12,ccd+soa
+302817000786,302817000786,3000863,Willow Creek High School,high,9-12,public,regular,3028170,Willow Creek H S,407 Main Street,Willow Creek,MT,59760,30031,45.824504,-111.645477,9,,7,ccd+soa
+302838000789,302838000789,3000864,Winifred School,elementary,PK-5,public,regular,3028380,Winifred K-12 Schools,507 Main Street,Winifred,MT,59489,30027,47.558652,-109.381637,,,93,ccd+soa
+302838000790,302838000790,3000865,Winifred High School,high,9-12,public,regular,3028380,Winifred K-12 Schools,507 Main Street,Winifred,MT,59489,30027,47.558652,-109.381637,7,1,45,ccd+soa
+302838000959,302838000959,3000866,Winifred 6-8,middle,6-8,public,regular,3028380,Winifred K-12 Schools,507 Main Street,Winifred,MT,59489,30027,47.558652,-109.381637,,,28,ccd+soa
+302847000791,302847000791,3000867,Winnett School,elementary,PK-6,public,regular,3028470,Winnett K-12 Schools,305 S Broadway,Winnett,MT,59087,30069,47.001812,-108.352708,,1,38,ccd+soa
+302847000792,302847000792,3000868,Winnett High School,high,9-12,public,regular,3028470,Winnett K-12 Schools,305 S Broadway,Winnett,MT,59087,30069,47.001812,-108.352708,9,1,11,ccd+soa
+302847001027,302847001027,3000869,Winnett 7-8,middle,7-8,public,regular,3028470,Winnett K-12 Schools,305 S Broadway,Winnett,MT,59087,30069,47.001812,-108.352708,,,12,ccd+soa
+302850000793,302850000793,3000870,Wisdom School,elementary,PK-8,public,regular,3028500,Wisdom Elem,408 Elm Street,Wisdom,MT,59761,30001,45.614619,-113.448532,,1,11,ccd+soa
+302855000795,302855000795,3000871,Wolf Creek School,elementary,PK-6,public,regular,3028550,Wolf Creek Elem,c/o Young 150 Walsh St,Wolf Creek,MT,59648,30049,47.007578,-112.07315,,,10,ccd+soa
+302859000796,302859000796,3000872,Northside School,middle,4-6,public,regular,3028590,Wolf Point Elem,710 4th Avenue North,Wolf Point,MT,59201,30085,48.096789,-105.642356,3,,166,ccd+soa
+302859000797,302859000797,3000873,Southside School,elementary,PK-3,public,regular,3028590,Wolf Point Elem,415 4th Avenue South,Wolf Point,MT,59201,30085,48.087595,-105.644211,,2,230,ccd+soa
+302859000798,302859000798,3000874,Wolf Point 7-8,middle,7-8,public,regular,3028590,Wolf Point Elem,213 6th Avenue South,Wolf Point,MT,59201,30085,48.089494,-105.648324,4,,108,ccd+soa
+302862000799,302862000799,3000875,Wolf Point High School,high,9-12,public,regular,3028620,Wolf Point H S,213 6th Avenue South,Wolf Point,MT,59201,30085,48.089494,-105.648324,1,2,212,ccd+soa
+302865000800,302865000800,3000876,Woodman School,elementary,PK-6,public,regular,3028650,Woodman Elem,18470 Highway 12 West,Lolo,MT,59847,30063,46.759561,-114.252241,,2,29,ccd+soa
+302865001013,302865001013,3000877,Woodman 7-8,middle,7-8,public,regular,3028650,Woodman Elem,18470 Highway 12 West,Lolo,MT,59847,30063,46.759561,-114.252241,,,6,ccd+soa
+302877000802,302877000802,3000879,White Sulphur Springs El,elementary,PK-8,public,regular,3028770,White Sulphur Spgs K-12,405 Central Avenue South,White Sulphur Springs,MT,59645,30059,46.544442,-110.90382,7,,96,ccd+soa
+302877000803,302877000803,3000881,White Sulphur Springs HS,high,9-12,public,regular,3028770,White Sulphur Spgs K-12,405 Central Avenue South,White Sulphur Springs,MT,59645,30059,46.544442,-110.90382,3,,59,ccd+soa
+302877001006,302877001006,3000880,White Sulphur Springs 7-8,middle,7-8,public,regular,3028770,White Sulphur Spgs K-12,405 Central Avenue South,White Sulphur Springs,MT,59645,30059,46.544442,-110.90382,,,25,ccd+soa
+302880000355,302880000355,3001058,Wyola 7-8,middle,7-8,public,regular,3028800,Wyola Elem,1 Mondell Ave,Wyola,MT,59089,30003,45.131186,-107.396505,,,20,ccd+soa
+302880000804,302880000804,3000883,Wyola Elementary,elementary,PK-6,public,regular,3028800,Wyola Elem,1 Mondell Avenue,Wyola,MT,59089,30003,45.131186,-107.396505,,,52,ccd+soa
+302883000805,302883000805,3000884,Yaak School,elementary,PK-8,public,regular,3028830,Yaak Elem,29893 Yaak River Road,Troy,MT,59935,30053,48.838351,-115.696977,,,7,ccd+soa
+302886000806,302886000806,3000885,Yellowstone Academy Elem,elementary,PK-6,public,regular,3028860,Yellowstone Academy Elem,1750 Ray of Hope Lane,Billings,MT,59106,30111,45.737927,-108.701068,,,32,ccd+soa
+302886001114,302886001114,3001401,Yellowstone Academy 7-8,middle,7-8,public,regular,3028860,Yellowstone Academy Elem,1750 Ray of Hope Lane,Billings,MT,59106,30111,45.737927,-108.701068,,,18,ccd+soa
+302891000807,302891000807,3000886,Zurich School,elementary,PK-8,public,regular,3028910,Zurich Elem,265 Park Road,Zurich,MT,59547,30005,48.586023,-109.030466,,,30,ccd+soa
+302891101086,302891101086,3000887,Rocky Boy High School,high,9-12,public,regular,3028911,Rocky Boy H S,81 Mission Taylor Road,Box Elder,MT,59521,30041,48.257452,-109.784278,1,,146,ccd+soa
+590004100002,590004100002,3000892,Northern Cheyenne Tribal School,combined,K-12,public,,5900041,Northern Cheyenne Tribal School,P.O. Box 150,Busby,MT,59016,,45.536419,-106.956795,,2,,soa
+590017800129,590017800129,3001225,Two Eagle River School,combined,8-12,public,,5900178,Two Eagle River School,P.O. Box 160,Pablo,MT,59855,,47.600262,-114.111649,1,,,soa
+A0105803,A0105803,3001024,Blodgett View Christian School,combined,1-8,private,,,,119 W. Bridge Rd,Hamilton,MT,59840,,46.194302,-114.176003,,1,,soa
+A0105804,A0105804,3001043,Bozeman Christian,combined,n/a,private,,,,32 Red Fox Ln,Bozeman,MT,59718,,45.743782,-111.082069,,,,soa
+A0105807,A0105807,3001025,Blodgett View Christian School,combined,K-7,private,,,,119 Westbridge Road,Hamilton,MT,59840,,46.246628,-114.183296,,,,soa
+A0105819,A0105819,3001031,Flatwillow Colony,elementary,K-4,private,,,,559 Colony Road,Roundup,MT,59072,,46.715599,-108.322304,,,,soa
+A0105826,A0105826,3001036,Great Falls Central Catholic High School,high,9-12,private,,,,2800 18th Avenue South,Great Falls,MT,59405,,47.484077,-111.261139,,4,,soa
+A0105834,A0105834,3001080,Mission Valley Christian Academy,combined,K-12,private,,,,38907 Montana Highway 35,Polson,MT,59860,,47.687473,-114.082397,,1,,soa
+A0105840,A0105840,3001044,New Day,combined,5-12,private,,,,1724 Lampman Drive,Billings,MT,59102,,45.759331,-108.557251,,,,soa
+A0105847,A0105847,3001045,Rockport Colony School,combined,1-8,private,,,,Box 75,Pendroy,MT,59467,,48.087898,-112.291702,,,,soa
+A0105851,A0105851,3001029,Shiloh Christian Academy,elementary,PK-K,private,,,,328 South Shiloh Road,Billings,MT,59106,,45.764229,-108.622772,,,,soa
+A0301986,A0301986,3001048,Heritage Baptist School,combined,"K, 2-7, 9",private,,,,5100 10th Ave N,Great Falls,MT,59405,,47.516495,-111.222435,,,,soa
+A0301988,A0301988,3001050,Impact Family Ministries,combined,5-10,private,,,,Hc 75 Box 64,Rudyard,MT,59540,,48.798,-110.5112,,,,soa
+A0301989,A0301989,3001051,Liberty Christian Academy,combined,"2-6, 12",private,,,,200 Ridgewalker Ln,Lame Deer,MT,59043,,45.615086,-106.660477,,,,soa
+A0301990,A0301990,3001052,Lighthouse Christian Academy,high,10,private,,,,1600 5th Ave NW,Great Falls,MT,59404,,47.512402,-111.339699,,,,soa
+A0301995,A0301995,3001054,Mountain View Amish School,combined,"1, 3-8",private,,,,1352 Tongue River Rd,Forsyth,MT,59327,,46.305439,-106.70591,,,,soa
+A0502160,A0502160,3001067,Breezy Plains Amish School,combined,1-7,private,,,,1550 Tongue River Road,Forsyth,MT,59327,,46.305439,-106.70591,,,,soa
+A0502162,A0502162,3001065,Billings Educational Academy,combined,n/a,private,,,,Po Box 22592,Billings,MT,59104,,45.77,-108.489998,,2,,soa
+A0502165,A0502165,3001076,Five Falls Christian School,combined,K-8,private,,,,2930 Flood Road,Great Falls,MT,59404,,47.476509,-111.338593,,2,,soa
+A0502167,A0502167,3001073,First Lutheran School,elementary,PK-5,private,,,,2231 East Broadway Street,Helena,MT,59601,,46.58387,-112.000214,,,,soa
+A0502168,A0502168,3001077,Helena Christian School,combined,PK-12,private,,,,3384 Canyon Ferry Road,East Helena,MT,59635,,46.617428,-111.917313,,1,,soa
+A0502170,A0502170,3001071,Hope Academy,combined,8-12,private,,,,16843 US Highway 12 W,Roundup,MT,59072,,46.437824,-108.561272,,,,soa
+A0502171,A0502171,3001079,Woodland Montessori School,elementary,PK-K,private,,,,5 Parkhill Road,Kalispell,MT,59901,,48.198498,-114.300583,,3,,soa
+A0502172,A0502172,3001078,Love & Faith Christian School,combined,"1-2, 5, 7",private,,,,3185 Mt Hwy 35,Kalispell,MT,59901,,48.225742,-114.177971,,,,soa
+A0502173,A0502173,3001061,Missoula Int'l School,combined,PK-8,private,,,,1100 Harrison Street,Missoula,MT,59802,,46.873062,-113.974907,,2,,soa
+A0502177,A0502177,3001070,Summit Preparatory School,high,9-12,private,,,,1605 Danielson Road,Kalispell,MT,59901,,48.163754,-114.499939,,1,,soa
+A0701442,A0701442,3001215,Abaetern Academy,high,12,private,,,,1627 W Main St # 376,Bozeman,MT,59715,,45.679367,-111.059044,,,,soa
+A0701443,A0701443,3001216,Adelphi Christian Academy,combined,K-12,private,,,,3212 1st Ave S,Billings,MT,59101,,45.777115,-108.508339,,,,soa
+A0701444,A0701444,3000980,Adventist Christian,combined,1-8,private,,,,P.O. Box 1235,Great Falls,MT,59403,,47.500099,-111.300301,,,,soa
+A0701445,A0701445,3001217,De La Salle Blackfeet School,combined,4-8,private,,,,PO BOX 1489,Browning,MT,59417,,48.760696,-113.190392,,,,soa
+A0901838,A0901838,3001230,Capstone Christian Academy,combined,"PK, K-8",private,,,,Po Box 3074,Butte,MT,59702,,45.98344,-112.527245,,,,soa
+A0902047,A0902047,3001238,40 Mile Colony,combined,"K-2, 4, 8",private,,,,Owl Creek Rd,Lodge Grass,MT,59050,,45.252964,-107.293152,,,,soa
+A0902048,A0902048,3001239,Cottonwood School,combined,1-8,private,,,,23 Amish Lane,Forsyth,MT,59327,,45.69651,-106.300255,,,,soa
+A0902049,A0902049,3001240,Big Horn Valley Christian School,combined,1-8,private,,,,87 South Mills Road,Hardin,MT,59034,,45.730343,-107.62999,,,,soa
+A0902052,A0902052,3001242,Chrysalis School,combined,8-12,private,,,,77 Trails End Road,Eureka,MT,59917,,48.948296,-115.127792,,,,soa
+A0902053,A0902053,3001243,Cuts Wood School,combined,K-8,private,,,,Po Box 890,Browning,MT,59417,,48.556915,-113.01342,,,,soa
+A0902056,A0902056,3001244,Garden City Montessori,elementary,PK-3,private,,,,PO BOX 5183,Missoula,MT,59806,,46.849998,-114.010002,,,,soa
+A0902058,A0902058,3001246,Grace Montessori Academy,combined,PK-8,private,,,,4809 Grand Avenue,Billings,MT,59106,,45.78474,-108.63987,,16,,soa
+A0902063,A0902063,3001249,Intermountain,combined,2-8,private,,,,500 South Lamborn Street,Helena,MT,59601,,46.577202,-112.009193,,,,soa
+A0902064,A0902064,3001250,Last Chance Academy,combined,8-12,private,,,,6240 Raven Road,Helena,MT,59602,,46.693855,-112.181755,,,,soa
+A0902065,A0902065,3001251,Learning Circle Montessori School,elementary,PK-K,private,,,,516 West Cleveland Street,Bozeman,MT,59715,,45.668934,-111.044823,,,,soa
+A0902067,A0902067,3001252,Rocky Mountain Education,elementary,3-5,private,,,,1234 3 Mile Drive,Kalispell,MT,59901,,48.209858,-114.397285,,,,soa
+A0902070,A0902070,3001253,Straight Arrow School,combined,5-9,private,,,,Po Box 2063,Browning,MT,59417,,48.556915,-113.01342,,,,soa
+A0902071,A0902071,3001254,Trinity Lutheran Classical School,combined,PK-8,private,,,,221 South Center Avenue,Miles City,MT,59301,,46.405621,-105.841301,,,,soa
+A0992038,A0992038,3001255,Missoula Valley Montessori,elementary,PK-K,private,,,,2811 Latimer,Missoula,MT,59808,,46.889343,-114.03363,,,,soa
+A1101404,A1101404,3001361,Beacon Star Amish School,combined,1-8,private,,,,4723 Crystal Lake Road,Moore,MT,59464,,46.958454,-109.605873,,,,soa
+A1101406,A1101406,3001362,East Malta Colony School,combined,1-8,private,,,,613 E Malta Colony Rd,Malta,MT,59538,,48.348763,-107.606812,,,,soa
+A1101407,A1101407,3001363,Fairfield Mennonite School,combined,K-10,private,,,,PO BOX 686,Fairfield,MT,59436,,47.57394,-112.25489,,,,soa
+A1101408,A1101408,3001364,Helena Adventist Christian School,combined,3-8,private,,,,2410 Belt View Drive,Helena,MT,59601,,46.578804,-111.997787,,,,soa
+A1101409,A1101409,3001365,Highland View Christian School,elementary,K-5,private,,,,2504 Grand Avenue,Butte,MT,59701,,45.999424,-112.499901,,,,soa
+A1101410,A1101410,3001371,White Clay Immersion School,combined,1-8,private,,,,PO BOX 159,Harlem,MT,59526,,48.402199,-108.684547,,,,soa
+A1101411,A1101411,3001366,Lighthouse Baptist Academy,combined,2-9,private,,,,5425 Gharrett Street,Missoula,MT,59803,,46.820869,-114.043419,,,,soa
+A1101412,A1101412,3001062,Middle Creek Montessori,elementary,PK-5,private,,,,1572 Cobb Hill Road,Bozeman,MT,59718,,45.667717,-111.163902,,22,,soa
+A1101414,A1101414,3001368,Montessori Island School,elementary,"PK, K-5",private,,,,160 Miller Drive,Livingston,MT,59047,,45.630985,-110.580505,,,,soa
+A1101415,A1101415,3001369,Mountain Heights Mennonite School,combined,K-8,private,,,,407 Adams Street Southwest,Ronan,MT,59864,,47.527496,-114.103409,,,,soa
+A1101416,A1101416,3001370,Mt Olive Lutheran School,combined,PK-8,private,,,,2336 Saint Johns Avenue,Billings,MT,59102,,45.771011,-108.575737,,,,soa
+A1301820,A1301820,3001410,Calvary Christian School,combined,1-8,private,,,,1421 North Roberts Street,Helena,MT,59601,,46.598854,-112.016228,,,,soa
+A1301827,A1301827,3001417,Mission Valley Christianacademy,combined,K-12,private,,,,38907 Montana Highway 35,Polson,MT,59860,,47.687473,-114.082397,,,,soa
+A1301830,A1301830,3001418,Mountain View Elementary School,elementary,3-6,private,,,,1010 Clements Road,Missoula,MT,59804,,46.861767,-114.08033,,,,soa
+A1301831,A1301831,3001420,Nkwusm Salish Language School,combined,PK-8,private,,,,PO BOX 5,Arlee,MT,59821,,47.161102,-114.000443,,,,soa
+A1390235,A1390235,3001411,Farming for the Future Academy,combined,n/a,private,,,,80 13th Street East,Columbia Falls,MT,59912,,48.367001,-114.18,,,,soa
+A1502252,A1502252,3001433,Divine Mercy Academy,combined,PK-8,private,,,,601 West Cameron Avenue,Belgrade,MT,59714,,45.785038,-111.176033,,,,soa
+A1502253,A1502253,3001434,Elk Creek Mennonite,combined,2-8,private,,,,586 1st Road South,Fort Shaw,MT,59443,,47.59623,-111.743858,,,,soa
+A1502256,A1502256,3001412,Foothills Community Christian High School,combined,PK-12,private,,,,2210 5th Avenue North,Great Falls,MT,59401,,47.510342,-111.268272,,,,soa
+A1502259,A1502259,3001414,Hamilton Christian Academy,combined,K-12,private,,,,778 Grantsdale Road,Hamilton,MT,59840,,46.200371,-114.140602,,,,soa
+A1502263,A1502263,3001422,Sterling North - Kalispell Campus,combined,3-7,private,,,,133 Glenwood Drive,Kalispell,MT,59901,,48.205925,-114.332413,,,,soa
+A1502264,A1502264,3001424,Summit Academy,combined,K-12,private,,,,PO BOX 403,Livingston,MT,59047,,45.654957,-110.508629,,,,soa
+A1502266,A1502266,3001425,Wee Disciples Lutheran School and Childcare,elementary,PK-K,private,,,,1226 1st Avenue North,Great Falls,MT,59401,,47.506004,-111.285454,,,,soa
+A1502267,A1502267,3001426,Wood Creek Academy- LLC,high,9-12,private,,,,PO BOX 2092,Thompson Falls,MT,59873,,47.748474,-115.261673,,,,soa
+A1702320,A1702320,3001408,Beacon Star School,combined,K-8,private,,,,4723 Crystal Lake Road,Moore,MT,59464,,46.958454,-109.605873,,,,soa
+A1702321,A1702321,3001409,Big Sky Discovery School,combined,PK-12,private,,,,PO BOX 161548,Big Sky,MT,59716,,45.265991,-111.25312,,,,soa
+A1702322,A1702322,3001428,Bloom Montessori School,elementary,PK-K,private,,,,1100 North Last Chance Gulch,Helena,MT,59601,,46.598499,-112.032051,,,,soa
+A1702329,A1702329,3001419,Nelson Academy of Agricultural Sciences Online,combined,6-12,private,,,,PO BOX 23,Scobey,MT,59263,,48.758526,-105.542603,,,,soa
+A1702331,A1702331,3001421,Shodair Children's Hospital,combined,K-12,private,,,,PO BOX 5539,Helena,MT,59604,,46.610001,-112.010002,,,,soa
+A1702335,A1702335,3001423,Storybook Hollow Montessori,elementary,PK-K,private,,,,3828 Katy Lane,Billings,MT,59101,,45.689781,-108.685699,,,,soa
+A1901592,A1901592,3001430,Clearview Horizon,high,9-12,private,,,,20 Bear Foot Lane,Heron,MT,59844,,48.033417,-115.930244,,,,soa
+A1902695,A1902695,3001427,Aspire High School,high,9-12,private,,,,1905 West Sussex Avenue,Missoula,MT,59801,,46.849571,-114.026932,,,,soa
+A1902697,A1902697,3001429,Bozeman Field School,high,9-12,private,,,,2006 Stadium Drive,Bozeman,MT,59715,,45.658722,-111.054367,,3,,soa
+A1902698,A1902698,3001431,Clearview Horizon Inc,high,9-12,private,,,,20 Bear Foot Lane,Heron,MT,59844,,48.033417,-115.930244,,,,soa
+A1902699,A1902699,3001432,Cottonwood Day School,combined,1-8,private,,,,10180 South Cottonwood Road,Bozeman,MT,59718,,45.59634,-111.103386,,,,soa
+A1902702,A1902702,3001435,First Lutheran Classical School,combined,PK-9,private,,,,2808 South Avenue West,Missoula,MT,59804,,46.849339,-114.048065,,,,soa
+A1902703,A1902703,3001437,Springwater Colony School,combined,PK-8,private,,,,PO BOX,Harlowton,MT,59036,,46.495934,-109.932457,,,,soa
+A1902706,A1902706,3001439,Trout Creek Adventist School,combined,3-8,private,,,,3020 Montana 200,Trout Creek,MT,59874,,47.830017,-115.582657,,,,soa
+A1992052,A1992052,3001436,Fracture: An Acton Academy,combined,K-8,private,,,,997 Blue Slide Road,Thompson Falls,MT,59873,,47.766068,-115.46682,,,,soa
+A9103857,A9103857,3000934,Hamilton Christian Academy,combined,K-12,private,,,,778 Grantsdale Road,Hamilton,MT,59840,,46.200371,-114.140602,,9,,soa
+A9103866,A9103866,3000935,Butte Central Catholic High School,high,9-12,private,,,,9 South Idaho Street,Butte,MT,59701,,46.012089,-112.541138,,,,soa
+A9103868,A9103868,3001056,Christian Assembly Foursquare,combined,K-11,private,,,,1001 Cleveland St,Missoula,MT,59801,,46.85862,-114.014107,,,,soa
+A9103878,A9103878,3000938,Glacier Christian School,elementary,"PK, K-5",private,,,,80 Railroad St E,Columbia Falls,MT,59912,,48.379791,-114.179993,,,,soa
+A9103881,A9103881,3001026,Great Beginnings Montessori School,elementary,PK-K,private,,,,100 Springhill Lane,Bozeman,MT,59715,,45.733994,-111.064537,,4,,soa
+A9103884,A9103884,3000939,Headwaters Academy,middle,6-8,private,,,,1005 Durston Road,Bozeman,MT,59715,,45.686401,-111.050148,,11,,soa
+A9103891,A9103891,3000941,Mt Ellis Elementary School,combined,PK-8,private,,,,3835 Bozeman Trail Road,Bozeman,MT,59715,,45.652908,-110.949471,,,,soa
+A9103892,A9103892,3000942,Mountain View Amish School,combined,1-8,private,,,,7105 West Kootenai Road,Rexford,MT,59930,,48.97139,-115.219604,,,,soa
+A9103914,A9103914,3000945,Sussex School,combined,K-8,private,,,,1800 South 2nd Street West,Missoula,MT,59801,,46.8685,-114.025421,,4,,soa
+A9103915,A9103915,3000946,The Thomas More Schools,combined,"PK, K-10",private,,,,Po Box 540,Emigrant,MT,59027,,45.368614,-110.734993,,,,soa
+A9502632,A9502632,3000982,Billings Montessori School,elementary,"PK, K-2",private,,,,2316 Rehberg Lane,Billings,MT,59102,,45.793274,-108.590714,,6,,soa
+A9502633,A9502633,3000947,Butte Christian School,combined,"PK, K-11",private,,,,P.O. Box 3266,Butte,MT,59702,,46.0019,-112.520798,,,,soa
+A9502640,A9502640,3000950,Eureka Christian School,combined,"PK, K-1, 3-10",private,,,,4345 US Highway 93 N,Eureka,MT,59917,,48.786663,-114.928802,,,,soa
+A9502646,A9502646,3000954,Intermountain Children's Home,combined,K-7,private,,,,500 South Lamborn,Helena,MT,59601,,46.580002,-112.008904,,4,,soa
+A9502653,A9502653,3000957,Pondera Colony School,combined,1-8,private,,,,300 Pondra Colony Rd,Valier,MT,59486,,48.2827,-112.3349,,,,soa
+A9502656,A9502656,3001039,Silverbow Montessori School,elementary,PK-6,private,,,,1800 Sunset Road,Butte,MT,59701,,45.956417,-112.511681,,8,,soa
+A9702140,A9702140,3000958,Apostles Lutheran School,combined,4-8,private,,,,3140 Broadwater Ave,Billings,MT,59102,,45.776798,-108.594704,,,,soa
+A9702141,A9702141,3000959,Birch Creek Colony School,combined,1-8,private,,,,900 Birch Creek Colony Rd,Valier,MT,59486,,48.325401,-112.557503,,,,soa
+A9702145,A9702145,3000983,East End Colony,combined,"PK, K-6, 8",private,,,,P.O. Box 297,Havre,MT,59501,,48.6189,-109.741302,,,,soa
+A9702149,A9702149,3000963,Kootenai Valley Christian School,combined,PK-12,private,,,,1024 Montana Avenue,Libby,MT,59923,,48.385677,-115.554276,,,,soa
+A9702150,A9702150,3000964,Log Cabin School,combined,1-7,private,,,,635 Elijah Dr,Libby,MT,59923,,48.343063,-115.443596,,,,soa
+A9702154,A9702154,3001256,Petra Academy,combined,PK-12,private,,,,4720 Classical Way,Bozeman,MT,59718,,45.683094,-111.105492,,,,soa
+A9702157,A9702157,3000967,Helena Christian School,combined,"PK, K-12",private,,,,3384 Canyon Ferry Road,East Helena,MT,59635,,46.617603,-111.917328,,,,soa
+A9702159,A9702159,3000968,St Andrew School,combined,K-12,private,,,,PO BOX 231,Helena,MT,59624,,46.610001,-112.010002,,2,,soa
+A9702162,A9702162,3000969,Valley View Sda School,elementary,1-6,private,,,,264 Montana 200S,Glendive,MT,59330,,47.099892,-104.804634,,,,soa
+A9702163,A9702163,3000970,Yellowstone Academy,combined,6-12,private,,,,1750 Ray of Hope Lane,Billings,MT,59106,,45.737896,-108.700912,,2,,soa
+A9902701,A9902701,3000984,Big Horn Christian Academy,elementary,K-6,private,,,,P.O. Box 409,Hardin,MT,59034,,45.785702,-107.557198,,,,soa
+A9902703,A9902703,3001040,Childrens Development Center Of Bozeman,elementary,PK-K,private,,,,80 Topaz Road,Belgrade,MT,59714,,45.807732,-111.234856,,,,soa
+A9902705,A9902705,3000986,Christ's Church Academy,elementary,1-6,private,,,,921 East 6th Avenue,Helena,MT,59601,,46.586506,-112.024567,,,,soa
+A9902713,A9902713,3000987,Foothills Community Christian School,combined,"PK, K-12",private,,,,2210 5th Avenue North,Great Falls,MT,59401,,47.510639,-111.269218,,2,,soa
+A9902721,A9902721,3001034,Little Peoples Academy,elementary,"PK, K-4",private,,,,26 W Babcock St,Bozeman,MT,59715,,45.678127,-111.037666,,1,,soa
+A9902725,A9902725,3000988,Nizi Puh Wah Sin Schools,combined,K-8,private,,,,P.O. Box 890,Browning,MT,59417,,48.569916,-113.091797,,1,,soa
+AA000232,AA000232,3000971,Central Acres Sda School,combined,PK-7,private,,,,3204 Broadwater Avenue,Billings,MT,59102,,45.77647,-108.597511,,,,soa
+AA000698,AA000698,3000974,Havre Christian School,combined,"1, 3-4, 7",private,,,,4115 9th St W,Havre,MT,59501,,48.546589,-109.745323,,,,soa
+AA000807,AA000807,3000975,Kalispell Montessori Center,elementary,1-6,private,,,,349 Willow Glen Drive,Kalispell,MT,59901,,48.192257,-114.286781,,1,,soa
+AA000857,AA000857,3000976,Libby Adventist Christian School,elementary,K-6,private,,,,206 Airfield Road,Libby,MT,59923,,48.402832,-115.532532,,1,,soa
+AA890544,AA890544,3001028,Bozeman Summit Schoool,elementary,PK-6,private,,,,3001 West Villard Street,Bozeman,MT,59718,,45.684124,-111.077919,,1,,soa
+BB061012,BB061012,3001069,Montessori Island School,elementary,"PK, K-1",private,,,,158 Miller Drive,Livingston,MT,59047,,45.632324,-110.580467,,,,soa
+BB100931,BB100931,3001259,Mountain View Amish School,combined,"1, 3, 5-6, 8",private,,,,West Kootenai Rd,Rexford,MT,59930,,48.899006,-115.169052,,,,soa
+CB061024,CB061024,3001219,Spring Creek Lodge,combined,n/a,private,,,,76 Springcreek Rd,Thompson Falls,MT,59873,,47.785439,-115.475891,,,,soa
+soa-3001041,,3001041,Petra Academy,combined,1-12,private,,,,4720 Classical Way,Bozeman,MT,59715,,45.68412,-111.106255,,6,,soa
+soa-3001059,,3001059,Garden City Montessori School,elementary,"PK, K-3",private,,,,405 University Ave.,Missoula,MT,59801,,46.8601,-113.992401,,1,,soa
+soa-3001074,,3001074,Anchor Academy,combined,7-12,private,,,,24247 Base Road,Havre,MT,59501,,48.813965,-110.008171,,,,soa
+soa-3001082,,3001082,Rims Montessori Academy,elementary,"PK, K-3",private,,,,2499 Gabel Road,Billings,MT,59102,,45.748135,-108.57859,,1,,soa
+soa-3001232,,3001232,K12 International Academy,combined,K-12,private,,,,46 N Last Chance Gulch,Helena,MT,59620,,46.58773,-112.039093,,,,soa
+soa-3001233,,3001233,The Keystone School,combined,6-12,private,,,,46 N Last Chance Gulch,Helena,MT,59620,,46.58773,-112.039093,,,,soa
+soa-3001235,,3001235,First Lutheran Classical School,combined,"PK, K-8",private,,,,2808 South Avenue West,Missoula,MT,59804,,46.849342,-114.04805,,,,soa
+soa-3001377,,3001377,New Horizons Youth,high,10-12,private,,,,6442 W Kootenai Rd,Rexford,MT,59930,,48.977238,-115.209496,,,,soa
+soa-3001380,,3001380,Cottonwood Day School,elementary,1-3,private,,,,10180 Cottonwood Road,Bozeman,MT,59718,,45.596581,-111.10347,,,,soa

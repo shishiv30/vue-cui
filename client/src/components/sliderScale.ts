@@ -1,7 +1,7 @@
 import { formatNumber, formatSqft } from '../../js/core/format.js';
 import type { FormEnumOption } from './formEnumOption';
 
-export type SliderFormat = 'number' | 'price' | 'sqft';
+export type SliderFormat = 'number' | 'price' | 'sqft' | 'year';
 
 export function scaleStops(
 	min: number | string,
@@ -51,6 +51,9 @@ export function formatStop(stop: string, format: SliderFormat) {
 			const thousands = number / 1000;
 			return Number.isInteger(thousands) ? `${thousands}k` : `${thousands.toFixed(1)}k`;
 		}
+		return String(number);
+	}
+	if (format === 'year') {
 		return String(number);
 	}
 	if (format === 'sqft') {

@@ -169,6 +169,7 @@ function toggleSub(index: number) {
 }
 
 function onScroll() {
+	if (props.model.autoHide === false) return;
 	const y = window.scrollY || document.documentElement.scrollTop || 0;
 	if (y > lastScrollY) {
 		closed.value = true;

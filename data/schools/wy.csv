@@ -1,0 +1,444 @@
+id,nces_id,soa_id,name,level,grades,mode,type,district_id,district_name,street,city,state,zip,county_fips,lat,lng,rating,review_count,enrollment,source
+01548237,01548237,5600389,Holy Name Catholic School,combined,PK-8,private,,,,121 South Connor Street,Sheridan,WY,82801,,44.7957,-106.951408,,1,,soa
+01548248,01548248,5600390,Holy Spirit Catholic School,elementary,PK-6,private,,,,210 A Street,Rock Springs,WY,82901,,41.58456,-109.221687,,8,,soa
+01548259,01548259,5600391,St. Margaret Catholic School,elementary,PK-5,private,,,,220 North 7th Street East,Riverton,WY,82501,,43.02655,-108.383003,,,,soa
+01548292,01548292,5600392,St. Laurence School,elementary,"PK, K-6",private,,,,608 S 4th St,Laramie,WY,82070,,41.308033,-105.592606,,5,,soa
+01548372,01548372,5600394,Trinity Lutheran School,combined,PK-8,private,,,,1111 East 22nd Street,Cheyenne,WY,82001,,41.14257,-104.805595,,7,,soa
+01548383,01548383,5600395,Redeemer Lutheran School,combined,"1-3, 5, 8",private,,,,1906 Garrett St,Cheyenne,WY,82001,,41.143417,-104.794991,,,,soa
+01548521,01548521,5600396,Laura E Mason Christian Academy,combined,K-8,private,,,,723 Storey Boulevard,Cheyenne,WY,82009,,41.174477,-104.816666,,,,soa
+01616039,01616039,5600398,Valley Christian School,elementary,PK-5,private,,,,2441 East E Street,Torrington,WY,82240,,42.068756,-104.177155,,3,,soa
+01932735,01932735,5600399,St. Mary's School,combined,PK-10,private,,,,2200 O Neil Avenue,Cheyenne,WY,82001,,41.136772,-104.824211,,13,,soa
+02069264,02069264,5600400,Laramie Christian School,combined,"PK, K-10",private,,,,710 E Garfield Street Ste 272,Laramie,WY,82070,,41.309761,-105.588341,,,,soa
+02069286,02069286,5600401,Heritage Christian School,combined,PK-12,private,,,,510 Wall Street Court,Gillette,WY,82718,,44.289703,-105.445198,,4,,soa
+02069344,02069344,5600403,Red Grade Christian Academy,elementary,K-3,private,,,,P.O. Box 978,Sheridan,WY,82801,,44.7047,-107.000603,,,,soa
+560000500600,560000500600,,Early Intervention and Education Program,other,PK-PK,public,special,5600005,Wyoming Department of Health,122 West 25th Street Herschler 2 West Suite B,Cheyenne,WY,82002,56021,41.140922,-104.821193,,,,ccd
+560000900145,560000900145,5600431,Cathedral Home for Children,combined,4-12,public,alternative,5600009,Cathedral Home for Children - Administration Office,4989 North 3rd Street,Laramie,WY,82072,56001,41.356221,-105.587512,,1,,ccd+soa
+560001000156,560001000156,5600432,Saint Joseph's Children's Home,combined,K-12,public,alternative,5600010,Saint Joseph's Children's Home - Administration Office,1419 Main Street,Torrington,WY,82240,56015,42.059488,-104.182878,,,,ccd+soa
+560001200355,560001200355,5600475,Jeffrey C Wardle Academy - Cornerstone Programs,combined,6-12,public,,5600003,Wyoming Department of Corrections,3304 East I80 Service Rd,Cheyenne,WY,82009,,41.159313,-104.654694,,,,soa
+560001300221,560001300221,5600450,"Attention Homes, Inc.",combined,5-12,public,,5600013,Attention Homes Inc. - Administration Office,714 West Fox Farm Rd,Cheyenne,WY,82003,,41.116947,-104.811356,,1,,soa
+560001400225,560001400225,5600451,Normative Services,combined,"3, 5-12",public,,5600014,Normative Services - Administration Office,5 Lane Lane,Sheridan,WY,82801,,44.778534,-107.017906,,,,soa
+560001500243,560001500243,5600452,Red Top Meadows,high,6-12,public,alternative,5600015,Red Top Meadows - Administration Office,7905 Fall Creek Road,Wilson,WY,83014,56039,43.366864,-110.844708,,,,ccd+soa
+560001600045,560001600045,,Big Horn Basin Children's Center,elementary,K-8,public,special,5600016,Northwest Wyoming BOCES,250 E. Arapahoe,Thermopolis,WY,82443,56017,43.648042,-108.195668,,,,ccd
+560073000001,560073000001,5600008,Laramie High School,high,9-12,public,regular,5600730,Albany County School District #1,1710 Boulder Drive,Laramie,WY,82070,56001,41.299671,-105.551027,8,2,1111,ccd+soa
+560073000002,560073000002,5600009,Laramie Middle School,middle,6-8,public,regular,5600730,Albany County School District #1,1355 North 22nd,Laramie,WY,82072,56001,41.323914,-105.566175,5,5,707,ccd+soa
+560073000003,560073000003,5600010,Rock River High School,high,9-12,public,regular,5600730,Albany County School District #1,262 North Morris,Rock River,WY,82083,56001,41.742975,-105.969402,7,2,35,ccd+soa
+560073000004,560073000004,5600011,Indian Paintbrush  Elementary,elementary,K-5,public,regular,5600730,Albany County School District #1,1653 North 28th Street,Laramie,WY,82072,56001,41.326449,-105.559537,7,3,227,ccd+soa
+560073000005,560073000005,5600012,Beitel Elementary,elementary,K-5,public,regular,5600730,Albany County School District #1,811 South 17th Street,Laramie,WY,82070,56001,41.305844,-105.574791,4,5,215,ccd+soa
+560073000006,560073000006,5600013,Spring Creek Elementary,elementary,PK-5,public,regular,5600730,Albany County School District #1,1203 Russell,Laramie,WY,82070,56001,41.303331,-105.582855,6,5,189,ccd+soa
+560073000007,560073000007,5600014,Centennial Elementary,elementary,K-5,public,regular,5600730,Albany County School District #1,2771 Highway 130,Centennial,WY,82070,56001,41.299197,-106.142313,,1,4,ccd+soa
+560073000011,560073000011,5600015,Harmony Elementary,elementary,K-5,public,regular,5600730,Albany County School District #1,20 Lewis Road,Laramie,WY,82070,56001,41.165568,-105.883437,2,,21,ccd+soa
+560073000014,560073000014,5600016,Velma Linford Elementary,elementary,PK-5,public,regular,5600730,Albany County School District #1,120 South Johnson,Laramie,WY,82070,56001,41.312586,-105.627063,5,4,259,ccd+soa
+560073000017,560073000017,5600017,Rock River Junior High School,middle,7-8,public,regular,5600730,Albany County School District #1,262 N. Morris,Rock River,WY,82083,56001,41.742975,-105.969402,7,,17,ccd+soa
+560073000020,560073000020,5600019,Slade Elementary,elementary,PK-5,public,regular,5600730,Albany County School District #1,1223 Shield Street,Laramie,WY,82072,56001,41.323492,-105.580417,4,3,389,ccd+soa
+560073000025,560073000025,5600022,Valley View Elementary School,elementary,K-6,public,,5600730,Albany County School District #1,16 Mandel Lane,Laramie,WY,82070,,41.391792,-105.90274,,,,soa
+560073000066,560073000066,5600023,Whiting High School,high,9-12,public,alternative,5600730,Albany County School District #1,801 South 24th Street,Laramie,WY,82070,56001,41.305275,-105.561951,2,1,56,ccd+soa
+560073000216,560073000216,,Snowy Range Academy,elementary,K-8,charter,regular,5600730,Albany County School District #1,4037 Grand Avenue,Laramie,WY,82070,56001,41.307523,-105.544698,,,256,ccd
+560073000453,560073000453,5600024,Rock River Elementary,elementary,PK-6,public,regular,5600730,Albany County School District #1,262 North Morris,Rock River,WY,82083,56001,41.742975,-105.969402,,,37,ccd+soa
+560073000529,560073000529,5600025,Cozy Hollow Elementary School,combined,K-8,public,,5600730,Albany County School District #1,666 Albany County Rd,Rock River,WY,82083,,41.742901,-105.969498,,,,soa
+560073000535,560073000535,5600433,UW Laboratory School,elementary,K-8,public,regular,5600730,Albany County School District #1,Dept 3374 1000 E. University Avenue,Laramie,WY,82071,56001,41.314332,-105.579058,6,15,229,ccd+soa
+560073000542,560073000542,,Laramie Montessori Charter School,elementary,PK-6,charter,regular,5600730,Albany County School District #1,608 South 4th Street,Laramie,WY,82070,56001,41.307729,-105.593028,,,103,ccd
+560073000550,560073000550,5601451,Notch Peak Elementary,elementary,K-8,public,regular,5600730,Albany County School District #1,2616 Palmer Canyon Road,Wheatland,WY,82201,56001,42.056277,-105.384872,,,2,ccd+soa
+560096000162,560096000162,5600026,Arapahoe Elementary,elementary,PK-8,public,regular,5600960,Fremont County School District #38,445 Little Wind River Bottom Road,Arapahoe,WY,82510,56013,42.964229,-108.490074,2,,398,ccd+soa
+560096000367,560096000367,,Arapahoe Charter High School,high,9-12,charter,regular,5600960,Fremont County School District #38,445 Little Wind River Bottom Road,Arapahoe,WY,82510,56013,42.963943,-108.490183,,,47,ccd
+560103000026,560103000026,,Rawlins High School,high,9-12,public,regular,5601030,Carbon County School District #1,1401 Colorado,Rawlins,WY,82301,56007,41.802569,-107.233403,,,414,ccd
+560103000028,560103000028,,Rawlins Middle School,middle,6-8,public,regular,5601030,Carbon County School District #1,1001 East Brooks Street,Rawlins,WY,82301,56007,41.802819,-107.22711,,,324,ccd
+560103000034,560103000034,5600032,Sinclair Elementary School,elementary,K-5,public,,5601030,Carbon County School District #1,9th and Cleveland,Sinclair,WY,82334,,41.781422,-107.120445,,1,,soa
+560103000124,560103000124,5600033,Little Snake River Valley School,combined,K-12,public,regular,5601030,Carbon County School District #1,333 North Street,Baggs,WY,82321,56007,41.816455,-107.223771,8,2,189,ccd+soa
+560103000147,560103000147,,Victory High School,high,9-12,public,alternative,5601030,Carbon County School District #1,615 Rodeo,Rawlins,WY,82301,56007,41.795248,-107.230714,,,44,ccd
+560103000541,560103000541,,Rawlins Elementary,elementary,PK-5,public,regular,5601030,Carbon County School District #1,1301 Darnley Road,Rawlins,WY,82301,56007,41.815653,-107.220822,,,639,ccd
+560109000036,560109000036,5600035,Riverside Middle/High School,high,6-12,public,regular,5601090,Big Horn County School District #4,1212 West B Street,Basin,WY,82410,56003,44.380558,-108.052722,9,2,126,ccd+soa
+560109000038,560109000038,5600036,Laura Irwin Elementary,elementary,PK-5,public,regular,5601090,Big Horn County School District #4,1211 W. B Street,Basin,WY,82410,56003,44.37975,-108.051664,6,,106,ccd+soa
+560109000040,560109000040,5600038,Manderson Elementary School,elementary,"PK, 1",public,,5601090,Big Horn County School District #4,170 School Avenue,Manderson,WY,82432,,44.268795,-107.962257,,,,soa
+560109000476,560109000476,5600039,Cloud Peak Middle School,middle,6-8,public,,5601090,Big Horn County School District #4,170 School Avenue,Manderson,WY,82432,,44.268795,-107.962257,,1,,soa
+560126000041,560126000041,5600040,Big Piney High School,high,9-12,public,regular,5601260,Sublette County School District #9,916 Piney Drive,Big Piney,WY,83113,56035,42.539615,-110.119728,9,1,157,ccd+soa
+560126000042,560126000042,5600041,Big Piney Middle School,middle,6-8,public,regular,5601260,Sublette County School District #9,201 South Nichols Street,Big Piney,WY,83113,56035,42.537443,-110.115579,3,1,93,ccd+soa
+560126000043,560126000043,5600042,Big Piney Elementary,elementary,K-5,public,regular,5601260,Sublette County School District #9,630 Budd Avenue,Big Piney,WY,83113,56035,42.537886,-110.116109,5,5,145,ccd+soa
+560126000044,560126000044,5600043,La Barge Elementary,elementary,K-5,public,regular,5601260,Sublette County School District #9,"106 ""O"" Avenue",LaBarge,WY,83123,56023,42.261819,-110.198884,8,1,45,ccd+soa
+560142000046,560142000046,5600044,Rocky Mountain High School,high,9-12,public,regular,5601420,Big Horn County School District #1,404 South 3rd East,Cowley,WY,82420,56003,44.876375,-108.464366,5,5,404,ccd+soa
+560142000049,560142000049,5600045,Burlington Elementary,elementary,PK-5,public,regular,5601420,Big Horn County School District #1,109 School Avenue,Burlington,WY,82411,56003,44.451148,-108.433748,9,,120,ccd+soa
+560142000365,560142000365,5600478,Rocky Mountain Elementary,elementary,PK-5,public,regular,5601420,Big Horn County School District #1,101 South Division,Cowley,WY,82420,56003,44.881116,-108.468719,3,4,350,ccd+soa
+560142000428,560142000428,5600049,Rocky Mountain Middle School,middle,6-8,public,regular,5601420,Big Horn County School District #1,404 South 3rd East,Cowley,WY,82420,56003,44.876375,-108.464366,4,1,251,ccd+soa
+560142000477,560142000477,5600050,Burlington Middle School,middle,6-8,public,regular,5601420,Big Horn County School District #1,109 School Avenue,Burlington,WY,82411,56003,44.451148,-108.433748,9,1,50,ccd+soa
+560142000478,560142000478,5600051,Burlington High School,high,9-12,public,regular,5601420,Big Horn County School District #1,109 School Avenue,Burlington,WY,82411,56003,44.451148,-108.433748,9,2,72,ccd+soa
+560146000054,560146000054,5600052,Lovell High School,high,9-12,public,regular,5601460,Big Horn County School District #2,502 Hampshire Avenue,Lovell,WY,82431,56003,44.836192,-108.40267,6,,218,ccd+soa
+560146000055,560146000055,5600053,Lovell Middle School,middle,6-8,public,regular,5601460,Big Horn County School District #2,325 West 9th,Lovell,WY,82431,56003,44.830594,-108.400135,7,1,186,ccd+soa
+560146000056,560146000056,5600054,Lovell Elementary,elementary,PK-5,public,regular,5601460,Big Horn County School District #2,520 Shoshone,Lovell,WY,82431,56003,44.835609,-108.39465,3,,292,ccd+soa
+560147000019,560147000019,5600055,Pronghorn Elementary,elementary,K-6,public,regular,5601470,Campbell County School District #1,3005 Oakcrest Drive,Gillette,WY,82718,56005,44.264428,-105.528527,5,1,359,ccd+soa
+560147000057,560147000057,5600056,Campbell County High School,high,9-12,public,regular,5601470,Campbell County School District #1,1000 Camel Drive,Gillette,WY,82716,56005,44.28187,-105.487721,4,3,1169,ccd+soa
+560147000058,560147000058,5600057,Twin Spruce Junior High School,middle,7-8,public,regular,5601470,Campbell County School District #1,100 East 7th Street,Gillette,WY,82716,56005,44.28751,-105.503771,5,5,673,ccd+soa
+560147000064,560147000064,5600058,Cottonwood Elementary,elementary,PK-6,public,regular,5601470,Campbell County School District #1,300 Wright Boulevard,Wright,WY,82732,56005,43.753357,-105.492956,5,,212,ccd+soa
+560147000067,560147000067,5600059,Hillcrest Elementary,elementary,K-6,public,regular,5601470,Campbell County School District #1,1500 South Butler Spaeth Road,Gillette,WY,82716,56005,44.280934,-105.48096,3,3,372,ccd+soa
+560147000068,560147000068,,Little Powder Elementary,elementary,K-8,public,regular,5601470,Campbell County School District #1,15902 US Highway 59 North,Weston,WY,82731,56005,44.841468,-105.370606,,,16,ccd
+560147000069,560147000069,5600061,Meadowlark Elementary,elementary,K-6,public,regular,5601470,Campbell County School District #1,816 East 7th Street,Gillette,WY,82716,56005,44.287765,-105.491996,6,2,224,ccd+soa
+560147000070,560147000070,5600062,Lakeview Elementary,elementary,K-6,public,regular,5601470,Campbell County School District #1,1017 Gabriel Drive,Gillette,WY,82716,56005,44.301267,-105.486416,4,3,375,ccd+soa
+560147000071,560147000071,5600063,Rawhide Elementary,elementary,K-6,public,regular,5601470,Campbell County School District #1,200 Prospector Parkway,Gillette,WY,82716,56005,44.391211,-105.544002,5,,111,ccd+soa
+560147000072,560147000072,,Recluse School,elementary,K-8,public,regular,5601470,Campbell County School District #1,31 Greenough Road,Recluse,WY,82725,56005,44.743291,-105.725639,,,18,ccd
+560147000073,560147000073,,Rozet Elementary,elementary,K-6,public,regular,5601470,Campbell County School District #1,14054 US Highway 51,Rozet,WY,82727,56005,44.27755,-105.207765,,,246,ccd
+560147000076,560147000076,5600066,Wagonwheel Elementary,elementary,PK-6,public,regular,5601470,Campbell County School District #1,800 Hemlock,Gillette,WY,82716,56005,44.302583,-105.525775,6,,263,ccd+soa
+560147000349,560147000349,5600067,Prairie Wind Elementary,elementary,K-6,public,regular,5601470,Campbell County School District #1,200 Overdale Drive,Gillette,WY,82718,56005,44.292148,-105.550488,5,,385,ccd+soa
+560147000409,560147000409,5600068,Conestoga Elementary,elementary,K-6,public,regular,5601470,Campbell County School District #1,4901 Sleepy Hollow Boulevard,Gillette,WY,82718,56005,44.23318,-105.432271,4,5,379,ccd+soa
+560147000410,560147000410,5600069,Sage Valley Junior High School,middle,7-8,public,regular,5601470,Campbell County School District #1,1000 West Lakeway Road,Gillette,WY,82718,56005,44.27034,-105.518151,5,2,609,ccd+soa
+560147000429,560147000429,5600070,Wright Jr. & Sr. High School,high,7-12,public,regular,5601470,Campbell County School District #1,220 Wright Boulevard,Wright,WY,82732,56005,43.756234,-105.491657,4,,182,ccd+soa
+560147000435,560147000435,5600071,Paintbrush Elementary,elementary,K-6,public,regular,5601470,Campbell County School District #1,1001 West Lakeway Road,Gillette,WY,82718,56005,44.26843,-105.518431,5,9,289,ccd+soa
+560147000436,560147000436,5600072,Sunflower Elementary,elementary,K-6,public,regular,5601470,Campbell County School District #1,2500 South Dogwood Avenue,Gillette,WY,82718,56005,44.27144,-105.50526,6,5,311,ccd+soa
+560147000454,560147000454,5600073,4-J Elementary School,elementary,K-6,public,regular,5601470,Campbell County School District #1,2830 Highway 50A,Gillette,WY,82718,56005,43.960202,-105.735063,,1,36,ccd+soa
+560147000479,560147000479,5600074,Westwood High School,high,9-12,public,alternative,5601470,Campbell County School District #1,7 Opportunity Spur,Gillette,WY,82718,56005,44.263975,-105.505619,2,1,148,ccd+soa
+560147000546,560147000546,5601422,Buffalo Ridge Elementary,elementary,K-6,public,regular,5601470,Campbell County School District #1,4501 Tanner Drive,Gillette,WY,82718,56005,44.252437,-105.498801,3,,406,ccd+soa
+560147000568,560147000568,5601457,Stocktrail Elementary,elementary,K-6,public,regular,5601470,Campbell County School District #1,800 Stocktrail Avenue,Gillette,WY,82716,56005,44.286852,-105.515773,6,1,560,ccd+soa
+560147000580,560147000580,5601462,Thunder Basin High School,high,9-12,public,regular,5601470,Campbell County School District #1,4001 Saunders Boulevard,Gillette,WY,82718,56005,44.259113,-105.511918,6,,1228,ccd+soa
+560170000084,560170000084,5600077,Elk Mountain Elementary School,elementary,K-6,public,,5601700,Carbon County School District #2,202 Veterans Street,Elk Mountain,WY,82324,,41.687229,-106.415337,,,,soa
+560170000085,560170000085,5600078,Hanna Elementary,elementary,K-6,public,regular,5601700,Carbon County School District #2,300 3rd Street,Hanna,WY,82327,56007,41.872559,-106.564036,3,3,64,ccd+soa
+560170000087,560170000087,5600079,Medicine Bow Elementary,elementary,K-6,public,regular,5601700,Carbon County School District #2,204 Sage Street,Medicine Bow,WY,82329,56007,41.898471,-106.202935,,,10,ccd+soa
+560170000088,560170000088,5600080,Saratoga Elementary,elementary,K-6,public,regular,5601700,Carbon County School District #2,311 West Spring Street,Saratoga,WY,82331,56007,41.453409,-106.811801,5,1,187,ccd+soa
+560170000385,560170000385,5601083,HEM Junior/Senior High School,high,7-12,public,regular,5601700,Carbon County School District #2,701 South Adams Street,Hanna,WY,82327,56007,41.862054,-106.555805,4,,88,ccd+soa
+560170000387,560170000387,5601086,Encampment K-12 School,combined,K-12,public,regular,5601700,Carbon County School District #2,514 Rankin Street,Encampment,WY,82325,56007,41.209449,-106.793026,3,1,113,ccd+soa
+560170000390,560170000390,5601084,Saratoga Middle/High School,high,7-12,public,regular,5601700,Carbon County School District #2,801 West Elm Street,Saratoga,WY,82331,56007,41.451756,-106.818903,7,2,153,ccd+soa
+560198000090,560198000090,5600086,Central High School,high,9-12,public,regular,5601980,Laramie County School District #1,5500 Education Drive,Cheyenne,WY,82009,56021,41.170811,-104.836615,7,3,1284,ccd+soa
+560198000091,560198000091,5600087,East High School,high,9-12,public,regular,5601980,Laramie County School District #1,2800 East Pershing Boulevard,Cheyenne,WY,82001,56021,41.146453,-104.777597,5,6,1506,ccd+soa
+560198000092,560198000092,5600088,Triumph High School,high,9-12,public,alternative,5601980,Laramie County School District #1,1250 West College Drive,Cheyenne,WY,82007,56021,41.10321,-104.816851,1,2,168,ccd+soa
+560198000093,560198000093,5600089,Carey Junior High School,middle,7-8,public,regular,5601980,Laramie County School District #1,3330 T-Bird Dr.,Cheyenne,WY,82001,56021,41.147516,-104.773046,3,7,836,ccd+soa
+560198000094,560198000094,5600090,Johnson Junior High School,middle,7-8,public,regular,5601980,Laramie County School District #1,1236 West Allison Road,Cheyenne,WY,82007,56021,41.111187,-104.820724,2,8,640,ccd+soa
+560198000095,560198000095,5600091,McCormick Junior High School,middle,7-8,public,regular,5601980,Laramie County School District #1,6000 Education Drive,Cheyenne,WY,82009,56021,41.174085,-104.835412,5,8,619,ccd+soa
+560198000096,560198000096,5600092,Alta Vista Elementary,elementary,PK-6,public,regular,5601980,Laramie County School District #1,1514 East 16th Street,Cheyenne,WY,82001,56021,41.139728,-104.798308,4,7,235,ccd+soa
+560198000097,560198000097,5600093,Arp Elementary,elementary,PK-6,public,regular,5601980,Laramie County School District #1,1780 E. Pershing Blvd.,Cheyenne,WY,82001,56021,41.146487,-104.799217,2,9,311,ccd+soa
+560198000098,560198000098,5600094,Baggs Elementary,elementary,PK-6,public,regular,5601980,Laramie County School District #1,3705 Cheyenne Street,Cheyenne,WY,82001,56021,41.146695,-104.764375,6,3,324,ccd+soa
+560198000099,560198000099,5600095,Bain Elementary,elementary,K-6,public,regular,5601980,Laramie County School District #1,903 Adams Avenue,Cheyenne,WY,82001,56021,41.134338,-104.759516,3,2,222,ccd+soa
+560198000100,560198000100,5600096,Buffalo Ridge Elementary,elementary,K-4,public,regular,5601980,Laramie County School District #1,5331 Pineridge Avenue,Cheyenne,WY,82009,56021,41.166797,-104.777323,4,2,170,ccd+soa
+560198000102,560198000102,5600098,Cole Elementary,elementary,PK-6,public,regular,5601980,Laramie County School District #1,615 West 9th Street,Cheyenne,WY,82007,56021,41.124558,-104.815983,2,3,163,ccd+soa
+560198000104,560198000104,5600100,Davis Elementary,elementary,K-6,public,regular,5601980,Laramie County School District #1,6309 Yellowstone Road,Cheyenne,WY,82009,56021,41.177693,-104.827311,6,5,323,ccd+soa
+560198000105,560198000105,5600101,Deming Elementary,elementary,PK-3,public,regular,5601980,Laramie County School District #1,715 West 5th Ave,Cheyenne,WY,82001,56021,41.150328,-104.829427,3,4,99,ccd+soa
+560198000106,560198000106,5600102,Dildine Elementary,elementary,K-4,public,regular,5601980,Laramie County School District #1,4312 Van Buren Avenue,Cheyenne,WY,82001,56021,41.157044,-104.748516,5,7,300,ccd+soa
+560198000108,560198000108,5600103,Fairview Elementary,elementary,3-6,public,regular,5601980,Laramie County School District #1,2801 East 10th Street,Cheyenne,WY,82001,56021,41.13428,-104.782723,3,1,87,ccd+soa
+560198000109,560198000109,5600104,Gilchrist Elementary,elementary,K-6,public,regular,5601980,Laramie County School District #1,1108 Happy Jack Road,Cheyenne,WY,82009,56021,41.158428,-105.076463,5,2,122,ccd+soa
+560198000110,560198000110,5600105,Goins Elementary,elementary,PK-6,public,regular,5601980,Laramie County School District #1,224 Dey Avenue,Cheyenne,WY,82007,56021,41.11518,-104.823174,3,7,311,ccd+soa
+560198000111,560198000111,5600106,Hebard Elementary,elementary,PK-6,public,regular,5601980,Laramie County School District #1,413 Seymour Avenue,Cheyenne,WY,82007,56021,41.125681,-104.800566,5,3,126,ccd+soa
+560198000112,560198000112,5600107,Henderson Elementary,elementary,K-6,public,regular,5601980,Laramie County School District #1,2820 Henderson Drive,Cheyenne,WY,82001,56021,41.142966,-104.781592,2,2,270,ccd+soa
+560198000113,560198000113,5600108,Hobbs Elementary,elementary,K-6,public,regular,5601980,Laramie County School District #1,5710 Syracuse Road,Cheyenne,WY,82009,56021,41.171639,-104.814561,5,12,308,ccd+soa
+560198000114,560198000114,,Clawson Elementary,elementary,K-6,public,regular,5601980,Laramie County School District #1,376 Road 228A,Horse Creek,WY,82061,56021,41.425059,-105.215309,,,4,ccd
+560198000115,560198000115,5600110,Jessup Elementary,elementary,K-6,public,regular,5601980,Laramie County School District #1,6113 Evers Boulevard,Cheyenne,WY,82009,56021,41.178659,-104.839539,5,2,211,ccd+soa
+560198000116,560198000116,5600111,Lebhart Elementary,elementary,PK-2,public,regular,5601980,Laramie County School District #1,807 Coolidge Street,Cheyenne,WY,82001,56021,41.132497,-104.772515,,,103,ccd+soa
+560198000117,560198000117,5600112,Miller Elementary,middle,4-6,public,regular,5601980,Laramie County School District #1,3501 Evans Avenue,Cheyenne,WY,82001,56021,41.148035,-104.817942,6,3,68,ccd+soa
+560198000118,560198000118,5600113,Pioneer Park Elementary,elementary,PK-6,public,regular,5601980,Laramie County School District #1,1407 Cosgriff Court,Cheyenne,WY,82001,56021,41.143038,-104.837425,7,8,381,ccd+soa
+560198000119,560198000119,5600114,Rossman Elementary,elementary,PK-6,public,regular,5601980,Laramie County School District #1,916 West College Drive,Cheyenne,WY,82007,56021,41.103512,-104.811189,2,5,309,ccd+soa
+560198000120,560198000120,,Willadsen Elementary,elementary,K-6,public,regular,5601980,Laramie County School District #1,645 Road 102,Granite Canyon,WY,82059,56021,41.095335,-105.172144,,,5,ccd
+560198000371,560198000371,5600481,Freedom Elementary,elementary,K-6,public,regular,5601980,Laramie County School District #1,4500 Happy Jack Road,Cheyenne,WY,82001,56021,41.135882,-104.854581,5,3,316,ccd+soa
+560198000396,560198000396,5601085,Sunrise Elementary,elementary,K-6,public,regular,5601980,Laramie County School District #1,5021 East 13th Street,Cheyenne,WY,82001,56021,41.137735,-104.749144,2,14,321,ccd+soa
+560198000426,560198000426,5601106,Saddle Ridge Elementary,elementary,K-6,public,regular,5601980,Laramie County School District #1,6815 Wilderness Trail,Cheyenne,WY,82001,56021,41.15237,-104.727025,3,3,353,ccd+soa
+560198000438,560198000438,5600116,Anderson Elementary,elementary,PK-4,public,regular,5601980,Laramie County School District #1,2204 Plain View Road,Cheyenne,WY,82009,56021,41.170001,-104.786858,6,15,316,ccd+soa
+560198000448,560198000448,5601107,South High School,high,9-12,public,regular,5601980,Laramie County School District #1,1213 West Allison Road,Cheyenne,WY,82007,56021,41.108399,-104.81992,2,8,1159,ccd+soa
+560198000480,560198000480,5600117,Afflerbach Elementary,elementary,PK-6,public,regular,5601980,Laramie County School District #1,400 West Wallick Road,Cheyenne,WY,82007,56021,41.088716,-104.803982,4,5,343,ccd+soa
+560198000547,560198000547,,PODER Academy,elementary,K-6,charter,regular,5601980,Laramie County School District #1,2201 Morrie Avenue,Cheyenne,WY,82001,56021,41.142854,-104.807608,,,214,ccd
+560198000563,560198000563,5601445,Prairie Wind Elementary,elementary,K-6,public,regular,5601980,Laramie County School District #1,11400 Yellowstone Road,Cheyenne,WY,82009,56021,41.22311,-104.830235,5,,443,ccd+soa
+560198000567,560198000567,5601458,Meadowlark Elementary,middle,5-6,public,regular,5601980,Laramie County School District #1,6325 Chief Washakie Avenue,Cheyenne,WY,82009,56021,41.175983,-104.778828,5,,485,ccd+soa
+560198000574,560198000574,,PODER Academy Secondary School,high,7-12,charter,regular,5601980,Laramie County School District #1,1100 Richardson Court,Cheyenne,WY,82001,56021,41.142651,-104.833839,,,120,ccd
+560207000121,560207000121,5600118,Cody High School,high,9-12,public,regular,5602070,Park County School District # 6,1225 10th Street,Cody,WY,82414,56029,44.524222,-109.06865,6,,613,ccd+soa
+560207000122,560207000122,5600119,Eastside Elementary,elementary,K-5,public,regular,5602070,Park County School District # 6,801 17th Street,Cody,WY,82414,56029,44.529325,-109.055453,6,2,292,ccd+soa
+560207000125,560207000125,5600120,Wapiti Elementary,elementary,K-5,public,regular,5602070,Park County School District # 6,3167 North Fork Highway,Cody,WY,82414,56029,44.466282,-109.441579,,3,17,ccd+soa
+560207000126,560207000126,5600121,Glenn Livingston Elementary,elementary,K-5,public,regular,5602070,Park County School District # 6,2001 12th Street,Cody,WY,82414,56029,44.516477,-109.065009,8,2,277,ccd+soa
+560207000351,560207000351,5600122,Cody Middle School,middle,6-8,public,regular,5602070,Park County School District # 6,2901 Cougar Avenue,Cody,WY,82414,56029,44.530639,-109.03488,5,13,461,ccd+soa
+560207000430,560207000430,5600123,Valley Elementary,elementary,K-5,public,regular,5602070,Park County School District # 6,3566 South Fork Highway,Cody,WY,82414,56029,44.211776,-109.551697,,1,8,ccd+soa
+560207000521,560207000521,5600124,Sunset Elementary,elementary,K-5,public,regular,5602070,Park County School District # 6,3101 East Sheridan Avenue,Cody,WY,82414,56029,44.526935,-109.028798,4,1,299,ccd+soa
+560207000560,560207000560,5601450,Heart Mountain Academy,high,9-12,public,alternative,5602070,Park County School District # 6,919 Cody Avenue,Cody,WY,82414,56029,44.523235,-109.068901,4,,44,ccd+soa
+560214000127,560214000127,5600125,Douglas High School,high,9-12,public,regular,5602140,Converse County School District #1,1701 Hamilton Street,Douglas,WY,82633,56009,42.750392,-105.365851,6,1,528,ccd+soa
+560214000128,560214000128,5600126,Douglas Primary School,elementary,K-1,public,regular,5602140,Converse County School District #1,1705 Hamilton Street,Douglas,WY,82633,56009,42.752177,-105.366154,,1,226,ccd+soa
+560214000129,560214000129,5600127,Dry Creek Elementary,elementary,K-8,public,regular,5602140,Converse County School District #1,3545 Highway 59,Douglas,WY,82633,56009,43.233753,-105.260736,,,5,ccd+soa
+560214000130,560214000130,5600128,Moss Agate Elementary,elementary,K-8,public,regular,5602140,Converse County School District #1,28 Windy Ridge Road,Douglas,WY,82633,56009,42.669619,-105.645311,,,9,ccd+soa
+560214000132,560214000132,5600129,Shawnee Elementary,elementary,K-8,public,regular,5602140,Converse County School District #1,1218 US Highway 18/20,Douglas,WY,82633,56009,42.747874,-105.007406,,,11,ccd+soa
+560214000135,560214000135,5600131,White Elementary,elementary,K-8,public,regular,5602140,Converse County School District #1,1641 Esterbrook Road,Douglas,WY,82633,56009,42.539822,-105.425422,,,13,ccd+soa
+560214000352,560214000352,5600132,Douglas Upper Elementary School,elementary,4-5,public,regular,5602140,Converse County School District #1,200 Pearson,Douglas,WY,82633,56009,42.76053,-105.40011,5,2,270,ccd+soa
+560214000368,560214000368,5600133,Douglas Middle School,middle,6-8,public,regular,5602140,Converse County School District #1,801 Richards,Douglas,WY,82633,56009,42.749981,-105.398722,4,,382,ccd+soa
+560214000540,560214000540,5601099,Walker Creek Elementary,combined,K-8,public,,5602140,Converse County School District #1,11 Manning Road,Douglas,WY,82633,,42.958157,-105.115913,,,,soa
+560214000553,560214000553,5601432,Douglas Intermediate School,elementary,2-3,public,regular,5602140,Converse County School District #1,901 West Yellowstone,Douglas,WY,82633,56009,42.761881,-105.399795,5,,228,ccd+soa
+560215000037,560215000037,5600135,Glenrock Intermediate School,middle,4-6,public,regular,5602150,Converse County School District #2,645 South Third,Glenrock,WY,82637,56009,42.855651,-105.871406,7,,129,ccd+soa
+560215000136,560215000136,5600136,Glenrock Middle School,middle,7-8,public,,5602150,Converse County School District #2,645 South 3rd Street,Glenrock,WY,82637,,42.855717,-105.871048,,3,,soa
+560215000137,560215000137,5600137,Glenrock Jr/Sr High School,high,7-12,public,regular,5602150,Converse County School District #2,225 Oregon Trail,Glenrock,WY,82637,56009,42.86098,-105.84937,3,4,318,ccd+soa
+560215000141,560215000141,5600138,Grant Elementary,elementary,PK-3,public,regular,5602150,Converse County School District #2,125 Mustang Trail,Glenrock,WY,82637,56009,42.858647,-105.845389,7,,189,ccd+soa
+560215000413,560215000413,5600139,Boxelder Elementary,elementary,K-6,public,,5602150,Converse County School District #2,1866 Boxelder Road,Glenrock,WY,82637,,42.633884,-105.866791,,,,soa
+560237000150,560237000150,5600145,Sundance Elementary,elementary,K-6,public,regular,5602370,Crook County School District #1,100 Fairgrounds Loop Road,Sundance,WY,82729,56011,44.408208,-104.368426,7,,261,ccd+soa
+560237000405,560237000405,5601091,Sundance Secondary School,high,7-12,public,regular,5602370,Crook County School District #1,1016 East Cleveland,Sundance,WY,82729,56011,44.407155,-104.371186,5,,193,ccd+soa
+560237000407,560237000407,5600146,Hulett School,combined,K-12,public,regular,5602370,Crook County School District #1,429 Sager,Hulett,WY,82720,56011,44.686403,-104.602808,7,1,153,ccd+soa
+560237000530,560237000530,5600150,Bear Lodge High School,combined,8-12,public,,5602370,Crook County School District #1,405 East Main Street,Sundance,WY,82729,,44.406803,-104.378014,,,,soa
+560237000564,560237000564,5601448,Moorcroft Elementary,elementary,K-6,public,regular,5602370,Crook County School District #1,13 Country Lane,Moorcroft,WY,82721,56011,44.261421,-104.945218,5,1,327,ccd+soa
+560237000566,560237000566,5600141,Moorcroft Secondary School,high,7-12,public,regular,5602370,Crook County School District #1,47 Country Lane,Moorcroft,WY,82721,56011,44.260367,-104.944069,5,,285,ccd+soa
+560267000151,560267000151,5600152,Dubois High School,high,9-12,public,regular,5602670,Fremont County School District # 2,700 North 1st Street,Dubois,WY,82513,56013,43.542002,-109.63039,6,,59,ccd+soa
+560267000366,560267000366,5600479,Dubois Middle School,middle,6-8,public,regular,5602670,Fremont County School District # 2,700 North 1st Street,Dubois,WY,82513,56013,43.542002,-109.63039,3,,41,ccd+soa
+560267000432,560267000432,5600153,Dubois Elementary,elementary,K-5,public,regular,5602670,Fremont County School District # 2,700 North 1st Street,Dubois,WY,82513,56013,43.542002,-109.63039,9,,81,ccd+soa
+560276000152,560276000152,5600154,Evanston High School,high,9-12,public,regular,5602760,Uinta County School District #1,701 West Cheyenne Drive,Evanston,WY,82931,56041,41.254633,-110.974209,5,2,776,ccd+soa
+560276000153,560276000153,5600155,Davis Middle School,middle,6-8,public,regular,5602760,Uinta County School District #1,837 No Name Street,Evanston,WY,82931,56041,41.260919,-110.972237,6,2,299,ccd+soa
+560276000155,560276000155,5600156,Clark Elementary,elementary,K-5,public,regular,5602760,Uinta County School District #1,1248 Morse Lee Street,Evanston,WY,82931,56041,41.266921,-110.97192,6,1,203,ccd+soa
+560276000376,560276000376,5600483,Horizon Alternative School,high,7-12,public,alternative,5602760,Uinta County School District #1,164 Yellowcreek Road,Evanston,WY,82931,56041,41.253988,-110.971152,2,,43,ccd+soa
+560276000414,560276000414,5600157,Uinta Meadows Elementary,elementary,K-5,public,regular,5602760,Uinta County School District #1,90 Cheyenne Drive,Evanston,WY,82931,56041,41.256466,-110.963244,7,3,421,ccd+soa
+560276000433,560276000433,5600158,North Evanston Elementary,elementary,K-5,public,regular,5602760,Uinta County School District #1,500 Cedar Street,Evanston,WY,82931,56041,41.276665,-110.95895,4,5,304,ccd+soa
+560276000462,560276000462,5600159,Aspen Elementary,elementary,K-5,public,regular,5602760,Uinta County School District #1,225 Broken Circle Drive,Evanston,WY,82931,56041,41.254698,-110.948967,5,1,269,ccd+soa
+560276000463,560276000463,5600160,Evanston Middle School,middle,6-8,public,regular,5602760,Uinta County School District #1,341 Summit Street,Evanston,WY,82931,56041,41.260261,-110.962734,5,1,290,ccd+soa
+560282000370,560282000370,5600161,Ft. Washakie Middle School,middle,7-8,public,regular,5602820,Fremont County School District #21,90 Ethete Road,Ft. Washakie,WY,82514,56013,42.999067,-108.854857,4,,62,ccd+soa
+560282000498,560282000498,5600162,Ft. Washakie Elementary,elementary,PK-6,public,regular,5602820,Fremont County School District #21,90 Ethete Road,Ft. Washakie,WY,82514,56013,42.999067,-108.854857,3,,260,ccd+soa
+560282000552,560282000552,5601441,Ft. Washakie High School,high,9-12,public,regular,5602820,Fremont County School District #21,90 Ethete Road,Ft. Washakie,WY,82514,56013,42.999067,-108.854857,1,,87,ccd+soa
+560283000159,560283000159,5600164,Crowheart Elementary,elementary,PK-3,public,regular,5602830,Fremont County School District # 6,8434 US Highway 26,Crowheart,WY,82512,56013,43.318549,-109.208452,,,6,ccd+soa
+560283000160,560283000160,5600165,Wind River Elementary,elementary,PK-5,public,regular,5602830,Fremont County School District # 6,223 North Cherry Street,Pavillion,WY,82523,56013,43.245898,-108.686871,5,2,154,ccd+soa
+560283000544,560283000544,5601424,Wind River High School,high,9-12,public,regular,5602830,Fremont County School District # 6,223 North Cherry Street,Pavillion,WY,82523,56013,43.246238,-108.684995,4,,129,ccd+soa
+560283000545,560283000545,5601425,Wind River Middle School,middle,6-8,public,regular,5602830,Fremont County School District # 6,223 North Cherry Street,Pavillion,WY,82523,56013,43.246238,-108.684995,4,,85,ccd+soa
+560283000561,560283000561,5601455,Wind River Learning Academy,high,9-12,public,alternative,5602830,Fremont County School District # 6,223 N CHERRY ST,Pavillion,WY,82523,56013,43.245898,-108.686871,4,,8,ccd+soa
+560287000074,560287000074,5600166,Jeffrey City Elementary School,elementary,K-6,public,,5602870,Fremont County School District # 1,375 Bob Adams Avenue,Jeffrey City,WY,82310,,42.492443,-107.831871,,,,soa
+560287000154,560287000154,5600435,Pathfinder High School,high,9-12,public,alternative,5602870,Fremont County School District # 1,863 Sweetwater Street,Lander,WY,82520,56013,42.832871,-108.742799,2,,54,ccd+soa
+560287000163,560287000163,5600168,Lander Valley High School,high,9-12,public,regular,5602870,Fremont County School District # 1,350 Baldwin Creek Road,Lander,WY,82520,56013,42.841509,-108.751102,7,4,558,ccd+soa
+560287000198,560287000198,5600169,Lander Middle School,middle,6-8,public,regular,5602870,Fremont County School District # 1,755 Jefferson Street,Lander,WY,82520,56013,42.84208,-108.738731,4,3,371,ccd+soa
+560287000200,560287000200,5600171,South Elementary School,elementary,K-6,public,,5602870,Fremont County School District # 1,615 Popo Agie,Lander,WY,82520,,42.831596,-108.739578,,1,,soa
+560287000416,560287000416,5600172,West Elementary School,elementary,K-6,public,,5602870,Fremont County School District # 1,350 Smith St,Lander,WY,82520,,42.832634,-108.749062,,,,soa
+560287000452,560287000452,5601103,Gannett Peak Elementary,elementary,K-3,public,regular,5602870,Fremont County School District # 1,615 Popo Agie,Lander,WY,82520,56013,42.830843,-108.738567,4,,432,ccd+soa
+560287000539,560287000539,5601104,Baldwin Creek Elementary,elementary,4-5,public,regular,5602870,Fremont County School District # 1,350 Smith Street,Lander,WY,82520,56013,42.838038,-108.74828,5,1,197,ccd+soa
+560299000167,560299000167,5600173,Lingle-Ft. Laramie High School,high,9-12,public,regular,5602990,Goshen County School District #1,404 3rd Street,Lingle,WY,82223,56015,42.136384,-104.34154,6,2,99,ccd+soa
+560299000168,560299000168,5600174,Torrington High School,high,9-12,public,regular,5602990,Goshen County School District #1,2400 West C Street,Torrington,WY,82240,56015,42.06821,-104.189691,4,1,325,ccd+soa
+560299000169,560299000169,5600175,Torrington Middle School,middle,6-8,public,regular,5602990,Goshen County School District #1,2742 West E Street,Torrington,WY,82240,56015,42.0714,-104.193,4,,252,ccd+soa
+560299000171,560299000171,5600176,Southeast Elementary,elementary,K-6,public,regular,5602990,Goshen County School District #1,1 Lacy Street,Yoder,WY,82244,56015,41.91277,-104.296803,8,1,110,ccd+soa
+560299000172,560299000172,5600177,Lingle-Ft. Laramie Elementary,elementary,K-5,public,regular,5602990,Goshen County School District #1,404 3rd Street,Lingle,WY,82223,56015,42.136384,-104.34154,5,,115,ccd+soa
+560299000373,560299000373,5600178,Lingle-Ft. Laramie Middle School,middle,6-8,public,regular,5602990,Goshen County School District #1,404 3rd Street,Lingle,WY,82223,56015,42.136384,-104.34154,3,,76,ccd+soa
+560299000464,560299000464,5600179,Lincoln Elementary,elementary,K-2,public,regular,5602990,Goshen County School District #1,1402 East P Street,Torrington,WY,82240,56015,42.058713,-104.16534,,1,253,ccd+soa
+560299000475,560299000475,5600181,LaGrange Elementary,elementary,K-6,public,regular,5602990,Goshen County School District #1,Educational Drive,La Grange,WY,82221,56015,41.641447,-104.16859,,,17,ccd+soa
+560299000482,560299000482,5600182,Southeast Junior High School,middle,7-8,public,regular,5602990,Goshen County School District #1,1 Lacy Street,Yoder,WY,82244,56015,41.91277,-104.296803,9,,39,ccd+soa
+560299000483,560299000483,5600183,Southeast High School,high,9-12,public,regular,5602990,Goshen County School District #1,1 Lacy Street,Yoder,WY,82244,56015,41.91277,-104.296803,8,2,87,ccd+soa
+560299000488,560299000488,5600184,Trail Elementary,elementary,3-5,public,regular,5602990,Goshen County School District #1,1601 East M Street,Torrington,WY,82240,56015,42.060561,-104.167228,4,1,232,ccd+soa
+560299000585,560299000585,5601472,Platte River School,high,9-12,public,alternative,5602990,Goshen County School District #1,3100 West C Street Suite A,Torrington,WY,82240,56015,42.076679,-104.190992,,,31,ccd+soa
+560317000174,560317000174,5600185,Greybull High School,high,9-12,public,regular,5603170,Big Horn County School District #3,732 North 6th Street,Greybull,WY,82426,56003,44.496578,-108.055902,6,3,146,ccd+soa
+560317000176,560317000176,5600186,Greybull Elementary,elementary,PK-5,public,regular,5603170,Big Horn County School District #3,125 6th Avenue South,Greybull,WY,82426,56003,44.482187,-108.049953,8,2,209,ccd+soa
+560317000378,560317000378,5600187,Greybull Middle School,middle,6-8,public,regular,5603170,Big Horn County School District #3,724 North 6th Street,Greybull,WY,82426,56003,44.497287,-108.057217,4,2,106,ccd+soa
+560318000179,560318000179,5600188,Guernsey-Sunrise Elementary,elementary,K-6,public,regular,5603180,Platte County School District #2,555 South Wyoming Avenue,Guernsey,WY,82214,56031,42.264807,-104.742339,3,,114,ccd+soa
+560318000379,560318000379,5600189,Guernsey-Sunrise High School,high,9-12,public,regular,5603180,Platte County School District #2,555 South Wyoming Avenue,Guernsey,WY,82214,56031,42.264807,-104.742339,3,,66,ccd+soa
+560318000499,560318000499,5600190,Guernsey-Sunrise Junior High,middle,7-8,public,regular,5603180,Platte County School District #2,555 South Wyoming Avenue,Guernsey,WY,82214,56031,42.264807,-104.742339,5,,35,ccd+soa
+560331000180,560331000180,5600191,Hot Springs County High School,high,9-12,public,regular,5603310,Hot Springs County School District #1,231 Park Street,Thermopolis,WY,82443,56017,43.649858,-108.206042,8,1,202,ccd+soa
+560331000181,560331000181,5600192,Thermopolis Middle School,middle,5-8,public,regular,5603310,Hot Springs County School District #1,1450 Valleyview Drive,Thermopolis,WY,82443,56017,43.641336,-108.228194,9,1,189,ccd+soa
+560331000185,560331000185,5600194,Ralph Witters Elementary,elementary,PK-4,public,regular,5603310,Hot Springs County School District #1,215 Springview,Thermopolis,WY,82443,56017,43.648181,-108.2083,8,,227,ccd+soa
+560377000187,560377000187,5600195,Buffalo High School,high,9-12,public,regular,5603770,Johnson County School District #1,29891 Old Highway 87,Buffalo,WY,82834,56019,44.332885,-106.690767,7,4,334,ccd+soa
+560377000188,560377000188,5600196,Kaycee High School,high,9-12,public,,5603770,Johnson County School District #1,235 Holt St,Kaycee,WY,82639,,43.713039,-106.634903,,,,soa
+560377000191,560377000191,5600198,Clear Creek Middle School,middle,6-8,public,regular,5603770,Johnson County School District #1,361 West Gatchell,Buffalo,WY,82834,56019,44.340939,-106.703016,7,,259,ccd+soa
+560377000192,560377000192,5600199,Kaycee Elementary School,elementary,K-5,public,,5603770,Johnson County School District #1,235 Holt St,Kaycee,WY,82639,,43.713039,-106.634903,,,,soa
+560377000380,560377000380,5600200,Meadowlark Elementary,elementary,K-2,public,regular,5603770,Johnson County School District #1,550 South Burritt Avenue,Buffalo,WY,82834,56019,44.340013,-106.702612,,3,247,ccd+soa
+560377000417,560377000417,5600201,Cloud Peak Elementary,elementary,3-5,public,regular,5603770,Johnson County School District #1,100 Conrad,Buffalo,WY,82834,56019,44.338308,-106.699867,4,,218,ccd+soa
+560377000449,560377000449,5601105,Kaycee School,combined,K-12,public,regular,5603770,Johnson County School District #1,235 Holt Street,Kaycee,WY,82639,56019,43.712712,-106.63385,5,,98,ccd+soa
+560377000501,560377000501,5600202,Kaycee Junior High School,middle,6-8,public,,5603770,Johnson County School District #1,235 Holt St,Kaycee,WY,82639,,43.713039,-106.634903,,,,soa
+560377000586,560377000586,5601473,New West High School,high,9-12,public,alternative,5603770,Johnson County School District #1,300 S. Spruce,Buffalo,WY,82834,56019,44.346441,-106.713715,,,34,ccd+soa
+560403000358,560403000358,5600470,New Frontier High School,high,7-12,public,alternative,5604030,Lincoln County School District #1,1401 Lincoln Heights Drive,Kemmerer,WY,83101,56023,41.787147,-110.546746,3,,19,ccd+soa
+560403000555,560403000555,5601442,Canyon Elementary School,elementary,K-6,public,regular,5604030,Lincoln County School District #1,1310 Antelope Street,Kemmerer,WY,83101,56023,41.785201,-110.548516,7,1,326,ccd+soa
+560403000556,560403000556,5601436,Kemmerer Elementary,elementary,K-2,public,,5604030,Lincoln County School District #1,1401 Lincoln Heights Dr.,Kemmerer,WY,83101,,41.787148,-110.546745,,,,soa
+560403000557,560403000557,5601437,Kemmerer Junior Senior High School,high,7-12,public,regular,5604030,Lincoln County School District #1,1525 3rd West Ave,Kemmerer,WY,83101,56023,41.786268,-110.544047,8,1,269,ccd+soa
+560406000193,560406000193,5600446,Swift Creek High School,high,9-12,public,alternative,5604060,Lincoln County School District #2,222 East 4th Avenue,Afton,WY,83110,56023,42.72472,-110.927101,1,1,56,ccd+soa
+560406000202,560406000202,5600207,Star Valley High School,high,9-12,public,regular,5604060,Lincoln County School District #2,445 West Swift Creek Lane,Afton,WY,83110,56023,42.73849,-110.945108,8,3,883,ccd+soa
+560406000203,560406000203,5600208,Star Valley Middle School,middle,7-8,public,regular,5604060,Lincoln County School District #2,999 Warrior Way,Afton,WY,83110,56023,42.749397,-110.942239,5,2,435,ccd+soa
+560406000204,560406000204,5600209,Afton Elementary,elementary,PK-3,public,regular,5604060,Lincoln County School District #2,333 East 1st Avenue,Afton,WY,83110,56023,42.732673,-110.924437,7,2,398,ccd+soa
+560406000205,560406000205,5600210,Cokeville Elementary,elementary,K-6,public,regular,5604060,Lincoln County School District #2,250 North Sage,Cokeville,WY,83114,56023,42.086841,-110.954467,8,1,96,ccd+soa
+560406000206,560406000206,5600211,Thayne Elementary,elementary,K-3,public,regular,5604060,Lincoln County School District #2,304 Myers Street,Thayne,WY,83127,56023,42.919932,-110.996379,4,3,349,ccd+soa
+560406000207,560406000207,5600212,Etna Elementary,middle,4-6,public,regular,5604060,Lincoln County School District #2,107590 US Highway 89,Etna,WY,83118,56023,43.027851,-111.010366,7,,273,ccd+soa
+560406000381,560406000381,5600213,Cokeville High School,high,7-12,public,regular,5604060,Lincoln County School District #2,300 Pine,Cokeville,WY,83114,56023,42.08274,-110.955407,8,3,104,ccd+soa
+560406000404,560406000404,5600214,Osmond Elementary,middle,4-6,public,regular,5604060,Lincoln County School District #2,3120 State Highway 241,Afton,WY,83110,56023,42.676634,-110.932213,9,2,345,ccd+soa
+560412000208,560412000208,5600215,Albin Elementary,elementary,K-6,public,regular,5604120,Laramie County School District #2,426 5th Avenue,Albin,WY,82050,56021,41.417131,-104.10385,,1,39,ccd+soa
+560412000209,560412000209,5600216,Burns Jr & Sr High School,high,7-12,public,regular,5604120,Laramie County School District #2,524 East 4th Street,Burns,WY,82053,56021,41.188003,-104.353325,5,2,324,ccd+soa
+560412000210,560412000210,5600217,Pine Bluffs Jr & Sr High School,high,7-12,public,regular,5604120,Laramie County School District #2,502 Maple Street,Pine Bluffs,WY,82082,56021,41.179277,-104.064568,4,,190,ccd+soa
+560412000211,560412000211,5600218,Carpenter Elementary,elementary,K-6,public,regular,5604120,Laramie County School District #2,4816 Monroe Avenue,Carpenter,WY,82054,56021,41.048499,-104.366164,3,2,71,ccd+soa
+560412000213,560412000213,5600219,Pine Bluffs Elementary,elementary,PK-6,public,regular,5604120,Laramie County School District #2,503 Elm Street,Pine Bluffs,WY,82082,56021,41.179359,-104.066372,5,,170,ccd+soa
+560412000504,560412000504,5600221,Burns Elementary,elementary,PK-6,public,regular,5604120,Laramie County School District #2,630 East 4th,Burns,WY,82053,56021,41.188409,-104.351263,5,2,260,ccd+soa
+560423000214,560423000214,5600222,Niobrara County High School,high,9-12,public,regular,5604230,Niobrara County School District #1,702 West 5th Street,Lusk,WY,82225,56027,42.759215,-104.460124,4,2,340,ccd+soa
+560423000215,560423000215,5600223,Lusk Middle School,middle,6-8,public,regular,5604230,Niobrara County School District #1,425 South Maple,Lusk,WY,82225,56027,42.759881,-104.446441,3,1,216,ccd+soa
+560423000218,560423000218,5600224,Lance Creek Elementary,elementary,K-6,public,regular,5604230,Niobrara County School District #1,325 20 Mile Road,Lance Creek,WY,82222,56027,43.045098,-104.699486,,,7,ccd+soa
+560423000219,560423000219,5600225,Lusk Elementary,elementary,PK-5,public,regular,5604230,Niobrara County School District #1,425 South Maple,Lusk,WY,82225,56027,42.759881,-104.446441,2,1,299,ccd+soa
+560426000222,560426000222,5600226,Lyman High School,high,9-12,public,regular,5604260,Uinta County School District #6,1305 East Clark Street,Lyman,WY,82937,56041,41.332385,-110.271899,5,,238,ccd+soa
+560426000357,560426000357,5600228,Lyman Intermediate School,middle,5-8,public,regular,5604260,Uinta County School District #6,116 North Main,Lyman,WY,82937,56041,41.328583,-110.292311,5,,243,ccd+soa
+560426000418,560426000418,5600229,Urie Elementary,elementary,K-4,public,regular,5604260,Uinta County School District #6,1707 Powers Avenue,Lyman,WY,82937,56041,41.32232,-110.333711,4,1,243,ccd+soa
+560438000139,560438000139,5600230,Meeteetse School,combined,PK-12,public,regular,5604380,Park County School District #16,2107 Idaho,Meeteetse,WY,82433,56029,44.153664,-108.872369,6,5,98,ccd+soa
+560445000226,560445000226,5600231,Wyoming Indian Elementary,elementary,PK-5,public,regular,5604450,Fremont County School District #14,369 Blue Sky Highway,Ethete,WY,82520,56013,42.982176,-108.768366,4,,241,ccd+soa
+560445000386,560445000386,5600232,Wyoming Indian Middle School,middle,6-8,public,regular,5604450,Fremont County School District #14,535 Ethete Road,Ethete,WY,82520,56013,43.025099,-108.770237,3,,149,ccd+soa
+560445000441,560445000441,5600233,Wyoming Indian High School,high,9-12,public,regular,5604450,Fremont County School District #14,636 Blue Sky Highway,Ethete,WY,82520,56013,43.01327,-108.772029,1,1,188,ccd+soa
+560450000227,560450000227,,Mountain View High School,high,9-12,public,regular,5604500,Uinta County School District #4,330 7th Street,Mountain View,WY,82939,56041,41.274421,-110.331676,,,228,ccd
+560450000558,560450000558,,Mountain View K-8,elementary,K-8,public,regular,5604500,Uinta County School District #4,3100 County Road 241,Mountain View,WY,82939,56041,41.270944,-110.319708,,,488,ccd
+560451000133,560451000133,5600238,Midwest School,combined,PK-12,public,regular,5604510,Natrona County School District #1,256 Lewis,Midwest,WY,82643,56025,43.409682,-106.273378,3,2,141,ccd+soa
+560451000157,560451000157,5600436,Willow Creek Elementary School,elementary,K-6,public,,5604510,Natrona County School District #1,24135 West Willow Creek Rd,Kaycee,WY,82639,,43.446732,-106.772896,,,,soa
+560451000183,560451000183,,Casper Classical Academy,middle,6-9,public,regular,5604510,Natrona County School District #1,900 South Beverly,Casper,WY,82601,56025,42.842309,-106.299699,,,510,ccd
+560451000229,560451000229,,Kelly Walsh High School,high,9-12,public,regular,5604510,Natrona County School District #1,3500 East 12th Street,Casper,WY,82609,56025,42.840423,-106.276904,,,2073,ccd
+560451000231,560451000231,,Natrona County High School,high,9-12,public,regular,5604510,Natrona County School District #1,930 South Elm,Casper,WY,82601,56025,42.841667,-106.329817,,,1727,ccd
+560451000232,560451000232,,C Y Middle School,middle,6-8,public,regular,5604510,Natrona County School District #1,2900 Cyclone Drive,Casper,WY,82604,56025,42.813692,-106.358793,,,776,ccd
+560451000233,560451000233,,Dean Morgan Middle School,middle,6-8,public,regular,5604510,Natrona County School District #1,1440 South Elm,Casper,WY,82601,56025,42.835797,-106.330229,,,616,ccd
+560451000235,560451000235,5600244,Alcova Elementary School,elementary,K-5,public,,5604510,Natrona County School District #1,22000 Reclamation Drive,Alcova,WY,82620,,42.550415,-106.714294,,,,soa
+560451000236,560451000236,,Crest Hill Elementary,elementary,K-5,public,regular,5604510,Natrona County School District #1,4445 South Poplar,Casper,WY,82601,56025,42.806665,-106.344004,,,254,ccd
+560451000237,560451000237,5600246,Evansville Elementary,elementary,PK-5,public,regular,5604510,Natrona County School District #1,452 Texas Street,Evansville,WY,82636,56025,42.863799,-106.268404,7,2,324,ccd+soa
+560451000240,560451000240,,Ft. Caspar Academy,elementary,K-5,public,regular,5604510,Natrona County School District #1,4100 West 38th Street,Casper,WY,82604,56025,42.81295,-106.374121,,,379,ccd
+560451000245,560451000245,,Manor Heights Elementary,elementary,K-5,public,regular,5604510,Natrona County School District #1,3201 East 15th Street,Casper,WY,82609,56025,42.8349,-106.284177,,,316,ccd
+560451000247,560451000247,,Journey Elementary,elementary,PK-5,public,regular,5604510,Natrona County School District #1,2014 Hickory Street,Casper,WY,82604,56025,42.825703,-106.350169,,,374,ccd
+560451000249,560451000249,,Lincoln Elementary School,elementary,PK-5,public,regular,5604510,Natrona County School District #1,945 North Jane Street,Casper,WY,82601,56025,42.859949,-106.305039,,,447,ccd
+560451000250,560451000250,,Paradise Valley Elementary,elementary,K-5,public,regular,5604510,Natrona County School District #1,22 Magnolia,Casper,WY,82604,56025,42.821557,-106.396411,,,381,ccd
+560451000251,560451000251,,Park Elementary,elementary,K-5,public,regular,5604510,Natrona County School District #1,140 West 9th Street,Casper,WY,82601,56025,42.841897,-106.326102,,,351,ccd
+560451000252,560451000252,,Pineview Elementary,elementary,PK-5,public,regular,5604510,Natrona County School District #1,639 Payne Avenue,Casper,WY,82609,56025,42.843464,-106.286742,,,312,ccd
+560451000253,560451000253,,Poison Spider Elementary,elementary,K-8,public,regular,5604510,Natrona County School District #1,14200 Poison Spider Road,Casper,WY,82604,56025,42.83421,-106.567371,,,187,ccd
+560451000254,560451000254,5600261,Powder River Elementary School,elementary,K-6,public,,5604510,Natrona County School District #1,35462 Notches Road,Powder River,WY,82648,,43.036015,-106.988953,,,,soa
+560451000256,560451000256,,Roosevelt High School,high,9-12,public,alternative,5604510,Natrona County School District #1,3000 Independence Court,Casper,WY,82604,56025,42.810992,-106.360821,,,223,ccd
+560451000257,560451000257,,Southridge Elementary,elementary,K-5,public,regular,5604510,Natrona County School District #1,1600 West 29th Street,Casper,WY,82604,56025,42.822113,-106.344362,,,321,ccd
+560451000262,560451000262,,Woods Learning Center,elementary,K-8,public,regular,5604510,Natrona County School District #1,500 South Walsh Drive,Casper,WY,82609,56025,42.845533,-106.277419,,,175,ccd
+560451000377,560451000377,,Cottonwood Elementary,elementary,PK-5,public,regular,5604510,Natrona County School District #1,1230 West 15th Street,Casper,WY,82604,56025,42.835917,-106.340332,,,376,ccd
+560451000389,560451000389,,Verda James Elementary,elementary,K-5,public,regular,5604510,Natrona County School District #1,701 Carriage Lane,Casper,WY,82609,56025,42.84354,-106.266808,,,435,ccd
+560451000420,560451000420,,Oregon Trail Elementary,elementary,K-5,public,regular,5604510,Natrona County School District #1,6332 Buckboard Road,Casper,WY,82604,56025,42.816309,-106.416813,,,264,ccd
+560451000444,560451000444,,Sagewood Elementary,elementary,PK-5,public,regular,5604510,Natrona County School District #1,2451 Shattuck Avenue,Casper,WY,82601,56025,42.823752,-106.3044,,,339,ccd
+560451000445,560451000445,,Bar Nunn Elementary,elementary,PK-5,public,regular,5604510,Natrona County School District #1,2050 Siebke Drive,Casper,WY,82601,56025,42.915619,-106.348706,,,289,ccd
+560451000451,560451000451,,Summit Elementary School,elementary,K-5,public,regular,5604510,Natrona County School District #1,2210 Waterford Street,Casper,WY,82609,56025,42.828912,-106.268805,,,436,ccd
+560451000469,560451000469,,Red Creek Elementary,elementary,K-5,public,regular,5604510,Natrona County School District #1,15651 Highway 487,Casper,WY,82604,56025,42.644266,-106.419897,,,6,ccd
+560451000470,560451000470,,Centennial Middle School,middle,6-8,public,regular,5604510,Natrona County School District #1,1421 Waterford,Casper,WY,82609,56025,42.83453,-106.263593,,,767,ccd
+560483000015,560483000015,5600274,Newcastle Elementary K-2,elementary,K-2,public,regular,5604830,Weston County School District #1,5040 US Highway 16,Newcastle,WY,82701,56045,43.84505,-104.17456,,,155,ccd+soa
+560483000263,560483000263,5600275,Newcastle High School,high,9-12,public,regular,5604830,Weston County School District #1,111 Casper Avenue,Newcastle,WY,82701,56045,43.850511,-104.209352,4,3,222,ccd+soa
+560483000264,560483000264,5600276,Newcastle Middle School,middle,6-8,public,regular,5604830,Weston County School District #1,15 Stampede,Newcastle,WY,82701,56045,43.85104,-104.208172,6,,193,ccd+soa
+560483000265,560483000265,5600277,Newcastle Elementary 3-5,elementary,3-5,public,regular,5604830,Weston County School District #1,5040 US Highway 16,Newcastle,WY,82701,56045,43.84505,-104.17456,4,,184,ccd+soa
+560483000266,560483000266,5600278,Kitty Moats Elementary School,elementary,K-5,public,,5604830,Weston County School District #1,551 Metz,Osage,WY,82723,,43.981098,-104.425499,,,,soa
+560486000267,560486000267,5600279,Pinedale High School,high,9-12,public,regular,5604860,Sublette County School District #1,101 East Hennick,Pinedale,WY,82941,56035,42.870607,-109.85979,8,2,326,ccd+soa
+560486000268,560486000268,5600280,Pinedale Middle School,middle,6-8,public,regular,5604860,Sublette County School District #1,227 East Hennick,Pinedale,WY,82941,56035,42.870732,-109.857728,7,1,245,ccd+soa
+560486000269,560486000269,5600281,Bondurant Elementary,elementary,K-3,public,regular,5604860,Sublette County School District #1,1-4224 US Highway 191 South,Bondurant,WY,82922,56035,43.197845,-110.403301,,,3,ccd+soa
+560486000270,560486000270,5600282,Pinedale Elementary,elementary,K-5,public,regular,5604860,Sublette County School District #1,3040 Bloomfield Avenue,Pinedale,WY,82941,56035,42.87589,-109.885679,7,2,459,ccd+soa
+560486000559,560486000559,5601446,Skyline High School,high,9-12,public,alternative,5604860,Sublette County School District #1,665 North Tyler,Pinedale,WY,82941,56035,42.873258,-109.860241,4,,38,ccd+soa
+560509000271,560509000271,5600283,Chugwater Elementary School,elementary,"PK, K-6",public,,5605090,Platte County School District #1,406 5th Street,Chugwater,WY,82210,,41.761349,-104.822205,,,,soa
+560509000272,560509000272,5600284,Glendo Elementary,elementary,PK-6,public,regular,5605090,Platte County School District #1,305 Paige Street,Glendo,WY,82213,56031,42.504919,-105.021598,,,17,ccd+soa
+560509000273,560509000273,5600285,Wheatland High School,high,9-12,public,regular,5605090,Platte County School District #1,1207 13th Street,Wheatland,WY,82201,56031,42.059451,-104.958098,5,4,287,ccd+soa
+560509000274,560509000274,5600286,Wheatland Middle School,middle,6-8,public,regular,5605090,Platte County School District #1,2600 West Mariposa Parkway,Wheatland,WY,82201,56031,42.048952,-104.977015,6,,194,ccd+soa
+560509000275,560509000275,5600287,Libbey Elementary,elementary,K-2,public,regular,5605090,Platte County School District #1,1350 Oak Street,Wheatland,WY,82201,56031,42.059425,-104.95987,,1,192,ccd+soa
+560509000277,560509000277,5600288,West Elementary,elementary,3-5,public,regular,5605090,Platte County School District #1,201 20th Street,Wheatland,WY,82201,56031,42.049773,-104.970839,4,,188,ccd+soa
+560509000391,560509000391,5600289,Chugwater High School,high,9-12,public,,5605090,Platte County School District #1,406 5th Street,Chugwater,WY,82210,,41.761349,-104.822205,,,,soa
+560509000392,560509000392,5600290,Glendo High School,high,9-12,public,,5605090,Platte County School District #1,305 Paige Avenue,Glendo,WY,82213,,42.504723,-105.02195,10,1,,soa
+560509000509,560509000509,5600291,Chugwater Junior High School,middle,7-8,public,,5605090,Platte County School District #1,406 5th Street,Chugwater,WY,82210,,41.761349,-104.822205,,,,soa
+560509000533,560509000533,5600292,Glendo Junior High School,middle,7-8,public,regular,5605090,Platte County School District #1,305 Paige Street,Glendo,WY,82213,56031,42.504919,-105.021598,,,3,ccd+soa
+560509000573,560509000573,5601456,Peak High School,high,9-12,public,alternative,5605090,Platte County School District #1,1207 13th Street,Wheatland,WY,82201,56031,42.059451,-104.958098,2,,20,ccd+soa
+560509000591,560509000591,5601476,Platte #1 - Chugwater School,combined,"PK, K-12",public,,5605090,Platte County School District #1,406 5th Street,Chugwater,WY,82210,,41.761364,-104.822235,,,,soa
+560516000196,560516000196,5600447,Shoshone Learning Center,high,9-12,public,alternative,5605160,Park County School District # 1,140 North Ferris Street,Powell,WY,82435,56029,44.753586,-108.751969,9,1,25,ccd+soa
+560516000278,560516000278,5600293,Powell High School,high,9-12,public,regular,5605160,Park County School District # 1,1151 East 7th Street,Powell,WY,82435,56029,44.762087,-108.7429,8,3,594,ccd+soa
+560516000279,560516000279,5600294,Powell Middle School,middle,6-8,public,regular,5605160,Park County School District # 1,369 East 3rd Street,Powell,WY,82435,56029,44.756479,-108.754556,8,1,397,ccd+soa
+560516000280,560516000280,5600295,Clark Elementary,elementary,K-5,public,regular,5605160,Park County School District # 1,363 Road 1AB,Powell,WY,82435,56029,44.909018,-109.179266,,,20,ccd+soa
+560516000281,560516000281,5600296,Parkside Elementary,elementary,K-5,public,regular,5605160,Park County School District # 1,125 South Douglas Street,Powell,WY,82435,56029,44.752247,-108.762995,7,,209,ccd+soa
+560516000282,560516000282,5600297,Southside Elementary,elementary,K-5,public,regular,5605160,Park County School District # 1,278 East Monroe Street,Powell,WY,82435,56029,44.745836,-108.755912,8,2,310,ccd+soa
+560516000283,560516000283,5600298,Westside Elementary,elementary,K-5,public,regular,5605160,Park County School District # 1,555 Grand Street,Powell,WY,82435,56029,44.758869,-108.772198,8,,307,ccd+soa
+560522000220,560522000220,5600455,Rendezvous Elementary,elementary,4-5,public,regular,5605220,Fremont County School District #25,413 North 4th West,Riverton,WY,82501,56013,43.028107,-108.395951,6,,362,ccd+soa
+560522000286,560522000286,5600299,Riverton High School,high,9-12,public,regular,5605220,Fremont County School District #25,2001 West Sunset,Riverton,WY,82501,56013,43.032211,-108.416161,3,3,738,ccd+soa
+560522000287,560522000287,5600300,Riverton Middle School,middle,6-8,public,regular,5605220,Fremont County School District #25,840 Major Avenue,Riverton,WY,82501,56013,43.032413,-108.411827,3,,599,ccd+soa
+560522000292,560522000292,5600304,Aspen Park Elementary School,elementary,K-3,public,,5605220,Fremont County School District #25,1620 East Sunset Ave,Riverton,WY,82501,,43.035217,-108.369621,,,,soa
+560522000562,560522000562,5601453,Frontier Academy,high,9-12,public,alternative,5605220,Fremont County School District #25,1755 W. Sunset,Riverton,WY,82501,56013,43.031339,-108.413013,1,,37,ccd+soa
+560522000570,560522000570,5601460,Willow Creek Elementary,elementary,1-3,public,regular,5605220,Fremont County School District #25,1200 West Monroe Avenue,Riverton,WY,82501,56013,43.02018,-108.406885,4,,201,ccd+soa
+560522000571,560522000571,5600301,Ashgrove Elementary,elementary,1-3,public,regular,5605220,Fremont County School District #25,510 North First Street,Riverton,WY,82501,56013,43.029196,-108.391086,3,2,150,ccd+soa
+560522000572,560522000572,5601461,Aspen Early Learning Center,elementary,PK-K,public,regular,5605220,Fremont County School District #25,1620 East Sunset Avenue,Riverton,WY,82501,56013,43.035396,-108.369618,,,222,ccd+soa
+560522000575,560522000575,5600302,Jackson Elementary,elementary,1-3,public,regular,5605220,Fremont County School District #25,720 West Jackson Avenue,Riverton,WY,82501,56013,43.028213,-108.399721,4,1,152,ccd+soa
+560530200293,560530200293,5600306,Farson-Eden High School,high,9-12,public,regular,5605302,Sweetwater County School District #1,30 Highway 28,Farson,WY,82932,56037,42.108714,-109.442793,7,,50,ccd+soa
+560530200294,560530200294,5600307,Rock Springs High School,high,9-12,public,regular,5605302,Sweetwater County School District #1,1375 James Drive,Rock Springs,WY,82901,56037,41.592089,-109.206602,3,4,1466,ccd+soa
+560530200295,560530200295,5600308,Rock Springs Junior High,middle,7-8,public,regular,5605302,Sweetwater County School District #1,3500 Foothill Boulevard,Rock Springs,WY,82901,56037,41.59032,-109.255794,3,1,745,ccd+soa
+560530200296,560530200296,5600309,Pilot Butte Elementary,middle,4-6,public,regular,5605302,Sweetwater County School District #1,1003 Summit Drive,Rock Springs,WY,82901,56037,41.599488,-109.270583,3,3,552,ccd+soa
+560530200297,560530200297,5600310,Desert Elementary,elementary,K-6,public,regular,5605302,Sweetwater County School District #1,235 Bugas Street,Wamsutter,WY,82336,56037,41.67098,-107.982238,,,21,ccd+soa
+560530200298,560530200298,5600311,Desert View Elementary,elementary,K-3,public,regular,5605302,Sweetwater County School District #1,1900 Desert Boulevard,Rock Springs,WY,82901,56037,41.616752,-109.225457,2,1,180,ccd+soa
+560530200301,560530200301,5600314,Overland Elementary School,elementary,K-4,public,,5605302,Sweetwater County School District #1,3400 Foothill Boulevard,Rock Springs,WY,82901,,41.588326,-109.253136,,1,,soa
+560530200305,560530200305,5600318,Walnut Elementary,elementary,K-3,public,regular,5605302,Sweetwater County School District #1,1115 Walnut,Rock Springs,WY,82901,56037,41.573686,-109.217576,3,3,207,ccd+soa
+560530200359,560530200359,5600321,Black Butte High School,high,9-12,public,alternative,5605302,Sweetwater County School District #1,2410 College Drive,Rock Springs,WY,82901,56037,41.590196,-109.238391,4,1,102,ccd+soa
+560530200419,560530200419,5600312,Eastside Elementary,middle,4-6,public,regular,5605302,Sweetwater County School District #1,305 G Street,Rock Springs,WY,82901,56037,41.588431,-109.214444,4,,500,ccd+soa
+560530200421,560530200421,5600322,Northpark Elementary,elementary,K-3,public,regular,5605302,Sweetwater County School District #1,1 North Park Drive,Rock Springs,WY,82901,56037,41.630463,-109.26139,5,3,164,ccd+soa
+560530200422,560530200422,5600323,Westridge Elementary School,elementary,K-4,public,,5605302,Sweetwater County School District #1,3501 Dewar Drive,Rock Springs,WY,82901,,41.586155,-109.266518,,3,,soa
+560530200427,560530200427,5601109,Sage Elementary,elementary,K-3,public,regular,5605302,Sweetwater County School District #1,903 Summit Drive,Rock Springs,WY,82901,56037,41.598187,-109.270798,2,,363,ccd+soa
+560530200489,560530200489,5600324,Farson-Eden Elementary,elementary,K-5,public,regular,5605302,Sweetwater County School District #1,30 Highway 28,Farson,WY,82932,56037,42.108714,-109.442793,5,,47,ccd+soa
+560530200523,560530200523,5600325,Desert Middle School,middle,7-8,public,regular,5605302,Sweetwater County School District #1,235 Bugas Street,Wamsutter,WY,82336,56037,41.67098,-107.982238,,,6,ccd+soa
+560530200524,560530200524,5600326,Farson-Eden Middle School,middle,6-8,public,regular,5605302,Sweetwater County School District #1,30 Highway 28,Farson,WY,82932,56037,42.108714,-109.442793,7,,44,ccd+soa
+560530200551,560530200551,5601443,Lincoln Elementary,elementary,K-4,public,,5605302,Sweetwater County School District #1,915 Edgar Street,Rock Springs,WY,82901,,41.589024,-109.212624,,,,soa
+560530200565,560530200565,,Stagecoach Elementary,elementary,K-3,public,regular,5605302,Sweetwater County School District #1,3000 Stagecoach Boulevard,Rock Springs,WY,82091,56037,41.603088,-109.264255,,,395,ccd
+560568000308,560568000308,5600327,Arvada-Clearmont High School,high,9-12,public,,5605680,Sheridan County School District #3,1601 Meade,Clearmont,WY,82835,,44.637272,-106.381798,,1,,soa
+560568000309,560568000309,5600328,Arvada Elementary School,elementary,K-6,public,,5605680,Sheridan County School District #3,211 Main Street,Arvada,WY,82831,,44.652435,-106.13205,,,,soa
+560568000310,560568000310,5600329,Clearmont Elementary School,elementary,"PK, K-6",public,,5605680,Sheridan County School District #3,1601 Meade Ave,Clearmont,WY,82835,,44.63726,-106.381836,,1,,soa
+560568000522,560568000522,5600331,Arvada-Clearmont Junior High School,middle,7-8,public,,5605680,Sheridan County School District #3,1601 Meade Ave,Clearmont,WY,82835,,44.637295,-106.381813,,,,soa
+560568000569,560568000569,5601454,Clearmont K-12 School,combined,K-12,public,regular,5605680,Sheridan County School District #3,1600 Meade Avenue,Clearmont,WY,82835,56033,44.637318,-106.38178,6,,81,ccd+soa
+560569000311,560569000311,5600332,Big Horn High School,high,9-12,public,regular,5605690,Sheridan County School District #1,333 US Highway 335,Big Horn,WY,82833,56033,44.681226,-106.997758,8,1,149,ccd+soa
+560569000312,560569000312,5600333,Tongue River High School,high,9-12,public,regular,5605690,Sheridan County School District #1,1150 US Highway 14,Dayton,WY,82836,56033,44.869616,-107.270286,9,4,233,ccd+soa
+560569000314,560569000314,5600334,Tongue River Elementary,elementary,K-5,public,regular,5605690,Sheridan County School District #1,1351 Dayton Street,Ranchester,WY,82839,56033,44.908263,-107.160067,5,2,236,ccd+soa
+560569000395,560569000395,5600335,Big Horn Elementary,elementary,K-5,public,regular,5605690,Sheridan County School District #1,333 US Highway 335,Big Horn,WY,82833,56033,44.681805,-106.996091,8,3,214,ccd+soa
+560569000446,560569000446,5600336,Big Horn Middle School,middle,6-8,public,regular,5605690,Sheridan County School District #1,333 US Highway 335,Big Horn,WY,82833,56033,44.682332,-106.997833,7,3,129,ccd+soa
+560569000447,560569000447,5600337,Tongue River Middle School,middle,6-8,public,regular,5605690,Sheridan County School District #1,1251 Dayton Street,Ranchester,WY,82839,56033,44.905842,-107.177691,5,2,164,ccd+soa
+560569000472,560569000472,5600338,Slack Elementary,elementary,K-5,public,regular,5605690,Sheridan County School District #1,562 County Road 144,Ranchester,WY,82839,56033,44.908235,-107.160088,,,20,ccd+soa
+560569000554,560569000554,5601452,The Bridge School,high,6-12,public,alternative,5605690,Sheridan County School District #1,1150 Main Street,Dayton,WY,82836,56033,44.869616,-107.270286,,,8,ccd+soa
+560569500140,560569500140,5600339,The Wright Place,middle,6-8,public,alternative,5605695,Sheridan County School District #2,500 Lewis Street,Sheridan,WY,82801,56033,44.803212,-106.963889,,,16,ccd+soa
+560569500189,560569500189,5600444,John C. Schiffer Collaborative School,high,9-12,public,alternative,5605695,Sheridan County School District #2,850 Dome Loop Sheridan College,Sheridan,WY,82801,56033,44.760545,-106.942098,2,,59,ccd+soa
+560569500316,560569500316,5600341,Henry A. Coffeen Elementary,elementary,K-5,public,regular,5605695,Sheridan County School District #2,1053 South Sheridan Avenue,Sheridan,WY,82801,56033,44.786934,-106.947543,6,3,286,ccd+soa
+560569500317,560569500317,5600342,Highland Park Elementary,elementary,PK-5,public,regular,5605695,Sheridan County School District #2,2 Mydland Road,Sheridan,WY,82801,56033,44.797145,-106.988131,9,,305,ccd+soa
+560569500320,560569500320,5600343,Story Elementary,elementary,K-5,public,regular,5605695,Sheridan County School District #2,103 Fish Hatchery Road,Story,WY,82842,56033,44.572738,-106.892809,,,35,ccd+soa
+560569500322,560569500322,5600344,Woodland Park Elementary,elementary,PK-5,public,regular,5605695,Sheridan County School District #2,1010 East Woodland Park Road,Sheridan,WY,82801,56033,44.744678,-106.942687,9,2,293,ccd+soa
+560569500360,560569500360,5600345,Sheridan High School,high,9-12,public,regular,5605695,Sheridan County School District #2,1056 Long Drive,Sheridan,WY,82801,56033,44.810118,-106.985017,8,6,1064,ccd+soa
+560569500361,560569500361,5600346,Sheridan Junior High School,middle,6-8,public,regular,5605695,Sheridan County School District #2,500 Lewis Street,Sheridan,WY,82801,56033,44.803212,-106.963889,7,5,783,ccd+soa
+560569500397,560569500397,5600347,Meadowlark Elementary,elementary,K-5,public,regular,5605695,Sheridan County School District #2,1410 DeSmet Avenue,Sheridan,WY,82801,56033,44.782825,-106.964164,7,5,321,ccd+soa
+560569500474,560569500474,5600348,Sagebrush Elementary,elementary,K-5,public,regular,5605695,Sheridan County School District #2,1685 Hillpond Drive,Sheridan,WY,82801,56033,44.812316,-106.97999,10,2,322,ccd+soa
+560570000323,560570000323,5600350,Shoshoni High School,high,9-12,public,regular,5605700,Fremont County School District #24,404 Wrangler Way,Shoshoni,WY,82649,56013,43.245414,-108.116231,6,,119,ccd+soa
+560570000362,560570000362,5600351,Shoshoni Elementary,elementary,PK-6,public,regular,5605700,Fremont County School District #24,404 Wrangler Way,Shoshoni,WY,82649,56013,43.245414,-108.116231,7,3,202,ccd+soa
+560570000510,560570000510,5600352,Shoshoni Junior High School,middle,7-8,public,regular,5605700,Fremont County School District #24,404 Wrangler Way,Shoshoni,WY,82649,56013,43.245414,-108.116231,4,,68,ccd+soa
+560576200164,560576200164,5600437,Expedition Academy,high,9-12,public,alternative,5605762,Sweetwater County School District #2,410 Upland Way,Green River,WY,82935,56037,41.496876,-109.46283,2,,43,ccd+soa
+560576200285,560576200285,5600466,Monroe Intermediate School,elementary,5-6,public,,5605762,Sweetwater County School District #2,250 Monroe Avenue,Green River,WY,82935,,41.510567,-109.470642,,2,,soa
+560576200324,560576200324,5600353,Green River High School,high,9-12,public,regular,5605762,Sweetwater County School District #2,1615 Hitching Post Drive,Green River,WY,82935,56037,41.501919,-109.467537,6,3,757,ccd+soa
+560576200326,560576200326,5600355,Granger Elementary,elementary,K-5,public,regular,5605762,Sweetwater County School District #2,200 1st Street,Granger,WY,82934,56037,41.593589,-109.968002,,1,3,ccd+soa
+560576200329,560576200329,5600357,McKinnon Elementary,elementary,K-6,public,regular,5605762,Sweetwater County School District #2,US Highway 414,McKinnon,WY,82938,56037,41.027325,-109.935836,,,14,ccd+soa
+560576200332,560576200332,5600359,Washington Elementary,elementary,K-5,public,regular,5605762,Sweetwater County School District #2,750 West 5th North,Green River,WY,82935,56037,41.536852,-109.472496,7,1,213,ccd+soa
+560576200399,560576200399,5600361,Lincoln Middle School,middle,6-8,public,regular,5605762,Sweetwater County School District #2,350 Monroe Avenue,Green River,WY,82935,56037,41.509855,-109.46663,6,1,519,ccd+soa
+560576200424,560576200424,5600362,Jackson Elementary School,elementary,K-4,public,,5605762,Sweetwater County School District #2,2200 East Teton Boulevard,Green River,WY,82935,,41.493019,-109.451103,,2,,soa
+560576200425,560576200425,5600363,Truman Elementary,elementary,K-5,public,regular,5605762,Sweetwater County School District #2,1055 West Teton Boulevard,Green River,WY,82935,56037,41.507382,-109.460101,7,3,266,ccd+soa
+560576200439,560576200439,5600356,Harrison Elementary,elementary,K-5,public,regular,5605762,Sweetwater County School District #2,1825 Alabama Drive,Green River,WY,82935,56037,41.500086,-109.456166,6,,218,ccd+soa
+560576200528,560576200528,5600364,Thoman Ranch Elementary School,combined,K-8,public,,5605762,Sweetwater County School District #2,38622 State Highway 372,Kemmerer,WY,83101,,41.97472,-110.034706,,,,soa
+560576200582,560576200582,5601463,Monroe Elementary School,elementary,K-5,public,regular,5605762,Sweetwater County School District #2,250 Monroe Avenue,Green River,WY,82935,56037,41.510126,-109.470596,4,,295,ccd+soa
+560582000393,560582000393,5601087,Ten Sleep K-12,combined,PK-12,public,regular,5605820,Washakie County School District #2,242 Cedar Street,Ten Sleep,WY,82442,56043,44.036012,-107.447922,9,,102,ccd+soa
+560583000289,560583000289,5600471,Colter Elementary,elementary,K-5,public,regular,5605830,Teton County School District #1,1855 High School Road,Jackson,WY,83001,56039,43.459219,-110.801926,8,2,289,ccd+soa
+560583000313,560583000313,5600467,Jackson Elementary,elementary,K-5,public,regular,5605830,Teton County School District #1,200 N Willow Street,Jackson,WY,83001,56039,43.482842,-110.758382,3,,303,ccd+soa
+560583000335,560583000335,5600369,Jackson Hole High School,high,9-12,public,regular,5605830,Teton County School District #1,1910 West High School Road,Jackson,WY,83001,56039,43.457147,-110.80182,8,2,866,ccd+soa
+560583000336,560583000336,5600370,Jackson Hole Middle School,middle,6-8,public,regular,5605830,Teton County School District #1,1230 South Park Loop Road,Jackson,WY,83001,56039,43.462973,-110.803563,5,3,664,ccd+soa
+560583000337,560583000337,5600445,Alta Elementary,elementary,K-5,public,regular,5605830,Teton County School District #1,15 Alta School Road,Alta,WY,83414,56039,43.754438,-111.037363,,,38,ccd+soa
+560583000339,560583000339,5600372,Kelly Elementary,elementary,K-5,public,regular,5605830,Teton County School District #1,4th and Main Street,Kelly,WY,83011,56039,43.622472,-110.628336,6,,38,ccd+soa
+560583000340,560583000340,,Moran Elementary,elementary,K-5,public,regular,5605830,Teton County School District #1,501 Moran Court,Moran,WY,83013,56039,43.8416,-110.50744,,,9,ccd
+560583000341,560583000341,5600374,Wilson Elementary,elementary,K-5,public,regular,5605830,Teton County School District #1,5200 HHR Ranch Road,Wilson,WY,83014,56039,43.498826,-110.866214,9,,205,ccd+soa
+560583000512,560583000512,5600375,Summit Innovations School,high,9-12,public,alternative,5605830,Teton County School District #1,100 Middle School Road,Jackson,WY,83001,56039,43.46006,-110.802616,2,2,34,ccd+soa
+560583000583,560583000583,5601464,Munger Mountain Elementary School,elementary,K-5,public,regular,5605830,Teton County School District #1,7605 South Highway 89,Jackson,WY,83001,56039,43.370259,-110.742936,4,,376,ccd+soa
+560609000342,560609000342,5600376,Upton Middle School,middle,6-8,public,regular,5606090,Weston County School District #7,802 Juniper,Upton,WY,82730,56045,44.101674,-104.621453,3,,225,ccd+soa
+560609000363,560609000363,5600377,Upton Elementary,elementary,K-5,public,regular,5606090,Weston County School District #7,802 Juniper,Upton,WY,80730,56045,44.101674,-104.621453,3,,601,ccd+soa
+560609000401,560609000401,5600378,Upton High School,high,9-12,public,regular,5606090,Weston County School District #7,610 Poplar,Upton,WY,82730,56045,44.097024,-104.618595,7,1,76,ccd+soa
+560624000343,560624000343,,Worland High School,high,9-12,public,regular,5606240,Washakie County School District #1,801 South 17th Street,Worland,WY,82401,56043,44.009249,-107.944684,,,366,ccd
+560624000344,560624000344,,Worland Middle School,middle,6-8,public,regular,5606240,Washakie County School District #1,2150 Howell Avenue,Worland,WY,82401,56043,44.010839,-107.941625,,,233,ccd
+560624000577,560624000577,,West Side Elementary,elementary,4-5,public,regular,5606240,Washakie County School District #1,810 South 6th Street,Worland,WY,82401,56043,44.008891,-107.961855,,,185,ccd
+560624000578,560624000578,,South Side Elementary,elementary,2-3,public,regular,5606240,Washakie County School District #1,1229 Howell Avenue,Worland,WY,82401,56043,44.01189,-107.951767,,,162,ccd
+560624000579,560624000579,,East Side Elementary,elementary,K-1,public,regular,5606240,Washakie County School District #1,203 North 15th Street,Worland,WY,82401,56043,44.018777,-107.947447,,,144,ccd
+568018000031,568018000031,5600386,Powder River Basin Children's Center,combined,K-12,public,special,5680180,Northeast Wyoming BOCES,410 N Miller Ave,Gillette,WY,82716,56005,44.297605,-105.494905,,,,ccd+soa
+568018000584,568018000584,5601479,Sheridan Day Program,combined,PK-12,public,special,5680180,Northeast Wyoming BOCES,909 Long Ave. Ste. A,Sheridan,WY,82801,56033,44.8076,-106.982756,,,,ccd+soa
+568018000592,568018000592,5601481,Laramie Plains Academy,combined,PK-12,public,special,5680180,Northeast Wyoming BOCES,3001 East Pershing Blvd Suite 170,Cheyenne,WY,82001,56021,41.144427,-104.773001,,,,ccd+soa
+568018000593,568018000593,5601480,Glendo Day Program,combined,K-12,public,special,5680180,Northeast Wyoming BOCES,305 North Paige Ave,Glendo,WY,82213,56031,42.504919,-105.021598,,,,ccd+soa
+568025000048,568025000048,5600387,C-V Ranch,combined,1-12,public,special,5680250,BOCES 5,3850 North Wilderness Drive,Wilson,WY,83014,56039,43.535545,-110.830997,,,,ccd+soa
+568025000587,568025000587,5600448,Sunrise School,combined,1-12,public,special,5680250,BOCES 5,465 Lincoln Street,Lander,WY,82520,56013,42.90429,-108.579673,,,,ccd+soa
+568025000588,568025000588,5601477,Hayden Peak Academy,combined,1-12,public,special,5680250,BOCES 5,3850 North Wilderness Drive,Wilson,WY,83014,56041,41.25955,-110.963655,,,,ccd+soa
+568025000589,568025000589,5601478,Natural Bridge Academy,combined,PK-12,public,special,5680250,BOCES 5,412 S. 4th Street,Glenrock,WY,82637,56009,42.858892,-105.871505,,,,ccd+soa
+568025000590,568025000590,5600456,Roosevelt Learning Center,combined,1-12,public,special,5680250,BOCES 5,440 Dewar Drive,Rock Springs,WY,82901,56037,41.493076,-109.451187,,,,ccd+soa
+568025000594,568025000594,5601482,Spirit Mountain Academy,combined,K-12,public,special,5680250,BOCES 5,6 Southfork Road,Cody,WY,82414,56029,44.51445,-109.09538,,,,ccd+soa
+568025100534,568025100534,5600002,Wyoming Girls School,high,7-12,public,alternative,5680251,Wyoming Department of Family Services,3500 Big Horn Avenue,Sheridan,WY,82801,56033,44.760818,-106.969724,,,,ccd+soa
+568025100538,568025100538,,Wyoming Boys School,high,7-12,public,alternative,5680251,Wyoming Department of Family Services,1550 Highway 20 South,Worland,WY,82401,56043,43.956815,-108.020857,,,,ccd
+568025200350,568025200350,5600474,Youth Emergency Services Inc.,high,7-12,public,alternative,5680252,Youth Emergency Services Inc. - Administration Office,905 N. Gurley Ave.,Gillette,WY,82716,56005,44.305701,-105.490346,,,,ccd+soa
+568025300548,568025300548,,Wyoming Behavioral Institute,combined,K-12,public,alternative,5680253,Wyoming Behavioral Institute - Administration Office,2521 East 15th Street,Casper,WY,82604,56025,42.83469,-106.294231,,,,ccd
+568025500576,568025500576,5601465,Meadowlark Academy,high,6-12,public,alternative,5680255,Rite of Passage,3304 E I-80 Service Rd,Cheyenne,WY,82009,56021,41.160459,-104.652026,,,,ccd+soa
+568025600581,568025600581,5601466,Northwest Wyoming Treatment Center,combined,6-12,public,,5680256,Northwest Wyoming Treatment Center - Administratition Office,1106 Julie Lane,Powell,WY,82435,,44.765175,-108.751221,,,,soa
+568025800598,568025800598,,Wyoming Classical Academy,elementary,K-6,charter,regular,5680258,Wyoming Classical Academy,420 2nd Street,Mills,WY,82644,56025,42.841281,-106.367089,,,218,ccd
+568025900599,568025900599,,Prairie View Community School,combined,K-12,charter,regular,5680259,Prairie View Community School,406 5th Street,Chugwater,WY,82210,56031,41.762217,-104.820843,,,57,ccd
+A0110313,A0110313,5600464,Green River Christian Academy,combined,"K-9, 11",private,,,,800 Homestead Dr,Green River,WY,82935,,41.506905,-109.45649,,2,,soa
+A0110320,A0110320,5600458,Park Christian Schools,combined,K-12,private,,,,801 Gerrans Avenue,Cody,WY,82414,,44.519974,-109.071609,,1,,soa
+A0110321,A0110321,5600459,Reaching Higher,combined,4-10,private,,,,1949 Sugarland Dr Stes 215/216,Sheridan,WY,82801,,44.787701,-106.953697,,,,soa
+A0303404,A0303404,5600473,Journeys School of Teton Science Schools,combined,PK-12,private,,,,700 Coyote Canyon Road,Jackson,WY,83001,,43.490944,-110.811119,,4,,soa
+A0503767,A0503767,5600489,Attention Home,combined,6-12,private,,,,P.O. Box 687 714 W Fox Farm Road,Cheyenne,WY,82007,,41.11689,-104.811348,,1,,soa
+A0503776,A0503776,5600487,Cheyenne's Baptist Academy,combined,4-11,private,,,,810 South College Drive,Cheyenne,WY,82007,,41.108158,-104.770065,,,,soa
+A0503777,A0503777,5600485,Martin Luther Grammar School,elementary,K-6,private,,,,1300 West 5th Street,Sheridan,WY,82801,,44.807198,-106.975807,,1,,soa
+A0508465,A0508465,5600486,Learning Tree Pre-School,elementary,PK-K,private,,,,820 West Fetterman Street,Buffalo,WY,82834,,44.346809,-106.713852,,,,soa
+A0702503,A0702503,5601082,John Paul II Catholic School at St. Matthew's,elementary,PK-6,private,,,,1000 Butler-Spaeth Road,Gillette,WY,82716,,44.284748,-105.479706,,1,,soa
+A0903887,A0903887,5601111,Jackson Hole Community School,high,9-12,private,,,,PO BOX 6787,Jackson,WY,83002,,43.469524,-110.789169,,,,soa
+A1102418,A1102418,5601469,Red Top Meadows,combined,7-11,private,,,,PO BOX 290,Wilson,WY,83014,,43.476837,-110.926689,,,,soa
+A1102423,A1102423,5601471,Youth Emergency Services,combined,7-12,private,,,,905 North Gurley Avenue,Gillette,WY,82716,,44.306171,-105.490639,,,,soa
+A1303776,A1303776,5601467,Cornerstone Christian School,combined,K-8,private,,,,80 Mortimore Lane,Lander,WY,82520,,42.810783,-108.704994,,,,soa
+A1703875,A1703875,5601468,Green River Christian Academy,elementary,K-6,private,,,,800 Homestead Drive,Green River,WY,82935,,41.507816,-109.456863,,,,soa
+A1904898,A1904898,5601475,Veritas Academy,combined,PK-9,private,,,,PO BOX 1581,Cody,WY,82414,,44.520554,-109.04274,,,,soa
+A2000010,A2000010,5601474,Jackson Hole Classical Academy,combined,K-11,private,,,,PO BOX 7466,Jackson,WY,83002,,43.469524,-110.789169,,2,,soa
+A9107138,A9107138,5600406,Moorcroft Christian School,combined,"K-9, 11",private,,,,2 Belle Fourche River Rd,Moorcroft,WY,82721,,44.269478,-104.949387,,,,soa
+A9301069,A9301069,5600428,Noah Webster Christian School,combined,K-11,private,,,,3411 Cleveland Ave,Cheyenne,WY,82001,,41.147659,-104.756294,,2,,soa
+A9301070,A9301070,5600411,Jackson Hole Christian Academy,combined,1-12,private,,,,1450 South Park Loop Road,Jackson,WY,83001,,43.460003,-110.812874,,5,,soa
+A9304013,A9304013,5600412,Trinity Lutheran School,combined,PK-8,private,,,,419 East Park Avenue,Riverton,WY,82501,,43.026459,-108.385551,,,,soa
+A9304021,A9304021,5600413,St. Joseph's Children's Home,combined,1-11,private,,,,PO BOX 1117,Torrington,WY,82240,,42.366676,-104.193092,,2,,soa
+A9304025,A9304025,5600414,Mae Olson Education Center,combined,"4, 7-12",private,,,,4849 N 3rd St,Laramie,WY,82072,,41.371265,-105.587112,,,,soa
+A9504585,A9504585,5600415,Normative Services Academy,combined,3-12,private,,,,5 Lane Lane,Sheridan,WY,82801,,44.778534,-107.017906,,,,soa
+A9504587,A9504587,5600416,Red Top Meadows Residential Tr,combined,7-12,private,,,,R.D. 290,Wilson,WY,83014,,43.49876,-110.876083,,,,soa
+A9703717,A9703717,5600420,Lander Christian Academy,combined,"PK, K-8",private,,,,875 Fremont St,Lander,WY,82520,,42.824429,-108.744293,,1,,soa
+A9704648,A9704648,5600462,Smart Start Academy,elementary,PK-K,private,,,,1014 North 8th Street West,Riverton,WY,82501,,43.03537,-108.400787,,1,,soa
+A9904560,A9904560,5600429,Destiny Christian Academy,combined,K-12,private,,,,215 East 8th Street,Cheyenne,WY,82007,,41.126572,-104.807602,,,,soa
+K9500628,K9500628,5600427,Montessori School Of Cheyenne,elementary,PK-K,private,,,,5926 Townsend Place,Cheyenne,WY,82009,,41.173748,-104.824547,,1,,soa
+soa-5600477,,5600477,The Village Montessori School,elementary,"PK, K-6",private,,,,214 West 22nd Street,Cheyenne,WY,82001,,41.138012,-104.818954,,2,,soa
+soa-5601095,,5601095,K12 International Academy,combined,K-12,private,,,,2300 Capitol Avenue,Cheyenne,WY,82002,,41.139374,-104.819633,,,,soa
+soa-5601096,,5601096,The Keystone School,combined,6-12,private,,,,2300 Capitol Avenue,Cheyenne,WY,82002,,41.139374,-104.819633,,,,soa
+soa-5601440,,5601440,Timber Ridge Academy,combined,"PK, K-8",private,,,,285 North Willow Street,Jackson,WY,83001,,43.481834,-110.758919,,,,soa

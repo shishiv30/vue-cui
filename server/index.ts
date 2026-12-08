@@ -7,6 +7,13 @@ import { fileURLToPath, pathToFileURL } from 'url';
 import type { ViteDevServer } from 'vite';
 import swaggerUi from 'swagger-ui-express';
 import config from './config.js';
+
+/** Client-only pages (no server page model) and their titles. */
+const DOCUMENT_PAGES: Record<string, string> = {
+	'/document': 'Document',
+	'/geo': 'Geo Canvas',
+	'/geo/canvas': 'Geo Canvas',
+};
 import session from './middleware/session.js';
 import geo from './middleware/geo.js';
 import router from './routes/index.js';
@@ -63,9 +70,8 @@ if (!isProd) {
 			pagePath === '/' ||
 			pagePath === '/property' ||
 			pagePath.startsWith('/property/') ||
-			pagePath === '/document' ||
+			Object.hasOwn(DOCUMENT_PAGES, pagePath) ||
 			pagePath === '/document.html' ||
-			pagePath === '/geo' ||
 			pagePath.startsWith('/api') ||
 			pagePath === '/llms.txt';
 		if (handledByApp) {
@@ -89,7 +95,7 @@ app.use(async (req, res, next) => {
 		return;
 	}
 	const pagePath = req.path.replace(/\/+$/, '') || '/';
-	const isDocument = pagePath === '/document' || pagePath === '/geo';
+	const isDocument = Object.hasOwn(DOCUMENT_PAGES, pagePath);
 	let propertyPage:
 		| Awaited<ReturnType<typeof loadPropertySearchPageState>>
 		| Awaited<ReturnType<typeof loadPropertySitemapPageState>>
@@ -139,7 +145,7 @@ app.use(async (req, res, next) => {
 			propertyPage && propertyPage.action === 'page'
 				? (propertyPage.state as { title?: string })
 				: undefined;
-		const title = pageState?.title || (pagePath === '/geo' ? 'Geo' : isDocument ? 'Document' : 'Property');
+		const title = pageState?.title || DOCUMENT_PAGES[pagePath] || 'Property';
 		template = template.replace('<title>Property</title>', `<title>${title}</title>`);
 		const rendered = await render(url, pageState);
 		// SSR-only head tags (canonical, preload); the client does not update them.

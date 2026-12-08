@@ -1,0 +1,881 @@
+id,nces_id,soa_id,name,level,grades,mode,type,district_id,district_name,street,city,state,zip,county_fips,lat,lng,rating,review_count,enrollment,source
+01282139,01282139,4600799,Our Lady Of Lourdes School,combined,K-8,private,,,,PO BOX 7,Porcupine,SD,57772,,43.449203,-102.483917,,,,soa
+01282219,01282219,4600801,Immaculate Conception School,elementary,PK-6,private,,,,109 3rd Street Southeast,Watertown,SD,57201,,44.897923,-97.110802,,1,,soa
+01282332,01282332,4600809,St Joseph Elementary School,elementary,K-5,private,,,,210 East Broadway Avenue,Pierre,SD,57501,,44.370613,-100.347984,,,,soa
+01282365,01282365,4600810,John Paul Ii Elementary School,elementary,PK-6,private,,,,1510 West Elm Street,Mitchell,SD,57301,,43.703827,-98.044014,,,,soa
+01282376,01282376,4600811,St Lawrence School,elementary,PK-6,private,,,,113 South 6th Street,Milbank,SD,57252,,45.221226,-96.629379,,,,soa
+01282412,01282412,4600815,Holy Cross Catholic School,elementary,"PK, K-4",private,,,,Po Box 324,Ipswich,SD,57451,,45.44442,-99.029282,,1,,soa
+01282434,01282434,4600817,St Mary Catholic School,combined,"PK, K-12",private,,,,812 State Avenue,Dell Rapids,SD,57022,,43.827259,-96.708298,,2,,soa
+01282445,01282445,4600818,St. Mary Elementary School,elementary,"PK, K-5",private,,,,602 E 8th St,Dell Rapids,SD,57022,,43.827099,-96.708298,,,,soa
+01282456,01282456,4600819,St. Joseph Elementary School,combined,1-8,private,,,,Po Box 89,Chamberlain,SD,57325,,43.810829,-99.330658,,,,soa
+01282467,01282467,4600820,Roncalli High School,combined,7-12,private,,,,1400 N Dakota Street,Aberdeen,SD,57401,,45.48,-98.474602,,2,,soa
+01282478,01282478,4600821,Roncalli Elementary School,elementary,"PK, K-2",private,,,,419 First Avenue NE,Aberdeen,SD,57401,,45.4669,-98.481903,,,,soa
+01282489,01282489,4600822,Roncalli Elementary School,combined,PK-12,private,,,,501 3rd Avenue Southeast,Aberdeen,SD,57401,,45.462719,-98.480103,,,,soa
+01282569,01282569,4600823,St Martins Lutheran School,combined,PK-8,private,,,,1200 2nd Street Northeast,Watertown,SD,57201,,44.915276,-97.110344,,,,soa
+01282591,01282591,4600824,Freeman Academy,combined,K-12,private,,,,PO BOX 1000,Freeman,SD,57029,,43.354557,-97.481415,,2,,soa
+01282671,01282671,4600825,Zion Lutheran School,elementary,PK-5,private,,,,4550 Mount Rushmore Road,Rapid City,SD,57701,,44.039104,-103.244751,,,,soa
+01282729,01282729,4600827,St Pauls Lutheran School,combined,PK-8,private,,,,835 East Fairmont Boulevard,Rapid City,SD,57701,,44.052525,-103.202782,,2,,soa
+01282762,01282762,4600828,Platte Christian School,combined,K-8,private,,,,P.O. Box 485,Platte,SD,57369,,43.4203,-98.922897,,,,soa
+01282773,01282773,4600829,Dakota Christian School,combined,PK-12,private,,,,37614 South Dakota 44,Corsica,SD,57328,,43.385353,-98.662537,,1,,soa
+01282784,01282784,4600830,Sioux Falls Christian Schools,combined,PK-12,private,,,,6120 South Charger Circle,Sioux Falls,SD,57108,,43.487762,-96.700073,,3,,soa
+01282795,01282795,4600831,Volga Christian School,combined,PK-8,private,,,,223 East 6th Street,Volga,SD,57071,,44.318413,-96.923683,,,,soa
+01282809,01282809,4600832,New Holland Christian School,combined,"PK, K-8",private,,,,P.O. Box 19,New Holland,SD,57364,,43.444698,-98.648598,,,,soa
+01282875,01282875,4600833,Sky Ranch for Boys,combined,6-12,private,,,,Sky Ranch Lane,Camp Crook,SD,57724,,45.549164,-103.97541,,,,soa
+01282911,01282911,4600834,Zion Lutheran School,combined,"PK, K, 3, 5, 7-8",private,,,,620 9th St W,Mobridge,SD,57601,,45.541435,-100.44117,,,,soa
+01283096,01283096,4600837,Abbott House,combined,4-12,private,,,,909 South Ct Merrill,Mitchell,SD,57301,,43.701633,-98.029579,,,,soa
+01283154,01283154,4600838,Trinity Lutheran School,combined,2-8,private,,,,1800 East Kemp Avenue,Watertown,SD,57201,,44.894897,-97.087044,,,,soa
+01283165,01283165,4600839,Trinity Lutheran School,combined,PK-8,private,,,,923 South Dakota Street,Aberdeen,SD,57401,,45.45507,-98.474319,,,,soa
+01283325,01283325,4600842,Rapid City Seventh-Day Adventist Elementary School,combined,K-8,private,,,,305 North 39th Street,Rapid City,SD,57702,,44.087463,-103.284225,,1,,soa
+01932451,01932451,4600924,Atco Enterprises,combined,n/a,private,,,,123 19th St NE,Watertown,SD,57201,,44.897404,-97.086304,,,,soa
+02058343,02058343,4600876,Sunny Plains Christian School,combined,K-8,private,,,,403 School Street,Iroquois,SD,57353,,44.467419,-97.838341,,,,soa
+02058401,02058401,4600847,Aberdeen Christian School,combined,K-12,private,,,,1500 N HWY 281,Aberdeen,SD,57401,,45.47422,-98.492859,,,,soa
+02058467,02058467,4600848,Faith Bible School,combined,K-12,private,,,,1009 E 6th Ave,Mitchell,SD,57301,,43.7146,-98.012001,,2,,soa
+02058478,02058478,4600849,Bethesda Lutheran School,elementary,PK-3,private,,,,1537 Baltimore Avenue,Hot Springs,SD,57747,,43.427273,-103.479446,,,,soa
+02058536,02058536,4600850,Sioux Falls Lutheran School,combined,PK-8,private,,,,6715 South Boe Lane,Sioux Falls,SD,57108,,43.484097,-96.791313,,11,,soa
+02058649,02058649,4600877,Black Hills Children's Home,combined,PK-7,private,,,,24100 South Rockerville Road,Rapid City,SD,57702,,43.909218,-103.377594,,,,soa
+02119047,02119047,4600856,Calvary Christian School,elementary,PK-5,private,,,,PO BOX 2434,Rapid City,SD,57709,,44.080002,-103.209999,,,,soa
+02163085,02163085,4600857,Mitchell Christian School,combined,PK-12,private,,,,805 West 18th Avenue,Mitchell,SD,57301,,43.726585,-98.03746,,4,,soa
+460000200423,460000200423,4600004,Milbank Elementary - 03,elementary,PK-5,public,regular,4600002,Milbank School District 25-4,507 S 9th St,Milbank,SD,57252,46051,45.217878,-96.624304,7,,429,ccd+soa
+460000200424,460000200424,4600005,Milbank High School - 01,high,9-12,public,regular,4600002,Milbank School District 25-4,1001 E Park Ave,Milbank,SD,57252,46051,45.216995,-96.62301,7,1,362,ccd+soa
+460000200425,460000200425,4600006,Milbank Middle School - 02,middle,6-8,public,regular,4600002,Milbank School District 25-4,1001 E Park Ave,Milbank,SD,57252,46051,45.216995,-96.62301,5,2,213,ccd+soa
+460000201390,460000201390,4602161,Blue Sky Colony - 04,elementary,K-8,public,regular,4600002,Milbank School District 25-4,15765 484th Ave,Milbank,SD,57252,46051,45.09667,-96.519415,,,10,ccd+soa
+460000300757,460000300757,4600007,Wilmot Elementary - 02,elementary,PK-5,public,regular,4600003,Wilmot School District 54-7,800 Ordway St,Wilmot,SD,57279,46109,45.405995,-96.85599,6,1,109,ccd+soa
+460000300758,460000300758,4600008,Wilmot High School - 01,high,9-12,public,regular,4600003,Wilmot School District 54-7,800 Ordway St,Wilmot,SD,57279,46109,45.405995,-96.85599,3,,71,ccd+soa
+460000300872,460000300872,4600009,Wilmot Middle School - 03,middle,6-8,public,regular,4600003,Wilmot School District 54-7,800 Ordway St,Wilmot,SD,57279,46109,45.405995,-96.85599,2,,53,ccd+soa
+460002500304,460002500304,,Howard Elementary - 02,elementary,K-5,public,regular,4600025,Howard School District 48-3,201 N Minnie St,Howard,SD,57349,46097,44.012994,-97.529462,,,131,ccd
+460002500305,460002500305,,Howard High School - 01,high,9-12,public,regular,4600025,Howard School District 48-3,500 N Section Line,Howard,SD,57349,46097,44.016803,-97.529603,,,98,ccd
+460002500913,460002500913,,Howard Jr. High - 05,middle,6-8,public,regular,4600025,Howard School District 48-3,500 N Section Line,Howard,SD,57349,46097,44.016803,-97.529603,,,70,ccd
+460002501161,460002501161,4600970,Shannon Colony Elementary - 08,elementary,K-8,public,regular,4600025,Howard School District 48-3,43945 235th St.,Winfred,SD,57076,46097,43.979809,-97.423794,,,29,ccd+soa
+460002700983,460002700983,,Teachwell Academy High School - 01,high,9-12,public,alternative,4600027,East Dakota Educational Cooperative,824 E 14th St,Sioux Falls,SD,57104,46099,43.541956,-96.715376,,,,ccd
+460002701316,460002701316,,Teachwell Thrive - 03,high,12-12,public,special,4600027,East Dakota Educational Cooperative,715 E 14th St,Sioux Falls,SD,57104,46099,43.541173,-96.717157,,,,ccd
+460002701361,460002701361,,Teachwell Academy Middle School - 04,middle,6-8,public,alternative,4600027,East Dakota Educational Cooperative,824 E 14th St,Sioux Falls,SD,57104,46099,43.541956,-96.715376,,,,ccd
+460002701398,460002701398,,Teachwell Connect - 92,high,9-12,public,regular,4600027,East Dakota Educational Cooperative,715 E 14th St,Sioux Falls,SD,57104,46099,43.541173,-96.717157,,,,ccd
+460002701399,460002701399,,Project Search - Avera McKennan 07,high,12-12,public,special,4600027,East Dakota Educational Cooperative,1325 S Cliff Ave,Sioux Falls,SD,57105,46099,43.533397,-96.713389,,,,ccd
+460002701406,460002701406,,Teachwell Prosper - 08,combined,K-12,public,special,4600027,East Dakota Educational Cooperative,715 E 14th St,Sioux Falls,SD,57104,46099,43.541173,-96.717157,,,,ccd
+460002701407,460002701407,,Teachwell Elementary and Intermediate - 09,elementary,K-5,public,alternative,4600027,East Dakota Educational Cooperative,715 E 14th St,Sioux Falls,SD,57104,46099,43.541956,-96.715376,,,,ccd
+460002701410,460002701410,,Teachwell Strive -05,high,10-12,public,special,4600027,East Dakota Educational Cooperative,715 E 14th St,Sioux Falls,SD,57105,46099,43.541173,-96.717157,,,,ccd
+460002800013,460002800013,4600017,Alcester-Hudson Elementary - 04,elementary,K-6,public,regular,4600028,Alcester-Hudson School District 61-1,409 E 6th St,Alcester,SD,57001,46127,43.024723,-96.623751,7,1,170,ccd+soa
+460002800014,460002800014,4600018,Alcester-Hudson High School - 01,high,9-12,public,regular,4600028,Alcester-Hudson School District 61-1,409 E 6th St,Alcester,SD,57001,46127,43.024723,-96.623751,8,1,111,ccd+soa
+460002800874,460002800874,4600019,Alcester-Hudson Jr. High - 03,middle,7-8,public,regular,4600028,Alcester-Hudson School District 61-1,409 E 6th St,Alcester,SD,57001,46127,43.024723,-96.623751,6,,49,ccd+soa
+460002810813,460002810813,,Alcester-Hudson Preschool - 05,other,PK-PK,public,regular,4600028,Alcester-Hudson School District 61-1,409 E 6th St,Alcester,SD,57001,46127,43.024723,-96.623751,,,36,ccd
+460002900253,460002900253,4600020,SDSBVI Elementary - 01,elementary,PK-8,public,special,4600029,SD SCH FOR THE BLIND & VISUALLY IMPAIRED,605 14th Ave SE,Aberdeen,SD,57401,46013,45.451598,-98.478606,,,7,ccd+soa
+460002900258,460002900258,4600021,SDSBVI High School - 02,high,9-12,public,special,4600029,SD SCH FOR THE BLIND & VISUALLY IMPAIRED,605 14th Ave SE,Aberdeen,SD,57401,46013,45.451598,-98.478606,,,11,ccd+soa
+460003601010,460003601010,,Deuel High School - 01,high,9-12,public,regular,4600036,Deuel School District 19-4,410 5th St W,Clear Lake,SD,57226,46039,44.75426,-96.684705,,,171,ccd
+460003601011,460003601011,,Clear Lake Elementary - 02,elementary,PK-5,public,regular,4600036,Deuel School District 19-4,410 5th St W,Clear Lake,SD,57226,46039,44.75426,-96.684705,,,274,ccd
+460003601013,460003601013,,Clear Lake Middle School - 04,middle,6-8,public,regular,4600036,Deuel School District 19-4,410 5th St W,Clear Lake,SD,57226,46039,44.75426,-96.684705,,,99,ccd
+460004101140,460004101140,4600897,Britton-Hecla Elementary - 02,elementary,K-5,public,regular,4600041,Britton-Hecla School District 45-4,759 5th St,Britton,SD,57430,46091,45.793633,-97.752318,5,,173,ccd+soa
+460004101141,460004101141,4600898,Britton-Hecla High School - 01,high,9-12,public,regular,4600041,Britton-Hecla School District 45-4,759 5th St,Britton,SD,57430,46091,45.794106,-97.751889,7,1,126,ccd+soa
+460004101142,460004101142,4600899,Britton-Hecla Middle School - 03,middle,6-8,public,regular,4600041,Britton-Hecla School District 45-4,759 5th St,Britton,SD,57430,46091,45.794106,-97.751889,6,1,109,ccd+soa
+460004101143,460004101143,4600900,Sunset Colony Elementary - 04,elementary,K-8,public,regular,4600041,Britton-Hecla School District 45-4,41632 109th St,Britton,SD,57430,46091,45.808483,-97.886998,4,,28,ccd+soa
+460004101180,460004101180,4601714,Westwood Rural Elementary - 05,elementary,K-8,public,regular,4600041,Britton-Hecla School District 45-4,499 Westwood Rd,Britton,SD,57430,46091,45.886051,-97.783496,2,,34,ccd+soa
+460004101364,460004101364,4602131,Sunset Colony High School - 06,high,9-12,public,regular,4600041,Britton-Hecla School District 45-4,41632 109th St,Britton,SD,57430,46091,45.808483,-97.886998,,,10,ccd+soa
+460004200655,460004200655,4600902,Onida Elementary - 04,elementary,K-5,public,regular,4600042,Agar-Blunt-Onida School District 58-3,500 8th St,Onida,SD,57564,46119,44.703315,-100.063714,7,,85,ccd+soa
+460004200656,460004200656,4600903,Sully Buttes High School - 07,high,9-12,public,regular,4600042,Agar-Blunt-Onida School District 58-3,500 8th St,Onida,SD,57564,46119,44.703315,-100.063714,4,2,72,ccd+soa
+460004200855,460004200855,4600905,Blunt Elementary - 03,elementary,PK-4,public,regular,4600042,Agar-Blunt-Onida School District 58-3,202 W Butte St,Blunt,SD,57522,46065,44.514381,-99.989289,,,14,ccd+soa
+460004200939,460004200939,4600906,Sully Buttes Middle School - 06,middle,6-8,public,regular,4600042,Agar-Blunt-Onida School District 58-3,500 8th St,Onida,SD,57564,46119,44.703315,-100.063714,7,,58,ccd+soa
+460004501155,460004501155,,Groton Area High School - 01,high,9-12,public,regular,4600045,Groton Area School District 06-6,502 N 2nd St,Groton,SD,57445,46013,45.45032,-98.100933,,,171,ccd
+460004501156,460004501156,,Groton Area Elementary - 02,elementary,PK-5,public,regular,4600045,Groton Area School District 06-6,810 N 1st St,Groton,SD,57445,46013,45.4536,-98.102377,,,304,ccd
+460004501157,460004501157,,Groton Area Middle School - 04,middle,6-8,public,regular,4600045,Groton Area School District 06-6,502 N 2nd St,Groton,SD,57445,46013,45.45032,-98.100933,,,126,ccd
+460004601163,460004601163,4600975,Hitchcock-Tulare High School - 01,high,9-12,public,regular,4600046,Hitchcock Tulare School District 56-6,401 4th Ave,Tulare,SD,57476,46115,44.737956,-98.510109,6,,62,ccd+soa
+460004601164,460004601164,4600974,Hitchcock-Tulare Jr. High School - 02,middle,7-8,public,regular,4600046,Hitchcock Tulare School District 56-6,401 4th Ave,Tulare,SD,57476,46115,44.737956,-98.510109,3,,22,ccd+soa
+460004601165,460004601165,4600973,Spink Colony Elementary - 03,elementary,K-8,public,regular,4600046,Hitchcock Tulare School District 56-6,18206 Spink Ln,Frankfort,SD,57440,46115,44.74716,-98.292926,,,23,ccd+soa
+460004601166,460004601166,4600972,Glendale Colony Elementary - 04,elementary,K-8,public,regular,4600046,Hitchcock Tulare School District 56-6,17866 Glendale Dr,Frankfort,SD,57440,46115,44.799856,-98.286841,,,21,ccd+soa
+460004601167,460004601167,4600962,Hitchcock-Tulare Elementary - 05,elementary,PK-6,public,regular,4600046,Hitchcock Tulare School District 56-6,235 Palm St,Hitchcock,SD,57348,46005,44.631853,-98.410783,8,1,119,ccd+soa
+460005200388,460005200388,4600932,Tea Area Legacy Elementary - 01,elementary,K-5,public,regular,4600052,Tea Area School District 41-5,500 W Charish St,Tea,SD,57064,46083,43.450141,-96.841635,6,2,532,ccd+soa
+460005200853,460005200853,4600933,Tea Area Middle School - 02,middle,6-8,public,regular,4600052,Tea Area School District 41-5,515 W Brian St,Tea,SD,57064,46083,43.452997,-96.842624,6,1,556,ccd+soa
+460005201235,460005201235,4600934,Tea Area High School - 03,high,9-12,public,regular,4600052,Tea Area School District 41-5,500 W Brian St,Tea,SD,57064,46083,43.454566,-96.842752,8,5,670,ccd+soa
+460005201358,460005201358,,Tea Area Frontier Elementary - 05,elementary,K-5,public,regular,4600052,Tea Area School District 41-5,2700 S Lancaster Dr,Sioux Falls,SD,57106,46099,43.51955,-96.834971,,,262,ccd
+460005201400,460005201400,4602169,Tea Area Venture Elementary - 06,elementary,K-5,public,regular,4600052,Tea Area School District 41-5,101 E 7th St,Tea,SD,57064,46083,43.440378,-96.835497,7,,388,ccd+soa
+460005201426,460005201426,,Tea Area Preschool - 07,other,PK-PK,public,regular,4600052,Tea Area School District 41-5,131 N Poplar Ave,Tea,SD,57064,46083,43.447128,-96.839823,,,,ccd
+460005301239,460005301239,,Sisseton High School - 01,high,9-12,public,regular,4600053,Sisseton School District 54-2,516 8th Ave W,Sisseton,SD,57262,46109,45.66475,-97.062591,,,299,ccd
+460005301241,460005301241,,Westside Elementary - 03,elementary,PK-4,public,regular,4600053,Sisseton School District 54-2,320 W Walnut,Sisseton,SD,57262,46109,45.661527,-97.05629,,,375,ccd
+460005301243,460005301243,4600939,Veblen Elementary - 08,elementary,"PK, K-6",public,,4600053,Sisseton School District 54-2,113 North Flick St,Veblen,SD,57270,,45.870747,-97.290878,,,,soa
+460005301258,460005301258,,Sisseton Middle School - 02,middle,5-8,public,regular,4600053,Sisseton School District 54-2,516 8th Ave W,Sisseton,SD,57262,46109,45.66475,-97.062591,,,296,ccd
+460102600404,460102600404,,McCook Central Elementary - 02,elementary,PK-4,public,regular,4601026,McCook Central School District 43-7,200 E Essex,Salem,SD,57058,46087,43.728033,-97.385766,,,208,ccd
+460102601026,460102601026,,McCook Central High School - 01,high,9-12,public,regular,4601026,McCook Central School District 43-7,200 E Essex,Salem,SD,57058,46087,43.728033,-97.385766,,,121,ccd
+460102601034,460102601034,,McCook Central Middle School - 03,middle,5-8,public,regular,4601026,McCook Central School District 43-7,200 E Essex,Salem,SD,57058,46087,43.728033,-97.385766,,,115,ccd
+460102601281,460102601281,,Goldenview Colony School - 04,elementary,K-8,public,regular,4601026,McCook Central School District 43-7,25473 438th Ave,Salem,SD,57058,46087,43.689925,-97.443651,,,28,ccd
+460102701027,460102701027,4600034,Oldham-Ramona High School - 01,high,9-12,public,,4601027,Oldham - Ramona School District 39-5,220 2nd Street,Ramona,SD,57054,,44.120899,-97.219383,7,,,soa
+460102701030,460102701030,4600035,Oldham-Ramona Elementary - 02,elementary,"PK, K-6",public,,4601027,Oldham - Ramona School District 39-5,220 2nd Street,Ramona,SD,57054,,44.120899,-97.219383,7,,,soa
+460102701035,460102701035,4600036,Oldham-Ramona Jr. High - 03,middle,7-8,public,,4601027,Oldham - Ramona School District 39-5,220 2nd Street,Ramona,SD,57054,,44.120899,-97.219383,7,,,soa
+460102701112,460102701112,4600037,Spring Lake Colony Elementary - 04,combined,K-8,public,,4601027,Oldham - Ramona School District 39-5,21727 452nd Avenue,Arlington,SD,57212,,44.234936,-97.17012,,,,soa
+460102701339,460102701339,4602115,Spring Lake Colony High School - 05,high,9-12,public,,4601027,Oldham - Ramona School District 39-5,21727 452nd Avenue,Arlington,SD,57212,,44.234936,-97.17012,,,,soa
+460102801028,460102801028,4600038,Selby High School - 01,high,9-12,public,regular,4601028,Selby Area School District 62-5,108 E Dakota St,Selby,SD,57472,46129,45.50881,-100.031608,9,,52,ccd+soa
+460102801032,460102801032,4600039,Selby Elementary - 02,elementary,PK-5,public,regular,4601028,Selby Area School District 62-5,108 E Dakota St,Selby,SD,57472,46129,45.50881,-100.031608,6,,85,ccd+soa
+460102801036,460102801036,4600040,Selby Middle School - 03,middle,6-8,public,regular,4601028,Selby Area School District 62-5,108 E Dakota St,Selby,SD,57472,46129,45.50881,-100.031608,7,,46,ccd+soa
+460207000002,460207000002,4600045,C C Lee Elementary - 05,elementary,K-5,public,regular,4602070,Aberdeen School District 06-1,1900 N State St,Aberdeen,SD,57401,46013,45.485232,-98.477702,8,1,373,ccd+soa
+460207000003,460207000003,4600046,Central High School - 01,high,9-12,public,regular,4602070,Aberdeen School District 06-1,2200 S Roosevelt St,Aberdeen,SD,57401,46013,45.443278,-98.457209,4,1,1374,ccd+soa
+460207000005,460207000005,4600048,Holgate Middle School - 02,middle,6-8,public,regular,4602070,Aberdeen School District 06-1,2200 N Dakota St,Aberdeen,SD,57401,46013,45.487016,-98.472625,6,,490,ccd+soa
+460207000007,460207000007,4600050,Lincoln Elementary - 08,elementary,PK-5,public,regular,4602070,Aberdeen School District 06-1,414 S 10th St,Aberdeen,SD,57401,46013,45.460674,-98.503412,4,,237,ccd+soa
+460207000008,460207000008,4600051,May Overby Elementary - 09,elementary,K-5,public,regular,4602070,Aberdeen School District 06-1,612 14th Ave SE,Aberdeen,SD,57401,46013,45.450488,-98.478785,4,1,353,ccd+soa
+460207000009,460207000009,4600052,O M Tiffany Elementary - 11,elementary,K-5,public,regular,4602070,Aberdeen School District 06-1,819 8th Ave NE,Aberdeen,SD,57401,46013,45.474185,-98.475248,4,3,290,ccd+soa
+460207000010,460207000010,4600053,Simmons Elementary - 10,elementary,K-5,public,regular,4602070,Aberdeen School District 06-1,1500 S 3rd St,Aberdeen,SD,57401,46013,45.44883,-98.493026,4,,416,ccd+soa
+460207000011,460207000011,4600054,Simmons Middle School - 03,middle,6-8,public,regular,4602070,Aberdeen School District 06-1,1300 S 3rd St,Aberdeen,SD,57401,46013,45.45153,-98.493518,4,3,458,ccd+soa
+460207001130,460207001130,4600889,New Beginnings - 89,high,5-12,public,alternative,4602070,Aberdeen School District 06-1,1601 Milwaukee Ave NE,Aberdeen,SD,57401,46013,45.464165,-98.462162,,,8,ccd+soa
+460207001230,460207001230,4600940,Aberdeen Alternative - 12,middle,6-8,public,,4602070,Aberdeen School District 06-1,1300 South 3rd Street,Aberdeen,SD,57401,,45.451504,-98.493431,,,,soa
+460207001367,460207001367,4602128,Mike Miller Elementary - 07,elementary,K-5,public,regular,4602070,Aberdeen School District 06-1,3010 Milwaukee Ave NE,Aberdeen,SD,57401,46013,45.464733,-98.445847,5,1,266,ccd+soa
+460264000015,460264000015,4600058,Millbrook Colony Elementary - 04,elementary,K-8,public,regular,4602640,Hanson School District 30-1,41659 256th St,Mitchell,SD,57301,46061,43.668663,-97.872509,,,7,ccd+soa
+460264000017,460264000017,4600059,Hanson High School - 01,high,9-12,public,regular,4602640,Hanson School District 30-1,230 6th St,Alexandria,SD,57311,46061,43.656236,-97.785392,7,,127,ccd+soa
+460264000018,460264000018,4600060,Hanson Middle School - 02,middle,6-8,public,regular,4602640,Hanson School District 30-1,230 6th St,Alexandria,SD,57311,46061,43.656236,-97.785392,8,,75,ccd+soa
+460264000875,460264000875,4600061,Oaklane Colony Elementary - 05,elementary,K-8,public,regular,4602640,Hanson School District 30-1,26730 423rd Ave,Alexandria,SD,57311,46061,43.510203,-97.74414,,,30,ccd+soa
+460264000876,460264000876,4600062,Hanson Elementary - 06,elementary,PK-5,public,regular,4602640,Hanson School District 30-1,230 6th St,Alexandria,SD,57311,46061,43.656236,-97.785392,9,1,145,ccd+soa
+460264001272,460264001272,4601743,Hanson Colony Alternative High School - 07,high,9-12,public,regular,4602640,Hanson School District 30-1,41659 256th St,Mitchell,SD,57301,46061,43.668663,-97.872509,,,5,ccd+soa
+460372000021,460372000021,4600066,Arlington Elementary - 02,elementary,K-6,public,regular,4603720,Arlington School District 38-1,306 S Main St,Arlington,SD,57212,46077,44.362137,-97.137316,8,,161,ccd+soa
+460372000022,460372000022,4600067,Arlington High School - 01,high,9-12,public,regular,4603720,Arlington School District 38-1,306 S Main St,Arlington,SD,57212,46077,44.362137,-97.137316,8,,86,ccd+soa
+460372000877,460372000877,4600068,Arlington Jr. High - 03,middle,7-8,public,regular,4603720,Arlington School District 38-1,306 S Main St,Arlington,SD,57212,46077,44.362137,-97.137316,8,1,37,ccd+soa
+460372001381,460372001381,,Arlington Preschool - 04,other,PK-PK,public,regular,4603720,Arlington School District 38-1,306 S Main St,Arlington,SD,57212,46077,44.362137,-97.137316,,,17,ccd
+460378000023,460378000023,4600069,Armour Elementary - 02,elementary,PK-5,public,regular,4603780,Armour School District 21-1,905 Dobson Ave,Armour,SD,57313,46043,43.320222,-98.348374,4,,118,ccd+soa
+460378000024,460378000024,4600070,Armour High School - 01,high,9-12,public,regular,4603780,Armour School District 21-1,604 3rd St,Armour,SD,57313,46043,43.320199,-98.347591,6,,52,ccd+soa
+460378000878,460378000878,4600071,Armour Middle School - 03,middle,6-8,public,regular,4603780,Armour School District 21-1,905 Dobson Ave,Armour,SD,57313,46043,43.320222,-98.348374,4,1,54,ccd+soa
+460393200099,460393200099,4600072,Sanborn Central High School - 01,high,9-12,public,regular,4603932,Sanborn Central School District 55-5,40405 SD Hwy 34,Forestburg,SD,57314,46111,44.02104,-98.114994,10,1,35,ccd+soa
+460393200102,460393200102,4600073,Sanborn Central Middle School - 02,middle,6-8,public,regular,4603932,Sanborn Central School District 55-5,40405 SD Hwy 34,Forestburg,SD,57314,46111,44.02104,-98.114994,7,,30,ccd+soa
+460393200120,460393200120,4600076,Upland Colony Elementary - 05,elementary,K-8,public,regular,4603932,Sanborn Central School District 55-5,24221 412th Ave,Artesian,SD,57314,46111,43.877055,-97.977544,,,40,ccd+soa
+460393201162,460393201162,4600971,Sanborn Central Elementary - 06,elementary,PK-5,public,regular,4603932,Sanborn Central School District 55-5,40405 SD Hwy 34,Forestburg,SD,57314,46111,44.02104,-98.114994,6,,110,ccd+soa
+460427000028,460427000028,4600077,Avon Elementary - 02,elementary,K-4,public,regular,4604270,Avon School District 04-1,210 Pine St,Avon,SD,57315,46009,43.005691,-98.056777,9,,63,ccd+soa
+460427000029,460427000029,4600078,Avon High School - 01,high,9-12,public,regular,4604270,Avon School District 04-1,210 Pine St,Avon,SD,57315,46009,43.005691,-98.056777,7,3,76,ccd+soa
+460427000829,460427000829,4600079,Avon Middle School - 05,middle,5-8,public,regular,4604270,Avon School District 04-1,210 Pine St,Avon,SD,57315,46009,43.005691,-98.056777,8,,73,ccd+soa
+460427001325,460427001325,,Avon Preschool - 06,other,PK-PK,public,regular,4604270,Avon School District 04-1,210 Pine St,Avon,SD,57315,46009,43.005691,-98.056777,,,19,ccd
+460468000035,460468000035,4600080,Baltic Elementary - 02,elementary,PK-5,public,regular,4604680,Baltic School District 49-1,1 Bulldog Ave,Baltic,SD,57003,46099,43.759147,-96.734134,6,,304,ccd+soa
+460468000036,460468000036,4600081,Baltic High School - 01,high,9-12,public,regular,4604680,Baltic School District 49-1,1 Bulldog Ave,Baltic,SD,57003,46099,43.759147,-96.734134,6,,161,ccd+soa
+460468000986,460468000986,4600082,Baltic Middle School - 03,middle,6-8,public,regular,4604680,Baltic School District 49-1,1 Bulldog Ave,Baltic,SD,57003,46099,43.759147,-96.734134,7,,115,ccd+soa
+460561000038,460561000038,4600083,Belle Fourche High School - 01,high,9-12,public,regular,4605610,Belle Fourche School District 09-1,1301 12th Ave,Belle Fourche,SD,57717,46019,44.663958,-103.842223,5,2,372,ccd+soa
+460561000269,460561000269,4600085,South Park Elementary - 03,elementary,1-4,public,regular,4605610,Belle Fourche School District 09-1,1816 Valley Dr,Belle Fourche,SD,57717,46019,44.657959,-103.853419,4,3,396,ccd+soa
+460561000289,460561000289,4600086,North Park Elementary - 08,elementary,K-K,public,regular,4605610,Belle Fourche School District 09-1,29 N 6th Ave,Belle Fourche,SD,57717,46019,44.680588,-103.851233,,,88,ccd+soa
+460561001117,460561001117,4600087,Belle Fourche Middle School - 07,middle,5-8,public,regular,4605610,Belle Fourche School District 09-1,1302 Ziebach St,Belle Fourche,SD,57717,46019,44.64751,-103.841261,4,4,405,ccd+soa
+460561001277,460561001277,4601731,Belle Fourche Education Connection - 09,high,9-12,public,alternative,4605610,Belle Fourche School District 09-1,1301 12th Ave,Belle Fourche,SD,57717,46019,44.663958,-103.842223,,,35,ccd+soa
+460624000042,460624000042,,Bennett County High School - 01,high,9-12,public,regular,4606240,Bennett County School District 03-1,202 E School St,Martin,SD,57551,46007,43.174497,-101.730281,,,128,ccd
+460624000045,460624000045,,Bennett County Elementary School - 03,elementary,PK-5,public,regular,4606240,Bennett County School District 03-1,201 5th St,Martin,SD,57551,46007,43.173711,-101.739828,,,229,ccd
+460624001015,460624001015,,Bennett County Middle School - 06,middle,6-8,public,regular,4606240,Bennett County School District 03-1,402 1st Ave,Martin,SD,57551,46007,43.174785,-101.73085,,,114,ccd
+460636000047,460636000047,4600094,Beresford Elementary - 02,elementary,K-5,public,regular,4606360,Beresford School District 61-2,209 S 4th St,Beresford,SD,57004,46127,43.078673,-96.776578,6,3,293,ccd+soa
+460636000048,460636000048,4600095,Beresford High School - 01,high,9-12,public,regular,4606360,Beresford School District 61-2,301 W Maple St,Beresford,SD,57004,46127,43.075517,-96.777463,3,3,219,ccd+soa
+460636000051,460636000051,4600096,Beresford Middle School - 03,middle,6-8,public,regular,4606360,Beresford School District 61-2,205 W Maple St,Beresford,SD,57004,46127,43.075834,-96.776407,5,1,160,ccd+soa
+460696000053,460696000053,4600097,Big Stone City Elementary - 01,elementary,PK-5,public,regular,4606960,Big Stone City School District 25-1,655 Walnut St,Big Stone City,SD,57216,46051,45.294778,-96.465618,6,,57,ccd+soa
+460696000352,460696000352,4600098,Big Stone City Middle School - 03,middle,6-8,public,regular,4606960,Big Stone City School District 25-1,655 Walnut St,Big Stone City,SD,57216,46051,45.294778,-96.465618,8,,16,ccd+soa
+460696001182,460696001182,,Contract - 02,combined,K-12,public,regular,4606960,Big Stone City School District 25-1,200 Trojan Dr,Ortonville,MN,56278,27011,45.308693,-96.441969,,,,ccd
+460705000054,460705000054,4600099,Bison Elementary - 02,elementary,K-6,public,regular,4607050,Bison School District 52-1,200 E Carr St,Bison,SD,57620,46105,45.52403,-102.464051,6,,71,ccd+soa
+460705000055,460705000055,4600100,Bison High School - 01,high,9-12,public,regular,4607050,Bison School District 52-1,200 E Carr St,Bison,SD,57620,46105,45.52403,-102.464051,3,1,46,ccd+soa
+460705000879,460705000879,4600102,Bison Jr. High - 04,middle,7-8,public,regular,4607050,Bison School District 52-1,200 E Carr St,Bison,SD,57620,46105,45.52403,-102.464051,3,,20,ccd+soa
+460740000060,460740000060,4600103,Hutterische Colony Elementary - 18,elementary,K-8,public,regular,4607400,Bon Homme School District 04-2,31232 The Colony Rd,Tabor,SD,57063,46009,42.863233,-97.706499,,,33,ccd+soa
+460740000061,460740000061,4600104,Springfield Elementary - 03,elementary,K-5,public,regular,4607400,Bon Homme School District 04-2,1008 Walnut St,Springfield,SD,57062,46009,42.857135,-97.891725,7,2,48,ccd+soa
+460740000063,460740000063,4600105,Tabor Elementary - 05,elementary,K-5,public,,4607400,Bon Homme School District 04-2,227 North Lidice Street,Tabor,SD,57063,,42.950726,-97.658623,8,,,soa
+460740000064,460740000064,4600106,Tyndall Elementary - 04,elementary,K-5,public,regular,4607400,Bon Homme School District 04-2,1404 Fir St,Tyndall,SD,57066,46009,42.989737,-97.869392,5,1,184,ccd+soa
+460740000065,460740000065,4600107,Bon Homme High School - 01,high,9-12,public,regular,4607400,Bon Homme School District 04-2,1404 Fir St,Tyndall,SD,57066,46009,42.989737,-97.869392,5,1,146,ccd+soa
+460740000987,460740000987,4600108,Bon Homme Middle School - 02,middle,6-8,public,regular,4607400,Bon Homme School District 04-2,1404 Fir St,Tyndall,SD,57066,46009,42.989737,-97.869392,7,,105,ccd+soa
+460740001188,460740001188,4601716,Bh Colony Alternative High School - 19,high,9-12,public,,4607400,Bon Homme School District 04-2,31232 The Colony Road,Tabor,SD,57063,,42.883381,-97.674332,,,,soa
+460740001328,460740001328,,Bon Homme PK - 08,other,PK-PK,public,regular,4607400,Bon Homme School District 04-2,1404 Fir St,Tyndall,SD,57066,46009,42.989737,-97.869392,,,32,ccd
+460740001393,460740001393,,Dawson Colony School - 20,elementary,K-8,public,regular,4607400,Bon Homme School District 04-2,41544 Hwy 46,Scotland,SD,57059,46009,43.081488,-97.883002,,,32,ccd
+460767000880,460767000880,4600111,South Central High School - 01,high,9-12,public,,4607670,South Central 26-5 School District,401 Birdsell Street,Bonesteel,SD,57317,,43.079025,-98.945724,,,,soa
+460767000881,460767000881,4600112,South Central Middle School - 02,middle,6-8,public,,4607670,South Central 26-5 School District,401 Birdsell Street,Bonesteel,SD,57317,,43.079025,-98.945724,,,,soa
+460767000882,460767000882,4600113,South Central Elementary - 03,elementary,PK-5,public,regular,4607670,South Central 26-5,401 Birdsell St,Bonesteel,SD,57317,46053,43.077043,-98.95128,7,,58,ccd+soa
+460767001394,460767001394,4602171,Whole Grade Sharing with Burke - 04,high,6-12,public,regular,4607670,South Central 26-5,900 Washington St,Burke,SD,57523,46053,43.18132,-99.290281,,,,ccd+soa
+460780000068,460780000068,4600114,Bowdle Elementary - 02,elementary,K-5,public,regular,4607800,Bowdle School District 22-1,3083 2nd Ave,Bowdle,SD,57428,46045,45.450304,-99.651101,4,,38,ccd+soa
+460780000069,460780000069,4600115,Bowdle High School - 01,high,9-12,public,regular,4607800,Bowdle School District 22-1,3083 2nd Ave,Bowdle,SD,57428,46045,45.450304,-99.651101,,,38,ccd+soa
+460780000883,460780000883,4600116,Bowdle Jr. High - 03,middle,6-8,public,regular,4607800,Bowdle School District 22-1,3083 2nd Ave,Bowdle,SD,57428,46045,45.450304,-99.651101,4,,21,ccd+soa
+460780001427,460780001427,,Bowdle Preschool - 04,other,PK-PK,public,regular,4607800,Bowdle School District 22-1,3083 2nd Ave,Bowdle,SD,57428,46045,45.450304,-99.651101,,,12,ccd
+460795000071,460795000071,4600117,Brandon Valley High School - 01,high,9-12,public,regular,4607950,Brandon Valley School District 49-2,301 S Splitrock Blvd,Brandon,SD,57005,46099,43.592264,-96.573554,7,,1356,ccd+soa
+460795000072,460795000072,4600118,Brandon Valley Middle School - 02,middle,7-8,public,regular,4607950,Brandon Valley School District 49-2,700 Holly Blvd,Brandon,SD,57005,46099,43.59602,-96.579988,7,4,719,ccd+soa
+460795000073,460795000073,4600119,Valley Springs Elementary - 04,elementary,K-4,public,regular,4607950,Brandon Valley School District 49-2,301 Valley Dr,Valley Springs,SD,57068,46099,43.582654,-96.472883,8,,67,ccd+soa
+460795000414,460795000414,4600120,Brandon Elementary - 03,elementary,PK-4,public,regular,4607950,Brandon Valley School District 49-2,501 Holly Blvd,Brandon,SD,57005,46099,43.593563,-96.584562,8,4,681,ccd+soa
+460795001237,460795001237,4600941,Robert Bennis Elementary - 05,elementary,K-4,public,regular,4607950,Brandon Valley School District 49-2,2001 S Sioux Blvd,Brandon,SD,57005,46099,43.571089,-96.590047,8,1,562,ccd+soa
+460795001302,460795001302,,Fred Assam Elementary - 06,elementary,K-4,public,regular,4607950,Brandon Valley School District 49-2,7700 E Willowwood St,Sioux Falls,SD,57110,46099,43.548213,-96.629472,,,499,ccd
+460795001355,460795001355,4602125,Brandon Valley Intermediate - 07,middle,5-6,public,regular,4607950,Brandon Valley School District 49-2,201 W Park St,Brandon,SD,57005,46099,43.571033,-96.592745,7,,785,ccd+soa
+460795001414,460795001414,4602206,Brandon Valley Distance Learning Academy High School - 92,high,9-12,public,,4607950,Brandon Valley School District 49-2,201 West Park Street,Brandon,SD,57005,,43.570824,-96.592789,,,,soa
+460795001416,460795001416,,Inspiration Elementary - 08,elementary,K-4,public,regular,4607950,Brandon Valley School District 49-2,3401 S Sparta Ave,Sioux Falls,SD,57110,46099,43.514292,-96.637402,,,320,ccd
+460795001418,460795001418,4602207,Brandon Valley Distance Learning Academy Elementary - 94,elementary,K-4,public,,4607950,Brandon Valley School District 49-2,201 West Park Street,Brandon,SD,57005,,43.570824,-96.592789,,,,soa
+460795001422,460795001422,4602208,Brandon Valley Distance Learning Academy Intermediate - 90,elementary,5-6,public,,4607950,Brandon Valley School District 49-2,201 West Park Street,Brandon,SD,57005,,43.570824,-96.592789,,,,soa
+460795001424,460795001424,4602197,Brandon Valley Distance Learning Academy Middle School - 93,middle,7-8,public,,4607950,Brandon Valley School District 49-2,201 West Park Street,Brandon,SD,57005,,43.570824,-96.592789,,,,soa
+460852000082,460852000082,4600130,Brookings High School - 01,high,9-12,public,regular,4608520,Brookings School District 05-1,530 Elm Ave,Brookings,SD,57006,46011,44.299644,-96.783372,3,6,1028,ccd+soa
+460852000083,460852000083,4600131,George S. Mickelson Middle School - 02,middle,6-8,public,regular,4608520,Brookings School District 05-1,1801 12th St S,Brookings,SD,57006,46011,44.293289,-96.775567,4,2,773,ccd+soa
+460852000084,460852000084,4600132,Central Elementary - 03,elementary,"PK, K-5",public,,4608520,Brookings School District 05-1,521 4th St,Brookings,SD,57006,,44.3092,-96.796402,,1,,soa
+460852000085,460852000085,4600133,Hillcrest Elementary - 04,elementary,K-3,public,regular,4608520,Brookings School District 05-1,304 15th Ave,Brookings,SD,57006,46011,44.308486,-96.778788,,,316,ccd+soa
+460852000086,460852000086,4600134,Medary Elementary - 05,elementary,K-3,public,regular,4608520,Brookings School District 05-1,718 5th St S,Brookings,SD,57006,46011,44.300147,-96.792418,4,1,336,ccd+soa
+460852001298,460852001298,4601833,Camelot Intermediate - 06,elementary,4-5,public,regular,4608520,Brookings School District 05-1,1401 15th St S,Brookings,SD,57006,46011,44.28945,-96.782746,5,1,503,ccd+soa
+460852001356,460852001356,4602117,Dakota Prairie Elementary - 07,elementary,K-3,public,regular,4608520,Brookings School District 05-1,111 26th St S,Brookings,SD,57006,46011,44.276708,-96.802851,,,490,ccd+soa
+460930000087,460930000087,,Buffalo Elementary - 02,elementary,K-5,public,regular,4609300,Harding County School District 31-1,12474 Tipperary St,Buffalo,SD,57720,46063,45.589932,-103.55105,,,101,ccd
+460930000088,460930000088,,Harding County High School - 01,high,9-12,public,regular,4609300,Harding County School District 31-1,12474 Tipperary St,Buffalo,SD,57720,46063,45.589932,-103.55105,,,62,ccd
+460930000701,460930000701,4600140,Camp Crook Elementary - 08,combined,K-8,public,,4609300,Harding County School District 31-1,Main Street,Camp Crook,SD,57724,,45.551933,-103.974693,,,,soa
+460930000887,460930000887,,Harding County Middle School - 03,middle,6-8,public,regular,4609300,Harding County School District 31-1,12474 Tipperary St,Buffalo,SD,57720,46063,45.589932,-103.55105,,,58,ccd
+460951200100,460951200100,4600143,Burke Elementary - 02,elementary,PK-5,public,regular,4609512,Burke School District 26-2,933 Lincoln St,Burke,SD,57523,46053,43.180807,-99.289723,5,,97,ccd+soa
+460951200101,460951200101,4600144,Burke High School - 01,high,9-12,public,regular,4609512,Burke School District 26-2,900 Washington St,Burke,SD,57523,46053,43.180911,-99.290415,9,,95,ccd+soa
+460951201043,460951201043,4600145,Burke Middle School - 04,middle,6-8,public,regular,4609512,Burke School District 26-2,900 Washington St,Burke,SD,57523,46053,43.180911,-99.290415,5,,59,ccd+soa
+461032000104,461032000104,4600146,Canistota Elementary - 02,elementary,PK-5,public,regular,4610320,Canistota School District 43-1,431 4th Ave,Canistota,SD,57012,46087,43.597424,-97.295112,8,,158,ccd+soa
+461032000105,461032000105,4600147,Canistota High School - 01,high,9-12,public,regular,4610320,Canistota School District 43-1,431 4th Ave,Canistota,SD,57012,46087,43.597424,-97.295112,7,,87,ccd+soa
+461032001016,461032001016,4600148,Canistota Middle School - 03,middle,6-8,public,regular,4610320,Canistota School District 43-1,431 4th Ave,Canistota,SD,57012,46087,43.597424,-97.295112,5,,67,ccd+soa
+461056000108,461056000108,4600149,Lawrence Elementary - 02,elementary,K-5,public,regular,4610560,Canton School District 41-1,724 N Sanborn,Canton,SD,57013,46083,43.307335,-96.581674,8,1,404,ccd+soa
+461056000109,461056000109,4600150,Canton High School - 01,high,9-12,public,regular,4610560,Canton School District 41-1,800 N Main St,Canton,SD,57013,46083,43.30735,-96.591366,5,,278,ccd+soa
+461056000831,461056000831,4600152,Canton Middle School - 04,middle,6-8,public,regular,4610560,Canton School District 41-1,800 N Main St,Canton,SD,57013,46083,43.30735,-96.591366,6,,198,ccd+soa
+461107000111,461107000111,4600153,Carthage Elementary - 02,combined,n/a,public,,4611070,Carthage School District 48-2,141 Town Rd West,Carthage,SD,57323,,44.168613,-97.717163,,,,soa
+461128000113,461128000113,,Castlewood Elementary - 02,elementary,PK-5,public,regular,4611280,Castlewood School District 28-1,310 E Harry St,Castlewood,SD,57223,46057,44.725484,-97.028401,,,144,ccd
+461128000114,461128000114,,Castlewood High School - 01,high,9-12,public,regular,4611280,Castlewood School District 28-1,310 E Harry St,Castlewood,SD,57223,46057,44.725484,-97.028401,,,106,ccd
+461128000954,461128000954,,Castlewood Middle School - 03,middle,6-8,public,regular,4611280,Castlewood School District 28-1,310 E Harry St,Castlewood,SD,57223,46057,44.725484,-97.028401,,,73,ccd
+461128001126,461128001126,,Claremont Colony Elementary - 04,elementary,K-8,public,regular,4611280,Castlewood School District 28-1,46271 184th St,Castlewood,SD,57223,46057,44.711736,-96.951433,,,15,ccd
+461176000115,461176000115,,Centerville Elementary - 02,elementary,PK-5,public,regular,4611760,Centerville School District 60-1,610 Lincoln St,Centerville,SD,57014,46125,43.118713,-96.958277,,,119,ccd
+461176000116,461176000116,,Centerville High School - 01,high,9-12,public,regular,4611760,Centerville School District 60-1,610 Lincoln St,Centerville,SD,57014,46125,43.118713,-96.958277,,,92,ccd
+461176001023,461176001023,,Centerville Middle School - 03,middle,6-8,public,regular,4611760,Centerville School District 60-1,610 Lincoln St,Centerville,SD,57014,46125,43.118713,-96.958277,,,69,ccd
+461200000118,461200000118,4600160,Chamberlain Elementary - 03,elementary,K-5,public,regular,4612000,Chamberlain School District 07-1,1000 Sorensen Dr,Chamberlain,SD,57325,46015,43.806303,-99.329427,4,,382,ccd+soa
+461200000119,461200000119,4600161,Chamberlain High School - 01,high,9-12,public,regular,4612000,Chamberlain School District 07-1,1000 Sorensen Dr,Chamberlain,SD,57325,46015,43.789587,-99.326469,5,1,272,ccd+soa
+461200000889,461200000889,4600164,Chamberlain Jr. High - 02,middle,6-8,public,regular,4612000,Chamberlain School District 07-1,1000 Sorensen Dr,Chamberlain,SD,57325,46015,43.789587,-99.326469,3,,194,ccd+soa
+461230000130,461230000130,,Chester High School - 01,high,9-12,public,regular,4612300,Chester Area School District 39-1,102 2nd Ave,Chester,SD,57016,46079,43.900151,-96.930127,,,103,ccd
+461230000131,461230000131,,Chester Elementary -02,elementary,PK-5,public,regular,4612300,Chester Area School District 39-1,102 2nd Ave,Chester,SD,57016,46079,43.900151,-96.930127,,,148,ccd
+461230000832,461230000832,,Chester Middle School - 03,middle,6-8,public,regular,4612300,Chester Area School District 39-1,102 2nd Ave,Chester,SD,57016,46079,43.900151,-96.930127,,,69,ccd
+461230001092,461230001092,,Rustic Acres Elementary - 04,elementary,K-8,public,regular,4612300,Chester Area School District 39-1,24243 456th Ave,Madison,SD,57042,46079,43.871088,-97.098698,,,39,ccd
+461230001269,461230001269,,Chester Area Cyber School - 92,high,9-12,public,regular,4612300,Chester Area School District 39-1,500 5th St,Chester,SD,57016,46079,43.900151,-96.930127,,,101,ccd
+461230001295,461230001295,,High Plains - 06,high,9-12,public,alternative,4612300,Chester Area School District 39-1,500 5th St,Chester,SD,57016,46079,43.900151,-96.930127,,,61,ccd
+461230001377,461230001377,4602134,Graceville Colony - 07,elementary,K-8,public,regular,4612300,Chester Area School District 39-1,23843 - 446A Ave,Winfred,SD,57076,46079,43.927355,-97.285919,,,21,ccd+soa
+461294000132,461294000132,,Clark Elementary - 02,elementary,PK-5,public,regular,4612940,Clark School District 12-2,200 2nd Ave NW,Clark,SD,57225,46025,44.879493,-97.737978,,,213,ccd
+461294000133,461294000133,,Clark High School - 01,high,9-12,public,regular,4612940,Clark School District 12-2,220 N Clinton St,Clark,SD,57225,46025,44.879934,-97.742646,,,102,ccd
+461294000890,461294000890,,Clark Middle School - 03,middle,6-8,public,regular,4612940,Clark School District 12-2,220 N Clinton St,Clark,SD,57225,46025,44.879934,-97.742646,,,87,ccd
+461294001081,461294001081,,Fordham Colony Elementary - 04,elementary,K-8,public,regular,4612940,Clark School District 12-2,533 Fordham Dr,Carpenter,SD,57322,46025,44.767915,-97.90849,,,42,ccd
+461294001082,461294001082,4600173,Hillcrest Colony Elementary - 05,elementary,K-8,public,regular,4612940,Clark School District 12-2,1004 Hillcrest Dr,Garden City,SD,57236,46025,44.945346,-97.670217,,,32,ccd+soa
+461294001319,461294001319,,Silver Lake Colony - 07,elementary,K-8,public,regular,4612940,Clark School District 12-2,17354 430th Ave,Clark,SD,57225,46025,44.867152,-97.608405,,,20,ccd
+461410000091,461410000091,4600174,Colman-Egan High School - 01,high,9-12,public,regular,4614100,Colman-Egan School District 50-5,200 S Loban Ave,Colman,SD,57017,46101,43.980977,-96.810075,7,,90,ccd+soa
+461410000092,461410000092,4600175,Colman-Egan Jr. High - 02,middle,7-8,public,regular,4614100,Colman-Egan School District 50-5,200 S Loban Ave,Colman,SD,57017,46101,43.980977,-96.810075,5,,43,ccd+soa
+461410000093,461410000093,4600176,Colman Elementary - 03,elementary,PK-6,public,regular,4614100,Colman-Egan School District 50-5,200 S Loban Ave,Colman,SD,57017,46101,43.980977,-96.810075,,1,168,ccd+soa
+461413000140,461413000140,,Colome Elementary - 02,elementary,PK-5,public,regular,4614130,Colome Consolidated 59-3,105 Carr St,Colome,SD,57528,46123,43.261893,-99.719295,,,78,ccd
+461413000141,461413000141,,Colome High School - 01,high,9-12,public,regular,4614130,Colome Consolidated 59-3,105 Carr St,Colome,SD,57528,46123,43.261893,-99.719295,,,42,ccd
+461413000787,461413000787,4601839,Wood Elementary - 05,combined,K-8,public,,4614130,Colome Consolidated 59-3 School District,114 Dakota Street,Wood,SD,57585,,43.497463,-100.476074,,,,soa
+461413000893,461413000893,,Colome Middle School - 03,middle,6-8,public,regular,4614130,Colome Consolidated 59-3,105 Carr St,Colome,SD,57528,46123,43.261893,-99.719295,,,36,ccd
+461605000143,461605000143,4600181,Conde Elementary - 02,elementary,"PK, K-6",public,,4616050,Conde School District 56-1,130 3rd St SW,Conde,SD,57434,,45.243999,-98.099098,,,,soa
+461605000144,461605000144,4600182,Conde High School - 01,high,9-12,public,,4616050,Conde School District 56-1,130 3rd St SW,Conde,SD,57434,,45.243999,-98.099098,,,,soa
+461605001044,461605001044,4600183,Conde Junior High - 03,middle,7-8,public,,4616050,Conde School District 56-1,130 3rd St SW,Conde,SD,57434,,45.243999,-98.099098,,,,soa
+461695000154,461695000154,,Custer Elementary - 02,elementary,K-6,public,regular,4616950,Custer School District 16-1,1415 Wildcat Ln,Custer,SD,57730,46033,43.764918,-103.583077,,,293,ccd
+461695000155,461695000155,,Custer High School - 01,high,9-12,public,regular,4616950,Custer School District 16-1,1645 Wildcat Ln,Custer,SD,57730,46033,43.765367,-103.581286,,,262,ccd
+461695000159,461695000159,4600196,Hermosa Elementary - 04,elementary,K-6,public,regular,4616950,Custer School District 16-1,11 4th St,Hermosa,SD,57744,46033,43.839257,-103.19578,4,3,175,ccd+soa
+461695000307,461695000307,,A.C.E. High Academy - 06,high,9-12,public,alternative,4616950,Custer School District 16-1,527 Montgomery St,Custer,SD,57730,46033,43.77022,-103.601672,,,19,ccd
+461695000320,461695000320,,Hermosa Middle School - 07,middle,7-8,public,regular,4616950,Custer School District 16-1,11 4th St,Hermosa,SD,57744,46033,43.839257,-103.19578,,,54,ccd
+461695000992,461695000992,,Custer Jr. High - 05,middle,7-8,public,regular,4616950,Custer School District 16-1,1645 Wildcat Ln,Custer,SD,57730,46033,43.765367,-103.581286,,,103,ccd
+461785000162,461785000162,4600202,Laura Ingalls Wilder Elementary - 02,elementary,PK-5,public,regular,4617850,De Smet School District 38-2,407 Ingalls Ave SW,De Smet,SD,57231,46077,44.383698,-97.557021,6,1,178,ccd+soa
+461785000163,461785000163,4600203,De Smet High School - 01,high,9-12,public,regular,4617850,De Smet School District 38-2,405 3rd St SW,De Smet,SD,57231,46077,44.385118,-97.5556,7,1,90,ccd+soa
+461785000993,461785000993,4600204,De Smet Middle School - 03,middle,6-8,public,regular,4617850,De Smet School District 38-2,405 3rd St SW,De Smet,SD,57231,46077,44.385118,-97.5556,4,,86,ccd+soa
+461812000164,461812000164,4600205,Dell Rapids Elementary - 02,elementary,K-4,public,regular,4618120,Dell Rapids School District 49-3,309 W 15th St,Dell Rapids,SD,57022,46099,43.832491,-96.720559,7,,379,ccd+soa
+461812000165,461812000165,4600206,Dell Rapids High School - 01,high,9-12,public,regular,4618120,Dell Rapids School District 49-3,1216 N Garfield Ave,Dell Rapids,SD,57022,46099,43.832184,-96.704685,8,1,314,ccd+soa
+461812000837,461812000837,4600207,Dell Rapids Middle School - 03,middle,5-8,public,regular,4618120,Dell Rapids School District 49-3,1216 N Garfield Ave,Dell Rapids,SD,57022,46099,43.832184,-96.704685,7,,280,ccd+soa
+461917000170,461917000170,4600208,Doland Elementary - 03,elementary,PK-6,public,regular,4619170,Doland School District 56-2,405 N Humphrey Dr,Doland,SD,57436,46115,44.897328,-98.102575,9,,67,ccd+soa
+461917000171,461917000171,4600209,Doland High School - 01,high,9-12,public,regular,4619170,Doland School District 56-2,405 N Humphrey Dr,Doland,SD,57436,46115,44.897328,-98.102575,,,28,ccd+soa
+461917000895,461917000895,4600210,Doland Jr. High - 02,middle,7-8,public,regular,4619170,Doland School District 56-2,405 N Humphrey Dr,Doland,SD,57436,46115,44.897328,-98.102575,5,,15,ccd+soa
+461917001100,461917001100,4600211,Hillside Colony Elementary - 04,elementary,K-8,public,regular,4619170,Doland School District 56-2,18248 Hillside Ln,Doland,SD,57436,46115,44.737364,-98.049005,,,10,ccd+soa
+461917001101,461917001101,4600212,Clark Colony Elementary - 05,elementary,K-8,public,regular,4619170,Doland School District 56-2,41181 179th St,Raymond,SD,57258,46115,44.789507,-97.980135,,1,19,ccd+soa
+461917001299,461917001299,4601840,Camrose Colony Elementary - 06,elementary,K-8,public,regular,4619170,Doland School District 56-2,16950 400 Ave,Frankfort,SD,57440,46115,44.932501,-98.21605,,,14,ccd+soa
+461917001359,461917001359,4602135,Hillside Colony High School - 07,high,9-12,public,regular,4619170,Doland School District 56-2,18248 Hillside Ln,Doland,SD,57436,46115,44.737364,-98.049005,,,,ccd+soa
+461941000174,461941000174,4600213,Douglas High School - 03,high,9-12,public,regular,4619410,Douglas School District 51-1,420 Patriot Dr,Box Elder,SD,57719,46103,44.135254,-103.062567,3,3,752,ccd+soa
+461941000176,461941000176,4600214,Douglas Middle School - 01,middle,6-8,public,regular,4619410,Douglas School District 51-1,691 Tower Rd,Box Elder,SD,57719,46103,44.139176,-103.062108,5,5,623,ccd+soa
+461941000436,461941000436,4600215,Vandenberg Elementary - 02,elementary,4-5,public,regular,4619410,Douglas School District 51-1,561 Briggs St,Box Elder,SD,57719,46103,44.13528,-103.067086,5,2,442,ccd+soa
+461941000439,461941000439,4600216,Francis Case Elementary - 04,elementary,2-3,public,,4619410,Douglas School District 51-1,441 Don Williams Drive,Box Elder,SD,57719,,44.135792,-103.063034,,2,,soa
+461941000453,461941000453,4600217,Badger Clark/Carrousel - 05,elementary,K-1,public,,4619410,Douglas School District 51-1,401 Don Williams Drive,Box Elder,SD,57719,,44.137531,-103.065086,,2,,soa
+461941001125,461941001125,,Douglas Preschool - 08,other,PK-PK,public,regular,4619410,Douglas School District 51-1,421 Don Williams Dr,Box Elder,SD,57719,46103,44.137172,-103.063321,,,,ccd
+461941001384,461941001384,4602136,Patriot Elementary -06,elementary,K-3,public,regular,4619410,Douglas School District 51-1,421 Don WIlliams Dr,Box Elder,SD,57719,46103,44.137172,-103.063321,4,,936,ccd+soa
+461945000799,461945000799,,Dupree Elementary - 02,elementary,PK-6,public,regular,4619450,Dupree School District 64-2,127 B St,Dupree,SD,57623,46137,45.047032,-101.599471,,,207,ccd
+461945000800,461945000800,,Dupree High School - 01,high,9-12,public,regular,4619450,Dupree School District 64-2,127 B St,Dupree,SD,57623,46137,45.047032,-101.599471,,,111,ccd
+461945000896,461945000896,,Dupree Jr. High - 04,middle,7-8,public,regular,4619450,Dupree School District 64-2,127 B St,Dupree,SD,57623,46137,45.047032,-101.599471,,,58,ccd
+461958000358,461958000358,4600221,Jones County Elementary - 02,elementary,K-4,public,regular,4619580,Jones County School District 37-3,305 Jefferson Ave,Murdo,SD,57559,46075,43.888057,-100.709686,6,,78,ccd+soa
+461958000803,461958000803,4600222,Jones County High School - 01,high,9-12,public,regular,4619580,Jones County School District 37-3,404 Jackson Ave,Murdo,SD,57559,46075,43.887792,-100.707126,6,1,54,ccd+soa
+461958000955,461958000955,4600223,Jones County Middle School - 04,middle,5-8,public,regular,4619580,Jones County School District 37-3,404 Jackson Ave,Murdo,SD,57559,46075,43.887792,-100.707126,7,,51,ccd+soa
+462010000605,462010000605,4600224,Eagle Butte Upper Elementary - 03,elementary,3-6,public,regular,4620100,Eagle Butte School District 20-1,24 W Prairie Rd,Eagle Butte,SD,57625,46137,44.992798,-101.236548,2,,295,ccd+soa
+462010000897,462010000897,4600225,Eagle Butte Primary - 02,elementary,K-2,public,regular,4620100,Eagle Butte School District 20-1,2006 Main St,Eagle Butte,SD,57625,46041,45.000759,-101.236727,,,71,ccd+soa
+462010000898,462010000898,4600226,Eagle Butte Jr. High - 06,middle,7-8,public,regular,4620100,Eagle Butte School District 20-1,672 Main St,Eagle Butte,SD,57625,46041,45.000759,-101.236727,5,1,4,ccd+soa
+462010000956,462010000956,4600227,Eagle Butte High School - 01,high,9-12,public,regular,4620100,Eagle Butte School District 20-1,W Frontier Ave,Eagle Butte,SD,57625,46041,45.000759,-101.236727,1,,10,ccd+soa
+462010001233,462010001233,4600942,E. A. G. L. E. Center High School - 07,high,9-12,public,alternative,4620100,Eagle Butte School District 20-1,E St,Eagle Butte,SD,57625,46041,45.000759,-101.236727,,,3,ccd+soa
+462010001360,462010001360,4602118,E.A.G.L.E. Center - 09,middle,5-8,public,alternative,4620100,Eagle Butte School District 20-1,E St,Eagle Butte,SD,57625,46041,45.000759,-101.236727,,,,ccd+soa
+462085000181,462085000181,4600228,Edgemont Elementary - 03,elementary,PK-8,public,regular,4620850,Edgemont School District 23-1,715 Mogul Way,Edgemont,SD,57735,46047,43.300901,-103.834085,4,,98,ccd+soa
+462085000182,462085000182,4600229,Edgemont High School - 01,high,9-12,public,regular,4620850,Edgemont School District 23-1,715 Mogul Way,Edgemont,SD,57735,46047,43.300901,-103.834085,,,33,ccd+soa
+462130000899,462130000899,,Elk Mountain Elementary - 01,elementary,PK-8,public,regular,4621300,Elk Mountain School District 16-2,10222 Valley Rd,Dewey,SD,57735,46033,43.693311,-104.011795,,,17,ccd
+462130001371,462130001371,,Elk Mountain High School - 04,high,9-12,public,regular,4621300,Elk Mountain School District 16-2,10222 Valley Rd,Dewey,SD,57735,46033,43.693311,-104.011795,,,1,ccd
+462134000185,462134000185,4600232,Elk Point-Jefferson Elementary - 02,elementary,K-5,public,regular,4621340,Elk Point-Jefferson School District 61-7,500 S Franklin St,Elk Point,SD,57025,46127,42.681988,-96.689035,4,2,333,ccd+soa
+462134000186,462134000186,4600233,Elk Point-Jefferson High School - 01,high,9-12,public,regular,4621340,Elk Point-Jefferson School District 61-7,402 S Douglas St,Elk Point,SD,57025,46127,42.682798,-96.688482,8,,218,ccd+soa
+462134000900,462134000900,4600234,Elk Point-Jefferson Middle School - 03,middle,6-8,public,regular,4621340,Elk Point-Jefferson School District 61-7,402 S Douglas St,Elk Point,SD,57025,46127,42.682798,-96.688482,5,,139,ccd+soa
+462139000187,462139000187,4600235,Elkton Elementary - 02,elementary,PK-6,public,regular,4621390,Elkton School District 05-3,508 Buffalo St,Elkton,SD,57026,46011,44.231352,-96.482225,5,,204,ccd+soa
+462139000188,462139000188,4600236,Elkton High School - 01,high,9-12,public,regular,4621390,Elkton School District 05-3,508 Buffalo St,Elkton,SD,57026,46011,44.231352,-96.482225,6,,129,ccd+soa
+462139000901,462139000901,4600237,Elkton Jr. High - 03,middle,7-8,public,regular,4621390,Elkton School District 05-3,508 Buffalo St,Elkton,SD,57026,46011,44.231352,-96.482225,5,,82,ccd+soa
+462139001078,462139001078,4600238,Newdale Colony Elementary - 04,elementary,K-8,public,regular,4621390,Elkton School District 05-3,21336 484th Ave,Elkton,SD,57026,46011,44.28931,-96.526017,,1,27,ccd+soa
+462139001168,462139001168,,Rolland Colony Elementary - 05,elementary,K-8,public,regular,4621390,Elkton School District 05-3,48088 210th St,White,SD,57276,46011,44.341824,-96.589232,,,11,ccd
+462140000189,462140000189,4600240,Frederick Area Elementary - 02,elementary,PK-5,public,regular,4621400,Frederick Area School District 06-2,202 E Main St,Frederick,SD,57441,46013,45.832851,-98.503847,7,,92,ccd+soa
+462140000190,462140000190,4600241,Frederick High School - 01,high,9-12,public,regular,4621400,Frederick Area School District 06-2,202 E Main St,Frederick,SD,57441,46013,45.832851,-98.503847,6,,66,ccd+soa
+462140000957,462140000957,4600242,Frederick Area Middle School - 03,middle,6-8,public,regular,4621400,Frederick Area School District 06-2,202 E Main St,Frederick,SD,57441,46013,45.832851,-98.503847,8,,37,ccd+soa
+462142000074,462142000074,,Bridgewater-Emery High School - 01,high,9-12,public,regular,4621420,Bridgewater-Emery 30-3,130 N 6th St,Emery,SD,57332,46061,43.602854,-97.617811,,,108,ccd
+462142000902,462142000902,,Bridgewater-Emery Middle School - 04,middle,6-8,public,regular,4621420,Bridgewater-Emery 30-3,130 N 6th St,Emery,SD,57332,46061,43.602854,-97.617811,,,75,ccd
+462142010071,462142010071,,Bridgewater-Emery Elementary - 02,elementary,PK-5,public,regular,4621420,Bridgewater-Emery 30-3,510 N Main St,Bridgewater,SD,57319,46087,43.55304,-97.50185,,,159,ccd
+462241000191,462241000191,,Estelline Elementary - 02,elementary,PK-5,public,regular,4622410,Estelline School District 28-2,404 6th St N,Estelline,SD,57234,46057,44.576449,-96.897475,,,136,ccd
+462241000192,462241000192,,Estelline High School - 01,high,9-12,public,regular,4622410,Estelline School District 28-2,708 Davis Ave,Estelline,SD,57234,46057,44.576515,-96.897036,,,86,ccd
+462241001045,462241001045,,Estelline Middle School - 03,middle,6-8,public,regular,4622410,Estelline School District 28-2,708 Davis Ave,Estelline,SD,57234,46057,44.576515,-96.897036,,,53,ccd
+462250000193,462250000193,4600249,Ethan Elementary - 02,elementary,PK-6,public,regular,4622500,Ethan School District 17-1,320 S 2nd St,Ethan,SD,57334,46035,43.544441,-97.984388,8,,161,ccd+soa
+462250000194,462250000194,4600250,Ethan High School - 01,high,9-12,public,regular,4622500,Ethan School District 17-1,320 S 2nd St,Ethan,SD,57334,46035,43.544441,-97.984388,9,,87,ccd+soa
+462250000903,462250000903,4600251,Ethan Jr. High - 03,middle,7-8,public,regular,4622500,Ethan School District 17-1,320 S 2nd St,Ethan,SD,57334,46035,43.544441,-97.984388,9,,43,ccd+soa
+462256000195,462256000195,,Eureka Elementary - 02,elementary,PK-6,public,regular,4622560,Eureka School District 44-1,805 10th St,Eureka,SD,57437,46089,45.768816,-99.622961,,,105,ccd
+462256000196,462256000196,,Eureka High School - 01,high,9-12,public,regular,4622560,Eureka School District 44-1,805 10th St,Eureka,SD,57437,46089,45.768816,-99.622961,,,39,ccd
+462256000958,462256000958,,Eureka Jr. High - 03,middle,7-8,public,regular,4622560,Eureka School District 44-1,805 10th St,Eureka,SD,57437,46089,45.768816,-99.622961,,,27,ccd
+462294000412,462294000412,4600255,Maurine Elementary - 04,elementary,K-8,public,regular,4622940,Faith School District 46-2,17291 US Hwy 212,Faith,SD,57626,46093,45.022341,-102.594008,,,18,ccd+soa
+462294000805,462294000805,4600256,Faith Elementary - 02,elementary,K-6,public,regular,4622940,Faith School District 46-2,206 W 5th St,Faith,SD,57626,46093,45.018588,-102.040576,4,,72,ccd+soa
+462294000806,462294000806,4600257,Faith High School - 01,high,9-12,public,regular,4622940,Faith School District 46-2,206 W 5th St,Faith,SD,57626,46093,45.018588,-102.040576,6,1,77,ccd+soa
+462294000995,462294000995,4600258,Faith Jr. High - 06,middle,7-8,public,regular,4622940,Faith School District 46-2,206 W 5th St,Faith,SD,57626,46093,45.018588,-102.040576,5,,19,ccd+soa
+462403000202,462403000202,4600260,Faulkton Elementary - 02,elementary,PK-5,public,regular,4624030,Faulkton Area Schools 24-4,1114 Court St,Faulkton,SD,57438,46049,45.034313,-99.129841,8,1,175,ccd+soa
+462403000203,462403000203,4600261,Faulkton High School - 01,high,9-12,public,regular,4624030,Faulkton Area Schools 24-4,1114 Court St,Faulkton,SD,57438,46049,45.034313,-99.129841,5,,76,ccd+soa
+462403000204,462403000204,4600262,Faulkton Middle School - 08,middle,6-8,public,regular,4624030,Faulkton Area Schools 24-4,1114 Court St,Faulkton,SD,57438,46049,45.034313,-99.129841,8,,52,ccd+soa
+462403001090,462403001090,4600943,Brentwood Colony Elementary - 05,elementary,K-8,public,regular,4624030,Faulkton Area Schools 24-4,15442 343rd Ave,Faulkton,SD,57438,46049,45.152106,-99.297271,,,19,ccd+soa
+462403001158,462403001158,4600967,Blumengard Colony Elementary - 06,elementary,K-8,public,regular,4624030,Faulkton Area Schools 24-4,35075 148th St,Faulkton,SD,57438,46049,45.243969,-99.168479,,,34,ccd+soa
+462403001160,462403001160,4600969,Thunderbird Colony Elementary - 10,elementary,K-8,public,regular,4624030,Faulkton Area Schools 24-4,15185 346th Ave,Faulkton,SD,57438,46049,45.18949,-99.267765,,,32,ccd+soa
+462403001405,462403001405,4602209,Brentwood Colony Virtual High School - 92,high,9-12,public,regular,4624030,Faulkton Area Schools 24-4,15442 343rd Ave,Faulkton,SD,57438,46049,45.152106,-99.297271,,,5,ccd+soa
+462439000205,462439000205,4600263,Flandreau Middle School - 03,middle,5-8,public,regular,4624390,Flandreau School District 50-3,700 W Community Dr,Flandreau,SD,57028,46101,44.051558,-96.60508,4,,188,ccd+soa
+462439000206,462439000206,4600264,Flandreau High School - 01,high,9-12,public,regular,4624390,Flandreau School District 50-3,600 W Community Dr,Flandreau,SD,57028,46101,44.05174,-96.603737,2,1,207,ccd+soa
+462439000207,462439000207,4600265,Flandreau Elementary - 04,elementary,K-4,public,regular,4624390,Flandreau School District 50-3,500 W Community Dr,Flandreau,SD,57028,46101,44.051654,-96.602677,3,,270,ccd+soa
+462439001119,462439001119,4600267,Pleasant Valley Colony Elementary - 06,elementary,K-8,public,regular,4624390,Flandreau School District 50-3,22941 487th Ave,Flandreau,SD,57028,46101,44.059264,-96.466976,,,33,ccd+soa
+462454000208,462454000208,,Florence Elementary - 02,elementary,PK-5,public,regular,4624540,Florence School District 14-1,515 Main Ave,Florence,SD,57235,46029,45.054112,-97.330052,,,172,ccd
+462454000209,462454000209,,Florence High School - 01,high,9-12,public,regular,4624540,Florence School District 14-1,515 Main Ave,Florence,SD,57235,46029,45.054112,-97.330052,,,95,ccd
+462454000589,462454000589,,Florence Middle School - 03,middle,6-8,public,regular,4624540,Florence School District 14-1,515 Main Ave,Florence,SD,57235,46029,45.054112,-97.330052,,,65,ccd
+462485000213,462485000213,4600271,Stanley County Elementary - 08,elementary,K-5,public,regular,4624850,Stanley County School District 57-1,17 E 2nd Ave,Fort Pierre,SD,57532,46117,44.354668,-100.373231,7,,177,ccd+soa
+462485000217,462485000217,4600272,Stanley County High School - 01,high,9-12,public,regular,4624850,Stanley County School District 57-1,10 E Main Ave,Fort Pierre,SD,57532,46117,44.354279,-100.372626,2,3,134,ccd+soa
+462485000836,462485000836,4600274,Orton Elementary - 05,combined,K-8,public,,4624850,Stanley County School District 57-1,18442 Mission Ridge Rd,Fort Pierre,SD,57532,,44.697002,-100.806961,,,,soa
+462485000841,462485000841,4600275,Stanley County Middle School - 02,middle,6-8,public,regular,4624850,Stanley County School District 57-1,10 E Main Ave,Fort Pierre,SD,57532,46117,44.354279,-100.372626,3,,97,ccd+soa
+462485000849,462485000849,,Cheyenne Elementary - 06,elementary,K-8,public,regular,4624850,Stanley County School District 57-1,24882 196th St,Hayes,SD,57537,46117,44.560554,-101.136924,,,10,ccd
+462550000219,462550000219,4600278,Freeman Elementary - 02,elementary,K-6,public,regular,4625500,Freeman School District 33-1,1001 S Wipf St,Freeman,SD,57029,46067,43.344442,-97.430066,5,,188,ccd+soa
+462550000220,462550000220,4600279,Freeman High School - 01,high,9-12,public,regular,4625500,Freeman School District 33-1,1001 S Wipf St,Freeman,SD,57029,46067,43.345177,-97.430202,4,,95,ccd+soa
+462550000221,462550000221,4600280,Tschetter Colony Elementary - 03,elementary,K-8,public,regular,4625500,Freeman School District 33-1,27709 Tschetter Ave,Olivet,SD,57052,46067,43.370042,-97.687908,,,46,ccd+soa
+462550000222,462550000222,4600281,Wolf Creek Colony Elementary - 04,elementary,K-8,public,regular,4625500,Freeman School District 33-1,42906 Colony Rd,Olivet,SD,57052,46067,43.352593,-97.620661,,,34,ccd+soa
+462550000842,462550000842,4600282,Freeman Jr High - 05,middle,7-8,public,regular,4625500,Freeman School District 33-1,1001 S Wipf St,Freeman,SD,57029,46067,43.345177,-97.430202,5,,61,ccd+soa
+462637000223,462637000223,4600283,Garretson Elementary - 02,elementary,PK-5,public,regular,4626370,Garretson School District 49-4,505 2nd St,Garretson,SD,57030,46099,43.714147,-96.503909,3,,248,ccd+soa
+462637000224,462637000224,4600284,Garretson High School - 01,high,9-12,public,regular,4626370,Garretson School District 49-4,505 2nd St,Garretson,SD,57030,46099,43.714147,-96.503909,6,2,136,ccd+soa
+462637000843,462637000843,4600285,Garretson Middle School - 03,middle,6-8,public,regular,4626370,Garretson School District 49-4,505 2nd St,Garretson,SD,57030,46099,43.714147,-96.503909,5,1,97,ccd+soa
+462649000227,462649000227,4600286,Gayville-Volin High School - 01,high,9-12,public,regular,4626490,Gayville-Volin School District 63-1,100 Kingsbury St,Gayville,SD,57031,46135,42.893295,-97.173142,4,,92,ccd+soa
+462649000228,462649000228,4600287,Gayville-Volin Elementary - 02,elementary,PK-5,public,regular,4626490,Gayville-Volin School District 63-1,100 Kingsbury St,Gayville,SD,57031,46135,42.893295,-97.173142,5,,142,ccd+soa
+462649000844,462649000844,4600288,Gayville-Volin Middle School - 03,middle,6-8,public,regular,4626490,Gayville-Volin School District 63-1,100 Kingsbury St,Gayville,SD,57031,46135,42.893295,-97.173142,5,,52,ccd+soa
+462697000231,462697000231,4600292,Gettysburg Elementary - 02,elementary,K-5,public,regular,4626970,Gettysburg School District 53-1,100 E King Ave,Gettysburg,SD,57442,46107,45.007315,-99.955031,6,,97,ccd+soa
+462697000232,462697000232,4600293,Gettysburg High School - 01,high,9-12,public,regular,4626970,Gettysburg School District 53-1,100 E King Ave,Gettysburg,SD,57442,46107,45.007315,-99.955031,9,,73,ccd+soa
+462697000959,462697000959,4600294,Gettysburg Middle School - 03,middle,6-8,public,regular,4626970,Gettysburg School District 53-1,100 E King Ave,Gettysburg,SD,57442,46107,45.007315,-99.955031,6,,50,ccd+soa
+462934000235,462934000235,4600295,Grant-Deuel Elementary - 02,elementary,K-5,public,,4629340,Grant-Deuel School District 25-3,16370 482nd Avenue,Revillo,SD,57259,,45.010284,-96.567596,,,,soa
+462934000236,462934000236,4600296,Grant-Deuel High School - 01,high,9-12,public,,4629340,Grant-Deuel School District 25-3,16370 482nd Avenue,Revillo,SD,57259,,45.010284,-96.567596,,1,,soa
+462934000905,462934000905,4600297,Grant-Deuel Jr. High - 03,middle,6-8,public,,4629340,Grant-Deuel School District 25-3,16370 482nd Avenue,Revillo,SD,57259,,45.010284,-96.567596,,,,soa
+462988000238,462988000238,4600298,Gregory Elementary - 02,elementary,PK-5,public,regular,4629880,Gregory School District 26-4,505 Logan St,Gregory,SD,57533,46053,43.231598,-99.422637,5,,231,ccd+soa
+462988000239,462988000239,4600299,Gregory High School - 01,high,9-12,public,regular,4629880,Gregory School District 26-4,505 Logan St,Gregory,SD,57533,46053,43.231598,-99.422637,3,1,114,ccd+soa
+462988001296,462988001296,4601832,Gregory Junior High - 04,middle,6-8,public,regular,4629880,Gregory School District 26-4,505 Logan St,Gregory,SD,57533,46053,43.231598,-99.422637,7,,86,ccd+soa
+463049000247,463049000247,4600305,Philip Jr. High - 03,middle,6-8,public,regular,4630490,Haakon School District 27-1,330 Scottie Ave,Philip,SD,57567,46055,44.043135,-101.668673,5,,76,ccd+soa
+463049000255,463049000255,4600306,Philip Elementary - 02,elementary,K-5,public,regular,4630490,Haakon School District 27-1,330 Scottie Ave,Philip,SD,57567,46055,44.043135,-101.668673,6,,129,ccd+soa
+463049000256,463049000256,4600307,Philip High School - 01,high,9-12,public,regular,4630490,Haakon School District 27-1,330 Scottie Ave,Philip,SD,57567,46055,44.043135,-101.668673,6,,100,ccd+soa
+463049000647,463049000647,,Milesville Elementary - 08,elementary,K-8,public,regular,4630490,Haakon School District 27-1,22053 Harding Grove Rd,Milesville,SD,57553,46055,44.501732,-101.688216,,,17,ccd
+463080000259,463080000259,4600314,Hamlin Middle School - 02,middle,6-8,public,regular,4630800,Hamlin School District 28-3,44577 188th St,Hayti,SD,57241,46057,44.657038,-97.291774,5,,182,ccd+soa
+463080000260,463080000260,4600315,Hamlin High School - 01,high,9-12,public,regular,4630800,Hamlin School District 28-3,44577 188th St,Hayti,SD,57241,46057,44.657038,-97.291774,6,,232,ccd+soa
+463080001111,463080001111,4600316,Hamlin Elementary - 09,elementary,PK-5,public,regular,4630800,Hamlin School District 28-3,44577 188th St,Hayti,SD,57241,46057,44.657038,-97.291774,7,,467,ccd+soa
+463135000263,463135000263,4600317,Liberty Elementary - 02,elementary,PK-5,public,regular,4631350,Harrisburg School District 41-2,200 Willow St,Harrisburg,SD,57032,46083,43.432225,-96.699892,6,5,532,ccd+soa
+463135000264,463135000264,4600318,Harrisburg High School - 01,high,9-12,public,regular,4631350,Harrisburg School District 41-2,1300 W Willow St,Harrisburg,SD,57032,46083,43.434985,-96.719959,4,2,1762,ccd+soa
+463135000847,463135000847,4600319,Harrisburg South Middle School - 03,middle,6-8,public,regular,4631350,Harrisburg School District 41-2,600 S Cliff Ave,Harrisburg,SD,57032,46083,43.426605,-96.704943,6,,540,ccd+soa
+463135001169,463135001169,4600979,Explorer Elementary - 04,elementary,K-5,public,regular,4631350,Harrisburg School District 41-2,4010 W 82nd St,Sioux Falls,SD,57108,46083,43.479612,-96.776162,6,2,342,ccd+soa
+463135001288,463135001288,4601765,Journey Elementary - 05,elementary,K-5,public,regular,4631350,Harrisburg School District 41-2,6801 S Grange Ave,Sioux Falls,SD,57108,46083,43.483651,-96.737516,5,1,342,ccd+soa
+463135001318,463135001318,4601814,Freedom Elementary - 06,elementary,K-5,public,regular,4631350,Harrisburg School District 41-2,1101 Tom Sawyer Trl,Harrisburg,SD,57032,46083,43.441117,-96.719007,3,,402,ccd+soa
+463135001334,463135001334,4602100,Harrisburg North Middle School - 08,middle,6-8,public,regular,4631350,Harrisburg School District 41-2,2201 W 95th St,Sioux Falls,SD,57108,46083,43.466384,-96.749394,6,,523,ccd+soa
+463135001335,463135001335,4602099,Endeavor Elementary - 07,elementary,PK-5,public,regular,4631350,Harrisburg School District 41-2,2401 W 95th St,Sioux Falls,SD,57108,46083,43.465977,-96.753992,7,,388,ccd+soa
+463135001375,463135001375,4602129,Horizon Elementary - 09,elementary,PK-5,public,regular,4631350,Harrisburg School District 41-2,5800 S Bahnson Ave,Sioux Falls,SD,57108,46083,43.491634,-96.677091,4,,433,ccd+soa
+463135001411,463135001411,4602199,Adventure Elementary - 10,elementary,K-5,public,regular,4631350,Harrisburg School District 41-2,27220 472nd Ave,Sioux Falls,SD,57108,46083,43.444172,-96.764176,,,421,ccd+soa
+463135010809,463135010809,,Harrisburg East Middle School - 11,middle,6-8,public,regular,4631350,Harrisburg School District 41-2,3001 E Bison Trail,Sioux Falls,SD,57108,46083,43.485288,-96.6898,,,413,ccd
+463171000273,463171000273,4600326,West Central Humboldt Elementary - 02,elementary,K-5,public,regular,4631710,West Central School District 49-7,600 S Main St,Humboldt,SD,57035,46099,43.640153,-97.073924,7,1,403,ccd+soa
+463171000274,463171000274,4600327,West Central High School - 01,high,9-12,public,regular,4631710,West Central School District 49-7,705 E 2nd St,Hartford,SD,57033,46099,43.622209,-96.93547,7,1,398,ccd+soa
+463171000777,463171000777,4600328,West Central Hartford Elementary - 05,elementary,K-2,public,regular,4631710,West Central School District 49-7,303 E 2nd St,Hartford,SD,57033,46099,43.622654,-96.941707,,,273,ccd+soa
+463171000909,463171000909,4600329,West Central Middle School - 04,middle,6-8,public,regular,4631710,West Central School District 49-7,705 E 2nd St,Hartford,SD,57033,46099,43.622999,-96.935801,5,3,302,ccd+soa
+463171001343,463171001343,,Brighten Transition Youth Treatment Center - 07,high,8-12,public,alternative,4631710,West Central School District 49-7,46560 264th St,Sioux Falls,SD,57107,46099,43.561362,-96.899564,,,9,ccd
+463171001389,463171001389,,Falls Academy - 08,high,5-12,public,alternative,4631710,West Central School District 49-7,46560 264th St,Sioux Falls,SD,57107,46099,43.561362,-96.899564,,,24,ccd
+463234000275,463234000275,,Henry Elementary - 02,elementary,PK-5,public,regular,4632340,Henry School District 14-2,111 N Cedar,Henry,SD,57243,46029,44.881651,-97.460692,,,93,ccd
+463234000276,463234000276,,Henry High School - 01,high,9-12,public,regular,4632340,Henry School District 14-2,111 N Cedar,Henry,SD,57243,46029,44.881651,-97.460692,,,54,ccd
+463234001047,463234001047,,Henry Middle School - 03,middle,6-8,public,regular,4632340,Henry School District 14-2,111 N Cedar,Henry,SD,57243,46029,44.881651,-97.460692,,,53,ccd
+463243000277,463243000277,4600333,Herreid Elementary - 02,elementary,PK-5,public,regular,4632430,Herreid School District 10-1,302 Main St N,Herreid,SD,57632,46021,45.836205,-100.069676,7,,73,ccd+soa
+463243000278,463243000278,4600334,Herreid High School - 01,high,9-12,public,regular,4632430,Herreid School District 10-1,302 Main St N,Herreid,SD,57632,46021,45.836205,-100.069676,,1,42,ccd+soa
+463243000910,463243000910,4600335,Herreid Middle School - 03,middle,6-8,public,regular,4632430,Herreid School District 10-1,302 Main St N,Herreid,SD,57632,46021,45.836205,-100.069676,6,,32,ccd+soa
+463336000279,463336000279,4600336,Hill City Elementary - 02,elementary,PK-5,public,regular,4633360,Hill City School District 51-2,341 Main St,Hill City,SD,57745,46103,43.930621,-103.575242,5,2,236,ccd+soa
+463336000280,463336000280,4600337,Hill City High School - 01,high,9-12,public,regular,4633360,Hill City School District 51-2,488 Main St,Hill City,SD,57745,46103,43.928795,-103.575629,8,1,154,ccd+soa
+463336000848,463336000848,4600338,Hill City Middle School - 04,middle,6-8,public,regular,4633360,Hill City School District 51-2,341 Main St,Hill City,SD,57745,46103,43.929806,-103.575104,7,,118,ccd+soa
+463444000031,463444000031,4600342,Edmunds Central High School - 01,high,9-12,public,regular,4634440,Edmunds Central School District 22-5,105 1st Ave,Roscoe,SD,57471,46045,45.452925,-99.337738,,,39,ccd+soa
+463444000032,463444000032,4600343,Edmunds Central Middle School - 02,middle,6-8,public,regular,4634440,Edmunds Central School District 22-5,105 1st Ave,Roscoe,SD,57471,46045,45.452925,-99.337738,5,,32,ccd+soa
+463444001066,463444001066,4600345,Edmunds Central Elementary - 05,elementary,PK-5,public,regular,4634440,Edmunds Central School District 22-5,105 1st Ave,Roscoe,SD,57471,46045,45.452925,-99.337738,5,,64,ccd+soa
+463444001385,463444001385,,Boulder Colony School - 06,elementary,K-8,public,regular,4634440,Edmunds Central School District 22-5,301 E Main St,Hosmer,SD,57448,46089,45.609963,-99.456675,,,11,ccd
+463448000287,463448000287,4600346,Hot Springs Elementary - 02,elementary,PK-5,public,regular,4634480,Hot Springs School District 23-2,240 N 19th St,Hot Springs,SD,57747,46047,43.431702,-103.484868,4,,332,ccd+soa
+463448000288,463448000288,4600347,Hot Springs High School - 01,high,9-12,public,regular,4634480,Hot Springs School District 23-2,110 N 16th St,Hot Springs,SD,57747,46047,43.43048,-103.481059,3,1,228,ccd+soa
+463448000911,463448000911,4600349,Hot Springs Middle School - 06,middle,6-8,public,regular,4634480,Hot Springs School District 23-2,146 N 16th St,Hot Springs,SD,57747,46047,43.430912,-103.481501,6,,179,ccd+soa
+463460000297,463460000297,4600350,Hoven Elementary - 02,elementary,PK-6,public,regular,4634600,Hoven School District 53-2,551 S Main St,Hoven,SD,57450,46107,45.239802,-99.777634,,,77,ccd+soa
+463460000298,463460000298,4600351,Hoven High School - 01,high,9-12,public,regular,4634600,Hoven School District 53-2,98 5th Ave W,Hoven,SD,57450,46107,45.239983,-99.778484,,1,20,ccd+soa
+463460000912,463460000912,4600354,Hoven Jr. High - 03,middle,7-8,public,regular,4634600,Hoven School District 53-2,98 5th Ave W,Hoven,SD,57450,46107,45.239983,-99.778484,,,15,ccd+soa
+463540000961,463540000961,4600357,Hurley Jr. High - 03,middle,7-8,public,,4635400,Hurley School District 60-2,501 Adams St,Hurley,SD,57036,,43.28233,-97.094429,,,,soa
+463548000312,463548000312,,Huron Colony Elementary - 13,elementary,K-8,public,regular,4635480,Huron School District 02-2,40068 399th Ave,Huron,SD,57350,46005,44.564363,-98.207048,,,17,ccd
+463548000313,463548000313,,Huron High School - 01,high,9-12,public,regular,4635480,Huron School District 02-2,701 18th St SW,Huron,SD,57350,46005,44.346125,-98.226722,,,853,ccd
+463548000314,463548000314,,Huron Middle School - 02,middle,6-8,public,regular,4635480,Huron School District 02-2,1045 18th SW,Huron,SD,57350,46005,44.346897,-98.232647,,,710,ccd
+463548000318,463548000318,,Riverside Colony Elementary - 15,elementary,K-8,public,regular,4635480,Huron School District 02-2,40361 200th St,Huron,SD,57350,46005,44.486042,-98.138937,,,16,ccd
+463548000570,463548000570,,Our Home ASAP - 12,high,5-12,public,alternative,4635480,Huron School District 02-2,40354 210th St,Huron,SD,57350,46005,44.34174,-98.143812,,,17,ccd
+463548001279,463548001279,,Our Home Rediscovery - 77,high,5-12,public,alternative,4635480,Huron School District 02-2,40354-210th St,Huron,SD,57350,46005,44.34174,-98.143812,,,3,ccd
+463548001369,463548001369,,Madison 2-3 Center - 19,elementary,2-3,public,regular,4635480,Huron School District 02-2,1680 Idaho Ave SE,Huron,SD,57350,46005,44.3468,-98.208705,,,440,ccd
+463548001370,463548001370,,Buchanan K-1 Center - 18,elementary,K-1,public,regular,4635480,Huron School District 02-2,555 Mellette Ave SW,Huron,SD,57350,46005,44.360624,-98.237156,,,429,ccd
+463548001373,463548001373,,Washington 4-5 Center - 20,elementary,4-5,public,regular,4635480,Huron School District 02-2,1451 McClellan Dr,Huron,SD,57350,46005,44.349651,-98.221381,,,456,ccd
+463548001428,463548001428,,McKinley Learning Center - 05,other,PK-PK,public,regular,4635480,Huron School District 02-2,705 N  Dakota Ave,Huron,SD,57350,46005,44.374826,-98.214724,,,,ccd
+463606000332,463606000332,4600372,Ipswich Elementary - 02,elementary,PK-5,public,regular,4636060,Ipswich Public School District 22-6,510 2nd Ave,Ipswich,SD,57451,46045,45.445934,-99.031383,7,,177,ccd+soa
+463606000333,463606000333,4600373,Ipswich High School - 01,high,9-12,public,regular,4636060,Ipswich Public School District 22-6,510 2nd Ave,Ipswich,SD,57451,46045,45.445934,-99.031383,8,1,96,ccd+soa
+463606000334,463606000334,,Rosette Colony Elementary - 03,elementary,PK-8,public,regular,4636060,Ipswich Public School District 22-6,12465 359th Ave,Leola,SD,57456,46045,45.581726,-99.007205,,,23,ccd
+463606000914,463606000914,4600375,Ipswich Middle School - 04,middle,6-8,public,regular,4636060,Ipswich Public School District 22-6,510 2nd Ave,Ipswich,SD,57451,46045,45.445934,-99.031383,6,,79,ccd+soa
+463606001085,463606001085,,Deerfield Colony Elementary - 05,elementary,PK-8,public,regular,4636060,Ipswich Public School District 22-6,12434 364th Ave,Leola,SD,57456,46045,45.588699,-98.902939,,,22,ccd
+463606001086,463606001086,4600377,Pembrook Colony Elementary - 06,elementary,PK-8,public,regular,4636060,Ipswich Public School District 22-6,35955 139th St,Ipswich,SD,57451,46045,45.374243,-98.999611,,,31,ccd+soa
+463615000339,463615000339,4600382,Iroquois High School - 01,high,9-12,public,regular,4636150,Iroquois School District 02-3,111 E Washita St,Iroquois,SD,57353,46077,44.366703,-97.852591,1,1,49,ccd+soa
+463615000340,463615000340,4600383,Pearl Creek Colony Elementary - 05,middle,4-8,public,regular,4636150,Iroquois School District 02-3,21085 415th Ave,Iroquois,SD,57353,46005,44.327302,-97.914924,,,11,ccd+soa
+463615000916,463615000916,4600384,Iroquois Middle School - 02,middle,6-8,public,regular,4636150,Iroquois School District 02-3,111 E Washita St,Iroquois,SD,57353,46077,44.366703,-97.852591,2,,44,ccd+soa
+463615001144,463615001144,4600908,Iroquois Elementary - 04,elementary,PK-5,public,regular,4636150,Iroquois School District 02-3,111 E Washita St,Iroquois,SD,57353,46077,44.366703,-97.852591,6,,118,ccd+soa
+463615001259,463615001259,4601738,Pearl Creek High School - 06,combined,n/a,public,,4636150,Iroquois School District 02-3,111 East Washita,Iroquois,SD,57353,,44.366993,-97.852951,,,,soa
+463627000341,463627000341,4600385,Isabel Elementary - 02,elementary,K-6,public,,4636270,Isabel School District 20-2,504 North Taft,Isabel,SD,57633,,45.396145,-101.428345,,,,soa
+463627000342,463627000342,4600386,Isabel High School - 01,high,9-12,public,,4636270,Isabel School District 20-2,504 North Taft,Isabel,SD,57633,,45.396145,-101.428345,,,,soa
+463627001234,463627001234,4600944,Isabel Junior High - 03,middle,7-8,public,,4636270,Isabel School District 20-2,504 North Taft,Isabel,SD,57633,,45.396145,-101.428345,,,,soa
+463699000251,463699000251,4600387,Dakota Valley Elementary - 02,elementary,K-3,public,regular,4636990,Dakota Valley School District 61-8,80 Northshore Dr,North Sioux City,SD,57049,46127,42.547647,-96.525657,4,4,380,ccd+soa
+463699000345,463699000345,4600388,Dakota Valley High School - 01,high,9-12,public,regular,4636990,Dakota Valley School District 61-8,1150 Northshore Dr,North Sioux City,SD,57049,46127,42.549133,-96.525572,9,2,459,ccd+soa
+463699000809,463699000809,4600389,Dakota Valley Middle School - 03,middle,6-8,public,regular,4636990,Dakota Valley School District 61-8,1150 Northshore Dr,North Sioux City,SD,57049,46127,42.549133,-96.525572,7,1,341,ccd+soa
+463699001075,463699001075,4600390,Dakota Valley Upper Elementary - 04,elementary,4-5,public,regular,4636990,Dakota Valley School District 61-8,1150 Northshore Dr,North Sioux City,SD,57049,46127,42.549133,-96.525572,6,1,206,ccd+soa
+463822000142,463822000142,4600395,Kimball Middle School - 04,middle,5-8,public,regular,4638220,Kimball School District 07-2,300 S East St,Kimball,SD,57355,46015,43.745663,-98.954892,8,,96,ccd+soa
+463822000354,463822000354,4600396,Kimball Elementary - 02,elementary,PK-4,public,regular,4638220,Kimball School District 07-2,300 S East St,Kimball,SD,57355,46015,43.745663,-98.954892,8,,122,ccd+soa
+463822000355,463822000355,4600397,Kimball High School - 01,high,9-12,public,regular,4638220,Kimball School District 07-2,300 S East St,Kimball,SD,57355,46015,43.745663,-98.954892,5,,81,ccd+soa
+463822000917,463822000917,4600398,Grass Ranch Colony Elementary - 13,elementary,K-8,public,regular,4638220,Kimball School District 07-2,36570 258th St,Kimball,SD,57355,46015,43.647335,-98.881103,,,50,ccd+soa
+463822001185,463822001185,4601719,Grass Ranch Colony High School - 15,high,9-12,public,regular,4638220,Kimball School District 07-2,36570 258th St,Kimball,SD,57355,46015,43.647335,-98.881103,,,14,ccd+soa
+463954000359,463954000359,4600399,Andes Central Elementary - 02,elementary,PK-5,public,regular,4639540,Andes Central School District 11-1,1001 High St,Lake Andes,SD,57356,46023,43.157716,-98.530378,3,,179,ccd+soa
+463954000360,463954000360,4600400,Andes Central High School - 01,high,9-12,public,regular,4639540,Andes Central School District 11-1,1001 High St,Lake Andes,SD,57356,46023,43.157716,-98.530378,4,,62,ccd+soa
+463954000850,463954000850,4600401,Andes Central Middle School - 04,middle,6-8,public,regular,4639540,Andes Central School District 11-1,1001 High St,Lake Andes,SD,57356,46023,43.157716,-98.530378,2,,56,ccd+soa
+463954001080,463954001080,4600402,Lakeview Colony Elementary - 05,elementary,K-8,public,regular,4639540,Andes Central School District 11-1,28748 386th Ave,Lake Andes,SD,57356,46023,43.219659,-98.461202,,,25,ccd+soa
+463954001379,463954001379,4602143,Pease Creek Colony Elementary - 06,combined,K-8,public,,4639540,Andes Central School District 11-1,28949 377th Avenue,Lake Andes,SD,57356,,43.191956,-98.644768,,,,soa
+463960000363,463960000363,,Madison High School - 01,high,9-12,public,regular,4639600,Madison Central School District 39-2,800 NE 9th St,Madison,SD,57042,46079,44.015682,-97.104246,,,397,ccd
+463960000364,463960000364,,Madison Middle School - 02,middle,6-8,public,regular,4639600,Madison Central School District 39-2,830 NE 9th St,Madison,SD,57042,46079,44.015995,-97.10339,,,274,ccd
+463960001189,463960001189,,Madison Elementary - 07,elementary,K-5,public,regular,4639600,Madison Central School District 39-2,700 NW 9th St,Madison,SD,57042,46079,44.016491,-97.122844,,,507,ccd
+463999000367,463999000367,4600409,Lake Preston Elementary - 02,elementary,PK-5,public,regular,4639990,Lake Preston School District 38-3,300 1st St NE,Lake Preston,SD,57249,46077,44.36144,-97.373174,10,,104,ccd+soa
+463999000368,463999000368,4600410,Lake Preston High School - 01,high,9-12,public,regular,4639990,Lake Preston School District 38-3,300 1st St NE,Lake Preston,SD,57249,46077,44.36144,-97.373174,6,1,51,ccd+soa
+463999000918,463999000918,4600411,Lake Preston Middle School - 03,middle,6-8,public,regular,4639990,Lake Preston School District 38-3,300 1st St NE,Lake Preston,SD,57249,46077,44.36144,-97.373174,6,1,33,ccd+soa
+464086000369,464086000369,4600412,Langford Area Elementary - 02,elementary,PK-5,public,regular,4640860,Langford Area 45-5,206 Chestnut St,Langford,SD,57454,46091,45.604356,-97.833005,6,1,111,ccd+soa
+464086000370,464086000370,4600413,Langford Area High School - 01,high,9-12,public,regular,4640860,Langford Area 45-5,206 Chestnut St,Langford,SD,57454,46091,45.604356,-97.833005,5,,44,ccd+soa
+464086000851,464086000851,4600414,Langford Area Middle School - 03,middle,6-8,public,regular,4640860,Langford Area 45-5,206 Chestnut St,Langford,SD,57454,46091,45.604356,-97.833005,6,,41,ccd+soa
+464086001097,464086001097,4600415,Newport Colony Elementary - 04,elementary,PK-8,public,regular,4640860,Langford Area 45-5,11796 414th Ave,Claremont,SD,57432,46091,45.678995,-97.933036,3,,51,ccd+soa
+464086001429,464086001429,4602226,Premier Learning Academy High School - 92,high,9-12,public,,4640860,Langford Area 45-5 School District,206 Chestnut Street,Langford,SD,57454,,45.604263,-97.832832,,,,soa
+464086001430,464086001430,4602227,Premier Learning Academy Middle School - 93,middle,6-8,public,,4640860,Langford Area 45-5 School District,206 Chestnut Street,Langford,SD,57454,,45.604263,-97.832832,,,,soa
+464086001431,464086001431,4602225,Premier Learning Academy Elementary - 94,elementary,K-5,public,,4640860,Langford Area 45-5 School District,206 Chestnut Street,Langford,SD,57454,,45.604263,-97.832832,,,,soa
+464130000372,464130000372,4600416,Lead-Deadwood Elementary - 03,elementary,K-5,public,regular,4641300,Lead-Deadwood School District 40-1,716 Main St,Deadwood,SD,57732,46081,44.375485,-103.73215,4,2,244,ccd+soa
+464130000373,464130000373,4600417,Lead-Deadwood Middle School - 02,middle,6-8,public,regular,4641300,Lead-Deadwood School District 40-1,234 S Main St,Lead,SD,57754,46081,44.348023,-103.775365,6,1,144,ccd+soa
+464130000374,464130000374,4600418,Lead-Deadwood High School - 01,high,9-12,public,regular,4641300,Lead-Deadwood School District 40-1,320 S Main St,Lead,SD,57754,46081,44.347101,-103.776313,4,,218,ccd+soa
+464130001145,464130001145,,Lead-Deadwood Career & Technical Education - 10,high,9-12,public,vocational,4641300,Lead-Deadwood School District 40-1,22023 Job Corps Ctr,Nemo,SD,57759,46081,44.211443,-103.549922,,,64,ccd
+464152000381,464152000381,,Lemmon Elementary - 02,elementary,K-6,public,regular,4641520,Lemmon School District 52-4,905 5th Ave W,Lemmon,SD,57638,46105,45.935636,-102.167313,,,150,ccd
+464152000382,464152000382,,Lemmon High School - 01,high,9-12,public,regular,4641520,Lemmon School District 52-4,314 8th St W,Lemmon,SD,57638,46105,45.936634,-102.165599,,,96,ccd
+464152000852,464152000852,,Lemmon Jr. High - 06,middle,7-8,public,regular,4641520,Lemmon School District 52-4,314 8th St W,Lemmon,SD,57638,46105,45.936634,-102.165599,,,46,ccd
+464155000386,464155000386,4600427,Lennox Elementary - 02,elementary,PK-4,public,regular,4641550,Lennox School District 41-4,305 W 5th Ave,Lennox,SD,57039,46083,43.350336,-96.895148,8,1,384,ccd+soa
+464155000387,464155000387,4600428,Lennox High School - 01,high,9-12,public,regular,4641550,Lennox School District 41-4,1201 S Main St,Lennox,SD,57039,46083,43.34277,-96.893412,7,2,355,ccd+soa
+464155000389,464155000389,4600430,Worthing Elementary - 05,elementary,PK-4,public,regular,4641550,Lennox School District 41-4,230 Cedar St,Worthing,SD,57077,46083,43.328695,-96.766589,9,,121,ccd+soa
+464155000963,464155000963,4600433,Lennox Jr. High - 08,middle,7-8,public,regular,4641550,Lennox School District 41-4,1201 S Main St,Lennox,SD,57039,46083,43.34277,-96.893412,7,2,184,ccd+soa
+464155001363,464155001363,4602123,Lennox Intermediate - 09,middle,5-6,public,regular,4641550,Lennox School District 41-4,208 W 5th Ave,Lennox,SD,57039,46083,43.351169,-96.893215,10,,180,ccd+soa
+464164000390,464164000390,,Leola Elementary - 02,elementary,PK-5,public,regular,4641640,Leola School District 44-2,820 Leola Ave,Leola,SD,57456,46089,45.720476,-98.937247,,,56,ccd
+464164000391,464164000391,,Leola High School - 01,high,9-12,public,regular,4641640,Leola School District 44-2,820 Leola Ave,Leola,SD,57456,46089,45.720476,-98.937247,,,41,ccd
+464164000393,464164000393,4600436,Long Lake Colony Elementary - 05,elementary,K-8,public,regular,4641640,Leola School District 44-2,36848 123rd St,Wetonka,SD,57481,46089,45.606155,-98.819924,,,27,ccd+soa
+464164000394,464164000394,,Spring Creek Colony Elementary - 04,elementary,K-8,public,regular,4641640,Leola School District 44-2,36562 102nd St,Forbes,ND,58439,46089,45.907769,-98.87939,,,31,ccd
+464164000919,464164000919,,Leola Jr. High - 03,middle,6-8,public,regular,4641640,Leola School District 44-2,820 Leola Ave,Leola,SD,57456,46089,45.720476,-98.937247,,,27,ccd
+464164001069,464164001069,4600439,Grassland Colony Elementary - 06,elementary,K-8,public,regular,4641640,Leola School District 44-2,11865 370th Ave,Westport,SD,57481,46089,45.666461,-98.790303,,,15,ccd+soa
+464164001397,464164001397,,Leola Alternative School - 07,high,9-12,public,alternative,4641640,Leola School District 44-2,820 Leola Ave,Leola,SD,57456,46089,45.720476,-98.937247,,,13,ccd
+464477000397,464477000397,4600440,Presho Elementary - 03,elementary,"PK, K-5",public,,4644770,Lyman School District 42-1,201 Birch Avenue,Presho,SD,57568,,43.91011,-100.063286,,1,,soa
+464477000398,464477000398,4600441,Lyman High School - 01,high,9-12,public,regular,4644770,Lyman School District 42-1,201 S Birch Ave,Presho,SD,57568,46085,43.909708,-100.063395,4,,97,ccd+soa
+464477000728,464477000728,4600442,Lyman Elementary - 04,elementary,PK-5,public,regular,4644770,Lyman School District 42-1,411 E 2nd St,Kennebec,SD,57544,46085,43.902328,-99.8564,5,,180,ccd+soa
+464477000812,464477000812,4600443,Lyman Middle School - 02,middle,6-8,public,regular,4644770,Lyman School District 42-1,201 S Birch Ave,Presho,SD,57544,46085,43.909708,-100.063395,4,,83,ccd+soa
+464494000405,464494000405,4600445,Tri-Valley High School - 01,high,9-12,public,regular,4644940,Tri-Valley School District 49-6,46450 252nd St,Colton,SD,57018,46099,43.733012,-96.92118,7,1,275,ccd+soa
+464494000406,464494000406,4600446,Tri-Valley Intermediate School - 03,middle,5-8,public,regular,4644940,Tri-Valley School District 49-6,46450 252nd St,Colton,SD,57018,46099,43.733012,-96.92118,4,,303,ccd+soa
+464494000776,464494000776,4600447,Tri-Valley Elementary in Colton - 02,elementary,K-4,public,regular,4644940,Tri-Valley School District 49-6,46450 252nd St,Colton,SD,57018,46099,43.733012,-96.92118,5,,154,ccd+soa
+464494010811,464494010811,,Tri-Valley Elementary in Crooks - 04,elementary,K-4,public,regular,4644940,Tri-Valley School District 49-6,705 S West Ave,Crooks,SD,57020,46099,43.653312,-96.813496,,,200,ccd
+464545000407,464545000407,4600448,Marion Elementary - 02,elementary,PK-5,public,regular,4645450,Marion School District 60-3,100 S Cedar St,Marion,SD,57043,46125,43.421716,-97.2586,6,1,105,ccd+soa
+464545000408,464545000408,4600449,Marion High School - 01,high,9-12,public,regular,4645450,Marion School District 60-3,100 S Cedar St,Marion,SD,57043,46125,43.421716,-97.2586,5,2,53,ccd+soa
+464545001050,464545001050,4600450,Marion Middle School - 03,middle,6-8,public,regular,4645450,Marion School District 60-3,100 S Cedar St,Marion,SD,57043,46125,43.421716,-97.2586,6,,54,ccd+soa
+464626000410,464626000410,4600451,McIntosh Elementary - 02,elementary,PK-4,public,regular,4646260,McIntosh School District 15-1,511 Main St,McIntosh,SD,57641,46031,45.923696,-101.351315,2,1,42,ccd+soa
+464626000411,464626000411,4600452,McIntosh High School - 01,high,9-12,public,regular,4646260,McIntosh School District 15-1,511 Main St,McIntosh,SD,57641,46031,45.923696,-101.351315,3,,47,ccd+soa
+464626000921,464626000921,4600453,McIntosh Middle School - 03,middle,5-8,public,regular,4646260,McIntosh School District 15-1,511 Main St,McIntosh,SD,57641,46031,45.923696,-101.351315,5,1,40,ccd+soa
+464638000415,464638000415,4600454,McLaughlin Elementary - 02,elementary,PK-5,public,regular,4646380,McLaughlin School District 15-2,601 Main,McLaughlin,SD,57642,46031,45.809752,-100.811447,2,,209,ccd+soa
+464638000416,464638000416,4600455,McLaughlin High School - 01,high,9-12,public,regular,4646380,McLaughlin School District 15-2,701 Main,McLaughlin,SD,57642,46031,45.808887,-100.81152,1,1,147,ccd+soa
+464638000922,464638000922,4600456,McLaughlin Middle School - 03,middle,6-8,public,regular,4646380,McLaughlin School District 15-2,701 Main,McLaughlin,SD,57642,46031,45.808922,-100.811522,3,,71,ccd+soa
+464710000417,464710000417,4600457,Jamesville Colony Elementary - 03,elementary,K-8,public,regular,4647100,Menno School District 33-2,43582 NE Jim River Rd,Utica,SD,57067,46135,43.102496,-97.48172,,,20,ccd+soa
+464710000418,464710000418,,Maxwell Colony Elementary - 04,elementary,K-8,public,regular,4647100,Menno School District 33-2,42805 Maxwell Rd,Scotland,SD,57059,46067,43.183671,-97.635522,,,43,ccd
+464710000419,464710000419,4600459,Menno Elementary - 02,elementary,PK-5,public,regular,4647100,Menno School District 33-2,410 S 5th St,Menno,SD,57045,46067,43.236598,-97.577309,6,,89,ccd+soa
+464710000420,464710000420,4600460,Menno High School - 01,high,9-12,public,regular,4647100,Menno School District 33-2,410 S 5th St,Menno,SD,57045,46067,43.236598,-97.577309,7,,66,ccd+soa
+464710000965,464710000965,4600461,Menno Middle School - 05,middle,6-8,public,regular,4647100,Menno School District 33-2,410 S 5th St,Menno,SD,57045,46067,43.236598,-97.577309,4,,44,ccd+soa
+464794200429,464794200429,,Miller Elementary - 02,elementary,K-6,public,regular,4647942,Miller 29-4,623 E 4th St,Miller,SD,57362,46059,44.519859,-98.979558,,,234,ccd
+464794200430,464794200430,,Miller High School - 01,high,9-12,public,regular,4647942,Miller 29-4,623 E 4th St,Miller,SD,57362,46059,44.519859,-98.979558,,,149,ccd
+464794200431,464794200431,,Millerdale Colony Elementary - 11,elementary,K-8,public,regular,4647942,Miller 29-4,35350 206th St,Miller,SD,57362,46059,44.39895,-99.113025,,,33,ccd
+464794201051,464794201051,,Miller Jr. High - 04,middle,7-8,public,regular,4647942,Miller 29-4,623 E 4th St,Miller,SD,57362,46059,44.519859,-98.979558,,,56,ccd
+464794210802,464794210802,,Miller Skillbuilders PK - 05,other,PK-PK,public,regular,4647942,Miller 29-4,623 E 4th St,Miller,SD,57362,46059,44.519859,-98.979558,,,,ccd
+464839000437,464839000437,4600470,Mitchell Middle School - 02,middle,6-8,public,regular,4648390,Mitchell School District 17-2,800 W 10th Ave,Mitchell,SD,57301,46035,43.71821,-98.035488,6,1,609,ccd+soa
+464839000441,464839000441,4600471,Longfellow Elementary - 05,elementary,K-5,public,regular,4648390,Mitchell School District 17-2,110 N Mentzer St,Mitchell,SD,57301,46035,43.710067,-98.013614,7,2,312,ccd+soa
+464839000442,464839000442,4600472,Mitchell High School - 01,high,9-12,public,regular,4648390,Mitchell School District 17-2,920 N Capital St,Mitchell,SD,57301,46035,43.718973,-98.016448,4,4,909,ccd+soa
+464839000444,464839000444,4600473,Rockport Colony Elementary- 10,elementary,K-8,public,regular,4648390,Mitchell School District 17-2,25209 Rockport Rd,Alexandria,SD,57311,46061,43.529756,-97.847737,,,10,ccd+soa
+464839000445,464839000445,4600474,Rosedale Colony Elementary - 11,elementary,K-8,public,regular,4648390,Mitchell School District 17-2,25986 Rosedale Rd,Mitchell,SD,57301,46061,43.6257,-97.873775,,,24,ccd+soa
+464839000520,464839000520,4600475,L. B. Williams Elementary - 03,elementary,K-5,public,regular,4648390,Mitchell School District 17-2,1420 W University Blvd,Mitchell,SD,57301,46035,43.6958,-98.03144,6,1,444,ccd+soa
+464839000591,464839000591,4600476,Gertie Belle Rogers Elementary - 04,elementary,K-5,public,regular,4648390,Mitchell School District 17-2,1301 N Kimball St,Mitchell,SD,57301,46035,43.722062,-98.024048,6,2,382,ccd+soa
+464839001337,464839001337,4602107,Abbott House High School - 07,high,9-12,public,regular,4648390,Mitchell School District 17-2,909 Court Merrill St,Mitchell,SD,57301,46035,43.701538,-98.030245,,,30,ccd+soa
+464839001338,464839001338,4602106,Abbott House Elementary - 06,elementary,K-8,public,regular,4648390,Mitchell School District 17-2,909 Court Merrill St,Mitchell,SD,57301,46035,43.701538,-98.030245,,,8,ccd+soa
+464878000451,464878000451,,Montrose Elementary - 02,elementary,PK-5,public,regular,4648780,Montrose School District 43-2,309 S Church Ave,Montrose,SD,57048,46087,43.697971,-97.187797,,,117,ccd
+464878000452,464878000452,,Montrose High School - 01,high,9-12,public,regular,4648780,Montrose School District 43-2,309 S Church Ave,Montrose,SD,57048,46087,43.697971,-97.187797,,,57,ccd
+464878000966,464878000966,,Montrose Middle School - 03,middle,6-8,public,regular,4648780,Montrose School District 43-2,309 S Church Ave,Montrose,SD,57048,46087,43.697971,-97.187797,,,52,ccd
+464878001095,464878001095,,Orland Colony Elementary - 04,elementary,K-8,public,regular,4648780,Montrose School District 43-2,45050 246th St,Montrose,SD,57048,46087,43.820469,-97.201339,,,39,ccd
+464965000454,464965000454,4600486,Mount Vernon Elementary - 02,elementary,PK-5,public,regular,4649650,Mount Vernon School District 17-3,500 N Main,Mount Vernon,SD,57363,46035,43.715395,-98.261403,6,1,117,ccd+soa
+464965000455,464965000455,4600487,Mount Vernon High School- 01,high,9-12,public,regular,4649650,Mount Vernon School District 17-3,500 N Main,Mount Vernon,SD,57363,46035,43.715395,-98.261403,6,,88,ccd+soa
+464965000967,464965000967,4600488,Mount Vernon Middle School - 03,middle,6-8,public,regular,4649650,Mount Vernon School District 17-3,500 N Main,Mount Vernon,SD,57363,46035,43.715395,-98.261403,6,,61,ccd+soa
+465067000456,465067000456,4600489,New Underwood Middle School - 04,middle,6-8,public,regular,4650670,New Underwood School District 51-3,300 E Ash St,New Underwood,SD,57761,46103,44.094557,-102.832792,3,,59,ccd+soa
+465067000463,465067000463,4600492,New Underwood Elementary - 02,elementary,K-5,public,regular,4650670,New Underwood School District 51-3,300 E Ash St,New Underwood,SD,57761,46103,44.094557,-102.832792,5,,121,ccd+soa
+465067000464,465067000464,4600493,New Underwood High School - 01,high,9-12,public,regular,4650670,New Underwood School District 51-3,300 E Ash St,New Underwood,SD,57761,46103,44.094557,-102.832792,6,1,94,ccd+soa
+465085000468,465085000468,4600494,Newell Elementary - 02,elementary,PK-5,public,regular,4650850,Newell School District 09-2,501 Dartmouth Ave,Newell,SD,57760,46019,44.716312,-103.426471,3,,125,ccd+soa
+465085000469,465085000469,4600495,Newell High School - 01,high,9-12,public,regular,4650850,Newell School District 09-2,501 Dartmouth Ave,Newell,SD,57760,46019,44.716312,-103.426471,1,,66,ccd+soa
+465085000968,465085000968,4600497,Newell Middle School - 04,middle,6-8,public,regular,4650850,Newell School District 09-2,501 Dartmouth Ave,Newell,SD,57760,46019,44.716312,-103.426471,4,,52,ccd+soa
+465173000996,465173000996,4600498,NE Educational Services Cooperative - 01,combined,K-12,public,,4651730,Ne Education Services Cooperative,310 5th St,Hayti,SD,57241,,44.656918,-97.2024,,,,soa
+465175000475,465175000475,,Northwestern High School - 01,high,9-12,public,regular,4651750,Northwestern Area School District 56-7,221 3rd St,Mellette,SD,57461,46115,45.156154,-98.500089,,,88,ccd
+465175000820,465175000820,,Northwestern Elementary - 04,elementary,PK-5,public,regular,4651750,Northwestern Area School District 56-7,221 3rd St,Mellette,SD,57461,46115,45.156154,-98.500089,,,124,ccd
+465175000924,465175000924,,Northwestern Middle School - 02,middle,6-8,public,regular,4651750,Northwestern Area School District 56-7,221 3rd St,Mellette,SD,57461,46115,45.156154,-98.500089,,,59,ccd
+465175001391,465175001391,,iSucceed - 92,high,9-12,public,regular,4651750,Northwestern Area School District 56-7,221 3rd St,Mellette,SD,57461,46115,45.156154,-98.500089,,,64,ccd
+465175001432,465175001432,4601766,Hutterville Colony Elementary - 06,elementary,K-8,public,regular,4651750,Northwestern Area School District 56-7,14625 401st Ave,Stratford,SD,57474,46013,45.266989,-98.21114,,,17,ccd+soa
+465175010812,465175010812,,iSucceed Middle School - 93,middle,6-8,public,regular,4651750,Northwestern Area School District 56-7,221 3rd St,Mellette,SD,57461,46115,45.156154,-98.500089,,,7,ccd
+465277000481,465277000481,4600504,Oelrichs Elementary - 02,elementary,PK-5,public,regular,4652770,Oelrichs School District 23-3,214 W 7th St,Oelrichs,SD,57763,46047,43.180363,-103.233657,5,,44,ccd+soa
+465277000482,465277000482,4600505,Oelrichs High School - 01,high,9-12,public,regular,4652770,Oelrichs School District 23-3,214 W 7th St,Oelrichs,SD,57763,46047,43.180363,-103.233657,1,,38,ccd+soa
+465277000608,465277000608,4600506,Oelrichs Jr. High - 03,middle,6-8,public,regular,4652770,Oelrichs School District 23-3,214 W 7th St,Oelrichs,SD,57763,46047,43.180363,-103.233657,2,,30,ccd+soa
+465427000487,465427000487,4600507,Parker Elementary - 02,elementary,PK-6,public,regular,4654270,Parker School District 60-4,335 W 1st St,Parker,SD,57053,46125,43.397104,-97.139844,6,,253,ccd+soa
+465427000488,465427000488,4600508,Parker High School - 01,high,9-12,public,regular,4654270,Parker School District 60-4,335 W 1st St,Parker,SD,57053,46125,43.397104,-97.139844,5,1,147,ccd+soa
+465427000925,465427000925,4600509,Parker Jr. High - 03,middle,7-8,public,regular,4654270,Parker School District 60-4,335 W 1st St,Parker,SD,57053,46125,43.397104,-97.139844,5,,69,ccd+soa
+465430000489,465430000489,4600510,Old Elm Spring Colony Elementary - 03,elementary,PK-8,public,regular,4654300,Parkston School District 33-3,42021 268th St,Parkston,SD,57366,46067,43.497294,-97.794332,7,,36,ccd+soa
+465430000490,465430000490,4600511,New Elm Spring Colony Elementary - 08,elementary,PK-8,public,regular,4654300,Parkston School District 33-3,41844 269th St,Ethan,SD,57334,46067,43.488292,-97.82728,3,,21,ccd+soa
+465430000491,465430000491,4600512,Parkston Elementary - 02,elementary,PK-5,public,regular,4654300,Parkston School District 33-3,102C S Chapman Dr,Parkston,SD,57366,46067,43.393375,-97.975615,7,,288,ccd+soa
+465430000492,465430000492,4600513,Parkston High School - 01,high,9-12,public,regular,4654300,Parkston School District 33-3,102A S Chapman Dr,Parkston,SD,57366,46067,43.393375,-97.975615,5,,123,ccd+soa
+465430000926,465430000926,4600514,Parkston Middle School - 05,middle,6-8,public,regular,4654300,Parkston School District 33-3,102A S Chapman Dr,Parkston,SD,57366,46067,43.393375,-97.975615,5,,90,ccd+soa
+465430001132,465430001132,4600891,Our Home,high,5-12,public,alternative,4654300,Parkston School District 33-3,102A S Chapman Dr,Parkston,SD,57366,46067,43.393375,-97.975615,,,29,ccd+soa
+465430001395,465430001395,4602167,Parkston Virtual School - 92,high,9-12,public,regular,4654300,Parkston School District 33-3,41844  269th St,Ethan,SD,57334,46067,43.488212,-97.830986,,,,ccd+soa
+465526000494,465526000494,4600515,Buchanan Elementary - 03,elementary,K-5,public,regular,4655260,Pierre School District 32-2,100 N Buchanan Ave,Pierre,SD,57501,46065,44.364155,-100.320718,5,1,422,ccd+soa
+465526000495,465526000495,4600516,Jefferson Elementary - 06,elementary,K-5,public,regular,4655260,Pierre School District 32-2,900 N Poplar Ave,Pierre,SD,57501,46065,44.379003,-100.354597,5,3,383,ccd+soa
+465526000500,465526000500,4600518,T F Riggs High School - 01,high,9-12,public,regular,4655260,Pierre School District 32-2,1010 E Broadway Ave,Pierre,SD,57501,46065,44.367886,-100.338698,5,1,808,ccd+soa
+465526000501,465526000501,4600519,Georgia Morse Middle School - 02,middle,6-8,public,regular,4655260,Pierre School District 32-2,309 E Capitol Ave,Pierre,SD,57501,46065,44.366982,-100.349033,5,1,681,ccd+soa
+465526001353,465526001353,4602122,Kennedy Elementary - 08,elementary,K-5,public,regular,4655260,Pierre School District 32-2,2306 Brookstone Loop,Pierre,SD,57501,46065,44.388608,-100.318996,5,,394,ccd+soa
+465571000507,465571000507,4600522,Plankinton Elementary - 02,elementary,PK-6,public,regular,4655710,Plankinton School District 01-1,404 E Davenport St,Plankinton,SD,57368,46003,43.711107,-98.479266,7,,152,ccd+soa
+465571000508,465571000508,4600523,Plankinton High School - 01,high,9-12,public,regular,4655710,Plankinton School District 01-1,404 E Davenport St,Plankinton,SD,57368,46003,43.711107,-98.479266,7,,98,ccd+soa
+465571000927,465571000927,4600524,Plankinton Jr. High - 03,middle,7-8,public,regular,4655710,Plankinton School District 01-1,404 E Davenport St,Plankinton,SD,57368,46003,43.711107,-98.479266,4,,30,ccd+soa
+465571001274,465571001274,4601746,Aurora Plains Academy High School - 05,high,9-12,public,alternative,4655710,Plankinton School District 01-1,1400 E 10th St,Plankinton,SD,57368,46003,43.724857,-98.46666,,,6,ccd+soa
+465571001276,465571001276,4601747,Aurora Plains Academy Middle School - 04,middle,4-8,public,alternative,4655710,Plankinton School District 01-1,1400 E 10th St,Plankinton,SD,57368,46003,43.724857,-98.46666,,,12,ccd+soa
+465571001401,465571001401,4602210,Dakota Reach - 06,high,9-12,public,special,4655710,Plankinton School District 01-1,1400 E 10th St,Plankinton,SD,57368,46003,43.724857,-98.46666,,,3,ccd+soa
+465571001415,465571001415,4602216,Dakota Reach Middle School - 07,middle,5-8,public,special,4655710,Plankinton School District 01-1,1400 E 10th St,Plankinton,SD,57368,46003,43.724857,-98.46666,,,3,ccd+soa
+465982000457,465982000457,4600534,Southwest Middle School - 38,middle,6-8,public,regular,4659820,Rapid City Area School District 51-4,4501 Park Dr,Rapid City,SD,57702,46103,44.040347,-103.280365,7,3,665,ccd+soa
+465982000525,465982000525,4600535,Stevens High School - 42,high,9-12,public,regular,4659820,Rapid City Area School District 51-4,4215 Raider Rd,Rapid City,SD,57702,46103,44.074636,-103.28997,6,5,1763,ccd+soa
+465982000527,465982000527,4600536,South Canyon Elementary - 15,elementary,K-5,public,regular,4659820,Rapid City Area School District 51-4,218 Nordbye Ln,Rapid City,SD,57702,46103,44.084271,-103.284778,5,1,259,ccd+soa
+465982000528,465982000528,4600537,East Middle School - 30,middle,6-8,public,regular,4659820,Rapid City Area School District 51-4,4860 Homestead St,Rapid City,SD,57703,46103,44.078202,-103.139214,,8,611,ccd+soa
+465982000529,465982000529,4600538,Central High School - 41,high,9-12,public,regular,4659820,Rapid City Area School District 51-4,433 Mt Rushmore Rd,Rapid City,SD,57701,46103,44.088232,-103.229793,3,3,2020,ccd+soa
+465982000530,465982000530,4600539,Woodrow Wilson Elementary - 17,elementary,K-5,public,regular,4659820,Rapid City Area School District 51-4,827 Franklin St,Rapid City,SD,57701,46103,44.070312,-103.233741,4,1,287,ccd+soa
+465982000532,465982000532,4600541,North Middle School - 35,middle,6-8,public,regular,4659820,Rapid City Area School District 51-4,1501 N Maple St,Rapid City,SD,57701,46103,44.099711,-103.213338,3,3,480,ccd+soa
+465982000533,465982000533,4600542,South Middle School - 36,middle,6-8,public,regular,4659820,Rapid City Area School District 51-4,2 Indiana St,Rapid City,SD,57701,46103,44.06294,-103.216683,3,1,502,ccd+soa
+465982000536,465982000536,4600543,General Beadle Elementary - 01,elementary,PK-5,public,regular,4659820,Rapid City Area School District 51-4,10 Van Buren St,Rapid City,SD,57701,46103,44.093776,-103.213219,2,4,441,ccd+soa
+465982000538,465982000538,,Black Hawk Elementary - 03,elementary,K-5,public,regular,4659820,Rapid City Area School District 51-4,7108 Seeaire St,Black Hawk,SD,57718,46093,44.153004,-103.317539,,,340,ccd
+465982000539,465982000539,4600546,Knollwood Heights Elementary - 08,elementary,K-5,public,regular,4659820,Rapid City Area School District 51-4,1701 Downing St,Rapid City,SD,57701,46103,44.100526,-103.207041,2,1,357,ccd+soa
+465982000540,465982000540,4600547,Canyon Lake Elementary - 04,elementary,PK-5,public,regular,4659820,Rapid City Area School District 51-4,1500 Evergreen Dr,Rapid City,SD,57702,46103,44.071523,-103.276468,4,5,297,ccd+soa
+465982000541,465982000541,4600548,Robbinsdale Elementary - 14,elementary,PK-5,public,regular,4659820,Rapid City Area School District 51-4,424 E Indiana St,Rapid City,SD,57701,46103,44.062311,-103.208449,3,2,324,ccd+soa
+465982000542,465982000542,4600549,Corral Drive Elementary - 21,elementary,K-5,public,regular,4659820,Rapid City Area School District 51-4,3736 Corral Dr,Rapid City,SD,57702,46103,44.039852,-103.280068,8,4,467,ccd+soa
+465982000547,465982000547,4600552,Pinedale Elementary - 11,elementary,K-5,public,regular,4659820,Rapid City Area School District 51-4,4901 W Chicago St,Rapid City,SD,57702,46103,44.085243,-103.301222,7,3,363,ccd+soa
+465982000548,465982000548,4600553,Grandview Elementary - 06,elementary,K-5,public,regular,4659820,Rapid City Area School District 51-4,3301 Grandview Dr,Rapid City,SD,57701,46103,44.053522,-103.217248,5,2,409,ccd+soa
+465982000549,465982000549,4600554,Meadowbrook Elementary - 10,elementary,K-5,public,regular,4659820,Rapid City Area School District 51-4,3125 W Flormann St,Rapid City,SD,57702,46103,44.063527,-103.270678,6,1,454,ccd+soa
+465982000550,465982000550,4600555,Horace Mann Elementary - 07,elementary,K-5,public,regular,4659820,Rapid City Area School District 51-4,902 Anamosa St,Rapid City,SD,57701,46103,44.096992,-103.230947,3,,293,ccd+soa
+465982000822,465982000822,4600556,West Middle School - 37,middle,6-8,public,regular,4659820,Rapid City Area School District 51-4,1003 Soo San Dr,Rapid City,SD,57702,46103,44.076113,-103.276286,5,2,603,ccd+soa
+465982000823,465982000823,4600557,Rapid Valley Elementary - 12,elementary,PK-5,public,regular,4659820,Rapid City Area School District 51-4,2601 Covington St,Rapid City,SD,57703,46103,44.060331,-103.144759,4,5,487,ccd+soa
+465982000824,465982000824,4600558,South Park Elementary - 16,elementary,K-5,public,regular,4659820,Rapid City Area School District 51-4,207 Flormann St,Rapid City,SD,57701,46103,44.064126,-103.222328,4,3,285,ccd+soa
+465982000969,465982000969,4600559,Valley View Elementary - 13,elementary,K-5,public,regular,4659820,Rapid City Area School District 51-4,4840 Homestead St,Rapid City,SD,57703,46103,44.077559,-103.139226,4,3,584,ccd+soa
+465982001072,465982001072,4600560,Jefferson Building - 64,combined,PK-12,public,special,4659820,Rapid City Area School District 51-4,21 St Joseph St,Rapid City,SD,57701,46103,44.07797,-103.216751,,1,35,ccd+soa
+465982001340,465982001340,4602102,Rapid City HS - 45,high,9-12,public,,4659820,Rapid City Area School District 51-4,601 Columbus Street,Rapid City,SD,57701,,44.076035,-103.228012,,1,,soa
+465982001341,465982001341,4602110,Lincoln Building - 44,high,12-12,public,special,4659820,Rapid City Area School District 51-4,851 West St,Rapid City,SD,57701,46103,44.07944,-103.241241,,,29,ccd+soa
+465982001409,465982001409,4602220,Wellfully - 65,combined,1-12,public,alternative,4659820,Rapid City Area School District 51-4,22 Waterloo St,Rapid City,SD,57701,46103,44.082774,-103.204931,,,11,ccd+soa
+465982001413,465982001413,4602200,Rapid City Online Elementary - 94,elementary,K-5,public,,4659820,Rapid City Area School District 51-4,625 9th Street,Rapid City,SD,57701,,44.080235,-103.233635,,,,soa
+465982001419,465982001419,4602217,Lakota Language Immersion - 23,elementary,K,public,,4659820,Rapid City Area School District 51-4,1500 Evergreen Drive,Rapid City,SD,57702,,44.071854,-103.274445,,,,soa
+465982001421,465982001421,4602201,Rapid City Online High School - 92,high,9-12,public,regular,4659820,Rapid City Area School District 51-4,625 9th St Ste 208,Rapid City,SD,57701,46103,44.080229,-103.233634,,,67,ccd+soa
+465982001423,465982001423,4602202,Rapid City Online Middle School - 93,middle,6-8,public,,4659820,Rapid City Area School District 51-4,625 9th Street,Rapid City,SD,57701,,44.080235,-103.233635,,,,soa
+466045000551,466045000551,4600561,Redfield Elementary - 03,elementary,PK-5,public,regular,4660450,Redfield School District 56-4,111 6th Ave E,Redfield,SD,57469,46115,44.87765,-98.515841,3,3,269,ccd+soa
+466045000552,466045000552,4600562,Redfield High School - 01,high,9-12,public,regular,4660450,Redfield School District 56-4,111 6th Ave E,Redfield,SD,57469,46115,44.87765,-98.515841,6,,152,ccd+soa
+466045000858,466045000858,4600563,Redfield Middle School - 02,middle,6-8,public,regular,4660450,Redfield School District 56-4,111 6th Ave E,Redfield,SD,57469,46115,44.87765,-98.515841,3,,103,ccd+soa
+466045001102,466045001102,4600564,Turtle Creek High School - 04,high,9-12,public,special,4660450,Redfield School District 56-4,17267 3rd St,Redfield,SD,57469,46115,44.886415,-98.524437,,,8,ccd+soa
+466045001362,466045001362,4602144,Turtle Creek Elementary School - 06,middle,2-8,public,special,4660450,Redfield School District 56-4,17267 3rd St,Redfield,SD,57469,46115,44.886415,-98.524437,,,,ccd+soa
+466045001420,466045001420,4602218,Redfield Virtual School - 92,high,9-12,public,regular,4660450,Redfield School District 56-4,111 E 6th Ave,Redfield,SD,57469,46115,44.87765,-98.515841,,,2,ccd+soa
+466336000556,466336000556,4600565,Rosholt Elementary - 02,elementary,K-5,public,regular,4663360,Rosholt School District 54-4,202 Finley Ave,Rosholt,SD,57260,46109,45.864163,-96.737101,6,2,87,ccd+soa
+466336000557,466336000557,4600566,Rosholt High School - 01,high,9-12,public,regular,4663360,Rosholt School District 54-4,202 Finley Ave,Rosholt,SD,57260,46109,45.864163,-96.737101,4,5,71,ccd+soa
+466336000558,466336000558,4600567,White Rock Colony Elementary - 03,elementary,K-8,public,regular,4663360,Rosholt School District 54-4,47788 102nd St,Rosholt,SD,57260,46109,45.908606,-96.622445,5,,21,ccd+soa
+466336001053,466336001053,4600568,Rosholt Middle School - 04,middle,6-8,public,regular,4663360,Rosholt School District 54-4,202 Finley Ave,Rosholt,SD,57260,46109,45.864163,-96.737101,3,2,48,ccd+soa
+466340000560,466340000560,4600569,Roslyn Elementary - 02,elementary,K-6,public,,4663400,Roslyn School District 18-2,302 East Bjornson Ave,Roslyn,SD,57261,,45.49696,-97.491005,,,,soa
+466340000561,466340000561,4600570,Roslyn High School - 01,high,9-12,public,,4663400,Roslyn School District 18-2,302 East Bjornson Ave,Roslyn,SD,57261,,45.496979,-97.491005,,,,soa
+466340000931,466340000931,4600571,Roslyn Junior High - 03,middle,7-8,public,,4663400,Roslyn School District 18-2,302 East Bjornson Ave,Roslyn,SD,57261,,45.496971,-97.491005,,,,soa
+466518000568,466518000568,,Scotland Elementary - 02,elementary,PK-4,public,regular,4665180,Scotland School District 04-3,711 4th St,Scotland,SD,57059,46009,43.14783,-97.715576,,,113,ccd
+466518000569,466518000569,,Scotland High School - 01,high,9-12,public,regular,4665180,Scotland School District 04-3,711 4th St,Scotland,SD,57059,46009,43.14783,-97.715576,,,77,ccd
+466518000933,466518000933,,Scotland Middle School - 05,middle,5-8,public,regular,4665180,Scotland School District 04-3,711 4th St,Scotland,SD,57059,46009,43.14783,-97.715576,,,83,ccd
+466546000573,466546000573,4600580,Batesland School - 01,elementary,PK-8,public,regular,4665460,Oglala Lakota County 65-1,206 School St,Batesland,SD,57716,46102,43.126945,-102.099905,2,,209,ccd+soa
+466546000574,466546000574,4600581,Wolf Creek School - 02,elementary,PK-8,public,regular,4665460,Oglala Lakota County 65-1,E Hwy 18,Pine Ridge,SD,57770,46102,43.047583,-102.460294,2,2,570,ccd+soa
+466546000575,466546000575,4600582,Red Shirt School - 04,elementary,PK-8,public,regular,4665460,Oglala Lakota County 65-1,38 Tatanka Nunpa,Hermosa,SD,57744,46102,43.665748,-102.896209,5,,49,ccd+soa
+466546000576,466546000576,4600583,Rockyford School - 03,elementary,PK-8,public,regular,4665460,Oglala Lakota County 65-1,14 BIA 33,Porcupine,SD,57772,46102,43.483251,-102.487613,2,,434,ccd+soa
+466546001262,466546001262,,Oglala Lakota County Virtual High School - 92,high,9-12,public,regular,4665460,Oglala Lakota County 65-1,14 New Wolf Creek Rd,Pine Ridge,SD,57716,46102,43.126945,-102.099905,,,167,ccd
+466546001273,466546001273,4601744,Shannon County Alternative School - 09,combined,K-8,public,,4665460,Oglala Lakota County 65-1,E Hwy 18,Pine Ridge,SD,57770,,43.047604,-102.460289,,,,soa
+466546001408,466546001408,4602196,Lakota Tech High School - 10,high,9-12,public,vocational,4665460,Oglala Lakota County 65-1,206 School St,Batesland,SD,57716,46102,43.045362,-102.458581,,,424,ccd+soa
+466627000579,466627000579,,Terry Redlin Elementary - 11,elementary,PK-5,public,regular,4666270,Sioux Falls School District 49-5,1721 E Austin St,Sioux Falls,SD,57103,46099,43.549039,-96.704954,,,437,ccd
+466627000581,466627000581,,Cleveland Elementary - 14,elementary,PK-5,public,regular,4666270,Sioux Falls School District 49-5,1000 S Edward Dr,Sioux Falls,SD,57103,46099,43.538069,-96.683743,,,479,ccd
+466627000583,466627000583,,Edison Middle School - 06,middle,6-8,public,regular,4666270,Sioux Falls School District 49-5,2101 S West Ave,Sioux Falls,SD,57105,46099,43.526274,-96.746967,,,943,ccd
+466627000585,466627000585,,Eugene Field A+ Elementary - 16,elementary,K-5,public,regular,4666270,Sioux Falls School District 49-5,501 S Highland Ave,Sioux Falls,SD,57103,46099,43.543337,-96.704215,,,421,ccd
+466627000587,466627000587,,Garfield Elementary - 19,elementary,PK-5,public,regular,4666270,Sioux Falls School District 49-5,705 S Roberts Dr,Sioux Falls,SD,57104,46099,43.539882,-96.756464,,,591,ccd
+466627000588,466627000588,,Harvey Dunn Elementary - 54,elementary,PK-5,public,regular,4666270,Sioux Falls School District 49-5,2400 S Bahnson Ave,Sioux Falls,SD,57103,46099,43.524183,-96.680264,,,662,ccd
+466627000590,466627000590,,Hayward Elementary - 38,elementary,PK-5,public,regular,4666270,Sioux Falls School District 49-5,400 N Valley View Rd,Sioux Falls,SD,57107,46099,43.550592,-96.798239,,,676,ccd
+466627000597,466627000597,,Laura B. Anderson Elementary - 10,elementary,PK-5,public,regular,4666270,Sioux Falls School District 49-5,1600 N Wayland Ave,Sioux Falls,SD,57103,46099,43.564131,-96.707329,,,330,ccd
+466627000598,466627000598,,Laura Wilder Elementary - 31,elementary,K-5,public,regular,4666270,Sioux Falls School District 49-5,2300 S Lyndale Ave,Sioux Falls,SD,57105,46099,43.524414,-96.753239,,,485,ccd
+466627000600,466627000600,,Lincoln High School - 02,high,9-12,public,regular,4666270,Sioux Falls School District 49-5,2900 S Cliff Ave,Sioux Falls,SD,57105,46099,43.51924,-96.70922,,,1934,ccd
+466627000602,466627000602,,Lowell Elementary - 28,elementary,PK-5,public,regular,4666270,Sioux Falls School District 49-5,710 W 18th St,Sioux Falls,SD,57104,46099,43.537085,-96.735974,,,423,ccd
+466627000604,466627000604,,Patrick Henry Middle School - 07,middle,6-8,public,regular,4666270,Sioux Falls School District 49-5,2200 S 5th Ave,Sioux Falls,SD,57105,46099,43.524963,-96.718042,,,953,ccd
+466627000606,466627000606,,Renberg Elementary - 42,elementary,K-5,public,regular,4666270,Sioux Falls School District 49-5,47260 258th St,Renner,SD,57055,46099,43.645988,-96.759668,,,162,ccd
+466627000607,466627000607,,Robert Frost Elementary - 18,elementary,PK-5,public,regular,4666270,Sioux Falls School District 49-5,3101 S 4th Ave,Sioux Falls,SD,57105,46099,43.516681,-96.721787,,,448,ccd
+466627000610,466627000610,,Washington High School - 01,high,9-12,public,regular,4666270,Sioux Falls School District 49-5,501 N Sycamore Ave,Sioux Falls,SD,57110,46099,43.553662,-96.67374,,,1859,ccd
+466627000611,466627000611,,Whittier Middle School - 08,middle,6-8,public,regular,4666270,Sioux Falls School District 49-5,930 E 6th St,Sioux Falls,SD,57103,46099,43.551965,-96.714676,,,716,ccd
+466627000770,466627000770,,Anne Sullivan Elementary - 20,elementary,PK-5,public,regular,4666270,Sioux Falls School District 49-5,3701 E 3rd St,Sioux Falls,SD,57103,46099,43.554048,-96.680888,,,627,ccd
+466627000813,466627000813,,Oscar Howe Elementary - 58,elementary,K-5,public,regular,4666270,Sioux Falls School District 49-5,2801 Valley View Rd,Sioux Falls,SD,57106,46099,43.519821,-96.801572,,,591,ccd
+466627000936,466627000936,,Hawthorne Elementary - 56,elementary,PK-5,public,regular,4666270,Sioux Falls School District 49-5,601 N Spring Ave,Sioux Falls,SD,57104,46099,43.55383,-96.73353,,,458,ccd
+466627000976,466627000976,,John F. Kennedy Elementary - 57,elementary,K-5,public,regular,4666270,Sioux Falls School District 49-5,4501 S Holbrook Ave,Sioux Falls,SD,57106,46099,43.503721,-96.80057,,,659,ccd
+466627001063,466627001063,,Roosevelt High School - 03,high,9-12,public,regular,4666270,Sioux Falls School District 49-5,6600 W 41st St,Sioux Falls,SD,57106,46099,43.516312,-96.807636,,,1776,ccd
+466627001064,466627001064,,John Harris Elementary - 23,elementary,PK-5,public,regular,4666270,Sioux Falls School District 49-5,3501 E 49th St,Sioux Falls,SD,57103,46099,43.507058,-96.683912,,,686,ccd
+466627001070,466627001070,,Memorial Middle School - 04,middle,6-8,public,regular,4666270,Sioux Falls School District 49-5,1401 S Sertoma Ave,Sioux Falls,SD,57106,46099,43.531976,-96.818186,,,1138,ccd
+466627001122,466627001122,,Community Campus - 41,high,12-12,public,special,4666270,Sioux Falls School District 49-5,2101 W 41st St Ste 47,Sioux Falls,SD,57105,46099,43.513329,-96.753929,,,62,ccd
+466627001128,466627001128,,All City Elementary - 50,elementary,K-5,public,regular,4666270,Sioux Falls School District 49-5,2511 W Brookings St,Sioux Falls,SD,57104,46099,43.559743,-96.7603,,,145,ccd
+466627001129,466627001129,,Challenge Center - 51,elementary,2-5,public,regular,4666270,Sioux Falls School District 49-5,3101 S 4th Ave,Sioux Falls,SD,57105,46099,43.516681,-96.721787,,,177,ccd
+466627001133,466627001133,,Summit Oaks-Residential - 48,combined,K-12,public,special,4666270,Sioux Falls School District 49-5,621 E Presentation Ave,Sioux Falls,SD,57104,46099,43.577644,-96.719507,,,19,ccd
+466627001138,466627001138,,Structured Teaching - 12,high,6-12,public,special,4666270,Sioux Falls School District 49-5,201 N West Ave,Sioux Falls,SD,57104,46099,43.548293,-96.748114,,,23,ccd
+466627001139,466627001139,,Bridges At Horace Mann - 52,elementary,K-5,public,regular,4666270,Sioux Falls School District 49-5,1401 E 26th St,Sioux Falls,SD,57105,46099,43.528923,-96.707896,,,55,ccd
+466627001175,466627001175,,Elementary Immersion Center - 43,elementary,K-5,public,regular,4666270,Sioux Falls School District 49-5,2511 W Brookings St,Sioux Falls,SD,57104,46099,43.559743,-96.7603,,,79,ccd
+466627001238,466627001238,,Discovery Elementary - 26,elementary,PK-5,public,regular,4666270,Sioux Falls School District 49-5,1506 S Discovery Ave,Sioux Falls,SD,57106,46099,43.532374,-96.820647,,,867,ccd
+466627001275,466627001275,,Rosa Parks Elementary - 15,elementary,K-5,public,regular,4666270,Sioux Falls School District 49-5,5701 E Red Oak Dr,Sioux Falls,SD,57710,46099,43.530866,-96.659647,,,610,ccd
+466627001300,466627001300,,RF Pettigrew Elementary - 17,elementary,PK-5,public,regular,4666270,Sioux Falls School District 49-5,7900 W 53rd St,Sioux Falls,SD,57106,46099,43.505552,-96.82449,,,910,ccd
+466627001305,466627001305,,CTE - 37,high,9-12,public,vocational,4666270,Sioux Falls School District 49-5,4700 W Career Cir,Sioux Falls,SD,57107,46099,43.561519,-96.782395,,,1,ccd
+466627001333,466627001333,,George McGovern Middle School -09,middle,6-8,public,regular,4666270,Sioux Falls School District 49-5,6221 W Maple St,Sioux Falls,SD,57107,46099,43.571919,-96.803785,,,747,ccd
+466627001344,466627001344,,Sonia Sotomayor Elementary - 65,elementary,PK-5,public,regular,4666270,Sioux Falls School District 49-5,1510 S Lake Ave,Sioux Falls,SD,57105,46099,43.531542,-96.744408,,,678,ccd
+466627001351,466627001351,,Susan B. Anthony Elementary - 66,elementary,PK-5,public,regular,4666270,Sioux Falls School District 49-5,2000 S Dakota Ave,Sioux Falls,SD,57105,46099,43.527318,-96.7294,,,491,ccd
+466627001368,466627001368,,ARISE Shelter Care - 71,combined,K-12,public,alternative,4666270,Sioux Falls School District 49-5,621 E Presentation St,Sioux Falls,SD,57104,46099,43.577644,-96.719507,,,4,ccd
+466627001396,466627001396,,Axtell Park Middle School - 47,middle,6-8,public,alternative,4666270,Sioux Falls School District 49-5,201 N West Ave,Sioux Falls,SD,57104,46099,43.548182,-96.747402,,,30,ccd
+466627001412,466627001412,,Jefferson High School - 67,high,9-12,public,regular,4666270,Sioux Falls School District 49-5,1600 N Marion Rd,Sioux Falls,SD,57101,46099,43.565198,-96.787442,,,1840,ccd
+466627001425,466627001425,,Ben Reifel Middle School - 68,middle,6-8,public,regular,4666270,Sioux Falls School District 49-5,6700 E 41st St,Sioux Falls,SD,57110,46099,43.516525,-96.642565,,,959,ccd
+466627001433,466627001433,4602222,Avera Behavioral Health Program - 82,combined,K-12,public,alternative,4666270,Sioux Falls School District 49-5,4400 W 69th St,Sioux Falls,SD,57108,46083,43.491009,-96.778564,,,8,ccd+soa
+466627001434,466627001434,4602221,Avera Adolescent Addiction Care Program - 81,high,6-12,public,alternative,4666270,Sioux Falls School District 49-5,4400 W 69th St,Sioux Falls,SD,57108,46083,43.491009,-96.778564,,,1,ccd+soa
+466627010810,466627010810,,The Learning Lab Early Childhood - 74,other,PK-PK,public,regular,4666270,Sioux Falls School District 49-5,2205 N Career Ave,Sioux Falls,SD,57107,46099,43.568259,-96.782073,,,67,ccd
+466630000612,466630000612,4600616,Sioux Valley High School - 01,high,9-12,public,regular,4666300,Sioux Valley School District 05-5,200 Hansina Ave,Volga,SD,57071,46011,44.322091,-96.920134,6,,206,ccd+soa
+466630000613,466630000613,4600617,Sioux Valley Middle School - 04,middle,6-8,public,regular,4666300,Sioux Valley School District 05-5,200 Hansina Ave,Volga,SD,57071,46011,44.322091,-96.920134,6,,159,ccd+soa
+466630000614,466630000614,4600618,Sioux Valley Elementary - 02,elementary,K-5,public,regular,4666300,Sioux Valley School District 05-5,200 Hansina Ave,Volga,SD,57071,46011,44.322091,-96.920134,6,,350,ccd+soa
+466693000392,466693000392,4600623,West Elementary - 03,elementary,1-2,public,regular,4666930,Spearfish School District 40-2,920 W King St,Spearfish,SD,57783,46081,44.492789,-103.871991,,2,348,ccd+soa
+466693000401,466693000401,4600624,Creekside Elementary - 07,elementary,3-5,public,regular,4666930,Spearfish School District 40-2,2325 N Ave,Spearfish,SD,57783,46081,44.508244,-103.861576,5,2,519,ccd+soa
+466693000622,466693000622,4600625,Spearfish Middle School - 05,middle,6-8,public,regular,4666930,Spearfish School District 40-2,1600 N Canyon,Spearfish,SD,57783,46081,44.499962,-103.863096,6,1,573,ccd+soa
+466693000623,466693000623,4600626,Spearfish High School - 01,high,9-12,public,regular,4666930,Spearfish School District 40-2,1725 N Main,Spearfish,SD,57783,46081,44.500938,-103.862417,7,1,771,ccd+soa
+466693001304,466693001304,4601847,Black Hills Education Connections - 06,high,10-12,public,,4666930,Spearfish School District 40-2,2910 4th Avenue,Spearfish,SD,57783,,44.4748,-103.811142,,,,soa
+466693001342,466693001342,4602109,Mountain View Elementary - 08,elementary,K-K,public,regular,4666930,Spearfish School District 40-2,400 E Hudson,Spearfish,SD,57783,46081,44.489992,-103.854449,,,166,ccd+soa
+466693001346,466693001346,4602111,Spearfish Academy at Canyon Hills Elementary - 09,middle,4-8,public,alternative,4666930,Spearfish School District 40-2,2519 Windmill Dr,Spearfish,SD,57783,46081,44.484457,-103.817798,,,7,ccd+soa
+466693001347,466693001347,4602112,Spearfish Academy at Canyon Hills High School - 10,high,9-12,public,alternative,4666930,Spearfish School District 40-2,2519 Windmill Dr,Spearfish,SD,57783,46081,44.484457,-103.817798,,,18,ccd+soa
+466993000633,466993000633,4600630,Sturgis Brown High School - 01,high,9-12,public,regular,4669930,Meade School District 46-1,12930 E Hwy 34,Sturgis,SD,57785,46093,44.417025,-103.465181,6,4,839,ccd+soa
+466993000637,466993000637,4600631,Sturgis Elementary - 03,elementary,K-4,public,regular,4669930,Meade School District 46-1,1121 Ballpark Rd,Sturgis,SD,57785,46093,44.402819,-103.516084,6,4,538,ccd+soa
+466993000644,466993000644,4600632,Piedmont Valley Elementary - 05,elementary,K-4,public,regular,4669930,Meade School District 46-1,16159 2nd St,Piedmont,SD,57769,46093,44.232993,-103.392417,6,7,534,ccd+soa
+466993000652,466993000652,,Whitewood Elementary - 04,elementary,PK-5,public,regular,4669930,Meade School District 46-1,603 Garfield St,Whitewood,SD,57793,46081,44.463256,-103.63549,,,124,ccd
+466993000653,466993000653,4600634,Sturgis Williams Middle School - 02,middle,5-8,public,regular,4669930,Meade School District 46-1,1425 Cedar St,Sturgis,SD,57785,46093,44.410654,-103.513827,5,1,485,ccd+soa
+466993000734,466993000734,4600635,Alkali Elementary - 07,combined,K-8,public,,4669930,Meade School District 46-1,14758 Alkali Rd,Sturgis,SD,57785,,44.423462,-103.386795,,,,soa
+466993000735,466993000735,,Hereford Elementary - 08,elementary,K-8,public,regular,4669930,Meade School District 46-1,15998 Cross S Rd,Hereford,SD,57785,46093,44.401973,-102.864928,,,13,ccd
+466993000736,466993000736,,Central Meade County School - 09,elementary,K-8,public,regular,4669930,Meade School District 46-1,19625 Ball Field Road,Union Center,SD,57787,46093,44.558744,-102.663419,,,48,ccd
+466993000740,466993000740,4600641,Elm Springs Elementary - 13,elementary,K-8,public,regular,4669930,Meade School District 46-1,21309 Elm Springs Rd,Wasta,SD,57791,46093,44.311953,-102.528459,,,11,ccd+soa
+466993000741,466993000741,,Opal Elementary - 15,elementary,K-8,public,regular,4669930,Meade School District 46-1,18010 Opal Rd,Opal,SD,57765,46093,44.892909,-102.450241,,,14,ccd
+466993001236,466993001236,,Atall Elementary - 17,elementary,K-8,public,regular,4669930,Meade School District 46-1,16375 Atall Rd,Union Center,SD,57787,46093,44.640362,-102.788662,,,7,ccd
+466993001383,466993001383,4602147,Sturgis Intermediate School - 06,elementary,5,public,,4669930,Meade School District 46-1,1230 Douglas Street,Sturgis,SD,57785,,44.411293,-103.513771,,,,soa
+466993001392,466993001392,4602160,Stagebarn Middle School - 10,middle,5-8,public,regular,4669930,Meade School District 46-1,12500 Sturgis Rd,Summerset,SD,57769,46093,44.201538,-103.354398,4,,422,ccd+soa
+467014000662,467014000662,,Summit Elementary - 02,elementary,PK-8,public,regular,4670140,Summit School District 54-6,400 W Sherman Ave,Summit,SD,57266,46109,45.304643,-97.040245,,,135,ccd
+467014000663,467014000663,,Summit High School - 01,high,9-12,public,regular,4670140,Summit School District 54-6,400 W Sherman Ave,Summit,SD,57266,46109,45.304643,-97.040245,,,51,ccd
+467188000664,467188000664,4600654,Timber Lake Elementary - 02,elementary,PK-5,public,regular,4671880,Timber Lake School District 20-3,500 Main St,Timber Lake,SD,57656,46041,45.426304,-101.074558,8,,198,ccd+soa
+467188000665,467188000665,4600655,Timber Lake High School - 01,high,9-12,public,regular,4671880,Timber Lake School District 20-3,500 Main St,Timber Lake,SD,57656,46041,45.426304,-101.074558,10,1,110,ccd+soa
+467188000940,467188000940,4600656,Timber Lake Middle School - 03,middle,6-8,public,regular,4671880,Timber Lake School District 20-3,500 Main St,Timber Lake,SD,57656,46041,45.426304,-101.074558,7,,81,ccd+soa
+467209000503,467209000503,,Klein Elementary - 08,elementary,K-8,public,regular,4672090,Todd County School District 66-1,28959 299th St,Valentine,NE,69201,46121,43.20776,-100.41247,,,6,ccd
+467209000504,467209000504,,Lakeview Elementary - 09,elementary,K-8,public,regular,4672090,Todd County School District 66-1,26886 299th St,Crookston,NE,69212,46121,43.075374,-100.750055,,,40,ccd
+467209000506,467209000506,,Littleburg Elementary - 12,elementary,K-8,public,regular,4672090,Todd County School District 66-1,28406 300 1st St,Valentine,NE,69201,46121,43.04637,-100.451627,,,17,ccd
+467209000509,467209000509,4600657,O'Kreek Elementary - 14,elementary,K-8,public,regular,4672090,Todd County School District 66-1,44 School St,O'Kreek,SD,57563,46121,43.357875,-100.390154,3,,20,ccd+soa
+467209000669,467209000669,4600658,He Dog Elementary - 05,elementary,K-8,public,regular,4672090,Todd County School District 66-1,25300 BIA #4,Parmelee,SD,57566,46121,43.29861,-101.060619,,,200,ccd+soa
+467209000675,467209000675,,Rosebud Elementary - 04,elementary,K-5,public,regular,4672090,Todd County School District 66-1,405 Spotted Tail Dr,Rosebud,SD,57570,46121,43.232892,-100.856601,,,294,ccd
+467209000677,467209000677,,Spring Creek Elementary - 07,elementary,K-8,public,regular,4672090,Todd County School District 66-1,Spring Creek Rte,St Francis,SD,57572,46121,43.118998,-101.030573,,,60,ccd
+467209000678,467209000678,4600661,Todd County High School - 01,high,9-12,public,regular,4672090,Todd County School District 66-1,820 Main St,Mission,SD,57555,46121,43.300519,-100.657345,1,3,471,ccd+soa
+467209000814,467209000814,4600662,Todd County Middle School - 10,middle,6-8,public,regular,4672090,Todd County School District 66-1,27000 US Hwy 83,Mission,SD,57555,46121,43.298059,-100.654438,2,,373,ccd+soa
+467209000864,467209000864,4600663,Resource Center - 11,combined,K-12,public,special,4672090,Todd County School District 66-1,815 Ave D,Mission,SD,57555,46121,43.299798,-100.659517,,,6,ccd+soa
+467209001349,467209001349,4602104,Todd County Elementary - 16,elementary,K-5,public,regular,4672090,Todd County School District 66-1,27011 US Highway 83,Mission,SD,57555,46121,43.294531,-100.655611,2,,509,ccd+soa
+467209001376,467209001376,4602148,Todd County Achievement High School - 17,high,9-12,public,alternative,4672090,Todd County School District 66-1,815 Ave D,Mission,SD,57555,46121,43.299798,-100.659517,,,39,ccd+soa
+467209001386,467209001386,4602149,Todd County Achievement Middle School - 18,middle,6-8,public,alternative,4672090,Todd County School District 66-1,181 W Denver St,Mission,SD,57555,46121,43.300545,-100.659347,,,14,ccd+soa
+467245000050,467245000050,4600666,Tripp-Delmont High School - 01,high,9-12,public,regular,4672450,Tripp-Delmont School District 33-5,105 S Sloan,Tripp,SD,57376,46067,43.225866,-97.967675,9,3,35,ccd+soa
+467245000059,467245000059,4600667,Tripp-Delmont Jr. High - 02,middle,7-8,public,regular,4672450,Tripp-Delmont School District 33-5,105 S Sloan,Tripp,SD,57376,46067,43.225866,-97.967675,4,,20,ccd+soa
+467245000062,467245000062,4600668,Tripp Elementary - 03,elementary,PK-6,public,regular,4672450,Tripp-Delmont School District 33-5,105 S Sloan,Tripp,SD,57376,46067,43.225866,-97.967675,3,,85,ccd+soa
+467245000067,467245000067,4600670,Greenwood Colony Elementary - 05,elementary,K-8,public,regular,4672450,Tripp-Delmont School District 33-5,28781 402nd Ave,Delmont,SD,57330,46043,43.211891,-98.149867,,,3,ccd+soa
+467245001091,467245001091,4600671,Clearfield Colony Elementary - 07,elementary,K-8,public,regular,4672450,Tripp-Delmont School District 33-5,40248 293rd Ave,Delmont,SD,57330,46023,43.146443,-98.138737,,,22,ccd+soa
+467437000300,467437000300,,Austin Elementary - 03,elementary,PK-1,public,regular,4674370,Vermillion School District 13-1,300 High St,Vermillion,SD,57069,46027,42.782799,-96.935622,,,277,ccd
+467437000301,467437000301,,Jolley Elementary - 04,elementary,2-5,public,regular,4674370,Vermillion School District 13-1,224 S University,Vermillion,SD,57069,46027,42.776333,-96.923836,,,383,ccd
+467437000690,467437000690,,Vermillion Middle School - 02,middle,6-8,public,regular,4674370,Vermillion School District 13-1,422 Princeton St,Vermillion,SD,57069,46027,42.784144,-96.940005,,,332,ccd
+467437000691,467437000691,,Vermillion High School - 01,high,9-12,public,regular,4674370,Vermillion School District 13-1,1001 E Main St,Vermillion,SD,57069,46027,42.77824,-96.913846,,,440,ccd
+467452000692,467452000692,4600684,Viborg-Hurley Elementary - 02,elementary,PK-4,public,regular,4674520,Viborg-Hurley School District 60-6,203 W Park Ave,Viborg,SD,57070,46125,43.169702,-97.084454,,,154,ccd+soa
+467452000693,467452000693,4600685,Viborg-Hurley High School - 01,high,9-12,public,regular,4674520,Viborg-Hurley School District 60-6,203 W Park Ave,Viborg,SD,57070,46125,43.169702,-97.084454,,,125,ccd+soa
+467452000961,467452000961,4602081,Viborg-Hurley Middle School - 03,middle,5-8,public,regular,4674520,Viborg-Hurley School District 60-6,501 Adams St,Hurley,SD,57036,46125,43.282328,-97.094432,4,,113,ccd+soa
+467452001301,467452001301,4601849,Cameron Colony Elementary - 04,elementary,K-8,public,regular,4674520,Viborg-Hurley School District 60-6,28971 447th Ave,Viborg,SD,57070,46125,43.188253,-97.262566,,,14,ccd+soa
+467542000694,467542000694,4600687,Wagner Elementary - 02,elementary,K-4,public,regular,4675420,Wagner Community School District 11-4,101 Walnut Ave SW,Wagner,SD,57380,46023,43.080149,-98.304695,4,1,323,ccd+soa
+467542000695,467542000695,4600688,Wagner High School - 01,high,9-12,public,regular,4675420,Wagner Community School District 11-4,101 Walnut Ave SW,Wagner,SD,57380,46023,43.080149,-98.304695,6,,189,ccd+soa
+467542000942,467542000942,4600689,Wagner Middle School - 03,middle,5-8,public,regular,4675420,Wagner Community School District 11-4,101 Walnut Ave SW,Wagner,SD,57380,46023,43.080149,-98.304695,4,,274,ccd+soa
+467542001278,467542001278,,Early Learning Center - 04,other,PK-PK,public,regular,4675420,Wagner Community School District 11-4,101 Walnut Ave SW,Wagner,SD,57380,46023,43.080149,-98.304695,,,114,ccd
+467560000698,467560000698,4600693,Wakpala Elementary - 02,elementary,K-5,public,regular,4675600,Smee School District 15-3,12250 SD Hwy 1806,Wakpala,SD,57658,46031,45.625001,-100.52253,5,,84,ccd+soa
+467560000699,467560000699,4600694,Wakpala High School - 01,high,9-12,public,regular,4675600,Smee School District 15-3,12250 SD Hwy 1806,Wakpala,SD,57658,46031,45.625001,-100.52253,1,1,64,ccd+soa
+467560001326,467560001326,4602090,Wakpala Middle School - 04,middle,6-8,public,regular,4675600,Smee School District 15-3,12250 SD Hwy 1806,Wakpala,SD,57658,46031,45.625001,-100.52253,3,,35,ccd+soa
+467566000704,467566000704,,Wall Elementary - 02,elementary,K-5,public,regular,4675660,Wall School District 51-5,401 S Blvd W,Wall,SD,57790,46103,43.990186,-102.247499,,,119,ccd
+467566000705,467566000705,,Wall High School - 01,high,9-12,public,regular,4675660,Wall School District 51-5,401 S Blvd W,Wall,SD,57790,46103,43.990186,-102.247499,,,99,ccd
+467566000779,467566000779,4600699,Big White Elementary - 08,elementary,K-6,public,regular,4675660,Wall School District 51-5,19910 222nd St,Quinn,SD,57775,46103,44.183139,-102.228807,,,,ccd+soa
+467566001057,467566001057,,Wall Middle School - 06,middle,6-8,public,regular,4675660,Wall School District 51-5,401 S Blvd W,Wall,SD,57790,46103,43.990186,-102.247499,,,59,ccd
+467602000708,467602000708,4600703,Warner Elementary - 02,elementary,K-5,public,regular,4676020,Warner School District 06-5,110 1st Ave SW,Warner,SD,57479,46013,45.323919,-98.497723,8,1,149,ccd+soa
+467602000709,467602000709,4600704,Warner High School - 01,high,9-12,public,regular,4676020,Warner School District 06-5,110 1st Ave SW,Warner,SD,57479,46013,45.323919,-98.497723,10,1,90,ccd+soa
+467602000710,467602000710,4600705,Warner Middle School - 03,middle,6-8,public,regular,4676020,Warner School District 06-5,110 1st Ave SW,Warner,SD,57479,46013,45.323919,-98.497723,8,,73,ccd+soa
+467662000713,467662000713,4600707,McKinley Elementary - 06,elementary,PK-4,public,regular,4676620,Watertown School District 14-4,5 12th St SW,Watertown,SD,57201,46029,44.902324,-97.134975,7,3,255,ccd+soa
+467662000714,467662000714,4600708,Mellette Elementary - 07,elementary,PK-4,public,regular,4676620,Watertown School District 14-4,619 2nd St NW,Watertown,SD,57201,46029,44.908983,-97.118104,6,2,235,ccd+soa
+467662000716,467662000716,4600709,Roosevelt Elementary - 08,elementary,PK-4,public,regular,4676620,Watertown School District 14-4,412 2nd St SE,Watertown,SD,57201,46029,44.894618,-97.112582,4,1,148,ccd+soa
+467662000717,467662000717,4600710,Watertown High School - 01,high,9-12,public,regular,4676620,Watertown School District 14-4,200 NE 9th St,Watertown,SD,57201,46029,44.903156,-97.097702,5,1,1222,ccd+soa
+467662000718,467662000718,4600711,Watertown Middle School - 02,middle,7-8,public,regular,4676620,Watertown School District 14-4,1700 11th St NE,Watertown,SD,57201,46029,44.922054,-97.095568,7,,587,ccd+soa
+467662000944,467662000944,4600712,Lincoln Elementary - 05,elementary,PK-4,public,regular,4676620,Watertown School District 14-4,1100 13th St NE,Watertown,SD,57201,46029,44.912623,-97.093245,9,,338,ccd+soa
+467662001083,467662001083,4600713,Jefferson Elementary - 09,elementary,PK-4,public,regular,4676620,Watertown School District 14-4,1701 N Maple St,Watertown,SD,57201,46029,44.921827,-97.112308,6,1,332,ccd+soa
+467662001378,467662001378,4602127,Watertown Intermediate School - 13,middle,5-6,public,regular,4676620,Watertown School District 14-4,601 11th St NE,Watertown,SD,57201,46029,44.908103,-97.09802,6,,556,ccd+soa
+467662001435,467662001435,,Sunrise Colony - 15,elementary,K-8,public,regular,4676620,Watertown School District 14-4,45425 152nd St,Summit,SD,57266,46051,45.177266,-97.117118,,,17,ccd
+467668000719,467668000719,4600714,Waubay Elementary - 02,elementary,PK-6,public,regular,4676680,Waubay School District 18-3,202 W School Rd,Waubay,SD,57273,46037,45.338862,-97.30804,8,,77,ccd+soa
+467668000720,467668000720,4600715,Waubay High School - 01,high,9-12,public,regular,4676680,Waubay School District 18-3,202 W School Rd,Waubay,SD,57273,46037,45.338862,-97.30804,2,1,68,ccd+soa
+467668000945,467668000945,4600716,Waubay Middle School - 03,middle,7-8,public,regular,4676680,Waubay School District 18-3,202 W School Rd,Waubay,SD,57273,46037,45.338862,-97.30804,2,,27,ccd+soa
+467674000721,467674000721,,Waverly-South Shore Elementary - 02,elementary,PK-5,public,regular,4676740,Waverly School District 14-5,319 Mary Pl,Waverly,SD,57201,46029,44.999725,-96.969521,,,113,ccd
+467674000722,467674000722,,Waverly-South Shore High School - 01,high,9-12,public,regular,4676740,Waverly School District 14-5,319 Mary Pl,Waverly,SD,57201,46029,44.999725,-96.969521,,,90,ccd
+467674000946,467674000946,,Waverly-South Shore Middle School - 03,middle,6-8,public,regular,4676740,Waverly School District 14-5,319 Mary Pl,Waverly,SD,57201,46029,44.999725,-96.969521,,,60,ccd
+467674001283,467674001283,4601771,South Shore Elementary - 04,elementary,"PK, K-5",public,,4676740,Waverly School District 14-5,203 South School St,South Shore,SD,57263,,45.104515,-96.930283,,,,soa
+467699000723,467699000723,4600720,Webster Area Elementary - 03,elementary,PK-5,public,regular,4676990,Webster Area 18-5,102 E Ninth Ave,Webster,SD,57274,46037,45.333688,-97.519029,6,,270,ccd+soa
+467699000724,467699000724,4600721,Webster Area High School - 01,high,9-12,public,regular,4676990,Webster Area 18-5,102 E Ninth Ave,Webster,SD,57274,46037,45.333688,-97.519029,6,1,160,ccd+soa
+467699000947,467699000947,4600722,Webster Area Middle School - 02,middle,6-8,public,regular,4676990,Webster Area 18-5,102 E Ninth Ave,Webster,SD,57274,46037,45.333688,-97.519029,7,,118,ccd+soa
+467746000076,467746000076,4600726,Wessington Springs Jr. High - 04,middle,7-8,public,regular,4677460,Wessington Springs School District 36-2,302 Dakota Ave N,Wessington Springs,SD,57382,46073,44.081727,-98.570191,7,1,42,ccd+soa
+467746000731,467746000731,4600727,Spring Valley Colony Elementary - 05,elementary,K-8,public,regular,4677460,Wessington Springs School District 36-2,23064 365th Ave,Wessington Springs,SD,57382,46073,44.040852,-98.886987,,,19,ccd+soa
+467746000732,467746000732,4600728,Wessington Springs Elementary - 02,elementary,PK-6,public,regular,4677460,Wessington Springs School District 36-2,904 2nd St NE,Wessington Springs,SD,57382,46073,44.082609,-98.559452,5,,140,ccd+soa
+467746000733,467746000733,4600729,Wessington Springs High School - 01,high,9-12,public,regular,4677460,Wessington Springs School District 36-2,302 Dakota Ave N,Wessington Springs,SD,57382,46073,44.081727,-98.570191,6,,90,ccd+soa
+467746001372,467746001372,4602150,Wessington Springs Middle School Cyber School - 93,middle,7-8,public,regular,4677460,Wessington Springs School District 36-2,302 Dakota Ave N,Wessington Springs,SD,57382,46073,44.081727,-98.570191,,,23,ccd+soa
+467746001374,467746001374,4602151,Wessington Springs High School Cyber School - 92,high,9-12,public,regular,4677460,Wessington Springs School District 36-2,302 Dakota Ave N,Wessington Springs,SD,57382,46073,44.081727,-98.570191,1,,108,ccd+soa
+467746001380,467746001380,4602152,Wessington Springs Elementary Cyber School - 94,elementary,K-6,public,regular,4677460,Wessington Springs School District 36-2,904 2nd St NE,Wessington Springs,SD,57382,46073,44.082609,-98.559452,,,7,ccd+soa
+467830000012,467830000012,,Deubrook High School - 01,high,9-12,public,regular,4678300,Deubrook Area School District 05-6,100 School Ave,White,SD,57276,46011,44.433892,-96.649213,,,107,ccd
+467830000016,467830000016,,Deubrook Jr. High - 02,middle,7-8,public,regular,4678300,Deubrook Area School District 05-6,100 School Ave,White,SD,57276,46011,44.433892,-96.649213,,,42,ccd
+467830000559,467830000559,4600733,Deubrook Elementary - 03,elementary,PK-6,public,regular,4678300,Deubrook Area School District 05-6,695 Palisades Ave,Toronto,SD,57268,46039,44.570138,-96.640298,5,,213,ccd+soa
+467830001154,467830001154,,Norfeld Colony Elementary - 07,elementary,K-8,public,regular,4678300,Deubrook Area School District 05-6,20426 482nd Ave,White,SD,57276,46011,44.424491,-96.559367,,,28,ccd
+467830001320,467830001320,,Red Willow Colony School - 09,elementary,K-8,public,regular,4678300,Deubrook Area School District 05-6,20019 474th Ave,White,SD,57276,46011,44.529821,-96.7348,,,27,ccd
+467851000745,467851000745,4600734,White Lake Elementary - 02,elementary,PK-5,public,regular,4678510,White Lake School District 01-3,410 E 4th St,White Lake,SD,57383,46003,43.72391,-98.708455,4,,66,ccd+soa
+467851000746,467851000746,4600735,White Lake High School - 01,high,9-12,public,regular,4678510,White Lake School District 01-3,410 E 4th St,White Lake,SD,57383,46003,43.72391,-98.708455,2,,35,ccd+soa
+467851000950,467851000950,4600736,White Lake Middle School - 03,middle,6-8,public,regular,4678510,White Lake School District 01-3,410 E 4th St,White Lake,SD,57383,46003,43.72391,-98.708455,2,,23,ccd+soa
+467857000749,467857000749,4600737,Norris Elementary - 08,elementary,K-5,public,regular,4678570,White River School District 47-1,331 School Loop,Norris,SD,57560,46095,43.470623,-101.202451,3,,46,ccd+soa
+467857000753,467857000753,4600738,White River Elementary - 02,elementary,PK-5,public,regular,4678570,White River School District 47-1,501 E 3rd St,White River,SD,57579,46095,43.568131,-100.743168,3,,164,ccd+soa
+467857000754,467857000754,4600739,White River High School - 01,high,9-12,public,regular,4678570,White River School District 47-1,501 E 3rd St,White River,SD,57579,46095,43.568069,-100.744477,2,2,118,ccd+soa
+467857000760,467857000760,4600740,Prairie View Elementary - 05,elementary,K-5,public,,4678570,White River School District 47-1,S 2nd and Brock St,White River,SD,57579,,43.567825,-100.743965,,,,soa
+467857000951,467857000951,4600742,White River Middle School - 04,middle,6-8,public,regular,4678570,White River School District 47-1,501 E 3rd St,White River,SD,57579,46095,43.568582,-100.743908,4,,88,ccd+soa
+467935000755,467935000755,,Willow Lake Elementary - 02,elementary,PK-5,public,regular,4679350,Willow Lake School District 12-3,400 Garfield Ave,Willow Lake,SD,57278,46025,44.628905,-97.636953,,,150,ccd
+467935000756,467935000756,,Willow Lake High School - 01,high,9-12,public,regular,4679350,Willow Lake School District 12-3,400 Garfield Ave,Willow Lake,SD,57278,46025,44.628905,-97.636953,,,56,ccd
+467935000952,467935000952,,Willow Lake Middle School - 03,middle,6-8,public,regular,4679350,Willow Lake School District 12-3,400 Garfield Ave,Willow Lake,SD,57278,46025,44.628905,-97.636953,,,63,ccd
+467935001067,467935001067,,Mayfield Colony Elementary - 04,elementary,K-8,public,regular,4679350,Willow Lake School District 12-3,43188 Mayfield Rd,Willow Lake,SD,57278,46025,44.696133,-97.576941,,,32,ccd
+467935001137,467935001137,,Shamrock Colony Elementary - 05,elementary,K-8,public,regular,4679350,Willow Lake School District 12-3,19087 413th Ave,Carpenter,SD,57322,46005,44.620142,-97.956724,,,21,ccd
+467935001297,467935001297,4601850,Collins Colony Elementary - 06,elementary,K-8,public,regular,4679350,Willow Lake School District 12-3,19606 Collins Ave.,Iroquois,SD,57353,46025,44.547227,-97.697432,,,16,ccd+soa
+467971000479,467971000479,4600747,Winner Elementary - 04,elementary,PK-5,public,regular,4679710,Winner School District 59-2,825 W 3rd St,Winner,SD,57580,46123,43.374548,-99.868722,3,1,455,ccd+soa
+467971000781,467971000781,4600748,Winner High School - 01,high,9-12,public,regular,4679710,Winner School District 59-2,431 E 7th St,Winner,SD,57580,46123,43.370926,-99.852537,5,1,210,ccd+soa
+467971000782,467971000782,4600749,Winner Middle School - 02,middle,6-8,public,regular,4679710,Winner School District 59-2,431 E 7th St,Winner,SD,57580,46123,43.370926,-99.852537,4,2,160,ccd+soa
+467971000867,467971000867,4600752,Hamill Elementary - 14,combined,K-8,public,,4679710,Winner School District 59-2,31905 Dejong Rd,Hamill,SD,57534,,43.594429,-99.681618,,,,soa
+468010000546,468010000546,4600755,Wolsey Wessington Middle School - 03,middle,6-8,public,regular,4680100,Wolsey Wessington School District 02-6,375 Ash St SE,Wolsey,SD,57384,46005,44.406342,-98.470181,5,1,76,ccd+soa
+468010000783,468010000783,4600756,Wolsey Wessington Elementary - 02,elementary,PK-5,public,regular,4680100,Wolsey Wessington School District 02-6,375 Ash St SE,Wolsey,SD,57384,46005,44.406342,-98.470181,5,,140,ccd+soa
+468010000784,468010000784,4600757,Wolsey Wessington High School - 01,high,9-12,public,regular,4680100,Wolsey Wessington School District 02-6,375 Ash St SE,Wolsey,SD,57384,46005,44.406342,-98.470181,6,2,102,ccd+soa
+468012001001,468012001001,4600758,Developmental Disabilities Program - 01,combined,PK-12,public,special,4680120,Black Hills Special Services Cooperative,2885 Dickson Dr,Sturgis,SD,57785,46093,44.39284,-103.50164,,,,ccd+soa
+468012001308,468012001308,4600760,Black Hills Academy at Canyon Hills High School - 07,high,9-12,public,alternative,4680120,Black Hills Special Services Cooperative,2519 Windmill Dr,Spearfish,SD,57783,46081,44.484457,-103.817798,,,,ccd+soa
+468012001366,468012001366,4602153,Black Hills Academy at Canyon Hills - 08,middle,4-8,public,alternative,4680120,Black Hills Special Services Cooperative,2519 Windmill Dr,Spearfish,SD,57783,46081,44.484457,-103.817798,,,,ccd+soa
+468013000787,468013000787,4600762,Wood Elementary - 02,combined,"PK, K-8",public,,4680130,Wood School District 47-2,114 South Dakota St,Wood,SD,57585,,43.499142,-100.476532,,,,soa
+468017001003,468017001003,4600764,Lake Area Multi-District,high,9-12,public,,4680170,Northeast Technical High School,1311 3rd Avenue Northeast,Watertown,SD,57201,,44.904655,-97.093994,,,,soa
+468019000789,468019000789,4600765,Woonsocket Elementary - 03,elementary,PK-8,public,regular,4680190,Woonsocket School District 55-4,101 N 2nd Ave,Woonsocket,SD,57385,46111,44.054902,-98.279349,5,,193,ccd+soa
+468019000790,468019000790,4600766,Woonsocket High School - 01,high,9-12,public,regular,4680190,Woonsocket School District 55-4,101 N 2nd Ave,Woonsocket,SD,57385,46111,44.054902,-98.279349,6,,85,ccd+soa
+468022000134,468022000134,4600767,Select High School,combined,n/a,public,,4680220,East Central Multi-District Vocational School,504 3rd Ave,Brookings,SD,57006,,44.310398,-96.800201,,,,soa
+468022001006,468022001006,4600768,E Central Multi-District,high,9-12,public,,4680220,East Central Multi-District Vocational School,700 Elm Ave,Brookings,SD,57006,,44.298145,-96.782295,,,,soa
+468028001176,468028001176,4600982,Northwest Area Ed Cooperative - 01,combined,K-12,public,,4680280,Northwest Area Schools Ed Cooperative,503 Main Street,Isabel,SD,57633,,45.395149,-101.429832,,,,soa
+468043000791,468043000791,4600770,Beadle Elementary - 03,elementary,K-5,public,regular,4680430,Yankton School District 63-3,1214 Mulberry St,Yankton,SD,57078,46135,42.881244,-97.386673,5,2,416,ccd+soa
+468043000793,468043000793,4600771,Lincoln Elementary - 04,elementary,K-5,public,regular,4680430,Yankton School District 63-3,815 Locust St,Yankton,SD,57078,46135,42.87766,-97.400626,4,1,419,ccd+soa
+468043000795,468043000795,4600772,Stewart Elementary - 05,elementary,K-5,public,regular,4680430,Yankton School District 63-3,208 W 21st St,Yankton,SD,57078,46135,42.891731,-97.394232,7,2,287,ccd+soa
+468043000798,468043000798,4600773,Yankton High School - 01,high,9-12,public,regular,4680430,Yankton School District 63-3,1801 Summit St,Yankton,SD,57078,46135,42.886183,-97.410279,6,2,962,ccd+soa
+468043001009,468043001009,4600775,Webster Elementary - 06,elementary,PK-5,public,regular,4680430,Yankton School District 63-3,317 E 7th St,Yankton,SD,57078,46135,42.874638,-97.387732,4,,389,ccd+soa
+468043010799,468043010799,4600774,Yankton Middle School - 02,middle,6-8,public,regular,4680430,Yankton School District 63-3,2000 Mulberry St,Yankton,SD,57078,46135,42.889239,-97.386362,5,2,613,ccd+soa
+468043701245,468043701245,,Interior Elementary - 09,elementary,K-8,public,regular,4680437,Kadoka Area School District 35-2,301 A St,Interior,SD,57750,46071,43.726482,-101.983203,,,21,ccd
+468043701247,468043701247,4601739,Kadoka Area High School - 01,high,9-12,public,regular,4680437,Kadoka Area School District 35-2,800 Bayberry St,Kadoka,SD,57543,46071,43.837194,-101.510212,5,,70,ccd+soa
+468043701249,468043701249,4601740,Kadoka Elementary - 02,elementary,PK-5,public,regular,4680437,Kadoka Area School District 35-2,800 Bayberry St,Kadoka,SD,57543,46071,43.837194,-101.510212,7,,126,ccd+soa
+468043701256,468043701256,,Longvalley Elementary - 10,elementary,K-8,public,regular,4680437,Kadoka Area School District 35-2,26840 SD Hwy 73,Long Valley,SD,57547,46071,43.514208,-101.500231,,,26,ccd
+468043701257,468043701257,,Midland Elementary - 11,elementary,K-8,public,regular,4680437,Kadoka Area School District 35-2,104 Main St,Midland,SD,57552,46055,44.071242,-101.160594,,,5,ccd
+468043701382,468043701382,4602154,Kadoka Middle School - 03,middle,6-8,public,regular,4680437,Kadoka Area School District 35-2,800 Bayberry St,Kadoka,SD,57543,46071,43.837194,-101.510212,9,,55,ccd+soa
+468043801244,468043801244,4601749,Platte - Geddes Elementary - 02,elementary,K-5,public,regular,4680438,Platte - Geddes School District 11-5,401 S Iowa Av,Platte,SD,57369,46023,43.386863,-98.837196,9,4,223,ccd+soa
+468043801248,468043801248,4601750,Platte - Geddes High School - 01,high,9-12,public,regular,4680438,Platte - Geddes School District 11-5,400 Illinois Ave,Platte,SD,57369,46023,43.386773,-98.83975,4,,120,ccd+soa
+468043801250,468043801250,4601751,Platte - Geddes Jr. High - 03,middle,6-8,public,regular,4680438,Platte - Geddes School District 11-5,400 Illinois Ave,Platte,SD,57369,46023,43.386773,-98.83975,7,,100,ccd+soa
+468043801251,468043801251,4601752,Cedar Grove High School - 16,combined,n/a,public,,4680438,Platte - Geddes School District 11-5,400 Illinois Ave,Platte,SD,57369,,43.387177,-98.839279,,,,soa
+468043801252,468043801252,4601748,Cedar Grove Colony Elementary - 14,elementary,K-8,public,regular,4680438,Platte - Geddes School District 11-5,36926 266th St,Platte,SD,57369,46015,43.530865,-98.805413,,,43,ccd+soa
+468043801267,468043801267,,Platte Colony Elementary - 10,elementary,K-8,public,regular,4680438,Platte - Geddes School District 11-5,35271 270 St,Academy,SD,57369,46023,43.46937,-99.125227,,,23,ccd
+468043801402,468043801402,4602213,Platte-Geddes Cyber Middle School - 93,middle,6-8,public,,4680438,Platte - Geddes School District 11-5,400 Illinois Avenue,Platte,SD,57369,,43.386684,-98.839851,,,,soa
+468043801403,468043801403,4602212,Platte-Geddes Cyber High School - 92,high,9-12,public,,4680438,Platte - Geddes School District 11-5,400 Illinois Avenue,Platte,SD,57369,,43.386684,-98.839851,,,,soa
+468043901253,468043901253,4601737,Irene - Wakonda Jr. High - 04,middle,7-8,public,regular,4680439,Irene - Wakonda School District 13-3,130 E State St,Irene,SD,57037,46125,43.085728,-97.156672,5,,51,ccd+soa
+468043901254,468043901254,4601736,Irene - Wakonda High School - 01,high,9-12,public,regular,4680439,Irene - Wakonda School District 13-3,130 E State St,Irene,SD,57037,46125,43.085728,-97.156672,5,,78,ccd+soa
+468043901255,468043901255,4601762,Irene - Wakonda Elementary - 02,elementary,PK-6,public,regular,4680439,Irene - Wakonda School District 13-3,202 Nebraska St,Wakonda,SD,57073,46027,43.005127,-97.111396,7,1,161,ccd+soa
+468044000266,468044000266,4601783,Harrold Elementary - 04,elementary,K-6,public,,4680440,Highmore-Harrold 34-2 School District,206 South Nixon,Harrold,SD,57536,,44.52166,-99.734634,,,,soa
+468044000323,468044000323,4601784,Highmore Elementary - 02,elementary,PK-6,public,regular,4680440,Highmore-Harrold 34-2,415 Iowa Ave S,Highmore,SD,57345,46069,44.516528,-99.442132,6,,138,ccd+soa
+468044000324,468044000324,4601785,Highmore High School - 01,high,9-12,public,regular,4680440,Highmore-Harrold 34-2,415 Iowa Ave S,Highmore,SD,57345,46069,44.516528,-99.442132,3,,63,ccd+soa
+468044001049,468044001049,4601786,Highmore Jr. High - 03,middle,7-8,public,regular,4680440,Highmore-Harrold 34-2,415 Iowa Ave S,Highmore,SD,57345,46069,44.516528,-99.442132,5,,43,ccd+soa
+468044100449,468044100449,4601791,Mobridge High School - 01,high,9-12,public,regular,4680441,Mobridge-Pollock 62-6,1107 1st Ave E,Mobridge,SD,57601,46129,45.543914,-100.43305,3,,190,ccd+soa
+468044100450,468044100450,4601792,Mobridge Middle School - 02,middle,6-8,public,regular,4680441,Mobridge-Pollock 62-6,1107 1st Ave E,Mobridge,SD,57601,46129,45.543065,-100.433361,5,,111,ccd+soa
+468044100486,468044100486,4601781,Freeman Davis Elementary - 03,elementary,K-2,public,regular,4680441,Mobridge-Pollock 62-6,601 E 4th Ave,Mobridge,SD,57601,46129,45.538321,-100.428638,,,146,ccd+soa
+468044100493,468044100493,4601782,Mobridge Upper Elementary - 04,elementary,3-5,public,regular,4680441,Mobridge-Pollock 62-6,1107 1st Ave E,Mobridge,SD,57601,46129,45.543065,-100.433361,5,,144,ccd+soa
+468044100521,468044100521,4601795,Pollock Elementary - 05,elementary,K-5,public,,4680441,Mobridge-Pollock 62-6 School District,916 F Ave,Pollock,SD,57648,,45.900005,-100.293625,,,,soa
+468044100522,468044100522,4601796,Pollock High School - 06,high,9-12,public,,4680441,Mobridge-Pollock 62-6 School District,916 F Ave,Pollock,SD,57648,,45.900146,-100.293694,,,,soa
+468044101052,468044101052,4601797,Pollock Junior High - 07,middle,7-8,public,,4680441,Mobridge-Pollock 62-6 School District,916 F Ave,Pollock,SD,57648,,45.900146,-100.293694,,,,soa
+468044501352,468044501352,4602121,Corsica-Stickney Jr. High - 03,middle,6-8,public,regular,4680445,Corsica-Stickney 21-3,120 S Napoleon Ave,Corsica,SD,57328,46043,43.423638,-98.399435,6,,64,ccd+soa
+468044501354,468044501354,4602120,Corsica-Stickney Elementary - 02,elementary,PK-5,public,regular,4680445,Corsica-Stickney 21-3,506 Main St,Stickney,SD,57375,46003,43.589661,-98.435343,8,,136,ccd+soa
+468044501357,468044501357,4602119,Corsica-Stickney High School - 01,high,9-12,public,regular,4680445,Corsica-Stickney 21-3,120 S Napoleon Ave,Corsica,SD,57328,46043,43.423638,-98.399435,10,,67,ccd+soa
+468044710803,468044710803,,Oldham-Ramona-Rutland High School,high,9-12,public,regular,4680447,Oldham-Ramona-Rutland 39-6,102 School St,Rutland,SD,57054,46079,44.089895,-96.965317,,,77,ccd
+468044710804,468044710804,,Oldham-Ramona-Rutland Elementary,elementary,PK-5,public,regular,4680447,Oldham-Ramona-Rutland 39-6,102 School St,Rutland,SD,57054,46079,44.089895,-96.965317,,,128,ccd
+468044710805,468044710805,,Oldham-Ramona-Rutland Jr. High,middle,6-8,public,regular,4680447,Oldham-Ramona-Rutland 39-6,102 School St,Rutland,SD,57054,46079,44.089895,-96.965317,,,63,ccd
+468044710806,468044710806,,Camridge Colony School,elementary,K-8,public,regular,4680447,Oldham-Ramona-Rutland 39-6,102 School St,Rutland,SD,57054,46079,44.162196,-96.895639,,,24,ccd
+468044710807,468044710807,,Spring Lake Colony Elementary,elementary,K-8,public,regular,4680447,Oldham-Ramona-Rutland 39-6,21727 452nd Ave,Arlington,SD,57212,46077,44.237047,-97.178238,,,18,ccd
+468044710808,468044710808,,Spring Lake Colony High School,high,9-12,public,regular,4680447,Oldham-Ramona-Rutland 39-6,21727 452nd Ave,Arlington,SD,57212,46077,44.237047,-97.178238,,,14,ccd
+590002700084,590002700084,4601780,Flandreau Indian Boarding School,high,9-12,public,,5900027,Flandreau Indian Boarding School,1132 North Crescent Street,Flandreau,SD,57028,,44.061455,-96.593018,,,,soa
+590004500116,590004500116,4601788,Loneman Day School,combined,K-8,public,,5900045,Loneman Day School,P.O. Box 50,Oglala,SD,57764,,43.198009,-102.772652,,,,soa
+590005100004,590005100004,4601775,Cheyenne-Eagle Butte School,combined,K-12,public,,5900051,Cheyenne-Eagle Butte School,P.O. BOX 672,Eagle Butte,SD,57625,,45.00069,-101.237328,,,,soa
+590005500132,590005500132,4601790,Marty Indian School,combined,K-12,public,,5900055,Marty Indian School,100 South Main,Marty,SD,57361,,42.994328,-98.425003,,,,soa
+590007300019,590007300019,4601777,Crow Creek Reservation High School,combined,6-12,public,,5900073,Crow Creek Reservation High School,101 Crow Creek Loop,Stephan,SD,57346,,44.25,-99.449997,,,,soa
+590008000117,590008000117,4601794,Pine Ridge School,combined,K-12,public,,5900080,Pine Ridge School,Thorpe Loop,Pine Ridge,SD,57770,,43.022022,-102.567757,,4,,soa
+590010700005,590010700005,4601793,Pierre Indian Learning Center,combined,1-8,public,,5900107,Pierre Indian Learning Center,3001 East Sully Avenue,Pierre,SD,57501,,44.353348,-100.308792,,,,soa
+590011300114,590011300114,4601776,Crazy Horse School,combined,K-12,public,,5900113,Crazy Horse School,P.O. Box 260,Wanblee,SD,57577,,43.572941,-101.669075,,1,,soa
+590011800018,590011800018,4601778,Crow Creek Sioux Tribal Elementary School,elementary,K-5,public,,5900118,Crow Creek Sioux Tribal Elementary School,101 Crow Creek Loop,Stephan,SD,57346,,44.25,-99.449997,,,,soa
+590012400118,590012400118,4601798,Porcupine Day School,combined,K-8,public,,5900124,Porcupine Day School,P.O. Box 180,Porcupine,SD,57772,,43.248119,-102.329765,,,,soa
+590012900022,590012900022,4601803,Tiospa Zina Tribal School,combined,K-12,public,,5900129,Tiospa Zina Tribal School,P.O. Box 719,Agency Village,SD,57262,,45.560268,-97.077827,,1,,soa
+590013400162,590013400162,4601799,Rock Creek Grant School,combined,K-8,public,,5900134,Rock Creek Grant School,1 Indian School Drive,Bullhead,SD,57621,,45.675751,-100.806282,,,,soa
+590015400020,590015400020,4601779,Enemy Swim Day School,combined,K-8,public,,5900154,Enemy Swim Day School,13525 446th Avenue,Waubay,SD,57273,,45.425213,-97.292892,,,,soa
+590017300115,590017300115,4601787,Little Wound School,combined,K-12,public,,5900173,Little Wound School,P.O. Box 500,Kyle,SD,57752,,43.425308,-102.175514,,1,,soa
+590018100161,590018100161,4601800,Sitting Bull School,combined,K-8,public,,5900181,Sitting Bull School,P.O. Box 26,Little Eagle,SD,57639,,45.675713,-100.806229,,,,soa
+A0109169,A0109169,4600914,Aberdeen Christian High School,high,9-12,private,,,,P.O. Box 548,Aberdeen,SD,57402,,44.083199,-103.072998,,,,soa
+A0109170,A0109170,4600919,SDHSC Alternative School Academy,combined,5-12,private,,,,P.O. Box 76,Yankton,SD,57078,,42.886101,-97.417198,,,,soa
+A0109178,A0109178,4600920,Children's House Montessori,elementary,PK-5,private,,,,3520 West Main Street,Rapid City,SD,57702,,44.082493,-103.278206,,2,,soa
+A0109195,A0109195,4600927,Pierre SDA School,combined,"3, 5-8",private,,,,1206 E Robinson Ave,Pierre,SD,57501,,44.367714,-100.335526,,,,soa
+A0109197,A0109197,4600928,Red Cloud Elementary School,combined,"PK, K-8",private,,,,100 Mission Drive,Pine Ridge,SD,57770,,43.270599,-102.714401,,1,,soa
+A0109198,A0109198,4600929,Red Cloud High School,high,9-12,private,,,,100 Mission Drive,Pine Ridge,SD,57770,,43.270599,-102.714401,,1,,soa
+A0109209,A0109209,4600913,White Eagle Christian Academy,combined,1-10,private,,,,PO BOX 1326,Mission,SD,57555,,43.330559,-100.664711,,,,soa
+A0300009,A0300009,4600954,Yankton Christian School,elementary,"K-1, 3",private,,,,1700 Burleigh,Yankton,SD,57078,,42.88525,-97.382111,,,,soa
+A0302915,A0302915,4600956,Hutterville Colony School,combined,"K-8, 10-11",private,,,,14625 401st Ave,Stratford,SD,57474,,45.26638,-98.206947,,1,,soa
+A0302918,A0302918,4600958,Roncalli Jr & Sr High School,combined,PK-12,private,,,,1400 North Dakota Street,Aberdeen,SD,57401,,45.479858,-98.472229,,1,,soa
+A0302919,A0302919,4600959,Roncalli Primary School,elementary,PK-2,private,,,,419 1st Avenue Northeast,Aberdeen,SD,57401,,45.467297,-98.481125,,,,soa
+A0302920,A0302920,4600960,Wolakota Waldorf Society,elementary,4-5,private,,,,Box 527 Three Mile Creek Road,Kyle,SD,57752,,43.508099,-102.3358,,,,soa
+A0503260,A0503260,4600986,Chamberlain Academy,combined,7-12,private,,,,211 W 16th Ave,Chamberlain,SD,57325,,43.800251,-99.338966,,1,,soa
+A0702090,A0702090,4600855,Rapid City Christian School,combined,6-12,private,,,,23757 Arena Drive,Rapid City,SD,57702,,43.960247,-103.217842,,3,,soa
+A0702091,A0702091,4601727,Sacred Heart Elementary School,elementary,"PK, K-4",private,,,,1500 St Benedict Dr #200,Yankton,SD,57078,,42.905998,-97.418671,,,,soa
+A0903400,A0903400,4601852,Black Hills Classical Christian Academy,combined,PK-12,private,,,,PO BOX 723,Spearfish,SD,57783,,44.481586,-103.931931,,7,,soa
+A0903401,A0903401,4601853,Memorial Christian Elementary School,elementary,"PK, K-6",private,,,,4905 S Highway 16,Rapid City,SD,57701,,44.050381,-103.23764,,,,soa
+A0903403,A0903403,4601855,The Baan Dek Montessori School,elementary,PK-K,private,,,,1836 West Grand Arbor Circle,Sioux Falls,SD,57108,,43.475777,-96.746162,,,,soa
+A1102050,A1102050,4602071,Academic Program,combined,6-12,private,,,,Po Box 7600,Yankton,SD,57078,,42.871109,-97.397278,,,,soa
+A1102051,A1102051,4602073,Missouri Valley Christian Academy,elementary,K,private,,,,PO BOX 902,Yankton,SD,57078,,42.912415,-97.45977,,,,soa
+A1303225,A1303225,4602174,Black Hills Lutheran Schools,combined,6-12,private,,,,PO BOX 3034,Rapid City,SD,57709,,44.080002,-103.209999,,,,soa
+A1303227,A1303227,4602178,Lutheran High School of Sioux Falls,high,9-12,private,,,,5000 South Western Avenue,Sioux Falls,SD,57108,,43.497715,-96.745972,,,,soa
+A1303229,A1303229,4602180,Montessori School of Aberdeen,elementary,PK-K,private,,,,702 South Harrison Street,Aberdeen,SD,57401,,45.457779,-98.470619,,,,soa
+A1303230,A1303230,4602181,Sacred Heart Middle School - 02,combined,5-8,private,,,,509 Capital Street,Yankton,SD,57078,,42.87291,-97.390915,,,,soa
+A1303231,A1303231,4602183,St Elizabeth Seton School,elementary,PK-5,private,,,,2101 City Springs Road,Rapid City,SD,57702,,44.105633,-103.303963,,,,soa
+A1303237,A1303237,4602186,Windswept Academy,combined,K-12,private,,,,PO BOX 1576,Eagle Butte,SD,57625,,44.985512,-101.086868,,,,soa
+A1503549,A1503549,4602173,Behavioral Care Specialists Learning Center,combined,PK-12,private,,,,405 South Washington Street,Aberdeen,SD,57401,,45.460846,-98.484871,,,,soa
+A1503550,A1503550,4602176,Hutterville Colony Elementary - 01,combined,K-12,private,,,,14625 401st Avenue,Stratford,SD,57474,,45.266384,-98.206985,,,,soa
+A1703300,A1703300,4602188,Chief Gall Alternative,combined,7-12,private,,,,12451 HWY 1806 PO BOX 680,Mobridge,SD,57601,,45.347813,-100.462105,,,,soa
+A1703302,A1703302,4602175,Creekside Christian School,combined,K-7,private,,,,2225 East Saint Patrick Street,Rapid City,SD,57703,,44.06636,-103.178268,,,,soa
+A1703307,A1703307,4602177,Lakota Waldorf School,elementary,K,private,,,,3 Mile Creek Road,Kyle,SD,57752,,43.365894,-102.240143,,,,soa
+A1703311,A1703311,4602184,St Joseph Indian School,combined,1-8,private,,,,1301 North Main Street,Chamberlain,SD,57325,,43.827492,-99.32312,,,,soa
+A1703313,A1703313,4602185,St Thomas More High School,high,9-12,private,,,,300 Fairmont Boulevard,Rapid City,SD,57701,,44.059303,-103.223518,,,,soa
+A1904046,A1904046,4602190,Peace Lutheran School,elementary,PK-3,private,,,,1104 22nd Avenue South,Brookings,SD,57006,,44.293011,-96.770393,,,,soa
+A1904049,A1904049,4602192,St Mary Grade School,combined,PK-12,private,,,,602 East 8th Street,Dell Rapids,SD,57022,,43.827477,-96.707886,,,,soa
+A1904052,A1904052,4602193,St Thomas More Catholic School,elementary,PK-2,private,,,,1700 8th Street South,Brookings,SD,57006,,44.296013,-96.776924,,,,soa
+A1904057,A1904057,4602195,Westside Christian School,elementary,K-6,private,,,,2601 West 69th Street,Sioux Falls,SD,57108,,43.488117,-96.75383,,,,soa
+A9303692,A9303692,4600862,Dakota House,combined,"7-9, 11-12",private,,,,723 3rd Ave SE,Aberdeen,SD,57401,,45.46217,-98.477386,,,,soa
+A9303978,A9303978,4600863,St. Thomas More High School,high,9-12,private,,,,300 Fairmont Blvd,Rapid City,SD,57701,,44.058399,-103.2239,,2,,soa
+A9503769,A9503769,4600916,Children's House of Montessori,combined,n/a,private,,,,316 S Arch St,Aberdeen,SD,57401,,45.462002,-98.480797,,,,soa
+A9503773,A9503773,4600865,Watertown Christian School,combined,PK-8,private,,,,15 12th Avenue Northeast,Watertown,SD,57201,,44.917305,-97.111794,,1,,soa
+A9503774,A9503774,4600866,Winner Christian School,elementary,K-4,private,,,,"C/O Don Tuttle, Treasurer, 401 Polk",Winner,SD,57580,,43.314201,-99.929398,,,,soa
+A9703180,A9703180,4600867,Black Hills Christian Academy,combined,PK-12,private,,,,630 South 32nd Street,Spearfish,SD,57783,,44.471359,-103.805893,,,,soa
+A9703182,A9703182,4600868,Great Plains Lutheran High School,high,9-12,private,,,,1200 Luther Lane Northeast,Watertown,SD,57201,,44.91732,-97.10421,,2,,soa
+A9703185,A9703185,4600869,Rapid City Catholic School System,combined,"PK, K-12",private,,,,300 Fairmont Boulevard,Rapid City,SD,57701,,44.059193,-103.223511,,6,,soa
+BB170337,BB170337,4602187,Aberdeen Catholic Schools,combined,7-12,private,,,,1400 North Dakota Street,Aberdeen,SD,57401,,45.479858,-98.472229,,,,soa
+BB170338,BB170338,4602172,Aberdeen Catholic Schools,elementary,PK-2,private,,,,419 1st Avenue Northeast,Aberdeen,SD,57401,,45.467297,-98.481125,,,,soa
+soa-4601807,,4601807,K12 International Academy,combined,K-12,private,,,,800 Governors Drive,Pierre,SD,57501,,44.372505,-100.341095,,,,soa
+soa-4601808,,4601808,The Keystone School,combined,6-12,private,,,,800 Governors Drive,Pierre,SD,57501,,44.372505,-100.341095,,,,soa
+soa-4602086,,4602086,Black Hills Lutheran,combined,6-12,private,,,,910 Wood Ave,Rapid City,SD,57701,,44.093658,-103.219963,,,,soa
+X1608378,X1608378,4600873,Red Cloud Indian School,combined,K-12,private,,,,100 Mission Drive,Pine Ridge,SD,57770,,43.077629,-102.587494,,3,,soa
+Y1282208,Y1282208,4600874,Sacred Heart School,combined,PK-8,private,,,,1500 SAINT BENEDICT DR # 200,Yankton,SD,57078,,42.912415,-97.45977,,,,soa

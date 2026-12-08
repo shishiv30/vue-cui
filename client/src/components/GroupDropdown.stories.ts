@@ -17,6 +17,7 @@ type GroupDropdownExposed = {
 type GroupDropdownStoryArgs = {
 	model: GroupDropdownValue;
 	data: GroupDropdownField[];
+	align?: 'left' | 'right';
 	open: number;
 	close: number;
 	input?: (value: GroupDropdownValue) => void;
@@ -49,6 +50,17 @@ const meta = {
 			description:
 				'Panels. The default is the listing filter (price, bed, bath, type, status, tags).',
 			table: { category: 'props', type: { summary: 'GroupDropdownField[]' } },
+		},
+		align: {
+			control: 'select',
+			options: ['left', 'right'],
+			description:
+				'Desktop list anchor. left follows the button. right is offset from the right edge of the component.',
+			table: {
+				category: 'props',
+				type: { summary: "'left' | 'right'" },
+				defaultValue: { summary: 'left' },
+			},
 		},
 		open: {
 			control: 'number',
@@ -120,9 +132,9 @@ export const Default: Story = {
 					group.value?.close();
 				},
 			);
-			return { group, model, data };
+			return { group, model, data, args };
 		},
-		template: '<GroupDropdown ref="group" v-model="model" :data="data" />',
+		template: '<GroupDropdown ref="group" v-model="model" :data="data" :align="args.align" />',
 	}),
 	play: async ({ canvas, userEvent }) => {
 		const price = canvas.getByRole('button', { name: 'Price' });

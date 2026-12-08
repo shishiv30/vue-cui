@@ -580,7 +580,7 @@ function syncActive() {
 function mergeTree() {
 	const m = props.model;
 	const radius = m.autoMerge === false ? 0 : (m.mergeRadius ?? 48);
-	return buildMergeTree(m.markers, radius, m.mergeMaxZoom ?? 16);
+	return buildMergeTree(m.markers, radius, m.groupLevel ?? 13);
 }
 
 function divPoint(position: MapLatLng) {
@@ -1030,7 +1030,7 @@ watch(panelMarkers, async (current, previous) => {
 	placePanel();
 });
 watch(
-	() => [props.model.autoMerge, props.model.mergeRadius, props.model.mergeMaxZoom],
+	() => [props.model.autoMerge, props.model.mergeRadius, props.model.groupLevel],
 	() => {
 		if (pinPane) {
 			tree = mergeTree();

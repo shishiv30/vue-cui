@@ -117,6 +117,8 @@ export type PropertyState = {
 	/** Google encoded polylines, one per ring, of the current geo. */
 	/** Geo boundary key; the map loads the shape from /api/geo-boundary/:key. */
 	boundaryKey: string | null;
+	/** Point-of-interest search (a school): its name and position, pinned on the map. */
+	poi: { name: string; lat: number; lng: number } | null;
 	market: MarketModel | null;
 	trends: TrendsModel | null;
 	nearby: LinkGroup[];
@@ -148,6 +150,7 @@ const emptyState = (): PropertyState => ({
 	detail: null,
 	heading: null,
 	boundaryKey: null,
+	poi: null,
 	market: null,
 	trends: null,
 	nearby: [],
@@ -215,6 +218,9 @@ export const usePropertyStore = defineStore('property', {
 			}
 			if ('boundaryKey' in data) {
 				this.boundaryKey = data.boundaryKey ?? null;
+			}
+			if ('poi' in data) {
+				this.poi = data.poi ?? null;
 			}
 			if ('market' in data) {
 				this.market = data.market ?? null;

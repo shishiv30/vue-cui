@@ -28,7 +28,7 @@ import { getBoundaryKey } from '../../helpers/geo.js';
 import { headerData } from '../page/header.js';
 import { footerData } from '../page/footer.js';
 import { getImgCdnUrl } from '../../helpers/url.js';
-import { getFilterByQuery } from '../../helpers/filter.js';
+import { getFilterByQuery, searchHeading } from '../../helpers/filter.js';
 import {
 	propertyListingHref,
 	searchCanonicalPath,
@@ -207,9 +207,16 @@ export default {
 				articles,
 				articleTotalCount,
 				filters: filterFields,
-				heading: place ? `Homes for sale in ${place}` : null,
+				heading: searchHeading({
+					place,
+					poi: geo?.poi?.name,
+					propertyTypes: filter?.propertyTypes,
+					status,
+				}),
 				// the map fetches the boundary itself (GET /api/geo-boundary/:key), only when shown
-				boundaryKey: getBoundaryKey(geoIds?.geo ?? geo),
+				// a point-of-interest search (a school) has its own boundary, or none
+				boundaryKey: geo?.poiBoundaryKey || getBoundaryKey(geoIds?.geo ?? geo),
+				poi: geo?.poi ?? null,
 				nearby: sections.nearby,
 				geoPath: sections.geoPath,
 				// list status (`sold` / `rental` / ''): with geoPath, the search url a listing closes to

@@ -21,7 +21,7 @@ type MapStoryArgs = {
 	fitMarkers: boolean;
 	autoMerge: boolean;
 	mergeRadius: number;
-	mergeMaxZoom: number;
+	groupLevel: number;
 	hidePoi: boolean;
 	disablePoi: boolean;
 	inverseBoundary: boolean;
@@ -43,7 +43,7 @@ const meta = {
 		docs: {
 			description: {
 				component:
-					'Map with custom pins (icon, price label, image or your own HTML element). Boundary mask paths are `[outerMapBounds, ...boundaryPath]` unless `inverseBoundary` is set. Clicking a pin emits `marker-click`; a pin with an `article` first opens its horizontal card in the float panel, and clicking the card emits `marker-click`. With `autoMerge` (default on), pins closer than `mergeRadius` px merge into a group pin up to `mergeMaxZoom`, with a fly-in and fly-out animation on zoom. Clicking a group pin emits `group-click` and opens a bottom list of its pins; the list follows the group on zoom out and closes when the group splits or leaves the map. The current driver is Google Maps and needs a Maps JavaScript API key from `.env.local` when `apiKey` is not passed.',
+					'Map with custom pins (icon, price label, image or your own HTML element). Boundary mask paths are `[outerMapBounds, ...boundaryPath]` unless `inverseBoundary` is set. Clicking a pin emits `marker-click`; a pin with an `article` first opens its horizontal card in the float panel, and clicking the card emits `marker-click`. With `autoMerge` (default on), pins closer than `mergeRadius` px merge into a group pin up to `groupLevel` (default 13; past it only pins at the same lat/lng stay grouped), with a fly-in and fly-out animation on zoom. Clicking a group pin emits `group-click` and opens a bottom list of its pins; the list follows the group on zoom out and closes when the group splits or leaves the map. The current driver is Google Maps and needs a Maps JavaScript API key from `.env.local` when `apiKey` is not passed.',
 			},
 		},
 	},
@@ -89,9 +89,9 @@ const meta = {
 			description: 'Pins closer than this many screen px merge. `0` turns merging off. Default 48.',
 			table: { category: 'props' },
 		},
-		mergeMaxZoom: {
+		groupLevel: {
 			control: { type: 'range', min: 0, max: 20 },
-			description: 'Above this zoom pins never merge. Default 16.',
+			description: 'Zoom level up to which close pins group. Past it, only pins at the same lat/lng (one building) stay grouped. Default 13.',
 			table: { category: 'props' },
 		},
 		disablePoi: {
@@ -137,7 +137,7 @@ const meta = {
 		fitMarkers: false,
 		autoMerge: true,
 		mergeRadius: 48,
-		mergeMaxZoom: 16,
+		groupLevel: 13,
 		hidePoi: true,
 		disablePoi: false,
 		inverseBoundary: false,
@@ -166,7 +166,7 @@ export const Default: Story = {
 				fitMarkers: args.fitMarkers,
 				autoMerge: args.autoMerge,
 				mergeRadius: args.mergeRadius,
-				mergeMaxZoom: args.mergeMaxZoom,
+				groupLevel: args.groupLevel,
 				hidePoi: args.hidePoi,
 				disablePoi: args.disablePoi,
 				boundaryEncoded: mapMock.boundaryEncoded,

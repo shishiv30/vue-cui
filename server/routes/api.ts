@@ -12,8 +12,11 @@ import {
 import { getStatesForSitemap } from '../../helpers/geo.js';
 import { buildGeoPacks, GEO_PACK_FORMAT } from '../../helpers/geoQuery.js';
 import { getGeoData } from '../../data/index.js';
+import { CsvTable } from '../../helpers/geoSync.js';
+import { SCHOOL_COLUMNS, SCHOOL_PACK_FORMAT } from '../../helpers/schoolSync.js';
 import { createHash } from 'crypto';
 import fs from 'fs/promises';
+import { readdirSync, readFileSync } from 'fs';
 import path from 'path';
 import {
 	loadHomePageState,
@@ -139,8 +142,21 @@ function getGeoPacks() {
 		states[state] = version;
 		packs[state] = JSON.stringify({ format: GEO_PACK_FORMAT, state, version, rows });
 	}
-	geoPacks = { manifest: JSON.stringify({ format: GEO_PACK_FORMAT, states }), packs };
+	// Geo paths with a detail record (data/geo-profile/<path>.json): the client marks them clickable.
+	const profiles = listGeoProfiles();
+	geoPacks = { manifest: JSON.stringify({ format: GEO_PACK_FORMAT, states, profiles }), packs };
 	return geoPacks;
+}
+
+function listGeoProfiles(): string[] {
+	try {
+		return readdirSync(path.join(process.cwd(), 'data/geo-profile'), { recursive: true })
+			.map(String)
+			.filter((file) => file.endsWith('.json'))
+			.map((file) => file.slice(0, -5).split(path.sep).join('/'));
+	} catch {
+		return [];
+	}
 }
 
 router.get('/geo/manifest', (_req, res) => {
@@ -155,6 +171,65 @@ router.get('/geo/pack/:state', (req, res) => {
 	const state = String(req.params.state).toUpperCase();
 	const pack = cache?.packs[state];
 	if (!pack) return res.status(404).json({ error: 'unknown state' });
+	res.set('Cache-Control', 'public, max-age=86400');
+	res.type('json').send(pack);
+});
+
+/**
+ * Client school cache (docs/api/school.md): per-state versions, then one pack per state.
+ * Versions hash the raw data/schools/<st>.csv text (written by `npm run sync:schools`); a pack is
+ * built on its first request. Restart to pick up a new sync.
+ */
+const SCHOOL_DIR = path.join(process.cwd(), 'data/schools');
+let schoolManifest: { text: string; states: Record<string, string> } | null = null;
+const schoolPacks = new Map<string, string>();
+function getSchoolManifest() {
+	if (schoolManifest) return schoolManifest;
+	const states: Record<string, string> = {};
+	let files: string[] = [];
+	try {
+		files = readdirSync(SCHOOL_DIR).filter((f) => /^[a-z]{2}\.csv$/.test(f));
+	} catch {
+		// no school data synced yet
+	}
+	for (const file of files) {
+		const text = readFileSync(path.join(SCHOOL_DIR, file));
+		states[file.slice(0, 2).toUpperCase()] = createHash('md5')
+			.update(`${SCHOOL_PACK_FORMAT}:`)
+			.update(text)
+			.digest('hex')
+			.slice(0, 12);
+	}
+	schoolManifest = { text: JSON.stringify({ format: SCHOOL_PACK_FORMAT, states }), states };
+	logStep('school.manifest', { states: files.length });
+	return schoolManifest;
+}
+
+function getSchoolPack(state: string) {
+	const version = Object.hasOwn(getSchoolManifest().states, state)
+		? getSchoolManifest().states[state]
+		: '';
+	if (!version) return null;
+	let pack = schoolPacks.get(state);
+	if (!pack) {
+		const table = new CsvTable(
+			readFileSync(path.join(SCHOOL_DIR, `${state.toLowerCase()}.csv`), 'utf8'),
+		);
+		const rows = table.rows.map((r) => SCHOOL_COLUMNS.map((c) => table.get(r, c) || ''));
+		pack = JSON.stringify({ format: SCHOOL_PACK_FORMAT, state, version, rows });
+		schoolPacks.set(state, pack);
+	}
+	return pack;
+}
+
+router.get('/school/manifest', (_req, res) => {
+	res.set('Cache-Control', 'no-cache');
+	res.type('json').send(getSchoolManifest().text);
+});
+
+router.get('/school/pack/:state', (req, res) => {
+	const pack = getSchoolPack(String(req.params.state).toUpperCase());
+	if (!pack) return res.status(404).json({ error: 'no school data for state' });
 	res.set('Cache-Control', 'public, max-age=86400');
 	res.type('json').send(pack);
 });

@@ -1,5 +1,9 @@
 // @ts-nocheck
-import { FILTER_PROPERTY_TYPES, FILTER_PROPERTY_STATUSES } from '../../helpers/filter.js';
+import {
+	FILTER_PROPERTY_TYPES,
+	FILTER_PROPERTY_STATUSES,
+	propertyTypeLabel,
+} from '../../helpers/filter.js';
 
 const BED_STOPS = ['no_min', 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 'no_max'];
 const PRICE_STOPS = [
@@ -20,12 +24,39 @@ const PRICE_STOPS = [
 	'no_max',
 ];
 
-function labelFromValue(value) {
-	return value
-		.split('_')
-		.map((part) => (part ? part.charAt(0).toUpperCase() + part.slice(1) : part))
-		.join(' ');
-}
+const SQFT_STOPS = [
+	'no_min',
+	500,
+	750,
+	1000,
+	1250,
+	1500,
+	2000,
+	2500,
+	3000,
+	4000,
+	5000,
+	7500,
+	'no_max',
+];
+// Lot in sqft (43560 = 1 acre).
+const LOT_STOPS = [
+	'no_min',
+	2000,
+	4500,
+	6500,
+	8000,
+	10890,
+	21780,
+	43560,
+	87120,
+	217800,
+	435600,
+	'no_max',
+];
+const YEAR_STOPS = ['no_min', 1900, 1950, 1970, 1980, 1990, 2000, 2010, 2015, 2020, 2025, 'no_max'];
+// Monthly HOA fee.
+const HOA_STOPS = ['no_min', 0, 100, 200, 300, 400, 500, 750, 1000, 1500, 2000, 'no_max'];
 
 function stopIndex(stops, value, emptyIndex) {
 	if (value === undefined || value === null || value === '') {
@@ -89,6 +120,10 @@ export function filterFields(filter = {}) {
 		rangeField('price', 'Price', PRICE_STOPS, source.minPrice, source.maxPrice, 'price'),
 		rangeField('bed', 'Bed', BED_STOPS, source.minBed, source.maxBed, 'count'),
 		rangeField('bath', 'Bath', BED_STOPS, source.minBath, source.maxBath, 'count'),
+		rangeField('sqft', 'Sqft', SQFT_STOPS, source.minSqft, source.maxSqft, 'sqft'),
+		rangeField('lot', 'Lot', LOT_STOPS, source.minLot, source.maxLot, 'sqft'),
+		rangeField('year', 'Year built', YEAR_STOPS, source.minYear, source.maxYear, 'year'),
+		rangeField('hoa', 'HOA / mo', HOA_STOPS, source.minHoa, source.maxHoa, 'price'),
 		{
 			id: 'propertyType',
 			type: 'multi',
@@ -97,7 +132,7 @@ export function filterFields(filter = {}) {
 			options: FILTER_PROPERTY_TYPES.map((value) => ({
 				name: 'propertyType[]',
 				value,
-				label: labelFromValue(value),
+				label: propertyTypeLabel(value),
 				checked: selectedTypes.has(value),
 			})),
 		},

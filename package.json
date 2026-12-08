@@ -29,7 +29,8 @@
 		"prebuild": "npm run clean",
 		"build:lib": "vite build -c vite.lib.config.ts && node scripts/build-lib-css.mjs",
 		"prepack": "npm run build:lib",
-		"sync:profile": "tsx scripts/sync-geo-profile.mjs"
+		"sync:profile": "tsx scripts/sync-geo-profile.mjs",
+		"sync:schools": "tsx scripts/sync-schools.mjs"
 	},
 	"license": "MIT",
 	"engines": {
@@ -83,7 +84,9 @@
 		"qrcode-generator": "^2.0.4",
 		"swagger-jsdoc": "^6.2.8",
 		"swagger-ui-express": "^5.0.1",
-		"vue-router": "^4.5.0"
+		"vue-router": "^4.5.0",
+		"wink-eng-lite-web-model": "^1.8.1",
+		"wink-nlp": "^2.4.0"
 	},
 	"repository": {
 		"type": "git",
