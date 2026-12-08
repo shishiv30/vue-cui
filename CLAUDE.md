@@ -2,7 +2,7 @@
 
 `@shishiv30/vue-cui` is a performance-first Vue 3 UI component library. It lives inside a server-rendered real-estate demo app that uses the library and serves as its testbed.
 
-**Team charter first:** `.claude/rules/team-charter.md` is always loaded and wins over anything else here.
+**Team charter first:** `.claude/rules/team-charter.md` is always loaded and wins over anything else here. Its §0 (model routing, no visual review, short replies) is the top rule.
 
 ## What the repo produces
 

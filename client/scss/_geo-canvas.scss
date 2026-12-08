@@ -124,7 +124,7 @@
 		bottom: 32%;
 		width: min(360px, calc(100% - 32px));
 		overflow: auto;
-		padding: 16px;
+		padding: var(--g3);
 		border: 1px solid var(--gc-line);
 		border-radius: 12px;
 		background: color-mix(in srgb, var(--gc-bg) 88%, transparent);
@@ -162,7 +162,7 @@
 		dl {
 			display: grid;
 			grid-template-columns: 1fr auto;
-			gap: 4px 12px;
+			gap: var(--g0) var(--g2);
 			margin: 0;
 		}
 
@@ -205,7 +205,7 @@
 
 		li.active {
 			border-left: 2px solid var(--gc-dimension);
-			padding-left: 8px;
+			padding-left: var(--g1);
 		}
 	}
 
@@ -223,7 +223,7 @@
 	padding: 16px 16px 16px 0;
 	display: flex;
 	flex-direction: column;
-	gap: 12px;
+	gap: var(--g2);
 
 	.geo-results-hint {
 		margin: auto 0;
@@ -248,7 +248,7 @@
 		min-width: 0;
 		display: flex;
 		flex-direction: column;
-		gap: 2px;
+		gap: var(--gxs);
 		padding: 8px 10px;
 		border: 1px solid var(--gc-line);
 		background: transparent;
@@ -273,7 +273,7 @@
 		footer {
 			display: flex;
 			justify-content: space-between;
-			gap: 8px;
+			gap: var(--g1);
 		}
 
 		&:hover,
@@ -302,7 +302,7 @@
 		max-height: 200px;
 		overflow-x: auto;
 		overflow-y: hidden;
-		padding: 12px 16px 8px;
+		padding: var(--g2) var(--g3) var(--g1);
 		scroll-snap-type: x mandatory;
 
 		&.empty {

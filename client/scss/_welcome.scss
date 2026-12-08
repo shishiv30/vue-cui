@@ -101,7 +101,7 @@
 	overflow: hidden;
 	// Sizes below use cqw, which resolves against this box.
 	container-type: inline-size;
-	color: #fff;
+	color: var(--color-bg);
 	// Placeholder while the image loads: a moving highlight over a flat tone.
 	background-color: #dde1e7;
 	max-height: 100svh;
@@ -254,7 +254,7 @@
 	.welcome-title {
 		font-size: clamp(1rem, 2.2cqw, var(--font-size-3, 1.5rem));
 		overflow-wrap: anywhere;
-		line-height: 1.2;
+		line-height: var(--line-height-2);
 	}
 	.welcome-label {
 		font-size: clamp(0.625rem, 1.1cqw, var(--font-size-7, 0.75rem));
@@ -270,7 +270,7 @@
 		flex-direction: column;
 		// Height follows the text. The top padding is the length of the fade.
 		padding: max(var(--g3), 4cqw) var(--g3) var(--g3);
-		background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0));
+		background: linear-gradient(to top, color-mix(in srgb, var(--color) 75%, transparent), color-mix(in srgb, var(--color) 0%, transparent));
 		text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
 		opacity: 0;
 		transition: opacity 0.6s ease-out 0.2s;

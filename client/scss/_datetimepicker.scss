@@ -130,7 +130,7 @@
 					}
 
 					&.old {
-						color: #999999;
+						color: var(--color-l1);
 					}
 				}
 			}
@@ -174,7 +174,7 @@
 	display: inline-block;
 	border-left: 7px solid transparent;
 	border-right: 7px solid transparent;
-	border-bottom: 7px solid #ccc;
+	border-bottom: 7px solid var(--color-border);
 	border-bottom-color: hsla(
 		var(--color-root-major-hue),
 		var(--color-root-saturation),
@@ -199,7 +199,7 @@
 	display: inline-block;
 	border-left: 7px solid transparent;
 	border-right: 7px solid transparent;
-	border-top: 7px solid #ccc;
+	border-top: 7px solid var(--color-border);
 	border-top-color: hsla(
 		var(--color-root-major-hue),
 		var(--color-root-saturation),
@@ -282,13 +282,13 @@
 
 .datetimepicker table tr td.old,
 .datetimepicker table tr td.new {
-	color: #999999;
+	color: var(--color-l1);
 }
 
 .datetimepicker table tr td.disabled,
 .datetimepicker table tr td.disabled:hover {
 	background: none;
-	color: #999999;
+	color: var(--color-l1);
 	cursor: default;
 }
 
@@ -340,7 +340,7 @@
 .datetimepicker table tr td.active.disabled:hover {
 	background-color: var(--color-datepicker-active);
 	border-color: var(--color-datepicker-active);
-	color: #fff;
+	color: var(--color-bg);
 }
 
 .datetimepicker table tr td.active:hover,
@@ -391,7 +391,7 @@
 .datetimepicker table tr td span.disabled,
 .datetimepicker table tr td span.disabled:hover {
 	background: none;
-	color: #999999;
+	color: var(--color-l1);
 	cursor: default;
 }
 
@@ -401,7 +401,7 @@
 .datetimepicker table tr td span.active.disabled:hover {
 	background-color: var(--color-minor);
 	border-color: var(--color-minor);
-	color: #fff;
+	color: var(--color-bg);
 }
 
 .datetimepicker table tr td span.active:hover,

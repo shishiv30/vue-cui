@@ -21,6 +21,7 @@ type MapStoryArgs = {
 	fitMarkers: boolean;
 	autoMerge: boolean;
 	mergeRadius: number;
+	mergeCloseOnly: number;
 	groupLevel: number;
 	hidePoi: boolean;
 	disablePoi: boolean;
@@ -89,6 +90,12 @@ const meta = {
 			description: 'Pins closer than this many screen px merge. `0` turns merging off. Default 48.',
 			table: { category: 'props' },
 		},
+		mergeCloseOnly: {
+			control: { type: 'range', min: 0, max: 120, step: 2 },
+			description:
+				'Close-only merge distance in px: pins merge only when this close at the current zoom (replaces `mergeRadius`). `0` uses the nested `mergeRadius` merge. Default 16.',
+			table: { category: 'props' },
+		},
 		groupLevel: {
 			control: { type: 'range', min: 0, max: 20 },
 			description: 'Zoom level up to which close pins group. Past it, only pins at the same lat/lng (one building) stay grouped. Default 13.',
@@ -137,6 +144,7 @@ const meta = {
 		fitMarkers: false,
 		autoMerge: true,
 		mergeRadius: 48,
+		mergeCloseOnly: 16,
 		groupLevel: 13,
 		hidePoi: true,
 		disablePoi: false,
@@ -166,6 +174,7 @@ export const Default: Story = {
 				fitMarkers: args.fitMarkers,
 				autoMerge: args.autoMerge,
 				mergeRadius: args.mergeRadius,
+				mergeCloseOnly: args.mergeCloseOnly,
 				groupLevel: args.groupLevel,
 				hidePoi: args.hidePoi,
 				disablePoi: args.disablePoi,

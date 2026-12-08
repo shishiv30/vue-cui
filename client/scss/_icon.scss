@@ -4763,13 +4763,13 @@
 		justify-content: center;
 		width: clamp(30px, 8vw, 50px);
 		aspect-ratio: 1;
-		font-size: 1.25rem;
+		font-size: var(--font-size-4);
 	}
 
 	span {
 		max-width: 100%;
-		font-size: 0.75rem;
-		line-height: 1.2;
+		font-size: var(--font-size-7);
+		line-height: var(--line-height-2);
 		overflow-wrap: anywhere;
 		cursor: pointer;
 	}

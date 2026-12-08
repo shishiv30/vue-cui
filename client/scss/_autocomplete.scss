@@ -9,7 +9,7 @@
 	background-color: var(--suggestion-list-color-bg);
 	color: var(--suggestion-list-color);
 
-	line-height: 2;
+	line-height: var(--line-height-3);
 	overflow-y: auto;
 	overflow-x: hidden;
 	@include hidden-scrollbar();
@@ -195,7 +195,7 @@ html.autocomplete-open {
 .autocomplete-overlay {
 	position: fixed;
 	inset: 0;
-	z-index: calc(var(--ui-gautocomplete-index) - 1);
+	z-index: var(--ui-gautocomplete-overlay-index);
 	background-color: hsla(
 		var(--color-root-major-hue),
 		var(--color-root-saturation),

@@ -118,8 +118,8 @@
 			color: var(--input-color);
 			font-size: var(--font-size-6);
 			content: attr(data-tooltip);
-			line-height: 1.25;
-			z-index: 9;
+			line-height: var(--line-height-2);
+			z-index: 4;
 		}
 	}
 }

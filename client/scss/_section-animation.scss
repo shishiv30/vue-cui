@@ -142,7 +142,7 @@
 	transform-origin: left;
 	animation-name: scroll-loading;
 	animation-timeline: scroll();
-	z-index: 9999;
+	z-index: var(--ui-progress-index);
 
 	@keyframes scroll-loading {
 		to {
@@ -183,7 +183,7 @@
 	align-items: center;
 	margin: 0 0 var(--g2) var(--g2);
 	border-left: 1px dotted var(--color-major);
-	line-height: 1;
+	line-height: var(--line-height-1);
 	font-size: var(--font-size-6);
 
 	li {

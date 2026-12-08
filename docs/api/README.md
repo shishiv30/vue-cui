@@ -6,7 +6,7 @@ One file per upstream used by the demo site (REQ-20261201-demo-site). Hosts live
 | ------------------------------------------ | ----------------------------- | --------------------------------------------------------------------------- | ------------------------------------- |
 | [geoarea-ids.md](geoarea-ids.md)           | `GEOAREA_API_DOMAIN`          | `citybaseurl/{city-st}/city`, `postalcodes/{zip}`, `match/.../neighborhood` | id lookup for market, schools, trends |
 | [marketstatistics.md](marketstatistics.md) | `MARKETSTATISTICS_API_DOMAIN` | `dpp-data3`, `*-statistics-monthly-data-v2`                                 | market tiles, FAQ, trends charts      |
-| [school.md](school.md)                     | `SCHOOL_API_DOMAIN`           | `cities/{id}/schools/sortable`, `assignedSchools`                           | geo search + detail schools           |
+| [school.md](school.md)                     | `SCHOOL_API_DOMAIN`           | `cities/{id}/schools/sortable`, `assignedSchools`; local data, `/api/school/*`, school search                           | geo search + detail schools           |
 | [geo-sections.md](geo-sections.md)         | -                             | `GET /api/geo-section/:section`                                             | lazy below-fold sections              |
 | [geo-boundary.md](geo-boundary.md)         | `GEO_BOUNDARY_DOMAIN`         | `{key}` (encoded polylines)                                                 | search map boundary                   |
 | [poi.md](poi.md)                           | `POI_API_DOMAIN`              | `latlng/.../places`                                                         | detail nearby places                  |

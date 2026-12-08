@@ -163,7 +163,7 @@ body > .group-dropdown-list:not(.group-dropdown-sheet) {
 			@include icon();
 			content: $icon-trash-o;
 			font-size: var(--font-size-6);
-			line-height: 1;
+			line-height: var(--line-height-1);
 			display: inline-block;
 			color: var(--group-dropdown-button-color-bg);
 		}

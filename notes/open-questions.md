@@ -6,6 +6,12 @@ Entry format: `- [ ] YYYY-MM-DD, to <who>, from <who>: <question>? A (recommende
 
 ## Open
 
+- [ ] 2026-12-08, to component-developer, from docs-maintainer: share one pack cache (IndexedDB manifest/pack/sync) between `geoCache.ts` and `schoolCache.ts`? Yes, extract when a third pack appears (recommended) / now. Context: duplication, [REQ-20261208-school-search](requirements/REQ-20261208-school-search.md)
+- [ ] 2026-12-08, to application-developer, from docs-maintainer: replace the 3 field whitelists in `propertyPageState.ts` with one list? Yes (recommended) / No. Context: lessons 2026-12-08
+- [ ] 2026-12-08, to user, from docs-maintainer: source for magnet schools (CCD has none)? Skip, leave `magnet` unused (recommended) / name a source. Context: docs/api/school.md
+- [ ] 2026-12-08, to user, from docs-maintainer: rerun full `sync:schools` (VPN) for charter ids and SOA names? Yes, soon (recommended) / later. Context: docs/api/school.md
+- [ ] 2026-12-08, to application-developer, from docs-maintainer: rate limit `/api/school/*`? Yes, same in-memory limiter as other public APIs (recommended) / No. Context: `server/routes/api.ts`
+
 - [ ] 2026-12-01, to user, from api-specialist: neighborhood match is 71 to 78% by name. Accept, list unmatched in the sync report, no guessing (recommended) / add nearest-point fallback within ~300 m (catches more, some wrong). Context: docs/geo-data.md 4.4
 - [ ] 2026-12-01, to application-developer, from api-specialist: new CSV id columns named `geo_city_id`, `geo_county_id`, `geo_nbhd_id` (local `id` columns are another id space)? Yes (recommended) / other names. Context: docs/geo-data.md 5
 - [ ] 2026-12-01, to user, from api-specialist: sync report file committed under `data/` (recommended) / stdout only. Context: docs/geo-data.md 6

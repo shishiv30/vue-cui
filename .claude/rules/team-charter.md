@@ -2,6 +2,17 @@
 
 The whole team follows these principles: every agent, and every person working with them. When another rule or skill seems to conflict with it, this file wins. Raise the conflict, don't work around it.
 
+## 0. User rules (highest priority)
+
+These win over everything, this charter included.
+
+- **Subagent model by task:**
+  - `haiku` (default): fetch data, run scripts, heavy IO, mapping, filtering, data washing.
+  - `sonnet`: coding, logic changes, UI updates, new framework or plugin, unit tests, fixes, troubleshooting.
+  - `opus`: research, new knowledge, core algorithms, component design.
+- **No token-heavy review.** Never precheck by image, audio, video, website or simulator. Ask the user to run the e2e test.
+- **Message the user in simple, short words.** Always.
+
 ## 1. Simple and consistent comes first
 
 Our goal is a UI that is easy to use. When two options both work, pick the simpler one and the one more consistent with what already exists. That means fewer states, fewer flags, fewer steps for the user, and less code.

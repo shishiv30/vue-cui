@@ -3,7 +3,7 @@
 .form {
 	> div {
 		> label {
-			line-height: 2;
+			line-height: var(--line-height-3);
 		}
 	}
 }

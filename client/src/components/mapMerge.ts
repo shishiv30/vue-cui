@@ -101,12 +101,15 @@ function mergeLevel(nodes: Node[], r: number): Node[] {
 
 /**
  * Merge pins closer than `radius` screen px, for every zoom from `maxZoom` down to 0.
- * Each level is built from the one above it, so a group always holds whole child groups.
+ * Default: each level is built from the one above it, so a group always holds whole child groups
+ * (groups can chain pins up to ~2x `radius` apart). `closeOnly`: each level is built from the raw
+ * pins, so a pin joins a group only when it is within `radius` px of the group's first pin at that zoom.
  */
 export function buildMergeTree(
 	markers: MapMarker[],
 	radius: number,
 	maxZoom: number,
+	closeOnly = false,
 ): MapMergeTree {
 	// pins at the exact same spot never split: no zoom can separate them
 	const spots = new Map<string, Node>();
@@ -119,12 +122,13 @@ export function buildMergeTree(
 			spots.set(key, { ...project(m.position), ids: [m.id] });
 		}
 	}
-	let nodes: Node[] = [...spots.values()];
-	const singles = nodes.map(toGroup);
+	const base: Node[] = [...spots.values()];
+	let nodes = base;
+	const singles = base.map(toGroup);
 	const levels: MapGroup[][] = [];
 	if (radius > 0 && maxZoom >= 0) {
 		for (let z = Math.floor(maxZoom); z >= 0; z--) {
-			nodes = mergeLevel(nodes, radius / (TILE * 2 ** z));
+			nodes = mergeLevel(closeOnly ? base : nodes, radius / (TILE * 2 ** z));
 			levels[z] = nodes.map(toGroup);
 		}
 	}

@@ -9,7 +9,7 @@
 		left: 0;
 		right: 0;
 		bottom: 0;
-		z-index: 999999;
+		z-index: var(--ui-locker-index);
 		background-color: var(--color);
 		color: var(--color-bg);
 		line-height: 100vh;

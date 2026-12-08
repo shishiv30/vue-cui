@@ -5,7 +5,7 @@
 	position: absolute;
 	left: 0;
 	right: 0;
-	z-index: 196;
+	z-index: var(--ui-dropdown-menu-index);
 	background: var(--color-l1);
 	height: 40px;
 
@@ -67,7 +67,7 @@
 				border-right: 1px solid var(--color-l1);
 
 				&.first {
-					margin-top: 2px;
+					margin-top: var(--gxs);
 				}
 			}
 		}

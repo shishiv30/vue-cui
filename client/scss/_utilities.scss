@@ -97,15 +97,15 @@
 	}
 
 	.lh-small {
-		line-height: 1;
+		line-height: var(--line-height-1);
 	}
 
 	.lh-normal {
-		line-height: 1.25;
+		line-height: var(--line-height-2);
 	}
 
 	.lh-large {
-		line-height: 1.618;
+		line-height: var(--line-height-3);
 	}
 
 	.hide {
@@ -132,7 +132,7 @@
 
 	.img-small {
 		height: var(--font-size-5);
-		padding: 2px;
+		padding: var(--gxs);
 		object-fit: cover;
 		width: auto;
 	}
