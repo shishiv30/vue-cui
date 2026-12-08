@@ -23,6 +23,7 @@ Local URLs:
 - `npm run dev:client` and `npm run dev:server` run one side.
 - `npm run build:dev`, `npm run build:stage`, and `npm run build:prod` load `.env`, `.env.stage`, and `.env.production`.
 - `npm run sync:geo` writes upstream ids into the local geo CSVs (one-time, offline; needs `GEOAREA_API_DOMAIN` and `SOA_API_KEY`). See [geo-data.md](geo-data.md).
+- `npm run sync:schools` writes `data/schools/<st>.csv` (NCES CCD + SOA ratings; SOA part needs VPN). See [api/school.md](api/school.md).
 - `npm test` runs the suite in `test/`.
 
 ## Pages
@@ -40,7 +41,7 @@ Vite builds the Vue app from `client/src/main.ts`. There are no static HTML page
 - `client/scss/` CSS framework
 - `server/index.ts` process entry
 - `data/` content payloads
-- `docs/` guides; geo ids and sync: [geo-data.md](geo-data.md); verified SOA contracts: [api/README.md](api/README.md)
+- `docs/` guides; geo ids and sync: [geo-data.md](geo-data.md); verified SOA contracts: [api/README.md](api/README.md); local school data, sync API and school search: [api/school.md](api/school.md)
 - `test/` tests
 
 Open work is listed in [change-list.md](change-list.md).

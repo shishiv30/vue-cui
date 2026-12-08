@@ -54,8 +54,6 @@ export interface MapMarker {
 	subTheme?: string;
 	/** Extra classes on the pin. */
 	className?: string;
-	/** Stacking order. Selected pins are always on top. */
-	zIndex?: number;
 }
 
 export interface MapBounds {
@@ -89,6 +87,10 @@ export interface MapUiModel {
 	autoMerge?: boolean;
 	/** Pins closer than this many screen px merge. `0` turns merging off. Default 48. */
 	mergeRadius?: number;
+	/** Close-only merge distance in screen px: pins merge only when within this many px of each other
+	 * at the current zoom (no groups chained across zoom levels), and it replaces `mergeRadius`.
+	 * `0` falls back to the nested `mergeRadius` merge. Default 16. */
+	mergeCloseOnly?: number;
 	/** Zoom level up to which close pins group. Zoomed in past it, every pin stands alone, except pins
 	 * at the same lat/lng (one building) stay one group. Default 13. */
 	groupLevel?: number;

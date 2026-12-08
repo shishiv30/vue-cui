@@ -54,21 +54,49 @@ html {
 	font-size: 16px;
 	line-height: var(--line-height-2);
 	@include hidden-scrollbar();
-	//z-index
+	// Single source of global z-index. Local stacking inside a component uses 0-4 only, no vars. Conflict? Compare values here.
+	// dropdown menu panel
+	--ui-dropdown-menu-index: 196;
+	// tooltip
 	--ui-tooltip-index: 1000;
+	// map marker, hovered
+	--ui-map-marker-hover-index: 1000;
+	// popover
 	--ui-popover-index: 1050;
+	// button group
 	--ui-buttongroup-index: 1100;
+	// pin
 	--ui-pin-index: 1930;
+	// pin, hovered
 	--ui-pin-hover-index: 1940;
+	// sticky bar (breadcrumb)
 	--ui-stick-index: 1960;
+	// header overlay
 	--ui-header-overlay: 1990;
+	// property page nav, just under header
+	--ui-header-nav-index: 1999;
+	// header
 	--ui-header-index: 2000;
+	// header dropdown list
 	--ui-header-list-index: 2010;
+	// date picker
 	--ui-datepicker-index: 2100;
+	// autocomplete overlay, just under the list
+	--ui-gautocomplete-overlay-index: 2999;
+	// autocomplete list
 	--ui-gautocomplete-index: 3000;
+	// group dropdown list
 	--ui-dropdown-index: 3100;
+	// scroll progress bar
+	--ui-progress-index: 9999;
+	// modal overlay
 	--ui-modal-overlay: 10000;
+	// modal
 	--ui-modal-index: 10010;
+	// locker cover
+	--ui-locker-index: 999999;
+	// map marker, open or selected (top of everything)
+	--ui-map-marker-open-index: 2147483646;
 }
 
 html {

@@ -35,7 +35,7 @@
 			}
 
 			tr:nth-of-type(even) {
-				background: #fafafa;
+				background: var(--color-bg);
 			}
 		}
 	}

@@ -180,9 +180,12 @@ npm run sync:profile -- --state TX --city Austin
 - Noisy input: numbers other than a 3–5 digit zip, and words like "homes", "for sale", "near" are dropped. A 2-letter state code counts only as the last place word or after a comma, and only boosts the score.
 - Bump `GEO_PACK_FORMAT` when the row shape changes; clients then ignore and re-download old packs.
 
+School data (`data/schools/<st>.csv`, `npm run sync:schools`), its `/api/school/*` pack API and school search: [api/school.md](api/school.md). Same manifest/pack flow as above.
+
 ## Geo page (`/geo`, canvas + results; `/geo/canvas` redirects)
 
 - Layout: landscape → canvas left, result cards right (max 460px); portrait → canvas full width, cards in a horizontal carousel on top (max 200px, hidden while empty).
+- Canvas look (2026-12-08): no row labels (`01 ACTIVE` ...), no row rules, no graph box outline; label gutter 28px. School results: group in the results plus the top 3 schools as link nodes ([api/school.md](api/school.md)).
 - Cards are `searchGeoOffline` results for each resolved place; final geos are outlined, a click opens the detail panel.
 
 A full-screen canvas report for one free-text query (REQ-20261207-geo-canvas). The old `/geo` page is unchanged.

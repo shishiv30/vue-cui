@@ -2,6 +2,13 @@
 
 Newest first. One or two lines each, with a link to the source. The `retro` skill marks each lesson `→ applied: <file>` or `→ kept`. More than 10 unmarked lessons: a retro is due.
 
+- 2026-12-08: SOA `GET /listings/nearbysearch/v2` needs `size`; without it → 400 (the cause of the school-id search failure). Source: [REQ-20261208-school-search](requirements/REQ-20261208-school-search.md).
+- 2026-12-08: A school's `boundaryId` is the geo-boundary key (`data.boundaryKey`). Charter and private schools have none: use a lat/lng box search instead.
+- 2026-12-08: Urban Institute Education Data API answers 403 without a `User-Agent` header. Set one in `scripts/sync-schools.mjs`.
+- 2026-12-08: `server/utils/propertyPageState.ts` whitelists page fields in 3 places; a new field (`poi`) is dropped silently unless added in all three.
+- 2026-12-08: NCES CCD has no magnet flag, so `mode = magnet` is never set from it. Charter comes from CCD; private only from SOA.
+- 2026-12-08: A new SOA school type (CHARTER) needs a full `sync:schools` rerun before ids and ratings appear. Source: [docs/api/school.md](../docs/api/school.md).
+
 - 2026-11-24: The icon font is FA 4.7 (`fonticon`, `$icon-*` in `client/scss/_var.icon.scss`) and lacks newer brands (X, Threads, TikTok, AI tools…). Don't fake them: the user chose label-only items for those (`text-only` in `Sharelink.vue`). Source: [REQ-20261124-sharelink-platforms](requirements/REQ-20261124-sharelink-platforms.md).
 - 2026-11-24: Two changes in a row (86ef412, d76cda5) shipped with no requirement first; both written after the fact. Start each non-trivial change with `doc-requirement` part A. Source: [REQ-20261124-sharelink-platforms](requirements/REQ-20261124-sharelink-platforms.md).
 - 2026-11-24: Browser-only checks (`navigator.share`, `matchMedia`, `localStorage`) must not change SSR markup. Render the base list, then add the extra item in `onMounted` (as `Sharelink.vue` does), or hydration mismatches. Source: [REQ-20261124-dead-data-role-hooks](requirements/REQ-20261124-dead-data-role-hooks.md).

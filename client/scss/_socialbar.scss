@@ -52,7 +52,7 @@ $social-list:
 		line-height: 13px;
 		list-style: none;
 		margin: 0;
-		padding: 0 2px;
+		padding: 0 var(--gxs);
 
 		@each $s-name in $social-list {
 			&.#{nth($s-name, 1)} {
@@ -145,7 +145,7 @@ $social-list:
 			// Determine font-size based on number of siblings
 			&:first-child:nth-last-child(1) {
 				a {
-					font-size: 20px;
+					font-size: var(--font-size-4);
 				}
 			}
 
@@ -159,63 +159,63 @@ $social-list:
 			&:first-child:nth-last-child(3),
 			&:first-child:nth-last-child(3) ~ li {
 				a {
-					font-size: 14px;
+					font-size: var(--font-size-6);
 				}
 			}
 
 			&:first-child:nth-last-child(4),
 			&:first-child:nth-last-child(4) ~ li {
 				a {
-					font-size: 14px;
+					font-size: var(--font-size-6);
 				}
 			}
 
 			&:first-child:nth-last-child(5),
 			&:first-child:nth-last-child(5) ~ li {
 				a {
-					font-size: 14px;
+					font-size: var(--font-size-6);
 				}
 			}
 
 			&:first-child:nth-last-child(6),
 			&:first-child:nth-last-child(6) ~ li {
 				a {
-					font-size: 14px;
+					font-size: var(--font-size-6);
 				}
 			}
 
 			&:first-child:nth-last-child(7),
 			&:first-child:nth-last-child(7) ~ li {
 				a {
-					font-size: 14px;
+					font-size: var(--font-size-6);
 				}
 			}
 
 			&:first-child:nth-last-child(8),
 			&:first-child:nth-last-child(8) ~ li {
 				a {
-					font-size: 14px;
+					font-size: var(--font-size-6);
 				}
 			}
 
 			&:first-child:nth-last-child(9),
 			&:first-child:nth-last-child(9) ~ li {
 				a {
-					font-size: 14px;
+					font-size: var(--font-size-6);
 				}
 			}
 
 			&:first-child:nth-last-child(10),
 			&:first-child:nth-last-child(10) ~ li {
 				a {
-					font-size: 14px;
+					font-size: var(--font-size-6);
 				}
 			}
 
 			&:first-child:nth-last-child(11),
 			&:first-child:nth-last-child(11) ~ li {
 				a {
-					font-size: 14px;
+					font-size: var(--font-size-6);
 				}
 			}
 

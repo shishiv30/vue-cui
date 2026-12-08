@@ -5,6 +5,14 @@ Newest first. Approval rule: team charter §9.
 Entry format:
 
 ```
+## 2026-12-08 — Subagent model routing, no visual review, short replies (user)
+
+- Status: approved (user override, charter §9).
+- New charter §0, highest priority: haiku default (data, scripts, IO, mapping); sonnet for code, UI, tests, fixes; opus for research, algorithms, component design.
+- No image/audio/video/website/simulator prechecks; user runs e2e.
+- Replies to user: simple, short words.
+- Files: `.claude/rules/team-charter.md`, `CLAUDE.md`.
+
 ## 2026-12-01 — Local geo data is frozen after one sync (user)
 
 - Status: approved (user).

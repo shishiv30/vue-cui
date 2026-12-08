@@ -268,7 +268,7 @@ const markers = computed(() =>
 				id: String(item.id),
 				position: { lat: pin.lat, lng: pin.lng },
 				title: item.title,
-				label: pin.price > 0 ? shortMoney(pin.price) : undefined,
+				label: pin.price > 0 ? shortMoney(pin.price) : 'N/A',
 				theme: pin.status?.pinTheme ?? 'major active',
 				icon: pin.status?.icon || undefined,
 				sub: pin.status?.sub || undefined,
@@ -289,7 +289,6 @@ const poiMarker = computed<MapMarker[]>(() => {
 			title: poi.name,
 			icon: 'icon-graduation-cap',
 			theme: 'tip active',
-			zIndex: 1000,
 		},
 	];
 });

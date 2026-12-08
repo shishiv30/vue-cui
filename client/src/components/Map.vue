@@ -579,8 +579,9 @@ function syncActive() {
 
 function mergeTree() {
 	const m = props.model;
-	const radius = m.autoMerge === false ? 0 : (m.mergeRadius ?? 48);
-	return buildMergeTree(m.markers, radius, m.groupLevel ?? 13);
+	const closeOnly = m.mergeCloseOnly ?? 16;
+	const radius = m.autoMerge === false ? 0 : closeOnly || (m.mergeRadius ?? 48);
+	return buildMergeTree(m.markers, radius, m.groupLevel ?? 13, closeOnly > 0);
 }
 
 function divPoint(position: MapLatLng) {
@@ -689,7 +690,6 @@ function syncMarkers() {
 		if (existing && sameLook(existing.data, data)) {
 			existing.data = data;
 			existing.el.title = data.title ?? '';
-			existing.el.style.zIndex = data.zIndex != null ? String(data.zIndex) : '';
 			continue;
 		}
 		if (existing) {
@@ -698,9 +698,6 @@ function syncMarkers() {
 		const el = pinElement(data);
 		el.style.setProperty('--i', String(Math.min(order++, 12)));
 		el.title = data.title ?? '';
-		if (data.zIndex != null) {
-			el.style.zIndex = String(data.zIndex);
-		}
 		if (existing) {
 			el.classList.add('static');
 		}
@@ -731,10 +728,8 @@ function syncSelected() {
 	const active = activeGroup()?.id;
 	for (const [key, { item, el }] of shown) {
 		const on = (!!id && item.memberIds.includes(id)) || key === active;
-		const zIndex = item.memberIds.length === 1 ? pins.get(key)?.data.zIndex : undefined;
 		el.classList.toggle('on', on);
 		el.classList.toggle('open', key === active);
-		el.style.zIndex = on ? '2147483646' : zIndex != null ? String(zIndex) : '';
 	}
 }
 
@@ -1030,7 +1025,12 @@ watch(panelMarkers, async (current, previous) => {
 	placePanel();
 });
 watch(
-	() => [props.model.autoMerge, props.model.mergeRadius, props.model.groupLevel],
+	() => [
+		props.model.autoMerge,
+		props.model.mergeRadius,
+		props.model.mergeCloseOnly,
+		props.model.groupLevel,
+	],
 	() => {
 		if (pinPane) {
 			tree = mergeTree();

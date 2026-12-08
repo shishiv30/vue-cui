@@ -202,7 +202,7 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 	@include hidden-scrollbar();
 
 	.nav {
-		z-index: calc(var(--ui-header-index) - 1);
+		z-index: var(--ui-header-nav-index);
 		display: flex;
 		align-items: center;
 		justify-content: flex-start;
@@ -608,7 +608,7 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 	}
 
 	.open-house-time {
-		font-size: 0.75rem;
+		font-size: var(--font-size-7);
 	}
 
 	.open-house-shifter {
