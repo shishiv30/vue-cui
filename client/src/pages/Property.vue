@@ -3,9 +3,11 @@
 		<Header :model="header" />
 		<Nav v-model="filterValue" :geo="geo" :filters="filters" @change="onFilterChange" />
 		<MapView
-			v-if="showMap && (markers.length || boundary.length)"
+			v-if="showMap && (markers.length || boundary.length || mapCoords)"
 			:model="mapModel"
 			@marker-click="openMarkerDetail"
+			@bounds-change="onBoundsChange"
+			@select="pickedId = $event"
 		>
 			<!-- Map → list, the same cases as the switch in Result.vue (List side only). -->
 			<template #actions>
@@ -26,6 +28,11 @@
 				>
 					<i class="icon-close" aria-hidden="true"></i>
 				</a>
+			</template>
+			<template #actions-start>
+				<a v-if="removeBoundaryHref" class="btn small" :href="removeBoundaryHref"
+					>Remove boundary</a
+				>
 			</template>
 		</MapView>
 		<Detail
@@ -66,6 +73,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue';
+import debounce from 'lodash/debounce.js';
 import { useRoute, useRouter } from 'vue-router';
 import { geoSectionUrl, usePropertyStore, type GeoSection, type GeoSectionView } from '../store';
 import Detail from '../components/Detail.vue';
@@ -75,7 +83,7 @@ import Nav from './Nav.vue';
 import PageFooter from './PageFooter.vue';
 import { useViewTransition, VIEW_FLIP_MS, type PropertyView } from './useViewTransition';
 import MapView from '../components/Map.vue';
-import type { MapMarker, MapPinTheme, MapUiModel } from '../components/mapModel';
+import type { MapBounds, MapMarker, MapPinTheme, MapUiModel } from '../components/mapModel';
 import { shortMoney } from '../../../helpers/market';
 import Result from '../components/Result.vue';
 import type { ArticleUiModel } from '../components/articleModel';
@@ -85,8 +93,9 @@ import {
 	type GroupDropdownValue,
 } from '../components/groupdropdownModel';
 import { getFilterByDropdown, getQueryByFilter } from '../../../helpers/filter.js';
-import { getHref } from '../../../helpers/url.js';
+import { getHref, mapCoordsQuery, parseMapCoords } from '../../../helpers/url.js';
 import { getZipcodePath, MARKET_GEO_TYPES, SCHOOLS_GEO_TYPES } from '../../../helpers/geo';
+import { mapSchoolToArticle } from '../../../helpers/article';
 import {
 	geoPathFromPath,
 	listingIdFromPath,
@@ -204,18 +213,26 @@ function loadSection(urls: GeoUrls, section: GeoSection) {
 const filters = computed(() => store.filters);
 const geo = computed(() => store.geo);
 
+// Map viewport in the url (`ne` / `sw` / `zoom` query): the map view is the one with a viewport.
+const mapCoords = computed(() => parseMapCoords(route.query));
+
 function viewFromRoute(path: string): PropertyView {
 	if (listingIdFromPath(path)) {
 		return 'detail';
 	}
-	if (matchPropertySpaRoute(path)?.id === 'map') {
-		return 'map';
-	}
-	return 'grid';
+	return mapCoords.value ? 'map' : 'grid';
 }
 
 const pageEl = ref<HTMLElement | null>(null);
 const view = ref<PropertyView>(viewFromRoute(route.path));
+// A school search opens on the map: its school pin and boundary are map content.
+watch(
+	() => store.poi,
+	(poi) => {
+		if (poi && view.value === 'grid') view.value = 'map';
+	},
+	{ immediate: true },
+);
 
 const detailMap = ref(false);
 // Query part of the current search ("?..." or ""), kept across view links.
@@ -279,6 +296,15 @@ const markers = computed(() =>
 	}),
 );
 // Point-of-interest search (a school): its pin with the listings, so the map fits both.
+/** The pin the user picked, or null when closed. Undefined: the default (school pin, or listing detail). */
+const pickedId = ref<string | null | undefined>(undefined);
+// a different school starts again with its default card (a refetch of the same one does not)
+watch(
+	() => (store.poi ? `${store.poi.name}|${store.poi.lat}|${store.poi.lng}` : ''),
+	() => {
+		pickedId.value = undefined;
+	},
+);
 const poiMarker = computed<MapMarker[]>(() => {
 	const poi = store.poi;
 	if (!poi) return [];
@@ -287,18 +313,73 @@ const poiMarker = computed<MapMarker[]>(() => {
 			id: 'poi',
 			position: { lat: poi.lat, lng: poi.lng },
 			title: poi.name,
-			icon: 'icon-graduation-cap',
-			theme: 'tip active',
+			icon: 'icon-mortar-board',
+			theme: 'major active',
+			poi: true,
+			// the school article: a float card on click, rating circle in place of the photo
+			article: mapSchoolToArticle({
+				name: poi.name,
+				level: poi.level,
+				mode: poi.type,
+				district_name: poi.districtName,
+				rating: poi.rating,
+			}),
 		},
 	];
 });
+// `result-detail view-map`: the open listing is a home POI pin, with its card open.
+const homeMarker = computed<MapMarker | null>(() => {
+	const id = listingIdFromPath(route.path);
+	if (!id || !hasDetail.value || !showMap.value) return null;
+	const listed = markers.value.find((marker) => marker.id === id);
+	const geo = detail.value?.metadata?.geo;
+	const position =
+		listed?.position ??
+		(typeof geo?.lat === 'number' && typeof geo?.lng === 'number'
+			? { lat: geo.lat as number, lng: geo.lng as number }
+			: null);
+	if (!position) return null;
+	return {
+		id,
+		position,
+		title: detail.value?.title || listed?.title,
+		desc: detail.value?.subtitle,
+		icon: 'icon-home',
+		theme: 'major active',
+		poi: true,
+	};
+});
+// Start view from the url, taken when the map opens (later pans only write the url, never move the map).
+const startView = ref(mapCoords.value);
+watch(showMap, (open) => {
+	if (open) {
+		startView.value = mapCoords.value;
+	}
+});
 const mapModel = computed<MapUiModel>(() => ({
 	className: 'result-map',
-	fitMarkers: true,
+	// the card closes and opens by the user; until then a school search opens its pin, a listing detail wins
+	selectedId:
+		pickedId.value !== undefined
+			? (pickedId.value ?? undefined)
+			: (homeMarker.value?.id ?? poiMarker.value[0]?.id),
+	// a url viewport wins over fitting the boundary or the pins
+	fitMarkers: !startView.value,
+	...(startView.value && {
+		center: {
+			lat: (startView.value.ne.lat + startView.value.sw.lat) / 2,
+			lng: (startView.value.ne.lng + startView.value.sw.lng) / 2,
+		},
+		zoom: startView.value.zoom,
+	}),
 	gestureHandling: 'greedy',
 	disablePoi: true,
 	boundaryEncoded: boundary.value,
-	markers: [...poiMarker.value, ...markers.value],
+	markers: [
+		...poiMarker.value,
+		...(homeMarker.value ? [homeMarker.value] : []),
+		...markers.value.filter((marker) => marker.id !== homeMarker.value?.id),
+	],
 }));
 
 // A listing pin or a card in the map panel opens the listing, like its card link.
@@ -310,10 +391,22 @@ function openMarkerDetail(marker: MapMarker) {
 	}
 }
 
-// Map ⇄ list on the same geo. The map URL is `/property/<state>/<slug>/@lat,lng` (center of the pins).
+// Search url with the current query, minus `index` and the map viewport, plus `extra`.
+function searchUrl(extra: Record<string, string> = {}) {
+	const params = new URLSearchParams();
+	for (const [key, value] of Object.entries(search.value.query)) {
+		if (['index', 'ne', 'sw', 'zoom'].includes(key)) continue;
+		[value].flat().forEach((item) => item && params.append(key, item));
+	}
+	Object.entries(extra).forEach(([key, value]) => params.set(key, value));
+	const text = params.toString().replace(/%2C/g, ',');
+	return `${search.value.path}${text ? `?${text}` : ''}`;
+}
+
+// Map ⇄ list on the same geo. The map url adds `ne` / `sw` / `zoom` (the pins' box) to the list url.
 const viewHref = computed(() => {
 	if (view.value === 'map') {
-		return search.value.path.replace(/\/@[^/]+\/?$/, '') + query.value;
+		return searchUrl();
 	}
 	if (view.value !== 'grid') {
 		return null;
@@ -322,11 +415,53 @@ const viewHref = computed(() => {
 	if (!pins.length) {
 		return null;
 	}
-	const center = (key: 'lat' | 'lng') =>
-		(pins.reduce((sum, pin) => sum + pin.position[key], 0) / pins.length).toFixed(4);
-	const href = `${search.value.path.replace(/\/+$/, '')}/@${center('lat')},${center('lng')}`;
-	return matchPropertySpaRoute(href)?.id === 'map' ? href + query.value : null;
+	const lats = pins.map((pin) => pin.position.lat);
+	const lngs = pins.map((pin) => pin.position.lng);
+	const padLat = (Math.max(...lats) - Math.min(...lats)) * 0.1 || 0.01;
+	const padLng = (Math.max(...lngs) - Math.min(...lngs)) * 0.1 || 0.01;
+	const ne = { lat: Math.max(...lats) + padLat, lng: Math.max(...lngs) + padLng };
+	const sw = { lat: Math.min(...lats) - padLat, lng: Math.min(...lngs) - padLng };
+	// ~800px wide map: 256px = 360° at zoom 0
+	const zoom = Math.min(16, Math.max(4, Math.round(Math.log2(1125 / (ne.lng - sw.lng)))));
+	return searchUrl(mapCoordsQuery({ ne, sw }, zoom));
 });
+
+// Geo page with a map viewport: drop the boundary, keep the viewport (`/property/search?ne=..`).
+const removeBoundaryHref = computed(() => {
+	const coords = mapCoords.value;
+	if (!coords || view.value !== 'map' || !store.geoPath) {
+		return null;
+	}
+	const params = new URLSearchParams(mapCoordsQuery(coords, coords.zoom));
+	return `/property/search?${params.toString().replace(/%2C/g, ',')}`;
+});
+
+// Map pan / zoom → url (the list refetches from it).  Only user moves emit.
+const writeViewport = debounce((bounds: MapBounds, zoom: number) => {
+	const next = mapCoordsQuery(
+		{
+			ne: { lat: bounds.north, lng: bounds.east },
+			sw: { lat: bounds.south, lng: bounds.west },
+		},
+		zoom,
+	);
+	const current = route.query;
+	if (current.ne === next.ne && current.sw === next.sw && current.zoom === next.zoom) {
+		return;
+	}
+	const query = { ...route.query, ...next };
+	delete query.index;
+	void router.replace({ path: route.path, query });
+}, 400);
+function onBoundsChange(bounds: MapBounds, zoom: number) {
+	// The school card pops only on the first load; once the user moves the map it stays closed.
+	if (pickedId.value === undefined) {
+		pickedId.value = null;
+	}
+	if (view.value === 'map' && !listingIdFromPath(route.path)) {
+		writeViewport(bounds, zoom);
+	}
+}
 const { animating, applyView } = useViewTransition(pageEl, view);
 
 // New page (link or button): back to the top of the list. Wide screens scroll `.result` itself.
@@ -351,6 +486,8 @@ const pageStatus = computed(() => ({
 	'view-animating': animating.value,
 }));
 
+// Same as `$case-2` in `_property-page.scss`.
+const WIDE_QUERY = '(min-width: 960px), (orientation: landscape)';
 let detailRequest = 0;
 
 function detailFromArticle(article: ArticleUiModel): PropertyDetailModel {
@@ -359,7 +496,7 @@ function detailFromArticle(article: ArticleUiModel): PropertyDetailModel {
 	return {
 		title: comma > 0 ? article.title.slice(0, comma) : article.title,
 		subtitle: comma > 0 ? article.title.slice(comma + 2) : '',
-		tags: article.tags?.length ? { items: article.tags } : null,
+		attrs: article.attrs?.length ? { items: article.attrs } : null,
 		album: article.img
 			? {
 					images: article.images ?? [article.img],
@@ -367,7 +504,7 @@ function detailFromArticle(article: ArticleUiModel): PropertyDetailModel {
 					alt: article.imgAlt || article.title || '',
 				}
 			: null,
-		record: article.attrs?.length ? { heading: 'Facts', items: article.attrs } : null,
+		record: article.fields?.length ? { heading: 'Facts', items: article.fields } : null,
 	};
 }
 
@@ -406,13 +543,18 @@ async function loadDetail(prId: string, animate: boolean) {
 	store.detail = full ?? shown;
 	applied = true;
 	if (animate && view.value !== 'detail') {
+		// Desktop: from the map view, the detail opens beside the map (half map, half detail).
+		if (view.value === 'map' && window.matchMedia(WIDE_QUERY).matches) {
+			detailMap.value = true;
+		}
 		await applyView('detail');
 	}
 }
 
 watch(
-	() => route.path,
-	(path) => {
+	() => `${route.path}${mapCoords.value ? '?map' : ''}`,
+	() => {
+		const path = route.path;
 		const next = viewFromRoute(path);
 		const id = listingIdFromPath(path);
 		if (next !== 'detail') {
@@ -472,10 +614,15 @@ function onFilterChange() {
 		// Status lives in the path (`/sold`, `/rentals`), not the query.
 		const status = [query['propertyStatus[]']].flat()[0] || '';
 		delete query['propertyStatus[]'];
+		// The map viewport stays across filter changes.
+		['ne', 'sw', 'zoom'].forEach((key) => {
+			const kept = search.value.query[key];
+			if (typeof kept === 'string' && kept) {
+				query[key] = kept;
+			}
+		});
 		const { geoPath } = splitStatusFromGeoPath(search.value.path.replace(/^\/property\/?/, ''));
-		const coords = geoPath.match(/\/@[^/]+$/)?.[0] || '';
-		const path =
-			searchCanonicalPath(geoPath.slice(0, geoPath.length - coords.length), status) + coords;
+		const path = searchCanonicalPath(geoPath, status);
 		// On a listing url, push: the listing stays in history.
 		const go = listingIdFromPath(route.path) ? router.push : router.replace;
 		void go({ path, query });

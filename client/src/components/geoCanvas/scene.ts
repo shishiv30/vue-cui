@@ -136,7 +136,18 @@ export function createScene(
 	let liveStats: TokenStats | null = null;
 	let bubbles: Bubble[] = [];
 	const hits: Rect[] = [];
-	let charW = 9;
+	/** Left x of raw char i (xs[len] = line width), from measured glyphs: CJK is wider than Latin. */
+	let xs: number[] = [0];
+	const glyphW = new Map<string, number>();
+	const xAt = (i: number) => xs[Math.max(0, Math.min(i, xs.length - 1))];
+	function layoutRaw() {
+		ctx.font = font(15, true);
+		xs = [0];
+		for (const c of raw) {
+			if (!glyphW.has(c.ch)) glyphW.set(c.ch, ctx.measureText(c.ch).width);
+			xs.push(xs[xs.length - 1] + glyphW.get(c.ch)!);
+		}
+	}
 	let rawScroll = 0;
 	let selected = '';
 	let focused = '';
@@ -180,7 +191,8 @@ export function createScene(
 		const rowH = (H - top - 8) / 3;
 		rows = [0, 1, 2].map((i) => top + rowH * i + rowH / 2);
 		ctx.font = font(15, true);
-		charW = ctx.measureText('M').width;
+		glyphW.clear();
+		layoutRaw();
 		layoutInputs();
 		layoutGeo();
 	}
@@ -260,6 +272,7 @@ export function createScene(
 			}));
 			raw = [...raw.slice(0, pre), ...inserted, ...raw.slice(raw.length - suf)];
 			rawText = value;
+			layoutRaw();
 			owners = [];
 			typedAt = now;
 			liveStats = tokenStats(value, []);
@@ -269,7 +282,7 @@ export function createScene(
 			if (phase === 'typing' || phase === 'idle') streamWords(value, now);
 		}
 		sel = [start, end];
-		const x = end * charW;
+		const x = xAt(end);
 		const room = col.w - col.label - 24;
 		if (x - rawScroll > room) rawScroll = x - room;
 		if (x < rawScroll) rawScroll = Math.max(0, x - 40);
@@ -326,7 +339,7 @@ export function createScene(
 		bench = chips.map((chip, i) => ({
 			...chip,
 			born: now + (i + 1) * step,
-			fromX: chip.start * charW,
+			fromX: xAt(chip.start),
 		}));
 		owners = [];
 		for (const b of bench) {
@@ -450,7 +463,7 @@ export function createScene(
 	/** Final counts; a bubble rises from the raw line with what was saved. */
 	function setStats(s: TokenStats, now: number) {
 		stats = s;
-		const width = Math.min(raw.length * charW, col.w - col.label - 40);
+		const width = Math.min(xAt(raw.length), col.w - col.label - 40);
 		bubbles.push({
 			t0: now,
 			x: col.x + col.label + width / 2,
@@ -825,7 +838,7 @@ export function createScene(
 		const [s0, s1] = sel;
 		if (s1 > s0) {
 			ctx.fillStyle = alpha(color.place, 0.22);
-			ctx.fillRect(x0 + s0 * charW, y - 12, (s1 - s0) * charW, 22);
+			ctx.fillRect(x0 + xAt(s0), y - 12, xAt(s1) - xAt(s0), 22);
 		}
 		// The word under the caret gets a thin underline.
 		const text = rawText;
@@ -836,23 +849,23 @@ export function createScene(
 			while (b < text.length && text[b] !== ' ') b++;
 			if (b > a) {
 				ctx.fillStyle = alpha(color.place, 0.45);
-				ctx.fillRect(x0 + a * charW, y + 10, (b - a) * charW, 1);
+				ctx.fillRect(x0 + xAt(a), y + 10, xAt(b) - xAt(a), 1);
 			}
 		}
 		const scanning = now < scan.t0 + scan.dur;
 		const scanX = scanning
-			? ease.inOutSine((now - scan.t0) / (scan.dur || 1)) * raw.length * charW
+			? ease.inOutSine((now - scan.t0) / (scan.dur || 1)) * xAt(raw.length)
 			: -1;
 		raw.forEach((c, i) => {
 			const t = ease.outCubic((now - c.born) / dur(MOTION.charIn));
 			const owner = owners[i];
-			const reached = owner && (i * charW <= scanX || now >= owner.born);
+			const reached = owner && (xAt(i) <= scanX || now >= owner.born);
 			ctx.globalAlpha = t * (owner || !bench.length ? 1 : 0.45);
 			ctx.fillStyle = reached ? kindColor(owner!.kind) : color.fg;
-			const cx = x0 + i * charW + (1 - t) * 3;
+			const cx = x0 + xAt(i) + (1 - t) * 3;
 			if (c.ch === ' ') {
 				ctx.fillStyle = color.line;
-				ctx.fillRect(cx + charW / 2 - 1, y, 2, 2);
+				ctx.fillRect(cx + (xAt(i + 1) - xAt(i)) / 2 - 1, y, 2, 2);
 			} else ctx.fillText(c.ch, cx, y + 5);
 		});
 		ctx.globalAlpha = 1;
@@ -866,7 +879,7 @@ export function createScene(
 			ctx.fillRect(x0 + scanX, y - 12, 1.5, 22);
 		}
 		// Caret: glides to its spot; solid while typing, a slow smooth blink when idle.
-		const target = s1 * charW;
+		const target = xAt(s1);
 		caretX += (target - caretX) * (reducedMotion ? 1 : glideStep(70));
 		const idle = now - typedAt;
 		ctx.globalAlpha =

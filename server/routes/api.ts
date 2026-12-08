@@ -9,6 +9,7 @@ import {
 	getPlacesSection,
 	getSchoolsSection,
 } from '../controllers/geoSections.js';
+import { parseMapCoords } from '../../helpers/url.js';
 import { getStatesForSitemap } from '../../helpers/geo.js';
 import { buildGeoPacks, GEO_PACK_FORMAT } from '../../helpers/geoQuery.js';
 import { getGeoData } from '../../data/index.js';
@@ -370,9 +371,9 @@ router.get('/property/detail/:prId', async (req, res) => {
  *                         type: string
  *                         description: Property SPA detail route
  *                         example: "/property/detail_45a6f0ff-21ec-45f6-8a35-69de1bc9368d"
- *                       tags:
+ *                       attrs:
  *                         type: array
- *                         description: Status and price-change badges (className/text)
+ *                         description: Status and price-change chips (className/text)
  *                         items:
  *                           type: object
  *                           properties:
@@ -382,7 +383,7 @@ router.get('/property/detail/:prId', async (req, res) => {
  *                             className:
  *                               type: string
  *                               example: "danger"
- *                       attrs:
+ *                       fields:
  *                         type: array
  *                         description: Price, beds, baths, sqft, price per sqft, year built
  *                         items:
@@ -428,7 +429,7 @@ router.get('/property/detail/:prId', async (req, res) => {
  */
 export async function propertySearchUi(req) {
 	const payload = propertyConfig.beforeGet ? propertyConfig.beforeGet(req, req.query) : req.query;
-	if (!payload?.geo && !payload?.prId) {
+	if (!payload?.geo && !payload?.prId && !parseMapCoords(req.query)) {
 		return { status: 400, body: { error: 'Invalid geo path' } };
 	}
 	return { status: 200, body: await propertyConfig.get(payload) };

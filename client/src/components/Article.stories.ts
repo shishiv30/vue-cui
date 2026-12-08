@@ -3,8 +3,8 @@ import { computed, ref, watch } from 'vue';
 import Article from './Article.vue';
 import {
 	articleMock,
+	type ArticleField,
 	type ArticleAttr,
-	type ArticleTag,
 	type ArticleUiModel,
 } from './articleModel';
 
@@ -17,12 +17,12 @@ type ArticleStoryArgs = {
 	fallbackImg: string;
 	imgAlt: string;
 	imgTag: string;
+	fields: ArticleField[];
 	attrs: ArticleAttr[];
-	tags: ArticleTag[];
 	className: string;
 	toggleStatus: boolean | null;
 	toggleStyle: 'heart' | 'star' | 'bookmark';
-	noSlider: boolean;
+	slider: boolean;
 	model?: ArticleUiModel;
 };
 
@@ -83,15 +83,15 @@ const meta = {
 			description: 'Caption over the photo.',
 			table: { category: 'props', type: { summary: 'string' } },
 		},
+		fields: {
+			control: 'object',
+			description: 'Fact rows, rendered in `dl.dict`. Each item has key, value, desc, and className.',
+			table: { category: 'props', type: { summary: 'ArticleField[]' } },
+		},
 		attrs: {
 			control: 'object',
-			description: 'Fact rows. Each item has key, value, desc, and className.',
+			description: 'Status chips, rendered in `.attrs`. Each item has text and className.',
 			table: { category: 'props', type: { summary: 'ArticleAttr[]' } },
-		},
-		tags: {
-			control: 'object',
-			description: 'Status chips. Each item has text and className.',
-			table: { category: 'props', type: { summary: 'ArticleTag[]' } },
 		},
 		className: {
 			control: 'text',
@@ -111,9 +111,9 @@ const meta = {
 			description: 'Icon of the toggle button.',
 			table: { category: 'props', type: { summary: "'heart' | 'star' | 'bookmark'" } },
 		},
-		noSlider: {
+		slider: {
 			control: 'boolean',
-			description: 'Show only the first photo, never the photo slider.',
+			description: 'Load all photos in a slider. Off: only the first photo.',
 			table: { category: 'props', type: { summary: 'boolean' } },
 		},
 	},
@@ -132,12 +132,12 @@ export const Default: Story = {
 		fallbackImg: articleMock.fallbackImg ?? '',
 		imgAlt: articleMock.imgAlt ?? '',
 		imgTag: articleMock.imgTag ?? '',
+		fields: articleMock.fields ?? [],
 		attrs: articleMock.attrs ?? [],
-		tags: articleMock.tags ?? [],
 		className: articleMock.className ?? '',
 		toggleStatus: true,
 		toggleStyle: 'heart',
-		noSlider: false,
+		slider: false,
 	},
 	render: (args) => ({
 		components: { Article },
@@ -151,8 +151,8 @@ export const Default: Story = {
 				fallbackImg: args.fallbackImg || undefined,
 				imgAlt: args.imgAlt,
 				imgTag: args.imgTag,
+				fields: args.fields,
 				attrs: args.attrs,
-				tags: args.tags,
 				className: args.className,
 			}));
 			const status = ref(args.toggleStatus);
@@ -173,7 +173,7 @@ export const Default: Story = {
 				:model="model"
 				:toggle-status="status"
 				:toggle-style="args.toggleStyle"
-				:no-slider="args.noSlider"
+				:slider="args.slider"
 				@toggle="onToggle"
 			/>
 		</div>`,

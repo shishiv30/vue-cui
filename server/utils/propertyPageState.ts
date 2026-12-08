@@ -88,7 +88,7 @@ export function classifyPropertySearchPath(path: string): ClassifiedSearch | nul
 		};
 	}
 	const spa = matchPropertySpaRoute(pagePath);
-	if (spa && (spa.id === 'geo' || spa.id === 'map' || spa.id === 'detail')) {
+	if (spa && (spa.id === 'geo' || spa.id === 'detail')) {
 		return { action: 'search', config: property as PageConfig, heading: '', spa };
 	}
 	return null;
@@ -230,6 +230,8 @@ function toPageState(classified: ClassifiedPage, data: Record<string, unknown> |
 		geoPath: classified.action === 'search' ? ((pageData?.geoPath as string) ?? null) : null,
 		// `<link rel="canonical">` path; the SSR shell falls back to the request path without query.
 		canonical: (pageData?.canonical as string) || null,
+		// `noindex` for urls that must stay out of the index; the SSR shell adds the robots meta.
+		robots: (pageData?.robots as string) || null,
 		status: classified.action === 'search' ? ((pageData?.status as string) ?? '') : '',
 		// Page geo (type decides which aside geo sections the upstream supports).
 		geo:
@@ -315,9 +317,6 @@ async function loadClassified(req: Request, classified: ClassifiedPage) {
 			} else {
 				req.query.geoPath = tail;
 			}
-		} else if (classified.spa.id === 'map') {
-			const { state, geoSlug, poi, status, coords } = classified.spa.params;
-			req.query.geoPath = [state, geoSlug, poi, status, coords].filter(Boolean).join('/');
 		}
 		if (req.query.id && !req.query.prId) {
 			req.query.prId = req.query.id;

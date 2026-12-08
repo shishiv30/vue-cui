@@ -14,12 +14,8 @@ describe('matchPropertySpaRoute', () => {
 		assert.equal(m?.params.tail, '/tx/78664/');
 	});
 
-	test('map paths', () => {
-		const m = matchPropertySpaRoute('/property/tx/austin/@30.2672,-97.7431');
-		assert.equal(m?.id, 'map');
-		assert.equal(m?.params.state, 'tx');
-		assert.equal(m?.params.geoSlug, 'austin');
-		assert.equal(m?.params.coords, '@30.2672,-97.7431');
+	test('path coordinates do not match any route', () => {
+		assert.equal(matchPropertySpaRoute('/property/tx/austin/@30.2672,-97.7431'), null);
 	});
 
 	test('geo grid paths', () => {
@@ -34,11 +30,10 @@ describe('matchPropertySpaRoute', () => {
 		assert.equal(m?.params.tail, '/tx/williamson_county');
 	});
 
-	test('map URL matches geo on server (no separate map handler)', () => {
-		const path = '/property/tx/austin/@30.2672,-97.7431';
-		assert.equal(matchPropertySpaRoute(path)?.id, 'map');
+	test('map viewport is query only: the path stays a geo path', () => {
+		const path = '/property/tx/austin';
+		assert.equal(matchPropertySpaRoute(path)?.id, 'geo');
 		assert.equal(matchPropertySpaServerRoute(path), 'geo');
-		assert.ok(createPropertySpaRegExp('geo').test(path));
 	});
 
 	test('grid path does not match detail', () => {
@@ -75,13 +70,12 @@ describe('trends route', () => {
 });
 
 describe('createPropertySpaRegExp parity', () => {
-	test('route order is map, geo', () => {
-		assert.deepEqual(PROPERTY_SPA_ROUTE_ORDER, ['trends', 'map', 'geo']);
+	test('route order is trends, geo', () => {
+		assert.deepEqual(PROPERTY_SPA_ROUTE_ORDER, ['trends', 'geo']);
 	});
 
 	test('first matching rule in order for ambiguous checks', () => {
 		const vectors = [
-			['/property/tx/austin/@30.2672,-97.7431', 'map'],
 			['/property/tx/austin', 'geo'],
 		];
 		for (const [path, expected] of vectors) {
@@ -91,13 +85,8 @@ describe('createPropertySpaRegExp parity', () => {
 });
 
 describe('server geo catch-all charset', () => {
-	test('map coordinates match geo regex', () => {
+	test('path coordinates do not match the geo regex', () => {
 		const geo = createPropertySpaRegExp('geo');
-		assert.ok(geo.test('/property/tx/austin/@30.5,-97.5'));
-	});
-
-	test('legacy catch-all would not match map coords', () => {
-		const legacy = /^\/property([\/\w\-]+)\/?$/;
-		assert.ok(!legacy.test('/property/tx/austin/@30.5,-97.5'));
+		assert.ok(!geo.test('/property/tx/austin/@30.5,-97.5'));
 	});
 });

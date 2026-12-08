@@ -1,4 +1,5 @@
 import { titleCase } from './geo';
+import { parseMapCoords } from './url';
 /**
  * Property listing query string ↔ SOA nearby-search filter fields.
  * URL enums are lowercase. SOA enums are uppercase.
@@ -155,6 +156,15 @@ export function getFilterByQuery(query: Record<string, any> = {}) {
 	const pageIndex = parseNumber(source.index);
 	if (pageIndex !== undefined) {
 		filter.pageIndex = pageIndex;
+	}
+
+	// Map viewport (`ne` / `sw` query) → SOA bounds.
+	const coords = parseMapCoords(source);
+	if (coords) {
+		filter.maxLat = coords.ne.lat;
+		filter.maxLng = coords.ne.lng;
+		filter.minLat = coords.sw.lat;
+		filter.minLng = coords.sw.lng;
 	}
 
 	return filter;

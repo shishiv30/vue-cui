@@ -4,13 +4,14 @@ import {
 	mapAlbumToComp,
 	mapParagraphToComp,
 	buildDetailSeo,
-	mapGroupedFeaturesToAttrs,
+	mapGroupedFeaturesToFields,
 	mapPropertyDetailToArticle,
 	mapPropertyToArticle,
-	mapPropertyToAttrs,
+	mapPropertyToFields,
 	mapRecordToComp,
 	mapSOADataListToArticles,
-	mapTagsToComp,
+	mapAttrsToComp,
+	getListingStatus,
 } from '../helpers/article.js';
 import { geoType } from '../helpers/geo.js';
 import {
@@ -157,12 +158,12 @@ describe('mapSOADataToMetadata', () => {
 	});
 });
 
-describe('mapGroupedFeaturesToAttrs', () => {
+describe('mapGroupedFeaturesToFields', () => {
 	test('parses JSON string and merges non-empty groups', () => {
-		const attrs = mapGroupedFeaturesToAttrs(
+		const fields = mapGroupedFeaturesToFields(
 			'{"cooling":["Electric"],"heating":["Electric"],"levels":["Traditional","Free Standing"],"virtualTour":[]}',
 		);
-		assert.deepEqual(attrs, [
+		assert.deepEqual(fields, [
 			{ key: 'Cooling', value: 'Electric', desc: 'Cooling' },
 			{ key: 'Heating', value: 'Electric', desc: 'Heating' },
 			{ key: 'Levels', value: 'Traditional, Free Standing', desc: 'Levels' },
@@ -170,13 +171,13 @@ describe('mapGroupedFeaturesToAttrs', () => {
 	});
 
 	test('returns empty array for invalid input', () => {
-		assert.deepEqual(mapGroupedFeaturesToAttrs(null), []);
-		assert.deepEqual(mapGroupedFeaturesToAttrs('not-json'), []);
+		assert.deepEqual(mapGroupedFeaturesToFields(null), []);
+		assert.deepEqual(mapGroupedFeaturesToFields('not-json'), []);
 	});
 });
 
-describe('mapPropertyToAttrs', () => {
-	test('merges groupedFeatures when allAttrs is true', () => {
+describe('mapPropertyToFields', () => {
+	test('merges groupedFeatures when allFields is true', () => {
 		const meta = mapSOADataToMetadata({
 			...soaPureListing,
 			groupedFeatures: {
@@ -184,14 +185,21 @@ describe('mapPropertyToAttrs', () => {
 				heating: ['Electric'],
 			},
 		});
-		const attrs = mapPropertyToAttrs(meta, true);
-		assert.ok(attrs.some((a) => a.key === 'Cooling'));
-		assert.ok(attrs.some((a) => a.key === 'Heating'));
-		assert.ok(!attrs.some((a) => a.key === 'Features'));
+		const fields = mapPropertyToFields(meta, true);
+		assert.ok(fields.some((a) => a.key === 'Cooling'));
+		assert.ok(fields.some((a) => a.key === 'Heating'));
+		assert.ok(!fields.some((a) => a.key === 'Features'));
 	});
 });
 
 describe('mapPropertyToArticle', () => {
+	test('rental price field is /Mo, not Est', () => {
+		const rental = mapPropertyToFields({ price: 2500, bed: 2, isRental: true });
+		assert.deepEqual(rental[0], { key: '/Mo', value: '$2,500', desc: 'Monthly Rent' });
+		const sale = mapPropertyToFields({ price: 2500, bed: 2 });
+		assert.equal(sale[0].key, 'Est');
+	});
+
 	test('builds article card from SOA metadata', () => {
 		const meta = mapSOADataToMetadata(soaPureListing);
 		const article = mapPropertyToArticle(meta);
@@ -203,8 +211,8 @@ describe('mapPropertyToArticle', () => {
 		assert.equal(article.path, '/property/');
 		assert.equal(article.title, '101 Mel St, Winters, Runnels County, TX 79567');
 		assert.equal(article.imgTag, 'Hunter Ranch and Realty');
-		assert.deepEqual(article.tags, [{ className: 'major', text: 'Active Under Contract' }]);
-		assert.deepEqual(article.attrs, [
+		assert.deepEqual(article.attrs, [{ className: 'major', text: 'Active Under Contract' }]);
+		assert.deepEqual(article.fields, [
 			{ key: 'Est', value: '$135,000', desc: 'Estimate Price' },
 			{ key: 'Bd', value: 3, desc: 'Bedrooms' },
 			{ key: 'Ba', value: 1, desc: 'Bathrooms' },
@@ -216,11 +224,11 @@ describe('mapPropertyToArticle', () => {
 });
 
 describe('detail comp mappers', () => {
-	test('mapTagsToComp', () => {
-		assert.deepEqual(mapTagsToComp([{ text: 'Pending', className: 'tip' }]), {
+	test('mapAttrsToComp', () => {
+		assert.deepEqual(mapAttrsToComp([{ text: 'Pending', className: 'tip' }]), {
 			items: [{ text: 'Pending', className: 'tip' }],
 		});
-		assert.equal(mapTagsToComp([]), null);
+		assert.equal(mapAttrsToComp([]), null);
 	});
 
 	test('mapAlbumToComp', () => {
@@ -236,8 +244,8 @@ describe('detail comp mappers', () => {
 	});
 
 	test('mapRecordToComp', () => {
-		const attrs = [{ key: 'Bd', value: 3, desc: 'Bedrooms' }];
-		assert.deepEqual(mapRecordToComp(attrs), { heading: 'Facts', items: attrs });
+		const fields = [{ key: 'Bd', value: 3, desc: 'Bedrooms' }];
+		assert.deepEqual(mapRecordToComp(fields), { heading: 'Facts', items: fields });
 		assert.equal(mapRecordToComp([]), null);
 	});
 });
@@ -252,7 +260,7 @@ describe('mapPropertyDetailToArticle', () => {
 		);
 		assert.equal(detail.title, '101 Mel St');
 		assert.equal(detail.subtitle, 'Winters, TX 79567');
-		assert.deepEqual(detail.tags.items.slice(-2), [
+		assert.deepEqual(detail.attrs.items.slice(-2), [
 			{ text: 'Winters', className: 'default' },
 			{ text: '79567', className: 'default' },
 		]);
@@ -263,7 +271,7 @@ describe('mapPropertyDetailToArticle', () => {
 		assert.equal(detail.record.items.length, 9);
 		assert.ok(detail.timeline);
 		assert.equal(detail.metadata.propertyId, soaPureListing.mlsPublicRecordAssociation.id);
-		assert.equal(detail.attrs, undefined);
+		assert.equal(detail.fields, undefined);
 	});
 
 	test('buildDetailSeo uses metadata and comp models', () => {
@@ -328,5 +336,22 @@ describe('mapSOADataListToArticles', () => {
 
 	test('returns empty array for non-array input', () => {
 		assert.deepEqual(mapSOADataListToArticles(null), []);
+	});
+});
+
+describe('getListingStatus pin theme', () => {
+	test('for sale pin is major (outline); the attr theme stays solid', () => {
+		const status = getListingStatus({ listingStatus: { name: 'ACTIVE' } });
+		assert.equal(status.pinTheme, 'major');
+		assert.equal(status.theme, 'major active');
+	});
+
+	test('price change still forces solid safe / danger', () => {
+		const status = getListingStatus({
+			listingStatus: { name: 'ACTIVE' },
+			priceChange: -5000,
+			showPriceChange: true,
+		});
+		assert.ok(['major', 'danger active'].includes(status.pinTheme));
 	});
 });

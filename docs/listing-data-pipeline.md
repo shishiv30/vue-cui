@@ -83,6 +83,17 @@ A school path `/property/{state}/{city}/{id}_school` does not use nearby search.
 
 That is 33 payload fields. Template keys that stay at their defaults and are not read from the payload include `fixerupper` and `propertyCriteriaLuxuryHome`.
 
+### Map search by viewport
+
+The map viewport is in the query only, never in the path: `ne=lat,lng&sw=lat,lng&zoom=N` (4 decimals; `parseMapCoords` / `mapCoordsQuery` in `helpers/url.ts`). The old `/@lat,lng` path is gone (no redirect).
+
+| URL | Search | SOA payload |
+| --- | --- | --- |
+| `/property/<geoPath>?ne=..&sw=..&zoom=..` | geo boundary plus bounds | `maxLat/maxLng/minLat/minLng`, `isHomeRoam: false` |
+| `/property/search?ne=..&sw=..&zoom=..` | no geo, no boundary, bounds only | same bounds, `isHomeRoam: true` |
+
+`getFilterByQuery` maps the query to the bounds; `getSearchHousePayload` sets `isHomeRoam` (true when there is no search input). A URL with a viewport is `noindex`: the controller returns `robots: 'noindex'`, the page state carries it, and `server/index.ts` writes `<meta name="robots">` into `<!--app-head-->`. More cases can reuse the same `robots` field.
+
 ### Auth
 
 All SOA requests use header `X-MData-Key` from `SOA_API_KEY`. See [`soa-api.md`](soa-api.md).
@@ -103,7 +114,7 @@ Helpers that produce **comp-ready history/open-house shapes** (used by article l
 - `mapOpenHousesToComp(openHouses)` — `comp_open_houses` model
 - `normalizeGroupedFeatures()` — parses JSON string or object
 
-**Do not** add tag/attr presentation or HTML here.
+**Do not** add attr/field presentation or HTML here.
 
 ---
 
@@ -117,14 +128,14 @@ mapSOADataListToArticles(soaListings)
   → mapPropertyToArticle(metadata)
 ```
 
-Article shape: `title`, `path`, `tags`, `attrs`, `img`, `metadata` (embedded).
+Article shape: `title`, `path`, `attrs`, `fields`, `img`, `metadata` (embedded).
 
 ### Detail page (`comp_article_detail`)
 
 ```js
 mapPropertyDetailToArticle(soaListing, historiesRaw)
   → metadata = mapSOADataToMetadata(...)
-  → card = mapPropertyToArticle(metadata, true)  // full attrs + groupedFeatures
+  → card = mapPropertyToArticle(metadata, true)  // full fields + groupedFeatures
   → comp fields via mapXToComp
 ```
 
@@ -134,18 +145,18 @@ Detail return shape (render models only):
 | ------------ | ---------------------------- | -------------------------------------------------- |
 | `metadata`   | (SEO, debugging, future use) | `mapSOADataToMetadata`                             |
 | `title`      | Page `<h1>`                  | from `mapPropertyToArticle`                        |
-| `tags`       | `comp_tags`                  | `mapTagsToComp(card.tags)`                         |
+| `attrs`      | `comp_attrs`                 | `mapAttrsToComp(card.attrs)`                       |
 | `album`      | `comp_album`                 | `mapAlbumToComp(metadata.photos, title)`           |
 | `paragraph`  | `comp_paragraph`             | `mapParagraphToComp(metadata.description)`         |
-| `record`     | `comp_record`                | `mapRecordToComp(card.attrs)`                      |
+| `record`     | `comp_record`                | `mapRecordToComp(card.fields)`                     |
 | `openHouses` | `comp_open_houses`           | `mapOpenHousesToComp(metadata.openHouses)`         |
 | `timeline`   | `comp_timeline`              | `mapHistoryRowsToTimelineComp(metadata.histories)` |
 
 `buildDetailSeo(detail)` reads `detail.metadata.listingStatus` and `detail.paragraph.text` — no raw listing.
 
-### `mapPropertyToAttrs(property, allAttrs)`
+### `mapPropertyToFields(property, allFields)`
 
-Builds fact rows (`Est`, `Bd`, `Ba`, sqft, price/sqft, year). When `allAttrs === true`, adds agent/office/phone and merges **groupedFeatures** via `mapGroupedFeaturesToAttrs()` (one attr per non-empty group; empty arrays skipped).
+Builds fact rows (`Est`, `Bd`, `Ba`, sqft, price/sqft, year). When `allFields === true`, adds agent/office/phone and merges **groupedFeatures** via `mapGroupedFeaturesToFields()` (one field per non-empty group; empty arrays skipped).
 
 ---
 
@@ -161,7 +172,7 @@ Builds fact rows (`Est`, `Bd`, `Ba`, sqft, price/sqft, year). When `allAttrs ===
 
 Guard each include; pass `getSrc` / `getHref` from `BaseController.toPage()` model.
 
-List cards use the shared `.article` markup: `dl.dict` for `attrs` (`dt` = key/`abbr`, `dd` = value/`span`), `figure`/`figcaption` for photo credit, and overlay tags as `.tags`.
+List cards use the shared `.article` markup: `dl.dict` for `fields` (`dt` = key/`abbr`, `dd` = value/`span`), `figure`/`figcaption` for photo credit, and status chips (`attrs`) as `.attrs`.
 
 ---
 

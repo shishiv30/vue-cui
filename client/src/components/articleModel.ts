@@ -1,6 +1,6 @@
 import { assetUrl } from './assetUrl';
 
-export interface ArticleAttr {
+export interface ArticleField {
 	/** Fact label, for example Bd. */
 	key?: string;
 	/** Fact value. Omitted rows are not rendered. */
@@ -11,12 +11,12 @@ export interface ArticleAttr {
 	className?: string;
 }
 
-export interface ArticleTag {
+export interface ArticleAttr {
 	/** Tag text. Omitted when empty. */
 	text?: string;
-	/** Extra class on the tag, for example major active. */
+	/** Extra class on the attr, for example major active. */
 	className?: string;
-	/** Font icon before the text, e.g. `icon-level-up`. A tag may be icon only. */
+	/** Font icon before the text, e.g. `icon-level-up`. A attr may be icon only. */
 	icon?: string;
 }
 
@@ -43,10 +43,20 @@ export interface ArticleUiModel {
 	imgAlt?: string;
 	/** Caption over the photo. */
 	imgTag?: string;
+	/** Score circle in place of the photo, e.g. `8/10` or `N/R`. Set on a no-photo card. */
+	score?: string;
+	/** Color of the score circle: `score-r0` … `score-r9` (the --color-r0 … --color-r9 tokens). */
+	scoreClass?: string;
+	/** Line under the title, styled like figcaption, e.g. the school district. */
+	sub?: string;
+	/** Bottom footer line: main description, e.g. the school name. */
+	desc?: string;
+	/** Bottom footer line: small caption, e.g. the grades. */
+	caption?: string;
 	/** Key/value facts. */
-	attrs?: ArticleAttr[];
+	fields?: ArticleField[];
 	/** Status chips. */
-	tags?: ArticleTag[];
+	attrs?: ArticleAttr[];
 	/** Extra classes on the card, for example default. */
 	className?: string;
 }
@@ -59,10 +69,10 @@ export const articleMock: ArticleUiModel = {
 	imgAlt: '1200 Main St, Austin, TX 78701',
 	imgTag: 'Sample Office',
 	className: '',
-	attrs: [
+	fields: [
 		{ key: 'Est', value: '$450,000', desc: 'Estimate Price' },
 		{ key: 'Bd', value: '3', desc: 'Bedrooms' },
 		{ key: 'Ba', value: '2', desc: 'Bathrooms' },
 	],
-	tags: [{ className: 'major active', text: 'For Sale' }],
+	attrs: [{ className: 'major', text: 'For Sale' }],
 };

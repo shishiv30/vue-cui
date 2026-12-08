@@ -55,18 +55,18 @@
 	--color-root-8-lightness: 20%;
 	--color-root-9-lightness: 10%;
 
-	--color-root-r-saturation: 100%;
-	--color-root-r-lightness: 45%;
-	--color-root-r0-hue: 4;
-	--color-root-r1-hue: 34;
-	--color-root-r2-hue: 54;
-	--color-root-r3-hue: 84;
-	--color-root-r4-hue: 169;
-	--color-root-r5-hue: 174;
-	--color-root-r6-hue: 204;
-	--color-root-r7-hue: 224;
-	--color-root-r8-hue: 274;
-	--color-root-r9-hue: 344;
+	--color-root-r-saturation: 86%;
+	--color-root-r-lightness: 35%;
+	--color-root-r0-hue: 0;
+	--color-root-r1-hue: 15;
+	--color-root-r2-hue: 30;
+	--color-root-r3-hue: 40;
+	--color-root-r4-hue: 50;
+	--color-root-r5-hue: 60;
+	--color-root-r6-hue: 70;
+	--color-root-r7-hue: 80;
+	--color-root-r8-hue: 90;
+	--color-root-r9-hue: 100;
 	//NOTE: only the -root- sources live here. the --color-<role>-lightness
 	//aliases are declared on `body` instead, so that a `body.theme-dark`
 	//override of a -root- source actually re-resolves the alias. a var()

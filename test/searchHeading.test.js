@@ -26,13 +26,6 @@ test('search heading: type, status, place or poi', () => {
 	assert.equal(propertyTypeLabel('single_family'), 'Single Family');
 });
 
-test('map route accepts a school segment', () => {
-	const m = matchPropertySpaRoute('/property/tx/austin/4805887_school/@30.41,-97.78');
-	assert.equal(m?.id, 'map');
-	assert.equal(m.params.poi, '4805887_school');
-	assert.equal(
-		matchPropertySpaRoute('/property/tx/austin/sold/@30.41,-97.78')?.params.status,
-		'sold',
-	);
+test('a school segment is a geo path; map coordinates are query only', () => {
 	assert.equal(matchPropertySpaRoute('/property/tx/austin/4805887_school')?.id, 'geo');
 });

@@ -1,11 +1,11 @@
 <template>
-	<section class="detail" id="detail">
+	<main class="detail" id="detail">
 		<div class="grid grid-xs-1">
 			<a v-if="closeHref" class="detail-close btn" :href="closeHref" aria-label="Close">
 				<i class="icon-close" aria-hidden="true"></i>
 			</a>
 			<DetailTitle :title="model?.title" :subtitle="model?.subtitle" :summary="model?.summary" />
-			<DetailBodyTags :model="model?.tags" />
+			<DetailBodyAttrs :model="model?.attrs" />
 			<DetailBodySlider :model="model?.album" />
 			<DetailBodyDescription :model="model?.paragraph" />
 		</div>
@@ -42,7 +42,7 @@
 			:loading="geoLoading('sold')"
 			@visible="emit('section', 'sold')"
 		/>
-	</section>
+	</main>
 </template>
 
 <script setup lang="ts">
@@ -51,7 +51,7 @@ import DetailBodyDescription from './DetailBodyDescription.vue';
 import DetailBodyFacts from './DetailBodyFacts.vue';
 import DetailBodyOpenHouses from './DetailBodyOpenHouses.vue';
 import DetailBodySlider from './DetailBodySlider.vue';
-import DetailBodyTags from './DetailBodyTags.vue';
+import DetailBodyAttrs from './DetailBodyAttrs.vue';
 import DetailBodyTimeline from './DetailBodyTimeline.vue';
 import GeoSchools from './GeoSchools.vue';
 import GeoPlaces from './GeoPlaces.vue';

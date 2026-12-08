@@ -60,7 +60,7 @@ export {
 };
 
 export type { FormEnumOption } from '../components/formEnumOption';
-export type { ArticleUiModel, ArticleAttr, ArticleTag } from '../components/articleModel';
+export type { ArticleUiModel, ArticleField, ArticleAttr } from '../components/articleModel';
 export type { PaginationUiModel, PaginationItem } from '../components/paginationModel';
 export type {
 	MapUiModel,

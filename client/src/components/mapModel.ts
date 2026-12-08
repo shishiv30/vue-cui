@@ -54,6 +54,8 @@ export interface MapMarker {
 	subTheme?: string;
 	/** Extra classes on the pin. */
 	className?: string;
+	/** A point of interest (school, the open home): drawn as a dot, and never merged into a group. An `icon` makes the dot bigger and puts the glyph in it; an `imgSrc` makes it an imageview (any image as a circle, no padding). */
+	poi?: boolean;
 }
 
 export interface MapBounds {

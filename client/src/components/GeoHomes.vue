@@ -8,7 +8,7 @@
 		<h2 class="f4 text-bold">{{ heading }}</h2>
 		<Shifter :model="shifter">
 			<template #default="{ item }">
-				<Article :model="item as ArticleUiModel" no-slider />
+				<Article :model="item as ArticleUiModel" />
 			</template>
 		</Shifter>
 	</GeoSection>

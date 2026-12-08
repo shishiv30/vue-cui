@@ -18,10 +18,22 @@
 					spellcheck="false"
 					@input="onInput"
 					@keydown.enter.prevent="machine.submit()"
-					@keydown.esc="panel = null"
+					@keydown.esc="closePanel"
 					@focus="warmNlp"
 				/>
 			</label>
+			<div v-if="translatable" class="geo-canvas-lang">
+				<select
+					v-model="lang"
+					aria-label="Input language"
+					@change="machine.input(inputEl!.value, true)"
+				>
+					<option v-for="l in TRANSLATE_LANGS" :key="l.value" :value="l.value">
+						{{ l.label }}
+					</option>
+				</select>
+				<span v-if="translated" aria-live="polite">→ {{ translated }}</span>
+			</div>
 			<p class="geo-canvas-sync">{{ sync }}</p>
 			<p class="sr-only" aria-live="polite">{{ STATUS[phase] }} {{ liveText }}</p>
 			<ul class="geo-canvas-a11y" aria-label="Keywords and results">
@@ -46,8 +58,19 @@
 					</button>
 				</li>
 			</ul>
-			<aside class="geo-canvas-panel" :class="{ open: panel }" aria-label="Geo detail" @click.stop>
-				<template v-if="panel">
+			<aside
+				class="geo-canvas-panel"
+				:class="{ open: panel || schoolPanel }"
+				aria-label="Geo detail"
+				@click.stop
+			>
+				<template v-if="schoolPanel">
+					<button type="button" class="geo-canvas-close" aria-label="Close" @click="closePanel">
+						✕
+					</button>
+					<Article :model="mapSchoolToArticle(schoolPanel)" />
+				</template>
+				<template v-else-if="panel">
 					<button type="button" class="geo-canvas-close" aria-label="Close" @click="closePanel">
 						✕
 					</button>
@@ -127,21 +150,14 @@
 			</section>
 			<section v-if="schools.length" class="geo-results-group">
 				<h2 class="geo-results-type">school</h2>
-				<a
-					v-for="s in schools"
-					:key="s.id"
-					class="panel inline corner-1 geo-results-item"
-					:href="schoolHref(s) || undefined"
+				<div
+					v-for="(card, i) in schoolCards"
+					:key="schools[i].id"
+					class="geo-results-item"
+					@click.prevent="openSchool(schools[i])"
 				>
-					<header>
-						<h3 class="f5">{{ s.name }}</h3>
-					</header>
-					<p>{{ s.city }}, {{ s.state }} · {{ s.level }} · {{ s.mode }}</p>
-					<footer>
-						<span>{{ s.rating ? `rating ${s.rating}/10` : 'not rated' }}</span>
-						<span v-if="s.district_name">{{ s.district_name }}</span>
-					</footer>
-				</a>
+					<Article :model="card" />
+				</div>
 			</section>
 		</section>
 	</main>
@@ -149,6 +165,8 @@
 
 <script setup lang="ts">
 import { ref, computed, shallowRef, onMounted, onBeforeUnmount } from 'vue';
+import Article from '../components/Article.vue';
+import { mapSchoolToArticle } from '../../../helpers/article';
 import {
 	loadGeo,
 	syncGeo,
@@ -183,6 +201,7 @@ import {
 } from '../../../helpers/geoCanvas/extract';
 import { createQueryMachine, type Phase } from '../components/geoCanvas/queryMachine';
 import { tagQuery, warmNlp } from '../components/geoCanvas/nlpClient';
+import { TRANSLATE_LANGS, canTranslate, toEnglishQuery } from '../utils/translate';
 import { buildFilterLinks, readField } from '../../../helpers/geoCanvas/filterLinks';
 import { geoPrior, rememberPick } from '../components/geoCanvas/learn';
 import { tokenStats, type TokenStats } from '../components/geoCanvas/tokens';
@@ -204,14 +223,22 @@ const inputEl = ref<HTMLInputElement>();
 const scene = shallowRef<Scene>();
 const phase = ref<Phase>('idle');
 const sync = ref('Loading offline geo data…');
+/** Set after mount so SSR markup stays the same. */
+const translatable = ref(false);
+const lang = ref('auto');
+const translated = ref('');
 const parsed = shallowRef<Parsed | null>(null);
 const matches = shallowRef<Match[]>([]);
 /** Schools of the matched places (or found by name) for the school words of the query. */
 const schools = shallowRef<SchoolRow[]>([]);
+/** School rows as no-photo cards: rating circle, level, district. */
+const schoolCards = computed(() => schools.value.map(mapSchoolToArticle));
 const SCHOOLS_SHOWN = 8;
 /** Schools drawn as link nodes per place on the canvas. */
 const SCHOOL_NODES = 3;
 const panel = ref<Panel | null>(null);
+/** The school picked in the list; its article shows in the side panel. */
+const schoolPanel = ref<SchoolRow | null>(null);
 const stats = ref<TokenStats | null>(null);
 const profiles = new Map<string, Promise<any>>();
 /** Link node id → listing href. */
@@ -284,7 +311,10 @@ const machine = createQueryMachine({
 	onPhase(next) {
 		phase.value = next;
 		scene.value?.setPhase(next);
-		if (next === 'typing') schools.value = [];
+		if (next === 'typing') {
+			schools.value = [];
+			translated.value = '';
+		}
 		if (next === 'typing' || next === 'idle') {
 			parsed.value = null;
 			matches.value = [];
@@ -292,8 +322,11 @@ const machine = createQueryMachine({
 			panel.value = null;
 		}
 	},
-	async run(text, ctx) {
+	async run(raw, ctx) {
 		ctx.phase('converting');
+		const text = translatable.value ? await toEnglishQuery(raw, lang.value) : raw;
+		if (ctx.stale()) return;
+		if (text !== raw) translated.value = text;
 		const tags = await tagQuery(text);
 		if (ctx.stale()) return;
 		const result = extractQuery(text, tags, geoIndexOffline(), geoPrior);
@@ -427,6 +460,7 @@ function profileOf(path: string) {
 }
 
 async function openPanel(geo: GeoItem, chip?: Chip, focus?: string) {
+	schoolPanel.value = null;
 	const withProfile = hasGeoProfile(geo.path);
 	panel.value = { geo, chip, loading: withProfile, focus };
 	if (!withProfile) return;
@@ -450,8 +484,15 @@ function openBench(chipId: string) {
 	if (m) openPanel(m.geo, chip?.kind === 'place' ? chip : m.chip, chipId);
 }
 
+/** A school in the list: its school article in the side panel, not a page link. */
+function openSchool(school: SchoolRow) {
+	panel.value = null;
+	schoolPanel.value = school;
+}
+
 function closePanel() {
 	panel.value = null;
+	schoolPanel.value = null;
 	scene.value?.select('');
 	inputEl.value?.focus();
 }
@@ -476,7 +517,7 @@ function onClick(e: MouseEvent) {
 		if (geo) return openPanel(geo, m?.chip);
 		return;
 	}
-	if (!(e.target as HTMLElement).closest('input')) inputEl.value?.focus();
+	if (!(e.target as HTMLElement).closest('input, select')) inputEl.value?.focus();
 }
 
 function onMove(e: MouseEvent) {
@@ -507,6 +548,7 @@ onMounted(async () => {
 	observer.observe(rootEl.value!);
 	frame = requestAnimationFrame(loop);
 	inputEl.value!.focus();
+	translatable.value = canTranslate();
 	const stored = await loadGeo();
 	if (stored) sync.value = `${stored.toLocaleString()} geos offline`;
 	try {

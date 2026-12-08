@@ -16,16 +16,19 @@
 		>
 			<i :class="toggleIcon"></i>
 		</button>
-		<a :href="href">
+		<a v-if="href" :href="href">
 			<address class="f6 text-gray text-bold">{{ model.title }}</address>
 		</a>
-		<dl v-if="attrs.length" class="dict">
-			<template v-for="(attr, index) in attrs" :key="index">
-				<dd v-if="attr.value" :class="attr.className">{{ attr.value }}</dd>
-				<dt v-if="attr.key" :title="attr.desc">{{ attr.key }}</dt>
+		<address v-else class="f6 text-gray text-bold">{{ model.title }}</address>
+		<div v-if="model.sub" class="sub f7">{{ model.sub }}</div>
+		<dl v-if="fields.length" class="dict">
+			<template v-for="(field, index) in fields" :key="index">
+				<dd v-if="field.value" :class="field.className">{{ field.value }}</dd>
+				<dt v-if="field.key" :title="field.desc">{{ field.key }}</dt>
 			</template>
 		</dl>
-		<figure>
+		<div v-if="model.score" class="article-score" :class="model.scoreClass">{{ model.score }}</div>
+		<figure v-else>
 			<Slider v-if="slider" :model="slider" />
 			<img
 				v-else
@@ -38,13 +41,17 @@
 				@load="imgLoaded = true"
 				@error="onImgError"
 			/>
-			<figcaption>{{ model.imgTag }}</figcaption>
+			<figcaption v-if="model.imgTag">{{ model.imgTag }}</figcaption>
 		</figure>
-		<div v-if="tags.length" class="tags">
-			<span v-for="(tag, index) in tags" :key="index" class="attr" :class="tag.className"
-				><i v-if="tag.icon" :class="tag.icon"></i>{{ tag.text }}</span
+		<div v-if="attrs.length" class="attrs">
+			<span v-for="(attr, index) in attrs" :key="index" class="attr" :class="attr.className"
+				><i v-if="attr.icon" :class="attr.icon"></i>{{ attr.text }}</span
 			>
 		</div>
+		<footer v-if="model.desc || model.caption">
+			<div v-if="model.desc" class="desc">{{ model.desc }}</div>
+			<div v-if="model.caption" class="caption">{{ model.caption }}</div>
+		</footer>
 	</article>
 </template>
 
@@ -61,10 +68,10 @@ const props = withDefaults(
 		model: ArticleUiModel;
 		toggleStatus?: boolean | null;
 		toggleStyle?: 'heart' | 'star' | 'bookmark';
-		/** Show only the first photo, never the photo slider (dense lists, map panel). */
-		noSlider?: boolean;
+		/** Load all photos in a slider. Off: only the first photo. */
+		slider?: boolean;
 	}>(),
-	{ toggleStatus: null, toggleStyle: 'heart', noSlider: false },
+	{ toggleStatus: null, toggleStyle: 'heart', slider: false },
 );
 
 const emit = defineEmits<{ (e: 'toggle', status: boolean): void }>();
@@ -95,9 +102,9 @@ const imgSrc = computed(() => {
 	return (src && src !== failedSrc.value ? src : fallbackImg.value) || undefined;
 });
 
-/** More than one photo: a slider with prev/next arrows, unless `noSlider`. */
+/** `slider` on and more than one photo: a slider with prev/next arrows. */
 const slider = computed<SliderUiModel | null>(() => {
-	if (props.noSlider) {
+	if (!props.slider) {
 		return null;
 	}
 	const images = props.model.images ?? [];
@@ -109,15 +116,8 @@ function onImgError() {
 	failedSrc.value = props.model.img ?? '';
 }
 
-const attrs = computed(() => {
-	const all = props.model.attrs ?? [];
-	if (!/\bhorizontal\b/.test(props.model.className ?? '')) {
-		return all;
-	}
-	const last = all.at(-1);
-	return last ? [last] : [];
-});
-const tags = computed(() => (props.model.tags ?? []).filter((tag) => tag.text || tag.icon));
+const fields = computed(() => props.model.fields ?? []);
+const attrs = computed(() => (props.model.attrs ?? []).filter((attr) => attr.text || attr.icon));
 
 const href = computed(() => {
 	const item = props.model;

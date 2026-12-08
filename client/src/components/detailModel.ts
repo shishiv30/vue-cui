@@ -9,7 +9,7 @@ export interface DetailTagItem {
 	className?: string;
 }
 
-export interface DetailTags {
+export interface DetailAttrs {
 	items: DetailTagItem[];
 }
 
@@ -55,7 +55,7 @@ export interface DetailTimeline {
 	entries: DetailTimelineEntry[];
 }
 
-/** Price, `/Mo` for rentals, one status line, and Bed / Bath / Sqft. Missing values are "N/A". */
+/** Price, `/Mo` for rentals, one status line, and Bed / Bath / Sqft. Missing values are "-". */
 export interface DetailSummary {
 	price: string;
 	unit?: string;
@@ -77,7 +77,7 @@ export interface PropertyDetailModel {
 	subtitle?: string;
 	/** Price headline under the title (`mapDetailSummary`). */
 	summary?: DetailSummary | null;
-	tags?: DetailTags | null;
+	attrs?: DetailAttrs | null;
 	album?: SliderUiModel | null;
 	paragraph?: DetailParagraph | null;
 	record?: DetailRecord | null;

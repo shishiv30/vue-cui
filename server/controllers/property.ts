@@ -27,7 +27,7 @@ import {
 import { getBoundaryKey } from '../../helpers/geo.js';
 import { headerData } from '../page/header.js';
 import { footerData } from '../page/footer.js';
-import { getImgCdnUrl } from '../../helpers/url.js';
+import { getImgCdnUrl, parseMapCoords } from '../../helpers/url.js';
 import { getFilterByQuery, searchHeading } from '../../helpers/filter.js';
 import {
 	propertyListingHref,
@@ -106,10 +106,9 @@ export default {
 		if (geoPathRaw && geoPathRaw !== 'search') {
 			geo = getGeoByPath(geoPathRaw);
 			// A renamed duplicate city (`ca/lakeside-kern`): search by its real name, not the path.
-			const local =
-				geo?.type === 'city' && findGeoByPath(geoPathRaw.replace(/\/@[^/]+$/, ''), getGeoData());
+			const local = geo?.type === 'city' && findGeoByPath(geoPathRaw, getGeoData());
 			if (local?.name && local.city) geo.city = local.city;
-		} else if ((req.query.ip || req.ip) && !prId) {
+		} else if ((req.query.ip || req.ip) && !prId && !parseMapCoords(req.query)) {
 			const ip = req.query.ip || req.ip;
 			geo = getGeoCityByIp(ip);
 		}
@@ -155,6 +154,8 @@ export default {
 				filter = getFilterByQuery({ 'propertyStatus[]': status });
 			}
 		}
+		// `/property/search?ne=..&sw=..&zoom=..`: no geo, the map viewport is the search.
+		const roam = !geo && !prId && filter?.maxLat !== undefined;
 		const context = pageContext(geo ?? null);
 		const welcomeImage = getImgCdnUrl(context.metadata.cdnHost, '/welcome.webp');
 
@@ -165,7 +166,7 @@ export default {
 		const fetchListing = prId && !listingRaw;
 		let nearbyRaw;
 		[nearbyRaw, listingRaw, historiesRaw] = await Promise.all([
-			geo ? searchHouse(geo, filter) : Promise.resolve(null),
+			geo || roam ? searchHouse(geo, filter) : Promise.resolve(null),
 			fetchListing ? getPropertyListingInfoById(prId) : Promise.resolve(listingRaw),
 			fetchListing ? getPropertyHistoryById(prId) : Promise.resolve(historiesRaw),
 		]);
@@ -222,8 +223,10 @@ export default {
 				// list status (`sold` / `rental` / ''): with geoPath, the search url a listing closes to
 				status,
 				canonical,
+				// one field for every case that must stay out of the index (map viewport urls so far)
+				robots: filter?.maxLat !== undefined ? 'noindex' : null,
 				groups:
-					!geo && !prId
+					!geo && !prId && !roam
 						? [{ title: 'Browse by state', links: getStatesForSitemap('/property') }]
 						: [],
 				header,

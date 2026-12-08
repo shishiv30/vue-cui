@@ -94,6 +94,31 @@
 		}
 	}
 
+	// Input language for on-device translation (Chrome/Edge built-in AI only).
+	.geo-canvas-lang {
+		position: absolute;
+		top: 20px;
+		left: max(16px, calc(50% - 450px));
+		display: flex;
+		gap: 8px;
+		align-items: center;
+		font:
+			11px ui-monospace,
+			SFMono-Regular,
+			Menlo,
+			monospace;
+		color: var(--gc-muted);
+
+		select {
+			min-height: 28px;
+			font: inherit;
+			color: inherit;
+			background: transparent;
+			border: 1px solid currentColor;
+			border-radius: 4px;
+		}
+	}
+
 	.geo-canvas-sync {
 		position: absolute;
 		top: 24px;

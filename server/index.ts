@@ -143,7 +143,7 @@ app.use(async (req, res, next) => {
 		}
 		const pageState =
 			propertyPage && propertyPage.action === 'page'
-				? (propertyPage.state as { title?: string })
+				? (propertyPage.state as { title?: string; canonical?: string; robots?: string })
 				: undefined;
 		const title = pageState?.title || DOCUMENT_PAGES[pagePath] || 'Property';
 		template = template.replace('<title>Property</title>', `<title>${title}</title>`);
@@ -152,6 +152,10 @@ app.use(async (req, res, next) => {
 		const attr = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 		const canonical = (pageState as { canonical?: string } | undefined)?.canonical || req.path;
 		const head = [`<link rel="canonical" href="${attr(config.appHost + canonical)}" />`];
+		const robots = (pageState as { robots?: string } | undefined)?.robots;
+		if (robots) {
+			head.push(`<meta name="robots" content="${attr(robots)}" />`);
+		}
 		const preloadImage = listingPreload(rendered.state as ListingPreloadState);
 		if (preloadImage) {
 			head.push(`<link rel="preload" href="${attr(preloadImage)}" as="image" />`);

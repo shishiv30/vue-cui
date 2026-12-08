@@ -4,6 +4,8 @@ import config from '../config.js';
 import { fetchFromSoa, logStep } from '../controllers/realestate.js';
 import { getSchoolBaseInfo } from './api.soa.school.js';
 import { boundsAround } from '../../helpers/schoolSearch.js';
+import { geoSlug } from '../../helpers/geo.js';
+import { getNearestCityByLatLng } from '../../helpers/ip.js';
 
 const router = express.Router();
 router.use(express.json());
@@ -623,13 +625,50 @@ function getSearchInputByGeo(geo = {}) {
 	return '';
 }
 
-function getSearchHousePayload(geo, filter = { pageSize: 50, pageIndex: 1 }) {
+// nearbysearch/v2 rejects JSON booleans on these flags (400); it takes 1 / 0.
+const NEARBY_NUMERIC_FLAGS = [
+	'hasPhoto',
+	'isNewConstruction',
+	'isOpenHousesOnly',
+	'isNewListingsOnly',
+	'isReducedPrice',
+	'isDistressed',
+	'isVirtualTourLinkOnly',
+];
+
+export function getSearchHousePayload(geo, filter = { pageSize: 50, pageIndex: 1 }) {
 	let body = {
 		input: getSearchInputByGeo(geo),
 		searchType: geo?.type?.toUpperCase(),
 	};
 	if (filter && typeof filter === 'object') {
 		Object.assign(body, filter);
+		// Rentals need the flag as well as the status, or the upstream returns nothing.
+		if (body.searchPropertyStatus === 'FOR_RENT') {
+			body.isRental = 1;
+		}
+		for (const key of NEARBY_NUMERIC_FLAGS) {
+			if (typeof body[key] === 'boolean') {
+				body[key] = body[key] ? 1 : 0;
+			}
+		}
+		// Map search by viewport: with a geo (boundary) it is not a roam, without one it is.
+		if (body.maxLat !== undefined) {
+			body.isHomeRoam = !body.input;
+			// nearbysearch/v2 needs an input and a type: a roam is a STATE box search in the state
+			// of the viewport center (verified).
+			if (!body.input) {
+				const state = getNearestCityByLatLng(
+					(body.maxLat + body.minLat) / 2,
+					(body.maxLng + body.minLng) / 2,
+					null,
+				)?.state;
+				if (state) {
+					body.input = state;
+					body.searchType = 'STATE';
+				}
+			}
+		}
 	}
 	return body;
 }
@@ -706,9 +745,21 @@ export async function searchHouse(geo, filter = null, query = {}) {
 		const poiLat = Number(school.location?.lat);
 		const poiLng = Number(school.location?.lon);
 		if (Number.isFinite(poiLat) && Number.isFinite(poiLng)) {
-			geo.poi = { name: school.name || '', lat: poiLat, lng: poiLng };
+			geo.poi = {
+				name: school.name || '',
+				lat: poiLat,
+				lng: poiLng,
+				rating: Number(school.rating) || 0,
+				level: school.level || '',
+				districtName: school.districtName || '',
+				type: school.type || '',
+			};
 		}
-		geo.poiBoundaryKey = school.boundaryId || null;
+		// No boundaryId from SOA: guess the boundary key from the name (school-<name>-<st>-p-<id>).
+		// The boundary service answers 404 when there is none, so the map just shows no boundary.
+		geo.poiBoundaryKey =
+			school.boundaryId ||
+			`school-${geoSlug(school.name)}-${geoSlug(geo.state)}-p-${geoSlug(school.id || geo.schoolId)}`;
 		// No attendance boundary (charter, private): homes within SCHOOL_NEARBY_MILES of the school.
 		// A STATE search with a lat/lng box is a pure box search (verified on nearbysearch/v2).
 		if (!school.boundaryId) {

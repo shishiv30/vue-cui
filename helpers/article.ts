@@ -2,6 +2,8 @@ import { formatNumber } from '../client/js/core/format.js';
 import { shortMoney } from './market.js';
 import { dateToString, durationText } from './datetime.js';
 import { geoDistance, getGeoDisplayText } from './geo.js';
+import { schoolHref } from './schoolSearch';
+import type { SchoolRow } from './schoolSync';
 import {
 	mapHistoryRowsToTimelineComp,
 	mapOpenHousesToComp,
@@ -45,12 +47,12 @@ const CARD_PHOTO_LIMIT = 10;
  * @param {unknown} groupedFeatures
  * @returns {Array<{ key: string, value: string, desc: string }>}
  */
-export function mapGroupedFeaturesToAttrs(groupedFeatures: any) {
+export function mapGroupedFeaturesToFields(groupedFeatures: any) {
 	const groups = normalizeGroupedFeatures(groupedFeatures);
 	if (!groups) {
 		return [];
 	}
-	const attrs = [];
+	const fields = [];
 	for (const name of Object.keys(groups)) {
 		const items = groups[name];
 		if (!Array.isArray(items) || !items.length) {
@@ -64,9 +66,9 @@ export function mapGroupedFeaturesToAttrs(groupedFeatures: any) {
 			continue;
 		}
 		const key = name.charAt(0).toUpperCase() + name.slice(1);
-		attrs.push({ key, value, desc: key });
+		fields.push({ key, value, desc: key });
 	}
-	return attrs;
+	return fields;
 }
 
 /**
@@ -104,38 +106,38 @@ export function mapSOADataListToCards(soaListings: any) {
 	return dropOutlierPins(cards);
 }
 
-export function mapPropertyToAttrs(property: any, allAttrs = false) {
-	let attrs = [];
+export function mapPropertyToFields(property: any, allFields = false) {
+	let fields = [];
 	if (property.price) {
-		attrs.push({
-			key: 'Est',
+		fields.push({
+			key: property.isRental ? '/Mo' : 'Est',
 			value: `$${formatNumber(property.price)}`,
-			desc: 'Estimate Price',
+			desc: property.isRental ? 'Monthly Rent' : 'Estimate Price',
 		});
 	}
 	if (property.bed) {
-		attrs.push({
+		fields.push({
 			key: 'Bd',
 			value: property.bed,
 			desc: 'Bedrooms',
 		});
 	}
 	if (property.bath) {
-		attrs.push({
+		fields.push({
 			key: 'Ba',
 			value: property.bath,
 			desc: 'Bathrooms',
 		});
 	}
 	if (property.areaDisplay) {
-		attrs.push({
+		fields.push({
 			key: property.areaUnit,
 			value: property.areaDisplay,
 			desc: 'Lot Size',
 		});
 	}
 	if (property.pricePerArea) {
-		attrs.push({
+		fields.push({
 			key: `/${property.areaUnit}`,
 			value: `${formatNumber(Math.round(property.pricePerArea))}`,
 			desc: 'Price Per Sqft',
@@ -143,40 +145,40 @@ export function mapPropertyToAttrs(property: any, allAttrs = false) {
 	}
 
 	if (property.yearBuilt) {
-		attrs.push({
+		fields.push({
 			key: 'Yr',
 			value: property.yearBuilt,
 			desc: 'Year Built',
 		});
 	}
 
-	if (allAttrs) {
-		attrs.push({
+	if (allFields) {
+		fields.push({
 			key: 'Agent',
 			value: property.agentListFullName,
 			desc: 'Agent',
 		});
 
-		attrs.push({
+		fields.push({
 			key: 'Office',
 			value: property.officeListName,
 			desc: 'Office',
 		});
 
-		attrs.push({
+		fields.push({
 			key: 'Phone',
 			value: property.officeListPhone,
 			desc: 'Phone',
 		});
 
-		attrs.push(...mapGroupedFeaturesToAttrs(property.groupedFeatures));
+		fields.push(...mapGroupedFeaturesToFields(property.groupedFeatures));
 	}
-	return attrs;
+	return fields;
 }
 
 /**
- * Listing status for the map pin and the card tags (one source of truth).
- * `theme`: for sale `major active`, pending `major`, sold `gray`, rental `tip`.
+ * Listing status for the map pin and the card attrs (one source of truth).
+ * `theme`: for sale and pending `major`, sold `gray`, rental `tip`.
  * `icon` (for sale only): open house, else price up (`safe active`) / down (`danger active`). `sub`: New or Coming Soon.
  */
 export function getListingStatus(property: any) {
@@ -203,7 +205,7 @@ export function getListingStatus(property: any) {
 			text: displayName === 'Active Under Contract' ? 'Active Under Contract' : 'Pending',
 		};
 	} else if (active) {
-		status = { theme: 'major active', text: 'For Sale' };
+		status = { theme: 'major', text: 'For Sale' };
 	}
 	if (!status) {
 		return null;
@@ -225,8 +227,8 @@ export function getListingStatus(property: any) {
 	const sub = comingSoon ? 'Soon' : isNew ? 'New' : '';
 	return {
 		...status,
-		// price up / down forces the pin to safe / danger
-		pinTheme: iconTheme,
+		// price up / down forces the pin to safe / danger; for sale is the outline `major`
+		pinTheme: iconTheme === 'major active' ? 'major' : iconTheme,
 		icon,
 		iconTheme,
 		iconText,
@@ -236,23 +238,23 @@ export function getListingStatus(property: any) {
 }
 
 /**
- * Listing tags, most important first: open house / price change, New / Soon, then status
+ * Listing attrs, most important first: open house / price change, New / Soon, then status
  * (For Sale, Pending, Sold, For Rent). The card shows only the first; the detail shows all.
  */
-function getStatusTags(property: any) {
+function getStatusAttrs(property: any) {
 	const s = getListingStatus(property);
 	if (!s) {
 		return [];
 	}
-	const tags: { className: string; text?: string; icon?: string }[] = [];
+	const attrs: { className: string; text?: string; icon?: string }[] = [];
 	if (s.icon) {
-		tags.push({ className: s.iconTheme, icon: s.icon, text: s.iconText || undefined });
+		attrs.push({ className: s.iconTheme, icon: s.icon, text: s.iconText || undefined });
 	}
 	if (s.sub) {
-		tags.push({ className: `${s.subTheme} active`, text: s.sub });
+		attrs.push({ className: `${s.subTheme} active`, text: s.sub });
 	}
-	tags.push({ className: s.theme, text: s.text });
-	return tags;
+	attrs.push({ className: s.theme, text: s.text });
+	return attrs;
 }
 
 /**
@@ -264,9 +266,9 @@ function getStatusTags(property: any) {
 export function mapPropertyToArticle(property: any, isFull = false) {
 	const officeListName = property.officeListName;
 
-	const tags = getStatusTags(property);
+	const attrs = getStatusAttrs(property);
 
-	let attrs = mapPropertyToAttrs(property, isFull);
+	let fields = mapPropertyToFields(property, isFull);
 
 	const geo = property.geo;
 	const displayAddress = getGeoDisplayText(geo);
@@ -284,20 +286,20 @@ export function mapPropertyToArticle(property: any, isFull = false) {
 		title: displayAddress,
 		// One url per listing: `/property/detail_<id>` (getHref appends the id).
 		path: '/property/',
-		tags,
 		attrs,
+		fields,
 	};
 }
 
 /**
- * @param {object[]} tags
+ * @param {object[]} attrs
  * @returns {{ items: object[] }|null}
  */
-export function mapTagsToComp(tags: any) {
-	if (!Array.isArray(tags) || !tags.length) {
+export function mapAttrsToComp(attrs: any) {
+	if (!Array.isArray(attrs) || !attrs.length) {
 		return null;
 	}
-	return { items: tags };
+	return { items: attrs };
 }
 
 /**
@@ -329,15 +331,15 @@ export function mapParagraphToComp(description: any) {
 }
 
 /**
- * @param {object[]} attrs
+ * @param {object[]} fields
  * @param {string} [heading]
  * @returns {{ heading: string, items: object[] }|null}
  */
-export function mapRecordToComp(attrs: any, heading = 'Facts') {
-	if (!Array.isArray(attrs) || !attrs.length) {
+export function mapRecordToComp(fields: any, heading = 'Facts') {
+	if (!Array.isArray(fields) || !fields.length) {
 		return null;
 	}
-	return { heading, items: attrs };
+	return { heading, items: fields };
 }
 
 /**
@@ -348,11 +350,11 @@ export function mapRecordToComp(attrs: any, heading = 'Facts') {
  * @param {unknown} [historiesRaw]
  * @returns {object|null}
  */
-const NA = 'N/A';
+const NA = '-';
 
 /**
  * Price headline for the detail title: price (`/Mo` for rentals), one status line, and
- * Bed / Bath / Sqft. Missing values show "N/A". Durations use the server clock, so SSR and
+ * Bed / Bath / Sqft. Missing values show "-". Durations use the server clock, so SSR and
  * hydration agree.
  * - Sold: "last sold 12/03/2026 after 21 hours" (on market to sold).
  * - Rental: no status line.
@@ -398,13 +400,13 @@ export function mapPropertyDetailToArticle(soaListing: any, historiesRaw: any = 
 		return null;
 	}
 	const card = mapPropertyToArticle(metadata, true);
-	const tags = Array.isArray(card.tags) ? card.tags.slice() : [];
+	const attrs = Array.isArray(card.attrs) ? card.attrs.slice() : [];
 	const geo = metadata.geo;
 	if (geo?.city) {
-		tags.push({ text: String(geo.city), className: 'default' });
+		attrs.push({ text: String(geo.city), className: 'default' });
 	}
 	if (geo?.zipcode) {
-		tags.push({ text: String(geo.zipcode), className: 'default' });
+		attrs.push({ text: String(geo.zipcode), className: 'default' });
 	}
 
 	// Heading: street address (h1) over "City, ST 12345" (sup).
@@ -417,10 +419,10 @@ export function mapPropertyDetailToArticle(soaListing: any, historiesRaw: any = 
 		title: geo?.address ? String(geo.address) : card.title,
 		subtitle: geo?.address ? locality : '',
 		summary: mapDetailSummary(metadata),
-		tags: mapTagsToComp(tags),
+		attrs: mapAttrsToComp(attrs),
 		album: mapAlbumToComp(metadata.photos, card.title || ''),
 		paragraph: mapParagraphToComp(metadata.description),
-		record: mapRecordToComp(card.attrs),
+		record: mapRecordToComp(card.fields),
 		openHouses: mapOpenHousesToComp(metadata.openHouses),
 		timeline: mapHistoryRowsToTimelineComp(metadata.histories),
 	};
@@ -460,4 +462,45 @@ export function buildDetailSeo(detail: any) {
  */
 export function mapPropertiesToArticles(properties: any) {
 	return properties.map((property: any) => mapPropertyToArticle(property));
+}
+
+/** School fields the card reads. A map POI has fewer of them (no street or city). */
+export type SchoolLike = {
+	name: string;
+	street?: string;
+	city?: string;
+	state?: string;
+	zip?: string;
+	level?: string;
+	grades?: string;
+	mode?: string;
+	district_name?: string;
+	rating?: string | number;
+};
+
+/** School → no-photo article card. Address is the geo; name is the desc; district is the sub. */
+export function mapSchoolToArticle(school: SchoolLike) {
+	const rating = Number(school.rating) || 0;
+	const cityLine = [school.city, school.state && school.zip ? `${school.state} ${school.zip}` : school.state]
+		.filter(Boolean)
+		.join(', ');
+	const address = [school.street, cityLine].filter(Boolean).join(', ');
+	return {
+		title: address || school.name,
+		desc: address ? school.name : undefined,
+		sub: school.district_name || undefined,
+		href: school.city && school.state ? schoolHref(school as SchoolRow) ?? undefined : undefined,
+		score: rating > 0 ? `${rating}/10` : 'N/R',
+		scoreClass: rating > 0 ? `score-r${Math.min(9, Math.round(rating))}` : undefined,
+		// one field: the horizontal card shows only the last field
+		fields: [
+			{
+				key: 'Level',
+				value: [school.level && `${school.level} school`, school.mode]
+					.filter(Boolean)
+					.join(' · '),
+			},
+		],
+		caption: school.grades || undefined,
+	};
 }

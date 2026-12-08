@@ -1,7 +1,7 @@
 import { cleanGeoPath } from '../geo.js';
 /**
  * Shared property SPA URL patterns for server routes and client Router.
- * Sitemap, detail, map, and geo HTML are Vue SSR. These patterns classify those URLs.
+ * Sitemap, detail, and geo HTML are Vue SSR. These patterns classify those URLs.
  */
 
 export const PROPERTY_SEG = {
@@ -9,12 +9,11 @@ export const PROPERTY_SEG = {
 	ZIP_OR_SLUG: '[0-9a-z-]+',
 	GUID: '[0-9a-z-]+',
 	GEO_SLUG: '[^/]+',
-	MAP_COORD: '@[^/]+,[^/]+',
-	/** Tail after /property for geo catch-all (slugs, map coords, underscores). */
-	GEO_TAIL: '[/0-9a-zA-Z_@.,\\-]+',
+	/** Tail after /property for geo catch-all (slugs, underscores). */
+	GEO_TAIL: '[/0-9a-zA-Z_.,\\-]+',
 };
 
-const { STATE, GEO_SLUG, MAP_COORD, GEO_TAIL } = PROPERTY_SEG;
+const { STATE, GEO_TAIL } = PROPERTY_SEG;
 
 /** Trends place: a city, a zip, or `<city>/<neighborhood>` (same slugs as the geo search). */
 const TRENDS_PLACE = '[^/@]+(?:/[^/@]+)?';
@@ -25,25 +24,20 @@ export const PROPERTY_SPA_ROUTES = {
 		source: `^/property/trends/(${STATE})/(${TRENDS_PLACE})/?$`,
 		paramNames: ['state', 'place'],
 	},
-	map: {
-		// optional point of interest after the city: `/property/tx/austin/4805887_school/@lat,lng`
-		source: `^/property/(${STATE})(?:/(${GEO_SLUG}))?(?:/([^/@]+_school))?(?:/(sold|rentals))?/(${MAP_COORD})/?$`,
-		paramNames: ['state', 'geoSlug', 'poi', 'status', 'coords'],
-	},
 	geo: {
 		source: `^/property(${GEO_TAIL})/?$`,
 		paramNames: ['tail'],
 	},
 };
 
-/** Match order: trends, map, then geo. Listing id is the `id` query, not a path segment. */
-export const PROPERTY_SPA_ROUTE_ORDER = ['trends', 'map', 'geo'];
+/** Match order: trends, then geo. Listing id is the `id` query, not a path segment. */
+export const PROPERTY_SPA_ROUTE_ORDER = ['trends', 'geo'];
 
 const DEFAULT_FLAGS = 'i';
 
 /**
  * @see docs/routes-reference.md (map: property-spa-routes)
- * @param {'trends' | 'map' | 'geo'} id
+ * @param {'trends' | 'geo'} id
  * @param {string} [flags]
  * @returns {RegExp}
  */
@@ -82,7 +76,7 @@ export function matchPropertySpaRoute(pathname: any, flags = DEFAULT_FLAGS) {
 }
 
 /**
- * Which server-side regex would match first (detail and geo only; map uses geo on server).
+ * Which server-side regex would match first (detail and geo only).
  * @param {string} pathname
  * @param {string} [flags]
  * @returns {'detail' | 'geo' | null}
@@ -109,7 +103,7 @@ export function geoPathFromPath(pathname: string) {
 /** Listing status in the path: for sale `''`, sold `/sold`, rental `/rentals`. Keys match `propertyStatus[]`. */
 export const STATUS_PATH: Record<string, string> = { sold: '/sold', rental: '/rentals' };
 
-/** `ca/sf/sold/@1,2` → `{ geoPath: 'ca/sf/@1,2', status: 'sold' }`. */
+/** `ca/sf/sold` → `{ geoPath: 'ca/sf', status: 'sold' }`. */
 export function splitStatusFromGeoPath(geoPath: string) {
 	const segments = String(geoPath || '')
 		.replace(/^\/+|\/+$/g, '')
@@ -152,10 +146,9 @@ export function canonicalPropertyUrl(url: string) {
 		params.delete('propertyStatus[]');
 		params.delete('propertyStatus');
 		const { geoPath } = splitStatusFromGeoPath(path.replace(/^\/property\//, ''));
-		const coords = geoPath.match(/\/(@[^/]+)$/);
-		const base = searchCanonicalPath(geoPath.replace(/\/@[^/]+$/, ''), status);
+		const base = searchCanonicalPath(geoPath, status);
 		const rest = params.toString();
-		return `${base}${coords ? `/${coords[1]}` : ''}${rest ? `?${rest}` : ''}`;
+		return `${base}${rest ? `?${rest}` : ''}`;
 	}
 	// Old geo paths with `.` `'` `(` `)` or accents (`/property/mo/st.-louis`) → clean path.
 	const geoMatch = path.match(/^\/property\/([a-z]{2}(?:\/.*)?)$/i);

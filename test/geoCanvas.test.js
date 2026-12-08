@@ -1,6 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { benchChips, extractQuery, editDistance, parseAmount, hasSignal } from '../helpers/geoCanvas/extract.ts';
+import {
+	benchChips,
+	extractQuery,
+	editDistance,
+	parseAmount,
+	hasSignal,
+} from '../helpers/geoCanvas/extract.ts';
 import { createQueryMachine } from '../client/src/components/geoCanvas/queryMachine.ts';
 import { orderLayout } from '../client/src/components/geoCanvas/projection.ts';
 import { buildFilterLinks } from '../helpers/geoCanvas/filterLinks.ts';
@@ -38,7 +44,10 @@ test('extract: keywords, metrics, dimensions, corrections; raw kept', () => {
 		],
 	);
 	assert.equal(p.intent.value, 'Best');
-	assert.deepEqual(p.corrections.map((c) => c.corrected), ['districts', 'austin']);
+	assert.deepEqual(
+		p.corrections.map((c) => c.corrected),
+		['districts', 'austin'],
+	);
 	const place = p.chips.find((c) => c.kind === 'place');
 	assert.equal(raw.slice(place.start, place.end), 'austn');
 	assert.ok(place.corrected);
@@ -46,10 +55,19 @@ test('extract: keywords, metrics, dimensions, corrections; raw kept', () => {
 
 test('extract: ranges, property types and multi-word places', () => {
 	const p = extractQuery('condos under 500k in san luis obispo, ca', null, geoIndex);
-	assert.deepEqual(p.dimensions.map((d) => d.filter), [{ propertyTypes: ['condo'] }, { maxPrice: 500000 }]);
-	assert.deepEqual(p.entities.map((e) => e.value), ['San Luis Obispo, CA']);
+	assert.deepEqual(
+		p.dimensions.map((d) => d.filter),
+		[{ propertyTypes: ['condo'] }, { maxPrice: 500000 }],
+	);
+	assert.deepEqual(
+		p.entities.map((e) => e.value),
+		['San Luis Obispo, CA'],
+	);
 	const beds = extractQuery('3 beds dallas for rent', null, geoIndex);
-	assert.deepEqual(beds.dimensions.map((d) => d.filter), [{ minBed: 3 }, { searchPropertyStatus: 'FOR_RENT' }]);
+	assert.deepEqual(
+		beds.dimensions.map((d) => d.filter),
+		[{ minBed: 3 }, { searchPropertyStatus: 'FOR_RENT' }],
+	);
 	assert.equal(parseAmount('$1.2m'), 1200000);
 	assert.equal(editDistance('austn', 'austin'), 1);
 });
@@ -57,7 +75,10 @@ test('extract: ranges, property types and multi-word places', () => {
 test('extract: POS tags drop verbs from places', () => {
 	const raw = 'looking homes austin';
 	const tags = [{ start: 0, end: 7, pos: 'VERB', lemma: 'look' }];
-	assert.deepEqual(extractQuery(raw, tags, geoIndex).entities.map((e) => e.value), ['Austin, TX']);
+	assert.deepEqual(
+		extractQuery(raw, tags, geoIndex).entities.map((e) => e.value),
+		['Austin, TX'],
+	);
 });
 
 test('machine: debounce, stale results dropped', async () => {
@@ -88,7 +109,11 @@ test('projection: order layout is centered, north on top, west on the left', () 
 	const [one] = orderLayout([{ lat: 30, lng: -97 }], box, opt);
 	assert.deepEqual(one, { x: 200, y: 100 });
 	const pts = orderLayout(
-		[{ lat: 30, lng: -97 }, { lat: 45, lng: -120 }, { lat: 31, lng: -80 }],
+		[
+			{ lat: 30, lng: -97 },
+			{ lat: 45, lng: -120 },
+			{ lat: 31, lng: -80 },
+		],
 		box,
 		opt,
 	);
@@ -126,11 +151,15 @@ test('geo anchor and parents', () => {
 	]);
 	const austin = findGeoAnchor(index, 'austin');
 	assert.equal(austin.path, 'tx/austin');
-	assert.deepEqual(geoParents(index, austin).map((g) => g.path), ['tx/travis-county', 'tx']);
+	assert.deepEqual(
+		geoParents(index, austin).map((g) => g.path),
+		['tx/travis-county', 'tx'],
+	);
 });
 
 test('tokens: estimate and saved', async () => {
-	const { estimateTokens, tokenStats } = await import('../client/src/components/geoCanvas/tokens.ts');
+	const { estimateTokens, tokenStats } =
+		await import('../client/src/components/geoCanvas/tokens.ts');
 	assert.equal(estimateTokens('Austin, TX'), 3);
 	const s = tokenStats('best school districs near austn with high home value', ['Austin, TX']);
 	assert.equal(s.sentTokens, 3);
@@ -140,7 +169,11 @@ test('tokens: estimate and saved', async () => {
 });
 
 test('signal gate: noise stays silent, a place wakes it', () => {
-	const noise = extractQuery('ok so um yesterday i was like really tired lol whatever', null, geoIndex);
+	const noise = extractQuery(
+		'ok so um yesterday i was like really tired lol whatever',
+		null,
+		geoIndex,
+	);
 	assert.equal(hasSignal(noise), false);
 	const metricOnly = extractQuery('cheap homes with high home value', null, geoIndex);
 	assert.equal(hasSignal(metricOnly), false);
@@ -153,7 +186,10 @@ test('learned prior: a picked place wins over an equal one', () => {
 			.chips.filter((c) => c.kind === 'place')
 			.map((c) => c.geo.name);
 	assert.deepEqual(places().sort(), ['Austin', 'Dallas']);
-	assert.deepEqual(places((g) => (g.name === 'Austin' ? 2 : 0)), ['Austin']);
+	assert.deepEqual(
+		places((g) => (g.name === 'Austin' ? 2 : 0)),
+		['Austin'],
+	);
 });
 
 test('filters: shorthand rooms and price spans from the whitelist', () => {
@@ -161,14 +197,26 @@ test('filters: shorthand rooms and price spans from the whitelist', () => {
 		benchChips(extractQuery(q, null, geoIndex))
 			.filter((c) => c.kind === 'dimension')
 			.map((c) => c.dimension.filter);
-	assert.deepEqual(filters('2b 2b condo in austin'), [{ minBed: 2 }, { minBath: 2 }, { propertyTypes: ['condo'] }]);
+	assert.deepEqual(filters('2b 2b condo in austin'), [
+		{ minBed: 2 },
+		{ minBath: 2 },
+		{ propertyTypes: ['condo'] },
+	]);
 	assert.deepEqual(filters('austin 3bd2ba'), [{ minBed: 3, minBath: 2 }]);
-	assert.deepEqual(filters('austin 3x2 300k-500k'), [{ minBed: 3, minBath: 2 }, { minPrice: 300000, maxPrice: 500000 }]);
-	assert.deepEqual(filters('4br duplex near austin'), [{ minBed: 4 }, { propertyTypes: ['multi_family'] }]);
+	assert.deepEqual(filters('austin 3x2 300k-500k'), [
+		{ minBed: 3, minBath: 2 },
+		{ minPrice: 300000, maxPrice: 500000 },
+	]);
+	assert.deepEqual(filters('4br duplex near austin'), [
+		{ minBed: 4 },
+		{ propertyTypes: ['multi_family'] },
+	]);
 });
 
 test('bench: only places, whitelisted filters and profile metrics', () => {
-	const labels = benchChips(extractQuery('best homes near austin city with high home value', null, geoIndex)).map((c) => c.label);
+	const labels = benchChips(
+		extractQuery('best homes near austin city with high home value', null, geoIndex),
+	).map((c) => c.label);
 	assert.deepEqual(labels, ['Austin, TX', 'Home Value']);
 });
 
@@ -194,9 +242,17 @@ test('filters: keyword → filter cases (fixture table)', async () => {
 test('filter links: intents derive price from the profile median', () => {
 	const geo = { name: 'Austin', state: 'TX', path: 'tx/austin', type: 'city' };
 	const profile = { realEstateMarket: { medianHomeValue: 555300 } };
-	const links = buildFilterLinks(extractQuery('cheap austin close to downtown', null, geoIndex), geo, profile);
+	const links = buildFilterLinks(
+		extractQuery('cheap austin close to downtown', null, geoIndex),
+		geo,
+		profile,
+	);
 	assert.ok(links.some((l) => l.href === '/property/tx/austin?price=_555300'));
-	assert.ok(links.some((l) => l.label.includes('Near Center') && l.href === null && l.note.includes('needs')));
+	assert.ok(
+		links.some(
+			(l) => l.label.includes('Near Center') && l.href === null && l.note.includes('needs'),
+		),
+	);
 });
 
 test('filter links: one chip per wish, no empty "For Sale" link', () => {
@@ -205,6 +261,32 @@ test('filter links: one chip per wish, no empty "For Sale" link', () => {
 	assert.equal(parsed.chips.filter((c) => c.label === 'For Sale').length, 1);
 	assert.deepEqual(
 		buildFilterLinks(parsed, geo).map((l) => l.href),
-		['/property/tx/austin?bed=3_&bath=2_', '/property/tx/austin?bed=3_', '/property/tx/austin?bath=2_'],
+		[
+			'/property/tx/austin?bed=3_&bath=2_',
+			'/property/tx/austin?bed=3_',
+			'/property/tx/austin?bath=2_',
+		],
 	);
+});
+
+test('bench: school words are one keyword; a school name is not a place', () => {
+	const bench = (q) => benchChips(extractQuery(q, null, geoIndex)).map((c) => c.label);
+	assert.deepEqual(bench('I want to find a house closer to Elsa England Elementary School'), [
+		'Single Family',
+		'Elsa England Elementary School',
+	]);
+	assert.deepEqual(bench('I want to find a house in austin tx with rate > 8 middle school'), [
+		'Single Family',
+		'Austin, TX',
+		'Middle School \u00b7 8+',
+	]);
+	assert.deepEqual(bench('homes near good elementary schools in Austin TX'), [
+		'Elementary School \u00b7 8+',
+		'Austin, TX',
+	]);
+	assert.deepEqual(bench('house in Austin TX near Plano High School'), [
+		'Single Family',
+		'Austin, TX',
+		'Plano High School',
+	]);
 });

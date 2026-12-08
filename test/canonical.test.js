@@ -18,10 +18,6 @@ describe('canonical url', () => {
 			status: 'sold',
 		});
 		assert.deepEqual(splitStatusFromGeoPath('az/rentals/'), { geoPath: 'az', status: 'rental' });
-		assert.deepEqual(splitStatusFromGeoPath('az/oro-valley/sold/@1,2'), {
-			geoPath: 'az/oro-valley/@1,2',
-			status: 'sold',
-		});
 	});
 
 	test('searchCanonicalPath', () => {
@@ -36,8 +32,8 @@ describe('canonical url', () => {
 			'/property/az/oro-valley/rentals?bed=2',
 		);
 		assert.equal(
-			canonicalPropertyUrl('/property/az/oro-valley/@1,2?propertyStatus%5B%5D=sold'),
-			'/property/az/oro-valley/sold/@1,2',
+			canonicalPropertyUrl('/property/az/oro-valley?ne=1,2&sw=0,1&zoom=9&propertyStatus%5B%5D=sold'),
+			'/property/az/oro-valley/sold?ne=1%2C2&sw=0%2C1&zoom=9',
 		);
 		assert.equal(
 			canonicalPropertyUrl('/property/az/oro-valley/sold?bed=2'),
@@ -57,9 +53,7 @@ describe('canonical url', () => {
 		assert.equal(canonicalPropertyUrl('/property/detail_X'), '/property/detail_X');
 	});
 
-	test('map route accepts status before coords', () => {
-		const match = matchPropertySpaRoute('/property/az/oro-valley/sold/@1,2');
-		assert.equal(match?.id, 'map');
-		assert.equal(match?.params.status, 'sold');
+	test('path coordinates no longer match', () => {
+		assert.equal(matchPropertySpaRoute('/property/az/oro-valley/sold/@1,2'), null);
 	});
 });
