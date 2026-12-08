@@ -9,6 +9,7 @@ import {
 	fromCcd,
 	fromSoa,
 	mergeSchools,
+	readSchoolCell,
 	schoolsToCsv,
 	SCHOOL_COLUMNS,
 } from '../helpers/schoolSync.ts';
@@ -112,7 +113,9 @@ async function loadSoa(st) {
 function readPrevious(file) {
 	if (!fs.existsSync(file)) return [];
 	const t = new CsvTable(fs.readFileSync(file, 'utf8'));
-	return t.rows.map((r) => Object.fromEntries(SCHOOL_COLUMNS.map((c) => [c, t.get(r, c) || ''])));
+	return t.rows.map((r) =>
+		Object.fromEntries(SCHOOL_COLUMNS.map((c) => [c, readSchoolCell(t.get(r, c))])),
+	);
 }
 
 const useSoa = !noSoa && soaDomain && soaKey;

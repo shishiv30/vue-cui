@@ -159,11 +159,21 @@ export function mergeSchools(
 	return [...out.values()].sort((a, b) => a.id.localeCompare(b.id));
 }
 
-/** CSV text of the rows, header first (same writer as the geo CSVs). */
+// A text cell starting with = + - @ (or tab / CR) runs as a formula when the CSV opens in a
+// spreadsheet: it is written with a leading ' and read back without it. Numbers (-97.7) stay as-is.
+const FORMULA_START = /^[=+\-@\t\r]/;
+const guardCell = (v: string) =>
+	FORMULA_START.test(v) && !Number.isFinite(Number(v)) ? `'${v}` : v;
+
+/** A cell value as written by `schoolsToCsv`, without the formula guard. */
+export function readSchoolCell(v: string | undefined): string {
+	return v && v[0] === "'" && FORMULA_START.test(v.slice(1)) ? v.slice(1) : v || '';
+}
+
+/** CSV text of the rows, header first (same writer as the geo CSVs), formula cells guarded. */
 export function schoolsToCsv(rows: SchoolRow[]): string {
-	return (
-		toCsv([[...SCHOOL_COLUMNS], ...rows.map((r) => SCHOOL_COLUMNS.map((c) => r[c] || ''))]) + '\n'
-	);
+	const body = rows.map((r) => SCHOOL_COLUMNS.map((c) => guardCell(r[c] || '')));
+	return toCsv([[...SCHOOL_COLUMNS], ...body]) + '\n';
 }
 
 /** Client school pack (GET /api/school/pack/:state): rows are arrays in SCHOOL_COLUMNS order. */

@@ -46,7 +46,7 @@
 }
 
 .geo-canvas {
-	--gc-label: 96px;
+	--gc-label: 28px; // row gutter (busy spinner); keep in sync with scene.ts col.label
 
 	position: relative;
 	min-width: 0;
@@ -55,10 +55,6 @@
 
 	&.pointer {
 		cursor: pointer;
-	}
-
-	@media (max-width: 599px) {
-		--gc-label: 64px;
 	}
 
 	.geo-canvas-stage {
@@ -86,7 +82,11 @@
 			background: transparent;
 			color: transparent;
 			caret-color: transparent;
-			font: 15px ui-monospace, SFMono-Regular, Menlo, monospace;
+			font:
+				15px ui-monospace,
+				SFMono-Regular,
+				Menlo,
+				monospace;
 
 			&::selection {
 				background: transparent;
@@ -99,7 +99,11 @@
 		top: 24px;
 		right: max(28px, calc(50% - 438px));
 		margin: 0;
-		font: 11px ui-monospace, SFMono-Regular, Menlo, monospace;
+		font:
+			11px ui-monospace,
+			SFMono-Regular,
+			Menlo,
+			monospace;
 		color: var(--gc-muted);
 	}
 

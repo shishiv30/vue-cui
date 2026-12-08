@@ -69,3 +69,23 @@ test('pack round trip and filter', () => {
 	assert.equal(filterSchools(back, { level: ['high'], bounds: [41, -72, 42, -71] }).length, 1);
 	assert.equal(filterSchools(back, { minRating: 5 }).length, 0);
 });
+
+test('CSV formula guard: text cells guarded, numbers kept, round trip clean', async () => {
+	const { CsvTable } = await import('../helpers/geoSync.ts');
+	const { readSchoolCell } = await import('../helpers/schoolSync.ts');
+	const row = {
+		...mergeSchools([fromCcd(ccd)], [])[0],
+		name: '=HYPERLINK("x")',
+		street: '@home',
+		lng: '-71.4',
+	};
+	const csv = schoolsToCsv([row]);
+	assert.ok(csv.includes(`"'=HYPERLINK(""x"")"`));
+	assert.ok(csv.includes(`"'@home"`));
+	assert.ok(csv.includes('"-71.4"'));
+	const t = new CsvTable(csv);
+	const back = Object.fromEntries(
+		SCHOOL_COLUMNS.map((c) => [c, readSchoolCell(t.get(t.rows[0], c))]),
+	);
+	assert.deepEqual(back, row);
+});
