@@ -12,6 +12,7 @@ import {
 type HeaderStoryArgs = {
 	name: string;
 	sticky: 'true' | 'false';
+	autoHide: boolean;
 	className: string;
 	search?: HeaderSearch;
 	menu: HeaderMenuItem[];
@@ -78,6 +79,11 @@ const meta = {
 			description: "When 'true', the root gets the sticky class.",
 			table: { category: 'props', type: { summary: "'true' | 'false'" } },
 		},
+		autoHide: {
+			control: 'boolean',
+			description: 'Hide the header on scroll down and show it on scroll up. Default true.',
+			table: { category: 'props', type: { summary: 'boolean' } },
+		},
 		className: {
 			control: 'text',
 			description: 'Extra classes on the root. The root class header stays on the component.',
@@ -103,6 +109,7 @@ export const Default: Story = {
 	args: {
 		name: headerMock.name,
 		sticky: headerMock.sticky,
+		autoHide: true,
 		className: headerMock.className,
 		search: headerMock.search,
 		menu: headerMock.menu,
@@ -113,6 +120,7 @@ export const Default: Story = {
 			const model = computed<HeaderUiModel>(() => ({
 				name: args.name,
 				sticky: args.sticky,
+				autoHide: args.autoHide,
 				className: args.className,
 				menu: args.menu,
 				...(args.search ? { search: args.search } : {}),

@@ -1,0 +1,622 @@
+id,nces_id,soa_id,name,level,grades,mode,type,district_id,district_name,street,city,state,zip,county_fips,lat,lng,rating,review_count,enrollment,source
+00851335,00851335,3300517,St Elizabeth Seton School,combined,PK-8,private,,,,16 Bridge Street,Rochester,NH,03867,,43.303352,-70.978783,,7,,soa
+00851379,00851379,3300521,St Casimir School,combined,K-8,private,,,,456 Union Street,Manchester,NH,03103,,42.989025,-71.457443,,11,,soa
+00851404,00851404,3300522,Holy Trinity School,combined,PK-8,private,,,,19 Gilford Avenue,Laconia,NH,03246,,43.532249,-71.462112,,6,,soa
+00851459,00851459,3300524,Bishop Brady High School,high,9-12,private,,,,25 Columbus Avenue,Concord,NH,03301,,43.211617,-71.557503,,1,,soa
+00851492,00851492,3300525,St. Christopher School,elementary,PK-6,private,,,,20 Cushing Avenue,Nashua,NH,03064,,42.77235,-71.472282,,15,,soa
+00851517,00851517,3300526,Infant Jesus School,elementary,PK-6,private,,,,3 Crown Street,Nashua,NH,03060,,42.759644,-71.452408,,22,,soa
+00851539,00851539,3300527,Cardinal Lacroix Academy,elementary,PK-6,private,,,,148 BELMONT ST 1,Manchester,NH,03103,,42.956146,-71.441811,,3,,soa
+00851561,00851561,3300528,St Catherine Of Siena School,elementary,PK-6,private,,,,206 North Street,Manchester,NH,03104,,43.00613,-71.453171,,22,,soa
+00851572,00851572,3300529,St Joseph Regional Jr High School,middle,7-8,private,,,,148 BELMONT ST,Manchester,NH,03103,,42.956146,-71.441811,,2,,soa
+00851594,00851594,3300646,St Mary Academy,combined,PK-8,private,,,,222 Central Avenue,Dover,NH,03820,,43.191563,-70.873871,,20,,soa
+00851608,00851608,3300530,St. Michael Catholic School,elementary,"PK, K-6",private,,,,140 Blanchard Street,Berlin,NH,03570,,44.473034,-71.183426,,,,soa
+00851641,00851641,3300531,St Patrick School,combined,PK-8,private,,,,315 Banfield Road,Portsmouth,NH,03801,,43.04303,-70.787231,,16,,soa
+00851685,00851685,3300535,St Joseph Regional School,combined,PK-8,private,,,,92 WILSON ST,Keene,NH,03431,,43.193851,-71.572395,,2,,soa
+00851721,00851721,3300536,St Thomas Aquinas High School,high,9-12,private,,,,197 DOVER POINT RD,Dover,NH,03820,,43.193851,-71.572395,,9,,soa
+00851732,00851732,3300537,St John Regional School,combined,"PK, K-8",private,,,,61 South State Street,Concord,NH,03301,,43.199417,-71.534233,,5,,soa
+00851754,00851754,3300538,Nashua Catholic Regional Jr High School,middle,7-8,private,,,,6 BARTLETT AVE,Nashua,NH,03064,,43.193851,-71.572395,,11,,soa
+00851903,00851903,3300541,St Paul's School,high,9-12,private,,,,325 PLEASANT ST,Concord,NH,03301,,43.193851,-71.572395,,2,,soa
+00852102,00852102,3300550,Laconia Christian Academy,combined,PK-12,private,,,,1386 Meredith Center Road,Laconia,NH,03246,,43.599648,-71.518723,,5,,soa
+00852168,00852168,3300556,The Derryfield School,combined,6-12,private,,,,2108 River Road,Manchester,NH,03104,,43.035145,-71.458786,,24,,soa
+00852248,00852248,3300559,Southeastern New Hampshire Christian Academy,combined,"PK, K-12",private,,,,12 Rocky Hill Road,Somersworth,NH,03878,,43.2659,-70.875198,,2,,soa
+00852259,00852259,3300834,Pine Haven Boys Center,combined,n/a,private,,,,PO BOX 162,Suncook,NH,03275,,43.147346,-71.406189,,1,,soa
+00852317,00852317,3300561,Cedarcrest School,combined,K-12,private,,,,91 MAPLE AVE,Keene,NH,03431,,43.193851,-71.572395,,,,soa
+00852485,00852485,3300919,Claremont Christian Academy,combined,PK-12,private,,,,97 Maple Avenue,Claremont,NH,03743,,43.364628,-72.356041,,17,,soa
+00852543,00852543,3300569,Concord Christian Academy,combined,PK-12,private,,,,37 Regional Drive,Concord,NH,03301,,43.213036,-71.501129,,10,,soa
+01607057,01607057,3300574,St Benedict Academy,elementary,PK-6,private,,,,85 3RD ST,Manchester,NH,03102,,33.306999,-83.378937,,6,,soa
+01607068,01607068,3300575,Bishop Guertin High School,high,9-12,private,,,,194 Lund Road,Nashua,NH,03060,,42.738472,-71.474648,,11,,soa
+01931141,01931141,3300578,Lakes Region Christian School,combined,2-12,private,,,,85 Zion Hill Road,Laconia,NH,03246,,43.555161,-71.452827,,1,,soa
+02042741,02042741,3300579,Monadnock Waldorf School,combined,PK-8,private,,,,98 South Lincoln Street,Keene,NH,03431,,42.933643,-72.266403,,2,,soa
+02042832,02042832,3300744,Robert B Jolicoer School,combined,4-12,private,,,,1 Mammoth Road,Manchester,NH,03103,,42.974174,-71.427124,,1,,soa
+02117935,02117935,3300592,Trinity High School,high,9-12,private,,,,581 BRIDGE ST,Manchester,NH,03104,,43.193851,-71.572395,,3,,soa
+02117946,02117946,3300593,Christian Bible Church Academy,combined,1-10,private,,,,205 Manchester Street,Nashua,NH,03064,,42.782829,-71.478386,,,,soa
+330000300500,330000300500,,John Stark Regional High School,high,9-12,public,regular,3300003,John Stark Regional School District,618 N. Stark Hwy.,Weare,NH,03281,33011,43.127458,-71.758368,,,630,ccd
+330001700106,330001700106,,Exeter High School,high,9-12,public,regular,3300017,Exeter Region Cooperative School District,1 Blue Hawk Dr.,Exeter,NH,03833,33015,43.016959,-71.000308,,,1380,ccd
+330001700107,330001700107,,Cooperative Middle School,middle,6-8,public,regular,3300017,Exeter Region Cooperative School District,100 Academic Way,Stratham,NH,03885,33015,42.981645,-70.900243,,,923,ccd
+330003000605,330003000605,,North Country Charter Academy (H),high,9-12,charter,regular,3300030,North Country Charter Academy,260 Cottage St. Suite A,Littleton,NH,03561,33009,44.299097,-71.769432,,,27,ccd
+330003000613,330003000613,,North Country Charter Academy (M),middle,7-8,charter,regular,3300030,North Country Charter Academy,260 Cottage St. Suite A,Littleton,NH,03561,33009,44.299097,-71.769432,,,,ccd
+330003100606,330003100606,,Seacoast Charter School,elementary,PK-8,charter,regular,3300031,Seacoast Charter School,171 Watson Road,Dover,NH,03820,33017,43.214943,-70.920513,,,288,ccd
+330003500047,330003500047,,Gorham Middle School,middle,6-8,public,regular,3300035,Gorham Randolph Shelburne Cooperative School District,120 Main St.,Gorham,NH,03581,33007,44.390094,-71.178005,,,84,ccd
+330003500141,330003500141,,Edward Fenn School,elementary,K-5,public,regular,3300035,Gorham Randolph Shelburne Cooperative School District,169 Main St.,Gorham,NH,03581,33007,44.389672,-71.183861,,,147,ccd
+330003500142,330003500142,,Gorham High School,high,9-12,public,regular,3300035,Gorham Randolph Shelburne Cooperative School District,120 Main St.,Gorham,NH,03581,33007,44.390094,-71.178005,,,139,ccd
+330003900617,330003900617,,Surry Village Charter School,elementary,K-8,charter,regular,3300039,Surry Village Charter School,449 Route 12A,Surry,NH,03431,33005,43.014071,-72.322572,,,97,ccd
+330004000678,330004000678,,Academy for Science and Design Charter (M),middle,5-8,charter,regular,3300040,Academy for Science and Design Charter School,9 Townsend West,Nashua,NH,03063,33011,42.787926,-71.520966,,,404,ccd
+330004000684,330004000684,,Academy for Science and Design Charter (H),high,9-12,charter,regular,3300040,Academy for Science and Design Charter School,9 Townsend West,Nashua,NH,03063,33011,42.787926,-71.520966,,,236,ccd
+330004100677,330004100677,,CSI Charter School,high,9-12,charter,regular,3300041,CSI Charter School,26 Washington Street,Penacook,NH,03303,33013,43.278588,-71.601745,,,47,ccd
+330004200683,330004200683,,Strong Foundations Charter School,elementary,K-8,charter,regular,3300042,Strong Foundations Charter School,715 Riverwood Dr.,Pembroke,NH,03275,33013,43.195479,-71.483889,,,336,ccd
+330004300695,330004300695,,Ledyard Charter School,high,9-13,charter,regular,3300043,Ledyard Charter School,39 Hanover Street,Lebanon,NH,03766,33009,43.643362,-72.253505,,,44,ccd
+330004800609,330004800609,,Great Bay Charter School (H),high,9-12,charter,regular,3300048,Great Bay Charter School,30 Linden St.,Exeter,NH,03833,33015,42.975703,-70.956147,,,92,ccd
+330004800688,330004800688,,Great Bay Charter School (M),middle,5-8,charter,regular,3300048,Great Bay Charter School,30 Linden St.,Exeter,NH,03833,33015,42.975703,-70.956147,,,42,ccd
+330004900619,330004900619,,Prospect Mountain High School,high,9-13,public,regular,3300049,Prospect Mountain JMA School District,242 Suncook Valley Rd.,Alton,NH,03809,33001,43.437693,-71.213407,,,405,ccd
+330061600295,330061600295,,Milton Elementary School,elementary,PK-5,public,regular,3300616,Milton School District,8 School St.,Milton,NH,03851,33017,43.410257,-70.990578,,,261,ccd
+330061600296,330061600296,,Nute Junior High School,middle,6-8,public,regular,3300616,Milton School District,22 Elm St.,Milton,NH,03851,33017,43.408567,-70.991113,,,101,ccd
+330061600544,330061600544,,Nute High School,high,9-12,public,regular,3300616,Milton School District,22 Elm St.,Milton,NH,03851,33017,43.408567,-70.991113,,,162,ccd
+330138000001,330138000001,,Allenstown Elementary School,elementary,K-4,public,regular,3301380,Allenstown School District,30 S. Main Street,Allenstown,NH,03275,33013,43.12477,-71.455399,,,205,ccd
+330138000002,330138000002,,Armand R. Dupont School,middle,5-8,public,regular,3301380,Allenstown School District,10 1/2 School St.,Allenstown,NH,03275,33013,43.12755,-71.453247,,,130,ccd
+330144000003,330144000003,,Alton Central School (Elem),elementary,PK-8,public,regular,3301440,Alton School District,41 School St.,Alton,NH,03809,33001,43.452925,-71.222564,,,418,ccd
+330147000006,330147000006,,Clark-Wilkins School,elementary,PK-4,public,regular,3301470,Amherst School District,80 Boston Post Rd.,Amherst,NH,03031,33011,42.867896,-71.630016,,,697,ccd
+330147000007,330147000007,,Amherst Middle School,middle,5-8,public,regular,3301470,Amherst School District,14 Cross Rd.,Amherst,NH,03031,33011,42.824254,-71.577012,,,644,ccd
+330150000008,330150000008,,Andover Elementary School,elementary,K-8,public,regular,3301500,Andover School District,20 School St.,Andover,NH,03216,33013,43.434864,-71.820862,,,192,ccd
+330156000010,330156000010,,Ashland Elementary School,elementary,K-8,public,regular,3301560,Ashland School District,16 Education Dr.,Ashland,NH,03217,33009,43.697545,-71.634821,,,147,ccd
+330159000011,330159000011,,Auburn Village School,elementary,K-8,public,regular,3301590,Auburn School District,11 Eaton Hill Rd.,Auburn,NH,03032,33015,43.007379,-71.347237,,,653,ccd
+330162000012,330162000012,,Barnstead Elementary School,elementary,PK-8,public,regular,3301620,Barnstead School District,91 Maple St.,Ctr. Barnstead,NH,03225,33001,43.348468,-71.262179,,,483,ccd
+330165000013,330165000013,,Barrington Elementary School,elementary,1-4,public,regular,3301650,Barrington School District,570 Calef Highway,Barrington,NH,03825,33017,43.208794,-70.99947,,,418,ccd
+330165000014,330165000014,,Barrington Middle School,middle,5-8,public,regular,3301650,Barrington School District,51 Haley Dr.,Barrington,NH,03825,33017,43.20926,-70.987571,,,395,ccd
+330165000700,330165000700,,Early Childhood Learning Center,elementary,PK-K,public,regular,3301650,Barrington School District,77 Ramsdell Lane,Barrington,NH,03825,33017,43.2184,-71.034201,,,156,ccd
+330168000015,330168000015,,Josiah Bartlett Elementary School,elementary,PK-8,public,regular,3301680,Bartlett School District,1313 US RTE 302,Bartlett,NH,03812,33003,44.077414,-71.279699,,,169,ccd
+330171000016,330171000016,,Bath Village School,elementary,K-6,public,regular,3301710,Bath School District,61 Lisbon Rd.,Bath,NH,03740,33009,44.169154,-71.963616,,,47,ccd
+330174000017,330174000017,,McKelvie Intermediate School,middle,5-6,public,regular,3301740,Bedford School District,108 Liberty Hill Rd.,Bedford,NH,03110,33011,42.937267,-71.503349,,,625,ccd
+330174000018,330174000018,,Memorial School,elementary,PK-4,public,regular,3301740,Bedford School District,55 Old Bedford Rd.,Bedford,NH,03110,33011,42.965279,-71.506162,,,439,ccd
+330174000019,330174000019,,Peter Woodbury School,elementary,K-4,public,regular,3301740,Bedford School District,180 County Rd.,Bedford,NH,03110,33011,42.93897,-71.481473,,,421,ccd
+330174000580,330174000580,,Riddle Brook School,elementary,K-4,public,regular,3301740,Bedford School District,230 New Boston Rd.,Bedford,NH,03110,33011,42.964084,-71.549409,,,502,ccd
+330174000680,330174000680,,Bedford High School,high,9-13,public,regular,3301740,Bedford School District,47B Nashua Rd.,Bedford,NH,03110,33011,42.93716,-71.519506,,,1398,ccd
+330174000681,330174000681,,Ross A. Lurgio Middle School,middle,7-8,public,regular,3301740,Bedford School District,47A  Nashua Rd.,Bedford,NH,03110,33011,42.93716,-71.519506,,,680,ccd
+330186000022,330186000022,3300029,Brown Elementary School,elementary,K-2,public,,3301860,Berlin School District,190 Norway Street,Berlin,NH,03570,,44.48373,-71.168091,,,,soa
+330186000024,330186000024,3300030,Berlin Middle School,middle,6-8,public,regular,3301860,Berlin School District,550 Willard Street,Berlin,NH,03570,33007,44.482139,-71.188207,3,4,246,ccd+soa
+330186000027,330186000027,3300031,Berlin Senior High School,high,9-13,public,regular,3301860,Berlin School District,550 Willard St.,Berlin,NH,03570,33007,44.482139,-71.188207,3,2,341,ccd+soa
+330186000163,330186000163,3300032,Berlin Elementary School,elementary,PK-5,public,regular,3301860,Berlin School District,200 State Street,Berlin,NH,03570,33007,44.475475,-71.182158,6,3,416,ccd+soa
+330186000668,330186000668,3300708,Marston Elementary School,elementary,K,public,,3301860,Berlin School District,193 Pine St,Berlin,NH,03570,,44.474915,-71.182915,,1,,soa
+330189000028,330189000028,,Bethlehem Elementary School,elementary,PK-6,public,regular,3301890,Bethlehem School District,2297 Main St.,Bethlehem,NH,03574,33009,44.28119,-71.680903,,,140,ccd
+330195000029,330195000029,,Bow Memorial School,middle,5-8,public,regular,3301950,Bow School District,20 Bow Center Rd.,Bow,NH,03304,33013,43.150866,-71.537855,,,530,ccd
+330195000480,330195000480,,Bow Elementary School,elementary,PK-4,public,regular,3301950,Bow School District,22 Bow Center Rd.,Bow,NH,03304,33013,43.149282,-71.539717,,,528,ccd
+330195000563,330195000563,,Bow High School,high,9-12,public,regular,3301950,Bow School District,55 Falcon Way,Bow,NH,03304,33013,43.154411,-71.547641,,,611,ccd
+330195010044,330195010044,,Bow Preschool,other,PK-PK,public,regular,3301950,Bow School District,55 Falcon Way,Bow,NH,03304,33013,43.154411,-71.547641,,,,ccd
+330201000030,330201000030,,Swasey Central School,elementary,PK-5,public,regular,3302010,Brentwood School District,355 Middle Rd.,Brentwood,NH,03833,33015,42.984353,-71.066558,,,295,ccd
+330207000031,330207000031,,Richard Maghakian Memorial School,elementary,PK-3,public,regular,3302070,Brookline School District,22 Milford St.,Brookline,NH,03033,33011,42.739439,-71.665266,,,329,ccd
+330207000670,330207000670,,Captain Samuel Douglass Academy,middle,4-6,public,regular,3302070,Brookline School District,24 Townsend Hill Rd.,Brookline,NH,03033,33011,42.705736,-71.662681,,,247,ccd
+330210000032,330210000032,,Campton Elementary School,elementary,PK-8,public,regular,3302100,Campton School District,1110 NH Rte. 175,Campton,NH,03223,33009,43.851204,-71.634148,,,281,ccd
+330213000033,330213000033,,Henry W. Moore School,elementary,K-8,public,regular,3302130,Candia School District,12 Deerfield Rd.,Candia,NH,03034,33015,43.063053,-71.288948,,,270,ccd
+330225000035,330225000035,,Chester Academy,elementary,PK-8,public,regular,3302250,Chester School District,22 Murphy Dr.,Chester,NH,03036,33015,42.959335,-71.25201,,,514,ccd
+330228000036,330228000036,,Chesterfield Central School,elementary,K-8,public,regular,3302280,Chesterfield School District,535 Old Chesterfield Rd.,Chesterfield,NH,03443,33005,42.886369,-72.469174,,,248,ccd
+330231000037,330231000037,,Chichester Central School,elementary,K-8,public,regular,3302310,Chichester School District,219 Main St.,Chichester,NH,03258,33013,43.254733,-71.378543,,,188,ccd
+330234000038,330234000038,3300045,Bluff School,elementary,K-5,public,regular,3302340,Claremont School District,10 Summit Rd.,Claremont,NH,03743,33019,43.372936,-72.347804,5,5,178,ccd+soa
+330234000039,330234000039,3300046,Claremont Middle School,middle,6-8,public,regular,3302340,Claremont School District,107 South St.,Claremont,NH,03743,33019,43.363654,-72.335818,2,5,338,ccd+soa
+330234000040,330234000040,3300047,Maple Avenue School,elementary,K-5,public,regular,3302340,Claremont School District,210 Maple Ave.,Claremont,NH,03743,33019,43.364285,-72.370355,3,7,270,ccd+soa
+330234000045,330234000045,3300048,Stevens High School,high,9-13,public,regular,3302340,Claremont School District,175 Broad St.,Claremont,NH,03743,33019,43.368878,-72.337662,2,5,492,ccd+soa
+330234000488,330234000488,3300050,Disnard Elementary School,elementary,K-5,public,regular,3302340,Claremont School District,160 Hanover St.,Claremont,NH,03743,33019,43.383125,-72.340913,3,4,255,ccd+soa
+330234000724,330234000724,,Claremont Preschool Center,other,PK-PK,public,regular,3302340,Claremont School District,111 South Street,Claremont,NH,03743,33019,43.364031,-72.334433,,,65,ccd
+330240000049,330240000049,,Colebrook Academy and Elementary School (H),high,9-12,public,regular,3302400,Colebrook School District,27 Dumont Street,Colebrook,NH,03576,33007,44.892243,-71.49916,,,111,ccd
+330240000050,330240000050,,Colebrook Academy and Elementary School (E),elementary,PK-8,public,regular,3302400,Colebrook School District,27 Dumont Street,Colebrook,NH,03576,33007,44.892243,-71.49916,,,193,ccd
+330246000053,330246000053,3300054,Broken Ground School,elementary,3-5,public,regular,3302460,Concord School District,51 South Curtisville Road,Concord,NH,03301,33013,43.233495,-71.514335,5,1,310,ccd+soa
+330246000054,330246000054,3300055,Abbot-Downing School,elementary,PK-5,public,regular,3302460,Concord School District,152 South St.,Concord,NH,03301,33013,43.188398,-71.541567,3,3,345,ccd+soa
+330246000055,330246000055,3300056,Concord High School,high,9-13,public,regular,3302460,Concord School District,170 Warren St.,Concord,NH,03301,33013,43.200906,-71.551109,4,4,1448,ccd+soa
+330246000056,330246000056,3300057,Mill Brook School,elementary,PK-2,public,regular,3302460,Concord School District,53 South Curtisville Road,Concord,NH,03301,33013,43.234252,-71.513956,,,339,ccd+soa
+330246000058,330246000058,3300059,Eastman School,elementary,"PK, K-2",public,,3302460,Concord School District,15 Shawmut St,Concord,NH,03301,,43.238396,-71.53495,,2,,soa
+330246000060,330246000060,3300060,Christa McAuliffe School,elementary,K-5,public,regular,3302460,Concord School District,17 North Spring Street,Concord,NH,03301,33013,43.202963,-71.541386,6,1,355,ccd+soa
+330246000062,330246000062,3300061,Rumford School,elementary,1-5,public,,3302460,Concord School District,40 Thorndike St,Concord,NH,03301,,43.198059,-71.537903,,,,soa
+330246000063,330246000063,3300062,Rundlett Middle School,middle,6-8,public,regular,3302460,Concord School District,144 South St.,Concord,NH,03301,33013,43.189478,-71.543379,3,8,774,ccd+soa
+330246000064,330246000064,3300063,Walker School,elementary,K-5,public,,3302460,Concord School District,4 Church St,Concord,NH,03301,,43.214771,-71.542511,,1,,soa
+330246000496,330246000496,3300065,Beaver Meadow School,elementary,PK-5,public,regular,3302460,Concord School District,40 Sewalls Fall Rd.,Concord,NH,03301,33013,43.251986,-71.569032,3,3,362,ccd+soa
+330248000065,330248000065,,Antrim Elementary School,elementary,PK-4,public,regular,3302480,Contoocook Valley School District,10 School St.,Antrim,NH,03440,33011,43.030053,-71.942872,,,132,ccd
+330248000066,330248000066,,Great Brook School,middle,5-8,public,regular,3302480,Contoocook Valley School District,16 School St.,Antrim,NH,03440,33011,43.029094,-71.943015,,,216,ccd
+330248000067,330248000067,,Conval Regional High School,high,9-13,public,regular,3302480,Contoocook Valley School District,184 Hancock Rd.,Peterborough,NH,03458,33011,42.909929,-71.940794,,,654,ccd
+330248000068,330248000068,,Dublin Consolidated School,elementary,K-5,public,regular,3302480,Contoocook Valley School District,1177 Main St,Dublin,NH,03444,33005,42.9065,-72.055804,,,55,ccd
+330248000069,330248000069,3300070,Francestown Elementary School,elementary,K-4,public,regular,3302480,Contoocook Valley School District,325 2nd NH Turnpike S.,Francestown,NH,03043,33011,42.981583,-71.802573,,11,42,ccd+soa
+330248000070,330248000070,,Greenfield Elementary School,elementary,PK-4,public,regular,3302480,Contoocook Valley School District,860 Forest Rd.,Greenfield,NH,03047,33011,42.951323,-71.879325,,,90,ccd
+330248000071,330248000071,,Hancock Elementary School,elementary,PK-4,public,regular,3302480,Contoocook Valley School District,10 Elementary Ln.,Hancock,NH,03449,33011,42.97601,-71.980699,,,74,ccd
+330248000072,330248000072,,Peterborough Elementary School,elementary,PK-4,public,regular,3302480,Contoocook Valley School District,17 High St.,Peterborough,NH,03458,33011,42.880396,-71.953026,,,232,ccd
+330248000073,330248000073,,South Meadow School,middle,5-8,public,regular,3302480,Contoocook Valley School District,108 Hancock Rd.,Peterborough,NH,03458,33011,42.906214,-71.938458,,,347,ccd
+330248000074,330248000074,,Pierce Elementary School,elementary,K-4,public,regular,3302480,Contoocook Valley School District,19 Main St.,Bennington,NH,03442,33011,43.002384,-71.923733,,,62,ccd
+330248000075,330248000075,,Temple Elementary School,elementary,K-4,public,regular,3302480,Contoocook Valley School District,830 NH Route 45,Temple,NH,03084,33011,42.791092,-71.830168,,,37,ccd
+330249000043,330249000043,,A. Crosby Kennett Middle School,middle,7-8,public,regular,3302490,Conway School District,176 Main St.,Conway,NH,03818,33003,43.979215,-71.126359,,,253,ccd
+330249000076,330249000076,,Kennett High School,high,9-13,public,regular,3302490,Conway School District,409 Eagles Way,North Conway,NH,03860,33003,44.005337,-71.097661,,,696,ccd
+330249000077,330249000077,,Conway Elementary School,elementary,K-6,public,regular,3302490,Conway School District,160 Main St.,Conway,NH,03818,33003,43.979881,-71.123987,,,187,ccd
+330249000078,330249000078,,John H. Fuller School,elementary,K-6,public,regular,3302490,Conway School District,51 Pine St.,North Conway,NH,03860,33003,44.05689,-71.127791,,,171,ccd
+330249000079,330249000079,,Pine Tree Elementary School,elementary,K-6,public,regular,3302490,Conway School District,183 Mill St.,Ctr. Conway,NH,03813,33003,43.990044,-71.054874,,,215,ccd
+330252000080,330252000080,,Cornish Elementary School,elementary,PK-8,public,regular,3302520,Cornish School District,274 Town House Rd.,Cornish,NH,03745,33019,43.464335,-72.331219,,,136,ccd
+330255000081,330255000081,,Croydon Village School,elementary,K-4,public,regular,3302550,Croydon School District,889 NH Rt. 10,Croydon,NH,03773,33019,43.454354,-72.158995,,,24,ccd
+330258000082,330258000082,,Deerfield Community School,elementary,PK-8,public,regular,3302580,Deerfield School District,66 North Rd.,Deerfield,NH,03037,33015,43.150066,-71.237791,,,495,ccd
+330261000083,330261000083,,Derry Village School,elementary,K-5,public,regular,3302610,Derry Cooperative School District,28 S. Main St.,Derry,NH,03038,33015,42.886581,-71.304716,,,377,ccd
+330261000085,330261000085,,Grinnell School,elementary,K-5,public,regular,3302610,Derry Cooperative School District,6 Grinnell Rd.,Derry,NH,03038,33015,42.887394,-71.323216,,,324,ccd
+330261000086,330261000086,,Gilbert H. Hood Middle School,middle,6-8,public,regular,3302610,Derry Cooperative School District,5 Hood Rd.,Derry,NH,03038,33015,42.889483,-71.321952,,,519,ccd
+330261000087,330261000087,,South Range Elementary School,elementary,K-5,public,regular,3302610,Derry Cooperative School District,1 Drury Ln.,Derry,NH,03038,33015,42.872169,-71.306794,,,335,ccd
+330261000194,330261000194,,West Running Brook Middle School,middle,6-8,public,regular,3302610,Derry Cooperative School District,1 W. Running Brook Ln.,Derry,NH,03038,33015,42.884854,-71.303679,,,518,ccd
+330261000497,330261000497,,East Derry Memorial Elementary School,elementary,K-5,public,regular,3302610,Derry Cooperative School District,18 Dubeau Dr.,Derry,NH,03038,33015,42.892835,-71.247273,,,335,ccd
+330261000607,330261000607,,Ernest P. Barka Elementary School,elementary,K-5,public,regular,3302610,Derry Cooperative School District,21 Eastgate Rd.,Derry,NH,03038,33015,42.911854,-71.317507,,,548,ccd
+330261000716,330261000716,,Derry Early Education Program,other,PK-PK,public,regular,3302610,Derry Cooperative School District,5 Hood Road,Derry,NH,03038,33015,42.889483,-71.321952,,,131,ccd
+330264000088,330264000088,3300092,Dover Senior High School,high,9-12,public,regular,3302640,Dover School District,25 Alumni Dr.,Dover,NH,03820,33017,43.176257,-70.885766,4,11,1418,ccd+soa
+330264000089,330264000089,3300093,Dover Middle School,middle,5-8,public,regular,3302640,Dover School District,16 Daley Dr.,Dover,NH,03820,33017,43.177831,-70.884134,5,15,972,ccd+soa
+330264000090,330264000090,3300094,Garrison School,elementary,K-4,public,regular,3302640,Dover School District,50 Garrison Rd.,Dover,NH,03820,33017,43.164668,-70.868338,7,9,364,ccd+soa
+330264000091,330264000091,3300095,Frances G. Hopkins Elementary School at Horne Street,elementary,K-4,public,regular,3302640,Dover School District,78 Horne St.,Dover,NH,03820,33017,43.21057,-70.881332,6,5,413,ccd+soa
+330264000094,330264000094,3300096,Woodman Park School,elementary,PK-4,public,regular,3302640,Dover School District,11 Towle Ave.,Dover,NH,03820,33017,43.188327,-70.884779,5,10,444,ccd+soa
+330267000095,330267000095,,Frances C. Richmond School,middle,6-8,public,regular,3302670,Dresden School District,63 Lyme Rd.,Hanover,NH,03755,33009,43.723134,-72.269621,,,364,ccd
+330267000096,330267000096,,Hanover High School,high,9-12,public,regular,3302670,Dresden School District,41 Lebanon St. Suite 1,Hanover,NH,03755,33009,43.698811,-72.283309,,,683,ccd
+330276000098,330276000098,,Dunbarton Elementary School,elementary,K-6,public,regular,3302760,Dunbarton School District,20 Robert Rogers Rd.,Dunbarton,NH,03046,33013,43.102209,-71.613259,,,242,ccd
+330279000100,330279000100,,East Kingston Elementary School,elementary,K-5,public,regular,3302790,East Kingston School District,5 Andrews Ln.,East Kingston,NH,03827,33015,42.91635,-70.991108,,,118,ccd
+330288000102,330288000102,,Epping Elementary School,elementary,PK-5,public,regular,3302880,Epping School District,17 Prospect St.,Epping,NH,03042,33015,43.045717,-71.07545,,,467,ccd
+330288000103,330288000103,,Epping High School,high,9-12,public,regular,3302880,Epping School District,21 Academy St.,Epping,NH,03042,33015,43.044281,-71.075725,,,219,ccd
+330288000540,330288000540,,Epping Middle School,middle,6-8,public,regular,3302880,Epping School District,33 Prescott Rd.,Epping,NH,03042,33015,43.044581,-71.076864,,,184,ccd
+330291000104,330291000104,,Epsom Central School,elementary,K-8,public,regular,3302910,Epsom School District,282 Black Hall Rd.,Epsom,NH,03234,33013,43.210228,-71.361737,,,370,ccd
+330294000105,330294000105,,Errol Consolidated Elementary School,elementary,K-8,public,regular,3302940,Errol School District,99 Main St.,Errol,NH,03579,33007,44.780432,-71.134619,,,13,ccd
+330297000108,330297000108,,Lincoln Street Elementary School,elementary,3-5,public,regular,3302970,Exeter School District,25 Lincoln St.,Exeter,NH,03833,33015,42.979722,-70.95638,,,417,ccd
+330297000109,330297000109,,Main Street School,elementary,PK-2,public,regular,3302970,Exeter School District,40 Main St.,Exeter,NH,03833,33015,42.981631,-70.954472,,,390,ccd
+330299000112,330299000112,,Acworth Elementary School,elementary,1-4,public,regular,3302990,Fall Mountain Regional School District,69 Turkey Shoot Rd.,Acworth,NH,03601,33019,43.219138,-72.293297,,,33,ccd
+330299000113,330299000113,,Alstead Primary School,elementary,PK-4,public,regular,3302990,Fall Mountain Regional School District,58 Mechanic St.,Alstead,NH,03602,33005,43.149485,-72.356411,,,67,ccd
+330299000114,330299000114,,Charlestown Middle School,middle,5-8,public,regular,3302990,Fall Mountain Regional School District,307 Main St.,Charlestown,NH,03603,33019,43.232637,-72.422742,,,193,ccd
+330299000115,330299000115,,Charlestown Primary School,elementary,PK-4,public,regular,3302990,Fall Mountain Regional School District,84 E. Street Ext.,Charlestown,NH,03603,33019,43.228431,-72.420239,,,205,ccd
+330299000116,330299000116,,Fall Mountain Regional High School,high,9-12,public,regular,3302990,Fall Mountain Regional School District,134 FMRHS Rd.,Langdon,NH,03602,33019,43.158449,-72.405144,,,486,ccd
+330299000117,330299000117,,N. Charlestown Community School,other,PK-PK,public,regular,3302990,Fall Mountain Regional School District,509 River Rd.,Charlestown,NH,03603,33019,43.309404,-72.388496,,,26,ccd
+330299000118,330299000118,,North Walpole School,elementary,2-4,public,regular,3302990,Fall Mountain Regional School District,17 Cray Rd.,North Walpole,NH,03609,33005,43.142517,-72.446758,,,87,ccd
+330299000119,330299000119,,Sarah Porter School,elementary,1-4,public,regular,3302990,Fall Mountain Regional School District,111 Village Rd.,Langdon,NH,03602,33019,43.166807,-72.380675,,,23,ccd
+330299000120,330299000120,,Vilas Elementary School,middle,5-8,public,regular,3302990,Fall Mountain Regional School District,82 Mechanic St.,Alstead,NH,03602,33005,43.149764,-72.354531,,,94,ccd
+330299000121,330299000121,,Walpole Primary School,elementary,PK-1,public,regular,3302990,Fall Mountain Regional School District,18 Primary Ln.,Walpole,NH,03608,33005,43.086194,-72.429881,,,74,ccd
+330299000122,330299000122,,Walpole Elementary School,middle,5-8,public,regular,3302990,Fall Mountain Regional School District,8 Bemis Ln.,Walpole,NH,03608,33005,43.08612,-72.427902,,,117,ccd
+330299000259,330299000259,,Fall Mountain Regional -Pre School Program,other,PK-PK,public,regular,3302990,Fall Mountain Regional School District,144 FMRHS Rd.,Langdon,NH,03602,33019,43.158994,-72.404378,,,14,ccd
+330300000123,330300000123,,Farmington Senior High School,high,9-12,public,regular,3303000,Farmington School District,40 Thayer Dr.,Farmington,NH,03835,33017,43.394487,-71.073621,,,232,ccd
+330300000124,330300000124,,Henry Wilson Memorial School,middle,4-8,public,regular,3303000,Farmington School District,51 School St.,Farmington,NH,03835,33017,43.392559,-71.07024,,,275,ccd
+330300000597,330300000597,,Valley View Community School,elementary,PK-3,public,regular,3303000,Farmington School District,79 Thayer Dr.,Farmington,NH,03835,33017,43.395809,-71.076445,,,247,ccd
+330309000127,330309000127,3300127,Bessie C. Rowell School,elementary,3-4,public,,3303090,Franklin School District,20 Rowell Dr,Franklin,NH,03235,,43.451199,-71.645546,,1,,soa
+330309000128,330309000128,3300128,Franklin High School,high,9-13,public,regular,3303090,Franklin School District,119 Central St.,Franklin,NH,03235,33013,43.440808,-71.653474,1,5,277,ccd+soa
+330309000130,330309000130,3300129,Paul A. Smith School,elementary,PK-3,public,regular,3303090,Franklin School District,41 Daniel Webster Dr.,Franklin,NH,03235,33013,43.451809,-71.662768,1,4,281,ccd+soa
+330309000511,330309000511,3300131,Franklin Middle School,middle,4-8,public,regular,3303090,Franklin School District,200 Sanborn St.,Franklin,NH,03235,33013,43.453111,-71.643807,2,3,331,ccd+soa
+330312000131,330312000131,,Freedom Elementary School,elementary,PK-6,public,regular,3303120,Freedom School District,40 Loon Lake Rd.,Freedom,NH,03836,33003,43.807612,-71.033929,,,48,ccd
+330315000132,330315000132,,Ellis School,elementary,PK-8,public,regular,3303150,Fremont School District,432 Main St.,Fremont,NH,03044,33015,42.985279,-71.129857,,,363,ccd
+330318000044,330318000044,,Gilford Middle School,middle,5-8,public,regular,3303180,Gilford School District,72 Alvah Wilson Rd.,Gilford,NH,03249,33001,43.542624,-71.405401,,,294,ccd
+330318000133,330318000133,,Gilford Elementary School,elementary,K-4,public,regular,3303180,Gilford School District,76 Belknap Mountain Rd.,Gilford,NH,03249,33001,43.544221,-71.401698,,,309,ccd
+330318000135,330318000135,,Gilford High School,high,9-12,public,regular,3303180,Gilford School District,88 Alvah Wilson Rd.,Gilford,NH,03249,33001,43.54229,-71.404356,,,491,ccd
+330321000136,330321000136,,Gilmanton Elementary School,elementary,K-8,public,regular,3303210,Gilmanton School District,1386 NH Rte. 140,Gilmanton IW,NH,03837,33001,43.423383,-71.332256,,,359,ccd
+330324000137,330324000137,,Goffstown High School,high,9-12,public,regular,3303240,Goffstown School District,27 Wallace Rd.,Goffstown,NH,03045,33011,43.012413,-71.583711,,,1037,ccd
+330324000138,330324000138,3300141,Bartlett Elementary School,elementary,1-4,public,regular,3303240,Goffstown School District,689 Mast Rd.,Manchester,NH,03102,33011,42.993594,-71.505507,6,2,180,ccd+soa
+330324000139,330324000139,,Maple Avenue School,elementary,1-4,public,regular,3303240,Goffstown School District,16 Maple Ave.,Goffstown,NH,03045,33011,43.021108,-71.596597,,,525,ccd
+330324000536,330324000536,,Mountain View Middle School,middle,5-8,public,regular,3303240,Goffstown School District,41 Lauren Ln.,Goffstown,NH,03045,33011,43.027885,-71.549438,,,866,ccd
+330324000620,330324000620,,Glen Lake School,elementary,PK-K,public,regular,3303240,Goffstown School District,251 Elm St.,Goffstown,NH,03045,33011,43.020515,-71.571659,,,184,ccd
+330327100679,330327100679,,Virtual Learning Academy (H),high,9-12,charter,regular,3303271,Virtual Learning Academy Charter School,30 Linden St.,Exeter,NH,03833,33015,42.975703,-70.956147,,,407,ccd
+330327100693,330327100693,,Virtual Learning Academy (E),elementary,K-8,charter,regular,3303271,Virtual Learning Academy Charter School,30 Linden St.,Exeter,NH,03833,33015,42.975703,-70.956147,,,127,ccd
+330327610027,330327610027,,Mason Elementary School,elementary,PK-5,public,regular,3303276,Mason School District,13 Darling Hill Rd.,Mason,NH,03048,33011,42.744049,-71.768538,,,96,ccd
+330328000699,330328000699,,Mill Falls Charter School,elementary,K-6,charter,regular,3303280,Mill Falls Charter School,100 William Loeb Dr Unit 1,Manchester,NH,03109,33011,42.975285,-71.405198,,,167,ccd
+330328600704,330328600704,,The Birches Academy of Academics - Art A Public Charter Sch,elementary,K-8,charter,regular,3303286,The Birches Academy of Academics & Art A Public Charter Sch,419 South Broadway 2nd Floor,Salem,NH,03079,33015,42.748749,-71.202742,,,235,ccd
+330328700703,330328700703,,Robert Frost Charter School (E),elementary,K-8,charter,regular,3303287,Robert Frost Charter School,110 Main Street,Conway,NH,03818,33003,43.978924,-71.123001,,,24,ccd
+330328710036,330328710036,,Robert Frost Charter School (H),high,9-12,charter,regular,3303287,Robert Frost Charter School,110 Main Street,Conway,NH,03818,33003,43.978924,-71.123001,,,9,ccd
+330328900720,330328900720,,Making Community Connections Charter School - Monadnock,high,9-12,charter,regular,3303289,Making Community Connections Charter School,310 Marlboro St. #115,Keene,NH,03431,33005,42.925709,-72.267621,,,65,ccd
+330329000706,330329000706,,Polaris Charter School,elementary,K-5,charter,regular,3303290,Polaris Charter School,100 Coolidge Ave,Manchester,NH,03102,33011,42.995554,-71.476481,,,122,ccd
+330329100707,330329100707,,Next Charter School,high,9-12,charter,regular,3303291,Next Charter School,5 Hood Road,Derry,NH,03038,33015,42.889483,-71.321952,,,74,ccd
+330329600711,330329600711,,Arts Academy of New Hampshire Chartered Public High School,high,9-12,charter,regular,3303296,Arts Academy of New Hampshire Chartered Public High School,19 Keewaydin Drive,Salem,NH,03079,33015,42.771763,-71.243878,,,121,ccd
+330329700715,330329700715,,Mountain Village Charter School,elementary,1-8,charter,regular,3303297,Mountain Village Charter School,13 NH Route 25,Plymouth,NH,03264,33009,43.770011,-71.76411,,,114,ccd
+330329800713,330329800713,,The Founders Academy Charter School (E),middle,5-8,charter,regular,3303298,The Founders Academy Charter School,5 Perimeter Rd,Manchester,NH,03103,33011,42.947253,-71.436778,,,263,ccd
+330329800717,330329800717,,The Founders Academy Charter School (H),high,9-12,charter,regular,3303298,The Founders Academy Charter School,5 Perimeter Rd,Manchester,NH,03103,33011,42.947253,-71.436778,,,138,ccd
+330329900712,330329900712,,Gate City Charter School for the Arts,elementary,K-8,charter,regular,3303299,Gate City Charter School For the Arts,7 Henry Clay Dr,Merrimack,NH,03054,33011,42.804614,-71.485218,,,143,ccd
+330330100718,330330100718,,Compass Classical Academy Charter School (E),elementary,PK-8,charter,regular,3303301,Compass Classical Academy Charter School,5 Elm Street,Northfield,NH,03276,33013,43.441574,-71.592109,,,124,ccd
+330330100739,330330100739,,Compass Classical Academy Charter School (H),high,9-12,charter,regular,3303301,Compass Classical Academy Charter School,5 Elm Street,Northfield,NH,03276,33013,43.441574,-71.592109,,,40,ccd
+330330200721,330330200721,,MicroSociety Academy Charter School Foundation,elementary,K-8,charter,regular,3303302,MicroSociety Academy Charter School Foundation,591 West Hollis Street,Nashua,NH,03062,33011,42.744129,-71.50681,,,306,ccd
+330330300719,330330300719,,Lempster Community School,elementary,PK-8,public,regular,3303303,Lempster School District,29 School Rd,Lempster,NH,03605,33019,43.249573,-72.165067,,,123,ccd
+330330500722,330330500722,,LEAF Charter School,high,9-12,charter,regular,3303305,LEAF Charter School,789 Gilsum Mine Road,Alstead,NH,03602,33005,43.075155,-72.270215,,,67,ccd
+330330800726,330330800726,,Kreiva Academy Public Charter School (M),middle,6-8,charter,regular,3303308,Kreiva Academy Public Charter School,470 Pine St.,Manchester,NH,03104,33011,42.994765,-71.459919,,,47,ccd
+330330800727,330330800727,,Kreiva Academy Public Charter School (H),high,9-12,charter,regular,3303308,Kreiva Academy Public Charter School,470 Pine St.,Manchester,NH,03104,33011,42.994765,-71.459919,,,104,ccd
+330331400730,330331400730,,Windham Academy Public Charter School,elementary,K-8,charter,regular,3303314,Windham Academy Public Charter School,1 Industrial Drive,Windham,NH,03087,33015,42.810866,-71.253753,,,369,ccd
+330331500736,330331500736,,Spark Academy of Advanced Technologies Charter School,high,9-12,charter,regular,3303315,Spark Academy of Advanced Technologies,1066 Front St.,Manchester,NH,03102,33011,43.018769,-71.483591,,,87,ccd
+330331600741,330331600741,,Northeast Woodland Chartered Public School,elementary,PK-8,charter,regular,3303316,Northeast Woodland Chartered Public School,53 Technology Lane,Conway,NH,03818,33003,43.992523,-71.108203,,,166,ccd
+330331800745,330331800745,,Gathering Waters Charter School (H),high,9-12,charter,regular,3303318,Gathering Waters Charter School,31 Washington Street,Keene,NH,03431,33005,42.934892,-72.276885,,,56,ccd
+330331800746,330331800746,,Gathering Waters Charter School (E),elementary,K-8,charter,regular,3303318,Gathering Waters Charter School,98 South Lincoln Street,Keene,NH,03431,33005,42.933745,-72.266439,,,216,ccd
+330333000144,330333000144,,Carpenter School,elementary,K-3,public,regular,3303330,Governor Wentworth Regional School District,102 S. Main St.,Wolfeboro,NH,03894,33003,43.584933,-71.209621,,,192,ccd
+330333000145,330333000145,,Effingham Elementary School,elementary,K-6,public,regular,3303330,Governor Wentworth Regional School District,6 Partridge Cove Rd.,Effingham,NH,03882,33003,43.794251,-71.041522,,,108,ccd
+330333000146,330333000146,,Kingswood Regional High School,high,9-12,public,regular,3303330,Governor Wentworth Regional School District,396 S. Main St.,Wolfeboro,NH,03894,33003,43.575639,-71.189403,,,733,ccd
+330333000148,330333000148,,New Durham Elementary School,elementary,PK-6,public,regular,3303330,Governor Wentworth Regional School District,7 Old Bay Rd.,New Durham,NH,03855,33017,43.433649,-71.161588,,,158,ccd
+330333000149,330333000149,,Ossipee Central School,elementary,PK-6,public,regular,3303330,Governor Wentworth Regional School District,68 Main St.,Ctr. Ossipee,NH,03814,33003,43.754095,-71.151286,,,294,ccd
+330333000150,330333000150,,Tuftonboro Central School,elementary,K-6,public,regular,3303330,Governor Wentworth Regional School District,205 Middle Rd.,Ctr. Tuftonboro,NH,03816,33003,43.66411,-71.253478,,,95,ccd
+330333000512,330333000512,,Kingswood Regional Middle School,middle,7-8,public,regular,3303330,Governor Wentworth Regional School District,404 S. Main St.,Wolfeboro,NH,03894,33003,43.576013,-71.188186,,,362,ccd
+330333000565,330333000565,,Crescent Lake School,middle,4-6,public,regular,3303330,Governor Wentworth Regional School District,75 McManus Rd.,Wolfeboro,NH,03894,33003,43.578604,-71.183146,,,174,ccd
+330336000151,330336000151,,Grantham Village School,elementary,PK-6,public,regular,3303360,Grantham School District,75 Learning Dr.,Grantham,NH,03753,33019,43.492407,-72.134302,,,271,ccd
+330342000152,330342000152,,Greenland Central School,elementary,K-8,public,regular,3303420,Greenland School District,70 Post Rd.,Greenland,NH,03840,33015,43.034071,-70.833647,,,371,ccd
+330348000153,330348000153,,Hampstead Central School,elementary,PK-4,public,regular,3303480,Hampstead School District,21 Emerson Ave.,Hampstead,NH,03841,33015,42.87523,-71.17856,,,465,ccd
+330348000468,330348000468,,Hampstead Middle School,middle,5-8,public,regular,3303480,Hampstead School District,28 School St.,Hampstead,NH,03841,33015,42.880127,-71.177348,,,344,ccd
+330351000469,330351000469,,Hampton Centre School,elementary,PK-2,public,regular,3303510,Hampton School District,53 Winnacunnet Rd.,Hampton,NH,03842,33015,42.936987,-70.835335,,,293,ccd
+330351000470,330351000470,,Adeline C. Marston School,elementary,3-5,public,regular,3303510,Hampton School District,4 Marston Way,Hampton,NH,03842,33015,42.940414,-70.827141,,,309,ccd
+330351000471,330351000471,,Hampton Academy,middle,6-8,public,regular,3303510,Hampton School District,29 Academy Ave.,Hampton,NH,03842,33015,42.939252,-70.832358,,,302,ccd
+330354000154,330354000154,,Lincoln Akerman School,elementary,PK-8,public,regular,3303540,Hampton Falls School District,8 Exeter Rd.,Hampton Falls,NH,03844,33015,42.916691,-70.866837,,,185,ccd
+330360000155,330360000155,,Bernice A. Ray School,elementary,K-5,public,regular,3303600,Hanover School District,26 Reservoir Rd.,Hanover,NH,03755,33009,43.72011,-72.266271,,,438,ccd
+330363000156,330363000156,,Wells Memorial School,elementary,K-6,public,regular,3303630,Harrisville School District,235 Chesham Rd.,Harrisville,NH,03450,33005,42.930945,-72.147271,,,47,ccd
+330366000020,330366000020,,Haverhill Cooperative Middle School,middle,4-8,public,regular,3303660,Haverhill Cooperative School District,175 Morrill Dr.,North Haverhill,NH,03774,33009,44.077339,-71.999713,,,240,ccd
+330366000159,330366000159,3300173,Woodsville Elementary School,elementary,PK-3,public,regular,3303660,Haverhill Cooperative School District,206 Central St.,Woodsville,NH,03785,33009,44.143991,-72.024199,,9,196,ccd+soa
+330366000160,330366000160,3300174,Woodsville High School,high,9-12,public,regular,3303660,Haverhill Cooperative School District,9 High St.,Woodsville,NH,03785,33009,44.145001,-72.036179,6,3,228,ccd+soa
+330369000161,330369000161,,Henniker Community School,elementary,PK-8,public,regular,3303690,Henniker School District,51 Western Avenue,Henniker,NH,03242,33013,43.179309,-71.824625,,,398,ccd
+330372000164,330372000164,,Jennie D. Blake School,elementary,PK-6,public,regular,3303720,Hill School District,32 Crescent St,Hill,NH,03243,33013,43.522275,-71.700508,,,64,ccd
+330375000165,330375000165,,Hillsboro-Deering Elementary School,elementary,PK-5,public,regular,3303750,Hillsboro-Deering Cooperative School District,4 Hillcat Dr.,Hillsborough,NH,03244,33011,43.117894,-71.90062,,,449,ccd
+330375000166,330375000166,,Hillsboro-Deering High School,high,9-12,public,regular,3303750,Hillsboro-Deering Cooperative School District,12 Hillcat Dr.,Hillsborough,NH,03244,33011,43.117295,-71.90524,,,376,ccd
+330375000481,330375000481,,Hillsboro-Deering Middle School,middle,6-8,public,regular,3303750,Hillsboro-Deering Cooperative School District,6 Hillcat Dr.,Hillsborough,NH,03244,33011,43.116872,-71.901972,,,220,ccd
+330378000048,330378000048,,Hinsdale Middle High School,middle,6-8,public,regular,3303780,Hinsdale School District,49 School St.,Hinsdale,NH,03451,33005,42.781968,-72.498925,,,112,ccd
+330378000167,330378000167,,Hinsdale Elementary School,elementary,PK-5,public,regular,3303780,Hinsdale School District,12 School St.,Hinsdale,NH,03451,33005,42.78357,-72.500023,,,251,ccd
+330378000168,330378000168,,Hinsdale High School,high,9-12,public,regular,3303780,Hinsdale School District,49 School St.,Hinsdale,NH,03451,33005,42.781968,-72.498925,,,160,ccd
+330381000169,330381000169,,Holderness Central School,elementary,K-8,public,regular,3303810,Holderness School District,19 School Rd.,Holderness,NH,03245,33009,43.745706,-71.61877,,,150,ccd
+330384000171,330384000171,,Hollis Primary School,elementary,PK-3,public,regular,3303840,Hollis School District,36 Silver Lake Rd.,Hollis,NH,03049,33011,42.747173,-71.59426,,,393,ccd
+330384000566,330384000566,,Hollis Upper Elementary School,middle,4-6,public,regular,3303840,Hollis School District,12 Drury Ln.,Hollis,NH,03049,33011,42.746637,-71.59851,,,288,ccd
+330385000170,330385000170,,Hollis-Brookline High School,high,9-12,public,regular,3303850,Hollis-Brookline Cooperative School District,24 Cavalier Ct.,Hollis,NH,03049,33011,42.733718,-71.594431,,,745,ccd
+330385000172,330385000172,,Hollis-Brookline Middle School,middle,7-8,public,regular,3303850,Hollis-Brookline Cooperative School District,25 Main St.,Hollis,NH,03049,33011,42.738772,-71.592192,,,369,ccd
+330387000173,330387000173,,Fred C. Underhill School,elementary,PK-2,public,regular,3303870,Hooksett School District,2 Sherwood Dr.,Hooksett,NH,03106,33013,43.044531,-71.445573,,,419,ccd
+330387000175,330387000175,,Hooksett Memorial School,elementary,3-5,public,regular,3303870,Hooksett School District,5 Memorial Dr.,Hooksett,NH,03106,33013,43.075033,-71.459616,,,427,ccd
+330387000618,330387000618,,David R. Cawley Middle School,middle,6-8,public,regular,3303870,Hooksett School District,89 Whitehall Rd.,Hooksett,NH,03106,33013,43.051896,-71.419466,,,422,ccd
+330390000052,330390000052,,Hopkinton Middle School,middle,7-8,public,regular,3303900,Hopkinton School District,297 Park Ave.,Contoocook,NH,03229,33013,43.230404,-71.71906,,,168,ccd
+330390000176,330390000176,,Harold Martin School,elementary,PK-3,public,regular,3303900,Hopkinton School District,271 Main St.,Hopkinton,NH,03229,33013,43.188964,-71.670931,,,281,ccd
+330390000177,330390000177,,Hopkinton High School,high,9-12,public,regular,3303900,Hopkinton School District,297 Park Ave.,Contoocook,NH,03229,33013,43.230404,-71.71906,,,300,ccd
+330390000178,330390000178,,Maple Street Elementary School,middle,4-6,public,regular,3303900,Hopkinton School District,194 Maple St.,Contoocook,NH,03229,33013,43.21678,-71.712229,,,201,ccd
+330393000179,330393000179,,Alvirne High School,high,9-13,public,regular,3303930,Hudson School District,200 Derry Rd.,Hudson,NH,03051,33011,42.794445,-71.438248,,,1019,ccd
+330393000180,330393000180,,Dr. H. O. Smith Elementary School,elementary,K-1,public,regular,3303930,Hudson School District,33 School St.,Hudson,NH,03051,33011,42.765523,-71.435805,,,390,ccd
+330393000181,330393000181,,Hudson Memorial School,middle,6-8,public,regular,3303930,Hudson School District,1 Memorial Dr.,Hudson,NH,03051,33011,42.762867,-71.424559,,,696,ccd
+330393000472,330393000472,,Library Street School,elementary,K-K,public,regular,3303930,Hudson School District,22 Library St.,Hudson,NH,03051,33011,42.76449,-71.437703,,,,ccd
+330393000513,330393000513,,Nottingham West Elementary School,elementary,2-5,public,regular,3303930,Hudson School District,10 Pelham Rd.,Hudson,NH,03051,33011,42.750021,-71.424135,,,442,ccd
+330393000593,330393000593,,Hills Garrison Elementary School,elementary,2-5,public,regular,3303930,Hudson School District,190 Derry Rd.,Hudson,NH,03051,33011,42.791616,-71.4425,,,368,ccd
+330393000742,330393000742,,Nottingham West Elementary Pre School,other,PK-PK,public,regular,3303930,Hudson School District,10 Pelham Rd.,Hudson,NH,03051,33011,42.750021,-71.424135,,,102,ccd
+330396000183,330396000183,,Sandwich Central School,elementary,K-6,public,regular,3303960,Inter-Lakes Cooperative School District,28 Squam Lake Rd.,Ctr. Sandwich,NH,03227,33003,43.805869,-71.44078,,,76,ccd
+330396000185,330396000185,,Inter-Lakes High School,high,9-13,public,regular,3303960,Inter-Lakes Cooperative School District,1 Laker Ln.,Meredith,NH,03253,33001,43.667227,-71.490381,,,286,ccd
+330396000731,330396000731,,Inter-Lakes Middle School,middle,7-8,public,regular,3303960,Inter-Lakes Cooperative School District,1 Laker Ln,Meredith,NH,03253,33001,43.667227,-71.490381,,,148,ccd
+330396000734,330396000734,,Inter-Lakes Elementary School,elementary,PK-6,public,regular,3303960,Inter-Lakes Cooperative School District,21 Laker Ln,Meredith,NH,03253,33001,43.66735,-71.494094,,,421,ccd
+330399000187,330399000187,,Jackson Grammar School,elementary,K-6,public,regular,3303990,Jackson School District,10 Black Mountain Rd,Jackson,NH,03846,33003,44.146573,-71.180188,,,38,ccd
+330403000188,330403000188,,Conant Middle High School (H),high,9-12,public,regular,3304030,Jaffrey-Rindge Cooperative School District,3 Conant Way,Jaffrey,NH,03452,33005,42.812182,-72.018515,,,368,ccd
+330403000189,330403000189,,Jaffrey Grade School,elementary,PK-5,public,regular,3304030,Jaffrey-Rindge Cooperative School District,18 School St.,Jaffrey,NH,03452,33005,42.814412,-72.026074,,,284,ccd
+330403000190,330403000190,,Conant Middle High School (M),middle,6-8,public,regular,3304030,Jaffrey-Rindge Cooperative School District,1 Conant Way,Jaffrey,NH,03452,33005,42.811235,-72.019213,,,257,ccd
+330403000191,330403000191,,Rindge Memorial School,elementary,PK-5,public,regular,3304030,Jaffrey-Rindge Cooperative School District,58 School St.,Rindge,NH,03461,33005,42.749445,-72.005866,,,319,ccd
+330404000192,330404000192,,Kearsarge Reg. Elementary School - Bradford,elementary,K-5,public,regular,3304040,Kearsarge Regional School District,163 Old Warner Rd.,Bradford,NH,03221,33013,43.2653,-71.937509,,,167,ccd
+330404000193,330404000193,,Kearsarge Regional High School,high,9-13,public,regular,3304040,Kearsarge Regional School District,457 North Rd.,North Sutton,NH,03260,33013,43.348483,-71.904249,,,494,ccd
+330404000195,330404000195,,Kearsarge Reg. Elem. School at New London,elementary,K-5,public,regular,3304040,Kearsarge Regional School District,64 Cougar Ct,New London,NH,03257,33013,43.416467,-71.985548,,,337,ccd
+330404000197,330404000197,,Simonds Elementary School,elementary,K-5,public,regular,3304040,Kearsarge Regional School District,14 Church St.,Warner,NH,03278,33013,43.282106,-71.815533,,,130,ccd
+330404000198,330404000198,,Sutton Central Elementary School,elementary,K-5,public,regular,3304040,Kearsarge Regional School District,28 Newbury Road,Sutton Mills,NH,03221,33013,43.332419,-71.95458,,,86,ccd
+330404000503,330404000503,,Kearsarge Regional Middle School,middle,6-8,public,regular,3304040,Kearsarge Regional School District,32 Gile Pond Rd.,North Sutton,NH,03260,33013,43.346329,-71.930189,,,404,ccd
+330404000687,330404000687,,Kearsarge Regional Preschool New London,other,PK-PK,public,regular,3304040,Kearsarge Regional School District,114 Cougar Ct.,New London,NH,03257,33013,43.417264,-71.986385,,,25,ccd
+330404010039,330404010039,,Kearsarge Regional Preschool Bradford,other,PK-PK,public,regular,3304040,Kearsarge Regional School District,163 Old Warner Road,Bradford,NH,03221,33013,43.2653,-71.937509,,,28,ccd
+330405000200,330405000200,3300224,Franklin Elementary School,elementary,K-5,public,regular,3304050,Keene School District,217 Washington St.,Keene,NH,03431,33005,42.939882,-72.275634,5,7,215,ccd+soa
+330405000201,330405000201,3300225,Fuller Elementary School,elementary,K-5,public,regular,3304050,Keene School District,422 Elm St.,Keene,NH,03431,33005,42.947781,-72.282487,5,4,284,ccd+soa
+330405000202,330405000202,3300226,Keene High School,high,9-12,public,regular,3304050,Keene School District,43 Arch St.,Keene,NH,03431,33005,42.939822,-72.313548,4,6,1328,ccd+soa
+330405000203,330405000203,3300227,Keene Middle School,middle,6-8,public,regular,3304050,Keene School District,167 Maple Ave.,Keene,NH,03431,33005,42.955108,-72.314408,3,5,601,ccd+soa
+330405000206,330405000206,3300228,Symonds Elementary School,elementary,K-5,public,regular,3304050,Keene School District,79 Park Ave.,Keene,NH,03431,33005,42.939171,-72.303435,7,3,303,ccd+soa
+330405000207,330405000207,3300229,Wheelock Elementary School,elementary,K-5,public,regular,3304050,Keene School District,24 Adams St.,Keene,NH,03431,33005,42.926961,-72.274423,3,1,194,ccd+soa
+330405000723,330405000723,,Jonathan Daniels School,other,PK-PK,public,regular,3304050,Keene School District,227 Maple Avenue,Keene,NH,03431,33005,42.957062,-72.31127,,,93,ccd
+330408000208,330408000208,,Kensington Elementary School,elementary,PK-5,public,regular,3304080,Kensington School District,122 Amesbury Rd.,Kensington,NH,03833,33015,42.928977,-70.943119,,,143,ccd
+330414000209,330414000209,3300232,Elm Street School,elementary,PK-5,public,regular,3304140,Laconia School District,478 Elm St.,Laconia,NH,03246,33001,43.557783,-71.472289,4,,271,ccd+soa
+330414000210,330414000210,3300233,Laconia High School,high,9-13,public,regular,3304140,Laconia School District,345 Union Ave.,Laconia,NH,03246,33001,43.534776,-71.4619,2,1,583,ccd+soa
+330414000211,330414000211,3300234,Laconia Middle School,middle,6-8,public,regular,3304140,Laconia School District,150 McGrath St.,Laconia,NH,03246,33001,43.53681,-71.47265,3,3,397,ccd+soa
+330414000212,330414000212,3300235,Pleasant Street School,elementary,PK-5,public,regular,3304140,Laconia School District,350 Pleasant St.,Laconia,NH,03246,33001,43.535075,-71.479017,4,6,259,ccd+soa
+330414000213,330414000213,3300236,Woodland Heights Elementary School,elementary,PK-5,public,regular,3304140,Laconia School District,225 Winter St. Ext.,Laconia,NH,03246,33001,43.527654,-71.454964,3,4,303,ccd+soa
+330415000215,330415000215,,Lafayette Regional School,elementary,K-6,public,regular,3304150,Lafayette Regional School District,149 Main St.,Franconia,NH,03580,33009,44.230936,-71.753128,,,94,ccd
+330417000216,330417000216,,Landaff Blue School,elementary,PK-4,public,regular,3304170,Landaff School District,813 Millbrook Rd.,Landaff,NH,03585,33009,44.1819,-71.91699,,,24,ccd
+330423000217,330423000217,3300239,Hanover Street School,elementary,K-4,public,regular,3304230,Lebanon School District,193 Hanover St.,Lebanon,NH,03766,33009,43.652646,-72.250701,6,4,306,ccd+soa
+330423000218,330423000218,3300240,Lebanon High School,high,9-12,public,regular,3304230,Lebanon School District,195 Hanover St.,Lebanon,NH,03766,33009,43.653237,-72.24982,8,4,609,ccd+soa
+330423000219,330423000219,3300241,Lebanon Middle School,middle,5-8,public,regular,3304230,Lebanon School District,3 Moulton Avenue,Lebanon,NH,03766,33009,43.636882,-72.229173,5,1,457,ccd+soa
+330423000220,330423000220,,Mt. Lebanon School,elementary,PK-4,public,regular,3304230,Lebanon School District,5 White Ave.,W. Lebanon,NH,03784,33009,43.64966,-72.304689,,,255,ccd
+330423000222,330423000222,3300243,School Street School,elementary,K-2,public,,3304230,Lebanon School District,22 School St,Lebanon,NH,03766,,43.640621,-72.24968,,,,soa
+330423000504,330423000504,3300246,Sacred Heart Public School,elementary,K-2,public,,3304230,Lebanon School District,11 Eldridge St,Lebanon,NH,03766,,43.645367,-72.254791,,,,soa
+330426000493,330426000493,,Lin-Wood Public School (Elem),elementary,K-5,public,regular,3304260,Lincoln-Woodstock Cooperative School District,54 Linwood Dr.,Lincoln,NH,03251,33009,44.043105,-71.67294,,,111,ccd
+330426000531,330426000531,,Lin-Wood Public School (Middle),middle,6-8,public,regular,3304260,Lincoln-Woodstock Cooperative School District,72 Linwood Dr.,Lincoln,NH,03251,33009,44.043957,-71.673951,,,61,ccd
+330426000532,330426000532,,Lin-Wood Public School (High),high,9-12,public,regular,3304260,Lincoln-Woodstock Cooperative School District,72 Linwood Dr.,Lincoln,NH,03251,33009,44.043957,-71.673951,,,76,ccd
+330429000227,330429000227,,Lisbon Regional School (High),high,9-12,public,regular,3304290,Lisbon Regional School District,24 Highland Ave.,Lisbon,NH,03585,33009,44.214191,-71.916219,,,78,ccd
+330429000533,330429000533,,Lisbon Regional School (Elem),elementary,PK-6,public,regular,3304290,Lisbon Regional School District,24 Highland Ave.,Lisbon,NH,03585,33009,44.214191,-71.916219,,,146,ccd
+330429000534,330429000534,,Lisbon Regional School (Middle),middle,7-8,public,regular,3304290,Lisbon Regional School District,24 Highland Ave.,Lisbon,NH,03585,33009,44.214191,-71.916219,,,55,ccd
+330435000228,330435000228,,Griffin Memorial School,elementary,PK-4,public,regular,3304350,Litchfield School District,229 Chs Bancroft Hwy.,Litchfield,NH,03052,33011,42.838611,-71.477981,,,441,ccd
+330435000514,330435000514,,Litchfield Middle School,middle,5-8,public,regular,3304350,Litchfield School District,19 McElwain Dr.,Litchfield,NH,03052,33011,42.841147,-71.470697,,,351,ccd
+330435000674,330435000674,,Campbell High School,high,9-12,public,regular,3304350,Litchfield School District,1 Highlander Ct.,Litchfield,NH,03052,33011,42.825306,-71.445245,,,382,ccd
+330438000229,330438000229,,Littleton High School,high,9-12,public,regular,3304380,Littleton School District,159 Oak Hill Ave.,Littleton,NH,03561,33009,44.310105,-71.773283,,,204,ccd
+330438000230,330438000230,,Mildred C. Lakeway School,elementary,K-6,public,regular,3304380,Littleton School District,325 Union St.,Littleton,NH,03561,33009,44.30918,-71.759032,,,314,ccd
+330438000231,330438000231,,Daisy Bronson Junior High School,middle,7-8,public,regular,3304380,Littleton School District,159 Oak Hill Ave,Littleton,NH,03561,33009,44.309367,-71.772341,,,87,ccd
+330441000232,330441000232,,Londonderry Middle School,middle,6-8,public,regular,3304410,Londonderry School District,313 Mammoth Rd.,Londonderry,NH,03053,33015,42.873547,-71.380315,,,948,ccd
+330441000233,330441000233,,Matthew Thornton Elementary School,elementary,1-5,public,regular,3304410,Londonderry School District,275 Mammoth Rd.,Londonderry,NH,03053,33015,42.866068,-71.375263,,,514,ccd
+330441000234,330441000234,,North Londonderry Elementary School,elementary,1-5,public,regular,3304410,Londonderry School District,19 Sanborn Rd.,Londonderry,NH,03053,33015,42.919254,-71.397553,,,484,ccd
+330441000473,330441000473,,South Londonderry Elementary School,elementary,1-5,public,regular,3304410,Londonderry School District,88 South Rd.,Londonderry,NH,03053,33015,42.837765,-71.349637,,,444,ccd
+330441000484,330441000484,,Londonderry Senior High School,high,9-12,public,regular,3304410,Londonderry School District,295 Mammoth Rd.,Londonderry,NH,03053,33015,42.869462,-71.377881,,,1308,ccd
+330441000594,330441000594,,Moose Hill School,elementary,PK-K,public,regular,3304410,Londonderry School District,150 Pillsbury Rd.,Londonderry,NH,03053,33015,42.863383,-71.379761,,,318,ccd
+330450000236,330450000236,,Lyme Elementary School,elementary,K-8,public,regular,3304500,Lyme School District,35 Union Street,Lyme,NH,03768,33009,43.8103,-72.160209,,,195,ccd
+330456000238,330456000238,,Madison Elementary School,elementary,K-6,public,regular,3304560,Madison School District,2069 Village Rd.,Madison,NH,03849,33003,43.896852,-71.152071,,,114,ccd
+330459000240,330459000240,3300268,Bakersville School,elementary,PK-4,public,regular,3304590,Manchester School District,20 Elm St.,Manchester,NH,03101,33011,42.974112,-71.463639,5,8,344,ccd+soa
+330459000241,330459000241,3300269,Beech Street School,elementary,K-5,public,regular,3304590,Manchester School District,333 Beech St.,Manchester,NH,03103,33011,42.984292,-71.454932,1,4,469,ccd+soa
+330459000244,330459000244,3300270,Manchester Central High School,high,9-12,public,regular,3304590,Manchester School District,535 Beech Street,Manchester,NH,03104,33011,42.992933,-71.454384,3,7,1127,ccd+soa
+330459000246,330459000246,3300271,Gossler Park School,elementary,PK-4,public,regular,3304590,Manchester School District,145 Parkside Ave,Manchester,NH,03102,33011,42.989432,-71.479598,3,1,339,ccd+soa
+330459000248,330459000248,3300272,Green Acres School,elementary,PK-5,public,regular,3304590,Manchester School District,100 Jack Lovering Drive,Manchester,NH,03109,33011,42.965581,-71.418621,5,3,433,ccd+soa
+330459000250,330459000250,3300274,Highland-Goffes Falls School,elementary,PK-4,public,regular,3304590,Manchester School District,2021 Goffs Falls Rd.,Manchester,NH,03103,33011,42.944319,-71.447627,4,8,337,ccd+soa
+330459000251,330459000251,3300275,Hillside Middle School,middle,6-8,public,regular,3304590,Manchester School District,112 Reservoir Ave.,Manchester,NH,03104,33011,42.998254,-71.443077,2,11,772,ccd+soa
+330459000252,330459000252,3300276,Jewett School,elementary,PK-4,public,regular,3304590,Manchester School District,130 S. Jewett St.,Manchester,NH,03103,33011,42.97055,-71.437476,3,5,453,ccd+soa
+330459000253,330459000253,3300277,Manchester Memorial High School,high,9-12,public,regular,3304590,Manchester School District,1 Crusader Way,Manchester,NH,03103,33011,42.967377,-71.434215,2,6,1355,ccd+soa
+330459000254,330459000254,3300278,Parker-Varney School,elementary,PK-4,public,regular,3304590,Manchester School District,223 James Pollack Dr.,Manchester,NH,03102,33011,42.974779,-71.485121,3,5,394,ccd+soa
+330459000255,330459000255,3300279,Middle School At Parkside,middle,5-8,public,regular,3304590,Manchester School District,75 Parkside Ave.,Manchester,NH,03102,33011,42.988251,-71.479805,2,6,801,ccd+soa
+330459000257,330459000257,3300280,Smyth Road School,elementary,PK-5,public,regular,3304590,Manchester School District,245 Bruce Rd.,Manchester,NH,03104,33011,43.005268,-71.444409,5,8,390,ccd+soa
+330459000258,330459000258,3300281,Southside Middle School,middle,5-8,public,regular,3304590,Manchester School District,300 South Jewett St.,Manchester,NH,03103,33011,42.968371,-71.436957,1,12,741,ccd+soa
+330459000260,330459000260,3300282,Webster School,elementary,PK-5,public,regular,3304590,Manchester School District,2519 Elm St.,Manchester,NH,03104,33011,43.017659,-71.466911,4,5,374,ccd+soa
+330459000261,330459000261,3300283,Manchester West High School,high,9-12,public,regular,3304590,Manchester School District,9 Notre Dame Ave.,Manchester,NH,03102,33011,42.986076,-71.47468,1,10,771,ccd+soa
+330459000262,330459000262,3300284,Weston Elementary School,elementary,PK-5,public,regular,3304590,Manchester School District,7 Michigan Avenue,Manchester,NH,03104,33011,42.987757,-71.418599,4,8,507,ccd+soa
+330459000263,330459000263,3300285,Henry Wilson Elementary School,elementary,K-5,public,regular,3304590,Manchester School District,555 Cedar Street,Manchester,NH,03103,33011,42.985325,-71.447926,1,3,388,ccd+soa
+330459000485,330459000485,3300286,McDonough School,elementary,PK-5,public,regular,3304590,Manchester School District,550 Lowell St.,Manchester,NH,03104,33011,42.994151,-71.440169,4,3,457,ccd+soa
+330459000505,330459000505,3300288,Northwest Elementary School,elementary,K-4,public,regular,3304590,Manchester School District,300 Youville St.,Manchester,NH,03102,33011,42.999799,-71.483776,5,7,501,ccd+soa
+330459000576,330459000576,3300290,Henry J. McLaughlin Jr. Middle School,middle,6-8,public,regular,3304590,Manchester School District,201 Jack Lovering Drive,Manchester,NH,03109,33011,42.964577,-71.416646,2,5,679,ccd+soa
+330459000708,330459000708,3302186,Manchester School of Technology (High School),high,9-12,public,regular,3304590,Manchester School District,100 Gerald Connors Circle,Manchester,NH,03103,33011,42.963494,-71.432177,2,2,304,ccd+soa
+330462000264,330462000264,,Marlborough Elementary School,elementary,PK-8,public,regular,3304620,Marlborough School District,41 Fitch Court,Marlborough,NH,03455,33005,42.909826,-72.211215,,,157,ccd
+330465000266,330465000266,,John D. Perkins Academy,elementary,PK-6,public,regular,3304650,Marlow School District,919 NH RTE 10,Marlow,NH,03456,33005,43.131072,-72.199403,,,57,ccd
+330467000270,330467000270,,Mascenic Regional High School,high,9-12,public,regular,3304670,Mascenic Regional School District,175 Turnpike Rd.,New Ipswich,NH,03071,33011,42.744799,-71.817878,,,247,ccd
+330467000515,330467000515,,Boynton Middle School,middle,5-8,public,regular,3304670,Mascenic Regional School District,500 Turnpike Rd.,New Ipswich,NH,03071,33011,42.75667,-71.847481,,,253,ccd
+330467000697,330467000697,,Highbridge Hill Elementary School,elementary,PK-4,public,regular,3304670,Mascenic Regional School District,171 Turnpike Road,New Ipswich,NH,03071,33011,42.749253,-71.82012,,,380,ccd
+330468000273,330468000273,,Canaan Elementary School,elementary,PK-4,public,regular,3304680,Mascoma Valley Regional School District,31 School St.,Canaan,NH,03741,33009,43.647796,-72.013415,,,232,ccd
+330468000274,330468000274,,Enfield Village School,elementary,PK-4,public,regular,3304680,Mascoma Valley Regional School District,271 US Route 4,Enfield,NH,03748,33009,43.643541,-72.146374,,,213,ccd
+330468000275,330468000275,,Mascoma Valley Regional High School,high,9-12,public,regular,3304680,Mascoma Valley Regional School District,27 Royal Rd.,Canaan,NH,03741,33009,43.650306,-72.098834,,,336,ccd
+330468000498,330468000498,,Indian River School,middle,5-8,public,regular,3304680,Mascoma Valley Regional School District,45 Royal Rd.,Canaan,NH,03741,33009,43.651264,-72.099612,,,294,ccd
+330474000276,330474000276,,James Mastricola Elementary School,elementary,PK-4,public,regular,3304740,Merrimack School District,7 School St.,Merrimack,NH,03054,33011,42.865932,-71.498818,,,396,ccd
+330474000277,330474000277,,James Mastricola Upper Elementary School,middle,5-6,public,regular,3304740,Merrimack School District,26 Baboosic Lake Rd.,Merrimack,NH,03054,33011,42.8669,-71.498795,,,509,ccd
+330474000278,330474000278,,Merrimack High School,high,9-12,public,regular,3304740,Merrimack School District,38 McElwain St.,Merrimack,NH,03054,33011,42.86052,-71.498342,,,1095,ccd
+330474000279,330474000279,,Reeds Ferry School,elementary,PK-4,public,regular,3304740,Merrimack School District,15 Lyons Rd.,Merrimack,NH,03054,33011,42.89166,-71.491044,,,490,ccd
+330474000280,330474000280,,Thorntons Ferry School,elementary,PK-4,public,regular,3304740,Merrimack School District,134 Camp Sargent Rd.,Merrimack,NH,03054,33011,42.815534,-71.521563,,,535,ccd
+330474000602,330474000602,,Merrimack Middle School,middle,7-8,public,regular,3304740,Merrimack School District,31 Madeline Bennett Ln.,Merrimack,NH,03054,33011,42.870009,-71.543072,,,511,ccd
+330476000281,330476000281,,Boscawen Elementary School,elementary,PK-5,public,regular,3304760,Merrimack Valley School District,1 BEST Ave.,Boscawen,NH,03303,33013,43.301396,-71.611113,,,236,ccd
+330476000282,330476000282,,Loudon Elementary School,elementary,K-5,public,regular,3304760,Merrimack Valley School District,7039 School St.,Loudon,NH,03307,33013,43.286565,-71.473691,,,274,ccd
+330476000283,330476000283,3300312,Penacook Elementary School,elementary,PK-5,public,regular,3304760,Merrimack Valley School District,60 Village St.,Penacook,NH,03303,33013,43.27136,-71.586702,4,7,315,ccd+soa
+330476000284,330476000284,3300313,Merrimack Valley High School,high,9-12,public,regular,3304760,Merrimack Valley School District,106 Village St.,Penacook,NH,03303,33013,43.274575,-71.591908,4,7,756,ccd+soa
+330476000285,330476000285,,Salisbury Elementary School,elementary,K-5,public,regular,3304760,Merrimack Valley School District,6 Whittemore Rd.,Salisbury,NH,03268,33013,43.382175,-71.720046,,,67,ccd
+330476000287,330476000287,,Webster Elementary School,elementary,K-5,public,regular,3304760,Merrimack Valley School District,936 Battle St.,Webster,NH,03303,33013,43.312959,-71.718998,,,88,ccd
+330476000506,330476000506,3300316,Merrimack Valley Middle School,middle,6-8,public,regular,3304760,Merrimack Valley School District,14 Allen St.,Penacook,NH,03303,33013,43.275725,-71.590215,6,6,479,ccd+soa
+330477000725,330477000725,,Middleton Elementary School,elementary,PK-6,public,regular,3304770,Middleton School District,116 Kings Highway,Middleton,NH,03887,33017,43.476322,-71.065864,,,152,ccd
+330480000289,330480000289,,Milan Village Elementary School,elementary,PK-6,public,regular,3304800,Milan School District,11 Bridge St.,Milan,NH,03588,33007,44.573511,-71.184663,,,116,ccd
+330483000293,330483000293,,Milford Middle School,middle,6-8,public,regular,3304830,Milford School District,33 Osgood Rd.,Milford,NH,03055,33011,42.826742,-71.657663,,,448,ccd
+330483000294,330483000294,,Milford High School,high,9-12,public,regular,3304830,Milford School District,100 West St.,Milford,NH,03055,33011,42.828978,-71.659448,,,685,ccd
+330483000507,330483000507,,Jacques Memorial Elementary School,elementary,K-1,public,regular,3304830,Milford School District,9 Elm St.,Milford,NH,03055,33011,42.836264,-71.652811,,,275,ccd
+330483000595,330483000595,,Heron Pond Elementary School,elementary,2-5,public,regular,3304830,Milford School District,80 Heron Pond Rd.,Milford,NH,03055,33011,42.826326,-71.693825,,,556,ccd
+330483000743,330483000743,,Milford Early Education Experiences,other,PK-PK,public,regular,3304830,Milford School District,80 Heron Pond Road,Milford,NH,03055,33011,42.826326,-71.693825,,,47,ccd
+330489000061,330489000061,,Monadnock Regional Middle School,middle,7-8,public,regular,3304890,Monadnock Regional School District,580 Old Homestead Hwy.,E. Swanzey,NH,03446,33005,42.873916,-72.279112,,,251,ccd
+330489000298,330489000298,,Cutler Elementary School,elementary,3-6,public,regular,3304890,Monadnock Regional School District,31 S. Winchester St.,W. Swanzey,NH,03446,33005,42.870349,-72.330906,,,291,ccd
+330489000299,330489000299,,Dr. George S. Emerson Elementary School,elementary,PK-6,public,regular,3304890,Monadnock Regional School District,27 Rhododendron Rd.,Fitzwilliam,NH,03447,33005,42.772128,-72.153412,,,156,ccd
+330489000300,330489000300,,Gilsum STEAM Academy,elementary,K-6,public,regular,3304890,Monadnock Regional School District,640 Route 10,Gilsum,NH,03448,33005,43.048869,-72.259373,,,57,ccd
+330489000301,330489000301,,Monadnock Regional High School,high,9-12,public,regular,3304890,Monadnock Regional School District,580 Old Homestead Hwy.,E. Swanzey,NH,03446,33005,42.873916,-72.279112,,,445,ccd
+330489000302,330489000302,,Mt. Caesar Elementary School,elementary,PK-2,public,regular,3304890,Monadnock Regional School District,585 Old Homstead Hwy.,E. Swanzey,NH,03446,33005,42.875081,-72.281059,,,262,ccd
+330489000305,330489000305,,Troy Elementary School,elementary,K-6,public,regular,3304890,Monadnock Regional School District,44 School St.,Troy,NH,03465,33005,42.8305,-72.182393,,,121,ccd
+330492000307,330492000307,,Monroe Consolidated School,elementary,PK-8,public,regular,3304920,Monroe School District,77 Woodsville Rd.,Monroe,NH,03771,33009,44.25855,-72.052147,,,88,ccd
+330495000309,330495000309,,Mont Vernon Village School,elementary,K-6,public,regular,3304950,Mont Vernon School District,1 Kittredge Rd,Mont Vernon,NH,03057,33011,42.891123,-71.677952,,,231,ccd
+330496000092,330496000092,,Moultonborough Middle Level,middle,6-8,public,regular,3304960,Moultonborough School District,25 Blake Rd.,Moultonborough,NH,03254,33003,43.750823,-71.396094,,,92,ccd
+330496000147,330496000147,,Moultonborough Central School,elementary,PK-5,public,regular,3304960,Moultonborough School District,916 Whittier Hwy,Moultonboro,NH,03254,33003,43.749511,-71.401296,,,244,ccd
+330496000527,330496000527,,Moultonborough Academy,high,9-12,public,regular,3304960,Moultonborough School District,25 Blake Rd.,Moultonborough,NH,03254,33003,43.750823,-71.396094,,,140,ccd
+330498000310,330498000310,3300336,Amherst Street School,elementary,K-5,public,regular,3304980,Nashua School District,71 Amherst St.,Nashua,NH,03064,33011,42.768983,-71.475503,1,4,286,ccd+soa
+330498000312,330498000312,3300337,Bicentennial Elementary School,elementary,PK-5,public,regular,3304980,Nashua School District,296 E. Dunstable Rd.,Nashua,NH,03062,33011,42.713673,-71.472266,7,6,506,ccd+soa
+330498000313,330498000313,3300338,Birch Hill Elementary School,elementary,K-5,public,regular,3304980,Nashua School District,17 Birch Hill Dr.,Nashua,NH,03063,33011,42.766085,-71.513285,4,8,316,ccd+soa
+330498000314,330498000314,3300339,Broad Street Elementary School,elementary,K-5,public,regular,3304980,Nashua School District,390 Broad St.,Nashua,NH,03063,33011,42.757997,-71.513067,5,12,243,ccd+soa
+330498000315,330498000315,3300340,Charlotte Ave Elementary School,elementary,K-5,public,regular,3304980,Nashua School District,48 Charlotte Ave.,Nashua,NH,03064,33011,42.774397,-71.482669,8,1,375,ccd+soa
+330498000317,330498000317,3300341,Elm Street Middle School,middle,6-8,public,regular,3304980,Nashua School District,117 Elm St.,Nashua,NH,03060,33011,42.75281,-71.464933,4,6,895,ccd+soa
+330498000319,330498000319,3300342,Fairgrounds Middle School,middle,6-8,public,regular,3304980,Nashua School District,27 Cleveland St.,Nashua,NH,03060,33011,42.742804,-71.476128,3,9,546,ccd+soa
+330498000320,330498000320,3300343,Ledge Street School,elementary,K-5,public,regular,3304980,Nashua School District,139 Ledge St.,Nashua,NH,03060,33011,42.755083,-71.483942,3,5,412,ccd+soa
+330498000321,330498000321,3300344,Main Dunstable School,elementary,K-5,public,regular,3304980,Nashua School District,20 Whitford Rd.,Nashua,NH,03062,33011,42.718892,-71.511066,7,13,360,ccd+soa
+330498000322,330498000322,3300345,Mt. Pleasant School,elementary,PK-5,public,regular,3304980,Nashua School District,10 Manchester St.,Nashua,NH,03060,33011,42.768306,-71.468708,3,5,257,ccd+soa
+330498000323,330498000323,3300346,Nashua High School South,high,9-12,public,regular,3304980,Nashua School District,36 Riverside Dr.,Nashua,NH,03062,33011,42.753385,-71.495525,4,9,1635,ccd+soa
+330498000324,330498000324,3300347,New Searles School,elementary,PK-5,public,regular,3304980,Nashua School District,39 Shady Ln.,Nashua,NH,03062,33011,42.724597,-71.481971,7,4,247,ccd+soa
+330498000325,330498000325,3300348,Pennichuck Middle School,middle,6-8,public,regular,3304980,Nashua School District,207 Manchester St.,Nashua,NH,03060,33011,42.785143,-71.478097,4,4,557,ccd+soa
+330498000326,330498000326,3300349,Sunset Heights School,elementary,K-5,public,regular,3304980,Nashua School District,15 Osgood Rd.,Nashua,NH,03060,33011,42.73494,-71.444036,5,5,374,ccd+soa
+330498000486,330498000486,3300350,Dr. Norman W. Crisp School,elementary,K-5,public,regular,3304980,Nashua School District,50 Arlington St.,Nashua,NH,03060,33011,42.756962,-71.44708,1,7,377,ccd+soa
+330498000508,330498000508,3300352,Fairgrounds Elementary School,elementary,K-5,public,regular,3304980,Nashua School District,37 Blanchard St.,Nashua,NH,03060,33011,42.745019,-71.477496,4,2,499,ccd+soa
+330498000598,330498000598,3300726,Nashua High School North,high,9-12,public,regular,3304980,Nashua School District,8 Titan Way,Nashua,NH,03063,33011,42.750588,-71.511773,5,6,1579,ccd+soa
+330498000599,330498000599,3300727,Academy of Learning and Technology,combined,n/a,public,,3304980,Nashua School District,Boys and Girls Club,Nashua,NH,03060,,42.747032,-71.459618,,,,soa
+330498000603,330498000603,3300981,Academy of Learning and Technology (High),combined,n/a,public,,3304980,Nashua School District,Boys and Girls Club,Nashua,NH,03060,,42.747032,-71.459618,,,,soa
+330498000682,330498000682,,Purple Panthers Preschool,other,PK-PK,public,regular,3304980,Nashua School District,36 Riverside Dr.,Nashua,NH,03060,33011,42.753385,-71.495525,,,38,ccd
+330498000714,330498000714,,Nashua Title I Preschool,other,PK-PK,public,regular,3304980,Nashua School District,One Concord St,Nashua,NH,03064,33011,42.765702,-71.466989,,,57,ccd
+330498010030,330498010030,,Franklin Street School,other,PK-PK,public,regular,3304980,Nashua School District,55 Franklin St,Nashua,NH,03064,33011,42.763158,-71.471147,,,213,ccd
+330498010043,330498010043,,Brentwood Academy,high,9-12,public,regular,3304980,Nashua School District,55 Franklin Street,Nashua,NH,03060,33011,42.763158,-71.471147,,,25,ccd
+330501000328,330501000328,,Nelson Elementary School,elementary,K-5,public,regular,3305010,Nelson School District,441 Granite Lake Rd.,Nelson,NH,03457,33005,43.013325,-72.155661,,,63,ccd
+330504000329,330504000329,3300355,New Boston Central School,elementary,PK-6,public,regular,3305040,New Boston School District,15 Central School Rd.,New Boston,NH,03070,33011,42.978452,-71.688209,8,19,478,ccd+soa
+330507000330,330507000330,,Maude H. Trefethen School,elementary,K-6,public,regular,3305070,New Castle School District,142 Cranfield St,New Castle,NH,03854,33015,43.069965,-70.722694,,,26,ccd
+330519000331,330519000331,,Newfields Elementary School,elementary,K-5,public,regular,3305190,Newfields School District,9 Piscassic Rd.,Newfields,NH,03856,33015,43.034803,-70.945015,,,121,ccd
+330522000332,330522000332,,Bristol Elementary School,elementary,K-5,public,regular,3305220,Newfound Area School District,55 School St.,Bristol,NH,03222,33009,43.593045,-71.737643,,,203,ccd
+330522000334,330522000334,,Danbury Elementary School,elementary,K-4,public,regular,3305220,Newfound Area School District,20 Daffodil Ln.,Danbury,NH,03230,33013,43.524587,-71.853093,,,56,ccd
+330522000336,330522000336,,Newfound Regional High School,high,9-13,public,regular,3305220,Newfound Area School District,150 Newfound Rd.,Bristol,NH,03222,33009,43.605794,-71.677887,,,383,ccd
+330522000337,330522000337,,New Hampton Community School,elementary,K-5,public,regular,3305220,Newfound Area School District,191 Main St.,New Hampton,NH,03256,33001,43.603602,-71.642126,,,97,ccd
+330522000517,330522000517,,Newfound Memorial Middle School,middle,6-8,public,regular,3305220,Newfound Area School District,155 N. Main St.,Bristol,NH,03222,33009,43.593335,-71.742178,,,282,ccd
+330522000590,330522000590,,Bridgewater-Hebron Village School,elementary,PK-5,public,regular,3305220,Newfound Area School District,25 School House Rd,Bridgewater,NH,03222,33009,43.645077,-71.73679,,,154,ccd
+330525000339,330525000339,,Newington Public School,elementary,K-6,public,regular,3305250,Newington School District,133 Nimble Hill Rd.,Newington,NH,03801,33015,43.106558,-70.829143,,,48,ccd
+330528000340,330528000340,,Newmarket Elementary School,elementary,PK-5,public,regular,3305280,Newmarket School District,243 S. Main St.,Newmarket,NH,03857,33015,43.072253,-70.951486,,,474,ccd
+330528000518,330528000518,,Newmarket Jr.-Sr. High School,high,9-13,public,regular,3305280,Newmarket School District,213 S. Main St.,Newmarket,NH,03857,33015,43.074674,-70.945148,,,281,ccd
+330528000542,330528000542,,Newmarket Jr.-Sr. High (Elem),middle,6-8,public,regular,3305280,Newmarket School District,213 S. Main St.,Newmarket,NH,03857,33015,43.074674,-70.945148,,,225,ccd
+330531000093,330531000093,,Newport Middle School,middle,6-8,public,regular,3305310,Newport School District,245 N. Main St.,Newport,NH,03773,33019,43.375312,-72.178302,,,149,ccd
+330531000342,330531000342,,Newport Middle High School (High),high,9-13,public,regular,3305310,Newport School District,245 N. Main St.,Newport,NH,03773,33019,43.375312,-72.178302,,,292,ccd
+330531000343,330531000343,,Richards Elementary School,elementary,PK-5,public,regular,3305310,Newport School District,21 School St.,Newport,NH,03773,33019,43.366242,-72.171535,,,307,ccd
+330531010037,330531010037,,Newport SOAR Middle School,middle,5-8,public,regular,3305310,Newport School District,86 N. Main St,Newport,NH,03773,33019,43.367466,-72.176337,,,,ccd
+330531010038,330531010038,,Newport SOAR High School,high,9-12,public,regular,3305310,Newport School District,86 N. Main St,Newport,NH,03773,33019,43.367466,-72.176337,,,1,ccd
+330537000345,330537000345,,North Hampton School,elementary,PK-8,public,regular,3305370,North Hampton School District,201 Atlantic Ave.,North Hampton,NH,03862,33015,42.971078,-70.822945,,,270,ccd
+330540000346,330540000346,,Groveton Elementary School,elementary,K-5,public,regular,3305400,Northumberland School District,36 Church St.,Groveton,NH,03582,33007,44.598026,-71.512205,,,121,ccd
+330540000347,330540000347,,Groveton High School,high,9-12,public,regular,3305400,Northumberland School District,65 State St.,Groveton,NH,03582,33007,44.599701,-71.516504,,,119,ccd
+330540000529,330540000529,,Groveton High School (Middle),middle,6-8,public,regular,3305400,Northumberland School District,65 State St.,Groveton,NH,03582,33007,44.599701,-71.516504,,,66,ccd
+330543000348,330543000348,,Northwood Elementary School,elementary,PK-8,public,regular,3305430,Northwood School District,511 First NH Tpke.,Northwood,NH,03261,33015,43.207921,-71.176897,,,402,ccd
+330546000349,330546000349,,Nottingham Elementary School,elementary,PK-8,public,regular,3305460,Nottingham School District,245 Stage Rd.,Nottingham,NH,03290,33015,43.146494,-71.110809,,,512,ccd
+330552000352,330552000352,,Mast Way School,elementary,K-4,public,regular,3305520,Oyster River Coop School District,23 Mast Rd.,Lee,NH,03861,33017,43.12575,-71.00778,,,331,ccd
+330552000354,330552000354,,Oyster River High School,high,9-13,public,regular,3305520,Oyster River Coop School District,55 Coe Dr.,Durham,NH,03824,33017,43.141369,-70.917181,,,838,ccd
+330552000355,330552000355,,Oyster River Middle School,middle,5-8,public,regular,3305520,Oyster River Coop School District,1 Coe Dr.,Durham,NH,03824,33017,43.138257,-70.923787,,,618,ccd
+330552000520,330552000520,,Moharimet School,elementary,K-4,public,regular,3305520,Oyster River Coop School District,11 Lee Rd.,Madbury,NH,03823,33017,43.165905,-70.942797,,,298,ccd
+330552000735,330552000735,,Oyster River Preschool Education Program,other,PK-PK,public,regular,3305520,Oyster River Coop School District,55 Coe Dr.,Durham,NH,03824,33017,43.141369,-70.917181,,,26,ccd
+330555000357,330555000357,,Pelham Memorial School,middle,6-8,public,regular,3305550,Pelham School District,59 Marsh Rd.,Pelham,NH,03076,33011,42.727506,-71.326842,,,338,ccd
+330555000358,330555000358,,Pelham High School,high,9-12,public,regular,3305550,Pelham School District,85 Marsh Rd.,Pelham,NH,03076,33011,42.722897,-71.331859,,,556,ccd
+330555000600,330555000600,,Pelham Elementary School,elementary,PK-5,public,regular,3305550,Pelham School District,61 Marsh Rd.,Pelham,NH,03076,33011,42.725057,-71.327107,,,752,ccd
+330558000042,330558000042,,Three Rivers School,middle,5-8,public,regular,3305580,Pembroke School District,243 Academy Rd.,Pembroke,NH,03275,33013,43.145724,-71.451119,,,318,ccd
+330558000359,330558000359,,Pembroke Academy,high,9-12,public,regular,3305580,Pembroke School District,209 Academy Rd.,Pembroke,NH,03275,33013,43.146146,-71.455873,,,761,ccd
+330558000361,330558000361,,Pembroke Hill School,elementary,K-4,public,regular,3305580,Pembroke School District,300 Belanger Dr.,Pembroke,NH,03275,33013,43.157814,-71.464217,,,330,ccd
+330567000362,330567000362,,Piermont Village School,elementary,PK-8,public,regular,3305670,Piermont School District,131 Rte. 10,Piermont,NH,03779,33009,43.968316,-72.081897,,,58,ccd
+330570000363,330570000363,,Pittsburg School (Elem),elementary,PK-8,public,regular,3305700,Pittsburg School District,12 School St,Pittsburg,NH,03592,33007,45.052334,-71.390503,,,47,ccd
+330570000528,330570000528,,Pittsburg School (High),high,9-12,public,regular,3305700,Pittsburg School District,12 School St,Pittsburg,NH,03592,33007,45.052334,-71.390503,,,30,ccd
+330573000366,330573000366,,Pittsfield High School,high,9-12,public,regular,3305730,Pittsfield School District,23 Oneida St.,Pittsfield,NH,03263,33013,43.303623,-71.316728,,,160,ccd
+330573000509,330573000509,,Pittsfield Elementary School,elementary,PK-5,public,regular,3305730,Pittsfield School District,34 Bow St.,Pittsfield,NH,03263,33013,43.305204,-71.315457,,,223,ccd
+330573000539,330573000539,,Pittsfield Middle School,middle,6-8,public,regular,3305730,Pittsfield School District,23 Oneida St.,Pittsfield,NH,03263,33013,43.303623,-71.316728,,,112,ccd
+330576000368,330576000368,,Plainfield Elementary School,elementary,K-8,public,regular,3305760,Plainfield School District,92 Bonner Rd.,Meriden,NH,03770,33019,43.542382,-72.267511,,,196,ccd
+330579000370,330579000370,,Plymouth Elementary School,elementary,PK-8,public,regular,3305790,Plymouth School District,43 Old Ward Brg. Rd.,Plymouth,NH,03264,33009,43.76509,-71.702957,,,384,ccd
+330582000373,330582000373,3300405,Mary C. Dondero Elementary School,elementary,K-5,public,regular,3305820,Portsmouth School District,32 Van Buren Ave.,Portsmouth,NH,03801,33015,43.037882,-70.768249,7,12,337,ccd+soa
+330582000376,330582000376,3300406,Little Harbour School,elementary,K-5,public,regular,3305820,Portsmouth School District,50 Clough Dr.,Portsmouth,NH,03801,33015,43.066679,-70.752531,9,4,335,ccd+soa
+330582000377,330582000377,3300407,New Franklin School,elementary,K-5,public,regular,3305820,Portsmouth School District,1 Franklin Dr.,Portsmouth,NH,03801,33015,43.077175,-70.776647,8,4,256,ccd+soa
+330582000378,330582000378,3300408,Portsmouth Middle School,middle,6-8,public,regular,3305820,Portsmouth School District,155 Parrott Ave.,Portsmouth,NH,03801,33015,43.073217,-70.759095,7,6,472,ccd+soa
+330582000379,330582000379,3300409,Portsmouth High School,high,9-13,public,regular,3305820,Portsmouth School District,50 Andrew Jarvis Dr.,Portsmouth,NH,03801,33015,43.059538,-70.765046,8,2,1025,ccd+soa
+330582000547,330582000547,,PEEP School - Pre School Program,other,PK-PK,public,regular,3305820,Portsmouth School District,50 Clough Dr.,Portsmouth,NH,03801,33015,43.066679,-70.752531,,,18,ccd
+330583000097,330583000097,,Profile Junior High School,middle,7-8,public,regular,3305830,Profile School District,691 Profile Rd.,Bethlehem,NH,03574,33009,44.265568,-71.743915,,,73,ccd
+330583000382,330583000382,,Profile Senior High School,high,9-13,public,regular,3305830,Profile School District,691 Profile Rd.,Bethlehem,NH,03574,33009,44.265568,-71.743915,,,143,ccd
+330588000384,330588000384,,Lamprey River Elementary School,elementary,K-3,public,regular,3305880,Raymond School District,33 Old Manchester Rd.,Raymond,NH,03077,33015,43.034238,-71.193152,,,328,ccd
+330588000385,330588000385,,Raymond High School,high,9-12,public,regular,3305880,Raymond School District,45 Harriman Hill Rd.,Raymond,NH,03077,33015,43.048765,-71.17585,,,339,ccd
+330588000521,330588000521,,Iber Holmes Gove Middle School,middle,4-8,public,regular,3305880,Raymond School District,1 Stephen Batchelder Pkwy.,Raymond,NH,03077,33015,43.040285,-71.178539,,,421,ccd
+330588000744,330588000744,,Raymond School District Preschool Program,other,PK-PK,public,regular,3305880,Raymond School District,45 Harriman Hill Rd.,Raymond,NH,03077,33015,43.048765,-71.17585,,,43,ccd
+330594000386,330594000386,3300417,William Allen School,elementary,K-5,public,regular,3305940,Rochester School District,23 Granite St.,Rochester,NH,03867,33017,43.300169,-70.976998,5,5,292,ccd+soa
+330594000388,330594000388,3300418,Chamberlain Street School,elementary,K-5,public,regular,3305940,Rochester School District,65 Chamberlain St.,Rochester,NH,03867,33017,43.305121,-70.95814,2,9,347,ccd+soa
+330594000389,330594000389,3300419,Gonic School,elementary,K-5,public,regular,3305940,Rochester School District,10 Railroad Ave.,Gonic,NH,03839,33017,43.275167,-70.975151,3,4,212,ccd+soa
+330594000391,330594000391,3300421,McClelland School,elementary,K-5,public,regular,3305940,Rochester School District,59 Brock St.,Rochester,NH,03867,33017,43.295079,-70.987572,4,4,303,ccd+soa
+330594000392,330594000392,3300422,East Rochester School,elementary,PK-5,public,regular,3305940,Rochester School District,773 Portland St.,E. Rochester,NH,03868,33017,43.326576,-70.941478,3,6,297,ccd+soa
+330594000393,330594000393,3300423,School Street School,elementary,K-4,public,regular,3305940,Rochester School District,13 School St.,Rochester,NH,03867,33017,43.306504,-70.967982,3,1,55,ccd+soa
+330594000394,330594000394,3300424,Spaulding High School,high,9-12,public,regular,3305940,Rochester School District,130 Wakefield St.,Rochester,NH,03867,33017,43.313012,-70.978409,5,5,1339,ccd+soa
+330594000395,330594000395,3300425,Rochester Middle School,middle,6-8,public,regular,3305940,Rochester School District,47 Brock St.,Rochester,NH,03867,33017,43.293161,-70.989743,2,8,774,ccd+soa
+330594000522,330594000522,3300426,Nancy Loud School,elementary,K-4,public,,3305940,Rochester School District,5 Cocheco Ave.,Rochester,NH,03868,,43.333019,-70.936768,,6,,soa
+330594000694,330594000694,3301683,Bud Carlson Academy,high,9-12,public,regular,3305940,Rochester School District,Rochester School Department 150 Wakefield Street Suite 8,Rochester,NH,03867,33017,43.315894,-70.979927,1,,77,ccd+soa
+330594000709,330594000709,3301756,Maple Street Magnet School,elementary,K-5,public,regular,3305940,Rochester School District,27 Maple Street,Rochester,NH,03867,33017,43.303909,-70.983841,4,,111,ccd+soa
+330597000396,330597000396,,Rollinsford Grade School,elementary,K-6,public,regular,3305970,Rollinsford School District,487 Locust St.,Rollinsford,NH,03869,33017,43.231958,-70.823633,,,146,ccd
+330600000397,330600000397,,Russell Elementary School,elementary,K-8,public,regular,3306000,Rumney School District,195 School St.,Rumney,NH,03266,33009,43.796303,-71.809376,,,86,ccd
+330603000398,330603000398,,Rye Elementary School,elementary,PK-4,public,regular,3306030,Rye School District,461 Sagamore Rd.,Rye,NH,03870,33015,43.028547,-70.755908,,,209,ccd
+330603000399,330603000399,,Rye Junior High School,middle,5-8,public,regular,3306030,Rye School District,501 Washington Rd.,Rye,NH,03870,33015,43.014475,-70.770556,,,191,ccd
+330606000400,330606000400,,William T. Barron Elementary School,elementary,K-5,public,regular,3306060,Salem School District,55 Butler St.,Salem,NH,03079,33015,42.765176,-71.189765,,,373,ccd
+330606000401,330606000401,,Dr. L. F. Soule School,elementary,K-5,public,regular,3306060,Salem School District,173 South Policy St.,Salem,NH,03079,33015,42.762355,-71.22558,,,264,ccd
+330606000403,330606000403,,William E. Lancaster School,elementary,K-5,public,regular,3306060,Salem School District,54 Millville St.,Salem,NH,03079,33015,42.788302,-71.225715,,,298,ccd
+330606000404,330606000404,,Mary A. Fisk Elementary School,elementary,K-5,public,regular,3306060,Salem School District,14 Main St.,Salem,NH,03079,33015,42.78174,-71.237218,,,247,ccd
+330606000406,330606000406,,North Salem Elementary School,elementary,K-5,public,regular,3306060,Salem School District,140 Zion Hill Rd.,Salem,NH,03079,33015,42.823667,-71.227885,,,363,ccd
+330606000407,330606000407,,Salem High School,high,9-12,public,regular,3306060,Salem School District,44 Geremonty Dr.,Salem,NH,03079,33015,42.780438,-71.21159,,,1114,ccd
+330606000409,330606000409,,Woodbury School,middle,6-8,public,regular,3306060,Salem School District,206 Main St.,Salem,NH,03079,33015,42.782923,-71.215496,,,772,ccd
+330606000740,330606000740,,Salem Preschool,other,PK-PK,public,regular,3306060,Salem School District,24 School Street,Salem,NH,03079,33015,42.790831,-71.203505,,,125,ccd
+330608000476,330608000476,,Sanborn Regional Middle School,middle,6-8,public,regular,3306080,Sanborn Regional School District,17 Danville Road,Kingston,NH,03848,33015,42.912642,-71.072481,,,245,ccd
+330608000477,330608000477,,Memorial School,elementary,3-5,public,regular,3306080,Sanborn Regional School District,31 W. Main St.,Newton,NH,03858,33015,42.865299,-71.065978,,,261,ccd
+330608000478,330608000478,,Daniel J. Bakie School,elementary,PK-2,public,regular,3306080,Sanborn Regional School District,179 Main St.,Kingston,NH,03848,33015,42.939128,-71.051352,,,319,ccd
+330608000479,330608000479,,Sanborn Regional High School,high,9-12,public,regular,3306080,Sanborn Regional School District,17 Danville Rd.,Kingston,NH,03848,33015,42.912642,-71.072481,,,521,ccd
+330615000410,330615000410,,Seabrook Elementary School,elementary,PK-4,public,regular,3306150,Seabrook School District,256 Walton Rd.,Seabrook,NH,03874,33015,42.881246,-70.847226,,,344,ccd
+330615000601,330615000601,,Seabrook Middle School,middle,5-8,public,regular,3306150,Seabrook School District,256 Walton Rd.,Seabrook,NH,03874,33015,42.880334,-70.846226,,,301,ccd
+330618000411,330618000411,,Belmont High School,high,9-12,public,regular,3306180,Shaker Regional School District,255 Seavey Rd.,Belmont,NH,03220,33001,43.450967,-71.480146,,,364,ccd
+330618000412,330618000412,,Canterbury Elementary School,elementary,K-5,public,regular,3306180,Shaker Regional School District,15 Baptist Rd.,Canterbury,NH,03224,33013,43.335686,-71.562188,,,106,ccd
+330618000413,330618000413,,Belmont Middle School,middle,5-8,public,regular,3306180,Shaker Regional School District,38 School St.,Belmont,NH,03220,33001,43.439757,-71.480799,,,329,ccd
+330618000490,330618000490,,Belmont Elementary School,elementary,PK-4,public,regular,3306180,Shaker Regional School District,26 Best St.,Belmont,NH,03220,33001,43.442477,-71.470134,,,331,ccd
+330624000418,330624000418,3300453,Somersworth High School,high,9-12,public,regular,3306240,Somersworth School District,11 Memorial Dr.,Somersworth,NH,03878,33017,43.256087,-70.875447,2,9,410,ccd+soa
+330624000419,330624000419,3300454,Hilltop School,elementary,1-4,public,,3306240,Somersworth School District,17 Grand St,Somersworth,NH,03878,,43.262386,-70.867386,,,,soa
+330624000420,330624000420,3300455,Somersworth Middle School,middle,6-8,public,regular,3306240,Somersworth School District,7 Memorial Dr.,Somersworth,NH,03878,33017,43.255282,-70.874446,5,12,309,ccd+soa
+330624000483,330624000483,3300456,Maple Wood Elementary School,elementary,"PK, K-5",public,,3306240,Somersworth School District,184 Maple Street,Somersworth,NH,03878,,43.251884,-70.878983,,6,,soa
+330624000698,330624000698,3301755,Idlehurst Elementary School,elementary,K-5,public,,3306240,Somersworth School District,46 Stackpole Road,Somersworth,NH,03878,,43.24017,-70.87175,,2,,soa
+330624000732,330624000732,3302194,Idlehurst Elementary School,elementary,PK-2,public,regular,3306240,Somersworth School District,46 Stackpole Road,Somersworth,NH,03878,33017,43.240327,-70.875573,,,329,ccd+soa
+330624000733,330624000733,3302191,Maple Wood Elementary School,elementary,3-5,public,regular,3306240,Somersworth School District,184 Maple Street,Somersworth,NH,03878,33017,43.252257,-70.878663,4,,287,ccd+soa
+330626000034,330626000034,,Souhegan Coop High School,high,9-12,public,regular,3306260,Souhegan Cooperative School District,412 Boston Post Rd.,Amherst,NH,03031,33011,42.825652,-71.580164,,,691,ccd
+330627000422,330627000422,,South Hampton Barnard School,elementary,K-8,public,regular,3306270,South Hampton School District,219 Main Ave.,South Hampton,NH,03827,33015,42.882179,-70.964038,,,83,ccd
+330633000423,330633000423,,Stark Village School,elementary,K-6,public,regular,3306330,Stark School District,1192 Stark Hwy.,Stark,NH,03582,33007,44.600347,-71.408398,,,29,ccd
+330636000579,330636000579,,Stewartstown Community School,elementary,PK-8,public,regular,3306360,Stewartstown School District,60 School St.,W. Stewartstown,NH,03597,33007,44.998864,-71.522808,,,53,ccd
+330639000426,330639000426,,James Faulkner Elementary School,elementary,K-5,public,regular,3306390,Stoddard School District,200 School St.,Stoddard,NH,03464,33005,43.080015,-72.123384,,,54,ccd
+330642000427,330642000427,,Strafford School,elementary,PK-8,public,regular,3306420,Strafford School District,22 Roller Coaster Rd. Unit 1,Strafford,NH,03884,33017,43.269674,-71.127825,,,394,ccd
+330645000428,330645000428,,Stratford Public School,elementary,PK-8,public,regular,3306450,Stratford School District,19 School St.,North Stratford,NH,03590,33007,44.749619,-71.62583,,,56,ccd
+330648000429,330648000429,,Stratham Memorial School,elementary,PK-5,public,regular,3306480,Stratham School District,39 Gifford Farm Rd.,Stratham,NH,03885,33015,43.031732,-70.88448,,,520,ccd
+330654000101,330654000101,,Sunapee Middle High School,middle,6-8,public,regular,3306540,Sunapee School District,10 North Rd.,Sunapee,NH,03782,33019,43.387548,-72.09705,,,85,ccd
+330654000430,330654000430,,Sunapee Central School,elementary,K-5,public,regular,3306540,Sunapee School District,22 School St.,Sunapee,NH,03782,33019,43.388533,-72.089403,,,178,ccd
+330654000431,330654000431,,Sunapee Sr. High School,high,9-13,public,regular,3306540,Sunapee School District,10 North Rd.,Sunapee,NH,03782,33019,43.387548,-72.09705,,,133,ccd
+330660000432,330660000432,,Kenneth A. Brett School,elementary,K-8,public,regular,3306600,Tamworth School District,881 Tamworth Rd.,Tamworth,NH,03886,33003,43.83629,-71.264982,,,182,ccd
+330666000433,330666000433,,Thornton Central School,elementary,K-8,public,regular,3306660,Thornton School District,1886 NH Rte. 175,Thornton,NH,03285,33009,43.89585,-71.664027,,,173,ccd
+330672000434,330672000434,,Atkinson Academy,elementary,PK-5,public,regular,3306720,Timberlane Regional School District,17 Academy Ave.,Atkinson,NH,03811,33015,42.840174,-71.146442,,,385,ccd
+330672000435,330672000435,,Danville Elementary School,elementary,PK-5,public,regular,3306720,Timberlane Regional School District,23 School St.,Danville,NH,03819,33015,42.921363,-71.126782,,,275,ccd
+330672000436,330672000436,,Pollard Elementary School,elementary,PK-5,public,regular,3306720,Timberlane Regional School District,120 Main St.,Plaistow,NH,03865,33015,42.835526,-71.096457,,,473,ccd
+330672000438,330672000438,,Sandown Central School,elementary,PK-K,public,regular,3306720,Timberlane Regional School District,295 Main St.,Sandown,NH,03873,33015,42.92435,-71.185394,,,137,ccd
+330672000439,330672000439,,Timberlane Regional High School,high,9-12,public,regular,3306720,Timberlane Regional School District,36 Greenough Rd.,Plaistow,NH,03865,33015,42.843264,-71.11526,,,972,ccd
+330672000440,330672000440,,Timberlane Regional Middle School,middle,6-8,public,regular,3306720,Timberlane Regional School District,44 Greenough Rd.,Plaistow,NH,03865,33015,42.842033,-71.117014,,,731,ccd
+330672000596,330672000596,,Sandown North Elementary School,elementary,1-5,public,regular,3306720,Timberlane Regional School District,23 Stagecoach Rd.,Sandown,NH,03873,33015,42.951312,-71.211732,,,323,ccd
+330675000441,330675000441,,Unity Elementary School,elementary,PK-8,public,regular,3306750,Unity School District,864 2nd NH Tpke.,Newport,NH,03773,33019,43.294907,-72.262557,,,93,ccd
+330678000442,330678000442,,Paul Elementary School,elementary,PK-8,public,regular,3306780,Wakefield School District,60 Taylor Way,Sanbornville,NH,03872,33003,43.553303,-71.03723,,,425,ccd
+330678000443,330678000443,3300481,Union Elementary School,elementary,K,public,,3306780,Wakefield School District,60 Taylor Way,Sanbornville,NH,03872,,43.553101,-71.036499,,1,,soa
+330687000444,330687000444,,Warren Village School,elementary,PK-8,public,regular,3306870,Warren School District,11 School St.,Warren,NH,03279,33009,43.925266,-71.892743,,,71,ccd
+330690000445,330690000445,,Washington Elementary School,elementary,K-5,public,regular,3306900,Washington School District,62 Wolf Way,Washington,NH,03280,33019,43.174737,-72.112749,,,40,ccd
+330691000446,330691000446,,Waterville Valley Elementary School,elementary,K-8,public,regular,3306910,Waterville Valley School District,1 Noon Peak Rd.,Waterville Valley,NH,03215,33009,43.946846,-71.502487,,,43,ccd
+330693000023,330693000023,,Weare Middle School,middle,4-8,public,regular,3306930,Weare School District,16 East Rd.,Weare,NH,03281,33011,43.09332,-71.729271,,,477,ccd
+330693000025,330693000025,,Center Woods School,elementary,PK-3,public,regular,3306930,Weare School District,14 Center Rd.,Weare,NH,03281,33011,43.102654,-71.735105,,,348,ccd
+330699000449,330699000449,,Wentworth Elementary School,elementary,K-8,public,regular,3306990,Wentworth School District,1247 Mt. Moosilauke Hwy.,Wentworth,NH,03282,33009,43.899202,-71.899312,,,74,ccd
+330702000450,330702000450,,Westmoreland School,elementary,K-8,public,regular,3307020,Westmoreland School District,40 Glebe Rd.,Westmoreland,NH,03467,33005,42.960258,-72.440322,,,117,ccd
+330705000004,330705000004,,Whitefield Elementary School,elementary,PK-8,public,regular,3307050,White Mountains Regional School District,34 Twin Mountain Rd.,Whitefield,NH,03598,33007,44.364655,-71.602452,,,278,ccd
+330705000453,330705000453,,Lancaster Elementary School,elementary,PK-8,public,regular,3307050,White Mountains Regional School District,35 Ice Pond Road,Lancaster,NH,03584,33007,44.499632,-71.581198,,,322,ccd
+330705000454,330705000454,,White Mountains Regional High School,high,9-12,public,regular,3307050,White Mountains Regional School District,127 Regional Rd.,Whitefield,NH,03598,33007,44.417206,-71.603023,,,370,ccd
+330711500110,330711500110,,Wilton-Lyndeboro Middle School,middle,6-8,public,regular,3307115,Wilton-Lyndeborough Cooperative School District,57 School Rd.,Wilton,NH,03086,33011,42.847023,-71.746839,,,117,ccd
+330711500237,330711500237,,Lyndeborough Central School,elementary,PK-K,public,regular,3307115,Wilton-Lyndeborough Cooperative School District,192 Forest Rd.,Lyndeborough,NH,03082,33011,42.881697,-71.78573,,,50,ccd
+330711500456,330711500456,,Florence Rideout Elementary School,elementary,1-5,public,regular,3307115,Wilton-Lyndeborough Cooperative School District,18 Tremont St.,Wilton,NH,03086,33011,42.844706,-71.734051,,,243,ccd
+330711500457,330711500457,,Wilton-Lyndeboro Senior High School,high,9-12,public,regular,3307115,Wilton-Lyndeborough Cooperative School District,57 School Rd.,Wilton,NH,03086,33011,42.847023,-71.746839,,,131,ccd
+330714000459,330714000459,,Winchester School,elementary,PK-8,public,regular,3307140,Winchester School District,85 Parker St.,Winchester,NH,03470,33005,42.767617,-72.376447,,,358,ccd
+330717000460,330717000460,,Windham Center School,middle,5-6,public,regular,3307170,Windham School District,2 Lowell Rd.,Windham,NH,03087,33015,42.8,-71.3043,,,433,ccd
+330717000461,330717000461,,Golden Brook Elementary School,elementary,PK-4,public,regular,3307170,Windham School District,112B Lowell Rd.,Windham,NH,03087,33015,42.77637,-71.315845,,,1144,ccd
+330717000495,330717000495,,Windham Middle School,middle,7-8,public,regular,3307170,Windham School District,112A Lowell Rd.,Windham,NH,03087,33015,42.778107,-71.318845,,,425,ccd
+330717000692,330717000692,,Windham High School,high,9-12,public,regular,3307170,Windham School District,64 London Bridge Rd.,Windham,NH,03087,33015,42.795204,-71.322244,,,992,ccd
+330723000463,330723000463,,Winnacunnet High School,high,9-13,public,regular,3307230,Winnacunnet Cooperative School District,1 Alumni Dr.,Hampton,NH,03842,33015,42.931796,-70.831881,,,1055,ccd
+330730000204,330730000204,,Southwick School,elementary,K-4,public,regular,3307300,Winnisquam Regional School District,50 Zion Hill Rd.,Northfield,NH,03276,33013,43.429549,-71.598955,,,253,ccd
+330730000464,330730000464,,Sanbornton Central School,elementary,K-4,public,regular,3307300,Winnisquam Regional School District,16 Hunkins Pond Rd.,Sanbornton,NH,03269,33001,43.495814,-71.582809,,,179,ccd
+330730000465,330730000465,,Winnisquam Regional High School,high,9-13,public,regular,3307300,Winnisquam Regional School District,435 W. Main St.,Tilton,NH,03276,33001,43.443783,-71.603119,,,399,ccd
+330730000466,330730000466,,Winnisquam Regional Middle School,middle,5-8,public,regular,3307300,Winnisquam Regional School District,76 Winter St.,Tilton,NH,03276,33001,43.44511,-71.602473,,,368,ccd
+330730010034,330730010034,,Winnisquam Early Learning Center,other,PK-PK,public,regular,3307300,Winnisquam Regional School District,435 W. Main Street,Tilton,NH,03276,33001,43.443783,-71.603119,,,31,ccd
+330733000519,330733000519,,Coe-Brown Northwood Academy,high,9-12,public,regular,3307330,Coe-Brown Northwood Academy School District,907 First NH Tpke.,Northwood,NH,03261,33015,43.217919,-71.211202,,,666,ccd
+330736000510,330736000510,,Pinkerton Academy,high,9-13,public,regular,3307360,Pinkerton Academy School District,5 Pinkerton St.,Derry,NH,03038,33015,42.895512,-71.316481,,,3057,ccd
+339996500369,339996500369,,Plymouth Regional High School,high,9-13,public,regular,3399965,Pemi-Baker Regional School District,86 Old Ward Brg. Rd.,Plymouth,NH,03264,33009,43.763346,-71.700752,,,642,ccd
+339997010028,339997010028,3302244,Sau #23 French Pond,combined,4-8,public,,,,4 High St.,Woodsville,NH,03785,,44.144711,-72.034744,,,,soa
+339997210031,339997210031,,Heartwood Public Charter School,elementary,K-8,charter,regular,3399972,Heartwood Public Charter School,30 Davenport Rd,Jefferson,NH,03583,33007,44.40033,-71.436228,,,67,ccd
+339997310032,339997310032,,Coastal Waters Chartered Public School (E),elementary,K-8,charter,regular,3399973,Coastal Waters Chartered Public School,2 Holland Way,Exeter,NH,03833,33015,42.979431,-70.918071,,,66,ccd
+339997310035,339997310035,,Coastal Waters Chartered Public School (H),high,9-12,charter,regular,3399973,Coastal Waters Chartered Public School,2 Holland Way,Exeter,NH,03833,33015,42.979431,-70.918071,,,16,ccd
+339997410033,339997410033,,Lionheart Classical Academy Chartered Public School,elementary,K-6,charter,regular,3399974,Lionheart Classical Academy Chartered Public School,10 Sharon Road,Peterborough,NH,03458,33011,42.854143,-71.963153,,,275,ccd
+339997510040,339997510040,,River View Chartered Public School,high,9-12,charter,regular,3399975,River View Chartered Public School,169 Main Street,Claremont,NH,03743,33019,43.376146,-72.346526,,,18,ccd
+339997610041,339997610041,,Benjamin Franklin Academy Chartered Public School (M),middle,6-8,charter,regular,3399976,Benjamin Franklin Academy Chartered Public School,157 Chichester Rd,Loudon,NH,03307,33013,43.270059,-71.448536,,,45,ccd
+339997610042,339997610042,,Benjamin Franklin Academy Chartered Public School (H),high,9-12,charter,regular,3399976,Benjamin Franklin Academy Chartered Public School,157 Chichester Rd,Loudon,NH,03307,33013,43.270059,-71.448536,,,5,ccd
+A0106194,A0106194,3300821,St. Albert's Rectory School,combined,1-8,private,,,,P.O. Box 177,West Stewartstown,NH,03597,,44.994999,-71.531197,,,,soa
+A0106240,A0106240,3300769,2nd Nature Academy,combined,"PK, K-12",private,,,,10 Groton Road,Nashua,NH,03062,,42.702518,-71.517876,,22,,soa
+A0106242,A0106242,3300770,Noah's Ark Child Care Center,elementary,K,private,,,,491 East Industrial Park Drive,Manchester,NH,03109,,42.977848,-71.407768,,11,,soa
+A0106261,A0106261,3300802,Serendipity School,combined,K-7,private,,,,P.O. Box 1027,Concord,NH,03302,,43.207298,-71.536598,,,,soa
+A0106268,A0106268,3300805,Somersworth Christian Education,combined,"PK, K-1, 3, 5-6, 10",private,,,,49 Market St,Somersworth,NH,03878,,43.26424,-70.863998,,1,,soa
+A0502230,A0502230,3301006,Cross Road Kindergarten & School,elementary,"PK, K-2",private,,,,18 French Cross Rd,Dover,NH,03820,,43.20134,-70.939842,,2,,soa
+A0502234,A0502234,3301661,Holy Family Academy,combined,7-12,private,,,,281 Cartier Street,Manchester,NH,03102,,42.991516,-71.476227,,4,,soa
+A0502240,A0502240,3300936,Mount Zion Christian Schools,combined,PK-12,private,,,,132 TITUS AVE,Manchester,NH,03103,,32.232643,-83.464355,,19,,soa
+A0502244,A0502244,3301014,Parker Academy,combined,6-12,private,,,,2 Fisk Rd,Concord,NH,03301,,43.19733,-71.574356,,1,,soa
+A0507893,A0507893,3301012,Creative Years Child Development & Learning Center,elementary,PK-K,private,,,,30 Broad Street,Nashua,NH,03064,,42.769108,-71.485542,,,,soa
+A0701477,A0701477,3301664,Ny Youth Development Center/Sysc,combined,7-12,private,,,,1056 N River Rd,Manchester,NH,03104,,43.020973,-71.469467,,,,soa
+A0701481,A0701481,3301667,Strafford Learning Center - John Powers School,combined,2-8,private,,,,317 MAIN ST,Somersworth,NH,03878,,43.193851,-71.572395,,,,soa
+A0790107,A0790107,3301658,Byrant Academy,middle,6-8,private,,,,169 Main St,Claremont,NH,03743,,43.376141,-72.347061,,,,soa
+A0902107,A0902107,3301704,Capital Christian School,combined,1-7,private,,,,310 Sheep Davis Road,Concord,NH,03301,,43.228802,-71.475037,,,,soa
+A0902108,A0902108,3301705,Community Bible Academy,combined,K-12,private,,,,593 Sullivan Street,Berlin,NH,03570,,44.468113,-71.17144,,3,,soa
+A0971445,A0971445,3301715,Eager Beaver Child Care & Learning Center,elementary,PK-K,private,,,,722 Mast Road,Manchester,NH,03102,,42.991512,-71.502632,,,,soa
+A0971448,A0971448,3301471,The Goddard School - Nashua,elementary,PK-K,private,,,,8 Townsend West,Nashua,NH,03063,,42.787285,-71.518471,,7,,soa
+A0971457,A0971457,3302140,Kiddie Corner Learning Center,elementary,K-4,private,,,,130 Silver Street,Manchester,NH,03103,,42.977615,-71.459663,,,,soa
+A0971460,A0971460,3302206,Kindercare Learning Center,elementary,PK-K,private,,,,3 Holiday Circle,Nashua,NH,03062,,42.733486,-71.475296,,,,soa
+A1101445,A1101445,3302137,Clearway High School,high,9-12,private,,,,40 Arlington Street,Nashua,NH,03060,,42.757069,-71.448441,,,,soa
+A1101447,A1101447,3302138,Enriched Learning Center,combined,4-12,private,,,,PO BOX 487,Berlin,NH,03570,,44.502701,-71.186432,,,,soa
+A1101450,A1101450,3300539,New England Classical Academy,combined,K-12,private,,,,59 Old Church Road,Claremont,NH,03743,,43.378658,-72.370667,,7,,soa
+A1301879,A1301879,3302210,Rochester Learning Academy,high,9-12,private,,,,35E Industrial Way,Rochester,NH,03867,,43.311687,-71.002045,,,,soa
+A1301880,A1301880,3302211,Second Start,high,9-12,private,,,,450 North State Street,Concord,NH,03301,,43.242168,-71.568985,,,,soa
+A1371264,A1371264,3302198,Alpha Bits Learning Center II,elementary,PK-K,private,,,,227 Londonderry Turnpike,Manchester,NH,03104,,43.008984,-71.395515,,,,soa
+A1371277,A1371277,3302217,Colorful Apples Learning Center,elementary,PK-K,private,,,,91 Pennacook Street,Manchester,NH,03104,,43.001614,-71.459656,,,,soa
+A1371286,A1371286,3302201,East Side Learning Center,elementary,PK-K,private,,,,164 East Side Drive,Concord,NH,03301,,43.23177,-71.516983,,,,soa
+A1371319,A1371319,3302220,Manchester Child Development Center,elementary,PK-K,private,,,,2020 Goffs Falls Road,Manchester,NH,03103,,42.943481,-71.446381,,,,soa
+A1502303,A1502303,3302202,Enriched Learning Center,combined,5-11,private,,,,26 Exchange Street,Berlin,NH,03570,,44.468395,-71.185173,,,,soa
+A1502309,A1502309,3302223,Parker Academy,combined,6-12,private,,,,2 Fisk Road,Concord,NH,03301,,43.197407,-71.574074,,,,soa
+A1702371,A1702371,3302209,North End Montessori School  LLC,elementary,PK-3,private,,,,698 Beech Street,Manchester,NH,03104,,42.999004,-71.456696,,,,soa
+A1702372,A1702372,3302213,St Peter's Home,elementary,PK-K,private,,,,300 Kelley Street,Manchester,NH,03102,,42.994053,-71.483391,,,,soa
+A1902743,A1902743,3302225,Unity Christian School,combined,1-10,private,,,,595 Sullivan Street,Berlin,NH,03570,,44.468342,-71.171616,,,,soa
+A9104240,A9104240,3300601,Greater Claremont Christian School,combined,K-12,private,,,,10 Vine Street,Claremont,NH,03743,,43.37746,-72.347519,,,,soa
+A9104249,A9104249,3300608,Lighthouse Christian Academy,combined,4-12,private,,,,17 HEATON ST,Rochester,NH,03867,,34.934101,-89.929993,,,,soa
+A9104253,A9104253,3300610,My School,elementary,PK-2,private,,,,118 Locust Street,Dover,NH,03820,,43.191135,-70.875404,,14,,soa
+A9104264,A9104264,3300648,Tri-City Christian Academy,combined,PK-12,private,,,,150 W HIGH ST,Somersworth,NH,03878,,43.193851,-71.572395,,5,,soa
+A9303537,A9303537,3300618,World Academy,combined,PK-8,private,,,,138 Spit Brook Road,Nashua,NH,03062,,42.709064,-71.463554,,16,,soa
+A9502727,A9502727,3300650,Shaker Road School,combined,K-9,private,,,,131 Shaker Road,Concord,NH,03301,,43.252274,-71.534943,,12,,soa
+A9702213,A9702213,3300628,Nashua Childrens Home,combined,2-8,private,,,,125 Amherst Street,Nashua,NH,03064,,42.771885,-71.4823,,,,soa
+A9707240,A9707240,3300858,Child Guidance Early Learning Center,elementary,PK-K,private,,,,75 Talbot Street,Manchester,NH,03109,,42.979603,-71.425781,,3,,soa
+A9707241,A9707241,3300859,Children In Motion,elementary,PK-K,private,,,,274 County Farm Road,Dover,NH,03820,,43.217556,-70.941475,,,,soa
+A9707323,A9707323,3300863,Apple Blossoms Child Center,elementary,PK-K,private,,,,1 Sundial Avenue,Manchester,NH,03103,,42.972076,-71.470398,,12,,soa
+A9707336,A9707336,3300876,Little Frogs & Polliwogs,elementary,PK-K,private,,,,3011 BROWN AVE,Manchester,NH,03103,,32.232643,-83.464355,,4,,soa
+A9707353,A9707353,3300898,Montessori Discovery School Of The Twin States,elementary,PK-K,private,,,,PO BOX 638,Lebanon,NH,03766,,43.621777,-72.249237,,2,,soa
+A9707392,A9707392,3300745,Rochester Child Care Center,combined,n/a,private,,,,95 Charles St,Rochester,NH,03867,,43.296799,-70.974297,,9,,soa
+A9707429,A9707429,3300886,Wee Play School,elementary,PK-K,private,,,,470 Pine Street,Manchester,NH,03104,,42.994659,-71.4599,,8,,soa
+A9707438,A9707438,3300905,Woodside School,elementary,PK-K,private,,,,114 South Fruit Street,Concord,NH,03301,,43.193619,-71.547798,,2,,soa
+A9707439,A9707439,3300906,Greater Manchester Ymca Child Development Center,elementary,PK-K,private,,,,30 Mechanic Street,Manchester,NH,03101,,42.991917,-71.464149,,4,,soa
+A9902817,A9902817,3300968,Chestnut Christian Preschool & Kindergarten,elementary,PK-K,private,,,,219 Chestnut Hill Road,New Boston,NH,03070,,42.940876,-71.614838,,1,,soa
+A9902899,A9902899,3300828,Nashua Child Learning Center,elementary,PK-K,private,,,,5 Saint Laurent Street,Nashua,NH,03064,,42.77763,-71.488884,,3,,soa
+A9902900,A9902900,3300659,Nashua Christian Academy,combined,K-12,private,,,,8 Franklin Street,Nashua,NH,03064,,42.763855,-71.467171,,12,,soa
+A9902948,A9902948,3300784,The Early Enrichment Center,elementary,PK-K,private,,,,16 Chenell Drive,Concord,NH,03301,,43.210117,-71.497307,,12,,soa
+A9902953,A9902953,3300798,The Lilliputian School,elementary,"PK, K-1",private,,,,58 Oak Street,North Conway,NH,03860,,44.055099,-71.123802,,,,soa
+AA890557,AA890557,3300643,Trinity Christian School,combined,PK-12,private,,,,80 Clinton Street,Concord,NH,03301,,43.190819,-71.55056,,3,,soa
+BB181640,BB181640,3302208,Moundrock Waldolf School,combined,PK-8,private,,,,98 South Lincoln Street,Keene,NH,03431,,42.933643,-72.266403,,,,soa
+K9303618,K9303618,3300816,St Marie Child Care Center,elementary,PK-K,private,,,,133 Wayne Street,Manchester,NH,03102,,42.992085,-71.475899,,6,,soa
+K9303621,K9303621,3300644,Mount Saint Mary Academy,combined,PK-8,private,,,,2291 Elm Street,Manchester,NH,03104,,43.013832,-71.465652,,3,,soa
+K9303622,K9303622,3300974,St Augustin Preschool,elementary,PK-K,private,,,,251 Merrimack Street,Manchester,NH,03103,,42.989159,-71.455772,,2,,soa
+K9303624,K9303624,3300824,Holycross Early Childhood Center,elementary,PK-K,private,,,,420 Island Pond Road,Manchester,NH,03109,,42.971828,-71.415878,,4,,soa
+K9303626,K9303626,3300668,Trinity Christian School,combined,PK-8,private,,,,100 MAPLE AVE,Keene,NH,03431,,43.193851,-71.572395,,,,soa
+K9303628,K9303628,3300645,Portsmouth Christian Academy,combined,PK-12,private,,,,20 Seaborne Drive,Dover,NH,03820,,43.160168,-70.855751,,38,,soa
+K9501415,K9501415,3300811,Monarch School Of New England,combined,1-12,private,,,,105 Eastern Avenue,Rochester,NH,03867,,43.319141,-70.961937,,,,soa
+soa-3301693,,3301693,Liberty Harbor Academy,combined,7-12,private,,,,60 Rogers St,Manchester,NH,03103,,42.979332,-71.44976,,5,,soa
+soa-3301698,,3301698,K12 International Academy,combined,K-12,private,,,,101 Pleasant Street,Concord,NH,03301,,43.197407,-71.542625,,,,soa
+soa-3301699,,3301699,The Keystone School,combined,6-12,private,,,,101 Pleasant Street,Concord,NH,03301,,43.197407,-71.542625,,,,soa
+soa-3302177,,3302177,North End Montessori School,elementary,"PK, K-3",private,,,,698 Beech St.,Manchester,NH,03104,,42.999447,-71.456581,,3,,soa

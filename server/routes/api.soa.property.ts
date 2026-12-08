@@ -1,8 +1,9 @@
 // @ts-nocheck
 import express from 'express';
 import config from '../config.js';
-import { fetchFromSoa } from '../controllers/realestate.js';
+import { fetchFromSoa, logStep } from '../controllers/realestate.js';
 import { getSchoolBaseInfo } from './api.soa.school.js';
+import { boundsAround } from '../../helpers/schoolSearch.js';
 
 const router = express.Router();
 router.use(express.json());
@@ -685,14 +686,54 @@ function getSearchHousePayload(geo, filter = { pageSize: 50, pageIndex: 1 }) {
  *     tags:
  *       - SOA Property
  */
+const SCHOOL_NEARBY_MILES = 5;
+const KM_PER_MILE = 1.609344;
+
 export async function searchHouse(geo, filter = null, query = {}) {
 	if (geo?.type === 'school' && geo.schoolId) {
+		// SOA school ids are numeric; anything else never reaches the upstream.
+		if (!/^\d+$/.test(String(geo.schoolId))) {
+			return { listings: [], totalCount: 0 };
+		}
 		const school = await getSchoolBaseInfo(geo.schoolId);
-		if (!school?.id || !school?.boundaryId) {
+		if (!school?.id) {
 			return { listings: [], totalCount: 0 };
 		}
 		if (!geo.schoolName && school.name) {
 			geo.schoolName = school.name;
+		}
+		// For the page: the point of interest (pin, title) and its boundary key (boundaryId).
+		const poiLat = Number(school.location?.lat);
+		const poiLng = Number(school.location?.lon);
+		if (Number.isFinite(poiLat) && Number.isFinite(poiLng)) {
+			geo.poi = { name: school.name || '', lat: poiLat, lng: poiLng };
+		}
+		geo.poiBoundaryKey = school.boundaryId || null;
+		// No attendance boundary (charter, private): homes within SCHOOL_NEARBY_MILES of the school.
+		// A STATE search with a lat/lng box is a pure box search (verified on nearbysearch/v2).
+		if (!school.boundaryId) {
+			const lat = Number(school.location?.lat);
+			const lng = Number(school.location?.lon);
+			if (!Number.isFinite(lat) || !Number.isFinite(lng) || !school.state) {
+				return { listings: [], totalCount: 0 };
+			}
+			const [minLat, minLng, maxLat, maxLng] = boundsAround(
+				lat,
+				lng,
+				SCHOOL_NEARBY_MILES * KM_PER_MILE,
+			);
+			const body = getSearchHousePayload(geo, filter);
+			Object.assign(body, {
+				input: String(school.state),
+				searchType: 'STATE',
+				minLat,
+				maxLat,
+				minLng,
+				maxLng,
+				fromMapSearch: true,
+			});
+			logStep('school.nearby', { schoolId: school.id, miles: SCHOOL_NEARBY_MILES });
+			return proxyToPropertyPath('POST', '/listings/nearbysearch/v2', { body, query });
 		}
 		const body = getSearchHousePayload(geo, filter);
 		body.input = String(geo.schoolId);

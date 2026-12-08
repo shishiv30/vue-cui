@@ -161,3 +161,46 @@ No new route or Swagger (REQ §4); data reaches the client through the `more` ro
 ## 9. Open questions and risks
 
 - `.env.local` `SCHOOL_API_DOMAIN` still points to production; DS-03 switches to stage.
+
+## Local school data (`data/schools/<st>.csv`)
+
+`npm run sync:schools -- --state TX [--year 2023] [--no-soa] [--concurrency 4]` (no `--state` = all states).
+
+- **Public schools:** NCES CCD directory via the Urban Institute Education Data API (`https://educationdata.urban.org/api/v1/schools/ccd/directory/{year}/?fips={stateFips}`). Public, no key; needs a `User-Agent` header (Cloudflare 403 otherwise). Closed schools are dropped.
+- **Rating, reviews, private schools:** this SOA API, `/cities/{geo_city_id}/schools/sortable` for PUBLIC and PRIVATE, every city of the state with a `geo_city_id` in `data/csv/uscities.csv`. Needs VPN.
+- **Join:** CCD `ncessch` = SOA `ncesId`. CCD wins for name, location, district; SOA adds `rating`, `review_count`, `soa_id`. `--no-soa` keeps ratings from the previous CSV.
+- **Columns:** `id, nces_id, soa_id, name, level (elementary|middle|high|combined|preschool|other), grades, mode (public|charter|magnet|private), type (regular|special|vocational|alternative), district_id, district_name, street, city, state, zip, county_fips, lat, lng, rating (1–10, empty = unrated), review_count, enrollment, source (ccd|soa|ccd+soa)`.
+- Code: `scripts/sync-schools.mjs` (IO), `helpers/schoolSync.ts` (pure mapping and merge).
+
+### Sync API (client local db)
+
+Same flow as the geo cache (`docs/geo-data.md`):
+
+| Method | Path                        | Returns                                                                 |
+| ------ | --------------------------- | ----------------------------------------------------------------------- |
+| GET    | `/api/school/manifest`      | `{ format, states: { TX: "<version>" } }`, `no-cache`                   |
+| GET    | `/api/school/pack/:state`   | `{ format, state, version, rows }`, rows = arrays in `SCHOOL_COLUMNS` order; 404 if not synced |
+
+- Server: versions = md5 of each raw `data/schools/<st>.csv`; a pack is built on its first request and cached (`server/routes/api.ts`). Restart after `sync:schools`. Unknown state → 404.
+- Client: `client/src/utils/schoolCache.ts` → IndexedDB `vue-cui` / `school` (key = state). `syncSchools(['TX'])` downloads only changed states; `searchSchoolsOffline({ level, mode, minRating, bounds }, state)` queries the local copy.
+
+### School search (Geo canvas `/geo`)
+
+- `helpers/schoolSearch.ts` (pure):
+  - `parseSchoolQuery` reads the school wish from plain text: level by name ("middle school"), by a child's age ("kid 6 years old", "son is 9", "kids 8 and 12": <5 preschool, 5-10 elementary, 11-13 middle, 14-18 high) or grade ("6th grade", "kindergarten"); mode (public / charter / private, "catholic", "montessori"); rating ("rated 7+"; "top rated", "good schools", "school is very important" = 8+). No CCD state reports magnet schools, so "magnet" is not a filter.
+  - `searchSchools` recommends: schools within the geo (city or zip: same name/zip or within 5/3 km of the center, since suburbs use the big city's mailing name; county 30 km; neighborhood 3 km), school-id search first, then best rated. No school reaches the wished rating: best there is.
+  - `schoolHref`: a school with an SOA id → `/property/<st>/<city>/<soaId>_school` (home search by school id). No SOA id yet → homes in the school's city.
+- `/geo` reuses the canvas workflow: place chip → geo node → the top 3 schools as link nodes under the place (a click opens the school-id search), plus a "school" result group (top 8). A school name alone searches the states already stored offline.
+- Cases: `test/fixtures/schoolSearchCases.js` (50 regular-user inputs) run by `test/schoolSearch.cases.test.js` against `data/schools` (skipped when not synced).
+- `sync:schools` asks SOA for PUBLIC, CHARTER and PRIVATE (charter ratings arrive with the next sync).
+
+### Home search by school id (`searchHouse`, `server/routes/api.soa.property.ts`)
+
+- School with a `boundaryId` (public): `POST /listings/schools/v2` with `schoolRequest` (homes in the attendance boundary).
+- No `boundaryId` (charter, private): homes within 5 mi of the school's `location` from `/baseInfo`, as a box: `POST /listings/nearbysearch/v2` `{ input: <state>, searchType: 'STATE', minLat, maxLat, minLng, maxLng, fromMapSearch: true, ...filter }`. Verified 2026-12-08: Sacred Heart Catholic School (Austin, id 4807293) → 1949 homes, all inside the box. The box reaches 5 mi to each side (~7 mi at the corners).
+- `GET /listings/nearbysearch/v2` needs `location=lat,lng` **and `size`** (required; without it → 400). It has no radius param.
+
+### School search page (`/property/<st>/<city>/<soaId>_school`)
+
+- Heading (`searchHeading`, `helpers/filter.ts`): `<type | Homes> <for sale | sold | for rent> nearby <school name>`; a geo search: `... in <place>`. One selected property type names it ("Condo for rent in Austin, TX").
+- Map button: `/property/<st>/<city>/<soaId>_school/@lat,lng`. The map shows the listings, the school pin (`data.poi` from `/baseInfo` `location`) and, for a school with one, its boundary: `data.boundaryKey` = `/baseInfo` `boundaryId` (e.g. `school-elsa-england-elementary-school-tx-p-4819534`), a valid key for `/api/geo-boundary/:key` (verified 2026-12-08).

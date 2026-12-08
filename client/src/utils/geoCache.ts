@@ -2,6 +2,8 @@ import localforage from 'localforage';
 import {
 	GEO_PACK_FORMAT,
 	buildGeoIndex,
+	findGeoAnchor,
+	geoParents,
 	searchGeoItems,
 	unpackGeoRows,
 	type GeoIndex,
@@ -22,6 +24,8 @@ const byState = new Map<string, GeoItem[]>();
 const versions = new Map<string, string>();
 let index: GeoIndex = buildGeoIndex([]);
 let loading: Promise<number> | null = null;
+// Geo paths with a detail record, from the manifest.
+let profiles = new Set<string>();
 
 let builtAt = 0;
 let dirty = false;
@@ -60,6 +64,7 @@ export async function syncGeo(onProgress?: (done: number, total: number) => void
 	await loadGeo();
 	const manifest = await fetch('/api/geo/manifest').then((r) => r.json());
 	if (manifest.format !== GEO_PACK_FORMAT) return index.items.length;
+	profiles = new Set(manifest.profiles || []);
 	const latest: Record<string, string> = manifest.states;
 	const removed = [...byState.keys()].filter((state) => !latest[state]);
 	removed.forEach((state) => {
@@ -96,4 +101,24 @@ export function geoCount() {
 
 export function searchGeoOffline(text: string, size = 5) {
 	return searchGeoItems(index, text, size);
+}
+
+/** The best geo match for a text, or null. */
+export function findGeoOffline(text: string) {
+	return findGeoAnchor(index, text);
+}
+
+/** County and state of a geo, nearest first. */
+export function geoParentsOffline(item: GeoItem) {
+	return geoParents(index, item);
+}
+
+/** True when the geo has a detail record (GET /api/geo/profile/<path>). */
+export function hasGeoProfile(path: string) {
+	return profiles.has(path);
+}
+
+/** The current offline index (names, vocabulary) for the query extractor. */
+export function geoIndexOffline() {
+	return index;
 }

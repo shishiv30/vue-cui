@@ -1,0 +1,435 @@
+id,nces_id,soa_id,name,level,grades,mode,type,district_id,district_name,street,city,state,zip,county_fips,lat,lng,rating,review_count,enrollment,source
+01256889,01256889,4400319,St. Elizabeth Ann Seton Academy,combined,"PK, K-8",private,,,,909 Lonsdale Ave,Central Falls,RI,02863,,41.889706,-71.402191,,17,,soa
+01256936,01256936,4400321,Immaculate Conception Catholic Regional School,combined,"PK, K-8",private,,,,235 Garden Hills Drive,Cranston,RI,02920,,41.751831,-71.475723,,4,,soa
+01256947,01256947,4400322,St Mary Elementary School,combined,PK-8,private,,,,85 CHESTER AVE,Cranston,RI,02920,,33.990032,-80.998161,,5,,soa
+01256958,01256958,4400323,St. Matthew School,combined,"PK, K-8",private,,,,1301 Elmwood Ave,Cranston,RI,02910,,41.775562,-71.421829,,1,,soa
+01256969,01256969,4400324,St Paul School,combined,"PK, K-8",private,,,,1789 Broad Street,Cranston,RI,02905,,41.776714,-71.400154,,3,,soa
+01257033,01257033,4400328,Sacred Heart School,combined,K-8,private,,,,56 PURCHASE ST,East Providence,RI,02914,,41.580093,-71.477432,,,,soa
+01257113,01257113,4400331,Bishop Keough Regional High School,high,9-12,private,,,,145 Power Road,Pawtucket,RI,02860,,41.864529,-71.413055,,3,,soa
+01257135,01257135,4400332,St Cecilia School,combined,PK-8,private,,,,755 Central Avenue,Pawtucket,RI,02861,,41.887897,-71.353165,,13,,soa
+01257168,01257168,4400335,St Raphael Academy,high,9-12,private,,,,123 Walcott Street,Pawtucket,RI,02860,,41.87677,-71.37664,,7,,soa
+01257179,01257179,4400336,St Teresa School,combined,PK-8,private,,,,140 WOODHAVEN RD,Pawtucket,RI,02861,,35.735859,-81.218834,,19,,soa
+01257204,01257204,4400337,Woodlawn Catholic Regional,combined,PK-8,private,,,,61 Hope Street,Pawtucket,RI,02860,,41.876575,-71.40197,,4,,soa
+01257237,01257237,4400339,Blessed Sacrament School,combined,PK-8,private,,,,240 Regent Avenue,Providence,RI,02908,,41.829128,-71.443413,,9,,soa
+01257248,01257248,4400432,Holy Ghost School,combined,"PK, K-8",private,,,,35 Swiss St,Providence,RI,02909,,41.823238,-71.433937,,4,,soa
+01257259,01257259,4400340,Holy Name of Jesus School,combined,K-8,private,,,,55 Locust Street,Providence,RI,02906,,41.8409,-71.402603,,,,soa
+01257281,01257281,4400341,La Salle Academy,combined,6-12,private,,,,612 ACADEMY AVE,Providence,RI,02908,,41.580093,-71.477432,,9,,soa
+01257292,01257292,4400342,St. Ann School,combined,"PK, K-8",private,,,,525 Branch Ave,Providence,RI,02904,,41.85165,-71.422508,,1,,soa
+01257317,01257317,4400343,St Augustine School,combined,PK-8,private,,,,635 Mount Pleasant Avenue,Providence,RI,02908,,41.845146,-71.4533,,12,,soa
+01257328,01257328,4400344,St. Bartholomew School,combined,"PK, K-8",private,,,,315 Laurel Hill Avenue,Providence,RI,02909,,41.807701,-71.452797,,1,,soa
+01257383,01257383,4400345,St. Mary Elementary School,combined,K-8,private,,,,30 Barton Street,Providence,RI,02909,,41.817402,-71.436798,,1,,soa
+01257394,01257394,4400346,St Patrick Academy,high,9-12,private,,,,244 Smith Street,Providence,RI,02908,,41.83242,-71.419685,,1,,soa
+01257408,01257408,4400347,St Pius V School,combined,PK-8,private,,,,49 Elmhurst Avenue,Providence,RI,02908,,41.841007,-71.436432,,11,,soa
+01257543,01257543,4400353,Bishop Hendricken High School,combined,8-12,private,,,,2615 Warwick Avenue,Warwick,RI,02889,,41.705673,-71.396286,,27,,soa
+01257565,01257565,4400354,St. Francis of Assisi School,combined,"PK, K-8",private,,,,610 Jefferson Blvd,Warwick,RI,02886,,41.731701,-71.441704,,,,soa
+01257576,01257576,4400355,St Kevin School,combined,PK-7,private,,,,39 Cathedral Road,Warwick,RI,02889,,41.712711,-71.391876,,5,,soa
+01257587,01257587,4400356,St Peter School,combined,PK-8,private,,,,120 Mayfair Road,Warwick,RI,02888,,41.754391,-71.392548,,11,,soa
+01257598,01257598,4400357,St Rose Of Lima School,combined,"PK, K-8",private,,,,200 Brentwood Avenue,Warwick,RI,02886,,41.707668,-71.4319,,8,,soa
+01257678,01257678,4400362,Monsignor Gadoury Primary School,elementary,PK-2,private,,,,1371 PARK AVE,Woonsocket,RI,02895,,41.580093,-71.477432,,2,,soa
+01257689,01257689,4400363,Good Shepherd Catholic School,combined,3-8,private,,,,1210 MENDON RD,Woonsocket,RI,02895,,41.580093,-71.477432,,8,,soa
+01257703,01257703,4400364,Our Lady of Victories School,elementary,K-3,private,,,,148 Spring St,Woonsocket,RI,02895,,42.008366,-71.516739,,,,soa
+01257882,01257882,4400368,St Michaels Country Day School,combined,PK-8,private,,,,180 Rhode Island Avenue,Newport,RI,02840,,41.485611,-71.300415,,20,,soa
+01257893,01257893,4400369,St George's School,high,9-12,private,,,,Po Box 1910,Newport,RI,02840,,41.471199,-71.317116,,,,soa
+01257929,01257929,4400371,Moses Brown School,combined,"PK, K-12",private,,,,250 Lloyd Avenue,Providence,RI,02906,,41.831581,-71.39978,,29,,soa
+01257962,01257962,4400373,Vocational Resources School,high,10-12,private,,,,100 Houghton Street,Providence,RI,02904,,41.857304,-71.436081,,,,soa
+01257984,01257984,4400374,Providence Hebrew Day School,combined,PK-12,private,,,,450 ELMGROVE AVE,Providence,RI,02906,,34.12521,-81.185776,,15,,soa
+01258059,01258059,4400378,Providence Country Day School,combined,6-12,private,,,,660 WATERMAN AVE,East Providence,RI,02914,,41.580093,-71.477432,,24,,soa
+01258081,01258081,4400379,Wheeler School,combined,PK-12,private,,,,216 Hope Street,Providence,RI,02906,,41.829082,-71.398392,,9,,soa
+01258128,01258128,4400381,School One,high,9-12,private,,,,220 UNIVERSITY AVE,Providence,RI,02906,,41.580093,-71.477432,,10,,soa
+01258183,01258183,4400383,Apponaug Christian Academy,combined,3-11,private,,,,75 Prospect Street,Warwick,RI,02886,,41.701332,-71.456245,,,,soa
+01258219,01258219,4400514,The Grace School,combined,K-8,private,,,,1000 Eddy Street,Providence,RI,02905,,41.801311,-71.405411,,,,soa
+01258241,01258241,4400385,Montessori Childrens House,elementary,"PK, K-3",private,,,,518 Lloyd Avenue,Providence,RI,02906,,41.83514,-71.386703,,15,,soa
+01921712,01921712,4400388,Mount St Charles Academy,combined,6-12,private,,,,800 Logee Street,Woonsocket,RI,02895,,41.995136,-71.500496,,14,,soa
+02055411,02055411,4400391,Jewish Community Day School Of Rhode Island,elementary,PK-5,private,,,,85 TAFT AVE,Providence,RI,02906,,34.12521,-81.185776,,26,,soa
+02163052,02163052,4400395,Lincoln School,combined,"PK, K-12",private,,,,301 Butler Ave,Providence,RI,02906,,41.8325,-71.38401,,27,,soa
+440000100380,440000100380,4400020,R.I. School for the Deaf,combined,2-12,public,special,4400001,R.I. Sch for the Deaf,One Corliss Park,Providence,RI,02908,44007,41.85091,-71.427344,,5,76,ccd+soa
+440000300121,440000300121,4400018,Metropolitan Career Tech Ctr,high,9-12,public,vocational,4400003,MET Career and Tech,325 Public Street,Providence,RI,02905,44007,41.806315,-71.412792,5,12,791,ccd+soa
+440000400379,440000400379,,Davies Career-Tech High School,high,9-12,public,vocational,4400004,Davies Career and Tech,50 Jenckes Hill Road,Lincoln,RI,02865,44007,41.903011,-71.456978,,,888,ccd
+440000500271,440000500271,4400548,Urban Collaborative Program,middle,7-8,public,regular,4400005,Urban Collaborative,75 Carpenter Street,Providence,RI,02903,44007,41.821066,-71.421303,,3,132,ccd+soa
+440000600326,440000600326,,The Learning Community,elementary,K-8,charter,regular,4400006,Learning Community,21 Lincoln Avenue,Central Falls,RI,02863,44007,41.892346,-71.387999,,,571,ccd
+440000800297,440000800297,,BEACON Charter School,high,9-12,charter,regular,4400008,Beacon Charter School,320 Main Street,Woonsocket,RI,02895,44007,42.005136,-71.51291,,,199,ccd
+440000800493,440000800493,,Founders Academy,middle,6-8,charter,regular,4400008,Beacon Charter School,1 Social Street,Woonsocket,RI,02895,44007,42.005706,-71.511996,,,159,ccd
+440000900413,440000900413,4400603,Dcyf Alternative Ed. Program,combined,8-12,public,,4400009,Dcyf School District,57 Power Road,Cranston,RI,02920,,41.750595,-71.458969,,,,soa
+440001400472,440001400472,,Segue Inst for Learning,elementary,K-8,charter,regular,4400014,Segue Institute for Learning,325 Cowden Street,Central Falls,RI,02863,44007,41.88822,-71.396671,,,358,ccd
+440001500473,440001500473,,Blackstone Valley Prep,elementary,K-4,charter,regular,4400015,Blackstone Valley Prep  A RI Mayoral Academy,291 Broad Street,Cumberland,RI,02864,44007,41.90605,-71.392301,,,406,ccd
+440001500475,440001500475,,Blackstone Valley Prep Jr High,middle,7-8,charter,regular,4400015,Blackstone Valley Prep  A RI Mayoral Academy,909 Lonsdale,Central Falls,RI,02863,44007,41.889961,-71.401954,,,326,ccd
+440001500480,440001500480,,Blackstone Valley Prep E. 2,elementary,K-4,charter,regular,4400015,Blackstone Valley Prep  A RI Mayoral Academy,52 Broad St.,Cumberland,RI,02864,44007,41.901106,-71.391422,,,414,ccd
+440001500488,440001500488,,Blackstone Valley Prep High,high,9-12,charter,regular,4400015,Blackstone Valley Prep  A RI Mayoral Academy,65 Macondray St.,Cumberland,RI,02864,44007,41.903466,-71.393425,,,410,ccd
+440001500496,440001500496,,Blackstone Valley Prep Element,elementary,K-4,charter,regular,4400015,Blackstone Valley Prep  A RI Mayoral Academy,3357 Mendon Rd.,Cumberland,RI,02864,44007,41.978074,-71.457954,,,269,ccd
+440001500513,440001500513,,Blackstone Valley Prep Upper E,middle,5-6,charter,regular,4400015,Blackstone Valley Prep  A RI Mayoral Academy,3 Fairlawn Way,Lincoln,RI,02865,44007,41.886239,-71.415972,,,391,ccd
+440001700477,440001700477,,The Greene School,high,9-12,charter,regular,4400017,The Greene School,94 John Potter Road,West Greenwich,RI,02817,44003,41.615638,-71.682653,,,198,ccd
+440001800478,440001800478,,Trinity Academy Performing Art,high,7-12,charter,regular,4400018,Trinity Academy for the Performing Arts,275 Westminster Street,Providence,RI,02903,44007,41.822773,-71.414939,,,205,ccd
+440001900479,440001900479,,RINI Middle College,high,9-12,charter,regular,4400019,Rhode Island Nurses Institute Middle College,150 Washington Street,Providence,RI,02903,44007,41.82255,-71.415161,,,428,ccd
+440002100486,440002100486,,Achievement First Providence,elementary,K-4,charter,regular,4400021,Achievement First Rhode Island,370 Hartford Avenue,Providence,RI,02909,44007,41.81742,-71.456241,,,461,ccd
+440002100495,440002100495,,Achievement First Iluminar,elementary,K-4,charter,regular,4400021,Achievement First Rhode Island,85 Garfield Avenue,Cranston,RI,02920,44007,41.800163,-71.443305,,,470,ccd
+440002100515,440002100515,,AF Providence Mayoral Middle,middle,5-8,charter,regular,4400021,Achievement First Rhode Island,370 Hartford Avenue,Providence,RI,02909,44007,41.81742,-71.456241,,,405,ccd
+440002100527,440002100527,,AF Iluminar Mayoral Middle Sch,middle,5-8,charter,regular,4400021,Achievement First Rhode Island,85 Garfield Avenue,Cranston,RI,02920,44007,41.800163,-71.443305,,,401,ccd
+440002100533,440002100533,,Achievement First Promesa,elementary,K-4,charter,regular,4400021,Achievement First Rhode Island,234 Daboll St,Providence,RI,02907,44007,41.803845,-71.428502,,,447,ccd
+440002100538,440002100538,,Achievement First Providence H,other,9-11,charter,regular,4400021,Achievement First Rhode Island,315 Laurel Hill Ave,Providence,RI,02909,44007,41.807637,-71.453138,,,298,ccd
+440002100539,440002100539,,Achievement First Envision Ele,elementary,K-3,charter,regular,4400021,Achievement First Rhode Island,370 Hartford Ave,Providence,RI,02909,44007,41.81742,-71.456241,,,357,ccd
+440002400483,440002400483,,Sheila Skip Nowell,high,9-12,charter,regular,4400024,Sheila Skip Nowell Leadership Academy,150 Washington Street,Providence,RI,02903,44007,41.82255,-71.415161,,,170,ccd
+440002500487,440002500487,,Village Green Virtual,high,9-12,charter,regular,4400025,Village Green Virtual,135 Weybosset Street,Providence,RI,02903,44007,41.82292,-71.411471,,,210,ccd
+440002700489,440002700489,,The Hope Academy,elementary,K-8,charter,regular,4400027,The Hope Academy,1000 Eddy Street,Providence,RI,02905,44007,41.801206,-71.405383,,,318,ccd
+440002800490,440002800490,,SouthSide Elementary Charter,elementary,K-5,charter,regular,4400028,SouthSide Charter School,135 Prairie Ave,Providence,RI,02905,44007,41.81116,-71.416421,,,140,ccd
+440002900494,440002900494,,RISE Prep Mayoral Academy,elementary,K-8,charter,regular,4400029,RISE Prep Mayoral Academy,30 Cumberland Street,Woonsocket,RI,02895,44007,42.00889,-71.50308,,,477,ccd
+440003000001,440003000001,,Barrington High School,high,9-12,public,regular,4400030,Barrington,220 Lincoln Avenue,Barrington,RI,02806,44001,41.747017,-71.320811,,,1101,ccd
+440003000002,440003000002,,Barrington Middle School,middle,6-8,public,regular,4400030,Barrington,261 Middle Highway,Barrington,RI,02806,44001,41.744419,-71.332921,,,762,ccd
+440003000003,440003000003,,Hampden Meadows School,elementary,4-5,public,regular,4400030,Barrington,297 New Meadow Road,Barrington,RI,02806,44001,41.753891,-71.302506,,,446,ccd
+440003000004,440003000004,,Nayatt School,elementary,K-3,public,regular,4400030,Barrington,400 Nayatt Road,Barrington,RI,02806,44001,41.729577,-71.306138,,,357,ccd
+440003000005,440003000005,,Sowams Elementary School,elementary,K-3,public,regular,4400030,Barrington,364 Sowams Road,Barrington,RI,02806,44001,41.757102,-71.294328,,,261,ccd
+440003000006,440003000006,,Primrose Hill School,elementary,PK-3,public,regular,4400030,Barrington,60 Middle Highway,Barrington,RI,02806,44001,41.753972,-71.329766,,,361,ccd
+440003100521,440003100521,,Highlander Secondary Charter S,high,7-12,charter,regular,4400031,Highlander,360 Market Street,Warren,RI,02885,44001,41.746329,-71.275077,,,335,ccd
+440003100524,440003100524,,Highlander Elementary Charter,elementary,PK-6,charter,regular,4400031,Highlander,42 Lexington Avenue,Providence,RI,02907,44007,41.799543,-71.417336,,,271,ccd
+440003200520,440003200520,,Paul Cuffee Lower School,elementary,K-5,charter,regular,4400032,Paul Cuffee Charter Sch,459 Promenade Street,Providence,RI,02908,44007,41.829346,-71.427507,,,357,ccd
+440003200525,440003200525,,Paul Cuffee Middle School,middle,6-8,charter,regular,4400032,Paul Cuffee Charter Sch,30 Barton Street,Providence,RI,02909,44007,41.817306,-71.436818,,,187,ccd
+440003200526,440003200526,,Paul Cuffee Upper School,high,9-12,charter,regular,4400032,Paul Cuffee Charter Sch,544 Elmwood Avenue,Providence,RI,02907,44007,41.797718,-71.425572,,,272,ccd
+440003300225,440003300225,,Kingston Hill Academy,elementary,K-5,charter,regular,4400033,Kingston Hill Academy,850 Stony Fort Road,Saunderstown,RI,02874,44009,41.499095,-71.511232,,,260,ccd
+440003400226,440003400226,,International Charter School,elementary,K-5,charter,regular,4400034,International Charter,334 Pleasant Street,Pawtucket,RI,02860,44007,41.868997,-71.384952,,,382,ccd
+440003500245,440003500245,,The Compass School,elementary,K-8,charter,regular,4400035,The Compass School,537 Old North Road,Kingston,RI,02881,44009,41.494249,-71.516384,,,216,ccd
+440003600246,440003600246,,Blackstone Academy Charter,high,9-12,charter,regular,4400036,Blackstone Academy,334 Pleasant Street,Pawtucket,RI,02860,44007,41.868997,-71.384952,,,345,ccd
+440003700519,440003700519,,Charette Charter School,high,9-12,charter,regular,4400037,Charette Charter,335 Westminster St.,Providence,RI,02903,44007,41.821906,-71.414465,,,171,ccd
+440003800540,440003800540,,Nuestro Mundo Public Charter S,elementary,K-8,charter,regular,4400038,Nuestro Mundo Public Charter,17-21 Gordon Avenue,Providence,RI,02905,44007,41.804523,-71.416409,,,249,ccd
+440003900541,440003900541,,Providence Preparatory Charter,middle,5-8,charter,regular,4400039,Providence Preparatory Charter,155 Harrison Street,Providence,RI,02907,44007,41.812272,-71.428545,,,225,ccd
+440006500009,440006500009,,Mt. Hope High School,high,9-12,public,regular,4400065,Bristol Warren,199 Chestnut Street,Bristol,RI,02809,44001,41.687712,-71.269308,,,837,ccd
+440006500012,440006500012,,Guiteras School,elementary,K-5,public,regular,4400065,Bristol Warren,35 Washington Street,Bristol,RI,02809,44001,41.677407,-71.276937,,,214,ccd
+440006500016,440006500016,,Rockwell School,elementary,K-5,public,regular,4400065,Bristol Warren,1225 Hope Street,Bristol,RI,02809,44001,41.698508,-71.280377,,,260,ccd
+440006500278,440006500278,,Hugh Cole School,elementary,PK-5,public,regular,4400065,Bristol Warren,50 Asylum Road,Warren,RI,02885,44001,41.724437,-71.254071,,,504,ccd
+440006500282,440006500282,,Kickemuit Middle School,middle,6-8,public,regular,4400065,Bristol Warren,525 Child Street,Warren,RI,02885,44001,41.729142,-71.259365,,,649,ccd
+440006500468,440006500468,,Colt Andrews School,elementary,K-5,public,regular,4400065,Bristol Warren,570-574 Hope Street,Bristol,RI,02809,44001,41.671763,-71.276419,,,266,ccd
+440009000018,440009000018,,Austin T. Levy School,elementary,PK-1,public,regular,4400090,Burrillville,135 Harrisville Main Street,Harrisville,RI,02830,44007,41.965556,-71.678179,,,310,ccd
+440009000019,440009000019,,Burrillville High School,high,9-12,public,regular,4400090,Burrillville,425 East Avenue,Harrisville,RI,02830,44007,41.968197,-71.662387,,,650,ccd
+440009000022,440009000022,,William Callahan School,elementary,2-5,public,regular,4400090,Burrillville,75 Callahan School Street,Harrisville,RI,02830,44007,41.969033,-71.683301,,,315,ccd
+440009000057,440009000057,,Steere Farm Elementary School,elementary,2-5,public,regular,4400090,Burrillville,915 Steere Farm Road,Pascoag,RI,02859,44007,41.938604,-71.674872,,,272,ccd
+440009000383,440009000383,,Burrillville Middle School,middle,6-8,public,regular,4400090,Burrillville,2220 Broncos Highway,Harrisville,RI,02830,44007,41.981659,-71.622293,,,464,ccd
+440012000023,440012000023,4400026,Alan Shawn Feinstein School,elementary,1-5,public,,4400120,Central Falls School District,405 Brd St,Central Falls,RI,02863,,41.890656,-71.392281,,1,,soa
+440012000024,440012000024,4400027,Calcutt Middle School,middle,6-8,public,regular,4400120,Central Falls,112 Washington Street,Central Falls,RI,02863,44007,41.889876,-71.391954,4,2,469,ccd+soa
+440012000025,440012000025,,G. Harold Hunt School,other,PK-PK,public,regular,4400120,Central Falls,12 Kendall Street,Central Falls,RI,02863,44007,41.885243,-71.398432,,,169,ccd
+440012000026,440012000026,4400029,Central Falls Sr High,high,9-12,public,regular,4400120,Central Falls,24 Summer Street,Central Falls,RI,02863,44007,41.886629,-71.391186,2,2,805,ccd+soa
+440012000027,440012000027,4400030,Ella Risk School,elementary,K-5,public,regular,4400120,Central Falls,949 Dexter Street,Central Falls,RI,02863,44007,41.8898,-71.399228,2,3,386,ccd+soa
+440012000385,440012000385,4400033,Veterans Memorial Elementary,elementary,K-5,public,regular,4400120,Central Falls,150 Fuller Avenue,Central Falls,RI,02863,44007,41.88873,-71.396,4,,377,ccd+soa
+440012000482,440012000482,4401076,Margaret I. Robertson School,elementary,"PK, K",public,,4400120,Central Falls School District,135 Hunt Street,Central Falls,RI,02863,,41.896725,-71.389313,,,,soa
+440012000529,440012000529,4401140,Raices Dual Language Academy,elementary,PK-5,public,regular,4400120,Central Falls,135 Hunt street,Central Falls,RI,02863,44007,41.896848,-71.389278,4,,225,ccd+soa
+440012000542,440012000542,4401151,Raices Upper Dual Language Acd,middle,6-8,public,regular,4400120,Central Falls,112 Washington Street,Central falls,RI,02863,44007,41.889876,-71.391954,,,61,ccd+soa
+440015000029,440015000029,,Chariho High School,high,9-12,public,regular,4400150,Chariho,453 Switch Road,Wood River Junction,RI,02894,44009,41.450085,-71.69645,,,1012,ccd
+440015000030,440015000030,,Charlestown Elementary School,elementary,K-4,public,regular,4400150,Chariho,363 Carolina Back Road,Charlestown,RI,02813,44009,41.449787,-71.65539,,,250,ccd
+440015000122,440015000122,4400036,Ashaway Elementary School,elementary,K-4,public,regular,4400150,Chariho,12A Hillside Avenue,Ashaway,RI,02804,44009,41.420569,-71.791192,9,,195,ccd+soa
+440015000251,440015000251,,Richmond Elementary School,elementary,K-4,public,regular,4400150,Chariho,190 Kingstown Road,Wyoming,RI,02898,44009,41.500759,-71.661828,,,373,ccd
+440015000286,440015000286,,Chariho Alternative Learning A,combined,2-12,public,alternative,4400150,Chariho,455C Switch Road,Wood River Junction,RI,02894,44009,41.450116,-71.69765,,,72,ccd
+440015000349,440015000349,,Hope Valley Elementary School,elementary,PK-4,public,regular,4400150,Chariho,15 Thelma Drive,Hope Valley,RI,02832,44009,41.510711,-71.713603,,,280,ccd
+440015000386,440015000386,,Chariho Regional Middle School,middle,5-8,public,regular,4400150,Chariho,455B Switch Road,Wood River Junction,RI,02894,44009,41.448607,-71.698147,,,811,ccd
+440015000457,440015000457,,Chariho Career and Tech Center,high,9-12,public,vocational,4400150,Chariho,459 Switch Road,Wood River Junction,RI,02894,44009,41.448312,-71.695882,,,,ccd
+440021000031,440021000031,,Blackrock School,elementary,K-5,public,regular,4400210,Coventry,12 LaCasa Drive,Coventry,RI,02816,44003,41.71308,-71.551872,,,296,ccd
+440021000032,440021000032,,Coventry High School,high,9-12,public,regular,4400210,Coventry,40 Reservoir Road,Coventry,RI,02816,44003,41.684879,-71.591138,,,1233,ccd
+440021000034,440021000034,,Washington Oak School,elementary,PK-5,public,regular,4400210,Coventry,801 Read School House Road,Coventry,RI,02816,44003,41.721316,-71.606578,,,621,ccd
+440021000035,440021000035,,Hopkins Hill School,elementary,K-5,public,regular,4400210,Coventry,95 Johnson Boulevard,Coventry,RI,02816,44003,41.673506,-71.560172,,,315,ccd
+440021000041,440021000041,,Western Coventry School,elementary,K-5,public,regular,4400210,Coventry,4588 Flat River Road,Coventry,RI,02816,44003,41.695934,-71.689278,,,313,ccd
+440021000355,440021000355,,The Regional Career and Tech,high,9-12,public,vocational,4400210,Coventry,40 Reservoir Road,Coventry,RI,02816,44003,41.684879,-71.591138,,,,ccd
+440021000365,440021000365,,Tiogue School,elementary,K-5,public,regular,4400210,Coventry,170 East Shore Drive,Coventry,RI,02816,44003,41.677148,-71.543225,,,326,ccd
+440021000465,440021000465,,Alan Shawn Feinstein MS of Cov,middle,6-8,public,regular,4400210,Coventry,15 Foster Drive,Coventry,RI,02816,44003,41.696637,-71.561237,,,974,ccd
+440024000042,440024000042,4400049,Arlington School,elementary,PK-5,public,regular,4400240,Cranston,155 Princess Avenue,Cranston,RI,02920,44007,41.79426,-71.455005,4,2,219,ccd+soa
+440024000043,440024000043,4400050,Chester W. Barrows School,elementary,1-5,public,,4400240,Cranston School District,9 Beachmont Avenue,Cranston,RI,02905,,41.773254,-71.407166,,4,,soa
+440024000044,440024000044,4400051,Cranston High School East,high,9-12,public,regular,4400240,Cranston,899 Park Avenue,Cranston,RI,02910,44007,41.780367,-71.437812,3,7,1513,ccd+soa
+440024000045,440024000045,4400052,Cranston High School West,high,9-12,public,regular,4400240,Cranston,80 Metropolitan Avenue,Cranston,RI,02920,44007,41.771918,-71.476059,8,10,1698,ccd+soa
+440024000046,440024000046,4400053,Daniel D. Waterman School,elementary,K-5,public,,4400240,Cranston School District,722 Pontiac Avenue,Cranston,RI,02910,,41.766415,-71.440025,,7,,soa
+440024000047,440024000047,4400054,Eden Park School,elementary,K-5,public,regular,4400240,Cranston,180 Oakland Avenue,Cranston,RI,02910,44007,41.772399,-71.445857,5,5,244,ccd+soa
+440024000048,440024000048,4400055,Edgewood Highland,elementary,PK-5,public,regular,4400240,Cranston,160 Pawtuxet Avenue,Cranston,RI,02905,44007,41.78131,-71.396623,4,14,285,ccd+soa
+440024000049,440024000049,4400056,Edward S. Rhodes School,elementary,K-5,public,regular,4400240,Cranston,160 Shaw Avenue,Cranston,RI,02905,44007,41.774849,-71.396384,4,9,303,ccd+soa
+440024000050,440024000050,4400057,Garden City School,elementary,K-5,public,regular,4400240,Cranston,70 Plantation Drive,Cranston,RI,02920,44007,41.761859,-71.451621,7,3,510,ccd+soa
+440024000051,440024000051,4400058,Gladstone Street School,elementary,K-5,public,regular,4400240,Cranston,50 Gladstone Street,Cranston,RI,02920,44007,41.798408,-71.450343,3,6,399,ccd+soa
+440024000052,440024000052,4400059,Glen Hills School,elementary,PK-5,public,regular,4400240,Cranston,50 Glen Hills Drive,Cranston,RI,02920,44007,41.756472,-71.46776,4,2,284,ccd+soa
+440024000053,440024000053,4400060,Hugh B. Bain Middle School,middle,6-8,public,regular,4400240,Cranston,135 Gansett Avenue,Cranston,RI,02910,44007,41.786231,-71.452286,3,7,536,ccd+soa
+440024000059,440024000059,4400063,Oak Lawn School,elementary,K-5,public,regular,4400240,Cranston,36 Stoneham Street,Cranston,RI,02920,44007,41.746638,-71.482771,4,2,252,ccd+soa
+440024000060,440024000060,4400064,Park View Middle School,middle,6-8,public,regular,4400240,Cranston,25 Park View Boulevard,Cranston,RI,02910,44007,41.772608,-71.416216,6,7,693,ccd+soa
+440024000063,440024000063,4400065,Stadium School,elementary,K-5,public,regular,4400240,Cranston,100 Crescent Avenue,Cranston,RI,02910,44007,41.788941,-71.447325,5,4,241,ccd+soa
+440024000064,440024000064,4400066,Stone Hill School,elementary,K-5,public,regular,4400240,Cranston,21 Village Avenue,Cranston,RI,02920,44007,41.787225,-71.484148,6,10,234,ccd+soa
+440024000067,440024000067,4400067,Western Hills Middle School,middle,6-8,public,regular,4400240,Cranston,400 Phenix Avenue,Cranston,RI,02920,44007,41.775176,-71.47714,6,6,700,ccd+soa
+440024000068,440024000068,4400068,W. R. Dutemple School,elementary,K-5,public,regular,4400240,Cranston,32 Garden Street,Cranston,RI,02910,44007,41.780915,-71.430684,4,10,276,ccd+soa
+440024000069,440024000069,4400069,Woodridge School,elementary,K-5,public,regular,4400240,Cranston,401 Budlong Road,Cranston,RI,02920,44007,41.772312,-71.458847,7,3,257,ccd+soa
+440024000229,440024000229,,Apprenticeship Exploration Sch,high,9-12,charter,regular,4400240,Cranston,4 Sharpe Drive,Cranston,RI,02920,44007,41.739369,-71.461082,,,180,ccd
+440024000277,440024000277,4400553,Orchard Farms El. School,elementary,PK-5,public,regular,4400240,Cranston,1555 Scituate Avenue,Cranston,RI,02921,44007,41.776368,-71.530183,6,7,465,ccd+soa
+440024000351,440024000351,4400070,George J. Peters School,elementary,K-5,public,regular,4400240,Cranston,15 Mayberry Street,Cranston,RI,02920,44007,41.782978,-71.470744,2,14,260,ccd+soa
+440024000458,440024000458,4400446,Cranston Career & Tech Center,high,12-12,public,vocational,4400240,Cranston,100 Metropolitan Avenue,Cranston,RI,02920,44007,41.77184,-71.474896,,,,ccd+soa
+440024000504,440024000504,4401089,Hope Highlands Middle School,middle,6-8,public,regular,4400240,Cranston,300 Hope Road,Cranston,RI,02921,44007,41.753181,-71.508067,7,,345,ccd+soa
+440024000509,440024000509,,Cranston Early Learning Center,other,PK-PK,public,alternative,4400240,Cranston,45 Sprague Avenue,Cranston,RI,02910,44007,41.786111,-71.43736,,,48,ccd
+440027000039,440027000039,,B.F. Norton Elementary School,elementary,K-5,public,regular,4400270,Cumberland,364 Broad Street,Cumberland,RI,02864,44007,41.908788,-71.394475,,,372,ccd
+440027000070,440027000070,,Ashton School,elementary,K-5,public,regular,4400270,Cumberland,2602 Mendon Road (Transitional Building),Cumberland,RI,02864,44007,41.965475,-71.446635,,,327,ccd
+440027000075,440027000075,,Community School,elementary,K-5,public,regular,4400270,Cumberland,15 Arnold Mills Road,Cumberland,RI,02864,44007,41.976725,-71.39865,,,672,ccd
+440027000076,440027000076,,Cumberland High School,high,9-12,public,regular,4400270,Cumberland,2600 Mendon Road,Cumberland,RI,02864,44007,41.964986,-71.447817,,,1418,ccd
+440027000077,440027000077,,John J. McLaughlin Cumberland,elementary,K-5,public,regular,4400270,Cumberland,205 Manville Hill Road,Cumberland,RI,02864,44007,41.975373,-71.459417,,,431,ccd
+440027000078,440027000078,,Joseph L. McCourt MS,middle,6-8,public,regular,4400270,Cumberland,45 Highland Avenue,Cumberland,RI,02864,44007,41.918366,-71.392787,,,461,ccd
+440027000081,440027000081,,Garvin Memorial,elementary,K-5,public,regular,4400270,Cumberland,1364 Diamond Hill Road,Cumberland,RI,02864,44007,41.92863,-71.401281,,,399,ccd
+440027000082,440027000082,,North Cumberland Middle,middle,6-8,public,regular,4400270,Cumberland,400 Nate Whipple Highway,Cumberland,RI,02864,44007,41.982281,-71.425548,,,631,ccd
+440027000188,440027000188,,Cumberland Preschool Center,other,PK-PK,public,regular,4400270,Cumberland,130 Scott Road,Cumberland,RI,02864,44007,41.94747,-71.427881,,,118,ccd
+440030000086,440030000086,,East Greenwich High,high,9-12,public,regular,4400300,East Greenwich,300 Avenger Drive,East Greenwich,RI,02818,44003,41.638887,-71.483626,,,742,ccd
+440030000087,440030000087,,Archie R. Cole MS,middle,6-8,public,regular,4400300,East Greenwich,100 Cedar Avenue,East Greenwich,RI,02818,44003,41.651605,-71.462707,,,612,ccd
+440030000088,440030000088,,Frenchtown School,elementary,K-2,public,regular,4400300,East Greenwich,1100 Frenchtown Road,East Greenwich,RI,02818,44003,41.62522,-71.50504,,,288,ccd
+440030000089,440030000089,,James H. Eldredge School,elementary,3-5,public,regular,4400300,East Greenwich,101 First Avenue,East Greenwich,RI,02818,44003,41.657433,-71.456144,,,279,ccd
+440030000090,440030000090,,Meadowbrook Farms School,elementary,PK-2,public,regular,4400300,East Greenwich,2 Chestnut Drive,East Greenwich,RI,02818,44003,41.636245,-71.481379,,,307,ccd
+440030000377,440030000377,,George Hanaford School,elementary,3-5,public,regular,4400300,East Greenwich,200 Middle Road,East Greenwich,RI,02818,44003,41.650232,-71.46883,,,276,ccd
+440033000091,440033000091,4400086,Agnes B. Hennessey School,elementary,K-5,public,regular,4400330,East Providence,75 Fort Street,East Providence,RI,02914,44007,41.812453,-71.382422,5,5,255,ccd+soa
+440033000092,440033000092,,Waddington School,elementary,K-5,public,regular,4400330,East Providence,101 Legion Way,Riverside,RI,02915,44007,41.764337,-71.342065,,,540,ccd
+440033000097,440033000097,4400090,East Providence High,high,9-12,public,regular,4400330,East Providence,2000 Pawtucket Avenue,East Providence,RI,02914,44007,41.81923,-71.353211,4,8,1697,ccd+soa
+440033000099,440033000099,4400092,Kent Heights School,elementary,K-5,public,regular,4400330,East Providence,2680 Pawtucket Avenue,East Providence,RI,02914,44007,41.80159,-71.361773,4,4,243,ccd+soa
+440033000103,440033000103,4400094,Orlo Avenue School,elementary,K-5,public,regular,4400330,East Providence,25 Orlo Avenue,East Providence,RI,02914,44007,41.825095,-71.364411,6,8,234,ccd+soa
+440033000105,440033000105,,Riverside Middle School,middle,6-8,public,regular,4400330,East Providence,179 Forbes Street,Riverside,RI,02915,44007,41.777001,-71.349879,,,548,ccd
+440033000106,440033000106,4400097,Silver Spring School,elementary,K-5,public,regular,4400330,East Providence,120 Silver Spring Avenue,East Providence,RI,02914,44007,41.797963,-71.369332,5,2,235,ccd+soa
+440033000109,440033000109,4400098,Emma G. Whiteknact School,elementary,K-5,public,regular,4400330,East Providence,261 Grosvenor Avenue,East Providence,RI,02914,44007,41.815868,-71.364839,6,10,227,ccd+soa
+440033000348,440033000348,4400099,Edward Martin Middle,middle,6-8,public,regular,4400330,East Providence,111 Brown Street,East Providence,RI,02914,44007,41.807066,-71.365756,4,7,604,ccd+soa
+440033000389,440033000389,,Myron J. Francis Elementary,elementary,K-5,public,regular,4400330,East Providence,64 Bourne Avenue,Rumford,RI,02916,44007,41.841722,-71.360764,,,394,ccd
+440033000459,440033000459,4400447,East Providence Career Tech,high,9-12,public,vocational,4400330,East Providence,2000 Pawtucket Avenue,East Providence,RI,02914,44007,41.81923,-71.353211,,,,ccd+soa
+440033000532,440033000532,,James R. D. Oldham School,other,PK-PK,public,regular,4400330,East Providence,60 Bart Drive,Riverside,RI,02915,44007,41.773085,-71.343923,,,215,ccd
+440036000038,440036000038,,Wawaloam School,elementary,K-1,public,regular,4400360,Exeter-West Greenwich,100 Victory Highway,Exeter,RI,02822,44009,41.584927,-71.618105,,,203,ccd
+440036000111,440036000111,,Metcalf School,elementary,2-6,public,regular,4400360,Exeter-West Greenwich,30 Nooseneck Hill Road,Exeter,RI,02822,44009,41.599801,-71.643075,,,559,ccd
+440036000112,440036000112,,Mildred E. Lineham School,other,PK-PK,public,regular,4400360,Exeter-West Greenwich,859 Nooseneck Hill Road,West Greenwich,RI,02817,44003,41.612695,-71.637673,,,78,ccd
+440036000390,440036000390,,Exeter-West Greenwich Reg. Jr.,middle,7-8,public,regular,4400360,Exeter-West Greenwich,930 Nooseneck Hill Road,West Greenwich,RI,02817,44003,41.607586,-71.638398,,,257,ccd
+440036000391,440036000391,,Exeter-West Greenwich Regional,high,9-12,public,regular,4400360,Exeter-West Greenwich,930 Nooseneck Hill Road,West Greenwich,RI,02817,44003,41.607586,-71.638398,,,463,ccd
+440039000114,440039000114,,Capt. Isaac Paine El. School,elementary,PK-5,public,regular,4400390,Foster,160 Foster Center Road,Foster,RI,02825,44007,41.813955,-71.732763,,,226,ccd
+440042000116,440042000116,,Ponaganset High School,high,9-12,public,regular,4400420,Foster-Glocester,137 Anan Wade Road,North Scituate,RI,02857,44007,41.865477,-71.715072,,,900,ccd
+440042000117,440042000117,,Ponaganset Middle School,middle,6-8,public,regular,4400420,Foster-Glocester,7 Rustic Hill Road,North Scituate,RI,02857,44007,41.867933,-71.676724,,,424,ccd
+440045000119,440045000119,,Fogarty Memorial,elementary,K-5,public,regular,4400450,Glocester,736 Snake Hill Road,North Scituate,RI,02857,44007,41.877108,-71.634328,,,315,ccd
+440045000403,440045000403,,West Glocester Elementary,elementary,PK-5,public,regular,4400450,Glocester,111 Reynolds Road/Rte 94,Chepachet,RI,02814,44007,41.912146,-71.778224,,,235,ccd
+440051000123,440051000123,,Jamestown School-Lawn,middle,5-8,public,regular,4400510,Jamestown,55 Lawn Avenue,Jamestown,RI,02835,44005,41.498671,-71.378437,,,195,ccd
+440051000404,440051000404,,Jamestown School-Melrose,elementary,PK-4,public,regular,4400510,Jamestown,76 Melrose Avenue,Jamestown,RI,02835,44005,41.500692,-71.380315,,,208,ccd
+440054000125,440054000125,,Brown Avenue School,elementary,1-5,public,regular,4400540,Johnston,14 Brown Avenue,Johnston,RI,02919,44007,41.834391,-71.548031,,,215,ccd
+440054000127,440054000127,,Graniteville School,other,PK-PK,public,regular,4400540,Johnston,6 Collins Avenue,Johnston,RI,02919,44007,41.863562,-71.493246,,,144,ccd
+440054000128,440054000128,,Johnston Senior High,high,9-12,public,regular,4400540,Johnston,345 Cherry Hill Road,Johnston,RI,02919,44007,41.831949,-71.501621,,,805,ccd
+440054000129,440054000129,,Nicholas A. Ferri Middle,middle,6-8,public,regular,4400540,Johnston,10 Memorial Avenue,Johnston,RI,02919,44007,41.829989,-71.501696,,,738,ccd
+440054000130,440054000130,,Sarah Dyer Barnes School,elementary,K-5,public,regular,4400540,Johnston,24 Barnes Avenue,Johnston,RI,02919,44007,41.837613,-71.486547,,,280,ccd
+440054000131,440054000131,,Thornton School,elementary,1-5,public,regular,4400540,Johnston,4 School Street,Johnston,RI,02919,44007,41.798088,-71.479217,,,346,ccd
+440054000132,440054000132,,Winsor Hill School,elementary,1-5,public,regular,4400540,Johnston,100 Theresa Street,Johnston,RI,02919,44007,41.817008,-71.476102,,,380,ccd
+440054000452,440054000452,,Early Childhood Center,elementary,K-K,public,regular,4400540,Johnston,10 Memorial Avenue,Johnston,RI,02919,44007,41.829989,-71.501696,,,208,ccd
+440057000062,440057000062,,Lincoln Middle School,middle,6-8,public,regular,4400570,Lincoln,152 Jenckes Hill Road,Lincoln,RI,02865,44007,41.910341,-71.473548,,,775,ccd
+440057000134,440057000134,,Lincoln Central Elem.,elementary,K-5,public,regular,4400570,Lincoln,1081 Great Road,Lincoln,RI,02865,44007,41.928745,-71.445772,,,423,ccd
+440057000135,440057000135,,Lincoln Senior High School,high,9-12,public,regular,4400570,Lincoln,135 Old River Road,Lincoln,RI,02865,44007,41.936721,-71.450534,,,989,ccd
+440057000137,440057000137,,Lonsdale Elementary,elementary,K-5,public,regular,4400570,Lincoln,270 River Road,Lincoln,RI,02865,44007,41.908528,-71.416301,,,284,ccd
+440057000138,440057000138,,Northern Lincoln Elem.,elementary,PK-5,public,regular,4400570,Lincoln,315 New River Road,Manville,RI,02838,44007,41.963091,-71.467942,,,530,ccd
+440057000139,440057000139,,Saylesville Elementary,elementary,K-5,public,regular,4400570,Lincoln,50 Woodland Street,Lincoln,RI,02865,44007,41.892938,-71.414021,,,312,ccd
+440060000140,440060000140,,Wilbur and McMahon Schools,elementary,PK-8,public,regular,4400600,Little Compton,28 Commons,Little Compton,RI,02837,44005,41.509536,-71.17369,,,210,ccd
+440063000141,440063000141,,Aquidneck School,elementary,PK-3,public,regular,4400630,Middletown,70 Reservoir Avenue,Middletown,RI,02842,44005,41.496666,-71.281263,,,303,ccd
+440063000144,440063000144,,Gaudet Middle School,middle,6-8,public,regular,4400630,Middletown,1113 Aquidneck Avenue,Middletown,RI,02842,44005,41.519206,-71.279917,,,457,ccd
+440063000147,440063000147,,Middletown High School,high,9-12,public,regular,4400630,Middletown,130 Valley Road,Middletown,RI,02842,44005,41.517954,-71.287047,,,562,ccd
+440063000405,440063000405,,Forest Avenue School,elementary,K-3,public,regular,4400630,Middletown,315 Forest Avenue,Middletown,RI,02842,44005,41.525732,-71.287124,,,309,ccd
+440063000471,440063000471,,Gaudet Learning Academy,elementary,4-5,public,regular,4400630,Middletown,1113 Aquidneck Ave.,Middletown,RI,02842,44005,41.519206,-71.279917,,,273,ccd
+440066000150,440066000150,,Narragansett Elementary,elementary,PK-4,public,regular,4400660,Narragansett,55 Mumford Road,Narragansett,RI,02882,44009,41.437683,-71.471969,,,342,ccd
+440066000151,440066000151,,Narragansett High School,high,9-12,public,regular,4400660,Narragansett,245 South Pier Road,Narragansett,RI,02882,44009,41.43032,-71.469925,,,427,ccd
+440066000396,440066000396,,Narragansett Pier School,middle,5-8,public,regular,4400660,Narragansett,235 South Pier Road,Narragansett,RI,02882,44009,41.428764,-71.469878,,,288,ccd
+440069000149,440069000149,,Block Island School,combined,1-12,public,regular,4400690,New Shoreham,Block Island School High Street,Block Island,RI,02807,44009,41.164408,-71.560898,,,125,ccd
+440072000155,440072000155,4400142,Frank E. Thompson Middle,middle,5-8,public,regular,4400720,Newport,55 Broadway,Newport,RI,02840,44005,41.491869,-71.311135,3,8,500,ccd+soa
+440072000159,440072000159,4400143,Rogers High School,high,9-12,public,regular,4400720,Newport,15 Wickham Road,Newport,RI,02840,44005,41.46846,-71.321108,3,8,605,ccd+soa
+440072000460,440072000460,4400449,Newport Area Career Tech Ctr,high,9-12,public,vocational,4400720,Newport,15 Wickham Rd,Newport,RI,02840,44005,41.46846,-71.321108,,1,,ccd+soa
+440072000485,440072000485,4400921,Claiborne Pell Elementary,elementary,PK-4,public,regular,4400720,Newport,35 Dexter Street,Newport,RI,02840,44005,41.508352,-71.304961,3,10,716,ccd+soa
+440075000165,440075000165,,Davisville Middle School,middle,6-8,public,regular,4400750,North Kingstown,200 School Street,North Kingstown,RI,02852,44009,41.619459,-71.464806,,,425,ccd
+440075000166,440075000166,,Forest Park El. School,elementary,K-5,public,regular,4400750,North Kingstown,50 Woodlawn Drive,North Kingstown,RI,02852,44009,41.621429,-71.452637,,,282,ccd
+440075000167,440075000167,,Hamilton School,elementary,K-5,public,regular,4400750,North Kingstown,25 Salisbury Avenue,North Kingstown,RI,02852,44009,41.547653,-71.440462,,,454,ccd
+440075000168,440075000168,,North Kingstown Sr. High,high,9-12,public,regular,4400750,North Kingstown,150 Fairway Drive,North Kingstown,RI,02852,44009,41.555858,-71.44854,,,1294,ccd
+440075000169,440075000169,,Suzanne M. Henseler Quidnesset,elementary,K-5,public,regular,4400750,North Kingstown,166 Mark Drive,North Kingstown,RI,02852,44009,41.615075,-71.438622,,,218,ccd
+440075000170,440075000170,,Stony Lane El. School,elementary,K-5,public,regular,4400750,North Kingstown,825 Stony Lane,North Kingstown,RI,02852,44009,41.593894,-71.486101,,,360,ccd
+440075000172,440075000172,,Wickford Middle School,middle,6-8,public,regular,4400750,North Kingstown,250 Tower Hill Road,North Kingstown,RI,02852,44009,41.567748,-71.460416,,,359,ccd
+440075000398,440075000398,,Fishing Cove El. School,elementary,PK-5,public,regular,4400750,North Kingstown,110 Wickford Point Road,North Kingstown,RI,02852,44009,41.588046,-71.444811,,,334,ccd
+440078000173,440078000173,,Birchwood Middle School,middle,6-8,public,regular,4400780,North Providence,10 Birchwood Drive,North Providence,RI,02904,44007,41.868306,-71.451115,,,365,ccd
+440078000174,440078000174,,Centredale School,elementary,PK-5,public,regular,4400780,North Providence,41 Angell Avenue,North Providence,RI,02911,44007,41.857273,-71.47716,,,220,ccd
+440078000176,440078000176,,Greystone School,elementary,PK-5,public,regular,4400780,North Providence,100 Morgan Avenue,North Providence,RI,02911,44007,41.861687,-71.483101,,,311,ccd
+440078000177,440078000177,,James L. McGuire School,elementary,K-5,public,regular,4400780,North Providence,55 Central Avenue North Providence  RI  02911,North Providence,RI,02911,44007,41.854598,-71.467082,,,403,ccd
+440078000178,440078000178,,Dr. Edward Ricci School,middle,6-8,public,regular,4400780,North Providence,51 Intervale Avenue,North Providence,RI,02911,44007,41.847419,-71.470692,,,417,ccd
+440078000180,440078000180,,North Providence High,high,9-12,public,regular,4400780,North Providence,1828 Mineral Spring Avenue,North Providence,RI,02904,44007,41.86058,-71.459465,,,1098,ccd
+440078000181,440078000181,,Stephen Olney School,elementary,K-5,public,regular,4400780,North Providence,1378 Douglas Avenue North Providence  RI 02904,North Providence,RI,02904,44007,41.862396,-71.452279,,,414,ccd
+440078000182,440078000182,,Joseph A. Whelan School,elementary,K-5,public,regular,4400780,North Providence,1440 Mineral Spring Avenue,North Providence,RI,02904,44007,41.865481,-71.441931,,,245,ccd
+440081000186,440081000186,,North Smitfield HS,high,9-12,public,regular,4400810,North Smithfield,412 Greenville Road,North Smithfield,RI,02896,44007,41.953963,-71.544601,,,547,ccd
+440081000399,440081000399,,North Smithfield Elementary,elementary,PK-4,public,regular,4400810,North Smithfield,2214 Providence Pike,North Smithfield,RI,02896,44007,41.940002,-71.538847,,,601,ccd
+440081000469,440081000469,,North Smithfield MS,middle,5-8,public,regular,4400810,North Smithfield,1850 Providence Pike,North Smithfield,RI,02896,44007,41.95341,-71.546491,,,492,ccd
+440084000187,440084000187,4400171,Agnes E. Little School,elementary,K-5,public,regular,4400840,Pawtucket,60 South Bend Street,Pawtucket,RI,02860,44007,41.876378,-71.371855,6,4,330,ccd+soa
+440084000189,440084000189,4400172,Curvin-McCabe School,elementary,K-5,public,regular,4400840,Pawtucket,466 Cottage Street,Pawtucket,RI,02861,44007,41.888321,-71.364773,3,9,331,ccd+soa
+440084000190,440084000190,4400173,Cunningham School,elementary,K-5,public,regular,4400840,Pawtucket,40 Baldwin Street,Pawtucket,RI,02860,44007,41.875049,-71.400537,4,5,375,ccd+soa
+440084000191,440084000191,4400174,Elizabeth Baldwin School,elementary,K-5,public,regular,4400840,Pawtucket,723 Central Avenue,Pawtucket,RI,02861,44007,41.887377,-71.354975,2,6,300,ccd+soa
+440084000192,440084000192,4400175,Fallon Memorial School,elementary,PK-5,public,regular,4400840,Pawtucket,62 Lincoln Avenue,Pawtucket,RI,02861,44007,41.868389,-71.359828,4,5,549,ccd+soa
+440084000193,440084000193,4400176,Flora S. Curtis School,elementary,PK-5,public,regular,4400840,Pawtucket,582 Benefit Street,Pawtucket,RI,02861,44007,41.892431,-71.347864,6,1,336,ccd+soa
+440084000194,440084000194,4400177,Francis J. Varieur School,elementary,PK-5,public,regular,4400840,Pawtucket,486 Pleasant Street,Pawtucket,RI,02860,44007,41.866019,-71.38331,6,5,237,ccd+soa
+440084000195,440084000195,4400178,Henry J. Winters School,elementary,PK-5,public,regular,4400840,Pawtucket,481 Broadway,Pawtucket,RI,02860,44007,41.886507,-71.374866,6,4,552,ccd+soa
+440084000196,440084000196,4400179,Potter-Burns School,elementary,K-5,public,regular,4400840,Pawtucket,973 Newport Avenue,Pawtucket,RI,02861,44007,41.881848,-71.353773,4,2,425,ccd+soa
+440084000197,440084000197,4400180,Joseph Jenks Middle School,middle,6-8,public,regular,4400840,Pawtucket,350 Division Street,Pawtucket,RI,02860,44007,41.87564,-71.370951,1,7,631,ccd+soa
+440084000198,440084000198,4400181,Lyman B. Goff Middle School,middle,6-8,public,regular,4400840,Pawtucket,974 Newport Avenue,Pawtucket,RI,02861,44007,41.88161,-71.354656,3,12,630,ccd+soa
+440084000199,440084000199,4400182,Nathanael Greene School,elementary,PK-5,public,regular,4400840,Pawtucket,285 Smithfield Ave  Pawtucket  RI 02860,Pawtucket,RI,02861,44007,41.867893,-71.412225,3,5,404,ccd+soa
+440084000200,440084000200,4400183,Samuel Slater Middle School,middle,6-8,public,regular,4400840,Pawtucket,281 Mineral Spring Avenue,Pawtucket,RI,02860,44007,41.874423,-71.400316,2,3,589,ccd+soa
+440084000201,440084000201,4400184,Charles E. Shea High School,high,9-12,public,regular,4400840,Pawtucket,485 East Avenue,Pawtucket,RI,02860,44007,41.865226,-71.388072,2,7,823,ccd+soa
+440084000202,440084000202,4400185,William E. Tolman High,high,9-12,public,regular,4400840,Pawtucket,150 Exchange Street,Pawtucket,RI,02860,44007,41.88043,-71.380632,2,10,1027,ccd+soa
+440084000466,440084000466,4400888,Jacqueline M. Walsh School,high,9-12,public,regular,4400840,Pawtucket,350 Divison Street,Pawtucket,RI,02860,44007,41.87564,-71.370951,8,7,182,ccd+soa
+440087000204,440087000204,,Howard Hathaway School,elementary,K-4,public,regular,4400870,Portsmouth,53 Tallman Avenue,Portsmouth,RI,02871,44005,41.616731,-71.244563,,,401,ccd
+440087000206,440087000206,,Melville School,elementary,PK-4,public,regular,4400870,Portsmouth,1351 West Main Road,Portsmouth,RI,02871,44005,41.582653,-71.270166,,,330,ccd
+440087000207,440087000207,,Portsmouth High School,high,9-12,public,regular,4400870,Portsmouth,120 Education Lane,Portsmouth,RI,02871,44005,41.612596,-71.249406,,,790,ccd
+440087000208,440087000208,,Portsmouth Middle School,middle,5-8,public,regular,4400870,Portsmouth,125 Jepson Lane,Portsmouth,RI,02871,44005,41.555224,-71.285284,,,622,ccd
+440090000013,440090000013,4400192,Veazie Street School,elementary,PK-5,public,regular,4400900,Providence,211 Veazie Street,Providence,RI,02904,44007,41.851013,-71.434121,2,1,459,ccd+soa
+440090000056,440090000056,4400195,Feinstein High School,high,9-12,public,,4400900,Providence School District,544 Elmwood Ave,Providence,RI,02907,,41.797543,-71.425903,,3,,soa
+440090000071,440090000071,4400197,Robert L. Bailey IV,elementary,K-5,public,regular,4400900,Providence,65 Gordon Avenue,Providence,RI,02905,44007,41.803301,-71.415868,5,1,440,ccd+soa
+440090000093,440090000093,4400198,Frank D. Spaziano Annex Elementary School,elementary,K-1,public,,4400900,Providence School District,240 Laban Street,Providence,RI,02909,,41.814041,-71.457161,,1,,soa
+440090000124,440090000124,4400201,Alfred Lima Sr. El School,elementary,K-5,public,regular,4400900,Providence,222 Daboll Street,Providence,RI,02907,44007,41.803843,-71.42931,2,,645,ccd+soa
+440090000133,440090000133,4400202,Charles N. Fortes Elementary School,elementary,"PK, K-1",public,,4400900,Providence School District,234 Daboll Street,Providence,RI,02907,,41.803795,-71.428986,,2,,soa
+440090000156,440090000156,4400203,Cornel Young & Charlotte Woods,elementary,PK-5,public,regular,4400900,Providence,674 Prairie Avenue,Providence,RI,02905,44007,41.79668,-71.409862,3,1,607,ccd+soa
+440090000158,440090000158,4400205,"Sergeant Cornel Young, Jr Elementary School",elementary,"PK, K-5",public,,4400900,Providence School District,674 Prairie Ave,Providence,RI,02905,,41.795708,-71.41053,,,,soa
+440090000162,440090000162,4400439,Anthony Carnevale Elementary,elementary,PK-5,public,regular,4400900,Providence,50 Springfield Street,Providence,RI,02909,44007,41.81671,-71.46463,3,3,477,ccd+soa
+440090000175,440090000175,4400440,Governor Christopher DelSesto,middle,6-8,public,regular,4400900,Providence,152 Springfield Street,Providence,RI,02909,44007,41.818512,-71.46555,2,7,647,ccd+soa
+440090000205,440090000205,4400461,Providence Academy of International Studies,high,9-12,public,,4400900,Providence School District,182 Thurbers Ave,Providence,RI,02905,,41.799458,-71.408241,,3,,soa
+440090000209,440090000209,4400462,W B Cooley & Acad Internationa,high,9-12,public,regular,4400900,Providence,182 Thurbers Avenue,Providence,RI,02905,44007,41.799052,-71.407739,2,4,326,ccd+soa
+440090000213,440090000213,4400207,Asa Messer El. School,elementary,PK-4,public,regular,4400900,Providence,1655 Westminster Street,Providence,RI,02909,44007,41.816304,-71.437284,8,7,538,ccd+soa
+440090000216,440090000216,4400210,Harry Kizirian Elementary,elementary,PK-5,public,regular,4400900,Providence,60 Camden Avenue,Providence,RI,02908,44007,41.836954,-71.4264,2,10,500,ccd+soa
+440090000217,440090000217,4400211,Central High School,high,9-12,public,regular,4400900,Providence,70 Fricker Street,Providence,RI,02903,44007,41.816536,-71.420862,2,7,1019,ccd+soa
+440090000218,440090000218,4400212,Classical High School,high,9-12,public,regular,4400900,Providence,770 Westminster Street,Providence,RI,02903,44007,41.817493,-71.420734,10,11,1119,ccd+soa
+440090000219,440090000219,4400213,Edmund W. Flynn Elementary School,elementary,K-5,public,,4400900,Providence School District,220 Blackstone St,Providence,RI,02905,,41.80928,-71.413521,,3,,soa
+440090000221,440090000221,4400214,Vartan Gregorian El. School,elementary,PK-5,public,regular,4400900,Providence,455 Wickenden Street,Providence,RI,02903,44007,41.81964,-71.39393,7,12,311,ccd+soa
+440090000222,440090000222,4400215,George J. West El. School,elementary,K-5,public,regular,4400900,Providence,145 Beaufort Street,Providence,RI,02908,44007,41.830723,-71.450307,5,6,533,ccd+soa
+440090000223,440090000223,4400216,Gilbert Stuart Middle School,middle,6-8,public,regular,4400900,Providence,188 Princeton Avenue,Providence,RI,02907,44007,41.804967,-71.427083,,1,469,ccd+soa
+440090000224,440090000224,4400217,Hope High School,high,9-12,public,regular,4400900,Providence,324 Hope Street,Providence,RI,02906,44007,41.83473,-71.402076,2,2,819,ccd+soa
+440090000228,440090000228,4400219,Frank D. Spaziano Elem School,elementary,PK-5,public,regular,4400900,Providence,85 Laurel Hill Avenue,Providence,RI,02909,44007,41.815569,-71.456107,4,3,500,ccd+soa
+440090000230,440090000230,4400220,Martin Luther King El. School,elementary,PK-5,public,regular,4400900,Providence,35 Camp Street,Providence,RI,02906,44007,41.837114,-71.403963,6,5,399,ccd+soa
+440090000231,440090000231,4400221,Mary E. Fogarty El. School,elementary,K-5,public,regular,4400900,Providence,199 Oxford Street,Providence,RI,02905,44007,41.802745,-71.411043,2,4,403,ccd+soa
+440090000232,440090000232,4400222,Mount Pleasant High,high,9-12,public,regular,4400900,Providence,434 Mt. Pleasant Avenue,Providence,RI,02908,44007,41.839651,-71.45296,1,8,1113,ccd+soa
+440090000234,440090000234,4400224,Nathanael Greene Middle,middle,6-8,public,regular,4400900,Providence,721 Chalkstone Avenue,Providence,RI,02908,44007,41.834645,-71.431396,4,8,803,ccd+soa
+440090000235,440090000235,4400225,Oliver Hazard Perry Middle School,middle,6-8,public,,4400900,Providence School District,370 Hartford Ave,Providence,RI,02909,,41.818008,-71.45578,,1,,soa
+440090000236,440090000236,4400226,Pleasant View School,elementary,PK-5,public,regular,4400900,Providence,110 Paul Street,Providence,RI,02904,44007,41.855483,-71.419573,5,21,419,ccd+soa
+440090000237,440090000237,4400470,Leviton Dual Language School,elementary,K-5,public,regular,4400900,Providence,65 Greenwich Street,Providence,RI,02907,44007,41.802514,-71.429105,5,1,300,ccd+soa
+440090000239,440090000239,4400471,Charles Fortes Annex,elementary,"PK, K-1",public,,4400900,Providence School District,65 Greenwich St,Providence,RI,02907,,41.802303,-71.429138,,1,,soa
+440090000240,440090000240,4400227,Reservoir Avenue School,elementary,K-5,public,regular,4400900,Providence,156 Reservoir Avenue,Providence,RI,02907,44007,41.791675,-71.42781,5,4,292,ccd+soa
+440090000241,440090000241,4400228,Robert F. Kennedy El. School,elementary,K-5,public,regular,4400900,Providence,195 Nelson Street,Providence,RI,02908,44007,41.843013,-71.443791,6,6,422,ccd+soa
+440090000242,440090000242,4400229,Roger Williams Middle,middle,6-8,public,regular,4400900,Providence,278 Thurbers Avenue,Providence,RI,02905,44007,41.79849,-71.410781,,9,651,ccd+soa
+440090000243,440090000243,4400230,Lillian Feinstein El. School,elementary,K-5,public,regular,4400900,Providence,159 Sackett Street,Providence,RI,02907,44007,41.79423,-71.419178,4,2,432,ccd+soa
+440090000244,440090000244,4400231,Samuel W. Bridgham Middle School,middle,6-8,public,,4400900,Providence School District,1655 Westminster St,Providence,RI,02909,,41.815865,-71.43718,,3,,soa
+440090000247,440090000247,4400232,Webster Avenue School,elementary,K-5,public,regular,4400900,Providence,191 Webster Avenue,Providence,RI,02909,44007,41.810167,-71.449559,2,6,311,ccd+soa
+440090000248,440090000248,4400233,William D'Abate Elem. School,elementary,PK-5,public,regular,4400900,Providence,60 Kossuth Street,Providence,RI,02909,44007,41.821706,-71.446638,5,3,401,ccd+soa
+440090000250,440090000250,4400234,Windmill Street Elementary School,elementary,K-5,public,,4400900,Providence School District,110 Paul St,Providence,RI,02904,,41.855122,-71.419106,,1,,soa
+440090000320,440090000320,4400598,Hope Leadership School,high,9-12,public,,4400900,Providence School District,324 Hope St,Providence,RI,02906,,41.834778,-71.401993,,4,,soa
+440090000323,440090000323,4400594,E-Cubed Academy,high,9-12,public,regular,4400900,Providence,812 Branch Avenue,Providence,RI,02904,44007,41.85431,-71.434213,4,3,336,ccd+soa
+440090000328,440090000328,,Newcomer Academy,high,9-12,public,regular,4400900,Providence,91 Fricker Street,Providence,RI,02903,44007,41.815652,-71.421273,,,149,ccd
+440090000337,440090000337,4400595,Educare I,high,9-12,public,,4400900,Providence School District,770 Westminster St,Providence,RI,02903,,41.818439,-71.420036,,,,soa
+440090000344,440090000344,4400604,Dr. Jorge Alvarez HS,high,9-12,public,regular,4400900,Providence,375 Adelaide Avenue,Providence,RI,02907,44007,41.795167,-71.430201,1,,494,ccd+soa
+440090000368,440090000368,4400237,ASA Messer Annex,elementary,K-1,public,,4400900,Providence School District,245 Althea St,Providence,RI,02909,,41.809021,-71.437653,,1,,soa
+440090000372,440090000372,4400238,West Broadway Elementary School,elementary,K-5,public,,4400900,Providence School District,152 Springfield St,Providence,RI,02909,,41.818981,-71.465134,,3,,soa
+440090000401,440090000401,4400240,Esek Hopkins Middle,middle,6-8,public,regular,4400900,Providence,480 Charles Street,Providence,RI,02904,44007,41.848404,-71.419952,,6,393,ccd+soa
+440090000467,440090000467,4400891,Providence Career Technical,high,9-12,public,vocational,4400900,Providence,41 Fricker street,Providence,RI,02903,44007,41.816376,-71.422331,4,1,711,ccd+soa
+440090000474,440090000474,4400223,Nathan Bishop Middle,middle,6-8,public,regular,4400900,Providence,101 Sessions Street,Providence,RI,02906,44007,41.84076,-71.393511,3,5,669,ccd+soa
+440090000491,440090000491,4401078,West Broadway Middle School,middle,5-8,public,regular,4400900,Providence,29 Bainbridge Avenue,Providence,RI,02909,44007,41.817402,-71.436037,3,2,499,ccd+soa
+440090000492,440090000492,4401085,360 High School,high,9-12,public,regular,4400900,Providence,182 Thurbers Avenue,Providence,RI,02905,44007,41.799218,-71.40769,2,,360,ccd+soa
+440090000497,440090000497,4401086,Evolutions High School,high,9-12,public,,4400900,Providence School District,434 Mount Pleasant Avenue,Providence,RI,02909,,41.839649,-71.452957,,,,soa
+440090000528,440090000528,,Times2 Elementary School,elementary,K-5,charter,regular,4400900,Providence,50 Fillmore Street,Providence,RI,02908,44007,41.838094,-71.422149,,,313,ccd
+440090000530,440090000530,,Times2 Middle/High School,high,6-12,charter,regular,4400900,Providence,50 Fillmore Street,Providence,RI,02908,44007,41.838094,-71.422149,,,374,ccd
+440090000547,440090000547,,Aventure Academy,high,9-12,public,regular,4400900,Providence,425 Branch ave.,Providence,RI,02904,44007,41.850199,-71.419276,,,200,ccd
+440096000036,440096000036,,Scituate Middle School,middle,6-8,public,regular,4400960,Scituate,94 Trimtown Road,North Scituate,RI,02857,44007,41.824592,-71.620875,,,256,ccd
+440096000252,440096000252,4400242,Clayville School,elementary,PK-5,public,regular,4400960,Scituate,3 George Washington Highway,Clayville,RI,02815,44007,41.772051,-71.670962,7,2,141,ccd+soa
+440096000253,440096000253,,Hope School,elementary,K-5,public,regular,4400960,Scituate,391 North Road,Hope,RI,02831,44007,41.735911,-71.562703,,,174,ccd
+440096000254,440096000254,,North Scituate School,elementary,K-5,public,regular,4400960,Scituate,46 Institute Lane,North Scituate,RI,02857,44007,41.83349,-71.584483,,,230,ccd
+440096000255,440096000255,,Scituate High School,high,9-12,public,regular,4400960,Scituate,94 Trimtown Road,North Scituate,RI,02857,44007,41.824592,-71.620875,,,371,ccd
+440099000257,440099000257,,Raymond LaPerche School,elementary,PK-5,public,regular,4400990,Smithfield,11 Limerock Road,Smithfield,RI,02917,44007,41.899632,-71.504707,,,335,ccd
+440099000258,440099000258,,Old County Road School,elementary,K-5,public,regular,4400990,Smithfield,200 Old County Road,Smithfield,RI,02917,44007,41.882789,-71.511993,,,230,ccd
+440099000259,440099000259,,Smithfield High School,high,9-12,public,regular,4400990,Smithfield,90 Pleasant View Avenue,Smithfield,RI,02917,44007,41.880809,-71.54398,,,750,ccd
+440099000260,440099000260,,Vincent J. Gallagher Middle,middle,6-8,public,regular,4400990,Smithfield,10 Indian Run Trail,Smithfield,RI,02917,44007,41.883799,-71.542892,,,522,ccd
+440099000537,440099000537,,Pleasant View Elementary Schoo,elementary,K-5,public,regular,4400990,Smithfield,100 Pleasant View Ave.,Smithfield,RI,02917,44007,41.881123,-71.541584,,,553,ccd
+440102000210,440102000210,,Broad Rock Middle School,middle,6-8,public,regular,4401020,South Kingstown,351 Broad Rock Road,Wakefield,RI,02879,44009,41.456596,-71.484723,,,546,ccd
+440102000212,440102000212,4400464,Independence Transition Academy,combined,n/a,public,,4401020,South Kingstown School District,25 West Independence Way,Kingston,RI,02881,,41.483799,-71.539825,,,,soa
+440102000263,440102000263,,Matunuck School,elementary,K-5,public,regular,4401020,South Kingstown,380 Matunuck Beach Road,Wakefield,RI,02879,44009,41.386226,-71.54647,,,255,ccd
+440102000264,440102000264,,Peace Dale School,elementary,PK-5,public,regular,4401020,South Kingstown,109  Kersey Road,Peace Dale,RI,02879,44009,41.45431,-71.500896,,,452,ccd
+440102000265,440102000265,,South Kingstown High,high,9-12,public,regular,4401020,South Kingstown,215 Columbia Street,Wakefield,RI,02879,44009,41.44659,-71.494976,,,735,ccd
+440102000270,440102000270,,West Kingston School,elementary,K-5,public,regular,4401020,South Kingstown,3119 Ministerial Road,West Kingston,RI,02892,44009,41.478391,-71.550449,,,326,ccd
+440105000273,440105000273,,Pocasset School,elementary,PK-4,public,regular,4401050,Tiverton,242 Main Road,Tiverton,RI,02878,44005,41.666501,-71.186305,,,191,ccd
+440105000274,440105000274,,Tiverton High School,high,9-12,public,regular,4401050,Tiverton,100 North Brayton Road,Tiverton,RI,02878,44005,41.628637,-71.165378,,,448,ccd
+440105000275,440105000275,,Tiverton Middle School,middle,5-8,public,regular,4401050,Tiverton,10 Quintal Drive,Tiverton,RI,02878,44005,41.628419,-71.159375,,,488,ccd
+440105000276,440105000276,,Ranger School,elementary,PK-4,public,regular,4401050,Tiverton,278 North Brayton Road,Tiverton,RI,02878,44005,41.63246,-71.164768,,,221,ccd
+440105000357,440105000357,,Fort Barton School,elementary,K-4,public,regular,4401050,Tiverton,99 Lawton Avenue,Tiverton,RI,02878,44005,41.624932,-71.209584,,,172,ccd
+440111000285,440111000285,4400267,Cedar Hill School,elementary,K-5,public,regular,4401110,Warwick,35 Red Chimney Drive,Warwick,RI,02886,44003,41.684183,-71.46418,5,6,311,ccd+soa
+440111000287,440111000287,,Warwick Early Learning Center,other,PK-PK,public,regular,4401110,Warwick,325 Miantonomo Drive,Warwick,RI,02888,44003,41.74351,-71.404941,,,162,ccd
+440111000288,440111000288,4400269,Francis School,elementary,K-6,public,,4401110,Warwick School District,325 Miantonomo Drive,Warwick,RI,02888,,41.743664,-71.405029,,,,soa
+440111000290,440111000290,4400271,John Greene School,elementary,K-6,public,,4401110,Warwick School District,51 Draper Ave,Warwick,RI,02889,,41.705235,-71.375397,,4,,soa
+440111000291,440111000291,4400272,Greenwood School,elementary,K-5,public,regular,4401110,Warwick,93 Sharon Street,Warwick,RI,02886,44003,41.710678,-71.45434,6,2,253,ccd+soa
+440111000292,440111000292,4400273,Holden School,elementary,K-6,public,,4401110,Warwick School District,61 Hoxsie Avenue,Warwick,RI,02889,,41.731468,-71.409248,,4,,soa
+440111000293,440111000293,4400274,Holliman School,elementary,K-5,public,regular,4401110,Warwick,70 Deborah Road,Warwick,RI,02888,44003,41.749133,-71.412809,7,4,258,ccd+soa
+440111000294,440111000294,4400275,Hoxsie School,elementary,K-5,public,regular,4401110,Warwick,55 Glenwood Drive,Warwick,RI,02889,44003,41.728818,-71.399751,4,2,269,ccd+soa
+440111000296,440111000296,4400276,Lippitt School,elementary,K-5,public,regular,4401110,Warwick,30 Almy Street,Warwick,RI,02886,44003,41.707571,-71.42208,6,13,224,ccd+soa
+440111000298,440111000298,4400277,Norwood School,elementary,K-5,public,regular,4401110,Warwick,266 Norwood Avenue,Warwick,RI,02888,44003,41.75093,-71.427191,5,3,257,ccd+soa
+440111000299,440111000299,4400278,Oakland Beach School,elementary,PK-5,public,regular,4401110,Warwick,383 Oakland Beach Avenue,Warwick,RI,02889,44003,41.698865,-71.399158,3,2,335,ccd+soa
+440111000300,440111000300,4400279,Park School,elementary,K-5,public,regular,4401110,Warwick,40 Asylum Road,Warwick,RI,02886,44003,41.692753,-71.417263,7,1,211,ccd+soa
+440111000301,440111000301,4400280,Pilgrim High School,high,9-12,public,regular,4401110,Warwick,111 Pilgrim Parkway,Warwick,RI,02888,44003,41.74624,-71.41189,6,3,1165,ccd+soa
+440111000304,440111000304,4400283,Robertson School,elementary,K-5,public,regular,4401110,Warwick,70 Nausauket Road,Warwick,RI,02886,44003,41.698812,-71.440213,6,1,276,ccd+soa
+440111000305,440111000305,4400284,Scott School,elementary,K-5,public,regular,4401110,Warwick,833 Centerville Road,Warwick,RI,02886,44003,41.699782,-71.489915,8,8,225,ccd+soa
+440111000306,440111000306,4400285,Sherman School,elementary,K-5,public,regular,4401110,Warwick,120 Killey Avenue,Warwick,RI,02889,44003,41.718056,-71.396334,5,5,323,ccd+soa
+440111000307,440111000307,4400286,Toll Gate High School,high,9-12,public,regular,4401110,Warwick,575 Centerville Road,Warwick,RI,02886,44003,41.703264,-71.485945,3,2,1149,ccd+soa
+440111000308,440111000308,4400287,Warwick Neck School,elementary,K-5,public,regular,4401110,Warwick,150 Lennox Avenue (formerly 155 Rocky Pt Ave),Warwick,RI,02889,44003,41.689733,-71.377151,3,7,287,ccd+soa
+440111000310,440111000310,4400289,Wickes School,elementary,K-6,public,,4401110,Warwick School District,50 Child Lane,Warwick,RI,02886,,41.706451,-71.43441,,2,,soa
+440111000311,440111000311,4400290,Winman Middle School,middle,6-8,public,regular,4401110,Warwick,575 Centerville Road,Warwick,RI,02886,44003,41.706191,-71.485473,4,7,715,ccd+soa
+440111000312,440111000312,4400291,Wyman School,elementary,K-5,public,regular,4401110,Warwick,1 Columbia Avenue,Warwick,RI,02888,44003,41.752696,-71.390093,3,4,285,ccd+soa
+440111000462,440111000462,4400454,Warwick Career and Tech Center,high,10-12,public,vocational,4401110,Warwick,575 Centerville Road-Bldg. 5,Warwick,RI,02886,44003,41.702948,-71.48687,,1,,ccd+soa
+440111000512,440111000512,4401091,Warwick Veterans Middle School,middle,6-8,public,regular,4401110,Warwick,2401 West Shore Road,Warwick,RI,02889,44003,41.704726,-71.409237,4,2,1066,ccd+soa
+440114000238,440114000238,,Wakefield Hills El. School,elementary,K-4,public,regular,4401140,West Warwick,505 Wakefield Street,West Warwick,RI,02893,44003,41.72399,-71.505222,,,397,ccd
+440114000313,440114000313,,John F. Deering Middle,middle,5-8,public,regular,4401140,West Warwick,2 Webster Knight Drive,West Warwick,RI,02893,44003,41.70819,-71.516751,,,1049,ccd
+440114000315,440114000315,,John F. Horgan School,elementary,K-4,public,regular,4401140,West Warwick,124 Providence Street,West Warwick,RI,02893,44003,41.714378,-71.516682,,,481,ccd
+440114000318,440114000318,,West Warwick High School,high,9-12,public,regular,4401140,West Warwick,1 Webster Knight Drive,West Warwick,RI,02893,44003,41.708569,-71.515999,,,1072,ccd
+440114000402,440114000402,,Greenbush Elementary School,elementary,K-4,public,regular,4401140,West Warwick,127 Greenbush Road,West Warwick,RI,02893,44003,41.670578,-71.52532,,,446,ccd
+440114000514,440114000514,,Maisie E. Quinn School,other,PK-PK,public,regular,4401140,West Warwick,1 Brown Street,West Warwick,RI,02893,44003,41.690192,-71.52347,,,78,ccd
+440117000120,440117000120,,Springbrook Elementary School,elementary,K-4,public,regular,4401170,Westerly,39 Springbrook Road,Westerly,RI,02891,44009,41.401575,-71.829859,,,251,ccd
+440117000319,440117000319,,Westerly Middle School,middle,5-8,public,regular,4401170,Westerly,10 Sandy Hill Road,Westerly,RI,02891,44009,41.34892,-71.786761,,,649,ccd
+440117000321,440117000321,,Dunn's Corners School,elementary,K-4,public,regular,4401170,Westerly,8 1/2 Plateau Road,Westerly,RI,02891,44009,41.347121,-71.775476,,,270,ccd
+440117000325,440117000325,,Westerly High School,high,9-12,public,regular,4401170,Westerly,23 Ward Avenue,Westerly,RI,02891,44009,41.375788,-71.81911,,,692,ccd
+440117000362,440117000362,,State Street School,elementary,K-4,public,regular,4401170,Westerly,35 State Street,Westerly,RI,02891,44009,41.365351,-71.824035,,,232,ccd
+440117000499,440117000499,,Westerly Inclusion Preschool P,other,PK-PK,public,regular,4401170,Westerly,23 Highland Avenue,Westerly,RI,02891,44009,41.37673,-71.82183,,,79,ccd
+440120000327,440120000327,4400305,Bernon Heights School,elementary,K-5,public,regular,4401200,Woonsocket,657 Logee Street,Woonsocket,RI,02895,44007,41.992891,-71.503743,3,3,391,ccd+soa
+440120000329,440120000329,4400306,Citizens Memorial School,elementary,3-5,public,,4401200,Woonsocket School District,250 Winthrop Street,Woonsocket,RI,02895,,42.011669,-71.493477,,4,,soa
+440120000330,440120000330,4400307,Leo A. Savoie School,elementary,K-5,public,regular,4401200,Woonsocket,990 Mendon Road,Woonsocket,RI,02895,44007,42.005409,-71.477545,3,2,314,ccd+soa
+440120000331,440120000331,4400308,Kevin K. Coleman School,elementary,K-5,public,regular,4401200,Woonsocket,96 Second Avenue,Woonsocket,RI,02895,44007,41.999264,-71.52616,2,1,279,ccd+soa
+440120000334,440120000334,4400310,Globe Park School,elementary,PK-5,public,regular,4401200,Woonsocket,192 Avenue A,Woonsocket,RI,02895,44007,41.988665,-71.525073,1,6,511,ccd+soa
+440120000336,440120000336,4400312,Harris School,elementary,K-5,public,regular,4401200,Woonsocket,60 High School Street,Woonsocket,RI,02895,44007,42.007681,-71.51524,1,4,391,ccd+soa
+440120000340,440120000340,4400314,Governor Aram J. Pothier School,elementary,"PK, K-2",public,,4401200,Woonsocket School District,420 Robinson Street,Woonsocket,RI,02895,,42.010204,-71.49366,,7,,soa
+440120000345,440120000345,4400317,Woonsocket High School,high,9-12,public,regular,4401200,Woonsocket,777 Cass Avenue,Woonsocket,RI,02895,44007,42.004113,-71.485813,2,7,1599,ccd+soa
+440120000346,440120000346,4400318,Woonsocket Middle School,middle,6-8,public,,4401200,Woonsocket School District,60 Florence Drive,Woonsocket,RI,02895,,42.003384,-71.500336,,6,,soa
+440120000464,440120000464,4400455,Woonsocket Career an Tech Ctr.,high,9-12,public,vocational,4401200,Woonsocket,400 Aylsworth Avenue,Woonsocket,RI,02895,44007,42.003039,-71.485781,,4,,ccd+soa
+440120000516,440120000516,4401103,Woonsocket Middle at Hamlet,middle,6-8,public,regular,4401200,Woonsocket,60 Florence Dr.,Woonsocket,RI,02895,44007,42.003501,-71.50053,2,1,573,ccd+soa
+440120000517,440120000517,4401104,Woonsocket Middle @ Villa Nova,middle,6-8,public,regular,4401200,Woonsocket,240 Florence Dr.,Woonsocket,RI,02895,44007,42.00523,-71.502687,2,,550,ccd+soa
+440120000531,440120000531,4401139,Pothier-Citizens Elem Campus,elementary,PK-5,public,regular,4401200,Woonsocket,250 Winthrop Street,Woonsocket,RI,02895,44007,42.011689,-71.493312,2,,799,ccd+soa
+440120100543,440120100543,,Excel Academy Rhode Island,middle,5-6,charter,regular,4401201,Excel Academy Rhode Island,622 Woonasquatucket Avenue,North Providence,RI,02911,44007,41.854982,-71.482727,,,199,ccd
+440120200544,440120200544,4401152,YouthBuild Preparatory Academy,high,9-12,public,alternative,4401202,YouthBuild Preparatory Academy,217 Westminister Street,Providence,RI,02903,44007,41.823252,-71.412615,1,,133,ccd+soa
+A0109090,A0109090,4400509,Carriage House Day Care,elementary,"PK, K-6",private,,,,156 Shaw Avenue,Cranston,RI,02905,,41.775036,-71.395782,,19,,soa
+A0109107,A0109107,4400518,The Potter Hill School,elementary,"PK, K-5",private,,,,537 Old North Road,Kingston,RI,02881,,41.4963,-71.5168,,,,soa
+A0302842,A0302842,4400566,Mount Pleasant Academy,combined,2-8,private,,,,1246 Chalkstone Avenue,Providence,RI,02908,,41.832455,-71.45002,,,,soa
+A0302844,A0302844,4400568,Hillside Alternative Program,combined,K-12,private,,,,1401 MAIN ST,Woonsocket,RI,02895,,41.999584,-71.513046,,,,soa
+A0302846,A0302846,4400569,Precious Angels Child Care Center,elementary,PK-K,private,,,,20 JEFFERSON PARK RD,Warwick,RI,02888,,41.580093,-71.477432,,3,,soa
+A0302848,A0302848,4400570,Progressive Learning For Children,elementary,PK-K,private,,,,189 Toll Gate Road,Warwick,RI,02886,,41.701054,-71.469315,,1,,soa
+A0302850,A0302850,4400571,Sophia Academy,combined,5-8,private,,,,582 Elmwood Avenue,Providence,RI,02907,,41.796505,-71.424957,,,,soa
+A0302857,A0302857,4400537,The Gordon School,combined,PK-8,private,,,,45 Maxfield Avenue,East Providence,RI,02914,,41.80143,-71.372871,,18,,soa
+A0302861,A0302861,4400578,Tides School,combined,8-12,private,,,,242 Dexter Street,Pawtucket,RI,02860,,41.881134,-71.391304,,,,soa
+A0302863,A0302863,4400580,Tides Learning Center,combined,8-11,private,,,,790 Broad Street,Providence,RI,02907,,41.802299,-71.418701,,,,soa
+A0302865,A0302865,4400581,Elmwood Community School,combined,n/a,private,,,,801 Elmwood Avenue,Providence,RI,02907,,41.790497,-71.422394,,,,soa
+A0302866,A0302866,4400582,Valley Community School & Valley Day Program,combined,K-12,private,,,,249 Roosevelt Avenue,Pawtucket,RI,02860,,41.881462,-71.382195,,1,,soa
+A0302868,A0302868,4400584,Valley Community School,combined,6-12,private,,,,83 Rolfe Square,Cranston,RI,02910,,41.775951,-71.43708,,,,soa
+A0302869,A0302869,4400585,Viola M Berard School,combined,2-12,private,,,,PO BOX 1700,Woonsocket,RI,02895,,41.999584,-71.513046,,,,soa
+A0503194,A0503194,4400465,The Laurel School,combined,"3-4, 7-8",private,,,,P.O. Box 603245,Providence,RI,02906,,41.839684,-71.388374,,,,soa
+A0702045,A0702045,4400754,Smithfield Ave Nursery School & Kindergarten,elementary,PK-K,private,,,,514 Smithfield Avenue,Pawtucket,RI,02860,,41.876068,-71.41526,,3,,soa
+A0771571,A0771571,4400882,The Stork's Nest Child Academy - Warwick,elementary,K,private,,,,1100 Toll Gate Road,Warwick,RI,02886,,41.71125,-71.499466,,2,,soa
+A0903328,A0903328,4400911,Roger Williams Daycare Center,elementary,PK-K,private,,,,64 Applegate Lane,Providence,RI,02905,,41.798103,-71.408997,,,,soa
+A0903331,A0903331,4400914,The Tides School,combined,7-12,private,,,,790 Broad Street,Providence,RI,02907,,41.802567,-71.418549,,,,soa
+A1390314,A1390314,4401123,Greenwood Montessori School,elementary,PK-K,private,,,,11 Clifford Street,Warwick,RI,02886,,41.703327,-71.462173,,,,soa
+A1503502,A1503502,4401120,A Childs University,elementary,PK-K,private,,,,695 Park Avenue,Cranston,RI,02910,,41.777897,-71.428673,,,,soa
+A1503512,A1503512,4401125,Lincoln School,combined,PK-12,private,,,,301 Butler Avenue,Providence,RI,02906,,41.832928,-71.382996,,,,soa
+A1503514,A1503514,4401126,Meeting Street,combined,PK-11,private,,,,1000 Eddy Street,Providence,RI,02905,,41.801311,-71.405411,,,,soa
+A1703255,A1703255,4401122,Bradley School Providence,combined,6-12,private,,,,130 Broadway,Providence,RI,02903,,41.821266,-71.421486,,,,soa
+A1903999,A1903999,4401133,New England Academy of Torah Girls High School,high,9-12,private,,,,450 Elmgrove Avenue,Providence,RI,02906,,41.843689,-71.39286,,,,soa
+A1904001,A1904001,4401134,Ocean Tides School,combined,8-12,private,,,,260 Highland Avenue,Providence,RI,02906,,41.854023,-71.398659,,,,soa
+A1990673,A1990673,4401136,The Croft School,elementary,K-1,private,,,,179 Wayland Avenue,Providence,RI,02906,,41.829025,-71.388168,,,,soa
+A9106137,A9106137,4400397,Community Christian School,combined,PK-8,private,,,,113 Church Street,Pascoag,RI,02859,,41.959103,-71.706017,,14,,soa
+A9106138,A9106138,4400398,Community Preparatory School,combined,4-8,private,,,,135 PRAIRIE AVE,Providence,RI,02905,,41.580093,-71.477432,,10,,soa
+A9106139,A9106139,4400399,Eleanor Briggs School,combined,2-12,private,,,,116 Long Street,Warwick,RI,02886,,41.69146,-71.431557,,1,,soa
+A9106140,A9106140,4400400,Henry Barnard School,elementary,"PK, K-5",private,,,,600 Mount Pleasant Avenue,Providence,RI,02908,,41.844646,-71.457535,,7,,soa
+A9300827,A9300827,4400407,Bishop Mcvinney Elementary School,combined,"PK, K-8",private,,,,155 Gordon Avenue,Providence,RI,02905,,41.801632,-71.4151,,7,,soa
+A9300828,A9300828,4400408,Hamilton School At Wheeler,combined,1-8,private,,,,216 Hope Street,Providence,RI,02906,,41.829033,-71.398315,,1,,soa
+A9503698,A9503698,4400411,Cite School Inc,combined,K-12,private,,,,15 Bough Street,Providence,RI,02909,,41.816139,-71.442383,,,,soa
+A9503702,A9503702,4400414,Nfi/Aco Inst,combined,n/a,private,,,,735 New London Avenue,Cranston,RI,02920,,41.747299,-71.469101,,,,soa
+A9503703,A9503703,4400415,Nafi RI Network Alternatives,combined,7-11,private,,,,350 Duncan Dr,Providence,RI,02906,,41.843384,-71.382751,,1,,soa
+A9503705,A9503705,4400416,Overbrook Academy,middle,6-9,private,,,,60 Austin Avenue,Greenville,RI,02828,,41.878765,-71.559204,,,,soa
+A9503707,A9503707,4400418,The San Miguel School,combined,5-8,private,,,,525 Branch Avenue,Providence,RI,02904,,41.851631,-71.422607,,1,,soa
+A9503708,A9503708,4400490,Tavares Pediatric & Education Center,combined,2-12,private,,,,101 PLAIN ST STE 2,Providence,RI,02903,,41.580093,-71.477432,,,,soa
+A9503709,A9503709,4400420,The Arc of Northern R I,combined,n/a,private,,,,80 Fabien Street,Woonsocket,RI,02895,,41.986401,-71.520897,,,,soa
+A9503710,A9503710,4400497,The Groden Center,combined,1-12,private,,,,86 MOUNT HOPE AVE,Providence,RI,02906,,33.934341,-80.843315,,1,,soa
+A9503711,A9503711,4400498,The Providence Center School,combined,"PK, K-12",private,,,,520 Hope St,Providence,RI,02906,,41.840836,-71.399994,,,,soa
+A9703118,A9703118,4400482,Federal Hill House Early Learning Center,combined,"PK, 1-8",private,,,,9 Courtland Street,Providence,RI,02909,,41.822239,-71.43293,,,,soa
+A9703133,A9703133,4400428,French-American School of Rhode Island,combined,PK-8,private,,,,75 John Street,Providence,RI,02906,,41.821705,-71.397202,,33,,soa
+A9704534,A9704534,4400430,Greater Woonsocket Catholic Regional School System,combined,PK-8,private,,,,1210 Mendon Road,Woonsocket,RI,02895,,42.002934,-71.479774,,,,soa
+AA890856,AA890856,4400435,First Baptist Christian School,combined,"PK, K-12",private,,,,550 Cowesett Road,Warwick,RI,02886,,41.684471,-71.473785,,,,soa
+K9305497,K9305497,4400588,Darlington Early Childhood Center,elementary,K,private,,,,680 NEWPORT AVE,Pawtucket,RI,02861,,35.735859,-81.218834,,7,,soa
+K9305600,K9305600,4400436,Ocean State Montessori School,elementary,PK-6,private,,,,100 Grove Avenue,East Providence,RI,02914,,41.818142,-71.372467,,14,,soa
+soa-4400894,,4400894,K12 International Academy,combined,K-12,private,,,,255 Westminster Street,Providence,RI,02903,,41.823078,-71.413673,,,,soa
+soa-4400895,,4400895,The Keystone School,combined,6-12,private,,,,255 Westminster Street,Providence,RI,02903,,41.823078,-71.413673,,,,soa
+soa-4400925,,4400925,The Children's Workshop,combined,"PK, K-12",private,,,,15 Clarkson Street,Providence,RI,02908,,41.843018,-71.420044,,,,soa

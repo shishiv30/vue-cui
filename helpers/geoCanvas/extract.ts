@@ -1,0 +1,1101 @@
+/**
+ * Raw query → structured interpretation (keywords, places, metrics, dimensions, corrections).
+ * Pure and synchronous: the NLP worker only adds part-of-speech tags; without them (worker failed or
+ * still loading) the rules still work. The raw text is never changed: every chip keeps its span.
+ */
+import {
+	METRICS,
+	DIMENSIONS,
+	INTENTS,
+	WANT_CUES,
+	PLACE_GUARDS,
+	RANGE_WORDS,
+	RANGE_UNITS,
+	NUMBER_CUES,
+	STOP_WORDS,
+} from '../../data/comps/geoCanvasVocab.js';
+import { GEO_ALIASES } from '../../data/comps/geoAliases.js';
+import { titleCase } from '../geo.js';
+import {
+	geoCandidates,
+	pickGeoMentions,
+	type GeoCandidate,
+	type GeoIndex,
+	type GeoItem,
+	type GeoMention,
+	type MentionWord,
+} from '../geoQuery';
+
+/** `neg`: winkNLP marks the token as inside a negation ("not dallas", "dont like austin"). */
+export type Tag = { start: number; end: number; pos: string; lemma: string; neg?: boolean };
+export type Metric = (typeof METRICS)[number];
+export type Dimension = {
+	type: string;
+	label: string;
+	value: string;
+	filter?: Record<string, unknown>;
+	/** Intent filter built per matched geo (see INTENTS in geoCanvasVocab.js). */
+	derive?: 'belowMedian' | 'aboveMedian' | 'nearCenter' | 'awayFromCenter' | 'userLocation';
+	/** Upstream field the /property URL cannot carry yet. */
+	needs?: string;
+};
+export type ChipKind = 'place' | 'metric' | 'dimension';
+export type Chip = {
+	id: string;
+	kind: ChipKind;
+	/** Normalized, corrected text shown on the bench line. */
+	label: string;
+	/** Raw text it came from (start..end in the raw query). */
+	original: string;
+	start: number;
+	end: number;
+	corrected: boolean;
+	metric?: Metric;
+	dimension?: Dimension;
+	/** A place resolved in the geo index (label is its display name). */
+	geo?: GeoItem;
+	/** Every raw span that named this place ("tx", "austin", "texas"), primary first. */
+	spans?: [number, number][];
+	/** A later chip replaced this one (the query streams: the latest place / filter wins). */
+	supersededBy?: string;
+};
+export type Correction = { original: string; corrected: string; start: number; end: number };
+export type Parsed = {
+	rawQuery: string;
+	normalizedQuery: string;
+	chips: Chip[];
+	keywords: string[];
+	entities: { type: 'place'; value: string; matched: boolean }[];
+	dimensions: Dimension[];
+	metrics: { key: string; label: string; field: string | null }[];
+	intent: { type: string; value: string } | null;
+	corrections: Correction[];
+};
+
+type Word = {
+	text: string;
+	norm: string;
+	start: number;
+	end: number;
+	pos: string;
+	lemma: string;
+	neg: boolean;
+};
+
+const STOP = new Set(STOP_WORDS);
+const PLACE_PREPS = new Set(PLACE_GUARDS.PLACE_PREPS);
+const COMMON_WORD_PLACES = new Set(PLACE_GUARDS.COMMON_WORD_PLACES);
+const PERSON_BEFORE = new Set(PLACE_GUARDS.PERSON_BEFORE);
+const PERSON_AFTER = new Set(PLACE_GUARDS.PERSON_AFTER);
+/** A one-word lowercase town smaller than this needs a cue too ("sausalito" alone is too vague). */
+const SMALL_TOWN = 50_000;
+/** Score that removes a candidate outright (not shown, not struck). */
+const NOISE = -20;
+// Part-of-speech tags that are never a keyword or a place (winkNLP universal tags).
+const SKIP_POS = new Set([
+	'VERB',
+	'AUX',
+	'ADV',
+	'PRON',
+	'DET',
+	'ADP',
+	'CCONJ',
+	'SCONJ',
+	'PART',
+	'INTJ',
+	'SYM',
+	'PUNCT',
+]);
+
+type Entry = { words: string[]; metric?: Metric; dimension?: Dimension };
+// Every vocabulary phrase as a word list, longest first, so "home value" wins over "home".
+const ENTRIES: Entry[] = [
+	...METRICS.flatMap((metric) => metric.words.map((p) => ({ words: p.split(' '), metric }))),
+	...DIMENSIONS.flatMap(({ words, ...dimension }) =>
+		words.map((p) => ({ words: p.split(' '), dimension: dimension as Dimension })),
+	),
+	...INTENTS.flatMap(({ words, ...intent }) =>
+		words.map((p) => ({
+			words: p.split(' '),
+			dimension: { type: 'intent', ...intent } as Dimension,
+		})),
+	),
+].sort((a, b) => b.words.length - a.words.length);
+const INTENT_MULTIGEN = ENTRIES.find((e) => e.dimension?.value === 'multiGen')!.dimension!;
+const VOCAB = new Set(ENTRIES.flatMap((e) => e.words));
+/** Entries by first word (longest first), so a word checks only the phrases it can start. */
+const ENTRY_BY_FIRST = new Map<string, typeof ENTRIES>();
+for (const e of ENTRIES) {
+	const list = ENTRY_BY_FIRST.get(e.words[0]) || [];
+	list.push(e);
+	ENTRY_BY_FIRST.set(e.words[0], list);
+}
+// Range and unit words are known words too: never "corrected" ("under" must not become "owner").
+const KNOWN = new Set([
+	...VOCAB,
+	...Object.values(RANGE_WORDS)
+		.flat()
+		.flatMap((p) => p.split(' ')),
+	...Object.values(RANGE_UNITS).flat(),
+	...Object.values(NUMBER_CUES).flat(),
+	'million',
+	'mil',
+	'thousand',
+	'grand',
+	'half',
+	'month',
+	'monthly',
+	'around',
+	'roughly',
+	'approximately',
+]);
+type CueKey = keyof typeof NUMBER_CUES;
+const CUE = Object.fromEntries(
+	Object.entries(NUMBER_CUES).map(([k, v]) => [k, new Set(v)]),
+) as Record<CueKey, Set<string>>;
+const ACRE_SQFT = 43560;
+const bound = (side: 'min' | 'max') => (side === 'max' ? '≤' : '≥');
+const RANGE_PHRASES = (['max', 'min'] as const)
+	.flatMap((side) => RANGE_WORDS[side].map((p) => ({ side, words: p.split(' ') })))
+	.sort((a, b) => b.words.length - a.words.length);
+
+/** Damerau–Levenshtein distance, stopping early past `max`. */
+export function editDistance(a: string, b: string, max = 2): number {
+	if (Math.abs(a.length - b.length) > max || b.length >= ROWS[0].length) return max + 1;
+	// Three rolling rows (transposition looks back two rows); no allocation per comparison.
+	let prev2 = ROWS[0];
+	let prev = ROWS[1];
+	let cur = ROWS[2];
+	for (let j = 0; j <= b.length; j++) prev[j] = j;
+	for (let i = 1; i <= a.length; i++) {
+		cur[0] = i;
+		let rowMin = i;
+		for (let j = 1; j <= b.length; j++) {
+			const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+			let v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+			if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+				v = Math.min(v, prev2[j - 2] + 1);
+			}
+			cur[j] = v;
+			if (v < rowMin) rowMin = v;
+		}
+		if (rowMin > max) return max + 1;
+		[prev2, prev, cur] = [prev, cur, prev2];
+	}
+	return prev[b.length];
+}
+const ROWS = [new Int32Array(64), new Int32Array(64), new Int32Array(64)];
+
+// Short words are too often real words to "fix" ("last" is not "least").
+const allowed = (word: string) => (word.length >= 7 ? 2 : word.length >= 5 ? 1 : 0);
+
+/**
+ * Best correction for an unknown word: the closest vocabulary word, else the closest geo name word
+ * (ties → bigger place). Returns null when nothing is close enough.
+ */
+export function correctWord(word: string, geoWords?: Map<string, number>): string | null {
+	const memo = memoFor(geoWords);
+	if (memo.has(word)) return memo.get(word)!;
+	const fixed = closestWord(word, geoWords);
+	memo.set(word, fixed);
+	return fixed;
+}
+
+// One memo per geo vocabulary (a new index brings a new map, so old answers drop with it).
+const memos = new WeakMap<object, Map<string, string | null>>();
+const NO_GEO = {};
+function memoFor(geoWords?: Map<string, number>) {
+	const key = geoWords || NO_GEO;
+	let memo = memos.get(key);
+	if (!memo) memos.set(key, (memo = new Map()));
+	return memo;
+}
+
+// Unit and range words fix with one edit from 4 letters ("undr", "rnet", "bedrom", "bedrms").
+const UNIT_WORDS = [
+	...new Set([
+		...Object.values(RANGE_UNITS).flat(),
+		...Object.values(RANGE_WORDS)
+			.flat()
+			.flatMap((p) => p.split(' ')),
+		'rent',
+	]),
+].filter((u) => u.length >= 4);
+function unitWord(word: string): string | null {
+	if (word.length < 4) return null;
+	const max = word.length >= 6 ? 2 : 1;
+	let best: string | null = null;
+	let bestD = max + 1;
+	for (const u of UNIT_WORDS) {
+		if (u[0] !== word[0]) continue;
+		const d = editDistance(word, u, max);
+		if (d < bestD) [best, bestD] = [u, d];
+	}
+	return best;
+}
+
+function closestWord(word: string, geoWords?: Map<string, number>): string | null {
+	const max = allowed(word);
+	if (!max) return null;
+	let best: string | null = null;
+	let bestD = max + 1;
+	for (const v of VOCAB) {
+		const d = editDistance(word, v, max);
+		// On a tie, keep the ending ("districs" → "districts", not "district").
+		const tie = d <= max && d === bestD && v.at(-1) === word.at(-1) && best?.at(-1) !== word.at(-1);
+		if (d < bestD || tie) [best, bestD] = [v, d];
+	}
+	if (geoWords) {
+		let bestPop = -1;
+		for (const [g, pop] of geoWords) {
+			if (g[0] !== word[0] && g[1] !== word[1]) continue;
+			const d = editDistance(word, g, max);
+			if (d < bestD || (d === bestD && best && !VOCAB.has(best) && pop > bestPop)) {
+				[best, bestD, bestPop] = [g, d, pop];
+			}
+		}
+	}
+	return best;
+}
+
+function splitWords(raw: string, tags: Tag[] | null): Word[] {
+	const words: Word[] = [];
+	// Numbers stay whole ("$400,000", "1.5m", "300k-500k"); words split on - . / _ ("bed2", "single-family").
+	for (const m of raw.matchAll(
+		/\$?\d[\d,]*(?:\.\d+)?[a-z0-9]*(?:-\$?\d[\d,]*(?:\.\d+)?[a-z]*)?|[a-z]+\d+[a-z]+|[a-z]+(?:['’][a-z]+)*/gi,
+	)) {
+		const text = m[0].replace(/,+$/, '');
+		const start = m.index!;
+		const end = start + text.length;
+		const tag = tags?.find((t) => t.start >= start && t.start < end);
+		words.push({
+			text,
+			norm: text.toLowerCase().replace(/['’]/g, ''),
+			start,
+			end,
+			pos: tag?.pos || '',
+			lemma: (tag?.lemma || '').toLowerCase(),
+			neg: !!tag?.neg,
+		});
+	}
+	return words;
+}
+
+const WORD_NUMBERS: Record<string, string> = {
+	one: '1',
+	two: '2',
+	three: '3',
+	four: '4',
+	five: '5',
+	six: '6',
+	seven: '7',
+	eight: '8',
+	nine: '9',
+	ten: '10',
+};
+
+/**
+ * Rewrite number phrases into the forms the filter step reads, one word per phrase:
+ * "three beds" → "3", "3/2" → "3x2", "2 to 3" → "2-3", "300 to 400k" / "300-400k" → "300k-400k",
+ * "$300k to $500k" → "300k-500k", "half a million" → "500k".
+ */
+function joinNumbers(raw: string, words: Word[]): Word[] {
+	const out: Word[] = [];
+	const suffix = (n: string) => /[km]$/.exec(n)?.[0] || '';
+	const bare = (n: string) => n.replace(/^\$/, '');
+	for (let i = 0; i < words.length; i++) {
+		const w = { ...words[i] };
+		const next = words[i + 1];
+		const join = (j: number, norm: string) => {
+			w.norm = norm;
+			w.end = words[j].end;
+			w.text = raw.slice(w.start, w.end);
+			i = j;
+		};
+		if (WORD_NUMBERS[w.norm] && next && /^b/.test(next.norm)) w.norm = WORD_NUMBERS[w.norm];
+		const lo = bare(w.norm);
+		const hiAt = next && /^(to|and)$/.test(next.norm) ? i + 2 : i + 1;
+		const hi = words[hiAt] && bare(words[hiAt].norm);
+		const gap = words[hiAt] && raw.slice(w.end, words[hiAt].start).trim();
+		const milAt = /^an?$/.test(next?.norm || '') ? i + 2 : i + 1;
+		if (w.norm === 'half' && /^mil/.test(words[milAt]?.norm || '')) {
+			join(milAt, '500k');
+		} else if (/^\d$/.test(lo) && /^\d$/.test(hi || '') && gap === '/') {
+			join(hiAt, `${lo}x${hi}`);
+		} else if (/^\d+$/.test(lo) && /^\d+[km]$/.test(hi || '') && (hiAt > i + 1 || gap === '-')) {
+			// The low side shares the high side's suffix when it is smaller ("300 to 400k").
+			if (+lo < parseFloat(hi!)) join(hiAt, `${lo}${suffix(hi!)}-${hi}`);
+		} else if (/^\d+[km]$/.test(lo) && /^\d+[km]$/.test(hi || '') && hiAt > i + 1) {
+			join(hiAt, `${lo}-${hi}`);
+		} else if (
+			/^\d$/.test(lo) &&
+			/^\d$/.test(hi || '') &&
+			hiAt > i + 1 &&
+			/^b/.test(words[hiAt + 1]?.norm || '')
+		) {
+			join(hiAt, `${lo}-${hi}`);
+		}
+		out.push(w);
+	}
+	return out;
+}
+
+/** `500k` → 500000, `$1.2m` → 1200000, `3` → 3. */
+export function parseAmount(text: string): number | null {
+	const m = /^\$?(\d+(?:[.,]\d+)*)(k|m)?$/i.exec(text.replace(/,(?=\d{3}\b)/g, ''));
+	if (!m) return null;
+	const n = Number(m[1].replace(/,/g, ''));
+	const mult = m[2]?.toLowerCase() === 'k' ? 1e3 : m[2]?.toLowerCase() === 'm' ? 1e6 : 1;
+	return Number.isFinite(n) ? n * mult : null;
+}
+
+const POSTFIX_MAX = new Set(['budget', 'max', 'maximum', 'tops', 'cap']);
+const OR_LESS = new Set(['less', 'under', 'below', 'lower', 'cheaper']);
+const MONTH = new Set(['month', 'monthly', 'mo', 'mon']);
+const AROUND = new Set(['around', 'about', 'approximately', 'approx', 'roughly', 'near', 'circa']);
+const SCALE: Record<string, number> = { million: 1e6, mil: 1e6, thousand: 1e3, grand: 1e3 };
+
+const money = (n: number) =>
+	n >= 1e6 ? `$${+(n / 1e6).toFixed(2)}M` : n >= 1e3 ? `$${+(n / 1e3).toFixed(1)}K` : `$${n}`;
+
+function matchAt(words: Word[], at: number, phrase: string[]) {
+	for (let k = 0; k < phrase.length; k++) {
+		const w = words[at + k];
+		if (!w || (w.norm !== phrase[k] && w.lemma !== phrase[k])) return false;
+	}
+	return true;
+}
+
+/**
+ * Bench chips worth sending: resolved places, whitelisted filters (a non-empty helpers/filter.ts
+ * filter) and metrics with profile data. Modifiers ("near", "best", "city") stay in `chips` only,
+ * where filter links still read them.
+ */
+/** True when the query names at least one resolved place; otherwise the canvas stays silent. */
+export function hasSignal(parsed: Parsed) {
+	return parsed.chips.some((c) => c.kind === 'place' && c.geo);
+}
+
+export function benchChips(parsed: Parsed) {
+	return parsed.chips.filter((c) =>
+		c.kind === 'place'
+			? !!c.geo
+			: c.kind === 'metric'
+				? !!c.metric?.field
+				: c.dimension?.type === 'intent' || Object.keys(c.dimension?.filter || {}).length > 0,
+	);
+}
+
+// ---------- want score: how much the user wants a place / filter (clause-local cues) ----------
+
+const alt = (list: string[]) =>
+	[...list]
+		.sort((a, b) => b.length - a.length)
+		.map((p) => p.replace(/ /g, '\\s+'))
+		.join('|');
+// A "don't want" cue directly before the chip (one non-number filler word at most: "not in austin").
+const NEG_BEFORE = new RegExp(
+	`\\b(?:${alt(WANT_CUES.NEG_BEFORE)})\\s+(?:(?:in|near|the|a|an|to|around|by)\\s+)?$`,
+);
+const PREFER_BEFORE = new RegExp(`\\b(?:${alt(WANT_CUES.PREFER_BEFORE)})\\s+(?:[a-z]+\\s+){0,3}$`);
+const PREFER_AFTER = new RegExp(
+	`^[\\s,]*(?:[a-z]+\\s+){0,2}?(?:${alt(WANT_CUES.PREFER_AFTER)})\\b`,
+);
+// A change of mind is sentence-wide: it caps every earlier preference.
+const CHANGE_MIND = new RegExp(`\\b(?:${alt(WANT_CUES.CHANGE_MIND)})\\b`, 'g');
+// "not too expensive" is not a complaint.
+const NEG_AFTER = new RegExp(`(?<!\\bnot\\s)\\b(?:${alt(WANT_CUES.NEG_AFTER)})\\b`);
+const NEG_WORD = /\b(?:not|no|never|dont|doesnt|didnt|wont|cant|isnt|arent)\b(?:\s+\S+){0,3}\s*$/;
+/** winkNLP negation counts only when its "not" is close and no other chip sits in between. */
+function negNear(
+	before: string,
+	offset: number,
+	start: number,
+	clear: (a: number, b: number) => boolean,
+) {
+	const m = NEG_WORD.exec(before);
+	return !!m && clear(offset + m.index, start);
+}
+const CLAUSE = /[,;.!?…]|\b(?:but|though|however|while|although)\b/g;
+/** Words a list joins: both stay ("austin or dallas", "condo or townhouse", "dallas, or maybe houston"). */
+const LISTED =
+	/^[\s,]*(?:(?:or|and|vs|versus|&|\/|compared? (?:to|with)|plus)(?:\s+(?:maybe|perhaps|possibly))?(?:\s+(?:a|an|the))?\b[\s,]*)?$/;
+
+/**
+ * Want score of the text span [start, end): −1 not wanted, 2 preferred, 1 neutral.
+ * `lower` is the lowercased query without apostrophes (same length as raw).
+ */
+function wantOf(
+	lower: string,
+	start: number,
+	end: number,
+	negTag: boolean,
+	clear: (from: number, to: number) => boolean,
+) {
+	let a = 0;
+	let b = lower.length;
+	for (const m of lower.matchAll(CLAUSE)) {
+		if (m.index! + m[0].length <= start) a = m.index! + m[0].length;
+		else if (m.index! >= end) {
+			b = m.index!;
+			break;
+		}
+	}
+	const before = lower.slice(a, start);
+	const after = lower.slice(end, b);
+	if (
+		NEG_BEFORE.test(before) ||
+		NEG_AFTER.test(after) ||
+		(negTag && negNear(before, a, start, clear))
+	)
+		return -1;
+	if (PREFER_BEFORE.test(before) || PREFER_AFTER.test(after)) return 2;
+	return 1;
+}
+
+/**
+ * Add nicknames (GEO_ALIASES) and Saint / Fort / Mount short forms ("st louis") to an index's
+ * name map, once per index. The alias target goes first, so it wins over a same-named town.
+ */
+const ALIASED = new WeakSet<GeoIndex>();
+const SHORT: Record<string, string> = { saint: 'st', fort: 'ft', mount: 'mt' };
+function withAliases(index: GeoIndex) {
+	if (ALIASED.has(index)) return index;
+	ALIASED.add(index);
+	const byPath = new Map(index.items.map((g) => [g.path, g]));
+	for (const [name, list] of [...index.byName]) {
+		const [first, ...rest] = name.split(' ');
+		if (SHORT[first] && rest.length) {
+			const key = [SHORT[first], ...rest].join(' ');
+			if (!index.byName.has(key)) index.byName.set(key, list);
+		}
+	}
+	for (const [alias, path] of Object.entries(GEO_ALIASES)) {
+		const item = byPath.get(path);
+		if (!item) continue;
+		const list = index.byName.get(alias) || [];
+		index.byName.set(alias, [item, ...list.filter((g) => g !== item)]);
+	}
+	return index;
+}
+
+export const geoLabel = (geo: Pick<GeoItem, 'name' | 'state' | 'type'>) =>
+	geo.type === 'state' ? geo.name : `${geo.name}, ${geo.state}`;
+
+/**
+ * Interpret a raw query. `tags` from the NLP worker (or null); `geo` is the offline geo index:
+ * with it, places are the geo names the sentence really means (weak side mentions dropped);
+ * without it, any run of leftover content words is a place.
+ */
+export function extractQuery(
+	raw: string,
+	tags: Tag[] | null = null,
+	geo?: GeoIndex,
+	prior?: (item: GeoItem) => number,
+): Parsed {
+	if (geo) withAliases(geo);
+	const geoWords = geo?.vocab;
+	const words = joinNumbers(raw, splitWords(raw, tags));
+	// Lowercase, apostrophes as spaces' stand-ins removed in place (same length: indexes match raw).
+	const lower = raw
+		.toLowerCase()
+		.replace(/['’]/g, ' ')
+		.replace(/\bdon t\b/g, 'dont ')
+		.replace(/\b(\w+)n t\b/g, '$1nt ');
+	// "…no, I changed my mind…": a preference said before the change no longer counts.
+	let changeAt = -1;
+	for (const m of lower.matchAll(CHANGE_MIND)) changeAt = m.index!;
+	const wantAt = (start: number, end: number) =>
+		Math.min(
+			start < changeAt ? 1 : 2,
+			wantOf(
+				lower,
+				start,
+				end,
+				words.some((w) => w.neg && w.start >= start && w.end <= end),
+				(a, b) => !chips.some((c) => c.kind !== 'place' && c.start >= a && c.end <= b),
+			),
+		);
+	const corrected = new Set<number>();
+	const corrections: Correction[] = [];
+	// 1. Spelling: unknown content words take the closest vocabulary or geo word.
+	for (const w of words) {
+		if (/\d/.test(w.norm) || STOP.has(w.norm) || KNOWN.has(w.norm) || KNOWN.has(w.lemma)) continue;
+		if (SKIP_POS.has(w.pos) || geoWords?.has(w.norm)) continue;
+		const fixed = unitWord(w.norm) || correctWord(w.norm, geoWords);
+		if (fixed && fixed !== w.norm) {
+			// An inflection ("closer" → "close") matches the word without counting as a typo.
+			if (w.norm.startsWith(fixed) || fixed.startsWith(w.norm)) {
+				w.norm = fixed;
+				continue;
+			}
+			corrections.push({ original: w.text, corrected: fixed, start: w.start, end: w.end });
+			corrected.add(words.indexOf(w));
+			w.norm = fixed;
+			w.lemma = '';
+		}
+	}
+	// 1b. Two-word names with a short typo ("sna francisco", "new yrok", "las vegs"): fix one side
+	// by one edit when the pair then names a place.
+	if (geo) {
+		for (let i = 0; i + 1 < words.length; i++) {
+			const pair = [words[i], words[i + 1]];
+			if (pair.some((w) => !/^[a-z]{3,}$/.test(w.norm) || STOP.has(w.norm))) continue;
+			if (geo.byName.has(`${pair[0].norm} ${pair[1].norm}`)) continue;
+			for (const [side, w] of pair.entries()) {
+				const other = pair[1 - side].norm;
+				const fixed = [...geoWords!.keys()].find(
+					(g) =>
+						g[0] === w.norm[0] &&
+						editDistance(w.norm, g, 1) === 1 &&
+						geo.byName.has(side ? `${other} ${g}` : `${g} ${other}`),
+				);
+				if (!fixed) continue;
+				corrections.push({ original: w.text, corrected: fixed, start: w.start, end: w.end });
+				corrected.add(i + side);
+				w.norm = fixed;
+				break;
+			}
+		}
+	}
+	const chips: Chip[] = [];
+	const used = new Array(words.length).fill(false);
+	const span = (from: number, to: number) => ({
+		start: words[from].start,
+		end: words[to].end,
+		original: raw.slice(words[from].start, words[to].end),
+		corrected: corrections.some((c) => c.start >= words[from].start && c.end <= words[to].end),
+	});
+	const add = (
+		kind: ChipKind,
+		label: string,
+		from: number,
+		to: number,
+		extra: Partial<Chip> = {},
+	) => {
+		for (let k = from; k <= to; k++) used[k] = true;
+		chips.push({ id: `${kind}:${words[from].start}`, kind, label, ...span(from, to), ...extra });
+	};
+	// 2. Filters from the whitelist (helpers/filter.ts ranges): "under 500k", "300k-500k",
+	// "3 beds", "3br", "3bd2ba", "2b 2b" (bed, then bath), "3x2".
+	type Unit = keyof typeof RANGE_UNITS;
+	const unitOf = (u = '') =>
+		(Object.keys(RANGE_UNITS) as Unit[]).find((k) => (RANGE_UNITS[k] as string[]).includes(u));
+	// A bare "b" is a bath only right after a bed ("2b 2b", "3 b 2 b"); later it is a bed again.
+	let bedEnd = -2;
+	let rentAt = -1;
+	const replaces = new Set<string>();
+	const rooms = (pairs: [number, Unit][], from: number, to: number) => {
+		const filter: Record<string, number> = {};
+		for (const [n, unit] of pairs) {
+			const bed =
+				unit === 'bed' || (unit === 'either' && filter.minBed === undefined && bedEnd !== from - 1);
+			filter[bed ? 'minBed' : 'minBath'] = n;
+		}
+		bedEnd = filter.minBed !== undefined && filter.minBath === undefined ? to : -2;
+		const label = [
+			filter.minBed !== undefined && `${filter.minBed}+ beds`,
+			filter.minBath !== undefined && `${filter.minBath}+ baths`,
+		]
+			.filter(Boolean)
+			.join(' · ');
+		return { label, filter };
+	};
+	const addFilter = (label: string, from: number, to: number, filter: Record<string, unknown>) =>
+		add('dimension', label, from, to, { dimension: { type: 'range', label, value: '', filter } });
+	for (let i = 0; i < words.length; i++) {
+		if (used[i]) continue;
+		const w = words[i].norm;
+		const glued = /^(\d{1,2})([a-z]+)(?:(\d{1,2})([a-z]+))?$/.exec(w);
+		const u1 = glued && unitOf(glued[2]);
+		const u2 = glued?.[3] ? unitOf(glued[4]) : undefined;
+		if (glued && u1 && (!glued[3] || u2)) {
+			const r = rooms([[+glued[1], u1], ...(u2 ? [[+glued[3], u2] as [number, Unit]] : [])], i, i);
+			addFilter(r.label, i, i, r.filter);
+			continue;
+		}
+		const cross = /^(\d)x(\d)$/.exec(w);
+		if (cross) {
+			const r = rooms(
+				[
+					[+cross[1], 'bed'],
+					[+cross[2], 'bath'],
+				],
+				i,
+				i,
+			);
+			addFilter(r.label, i, i, r.filter);
+			continue;
+		}
+		const between = /^(\$?[\d.,]+[km]?)-(\$?[\d.,]+[km]?)$/.exec(w);
+		if (between) {
+			// "300-400k": the low side shares the high side's suffix.
+			const tail = /[km]$/i.exec(between[2])?.[0] || '';
+			const loText = /[km]$/i.test(between[1]) ? between[1] : between[1] + tail;
+			const [lo, hi] = [parseAmount(loText), parseAmount(between[2])];
+			if (lo && hi && lo >= 1000 && hi > lo) {
+				addFilter(`Price ${money(lo)}–${money(hi)}`, i, i, { minPrice: lo, maxPrice: hi });
+				continue;
+			}
+		}
+		const roomSpan = /^(\d)-(\d)$/.exec(w);
+		const spanUnit = roomSpan && unitOf(words[i + 1]?.norm);
+		if (roomSpan && spanUnit && spanUnit !== 'either') {
+			const [lo, hi] = [+roomSpan[1], +roomSpan[2]];
+			const key = spanUnit === 'bed' ? 'Bed' : 'Bath';
+			addFilter(`${lo}–${hi} ${spanUnit}s`, i, i + 1, { [`min${key}`]: lo, [`max${key}`]: hi });
+			i++;
+			continue;
+		}
+		let amount = parseAmount(w);
+		if (amount === null) continue;
+		// "1.5 million", "500 thousand", "400 grand".
+		const scale = SCALE[words[i + 1]?.norm || ''];
+		let last = i;
+		if (scale) {
+			amount *= scale;
+			last = i + 1;
+		}
+		const unit = scale ? undefined : unitOf(words[i + 1]?.norm);
+		const before = RANGE_PHRASES.find(
+			(p) => i - p.words.length >= 0 && matchAt(words, i - p.words.length, p.words),
+		);
+		// "3 or 4 bedrooms": a room range.
+		const orHi = /^(or|to)$/.test(words[i + 1]?.norm || '')
+			? parseAmount(words[i + 2]?.norm || '')
+			: null;
+		const orUnit = orHi !== null ? unitOf(words[i + 3]?.norm) : undefined;
+		if (!scale && orUnit && orUnit !== 'either' && orHi! > amount && orHi! < 20) {
+			const key = orUnit === 'bed' ? 'Bed' : 'Bath';
+			addFilter(`${amount}–${orHi} ${orUnit}s`, i, i + 3, {
+				[`min${key}`]: amount,
+				[`max${key}`]: orHi,
+			});
+			i += 3;
+			continue;
+		}
+		const from = before ? i - before.words.length : i;
+		if (unit && amount < 20) {
+			// "at most 2 beds" / "under 3 baths" → max; otherwise a minimum ("3 beds" = 3+,
+			// "more than 2 baths" = 3+). The range words join the chip.
+			if (before?.side === 'max' && unit !== 'either') {
+				const key = unit === 'bed' ? 'Bed' : 'Bath';
+				addFilter(`≤ ${amount} ${unit}s`, from, i + 1, { [`max${key}`]: amount });
+			} else {
+				const n = before && CUE.strictMin.has(before.words.join(' ')) ? amount + 1 : amount;
+				const r = rooms([[n, unit]], i, i + 1);
+				addFilter(r.label, from, i + 1, r.filter);
+			}
+			i++;
+			continue;
+		}
+		// House or lot size: "at least 2000 sqft", "under 1500 square feet", "lot over 1 acre".
+		const sizeWord = scale ? '' : words[i + 1]?.norm || '';
+		const sqftLen = CUE.sqft.has(sizeWord)
+			? 1
+			: CUE.sqftPair.has(sizeWord) && CUE.sqftTail.has(words[i + 2]?.norm || '')
+				? 2
+				: 0;
+		const acre = CUE.acre.has(sizeWord);
+		if (sqftLen || acre) {
+			const lotWord = CUE.lot.has(words[from - 1]?.norm || '');
+			const lot = acre || lotWord;
+			const side = before?.side === 'max' ? 'max' : 'min';
+			const n = acre ? Math.round(amount * ACRE_SQFT) : amount;
+			const end = i + (acre ? 1 : sqftLen);
+			const shown = acre ? `${amount} acre${amount === 1 ? '' : 's'}` : `${amount} sqft`;
+			addFilter(`${lot ? 'Lot' : 'Size'} ${bound(side)} ${shown}`, lotWord ? from - 1 : from, end, {
+				[`${side}${lot ? 'Lot' : 'Sqft'}`]: n,
+			});
+			i = end;
+			continue;
+		}
+		// Year built: "built after 2010", "newer than 2015", "built before 1990".
+		if (!scale && /^\d{4}$/.test(w) && amount >= 1900 && amount <= 2100) {
+			let k = i;
+			while (k > i - 3 && CUE.year.has(words[k - 1]?.norm || '')) k--;
+			const cue = words.slice(k, i).map((x) => x.norm);
+			if (cue.some((x) => CUE.yearAnchor.has(x))) {
+				const side = cue.some((x) => CUE.yearMax.has(x)) ? 'max' : 'min';
+				addFilter(`Built ${bound(side)} ${amount}`, k, i, {
+					[`${side}Year`]: amount,
+				});
+				continue;
+			}
+		}
+		// HOA fee: "hoa under 200", "hoa fees below $300".
+		const hoaAt = [from - 1, from - 2].find(
+			(k) =>
+				CUE.hoa.has(words[k]?.norm || '') && (k === from - 1 || CUE.fee.has(words[k + 1].norm)),
+		);
+		if (hoaAt !== undefined && amount < 5000) {
+			const side = before?.side === 'min' ? 'min' : 'max';
+			addFilter(`HOA ${bound(side)} ${money(amount)}`, hoaAt, last, {
+				[`${side}Hoa`]: amount,
+			});
+			i = last;
+			continue;
+		}
+		// Postfix: "300k budget", "500k max", "400k tops", "500k or less", "$3000/month".
+		const after = words[last + 1]?.norm || '';
+		const orLess = after === 'or' && OR_LESS.has(words[last + 2]?.norm || '');
+		const monthAt = MONTH.has(after)
+			? last + 1
+			: /^(a|per)$/.test(after) && MONTH.has(words[last + 2]?.norm || '')
+				? last + 2
+				: -1;
+		if (!before && amount >= 1000 && (POSTFIX_MAX.has(after) || orLess || monthAt > 0)) {
+			const end = orLess ? last + 2 : monthAt > 0 ? monthAt : last + 1;
+			addFilter(`Price ≤ ${money(amount)}`, i, end, { maxPrice: amount });
+			if (monthAt > 0) rentAt = monthAt;
+			i = end;
+			continue;
+		}
+		// "around 500k": about ±10%; the cue word before it ("budget around") goes with it.
+		if (!before && amount >= 1000 && !/^\d{5}$/.test(w) && AROUND.has(words[i - 1]?.norm || '')) {
+			const from = POSTFIX_MAX.has(words[i - 2]?.norm || '') ? i - 2 : i - 1;
+			const [lo, hi] = [Math.round(amount * 0.9), Math.round(amount * 1.1)];
+			addFilter(`Price ${money(lo)}–${money(hi)}`, from, last, { minPrice: lo, maxPrice: hi });
+			i = last;
+			continue;
+		}
+		// A bare amount after a price ("under 500k, ok make it 600k") replaces that price's side.
+		const lastPrice =
+			!/^\d{5}$/.test(w) &&
+			[...chips]
+				.reverse()
+				.find((c) => c.dimension?.filter && /Price/.test(Object.keys(c.dimension.filter).join()));
+		if (!before && amount >= 1000 && lastPrice) {
+			const min =
+				'minPrice' in lastPrice.dimension!.filter! && !('maxPrice' in lastPrice.dimension!.filter!);
+			addFilter(`Price ${min ? '≥' : '≤'} ${money(amount)}`, i, last, {
+				[min ? 'minPrice' : 'maxPrice']: amount,
+			});
+			// "no 400k" is a correction, not a refusal.
+			replaces.add(chips.at(-1)!.id);
+			i = last;
+			continue;
+		}
+		if (before && amount >= 1000) {
+			// "between 300k and 500k": one span filter.
+			const hiAt =
+				words[last + 1]?.norm === 'and' || words[last + 1]?.norm === 'to' ? last + 2 : -1;
+			let hi = hiAt > 0 ? parseAmount(words[hiAt]?.norm || '') : null;
+			if (hi !== null && SCALE[words[hiAt + 1]?.norm || '']) hi *= SCALE[words[hiAt + 1].norm];
+			if (before.words[0] === 'between' && hi && hi > amount) {
+				const end = SCALE[words[hiAt + 1]?.norm || ''] ? hiAt + 1 : hiAt;
+				addFilter(`Price ${money(amount)}–${money(hi)}`, i - 1, end, {
+					minPrice: amount,
+					maxPrice: hi,
+				});
+				i = end;
+				continue;
+			}
+			const label = `Price ${bound(before.side)} ${money(amount)}`;
+			addFilter(label, i - before.words.length, last, {
+				[before.side === 'max' ? 'maxPrice' : 'minPrice']: amount,
+			});
+			i = last;
+		}
+	}
+	// A price with "rent" or "a month" nearby is a rental search ("rent under 2000").
+	const rentWord = words.findIndex((w, k) => !used[k] && (w.norm === 'rent' || MONTH.has(w.norm)));
+	if (
+		rentAt < 0 &&
+		rentWord >= 0 &&
+		chips.some((c) => /Price/.test(Object.keys(c.dimension?.filter || {}).join()))
+	)
+		rentAt = rentWord;
+	if (rentAt >= 0) addFilter('Rental', rentAt, rentAt, { searchPropertyStatus: 'FOR_RENT' });
+	// 3. Multi-word geo names claim their words before the vocabulary ("salt lake city").
+	const isContent = (w: Word, i: number) =>
+		!used[i] &&
+		!STOP.has(w.norm) &&
+		// A word of a place name counts whatever its tag ("springs" is tagged a verb).
+		(!SKIP_POS.has(w.pos) || !!geoWords?.has(w.norm)) &&
+		(!/\d/.test(w.norm) || /^\d{5}$/.test(w.norm));
+	const mentionWords = (): MentionWord[] =>
+		words.map((w, i) =>
+			isContent(w, i)
+				? { norm: w.norm, upper: /^[A-Z]/.test(w.text), corrected: corrected.has(i) }
+				: null,
+		);
+	const cands: GeoCandidate[] = geo ? geoCandidates(geo, mentionWords(), 2) : [];
+	const claim = (c: GeoCandidate, on: boolean) => {
+		for (let k = c.from; k <= c.to; k++) used[k] = on;
+	};
+	cands.forEach((c) => claim(c, true));
+	// 4. Vocabulary phrases, longest first.
+	for (let i = 0; i < words.length; i++) {
+		if (used[i]) continue;
+		const entry = [
+			...(ENTRY_BY_FIRST.get(words[i].norm) || []),
+			...(words[i].lemma !== words[i].norm ? ENTRY_BY_FIRST.get(words[i].lemma) || [] : []),
+		]
+			.sort((a, b) => b.words.length - a.words.length)
+			.find((e) => matchAt(words, i, e.words) && e.words.every((_, k) => !used[i + k]));
+		if (!entry) continue;
+		const to = i + entry.words.length - 1;
+		if (entry.metric) add('metric', entry.metric.label, i, to, { metric: entry.metric });
+		else {
+			const d = entry.dimension!;
+			// One chip per wish ("quiet suburb", "home for sale"); the extra words just join it.
+			const twin = chips.find((c) => c.dimension?.type === d.type && c.dimension.value === d.value);
+			if (twin) {
+				for (let k = i; k <= to; k++) used[k] = true;
+				twin.spans = [...(twin.spans || [[twin.start, twin.end]]), [words[i].start, words[to].end]];
+			} else add('dimension', d.label, i, to, { dimension: d });
+		}
+		i = to;
+	}
+	// 4b. Household: counted people size the bedrooms ("3 boys 1 girl, my wife and her parents").
+	// One room for the couple, one for live-in parents, kids two to a room by gender.
+	const NUM_WORD: Record<string, number> = {
+		one: 1,
+		a: 1,
+		an: 1,
+		two: 2,
+		three: 3,
+		four: 4,
+		five: 5,
+		six: 6,
+	};
+	const kidRooms = { boys: 0, girls: 0, kids: 0 };
+	let adults = 1;
+	let elders = 0;
+	let first = -1;
+	let last = -1;
+	for (let i = 0; i < words.length; i++) {
+		const w = words[i];
+		const group = (['boys', 'girls', 'kids', 'spouse', 'elders', 'elder'] as const).find(
+			(k) => CUE[k].has(w.norm) || CUE[k].has(w.lemma),
+		);
+		if (!group) continue;
+		const prev = words[i - 1]?.norm || '';
+		const n = /^\d{1,2}$/.test(prev) ? +prev : NUM_WORD[prev];
+		if (group === 'spouse') adults = 2;
+		else if (group === 'elders') elders = 2;
+		else if (group === 'elder') elders = Math.max(elders, 1);
+		else if (n) kidRooms[group] += n;
+		else continue;
+		if (first < 0) first = n ? i - 1 : i;
+		last = i;
+	}
+	const kidCount = kidRooms.boys + kidRooms.girls + kidRooms.kids;
+	// Parents count only when they live with a household ("condo for my mom" is not one).
+	if (elders && adults < 2 && !kidCount) elders = 0;
+	else if (elders && !chips.some((c) => c.dimension?.value === 'multiGen'))
+		chips.push({
+			id: `dimension:multiGen:${words[last].start}`,
+			kind: 'dimension',
+			label: 'Multigenerational',
+			...span(last, last),
+			dimension: INTENT_MULTIGEN,
+		});
+	const hasRooms = chips.some(
+		(c) => c.dimension?.type === 'range' && c.dimension.filter?.minBed !== undefined,
+	);
+	if ((kidCount || elders) && !hasRooms) {
+		const beds =
+			1 +
+			(elders ? 1 : 0) +
+			Math.ceil(kidRooms.boys / 2) +
+			Math.ceil(kidRooms.girls / 2) +
+			Math.ceil(kidRooms.kids / 2);
+		// The household count replaces the family default ("kids" → 3+ beds).
+		for (const c of chips)
+			if (c.dimension?.filter?.minBed !== undefined && c.dimension.type !== 'range') {
+				const { minBed, ...rest } = c.dimension.filter;
+				c.dimension = { ...c.dimension, filter: Object.keys(rest).length ? rest : undefined };
+			}
+		const label = `Household of ${adults + elders + kidCount} · ${beds}+ beds`;
+		chips.push({
+			id: `dimension:${words[first].start}`,
+			kind: 'dimension',
+			label,
+			...span(first, last),
+			dimension: { type: 'range', label, value: 'household', filter: { minBed: beds } },
+		});
+	}
+	// 5. Places.
+	if (geo) {
+		cands.forEach((c) => claim(c, false));
+		const single = geoCandidates(
+			geo,
+			mentionWords().map((w, i) => (cands.some((c) => i >= c.from && i <= c.to) ? null : w)),
+		);
+		const dropped: GeoMention[] = [];
+		// "prefer X" helps X survive a bigger place; "not X" sinks it (it may still show, struck).
+		const all = [...cands, ...single];
+		const named = new Set(
+			all.flatMap((c) => c.items.filter((g) => g.type === 'state').map((g) => g.state)),
+		);
+		// After a change of mind the next place named is the new pick.
+		const changeTo =
+			changeAt < 0
+				? -1
+				: Math.min(...all.map((c) => words[c.from].start).filter((s) => s > changeAt));
+		const wantOfCand = new Map<GeoCandidate, number>();
+		const boost = (c: GeoCandidate, item: GeoItem) => {
+			if (item.type !== 'state' && item.type !== 'zipcode' && !named.has(item.state)) {
+				// Guards: a person ("my friend Jackson") or a weak one-word name needs a cue.
+				const typed = (k: number) => words[k]?.text.toLowerCase() || '';
+				const prev = typed(c.from - 1);
+				const next = typed(c.to + 1);
+				if (PERSON_BEFORE.has(prev) || PERSON_AFTER.has(next)) return NOISE;
+				const oneWord = c.from === c.to;
+				const weak =
+					COMMON_WORD_PLACES.has(words[c.from].norm) || (!c.upper && item.population < SMALL_TOWN);
+				if (oneWord && weak && !PLACE_PREPS.has(prev)) return NOISE;
+			}
+			let w = wantOfCand.get(c);
+			if (w === undefined) wantOfCand.set(c, (w = wantAt(words[c.from].start, words[c.to].end)));
+			return w === 2 || (w >= 0 && words[c.from].start === changeTo) ? 3 : w < 0 ? -3 : 0;
+		};
+		const kept = pickGeoMentions(all, prior, dropped, boost);
+		const lastKept = Math.max(...kept.map((m) => m.parts[0].from));
+		// A real place said before the final one is shown too, as replaced (struck on the bench).
+		const earlier = dropped
+			.filter((m) => m.parts[0].to < lastKept)
+			.map((m) => ({ ...m, early: true }));
+		for (const m of [...kept, ...earlier] as (GeoMention & { early?: boolean })[]) {
+			const parts = [...m.parts].sort((a, b) => (a === m.parts[0] ? -1 : b === m.parts[0] ? 1 : 0));
+			const [first] = parts;
+			for (const c of parts) claim(c, true);
+			// "city san mateo" / "san mateo county": a type word next to the name picks that type.
+			const hint = chips.find(
+				(c) =>
+					c.dimension?.type === 'geoType' &&
+					(raw.slice(c.end, words[first.from].start).trim() === '' ||
+						raw.slice(words[first.to].end, c.start).trim() === ''),
+			)?.dimension!.value;
+			const typed =
+				hint &&
+				hint !== m.item.type &&
+				first.items.find((g) => g.type === hint && g.state === m.item.state);
+			if (typed) m.item = typed;
+			chips.push({
+				id: `place:${words[first.from].start}`,
+				kind: 'place',
+				label: geoLabel(m.item),
+				start: words[first.from].start,
+				end: words[first.to].end,
+				original: parts.map((c) => raw.slice(words[c.from].start, words[c.to].end)).join(' … '),
+				corrected: parts.some((c) => c.corrected),
+				geo: m.item,
+				spans: parts.map((c) => [words[c.from].start, words[c.to].end]),
+				...(m.early ? { supersededBy: 'later' } : {}),
+			});
+		}
+	}
+	// Without the index: runs of remaining content words ("san luis obispo", "austin tx", "78701").
+	let run: number[] = [];
+	const flush = () => {
+		if (run.length) {
+			const names = run.map((k) => words[k].norm);
+			// A trailing two-letter word after a name is a state code ("austin tx" → "Austin TX").
+			const code = names.length > 1 && names[names.length - 1].length === 2 ? names.pop()! : '';
+			add(
+				'place',
+				[titleCase(names.join(' ')), code.toUpperCase()].filter(Boolean).join(' '),
+				run[0],
+				run[run.length - 1],
+			);
+		}
+		run = [];
+	};
+	for (let i = 0; i < words.length && !geo; i++) {
+		const w = words[i];
+		const content = isContent(w, i);
+		// A comma ends a place unless a state code follows ("austin, tx").
+		const comma = run.length && raw.slice(words[run[run.length - 1]].end, w.start).includes(',');
+		if (!content || (comma && !(w.norm.length === 2 && i === words.length - 1))) flush();
+		if (content) run.push(i);
+	}
+	flush();
+	chips.sort((a, b) => a.start - b.start);
+	// 6. Final picks. Each chip gets a want score from its clause ("not dallas" −1, "rather pick
+	// dallas" 2, else 1). Unwanted chips are struck. Among places, the most wanted win; between
+	// equals the query streams: a later place replaces an earlier one unless a list joins them.
+	// A later filter replaces an earlier one on the same fields; a list merges them.
+	const want = new Map(chips.map((c) => [c.id, wantAt(c.start, c.end)]));
+	const placeChips = chips.filter((c) => c.kind === 'place');
+	for (const c of placeChips)
+		if (c.supersededBy === 'later')
+			c.supersededBy = placeChips.find((n) => n.start > c.start && n.supersededBy !== 'later')?.id;
+	const listed = (a: Chip, b: Chip) => LISTED.test(lower.slice(a.end, b.start));
+	const open = placeChips.filter((c) => !c.supersededBy);
+	for (const c of open) if (want.get(c.id)! < 0) c.supersededBy = c.id;
+	const wanted = open.filter((c) => !c.supersededBy);
+	const top = Math.max(...wanted.map((c) => want.get(c.id)!));
+	const best = wanted.filter((c) => want.get(c.id) === top);
+	for (const c of wanted) if (want.get(c.id)! < top) c.supersededBy = best[0].id;
+	for (let k = 1; k < best.length; k++) {
+		if (!listed(best[k - 1], best[k]))
+			for (const p of best.slice(0, k)) p.supersededBy ??= best[k].id;
+	}
+	// "not downtown", "without pool": an unwanted wish is struck too.
+	for (const c of chips)
+		if (c.dimension && !Object.keys(c.dimension.filter || {}).length && want.get(c.id)! < 0)
+			c.supersededBy = c.id;
+	const field = (key: string) => key.replace(/^(min|max)/, '');
+	const filterChips = chips.filter((c) => Object.keys(c.dimension?.filter || {}).length);
+	for (const [k, c] of filterChips.entries()) {
+		if (want.get(c.id)! < 0 && !replaces.has(c.id)) {
+			c.supersededBy = c.id;
+			continue;
+		}
+		const keys = Object.keys(c.dimension!.filter!);
+		const later = filterChips.slice(k + 1).find((n) => {
+			if (want.get(n.id)! < 0) return false;
+			// Min and max of one field are one filter: "300k-500k, actually up to 450k" → 450k.
+			const all = Object.keys(n.dimension!.filter!);
+			// A range is replaced by a later bound of its field ("300k-500k, actually up to 450k").
+			const range = keys.length === 2 && field(keys[0]) === field(keys[1]);
+			return range
+				? all.some((k) => field(k) === field(keys[0]))
+				: keys.every((k) => all.includes(k));
+		});
+		if (!later) continue;
+		const types = c.dimension!.filter!.propertyTypes as string[] | undefined;
+		if (types && listed(c, later)) {
+			// "condo or townhouse": one filter with both types.
+			const merged = [
+				...new Set([...types, ...(later.dimension!.filter!.propertyTypes as string[])]),
+			];
+			later.dimension = {
+				...later.dimension!,
+				filter: { ...later.dimension!.filter, propertyTypes: merged },
+			};
+			continue;
+		}
+		c.supersededBy = later.id;
+	}
+	const live = chips.filter((c) => !c.supersededBy);
+	const places = live.filter((c) => c.kind === 'place');
+	const dims = live.filter((c) => c.dimension).map((c) => c.dimension!);
+	const ranking = dims.find((d) => d.type === 'ranking');
+	// A correction counts only where it became a keyword (a fixed noise word is not shown).
+	const inChip = (c: Correction) =>
+		chips.some((chip) =>
+			(chip.spans || [[chip.start, chip.end]]).some(([a, b]) => c.start >= a && c.end <= b),
+		);
+	const kept = corrections.filter(inChip);
+	let normalized = raw;
+	for (const c of [...kept].reverse()) {
+		normalized = normalized.slice(0, c.start) + c.corrected + normalized.slice(c.end);
+	}
+	return {
+		rawQuery: raw,
+		normalizedQuery: normalized,
+		chips,
+		keywords: live.filter((c) => c.kind !== 'dimension').map((c) => c.label),
+		entities: places.map((c) => ({ type: 'place', value: c.label, matched: false })),
+		dimensions: dims,
+		metrics: live
+			.filter((c) => c.metric)
+			.map((c) => ({ key: c.metric!.key, label: c.metric!.label, field: c.metric!.field })),
+		intent: ranking ? { type: 'ranking', value: ranking.label } : null,
+		corrections: kept,
+	};
+}

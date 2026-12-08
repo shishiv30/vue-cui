@@ -1,3 +1,4 @@
+import { titleCase } from './geo';
 /**
  * Property listing query string ↔ SOA nearby-search filter fields.
  * URL enums are lowercase. SOA enums are uppercase.
@@ -29,6 +30,10 @@ const RANGE_FIELDS = [
 	{ key: 'price', min: 'minPrice', max: 'maxPrice' },
 	{ key: 'bed', min: 'minBed', max: 'maxBed' },
 	{ key: 'bath', min: 'minBath', max: 'maxBath' },
+	{ key: 'sqft', min: 'minSqft', max: 'maxSqft' },
+	{ key: 'lot', min: 'minLot', max: 'maxLot' },
+	{ key: 'year', min: 'minYear', max: 'maxYear' },
+	{ key: 'hoa', min: 'minHoa', max: 'maxHoa' },
 ];
 
 const FLAG_FIELDS = [
@@ -262,3 +267,27 @@ export const FILTER_PROPERTY_STATUSES = [
 	{ value: 'sold', label: 'Sold' },
 	{ value: 'rental', label: 'Rental' },
 ];
+
+/** Filter label of a property type value: `single_family` → "Single Family". */
+export function propertyTypeLabel(value: string) {
+	return titleCase(String(value).replace(/_/g, ' '));
+}
+
+const STATUS_WORDS: Record<string, string> = { sold: 'sold', rental: 'for rent' };
+
+/**
+ * Search page heading: "<type | Homes> <for sale | sold | for rent> in <place>", or
+ * "... nearby <poi>" for a point-of-interest search (a school). One selected type names it.
+ */
+export function searchHeading(opts: {
+	place?: string;
+	poi?: string;
+	propertyTypes?: string[];
+	status?: string;
+}): string | null {
+	const { place, poi, propertyTypes = [], status = '' } = opts;
+	if (!place && !poi) return null;
+	const what = propertyTypes.length === 1 ? propertyTypeLabel(propertyTypes[0]) : 'Homes';
+	const verb = STATUS_WORDS[status] || 'for sale';
+	return poi ? `${what} ${verb} nearby ${poi}` : `${what} ${verb} in ${place}`;
+}

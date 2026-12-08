@@ -20,6 +20,8 @@ export interface HeaderSearch {
 export interface HeaderUiModel {
 	name: string;
 	sticky: 'true' | 'false';
+	/** Hide the header on scroll down and show it on scroll up. Default true. */
+	autoHide?: boolean;
 	className: string;
 	search?: HeaderSearch;
 	menu: HeaderMenuItem[];

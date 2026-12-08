@@ -49,3 +49,5 @@ For human verification (look and feel, interaction):
 ## Changelog
 
 - 2026-11-24: created (docs-maintainer)
+
+- 2026-12-08: `mergeMaxZoom` (16) renamed `groupLevel`, default 13. Past it (fractional zoom too) only pins at the same lat/lng stay grouped.

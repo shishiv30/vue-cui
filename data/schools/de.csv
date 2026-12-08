@@ -1,0 +1,412 @@
+id,nces_id,soa_id,name,level,grades,mode,type,district_id,district_name,street,city,state,zip,county_fips,lat,lng,rating,review_count,enrollment,source
+00249362,00249362,1000202,Holy Cross School,combined,PK-8,private,,,,631 South State Street,Dover,DE,19901,,39.150864,-75.520752,,16,,soa
+00249373,00249373,1000203,Holy Rosary Elementary School,combined,"PK, K-8",private,,,,3210 Philadelphia Pike,Claymont,DE,19703,,39.799099,-75.462097,,,,soa
+00249431,00249431,1000206,St. Peter Catholic School,combined,PK-8,private,,,,515 Harmony Street,New Castle,DE,19720,,39.662781,-75.563835,,4,,soa
+00249442,00249442,1000207,Holy Angels Elementary School,combined,"PK, K-8",private,,,,82 Possum Park Road,Newark,DE,19711,,39.698727,-75.722588,,13,,soa
+00249464,00249464,1000209,All Saints Catholic School,combined,PK-8,private,,,,907 New Road,Wilmington,DE,19805,,39.740189,-75.597763,,4,,soa
+00249475,00249475,1000210,Immaculate Heart Of Mary,combined,PK-8,private,,,,1000 Shipley Road,Wilmington,DE,19803,,39.782722,-75.519402,,2,,soa
+00249486,00249486,1000211,Padua Academy,high,9-12,private,,,,905 North Broom Street,Wilmington,DE,19806,,39.751434,-75.563057,,5,,soa
+00249497,00249497,1000289,Salesianum School,high,9-12,private,,,,1801 North Broom Street,Wilmington,DE,19802,,39.761063,-75.549416,,1,,soa
+00249511,00249511,1000212,St Ann School,combined,PK-8,private,,,,2006 Shallcross Avenue,Wilmington,DE,19806,,39.762142,-75.564148,,5,,soa
+00249522,00249522,1000213,St Anthony Of Padua Grade School,combined,PK-8,private,,,,1715 West 9th Street,Wilmington,DE,19805,,39.752712,-75.567314,,4,,soa
+00249533,00249533,1000214,St. Catherine of Siena School,combined,"PK, K-8",private,,,,2501 Centerville Road,Wilmington,DE,19808,,39.749298,-75.624199,,,,soa
+00249544,00249544,1000215,St Edmond's Academy,combined,PK-8,private,,,,2120 Veale Road,Wilmington,DE,19810,,39.802666,-75.489006,,1,,soa
+00249555,00249555,1000216,St. Hedwig Elementary School,combined,"PK, K-8",private,,,,304 S Harrison Street,Wilmington,DE,19805,,39.741188,-75.565674,,,,soa
+00249566,00249566,1000217,St John The Beloved School,combined,PK-8,private,,,,905 Milltown Road,Wilmington,DE,19808,,39.734295,-75.65731,,8,,soa
+00249577,00249577,1000218,St Mark's High School,high,9-12,private,,,,2501 Pike Creek Road,Wilmington,DE,19808,,39.717937,-75.689262,,5,,soa
+00249588,00249588,1000219,St Mary Magdalen School,combined,PK-8,private,,,,9 Sharpley Road,Wilmington,DE,19803,,39.793949,-75.549187,,4,,soa
+00249602,00249602,1000221,St. Paul Elementary School,combined,"PK, K-8",private,,,,312 N Van Buren St,Wilmington,DE,19805,,39.744202,-75.562241,,,,soa
+00249613,00249613,1000222,St Peter Cathedral School,combined,PK-8,private,,,,310 West 6th Street,Wilmington,DE,19801,,39.742619,-75.552917,,3,,soa
+00249624,00249624,1000223,St. Thomas the Apostle,combined,"PK, K-8",private,,,,201 Bayard Ave,Wilmington,DE,19805,,39.748577,-75.576332,,,,soa
+00249646,00249646,1000224,Ursuline Academy,elementary,K-5,private,,,,1106 Pennsylvania Avenue,Wilmington,DE,19806,,39.752617,-75.558693,,10,,soa
+00249657,00249657,1000225,Archmere Academy,high,9-12,private,,,,3600 Philadelphia Pike,Claymont,DE,19703,,39.803738,-75.455238,,13,,soa
+00249668,00249668,1000226,St. Helena School,combined,"PK, K-8",private,,,,210 Bellefonte Ave,Wilmington,DE,19809,,39.769146,-75.502373,,,,soa
+00249715,00249715,1000227,Wilmington Friends School,combined,PK-12,private,,,,101 School Road,Wilmington,DE,19803,,39.769089,-75.550407,,13,,soa
+00249737,00249737,1000228,St. Andrew's School,high,9-12,private,,,,350 Noxontown Road,Middletown,DE,19709,,39.433819,-75.689354,,4,,soa
+00249748,00249748,1000229,West Center School,combined,1-8,private,,,,1418 Yoder Drive,Hartly,DE,19953,,39.147739,-75.640656,,,,soa
+00249781,00249781,1000381,Newark Center For Creative Learning,combined,K-8,private,,,,401 Phillips Avenue,Newark,DE,19711,,39.670948,-75.755272,,16,,soa
+00249792,00249792,1000231,The Pilot School,combined,n/a,private,,,,208 Woodlawn Road,Wilmington,DE,19803,,39.818939,-75.555305,,7,,soa
+00249806,00249806,1000232,Seaford Christian Academy,combined,"PK, K-9",private,,,,110 Holly Street,Seaford,DE,19973,,38.645912,-75.618668,,1,,soa
+00249817,00249817,1000233,Albert Einstein Academy,elementary,K-5,private,,,,101 Garden of Eden Road,Wilmington,DE,19803,,39.810459,-75.552925,,17,,soa
+00249828,00249828,1000965,The Tatnall School,combined,"PK, K-12",private,,,,1501 Barley Mill Road,Wilmington,DE,19807,,39.767628,-75.615303,,,,soa
+00249839,00249839,1000290,Sanford School,combined,"PK, K-12",private,,,,6900 Lancaster Pike,Hockessin,DE,19707,,39.787609,-75.696602,,27,,soa
+00249861,00249861,1000235,Tower Hill School,combined,PK-12,private,,,,2813 West 17th Street,Wilmington,DE,19806,,39.76416,-75.578247,,1,,soa
+00249872,00249872,1000331,Elementary Workshop Montessori School,elementary,"PK, K-4",private,,,,502 North Pine Street,Wilmington,DE,19801,,39.738876,-75.544426,,3,,soa
+00249883,00249883,1000335,Centreville Layton School,combined,K-12,private,,,,6201 Kennett Pike,Wilmington,DE,19807,,39.830032,-75.623627,,3,,soa
+00249908,00249908,1000238,Capitol Baptist School,combined,PK-12,private,,,,401 Kesselring Avenue,Dover,DE,19904,,39.136623,-75.540092,,,,soa
+00249919,00249919,1000239,Fairwinds Christian School,combined,PK-12,private,,,,801 Seymour Road,Bear,DE,19701,,39.644604,-75.645859,,3,,soa
+00249963,00249963,1000241,Greenwood Mennonite School,combined,PK-12,private,,,,12802 MENNONITE SCHOOL RD,Greenwood,DE,19950,,38.817238,-75.597527,,1,,soa
+00249996,00249996,1000243,Milford Christian School,combined,K-12,private,,,,6062 Old Shawnee Road,Milford,DE,19963,,38.905354,-75.4478,,,,soa
+00250061,00250061,1000245,Concord Christian Academy,combined,PK-12,private,,,,2510 Marsh Road,Wilmington,DE,19810,,39.824615,-75.487312,,15,,soa
+00250072,00250072,1000246,Christian Tabernacle Academy,combined,"PK, K-12",private,,,,18962 Johnson Rd,Lincoln,DE,19960,,38.870369,-75.40493,,,,soa
+00250108,00250108,1000350,The College School,combined,1-8,private,,,,459 Wyoming Road,Newark,DE,19716,,39.675919,-75.737236,,2,,soa
+00250141,00250141,1000248,Aletheia Christian School & Daycare Center,combined,"PK, K-8",private,,,,91 Salem Church Rd,Newark,DE,19713,,39.670887,-75.699059,,,,soa
+00250152,00250152,1000249,Green Hill,combined,1-8,private,,,,1936 Seeneytown Road,Dover,DE,19904,,39.209568,-75.634377,,,,soa
+00250174,00250174,1000251,Wileys School,combined,1-8,private,,,,21 Sharon Hill Road,Dover,DE,19904,,39.175171,-75.629829,,,,soa
+00250243,00250243,1000252,David G. Fleagle School,combined,2-7,private,,,,10030 Old Furnace Road,Seaford,DE,19973,,38.6745,-75.576103,,,,soa
+00250254,00250254,1000253,Wilmington Junior Academy,combined,PK-8,private,,,,3001 Millcreek Road,Wilmington,DE,19808,,39.751244,-75.666313,,,,soa
+01604318,01604318,1000254,St Elizabeth Elementary School,combined,"PK, K-8",private,,,,1500 Cedar Street,Wilmington,DE,19805,,39.738102,-75.572723,,1,,soa
+01604362,01604362,1000255,St. Elizabeth High School,high,9-12,private,,,,1500 Cedar St,Wilmington,DE,19805,,39.738113,-75.572716,,4,,soa
+01609906,01609906,1000256,Epworth Christian School,combined,PK-8,private,,,,14511 Sycamore Road,Laurel,DE,19956,,38.596935,-75.493729,,,,soa
+01612883,01612883,1000257,The Independence School,combined,PK-8,private,,,,1300 Paper Mill Road,Newark,DE,19711,,39.744217,-75.713799,,54,,soa
+01922283,01922283,1000258,Red Lion Christian Academy,combined,PK-12,private,,,,1390 Red Lion Road,Bear,DE,19701,,39.597427,-75.671852,,7,,soa
+01922294,01922294,1000259,Sharon Temple Adventist Elementary School,combined,K-8,private,,,,2001 Washington Street,Wilmington,DE,19802,,39.754967,-75.543907,,,,soa
+01922308,01922308,1000260,Central Christian School,combined,1-12,private,,,,220 West Denneys Road,Dover,DE,19904,,39.170143,-75.647522,,,,soa
+01922352,01922352,1000261,Caravel Academy,combined,PK-12,private,,,,2801 Del Laws Road,Bear,DE,19701,,39.598103,-75.715431,,21,,soa
+02015536,02015536,1000262,Rose Valley School,combined,1-8,private,,,,361 Rose Valley School Road,Dover,DE,19904,,39.141064,-75.600143,,,,soa
+02015809,02015809,1000263,Highland Mennonite School,combined,1-10,private,,,,180 School Bell Road,Bear,DE,19701,,39.653698,-75.647324,,,,soa
+100000400012,100000400012,,Charter School of Wilmington,high,9-12,charter,regular,1000004,Charter School of Wilmington,100 North duPont Road,Wilmington,DE,19807,10003,39.753642,-75.587488,,,971,ccd
+100000500013,100000500013,,Positive Outcomes Charter School,high,7-12,charter,regular,1000005,Positive Outcomes Charter School,3337 South DuPont Highway,Camden,DE,19934,10001,39.10835,-75.538757,,,122,ccd
+100000600017,100000600017,,East Side Charter School,elementary,K-8,charter,regular,1000006,East Side Charter School,3000 North Claymont Street,Wilmington,DE,19802,10003,39.751544,-75.522728,,,446,ccd
+100000700070,100000700070,,Campus Community School,elementary,K-8,charter,regular,1000007,Campus Community School,350 Pear Street,Dover,DE,19904,10001,39.165053,-75.536993,,,403,ccd
+100001000079,100001000079,,Edison (Thomas A.) Charter School,elementary,K-8,charter,regular,1000010,Edison (Thomas A.) Charter School,2200 North Locust Street,Wilmington,DE,19802,10003,39.748365,-75.532709,,,601,ccd
+100001100091,100001100091,,Sussex Academy,combined,K-12,charter,regular,1000011,Sussex Academy,21150 Airport Road,Georgetown,DE,19947,10005,38.697175,-75.368097,,,1158,ccd
+100001400106,100001400106,,Kuumba Academy Charter School,elementary,K-8,charter,regular,1000014,Kuumba Academy Charter School,1200 North French Street,Wilmington,DE,19801,10003,39.74677,-75.544101,,,599,ccd
+100001500112,100001500112,,Newark Charter School,combined,K-12,charter,regular,1000015,Newark Charter School,200 McIntire Drive,Newark,DE,19711,10003,39.653141,-75.787829,,,3047,ccd
+100001600143,100001600143,,Delaware Military Academy,high,9-12,charter,regular,1000016,Delaware Military Academy,112 Middleboro Road,Wilmington,DE,19804,10003,39.721594,-75.585126,,,567,ccd
+100001700144,100001700144,,Academy Of Dover Charter School,elementary,K-8,charter,regular,1000017,Academy of Dover Charter School,104 Saulsbury Road,Dover,DE,19904,10001,39.161793,-75.544382,,,415,ccd
+100001800122,100001800122,,Providence Creek Academy Charter School,elementary,K-8,charter,regular,1000018,Providence Creek Academy Charter School,273 West Duck Creek Road,Clayton,DE,19938,10001,39.294338,-75.646303,,,741,ccd
+100001900123,100001900123,,MOT Charter School,combined,K-12,charter,regular,1000019,MOT Charter School,1156 Levels Road,Middletown,DE,19709,10003,39.422675,-75.740239,,,1396,ccd
+100002400256,100002400256,,Charter School of New Castle,elementary,K-8,charter,regular,1000024,Charter School of New Castle,170 Lukens Drive,New Castle,DE,19720,10003,39.678269,-75.54525,,,764,ccd
+100002600259,100002600259,,Odyssey Charter School,combined,K-12,charter,regular,1000026,Odyssey Charter School,4409 Lancaster Pike,Wilmington,DE,19805,10003,39.759383,-75.598801,,,2192,ccd
+100005000342,100005000342,,Las Americas ASPIRA Academy,combined,K-12,charter,regular,1000050,Las Americas Aspira Academy,326 Ruthar Drive,Newark,DE,19711,10003,39.68773,-75.702281,,,1444,ccd
+100005200346,100005200346,,Gateway Charter School,elementary,K-8,charter,regular,1000052,Gateway Charter School,2501 Centerville Road,Wilmington,DE,19808,10003,39.749515,-75.625743,,,191,ccd
+100005300359,100005300359,,Academia Antonia Alonso,elementary,K-7,charter,regular,1000053,Academia Antonia Alonso,300 North Wakefield Drive,Newark,DE,19702,10003,39.662352,-75.675389,,,805,ccd
+100005400362,100005400362,,First State Montessori Academy,elementary,K-8,charter,regular,1000054,First State Montessori Academy,NULL NULL,Wilmington,DE,19801,10003,39.74483,-75.545531,,,643,ccd
+100005500363,100005500363,,Early College School at Del State,high,7-12,charter,regular,1000055,Early College High School at Del State,1570 North DuPont Highway,Dover,DE,19901,10001,39.194682,-75.550354,,,533,ccd
+100005700368,100005700368,,First State Military Academy,high,9-12,charter,regular,1000057,First State Military Academy,355 West Duck Creek Road P.O.  Box 888,Clayton,DE,19938,10001,39.293361,-75.638188,,,416,ccd
+100005900372,100005900372,,Freire Charter School,high,8-12,charter,regular,1000059,Freire Charter School Wilmington,201 West 14th Street,Wilmington,DE,19801,10003,39.74992,-75.546661,,,411,ccd
+100006200373,100006200373,,Great Oaks Charter School,high,9-12,charter,regular,1000062,Great Oaks Charter School,1200 North French St,Wilmington,DE,19801,10003,39.74677,-75.544101,,,145,ccd
+100006300387,100006300387,,Sussex Montessori School,elementary,K-6,charter,regular,1000063,Sussex Montessori School,24970 Dairy Lane,Seaford,DE,19973,10005,38.645386,-75.639406,,,439,ccd
+100008000014,100008000014,1000005,Meredith (Everett) Middle School,middle,6-8,public,regular,1000080,Appoquinimink School District,504 South Broad Street,Middletown,DE,19709,10003,39.44318,-75.716111,5,10,927,ccd+soa
+100008000024,100008000024,1000006,Middletown High School,high,9-12,public,regular,1000080,Appoquinimink School District,120 Silver Lake Road,Middletown,DE,19709,10003,39.449831,-75.692653,7,5,1235,ccd+soa
+100008000026,100008000026,1000007,Redding (Louis L.) Middle School,middle,6-8,public,regular,1000080,Appoquinimink School District,201 New Street,Middletown,DE,19709,10003,39.452205,-75.709851,3,2,478,ccd+soa
+100008000027,100008000027,1000008,Silver Lake Elementary School,elementary,1-5,public,regular,1000080,Appoquinimink School District,200 East Cochran Street,Middletown,DE,19709,10003,39.446789,-75.709947,6,5,570,ccd+soa
+100008000028,100008000028,1000009,Townsend Elementary School,elementary,1-5,public,regular,1000080,Appoquinimink School District,126 Main Street 126 Main Street,Townsend,DE,19734,10003,39.395999,-75.688111,8,,434,ccd+soa
+100008000103,100008000103,,Appoquinimink PreSchool Center,other,PK-PK,public,special,1000080,Appoquinimink School District,502 South Broad Street,Middletown,DE,19709,10003,39.443328,-75.717695,,,144,ccd
+100008000121,100008000121,1000325,Loss (Olive B.) Elementary School,elementary,1-5,public,regular,1000080,Appoquinimink School District,200 Brennan Boulevard,Bear,DE,19701,10003,39.561102,-75.741846,8,5,559,ccd+soa
+100008000142,100008000142,1000387,Brick Mill Elementary School,elementary,1-5,public,regular,1000080,Appoquinimink School District,378 Brick Mill Road,Middletown,DE,19709,10003,39.458893,-75.686509,5,1,490,ccd+soa
+100008000178,100008000178,1000415,Cedar Lane Early Childhood Center,elementary,K-K,public,regular,1000080,Appoquinimink School District,1221 Cedar Lane Road,Middletown,DE,19709,10003,39.503195,-75.687366,,1,268,ccd+soa
+100008000222,100008000222,1000931,Waters (Alfred G.) Middle School,middle,6-8,public,regular,1000080,Appoquinimink School District,1235 Cedar Lane Road,Middletown,DE,19709,10003,39.503522,-75.689128,7,5,903,ccd+soa
+100008000225,100008000225,1000932,Appoquinimink High School,high,9-12,public,regular,1000080,Appoquinimink School District,1080 Bunker Hill Road,Middletown,DE,19709,10003,39.454185,-75.747458,5,4,1399,ccd+soa
+100008000314,100008000314,1000973,Townsend Early Childhood Center,elementary,K-K,public,regular,1000080,Appoquinimink School District,10 Brook Ramble Lane,Townsend,DE,19734,10003,39.395383,-75.686667,,,192,ccd+soa
+100008000332,100008000332,1000011,Cedar Lane Elementary School,elementary,1-5,public,regular,1000080,Appoquinimink School District,1259 Cedar Lane Road,Middletown,DE,19709,10003,39.501485,-75.687583,8,3,596,ccd+soa
+100008000339,100008000339,1000976,Bunker Hill Elementary School,elementary,1-5,public,regular,1000080,Appoquinimink School District,1070 Bunker Hill Road,Middletown,DE,19709,10003,39.455403,-75.743882,5,4,577,ccd+soa
+100008000347,100008000347,1000990,Old State Elementary School,elementary,1-5,public,regular,1000080,Appoquinimink School District,580 Tony Marchio Drive,Townsend,DE,19734,10003,39.436596,-75.65116,7,3,788,ccd+soa
+100008000348,100008000348,1000991,Spring Meadow Early Childhood Center,elementary,K-K,public,regular,1000080,Appoquinimink School District,611 Campus Drive,Townsend,DE,19734,10003,39.436007,-75.648392,,1,201,ccd+soa
+100008000380,100008000380,1001234,Lorewood Grove Elementary School,elementary,1-5,public,regular,1000080,Appoquinimink School District,820 Mapleton Ave.,Middletown,DE,19709,10003,39.533002,-75.680254,7,8,454,ccd+soa
+100008000390,100008000390,1001235,Odessa High School,high,9-12,public,regular,1000080,Appoquinimink School District,570 Tony Marchio Drive,Townsend,DE,19734,10003,39.438117,-75.652315,7,,1190,ccd+soa
+100008000391,100008000391,1001233,Cantwells Bridge Middle School,middle,6-8,public,regular,1000080,Appoquinimink School District,550 Tony Marchio Drive,Townsend,DE,19734,10003,39.438124,-75.650134,6,,854,ccd+soa
+100008000393,100008000393,1001269,Brick Mill Early Childhood Center,elementary,PK-K,public,regular,1000080,Appoquinimink School District,378 Brick Mill Road,Middletown,DE,19709,10003,39.458893,-75.686509,,,299,ccd+soa
+100008000394,100008000394,,Crystal Run Elementary School,other,,public,regular,1000080,Appoquinimink School District,1470 Aviator Wy,Middletown,DE,19709,10003,39.524921,-75.715564,,,387,ccd
+100017000029,100017000029,1000013,Cape Henlopen High School,high,9-12,public,regular,1000170,Cape Henlopen School District,1250 Kings Highway,Lewes,DE,19958,10005,38.757843,-75.149356,6,11,1918,ccd+soa
+100017000030,100017000030,1000014,H. O. Brittingham Elementary School,elementary,K-5,public,regular,1000170,Cape Henlopen School District,402 Mulberry Street,Milton,DE,19968,10005,38.780655,-75.318745,5,,497,ccd+soa
+100017000033,100017000033,1000015,Mariner Middle School,middle,6-8,public,regular,1000170,Cape Henlopen School District,16391 Harbeson Rd,Milton,DE,19968,10005,38.764522,-75.312362,4,6,682,ccd+soa
+100017000035,100017000035,1000016,Rehoboth Elementary School,elementary,K-5,public,regular,1000170,Cape Henlopen School District,500 Stockley Street,Rehoboth Beach,DE,19971,10005,38.709179,-75.088319,8,3,528,ccd+soa
+100017000036,100017000036,1000017,Lewes Elementary School,elementary,K-5,public,regular,1000170,Cape Henlopen School District,820 Savannah Road,Lewes,DE,19958,10005,38.768553,-75.146387,8,16,570,ccd+soa
+100017000037,100017000037,1000018,Beacon Middle School,middle,6-8,public,regular,1000170,Cape Henlopen School District,19483 John J. Williams Highway,Lewes,DE,19958,10005,38.714398,-75.148716,7,9,705,ccd+soa
+100017000140,100017000140,1000388,Milton Elementary School,elementary,K-5,public,regular,1000170,Cape Henlopen School District,512 Federal Street,Milton,DE,19968,10005,38.772032,-75.314879,7,4,565,ccd+soa
+100017000304,100017000304,1000019,Sussex Consortium,combined,PK-12,public,special,1000170,Cape Henlopen School District,17344 Sweetbriar Road,Lewes,DE,19958,10005,38.749112,-75.231624,,3,441,ccd+soa
+100017000382,100017000382,1001236,Love Creek Elementary School,elementary,K-5,public,regular,1000170,Cape Henlopen School District,19488 John J. Williams Hwy,Lewes,DE,19958,10005,38.716423,-75.152268,10,,681,ccd+soa
+100018000018,100018000018,1000020,Kent Elementary Intensive Learning Center,elementary,2-5,public,special,1000180,Caesar Rodney School District,5 Old North Road,Camden,DE,19934,10001,39.11981,-75.550031,,,26,ccd+soa
+100018000019,100018000019,1000389,Postlethwait Middle School Ilc,middle,6-8,public,,1000180,Caesar Rodney School District,2841 South State Street,Dover,DE,19901,,39.100079,-75.513191,,,,soa
+100018000038,100018000038,1000022,Allen Frear Elementary School,elementary,1-5,public,regular,1000180,Caesar Rodney School District,238 Sorghum Mill Road,Camden,DE,19934,10001,39.10171,-75.511851,8,6,633,ccd+soa
+100018000040,100018000040,1000024,Caesar Rodney High School,high,9-12,public,regular,1000180,Caesar Rodney School District,239 Old North Road,Camden,DE,19934,10001,39.118561,-75.541239,6,4,2242,ccd+soa
+100018000041,100018000041,1000025,Dover Air Force Base Middle School,middle,6-8,public,regular,1000180,Caesar Rodney School District,3100 Hawthorne Drive,Dover,DE,19901,10001,39.117689,-75.487902,9,3,132,ccd+soa
+100018000043,100018000043,1000027,John S. Charlton School,combined,PK-12,public,special,1000180,Caesar Rodney School District,278 Sorghum Mill Rd.,Camden,DE,19934,10001,39.102274,-75.510914,,,260,ccd+soa
+100018000044,100018000044,1000028,Major George S. Welch Elementary School,elementary,K-5,public,regular,1000180,Caesar Rodney School District,3100 Hawthorne Drive,Dover,DE,19901,10001,39.117689,-75.487902,10,12,362,ccd+soa
+100018000045,100018000045,1000029,Nellie Hughes Stokes Elementary School,elementary,1-5,public,regular,1000180,Caesar Rodney School District,3874 Upper King Road,Dover,DE,19904,10001,39.101245,-75.552681,5,,512,ccd+soa
+100018000046,100018000046,1000030,Star Hill Elementary School,elementary,PK-K,public,regular,1000180,Caesar Rodney School District,594 Voshells Mill/Star Hill Ro,Dover,DE,19901,10001,39.099512,-75.533589,,3,124,ccd+soa
+100018000047,100018000047,1000031,W. B. Simpson Elementary School,elementary,1-5,public,regular,1000180,Caesar Rodney School District,5 Old North Road,Camden,DE,19934,10001,39.11981,-75.550031,7,2,568,ccd+soa
+100018000048,100018000048,1000032,W. Reily Brown Elementary School,elementary,1-5,public,regular,1000180,Caesar Rodney School District,360 Webbs Lane,Dover,DE,19904,10001,39.131585,-75.538922,6,4,512,ccd+soa
+100018000071,100018000071,1000299,F. Niel Postlethwait Middle School,middle,6-8,public,regular,1000180,Caesar Rodney School District,2841 South State Street,Camden,DE,19934,10001,39.099829,-75.511493,3,5,615,ccd+soa
+100018000072,100018000072,1000300,Fred Fifer III Middle School,middle,6-8,public,regular,1000180,Caesar Rodney School District,109 East Camden-Wyoming Avenue,Camden,DE,19934,10001,39.116157,-75.550092,3,1,786,ccd+soa
+100018000284,100018000284,1000929,Fifer Middle School Ilc,middle,6-8,public,,1000180,Caesar Rodney School District,109 East Camden Wyoming Avenue,Camden,DE,19934,,39.116177,-75.550049,,,,soa
+100018000309,100018000309,1000033,J. Ralph McIlvaine Early Childhood Center,elementary,K-K,public,regular,1000180,Caesar Rodney School District,11 East Walnut 11 East Walnut,Magnolia,DE,19962,10001,39.072074,-75.474593,,6,479,ccd+soa
+100018000395,100018000395,1001259,David E. Robinson Elementary School,elementary,1-5,public,regular,1000180,Caesar Rodney School District,1038 Briarbush road,Wyoming,DE,19934,10001,39.080943,-75.505811,4,,574,ccd+soa
+100018000398,100018000398,1001258,Magnolia Middle School,middle,6-8,public,regular,1000180,Caesar Rodney School District,133 Thomas More Dr,Magnolia,DE,19962,10001,39.084299,-75.480358,2,,434,ccd+soa
+100019000011,100019000011,1000035,North Dover Elementary School,elementary,K-4,public,regular,1000190,Capital School District,855 College Road,Dover,DE,19904,10001,39.179149,-75.553717,8,4,340,ccd+soa
+100019000049,100019000049,1000036,Central Middle School,middle,7-8,public,,1000190,Capital School District,211 Delaware Avenue,Dover,DE,19901,,39.164421,-75.523117,4,7,,soa
+100019000050,100019000050,1000037,Dover High School,high,9-12,public,regular,1000190,Capital School District,One Dover High Drive,Dover,DE,19904,10001,39.156602,-75.573708,3,8,1867,ccd+soa
+100019000051,100019000051,1000038,East Dover Elementary School,elementary,K-4,public,regular,1000190,Capital School District,852 South Little Creek Road,Dover,DE,19901,10001,39.156382,-75.504918,3,2,338,ccd+soa
+100019000052,100019000052,1000039,Fairview Elementary School,elementary,K-4,public,regular,1000190,Capital School District,700 Walker Road,Dover,DE,19904,10001,39.169985,-75.539267,4,2,273,ccd+soa
+100019000053,100019000053,1000040,Hartly Elementary School,elementary,K-4,public,regular,1000190,Capital School District,2617 Arthursville Road 2617 Arthursville Road,Hartly,DE,19953,10001,39.166421,-75.716528,5,6,257,ccd+soa
+100019000054,100019000054,1000041,Kent County Community School,combined,PK-12,public,special,1000190,Capital School District,65-1 Carver Road,Dover,DE,19904,10001,39.161204,-75.540398,,,273,ccd+soa
+100019000055,100019000055,1000042,South Dover Elementary School,elementary,K-4,public,regular,1000190,Capital School District,955 South State Street,Dover,DE,19901,10001,39.14842,-75.519758,3,3,606,ccd+soa
+100019000056,100019000056,1000043,Towne Point Elementary School,elementary,K-4,public,regular,1000190,Capital School District,629 Buckson Drive,Dover,DE,19901,10001,39.178106,-75.521839,4,2,329,ccd+soa
+100019000057,100019000057,1000044,Booker T. Washington Elementary School,elementary,K-4,public,regular,1000190,Capital School District,901 Forest Street,Dover,DE,19904,10001,39.1597,-75.538985,5,3,315,ccd+soa
+100019000058,100019000058,1000045,William Henry Middle School,middle,5-5,public,regular,1000190,Capital School District,65 Carver Road,Dover,DE,19904,10001,39.161204,-75.540398,2,10,481,ccd+soa
+100019000328,100019000328,1000326,Kent County Secondary ILC,high,6-12,public,special,1000190,Capital School District,631 Ridgley Street- Suite 19,Dover,DE,19904,10001,39.164102,-75.53864,,1,86,ccd+soa
+100019000392,100019000392,,Capital Early Childhood Center,other,PK-PK,public,regular,1000190,Capital School District,198 Commerce Way,Dover,DE,19904,10001,39.151673,-75.551467,,,129,ccd
+100019000399,100019000399,,Middle School of Excellence,middle,6-8,public,regular,1000190,Capital School District,1 Patrick Lynn Drive,Dover,DE,19904,10001,39.176478,-75.539769,,,615,ccd
+100019000400,100019000400,,Middle School of Innovation,middle,6-8,public,regular,1000190,Capital School District,1 Patrick Lynn Drive,Dover,DE,19904,10001,39.176478,-75.539769,,,638,ccd
+100020000005,100020000005,1000046,Marshall (Thurgood) Elementary School,elementary,K-5,public,regular,1000200,Christina School District,101 Barrett Run Road,Newark,DE,19702,10003,39.645091,-75.683646,6,13,535,ccd+soa
+100020000010,100020000010,1000047,Douglass School,combined,2-12,public,special,1000200,Christina School District,1800 Prospect Road,Wilmington,DE,19805,10003,39.738272,-75.580483,,1,91,ccd+soa
+100020000117,100020000117,1000315,Keene (William B.) Elementary School,elementary,K-5,public,regular,1000200,Christina School District,200 LaGrange Avenue,Newark,DE,19702,10003,39.603614,-75.727961,5,6,461,ccd+soa
+100020000210,100020000210,1000048,Delaware School for the Deaf,combined,PK-12,public,special,1000200,Christina School District,630 East Chestnut Hill Road,Newark,DE,19713,10003,39.674431,-75.706368,,1,124,ccd+soa
+100020000214,100020000214,1000049,Wilson (Etta J.) Elementary School,elementary,K-5,public,regular,1000200,Christina School District,14 Forge Road,Newark,DE,19711,10003,39.716291,-75.707001,9,3,275,ccd+soa
+100020000217,100020000217,1000050,Stubbs Early Education Center,elementary,PK-K,public,regular,1000200,Christina School District,1100 North Pine Street,Wilmington,DE,19801,10003,39.744295,-75.540265,,6,135,ccd+soa
+100020000218,100020000218,1000051,Smith (Jennie E.) Elementary School,elementary,K-5,public,regular,1000200,Christina School District,142 Brennen Drive,Newark,DE,19713,10003,39.673719,-75.710104,7,4,442,ccd+soa
+100020000220,100020000220,,Pulaski Early Education Center,elementary,PK-K,public,regular,1000200,Christina School District,1300 Cedar Street,Wilmington,DE,19805,10003,39.736962,-75.570809,,,74,ccd
+100020000221,100020000221,1000053,McVey (Joseph M.) Elementary School,elementary,K-5,public,regular,1000200,Christina School District,908 Janice Drive,Newark,DE,19713,10003,39.655219,-75.748418,7,4,339,ccd+soa
+100020000223,100020000223,1000054,Maclary (R. Elisabeth) Elementary School,elementary,K-5,public,regular,1000200,Christina School District,300 St. Regis Drive,Newark,DE,19711,10003,39.701646,-75.735043,6,8,251,ccd+soa
+100020000224,100020000224,1000055,Leasure (May B.) Elementary School,elementary,K-5,public,regular,1000200,Christina School District,1015 Church Road,Newark,DE,19702,10003,39.621325,-75.680298,3,6,328,ccd+soa
+100020000227,100020000227,1000056,Pyle (Sarah) Academy,other,,public,alternative,1000200,Christina School District,263 Chapman Road,Newark,DE,19702,10003,39.667077,-75.67313,,,,ccd+soa
+100020000228,100020000228,1000057,Downes (John R.) Elementary School,elementary,K-5,public,regular,1000200,Christina School District,220 Casho Mill Road,Newark,DE,19711,10003,39.683519,-75.776666,7,5,357,ccd+soa
+100020000229,100020000229,1000058,Jones (Albert H.) Elementary School,elementary,K-5,public,regular,1000200,Christina School District,35 West Main Street,Newark,DE,19702,10003,39.667408,-75.662592,6,,327,ccd+soa
+100020000231,100020000231,1000059,Brookside Elementary School,elementary,K-5,public,regular,1000200,Christina School District,800 Marrows Road,Newark,DE,19713,10003,39.667945,-75.726821,4,4,272,ccd+soa
+100020000232,100020000232,1000060,The Bayard School,elementary,1-8,public,regular,1000200,Christina School District,200 South duPont Street,Wilmington,DE,19805,10003,39.74351,-75.571576,2,,545,ccd+soa
+100020000233,100020000233,1000061,The Bancroft School,combined,1-9,public,regular,1000200,Christina School District,700 North Lombard Street,Wilmington,DE,19801,10003,39.740801,-75.543946,1,1,535,ccd+soa
+100020000234,100020000234,1000062,Shue-Medill Middle School,middle,6-8,public,regular,1000200,Christina School District,1500 Capitol Trail,Newark,DE,19711,10003,39.697279,-75.705229,3,19,807,ccd+soa
+100020000235,100020000235,1000063,Kirk (George V.) Middle School,middle,6-8,public,regular,1000200,Christina School District,140 Brennen Drive,Newark,DE,19713,10003,39.672219,-75.710569,2,6,678,ccd+soa
+100020000236,100020000236,1000064,Gauger-Cobbs Middle School,middle,6-8,public,regular,1000200,Christina School District,50 Gender Road,Newark,DE,19713,10003,39.658553,-75.717969,3,9,734,ccd+soa
+100020000238,100020000238,1000065,Newark High School,high,8-12,public,regular,1000200,Christina School District,750 East Delaware Avenue,Newark,DE,19711,10003,39.680681,-75.738905,2,6,1055,ccd+soa
+100020000239,100020000239,1000066,Glasgow High School,high,9-12,public,regular,1000200,Christina School District,1901 South College Avenue,Newark,DE,19702,10003,39.630194,-75.741715,1,,907,ccd+soa
+100020000240,100020000240,1000067,Christiana High School,high,6-12,public,regular,1000200,Christina School District,190 Salem Church Road,Newark,DE,19713,10003,39.665237,-75.695504,5,9,1340,ccd+soa
+100020000305,100020000305,1000068,Brennen School (The),combined,PK-12,public,special,1000200,Christina School District,144 Brennen Drive,Newark,DE,19713,10003,39.674441,-75.711037,,1,458,ccd+soa
+100020000312,100020000312,1000070,Gallaher (Robert S.) Elementary School,elementary,K-5,public,regular,1000200,Christina School District,800 North Brownleaf Road,Newark,DE,19713,10003,39.68132,-75.677681,6,7,477,ccd+soa
+100020000316,100020000316,1000071,West Park Place Elementary School,elementary,K-5,public,regular,1000200,Christina School District,193 West Park Place,Newark,DE,19711,10003,39.673091,-75.762205,6,10,346,ccd+soa
+100020000323,100020000323,1000072,Brader (Henry M.) Elementary School,elementary,K-5,public,regular,1000200,Christina School District,350 Four Seasons Parkway,Newark,DE,19702,10003,39.625515,-75.753537,4,6,322,ccd+soa
+100020000343,100020000343,1000979,Oberle (William) Elementary School,elementary,K-5,public,regular,1000200,Christina School District,500 South Caledonia Way,Bear,DE,19701,10003,39.616026,-75.696187,6,3,548,ccd+soa
+100020000349,100020000349,,Christina Early Education Center,other,PK-PK,public,special,1000200,Christina School District,620 East Chestnut Hill Rd,Newark,DE,19713,10003,39.67245,-75.708891,,,313,ccd
+100023000118,100023000118,1000316,Southern Elementary School,elementary,K-5,public,regular,1000230,Colonial School District,795 Cox Neck Road,New Castle,DE,19720,10003,39.564969,-75.626184,4,7,743,ccd+soa
+100023000196,100023000196,1000076,Leach (John G.) School,combined,PK-12,public,special,1000230,Colonial School District,10 Landers Lane,New Castle,DE,19720,10003,39.686614,-75.557785,,1,86,ccd+soa
+100023000197,100023000197,1000077,Wilmington Manor Elementary School,elementary,K-8,public,regular,1000230,Colonial School District,200 East Roosevelt Avenue,New Castle,DE,19720,10003,39.683857,-75.583033,7,,368,ccd+soa
+100023000198,100023000198,1000078,Pleasantville Elementary School,elementary,K-5,public,regular,1000230,Colonial School District,16 Pleasant Street,New Castle,DE,19720,10003,39.667545,-75.62546,4,2,384,ccd+soa
+100023000200,100023000200,1000080,Eisenberg (Harry O.) Elementary School,elementary,K-5,public,regular,1000230,Colonial School District,27 Landers Lane,New Castle,DE,19720,10003,39.689947,-75.558682,7,4,415,ccd+soa
+100023000203,100023000203,,The Colwyck Center,other,PK-PK,public,regular,1000230,Colonial School District,12 Landers Lane,New Castle,DE,19720,10003,39.687114,-75.558775,,,198,ccd
+100023000204,100023000204,1000084,Castle Hills Elementary School,elementary,K-5,public,regular,1000230,Colonial School District,502 Moores Lane,New Castle,DE,19720,10003,39.681271,-75.56764,5,5,479,ccd+soa
+100023000205,100023000205,1000085,Downie (Carrie) Elementary School,elementary,K-5,public,regular,1000230,Colonial School District,1201 Delaware Street,New Castle,DE,19720,10003,39.66521,-75.576373,3,8,356,ccd+soa
+100023000206,100023000206,1000086,Read (George) Middle School,middle,6-8,public,regular,1000230,Colonial School District,314 East Basin Road,New Castle,DE,19720,10003,39.676918,-75.585756,2,4,688,ccd+soa
+100023000208,100023000208,1000088,Bedford (Gunning) Middle School,middle,6-8,public,regular,1000230,Colonial School District,801 Cox Neck Road,New Castle,DE,19720,10003,39.564285,-75.630084,3,3,908,ccd+soa
+100023000209,100023000209,1000089,Penn (William) High School,high,9-12,public,regular,1000230,Colonial School District,713 East Basin Road,New Castle,DE,19720,10003,39.668622,-75.584879,3,11,2077,ccd+soa
+100023000237,100023000237,1000936,Wilbur (Kathleen H.) Elementary,elementary,K-5,public,regular,1000230,Colonial School District,4050 Wrangle Hill Road,Bear,DE,19701,10003,39.583435,-75.666936,6,36,1063,ccd+soa
+100023000271,100023000271,1000937,McCullough (Calvin R. ) Middle School,middle,6-8,public,regular,1000230,Colonial School District,20 Chase Avenue,New Castle,DE,19720,10003,39.697897,-75.558808,1,4,625,ccd+soa
+100023000366,100023000366,1001208,New Castle Elementary School,elementary,K-5,public,regular,1000230,Colonial School District,903 Delaware Street,New Castle,DE,19720,10003,39.66445,-75.570711,3,6,388,ccd+soa
+100023000378,100023000378,1000075,The Wallace Wallin School,other,15-15,public,special,1000230,Colonial School District,701 East Basin Road,New Castle,DE,19720,10003,39.670569,-75.587034,,1,,ccd+soa
+100027000078,100027000078,1000308,Delmar Middle School,middle,5-8,public,regular,1000270,Delmar School District,200 North Eighth Street,Delmar,DE,19940,10005,38.458803,-75.566858,4,2,737,ccd+soa
+100027000080,100027000080,1000092,Delmar High School,high,9-12,public,regular,1000270,Delmar School District,200 North Eighth Street,Delmar,DE,19940,10005,38.458803,-75.566858,5,1,714,ccd+soa
+100027000386,100027000386,1001195,Delmar Middle Level ILC,other,15-15,public,special,1000270,Delmar School District,200 North Eighth Street,Delmar,DE,19940,10005,38.458736,-75.566906,,,,ccd+soa
+100068000065,100068000065,1000093,Carver (G.W.) Educational Center,other,,public,alternative,1000680,Indian River School District,30207 Frankford School Road,Frankford,DE,19945,10005,38.52022,-75.223341,,,,ccd+soa
+100068000067,100068000067,1000095,North Georgetown Elementary School,elementary,K-5,public,regular,1000680,Indian River School District,664 North Bedford Street,Georgetown,DE,19947,10005,38.705418,-75.399552,6,1,723,ccd+soa
+100068000074,100068000074,1000301,Long Neck Elementary School,elementary,K-5,public,regular,1000680,Indian River School District,26064 School Lane,Millsboro,DE,19966,10005,38.630552,-75.185758,6,8,656,ccd+soa
+100068000075,100068000075,1000302,Southern Delaware School of the Arts,elementary,K-8,public,regular,1000680,Indian River School District,27 Hosier Street,Selbyville,DE,19975,10005,38.461993,-75.22569,6,3,419,ccd+soa
+100068000081,100068000081,1000097,East Millsboro Elementary School,elementary,K-5,public,regular,1000680,Indian River School District,29346 Iron Branch Road,Millsboro,DE,19966,10005,38.585098,-75.278395,6,1,875,ccd+soa
+100068000082,100068000082,1000098,Clayton (John M.) Elementary School,elementary,K-5,public,regular,1000680,Indian River School District,252 Clayton Ave,Frankford,DE,19945,10005,38.536132,-75.236864,5,1,482,ccd+soa
+100068000083,100068000083,1000099,Georgetown Elementary School,elementary,K-5,public,regular,1000680,Indian River School District,301-A West Market Street,Georgetown,DE,19947,10005,38.68464,-75.390301,6,1,817,ccd+soa
+100068000084,100068000084,1000100,Ennis (Howard T.) School,combined,PK-12,public,special,1000680,Indian River School District,26021 Patriots Way,Georgetown,DE,19947,10005,38.632034,-75.322233,,1,316,ccd+soa
+100068000085,100068000085,1000101,Indian River High School,high,9-12,public,regular,1000680,Indian River School District,29772 Armory Road,Dagsboro,DE,19945,10005,38.54241,-75.230262,6,,1092,ccd+soa
+100068000086,100068000086,1000102,Lord Baltimore Elementary School,elementary,K-5,public,regular,1000680,Indian River School District,120 Atlantic Avenue,Ocean View,DE,19970,10005,38.54519,-75.099936,8,6,566,ccd+soa
+100068000087,100068000087,1000103,Selbyville Middle School,middle,6-8,public,regular,1000680,Indian River School District,80 Bethany Rd.,Selbyville,DE,19975,10005,38.462213,-75.20908,5,1,749,ccd+soa
+100068000088,100068000088,1000104,Showell (Phillip C.) Elementary School,elementary,K-5,public,regular,1000680,Indian River School District,41 Bethany Road,Selbyville,DE,19975,10005,38.461501,-75.215213,7,3,301,ccd+soa
+100068000090,100068000090,1000106,Sussex Central High School,high,9-12,public,regular,1000680,Indian River School District,26026 Patriots Way,Georgetown,DE,19947,10005,38.630347,-75.32611,3,4,2012,ccd+soa
+100068000245,100068000245,1000930,Georgetown Middle School,middle,6-8,public,regular,1000680,Indian River School District,301 West Market Street,Georgetown,DE,19947,10005,38.68464,-75.390301,6,2,886,ccd+soa
+100068000303,100068000303,1000972,Millsboro Middle School,middle,6-8,public,regular,1000680,Indian River School District,302 East State Street,Millsboro,DE,19966,10005,38.590166,-75.287866,3,4,756,ccd+soa
+100068000376,100068000376,1001224,Georgetown Kindergarten Center,elementary,K,public,,1000680,Indian River School District,301 West Market Street,Georgetown,DE,19947,,38.683872,-75.389809,,,,soa
+100068000384,100068000384,1001197,Indian River Intensive Learning Center,high,12-12,public,special,1000680,Indian River School District,31 Hosier Street,Selbyville,DE,19975,10005,38.461346,-75.226375,,,136,ccd+soa
+100075000092,100075000092,1000108,POLYTECH High School,high,9-12,public,vocational,1000750,POLYTECH School District,823 Walnut Shade Road 823 Walnut Shade Road,Woodside,DE,19980,10001,39.072384,-75.546424,5,2,1225,ccd+soa
+100079000077,100079000077,1000317,Lake Forest Central Elementary School,elementary,4-5,public,regular,1000790,Lake Forest School District,5424 Killens Pond Road,Felton,DE,19943,10001,38.990291,-75.552648,6,11,602,ccd+soa
+100079000094,100079000094,1000111,Lake Forest East Elementary School,elementary,K-3,public,regular,1000790,Lake Forest School District,124 West Front Street,Frederica,DE,19946,10001,39.006922,-75.473271,5,2,340,ccd+soa
+100079000095,100079000095,1000112,Lake Forest High School,high,9-12,public,regular,1000790,Lake Forest School District,5407 Killens Pond Road,Felton,DE,19943,10001,38.98788,-75.551488,5,2,918,ccd+soa
+100079000096,100079000096,1000113,Lake Forest North Elementary School,elementary,K-3,public,regular,1000790,Lake Forest School District,319 East Main Street,Felton,DE,19943,10001,39.007651,-75.570005,6,3,439,ccd+soa
+100079000097,100079000097,1000114,Lake Forest South Elementary School,elementary,K-3,public,regular,1000790,Lake Forest School District,301 Dorman Street,Harrington,DE,19952,10001,38.930357,-75.583168,,2,371,ccd+soa
+100079000098,100079000098,1000115,Chipman (W.T.) Middle School,middle,6-8,public,regular,1000790,Lake Forest School District,101 West Center Street,Harrington,DE,19952,10001,38.928763,-75.582053,3,7,939,ccd+soa
+100079000383,100079000383,,Delaware Early Childhood Center,other,PK-PK,public,special,1000790,Lake Forest School District,100 West Mispillion Street,Harrington,DE,19952,10001,38.922685,-75.582939,,,70,ccd
+100081000100,100081000100,1000119,Laurel Senior High School,high,9-12,public,regular,1000810,Laurel School District,1133 South Central Avenue,Laurel,DE,19956,10005,38.54651,-75.565613,3,1,724,ccd+soa
+100081000101,100081000101,1000120,North Laurel Early Learning Academy,elementary,PK-K,public,regular,1000810,Laurel School District,300 Wilson Street,Laurel,DE,19956,10005,38.564313,-75.568182,,,234,ccd+soa
+100081000310,100081000310,1000121,Dunbar (Paul Laurence) Elementary School,elementary,"PK, K-1",public,,1000810,Laurel School District,499 West 6th Street,Laurel,DE,19956,,38.55616,-75.580887,,,,soa
+100081000364,100081000364,1001237,Laurel Elementary School,elementary,1-6,public,regular,1000810,Laurel School District,801 South Central Avenue,Laurel,DE,19956,10005,38.552017,-75.569051,3,,1134,ccd+soa
+100081000365,100081000365,1001194,Laurel Middle School,middle,7-8,public,regular,1000810,Laurel School District,1133 S Central Ave,Laurel,DE,19956,10005,38.545982,-75.566342,3,,437,ccd+soa
+100108000002,100108000002,1000122,Morris (Evelyn I.) Early Childhood,elementary,PK-K,public,regular,1001080,Milford School District,8609 Third Street,Lincoln,DE,19960,10005,38.869511,-75.417796,,,458,ccd+soa
+100108000107,100108000107,1000124,Banneker (Benjamin) Elementary School,elementary,1-5,public,regular,1001080,Milford School District,449 North Street,Milford,DE,19963,10001,38.920555,-75.431363,7,,503,ccd+soa
+100108000109,100108000109,1000125,Ross (Lulu M.) Elementary School,elementary,1-5,public,regular,1001080,Milford School District,310 Lovers Lane,Milford,DE,19963,10005,38.90673,-75.417682,5,3,689,ccd+soa
+100108000111,100108000111,1000127,Milford Senior High School,high,9-12,public,regular,1001080,Milford School District,1019 North Walnut Street,Milford,DE,19963,10001,38.930013,-75.427329,3,5,1315,ccd+soa
+100108000263,100108000263,1000327,Milford ILC,combined,"PK, K-12",public,,1001080,Milford School District,906 Lakeview Avenue,Milford,DE,19963,,38.902264,-75.438812,,,,soa
+100108000344,100108000344,1000988,Mispillion Elementary,elementary,1-5,public,regular,1001080,Milford School District,311 Lovers Lane,Milford,DE,19963,10005,38.905655,-75.416011,6,,572,ccd+soa
+100108000345,100108000345,1000987,Milford Central Academy,middle,6-8,public,regular,1001080,Milford School District,1021 N Walnut Street,Milford,DE,19963,10001,38.930662,-75.427076,3,,1058,ccd+soa
+100124000009,100124000009,1000128,Springer Middle School,middle,6-8,public,regular,1001240,Brandywine School District,2220 Shipley Road,Wilmington,DE,19803,10003,39.804678,-75.536421,3,5,800,ccd+soa
+100124000062,100124000062,1000129,Claymont Elementary School,elementary,K-5,public,regular,1001240,Brandywine School District,3401 Green Street,Claymont,DE,19703,10003,39.803759,-75.463898,8,7,913,ccd+soa
+100124000242,100124000242,1000130,Brandywine High School,high,9-12,public,regular,1001240,Brandywine School District,1400 Foulk Road,Wilmington,DE,19803,10003,39.800147,-75.521366,6,3,941,ccd+soa
+100124000243,100124000243,1000982,duPont (Pierre S.) Middle School,middle,6-8,public,regular,1001240,Brandywine School District,701 West 34th Street,Wilmington,DE,19802,10003,39.764358,-75.532905,3,14,749,ccd+soa
+100124000246,100124000246,1000133,Mount Pleasant High School,high,9-12,public,regular,1001240,Brandywine School District,5201 Washington Street Extensi,Wilmington,DE,19809,10003,39.772475,-75.504958,5,7,1074,ccd+soa
+100124000247,100124000247,1000134,Concord High School,high,9-12,public,regular,1001240,Brandywine School District,2501 Ebright Road,Wilmington,DE,19810,10003,39.830295,-75.524851,5,6,1015,ccd+soa
+100124000277,100124000277,,Bush (Charles W.) Pre-School,other,PK-PK,public,special,1001240,Brandywine School District,2523 Berwyn Road,Wilmington,DE,19810,10003,39.820681,-75.526061,,,272,ccd
+100124000281,100124000281,1000136,Maple Lane Elementary School,elementary,K-5,public,regular,1001240,Brandywine School District,100 Maple Lane,Claymont,DE,19703,10003,39.792398,-75.472347,5,17,358,ccd+soa
+100124000282,100124000282,1000137,Lombardy Elementary School,elementary,K-5,public,regular,1001240,Brandywine School District,412 Foulk Road,Wilmington,DE,19803,10003,39.784541,-75.535151,7,13,460,ccd+soa
+100124000283,100124000283,1000138,Lancashire Elementary School,elementary,K-5,public,regular,1001240,Brandywine School District,2000 Naamans Road,Wilmington,DE,19810,10003,39.823123,-75.494288,9,7,479,ccd+soa
+100124000285,100124000285,1000139,Harlan (David W. ) Elementary School,elementary,K-5,public,regular,1001240,Brandywine School District,3601 Jefferson Street,Wilmington,DE,19802,10003,39.76294,-75.529944,4,5,343,ccd+soa
+100124000288,100124000288,1000140,Forwood Elementary School,elementary,K-5,public,regular,1001240,Brandywine School District,1900 Westminster Drive,Wilmington,DE,19810,10003,39.806213,-75.50462,5,16,366,ccd+soa
+100124000291,100124000291,1000142,Carrcroft Elementary School,elementary,K-5,public,regular,1001240,Brandywine School District,503 Crest Road,Wilmington,DE,19803,10003,39.788304,-75.50222,4,3,476,ccd+soa
+100124000293,100124000293,1000144,Hanby Elementary School,elementary,K-5,public,regular,1001240,Brandywine School District,2523 Berwyn Road,Wilmington,DE,19810,10003,39.820681,-75.526061,8,5,514,ccd+soa
+100124000294,100124000294,1000145,Talley Middle School,middle,6-8,public,regular,1001240,Brandywine School District,1110 Cypress Road,Wilmington,DE,19810,10003,39.823057,-75.47227,5,7,880,ccd+soa
+100124000318,100124000318,1000148,Mount Pleasant Elementary School,elementary,K-5,public,regular,1001240,Brandywine School District,500 Duncan Road,Wilmington,DE,19809,10003,39.770648,-75.496318,6,18,710,ccd+soa
+100124000385,100124000385,1001238,Brandywine SITE,other,,public,regular,1001240,Brandywine School District,3301 Green St,Claymont,DE,19703,10003,39.802593,-75.465265,,,,ccd+soa
+100128000154,100128000154,1000149,Delcastle Technical High School,high,9-12,public,vocational,1001280,New Castle County Vocational-Technical School District,1417 Newport Road,Wilmington,DE,19804,10003,39.726107,-75.626918,5,2,1598,ccd+soa
+100128000181,100128000181,1000417,St. Georges Technical High School,high,9-12,public,vocational,1001280,New Castle County Vocational-Technical School District,555 Hyetts Corner Rd.,Middletown,DE,19709,10003,39.527945,-75.666753,7,3,1188,ccd+soa
+100128000296,100128000296,1000150,Hodgson (Paul M.) Vocational Technical High School,high,9-12,public,vocational,1001280,New Castle County Vocational-Technical School District,2575 Glasgow Avenue,Newark,DE,19702,10003,39.600918,-75.740333,5,3,1094,ccd+soa
+100128000297,100128000297,1000151,Howard High School of Technology,high,9-12,public,vocational,1001280,New Castle County Vocational-Technical School District,401 East 12th Street,Wilmington,DE,19801,10003,39.745623,-75.540976,5,4,902,ccd+soa
+100130000004,100130000004,1000154,Calloway (Cab) School of the Arts,high,6-12,public,regular,1001300,Red Clay Consolidated School District,100 North duPont Road,Wilmington,DE,19807,10003,39.753689,-75.587458,6,9,934,ccd+soa
+100130000104,100130000104,1000310,Brandywine Springs School,elementary,K-8,public,regular,1001300,Red Clay Consolidated School District,2916 Duncan Road,Wilmington,DE,19808,10003,39.743237,-75.653719,5,9,932,ccd+soa
+100130000116,100130000116,1000321,First State School,combined,K-10,public,alternative,1001300,Red Clay Consolidated School District,501 West 14th Street,Wilmington,DE,19899,10003,39.751461,-75.549772,,1,18,ccd+soa
+100130000179,100130000179,1000414,North Star Elementary School,elementary,K-5,public,regular,1001300,Red Clay Consolidated School District,1340 Little Baltimore Road,Hockessin,DE,19707,10003,39.766705,-75.714059,9,7,617,ccd+soa
+100130000219,100130000219,1000156,Shortlidge (Evan G.) Academy,elementary,K-2,public,regular,1001300,Red Clay Consolidated School District,100 West 18th Street,Wilmington,DE,19802,10003,39.752299,-75.544975,,1,394,ccd+soa
+100130000248,100130000248,1000157,Richardson Park Learning Center,other,,public,special,1001300,Red Clay Consolidated School District,99 Middleboro Road,Wilmington,DE,19804,10003,39.722985,-75.590726,,1,,ccd+soa
+100130000249,100130000249,1000158,Meadowood Program,combined,K-12,public,alternative,1001300,Red Clay Consolidated School District,55A South Meadowood Drive,Newark,DE,19711,10003,39.704197,-75.683986,,1,120,ccd+soa
+100130000250,100130000250,1000159,Warner Elementary School,elementary,3-5,public,regular,1001300,Red Clay Consolidated School District,801 West 18th Street,Wilmington,DE,19802,10003,39.758548,-75.548751,4,11,374,ccd+soa
+100130000252,100130000252,1000160,Richardson Park Elementary School,elementary,K-5,public,regular,1001300,Red Clay Consolidated School District,16 Idella Avenue,Wilmington,DE,19804,10003,39.723395,-75.591049,3,6,509,ccd+soa
+100130000254,100130000254,1000161,Mote (Anna P.) Elementary School,elementary,K-5,public,regular,1001300,Red Clay Consolidated School District,2110 Edwards Avenue,Wilmington,DE,19808,10003,39.735426,-75.638213,5,2,324,ccd+soa
+100130000255,100130000255,1000162,Marbrook Elementary School,elementary,K-5,public,regular,1001300,Red Clay Consolidated School District,2101 Centerville Road,Wilmington,DE,19808,10003,39.742099,-75.624901,8,11,431,ccd+soa
+100130000258,100130000258,1000163,Lewis (William C.) Dual Language Elementary School,elementary,K-5,public,regular,1001300,Red Clay Consolidated School District,920 North Van Buren Street,Wilmington,DE,19806,10003,39.749423,-75.557837,6,7,316,ccd+soa
+100130000261,100130000261,1000164,Johnson (Joseph E. Jr) Elementary School,elementary,K-5,public,regular,1001300,Red Clay Consolidated School District,2100 Gilpin Avenue,Wilmington,DE,19806,10003,39.761859,-75.565868,1,4,303,ccd+soa
+100130000262,100130000262,1000165,Heritage Elementary School,elementary,K-5,public,regular,1001300,Red Clay Consolidated School District,2815 Highlands Lane,Wilmington,DE,19808,10003,39.722664,-75.685281,8,6,493,ccd+soa
+100130000264,100130000264,1000166,Baltz (Austin D.) Elementary School,elementary,K-5,public,regular,1001300,Red Clay Consolidated School District,1500 Spruce Avenue,Wilmington,DE,19805,10003,39.743566,-75.599358,2,5,528,ccd+soa
+100130000265,100130000265,1000167,Forest Oak Elementary School,elementary,K-5,public,regular,1001300,Red Clay Consolidated School District,55 South Meadowood Drive,Newark,DE,19711,10003,39.705036,-75.683304,7,2,452,ccd+soa
+100130000266,100130000266,1000168,Stanton Middle School,middle,6-8,public,regular,1001300,Red Clay Consolidated School District,1800 Limestone Road,Wilmington,DE,19804,10003,39.714239,-75.651011,1,4,619,ccd+soa
+100130000267,100130000267,1000169,Skyline Middle School,middle,6-8,public,regular,1001300,Red Clay Consolidated School District,2900 Skyline Drive,Wilmington,DE,19808,10003,39.724214,-75.687359,1,10,472,ccd+soa
+100130000269,100130000269,1000170,duPont (H.B.) Middle School,middle,6-8,public,regular,1001300,Red Clay Consolidated School District,735 Meeting House Road,Hockessin,DE,19707,10003,39.8004,-75.691619,6,26,747,ccd+soa
+100130000270,100130000270,1000171,Conrad Schools of Science,high,6-12,public,regular,1001300,Red Clay Consolidated School District,201 Jackson Avenue,Wilmington,DE,19804,10003,39.722655,-75.601314,7,6,1163,ccd+soa
+100130000272,100130000272,1000172,duPont (Alexis I.) Middle School,middle,6-8,public,regular,1001300,Red Clay Consolidated School District,3130 Kennett Pike,Greenville,DE,19807,10003,39.767728,-75.583407,2,4,467,ccd+soa
+100130000274,100130000274,1000174,McKean (Thomas) High School,high,9-12,public,regular,1001300,Red Clay Consolidated School District,301 McKennan's Church Road,Wilmington,DE,19808,10003,39.757859,-75.666397,1,7,870,ccd+soa
+100130000275,100130000275,1000175,Dickinson (John) School,high,6-12,public,regular,1001300,Red Clay Consolidated School District,1801 Milltown Road,Wilmington,DE,19808,10003,39.728045,-75.674025,2,8,1032,ccd+soa
+100130000276,100130000276,1000176,duPont (Alexis I.) High School,high,9-12,public,regular,1001300,Red Clay Consolidated School District,50 Hillside Road,Wilmington,DE,19807,10003,39.777687,-75.600907,3,5,605,ccd+soa
+100130000315,100130000315,1000177,Richey Elementary School,elementary,K-5,public,regular,1001300,Red Clay Consolidated School District,105 East Highland Avenue,Wilmington,DE,19804,10003,39.717838,-75.607883,8,5,375,ccd+soa
+100130000324,100130000324,1000178,The Central School,combined,n/a,public,,1001300,Red Clay Consolidated School District,1621 Telegraph Road,Wilmington,DE,19804,,39.712021,-75.652176,,,,soa
+100130000334,100130000334,1000179,Linden Hill Elementary School,elementary,K-5,public,regular,1001300,Red Clay Consolidated School District,3415 Skyline Drive,Wilmington,DE,19808,10003,39.733869,-75.692872,10,21,547,ccd+soa
+100130000371,100130000371,1001205,William F. Cooke Jr. Elementary,elementary,K-5,public,regular,1001300,Red Clay Consolidated School District,2025 Graves Road,Hockessin,DE,19707,10003,39.766887,-75.669133,9,1,615,ccd+soa
+100130000389,100130000389,,Red Clay Early Years Program,other,PK-PK,public,alternative,1001300,Red Clay Consolidated School District,1621 Telegraph Road,Wilmington,DE,19804,10003,39.712302,-75.652732,,,289,ccd
+100153000020,100153000020,1000180,Blades Elementary School,elementary,K-2,public,regular,1001530,Seaford School District,900 South Arch Street,Blades,DE,19973,10005,38.630991,-75.606348,,,405,ccd+soa
+100153000155,100153000155,1000182,Seaford Central Elementary School,elementary,3-5,public,regular,1001530,Seaford School District,1 Delaware Place,Seaford,DE,19973,10005,38.65139,-75.616138,6,2,448,ccd+soa
+100153000156,100153000156,1000183,Seaford Middle School,middle,6-8,public,regular,1001530,Seaford School District,500 East Stein Highway,Seaford,DE,19973,10005,38.648538,-75.61213,2,2,812,ccd+soa
+100153000157,100153000157,1000184,Frederick Douglass Elementary School,elementary,3-5,public,regular,1001530,Seaford School District,1 Swain Road,Seaford,DE,19973,10005,38.645643,-75.603848,6,1,426,ccd+soa
+100153000158,100153000158,1000185,Seaford Senior High School,high,9-12,public,regular,1001530,Seaford School District,399 North Market Street Ext,Seaford,DE,19973,10005,38.651909,-75.6136,1,3,833,ccd+soa
+100153000160,100153000160,1000186,West Seaford Elementary School,elementary,K-2,public,regular,1001530,Seaford School District,511 Sussex Avenue,Seaford,DE,19973,10005,38.642909,-75.631872,,1,427,ccd+soa
+100153000322,100153000322,1000187,Sussex Orthopedic Program,combined,PK-12,public,special,1001530,Seaford School District,One Delaware Place,Seaford,DE,19973,10005,38.65139,-75.616138,,,66,ccd+soa
+100162000141,100162000141,1000390,Smyrna Middle School,middle,7-8,public,regular,1001620,Smyrna School District,700 Duck Creek Parkway,Smyrna,DE,19977,10001,39.302595,-75.623778,4,3,1009,ccd+soa
+100162000216,100162000216,1000940,Sunnyside Elementary School,elementary,K-4,public,regular,1001620,Smyrna School District,123  Rabbit Chase Road,Smyrna,DE,19977,10001,39.273813,-75.611093,7,5,529,ccd+soa
+100162000298,100162000298,1000191,Smyrna Elementary School,elementary,K-3,public,regular,1001620,Smyrna School District,121 South School Lane,Smyrna,DE,19977,10001,39.295494,-75.608378,4,6,457,ccd+soa
+100162000299,100162000299,1000192,Smyrna High School,high,9-12,public,regular,1001620,Smyrna School District,500 Duck Creek Parkway,Smyrna,DE,19977,10001,39.299669,-75.627131,5,9,1790,ccd+soa
+100162000300,100162000300,1000193,Moore (John Bassett) School,middle,4-6,public,regular,1001620,Smyrna School District,20 West Frazier Street,Smyrna,DE,19977,10001,39.298593,-75.605322,6,4,664,ccd+soa
+100162000301,100162000301,1000194,North Smyrna Elementary School,elementary,PK-3,public,regular,1001620,Smyrna School District,365 North Main Street,Smyrna,DE,19977,10001,39.304473,-75.613502,6,,554,ccd+soa
+100162000302,100162000302,1000195,Clayton Elementary School,elementary,K-4,public,regular,1001620,Smyrna School District,510 West Main Street,Clayton,DE,19938,10001,39.288014,-75.636185,4,2,488,ccd+soa
+100162000352,100162000352,1001006,Clayton Intermediate School,middle,5-6,public,regular,1001620,Smyrna School District,86 Sorrento Drive,Clayton,DE,19938,10001,39.271809,-75.646447,4,,519,ccd+soa
+100168000170,100168000170,1000196,Sussex Technical High School,high,9-12,public,vocational,1001680,Sussex Technical School District,17099 County Seat Highway,Georgetown,DE,19947,10005,38.644047,-75.442171,7,2,1323,ccd+soa
+100185000073,100185000073,1000303,Woodbridge Middle School,middle,6-8,public,regular,1001850,Woodbridge School District,307 Laws Street,Bridgeville,DE,19933,10005,38.739916,-75.600862,2,4,615,ccd+soa
+100185000193,100185000193,1000200,Woodbridge Early Childhood Education Center,elementary,PK-2,public,regular,1001850,Woodbridge School District,400 Governors Ave 400 Governors Ave,Greenwood,DE,19950,10005,38.803811,-75.587103,,4,599,ccd+soa
+100185000194,100185000194,1000201,Woodbridge High School,high,9-12,public,regular,1001850,Woodbridge School District,14712 Woodbridge Road,Greenwood,DE,19950,10005,38.778295,-75.612573,2,,687,ccd+soa
+100185000370,100185000370,1001229,Phillis Wheatley Elementary School,elementary,3-5,public,regular,1001850,Woodbridge School District,48 Church Street,Bridgeville,DE,19933,10005,38.750464,-75.602758,7,,607,ccd+soa
+100185000401,100185000401,,SCOPE - South,other,15-15,public,alternative,1001850,Woodbridge School District,33576 Wilgus Cemetery Road,Frankford,DE,19945,10005,38.49427,-75.164477,,,,ccd
+100185000402,100185000402,,SCOPE - North,other,15-15,public,alternative,1001850,Woodbridge School District,8600 East Newton Road 8600 East Newton Road,Bridgeville,DE,19933,10005,38.75957,-75.595542,,,,ccd
+A0101559,A0101559,1000341,Apple Grove School,combined,1-8,private,,,,2391 HAZLETTVILLE RD,Dover,DE,19904,,39.185062,-75.597527,,,,soa
+A0101563,A0101563,1000348,Bible Center Christian Academy,combined,1-7,private,,,,532 West 7th Street,Laurel,DE,19956,,38.554901,-75.580597,,,,soa
+A0101584,A0101584,1000369,Covenant Community School,elementary,4-5,private,,,,808 Old Baltimore Pike,Newark,DE,19702,,39.642448,-75.724823,,,,soa
+A0101585,A0101585,1000370,Creative Learning Academy,elementary,"PK, K-1",private,,,,1458 Bear Corbitt Road,Bear,DE,19701,,39.616501,-75.662903,,,,soa
+A0101590,A0101590,1000373,Eagle's Nest Christian Academy,combined,"PK, K-8",private,,,,Po Box 129,Milton,DE,19968,,38.777611,-75.309914,,,,soa
+A0101611,A0101611,1000330,Heritage Christian Academy,elementary,K-6,private,,,,750 Otts Chapel Road,Newark,DE,19713,,39.651249,-75.781982,,,,soa
+A0101629,A0101629,1000336,Liberty Christian Academy,combined,"PK, K-8",private,,,,219 N Dupont Highway,New Castle,DE,19720,,39.681812,-75.589478,,,,soa
+A0101630,A0101630,1000338,Lighted Pathway Christian Academy,combined,K-12,private,,,,500 N Arch Street,Seaford,DE,19973,,38.6464,-75.613899,,,,soa
+A0101631,A0101631,1000339,Lighthouse Christian School,combined,PK-8,private,,,,28157 LIGHTHOUSE XING,Dagsboro,DE,19939,,38.573437,-75.212898,,,,soa
+A0101658,A0101658,1000354,St. John's Lutheran School,combined,"PK, K-8",private,,,,1156 Walker Road,Dover,DE,19904,,39.168499,-75.5504,,8,,soa
+A0101660,A0101660,1000367,Shady Lane Amish School,combined,1-8,private,,,,420 Brittney Lane,Hartly,DE,19953,,39.138599,-75.659203,,,,soa
+A0101670,A0101670,1000372,St. Thomas More Preparatory,high,9-12,private,,,,133 Thomas More Drive,Magnolia,DE,19962,,39.084579,-75.479965,,7,,soa
+A0101683,A0101683,1000328,Ursuline Academy Lower,elementary,"PK, K-6",private,,,,1106 Pennsylvania Avenue,Wilmington,DE,19806,,39.7528,-75.5578,,,,soa
+A0300719,A0300719,1000392,Christ the Teacher Catholic School,combined,PK-8,private,,,,2451 Frazer Road,Newark,DE,19702,,39.603481,-75.771851,,12,,soa
+A0300720,A0300720,1000393,City Gates Academy,combined,4-8,private,,,,Po Box 7581,Wilmington,DE,19803,,39.796127,-75.539314,,,,soa
+A0300725,A0300725,1000395,The Kinder Academy,elementary,"PK, K-1, 3-5",private,,,,103 South Street,Camden,DE,19934,,39.111305,-75.551376,,,,soa
+A0300731,A0300731,1000398,St Annes Episcopal School,combined,PK-8,private,,,,211 Silver Lake Road,Middletown,DE,19709,,39.438923,-75.700348,,5,,soa
+A0300734,A0300734,1000400,Tlk Academy,elementary,"PK, K-5",private,,,,22 Peoples Plaza,Newark,DE,19702,,39.603779,-75.744667,,1,,soa
+A0300735,A0300735,1000401,Towle Institute,combined,6-12,private,,,,P.O. Box 580,Hockessin,DE,19707,,39.779598,-75.688004,,4,,soa
+A0304035,A0304035,1000403,St John's Lutheran School,combined,PK-8,private,,,,1156 Walker Road,Dover,DE,19904,,39.167953,-75.551735,,1,,soa
+A0500890,A0500890,1000444,The Learning Compass,combined,K-12,private,,,,722 S Old Mill Road,Dover,DE,19901,,39.108402,-75.524597,,,,soa
+A0500892,A0500892,1000442,Delaware Education Reclamation,high,9-12,private,,,,302 W 37th St,Wilmington,DE,19802,,39.76263,-75.528412,,,,soa
+A0500893,A0500893,1000440,Developing Minds Preschool And Learning Center,elementary,PK-K,private,,,,2106 Saint James Church Road,Wilmington,DE,19808,,39.718494,-75.660675,,2,,soa
+A0500898,A0500898,1000441,Harbor Christian Academy,combined,"K-7, 10, 12",private,,,,22192 Reynolds Pond Rd,Ellendale,DE,19941,,38.81094,-75.360954,,,,soa
+A0500905,A0500905,1000437,Nativity Preparatory School Of Wilmington,combined,5-8,private,,,,1515 Linden Street,Wilmington,DE,19805,,39.743027,-75.569832,,,,soa
+A0509034,A0509034,1000443,Destiny Christian School,combined,5-12,private,,,,722 E Market Street,Georgetown,DE,19947,,38.697041,-75.374855,,,,soa
+A0509035,A0509035,1000448,Mount Sophia Academy,combined,K-12,private,,,,P.O. Box 9925,Newark,DE,19714,,39.678017,-75.76181,,4,,soa
+A0700394,A0700394,1000615,Legal Name Bethel Preschool of Lewes Inc.,elementary,PK-K,private,,,,129 West 4th Street,Lewes,DE,19958,,38.773205,-75.142548,,1,,soa
+A0700397,A0700397,1000951,Delmarva Christian High School,combined,PK-12,private,,,,21777 Sussex Pines Road,Georgetown,DE,19947,,38.669872,-75.372185,,5,,soa
+A0700398,A0700398,1000383,Destiny Christian School,combined,1-12,private,,,,627 Nylon Blvd,Seaford,DE,19973,,38.644501,-75.626503,,,,soa
+A0700400,A0700400,1000953,Glasgow Chrisian Academy,combined,"PK, K-8",private,,,,2880 Summit Bridge Road,Bear,DE,19701,,39.584724,-75.742729,,1,,soa
+A0700401,A0700401,1000954,GRPC Homeschool Academy,elementary,"PK, K-6",private,,,,2880 Summit Bridge Rd,Bear,DE,19701,,39.584721,-75.743408,,,,soa
+A0700402,A0700402,1000955,High Road School Of Delaware,combined,4-12,private,,,,2002 RODMAN RD,Wilmington,DE,19805,,39.74725,-75.591705,,2,,soa
+A0700405,A0700405,1000956,Kenton Mennonite School,combined,1-10,private,,,,2422 Chance Road,Clayton,DE,19938,,39.23267,-75.681129,,,,soa
+A0770638,A0770638,1000948,Bethesa Child Development Center-Bethesa A,elementary,K-1,private,,,,116 E Main St,Middletown,DE,19709,,39.449345,-75.713905,,,,soa
+A0770654,A0770654,1000347,Learning Express Academy,combined,K-8,private,,,,302 Darling Street,Newark,DE,19702,,39.638996,-75.682877,,3,,soa
+A0770662,A0770662,1000961,Small Wonders Montessori LLC,elementary,"PK, K, 2-4, 6",private,,,,872 Forest St,Dover,DE,19904,,39.158897,-75.538322,,,,soa
+A0770669,A0770669,1000966,U of D Early Learning Center,elementary,K,private,,,,489 Wyoming Rd,Newark,DE,19711,,39.676342,-75.73912,,,,soa
+A0900699,A0900699,1000994,Alternative School,high,9-10,private,,,,2223 N Market St,Wilmington,DE,19802,,39.753334,-75.539482,,,,soa
+A0900703,A0900703,1000995,Christian Family Academy,elementary,K,private,,,,14933 County Seat Hwy,Seaford,DE,19973,,38.623199,-75.481812,,,,soa
+A0900712,A0900712,1000996,Harvest Christian Academy - Wilmington,combined,PK-11,private,,,,2205 Lancaster Avenue,Wilmington,DE,19805,,39.748627,-75.577545,,1,,soa
+A0900714,A0900714,1000997,Home Learning Center,combined,"1-2, 4-5, 8, 10-11",private,,,,144 Roundabout Trl,Camden,DE,19934,,39.100227,-75.52903,,,,soa
+A0900716,A0900716,1000998,Honey Suckle Knoll Amish School,combined,1-8,private,,,,1259 Sharon Hill Road,Dover,DE,19904,,39.164539,-75.615845,,,,soa
+A0900719,A0900719,1000999,Kingdom Christian Academy,elementary,PK-6,private,,,,4861 North Dupont Highway,Dover,DE,19901,,39.215263,-75.572762,,1,,soa
+A0900722,A0900722,1001000,Lil' Red Hen Kindergarten,elementary,K,private,,,,400 North Bi State Boulevard,Delmar,DE,19940,,38.461727,-75.574112,,,,soa
+A0900723,A0900723,1001001,Limestone Hills Day School,elementary,PK-K,private,,,,5671 Ocheltree Lane,Wilmington,DE,19808,,39.750504,-75.700668,,,,soa
+A0900726,A0900726,1001189,Pacem In Terris Academy,elementary,K-6,private,,,,32397 Omar Road,Frankford,DE,19945,,38.538326,-75.184715,,,,soa
+A0900733,A0900733,1000402,Tutor Time Learning Centers,elementary,K,private,,,,5305 Limestone Road,Wilmington,DE,19808,,39.743668,-75.692101,,,,soa
+A0900734,A0900734,1001004,Urban Promise School,elementary,PK-6,private,,,,2401 Thatcher Street,Wilmington,DE,19802,,39.74955,-75.530441,,,,soa
+A1100469,A1100469,1001184,Beacon Of Hope Christian Academy,elementary,PK-6,private,,,,4003 North Market Street,Wilmington,DE,19802,,39.760685,-75.523041,,,,soa
+A1100471,A1100471,1001185,Geneva Academy,combined,K-12,private,,,,11146 Ponder Road,Lincoln,DE,19960,,38.835182,-75.395874,,,,soa
+A1100472,A1100472,1001186,Integrity Christian School,combined,4-11,private,,,,Po Box 457,Felton,DE,19943,,39.008446,-75.57798,,,,soa
+A1100473,A1100473,1001187,Islamic Academy Of Delaware,combined,PK-8,private,,,,28 Salem Church Road,Newark,DE,19713,,39.67588,-75.696121,,,,soa
+A1100476,A1100476,1001190,Serviam Girls Academy,combined,5-8,private,,,,14 Halcyon Drive,New Castle,DE,19720,,39.698681,-75.554909,,,,soa
+A1300551,A1300551,1001240,Brandywine Valley Christian Presch,elementary,PK-K,private,,,,7 Mount Lebanon Road,Wilmington,DE,19803,,39.806522,-75.552322,,,,soa
+A1300552,A1300552,1001243,Delaware Tarbiyah School,combined,PK-8,private,,,,698 South Old Baltimore Pike,Newark,DE,19702,,39.645565,-75.715935,,,,soa
+A1300559,A1300559,1001254,Tarbiyah Islamic School of Delaware,combined,PK-8,private,,,,131 Arielle Drive,Newark,DE,19702,,39.644627,-75.726585,,,,soa
+A1300561,A1300561,1001256,Towle Institute,combined,6-12,private,,,,PO BOX 580,Hockessin,DE,19707,,39.776302,-75.702255,,,,soa
+A1390075,A1390075,1001250,Kids First Academy,combined,PK-12,private,,,,156 MULLET RUN,Milford,DE,19963,,38.934006,-75.387856,,,,soa
+A1500715,A1500715,1001247,Gem School Inc (The),elementary,PK-K,private,,,,100 Patriot Drive,Middletown,DE,19709,,39.438103,-75.744919,,,,soa
+A1700666,A1700666,1001260,Child Craft Company,elementary,PK-3,private,,,,26396 Seaford Road,Seaford,DE,19973,,38.624138,-75.6064,,,,soa
+A1700667,A1700667,1001242,Delaware Christian Academy,combined,PK-8,private,,,,901 East Basin Road,New Castle,DE,19720,,39.665047,-75.580772,,,,soa
+A1700669,A1700669,1001244,Delmarva Christian Schools Milton Campus,combined,PK-12,private,,,,26631 Zion Church Road,Milton,DE,19968,,38.805622,-75.280693,,,,soa
+A1700670,A1700670,1001245,Dover First Christian School,combined,PK-7,private,,,,655 Wyoming Avenue,Dover,DE,19904,,39.144943,-75.533447,,,,soa
+A1700671,A1700671,1001246,Dover First Christian School,combined,PK-9,private,,,,655 Wyoming Avenue,Dover,DE,19904,,39.144943,-75.533447,,,,soa
+A1700672,A1700672,1001248,Geneva Academy,combined,PK-12,private,,,,11146 Ponder Road,Lincoln,DE,19960,,38.835075,-75.395615,,,,soa
+A1700673,A1700673,1001249,High Road School of Delaware,combined,4-12,private,,,,7012 South Dupont Highway,Felton,DE,19943,,39.069576,-75.554375,,,,soa
+A1700677,A1700677,1001251,Program for Rigor and Innovation in Education,middle,6-8,private,,,,4412 Washington Boulevard,Wilmington,DE,19802,,39.766449,-75.519753,,,,soa
+A1700678,A1700678,1001252,Shady Lane Amish School,combined,1-8,private,,,,420 Brittney Lane,Hartly,DE,19953,,39.138702,-75.65815,,,,soa
+A1700679,A1700679,1001255,The Cross Christian Academy,combined,K-12,private,,,,110 Holly Street,Seaford,DE,19973,,38.646076,-75.618767,,1,,soa
+A1700680,A1700680,1001257,West Center Amish School,combined,1-8,private,,,,1418 Yoder Drive,Hartly,DE,19953,,39.147739,-75.640656,,,,soa
+A1900973,A1900973,1001266,St Thomas More Academy,high,9-12,private,,,,133 Thomas More Drive,Magnolia,DE,19962,,39.084431,-75.480469,,,,soa
+A1990171,A1990171,1001262,Destiny Calling Academy,combined,1-10,private,,,,5810-C KIRKWOOD HWY,Wilmington,DE,19808,,39.73299,-75.678993,,,,soa
+A1990172,A1990172,1001264,Immaculate Heart of Mary,combined,PK-8,private,,,,1000 Shipley Road,Wilmington,DE,19803,,39.782722,-75.519402,,,,soa
+A1992043,A1992043,1001261,Delaware Valley Classical School,combined,K-12,private,,,,903 East Basin Road,New Castle,DE,19720,,39.664963,-75.580635,,,,soa
+A9101637,A9101637,1000265,Calvary Christian Academy,combined,PK-12,private,,,,1143 East Lebanon Road,Dover,DE,19901,,39.118999,-75.513748,,7,,soa
+A9101639,A9101639,1000266,Central De Christian Academy,combined,PK-8,private,,,,4698 South Dupont Highway,Dover,DE,19901,,39.094048,-75.546936,,,,soa
+A9101642,A9101642,1000267,Coopers Corner School,combined,1-8,private,,,,2183 HONEYSUCKLE RD,Camden,DE,19934,,39.113647,-75.550575,,,,soa
+A9101643,A9101643,1000268,Faith Elementary and Middle School,elementary,"PK, K-6",private,,,,90 Saulsbury Rd,Dover,DE,19904,,39.160912,-75.544136,,,,soa
+A9101644,A9101644,1000269,Hockessin Montessori School,combined,PK-8,private,,,,1000 Old Lancaster Pike,Hockessin,DE,19707,,39.777969,-75.679398,,9,,soa
+A9101645,A9101645,1000270,Honeysuckle Knoll School,combined,1-8,private,,,,281 Blue Heron Road,Dover,DE,19904,,39.178619,-75.621964,,,,soa
+A9101650,A9101650,1000342,Our Lady of Grace Kindergarten,elementary,K,private,,,,487 E Chestnut Hill Rd,Newark,DE,19713,,39.665134,-75.715469,,,,soa
+A9101651,A9101651,1000271,Shady Lane School,combined,"1-6, 8",private,,,,420 Brittney Ln,Hartly,DE,19953,,39.138771,-75.658134,,,,soa
+A9101652,A9101652,1000272,Southern Meadow School,combined,1-8,private,,,,2008 JEBB RD,Wyoming,DE,19934,,39.113647,-75.550575,,,,soa
+A9300242,A9300242,1000274,St. John's Lutheran School,combined,"1, 3, 5, 7-8",private,,,,135 South Old Baltimore Pike,Newark,DE,19702,,39.6632,-75.6633,,,,soa
+A9302660,A9302660,1000275,Cedar Grove Amish School,combined,1-8,private,,,,2636 Pearsons Corner Road,Dover,DE,19904,,39.159397,-75.648201,,,,soa
+A9302707,A9302707,1000276,Pine Shore Mennonite School,combined,3-8,private,,,,14702 Baker Rd,Delmar,DE,19940,,38.469398,-75.497101,,,,soa
+A9302722,A9302722,1000278,Child Craft Company,elementary,"PK, K-4",private,,,,26396 Seaford Road,Seaford,DE,19973,,38.627945,-75.608322,,1,,soa
+A9501052,A9501052,1000281,Wilmington Christian School,combined,PK-12,private,,,,825 Loveville Road,Hockessin,DE,19707,,39.778275,-75.666451,,30,,soa
+A9700826,A9700826,1000283,Aquinas Academy,combined,PK-12,private,,,,2370 Red Lion Road,Bear,DE,19701,,39.572124,-75.695465,,,,soa
+A9700832,A9700832,1000329,Tall Oaks Classical School,combined,K-12,private,,,,1390 Red Lion Road,Bear,DE,19701,,39.59734,-75.673233,,12,,soa
+A9700840,A9700840,1000332,Diamond Christian Academy,combined,6-12,private,,,,28 Longview Dr,Newark,DE,19711,,39.698502,-75.701797,,,,soa
+A9700880,A9700880,1000446,Smyrna Christian School,combined,PK-8,private,,,,1630 JOE GOLDSBOROUGH RD,Smyrna,DE,19977,,39.301334,-75.550957,,,,soa
+A9700889,A9700889,1000366,The New School,combined,n/a,private,,,,1752 Dixie Line Road,Newark,DE,19702,,39.635059,-75.787193,,4,,soa
+A9901083,A9901083,1000296,Gospel Chur of God Deliverance,combined,1-12,private,,,,203 Meadowbrooke Ave,Wilmington,DE,19804,,39.724499,-75.624496,,,,soa
+A9901094,A9901094,1000405,Jesus Is Lord Christian Academy,combined,"PK, K-12",private,,,,Po Box 746,Georgetown,DE,19947,,38.690113,-75.385475,,,,soa
+AA001472,AA001472,1000286,Wilmington Montessori School,combined,PK-8,private,,,,1400 Harvey Road,Wilmington,DE,19810,,39.803143,-75.483376,,9,,soa
+BB080425,BB080425,1000355,Super Kids Pre School & Kindergarten,elementary,K,private,,,,1411 Old Baltimore Pke,Newark,DE,19702,,39.630234,-75.761337,,2,,soa
+BB180429,BB180429,1001241,Calvary Christian Academy,combined,PK-12,private,,,,1532 East Lebanon Road,Dover,DE,19901,,39.120007,-75.501556,,,,soa
+BB180434,BB180434,1001253,Shady Lane School,combined,1-8,private,,,,420 Brittney Lane,Hartly,DE,19953,,39.138702,-75.65815,,,,soa
+BB200309,BB200309,1001263,Holy Angels School,combined,PK-8,private,,,,82 Possum Park Road,Newark,DE,19711,,39.699348,-75.724213,,,,soa
+BB200330,BB200330,1000946,Augustine Hills School,combined,K-12,private,,,,6 Stone Hill Rd,Wilmington,DE,19803,,39.762577,-75.551643,,4,,soa
+K9301171,K9301171,1000343,Cacc Montessori School,elementary,PK-K,private,,,,1313 Little Baltimore Road,Hockessin,DE,19707,,39.769474,-75.720161,,,,soa
+K9301182,K9301182,1000351,St Michael's School & Nursery,elementary,PK-K,private,,,,700 North Walnut Street,Wilmington,DE,19801,,39.741577,-75.546547,,1,,soa
+K9301185,K9301185,1000408,Concord Preschool & Childcare,elementary,PK-K,private,,,,1800 Fairfax Boulevard,Wilmington,DE,19803,,39.789387,-75.533722,,,,soa
+K9301188,K9301188,1000409,Faith Preschool & Child Care,elementary,PK-K,private,,,,720 Marsh Road,Wilmington,DE,19803,,39.782398,-75.507561,,3,,soa
+K9301190,K9301190,1000357,Montessori Learning Center,elementary,PK-K,private,,,,2313 Concord Pike,Wilmington,DE,19803,,39.79295,-75.545959,,,,soa
+K9301205,K9301205,1000288,The Jefferson School,combined,PK-8,private,,,,22051 Wilson Road,Georgetown,DE,19947,,38.727581,-75.367241,,14,,soa
+soa-1000981,,1000981,Islamic Academy of Delaware,combined,"PK, K-8",private,,,,28 Salem Church Road,Newark,DE,19713,,39.675877,-75.697388,,4,,soa
+soa-1000984,,1000984,K12 International Academy,combined,K-12,private,,,,401 Federal Street,Dover,DE,19901,,39.157909,-75.522141,,,,soa
+soa-1000985,,1000985,The Keystone School,combined,6-12,private,,,,401 Federal Street,Dover,DE,19901,,39.157909,-75.522141,,,,soa
+soa-1001230,,1001230,I AM... Leadership and Technical Academy,combined,4-12,private,,,,40 McCullough Dr.,New Castle,DE,19720,,39.690208,-75.568169,,1,,soa
+soa-1001231,,1001231,PRIED Middle School,middle,6-8,private,,,,4412 Washington Blvd,Wilmington,DE,19802,,39.766495,-75.519836,,,,soa
+soa-1001232,,1001232,TARBIYAH SCHOOL,combined,"PK, 1-9",private,,,,698 Old Baltimore Pike,Newark,DE,19702,,39.645592,-75.715919,,2,,soa

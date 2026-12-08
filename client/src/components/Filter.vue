@@ -4,6 +4,7 @@
 			ref="dropdown"
 			v-model="model"
 			:data="data"
+			align="right"
 			@change="onChange"
 			@input="onInput"
 		/>

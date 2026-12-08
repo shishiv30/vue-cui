@@ -1,0 +1,359 @@
+id,nces_id,soa_id,name,level,grades,mode,type,district_id,district_name,street,city,state,zip,county_fips,lat,lng,rating,review_count,enrollment,source
+00252626,00252626,1100164,Annunciation Catholic School,combined,PK-8,private,,,,3810 Massachusetts Avenue Northwest,Washington,DC,20016,,38.930187,-77.075768,,25,,soa
+00252648,00252648,1100166,Archbishop Carroll High School,high,9-12,private,,,,4300 Harewood Rd NE,Washington,DC,20017,,38.94075,-77.003166,,15,,soa
+00252659,00252659,1100167,Georgetown Visitation Preparatory School,high,9-12,private,,,,1524 35th Street Northwest,Washington,DC,20007,,38.909477,-77.069489,,13,,soa
+00252681,00252681,1100168,Gonzaga College High School,high,9-12,private,,,,19 I Street Northwest,Washington,DC,20001,,38.900517,-77.010628,,10,,soa
+00252717,00252717,1100169,Holy Trinity Catholic School,combined,PK-8,private,,,,1325 36th Street Northwest,Washington,DC,20007,,38.907475,-77.069893,,10,,soa
+00252739,00252739,1100170,Our Lady of Victory School,combined,PK-8,private,,,,4755 Whitehaven Parkway Northwest,Washington,DC,20007,,38.916004,-77.094444,,28,,soa
+00252772,00252772,1100172,St. Anselm's Abbey School,combined,6-12,private,,,,4501 S Dakota Ave NE,Washington,DC,20017,,38.946823,-76.985306,,16,,soa
+00252819,00252819,1100173,St. Peter School,combined,PK-8,private,,,,422 3rd Street Southeast,Washington,DC,20003,,38.883488,-77.001518,,47,,soa
+00252852,00252852,1100174,St. Thomas More Catholic School,combined,"PK, K-8",private,,,,4265 4th St SE,Washington,DC,20032,,38.825726,-77.000359,,10,,soa
+00252921,00252921,1100176,St. Augustine School,combined,1-9,private,,,,1421 V Street Northwest,Washington,DC,20009,,38.918411,-77.033325,,24,,soa
+00253029,00253029,1100181,Blessed Sacrament Elementary School,combined,K-8,private,,,,5841 Chevy Chase Parkway Northwest,Washington,DC,20015,,38.967884,-77.075241,,19,,soa
+00253062,00253062,1100182,St. John's College High School,high,9-12,private,,,,2607 Military Road Northwest,Washington,DC,20015,,38.962711,-77.054916,,25,,soa
+00253186,00253186,1100185,Beauvoir - The National Cathedral Elementary School,elementary,PK-3,private,,,,3500 WOODLEY RD NW,Washington,DC,20016,,38.937481,-77.085228,,4,,soa
+00253324,00253324,1100188,National Presbyterian School,elementary,PK-6,private,,,,4121 Nebraska Avenue Northwest,Washington,DC,20016,,38.941486,-77.08194,,5,,soa
+00253404,00253404,1100189,Owl School,combined,"PK, K-8",private,,,,1920 G Street Northwest,Washington,DC,20006,,38.898197,-77.044701,,1,,soa
+00253415,00253415,1100190,Capitol Hill Day School,combined,PK-8,private,,,,210 South Carolina Avenue Southeast,Washington,DC,20003,,38.882305,-77.003143,,3,,soa
+00253426,00253426,1100191,Edmund Burke School,combined,6-12,private,,,,4101 Connecticut Avenue Northwest,Washington,DC,20008,,38.942375,-77.061981,,17,,soa
+00253437,00253437,1100192,Sheridan School,combined,K-8,private,,,,4400 36th Street Northwest,Washington,DC,20008,,38.9468,-77.070396,,15,,soa
+00253448,00253448,1100193,Maret School,combined,K-12,private,,,,3000 Cathedral Avenue Northwest,Washington,DC,20008,,38.92823,-77.060356,,12,,soa
+00253517,00253517,1100194,Aidan Montessori School,elementary,"PK, K-6",private,,,,2700 27th Street Northwest,Washington,DC,20008,,38.926201,-77.055611,,26,,soa
+00253539,00253539,1100195,Naylor Road School,combined,K-8,private,,,,2403 Naylor Road Southeast,Washington,DC,20020,,38.869129,-76.972633,,5,,soa
+00253674,00253674,1100197,Emerson Preparatory School,high,9-12,private,,,,1718 Connecticut Avenue Northwest,Washington,DC,20009,,38.913216,-77.045967,,11,,soa
+00253732,00253732,1100198,Field School,combined,6-12,private,,,,2301 Foxhall Road Northwest,Washington,DC,20007,,38.920708,-77.088417,,21,,soa
+00253823,00253823,1100200,Nannie Helen Burroughs School,elementary,"PK, K-6",private,,,,601 50th Street Northeast,Washington,DC,20019,,38.897236,-76.929115,,,,soa
+00253834,00253834,1100201,St. Patrick's Episcopal Day School,combined,PK-8,private,,,,4700 Whitehaven Parkway Northwest,Washington,DC,20007,,38.916111,-77.091431,,4,,soa
+00253914,00253914,1100202,Dupont Park  Adventist School,combined,PK-8,private,,,,3942 Alabama Avenue Southeast,Washington,DC,20020,,38.869568,-76.947968,,2,,soa
+01605173,01605173,1100205,St. Francis Xavier Academy,combined,PK-8,private,,,,2700 O Street Southeast,Washington,DC,20020,,38.873184,-76.968582,,6,,soa
+02015988,02015988,1100206,St. Albans School,combined,4-12,private,,,,Mount St Alban,Washington,DC,20016,,38.8904,-77.031998,,12,,soa
+02016154,02016154,1100209,Bridges Early Childhood Academy,combined,"PK, K-8",private,,,,6123 Georgia Avenue Northwest,Washington,DC,20011,,38.964451,-77.027344,,2,,soa
+02016176,02016176,1100322,Lab School of Washington - Reservoir Campus,combined,1-12,private,,,,4759 Reservoir Road Northwest,Washington,DC,20007,,38.915775,-77.092644,,13,,soa
+02032143,02032143,1100211,Sidwell Friends School,combined,PK-12,private,,,,3825 Wisconsin Avenue,Washington,DC,20016,,38.940762,-77.074432,,11,,soa
+110000500456,110000500456,,Cesar Chavez Public Charter Schools for Public Policy,high,6-12,charter,regular,1100005,Cesar Chavez PCS for Public Policy,3701 HAYES STREET NE,Washington,DC,20019,11001,38.901338,-76.949057,,,399,ccd
+110000800338,110000800338,,Friendship PCS - Collegiate Academy,high,9-12,charter,regular,1100008,Friendship PCS,4095 MINNESOTA AVENUE NE,Washington,DC,20019,11001,38.897511,-76.946307,,,715,ccd
+110000800382,110000800382,,Friendship PCS - Southeast Elementary,elementary,PK-3,charter,regular,1100008,Friendship PCS,645 MILWAUKEE PLACE SE,Washington,DC,20032,11001,38.84754,-76.997001,,,368,ccd
+110000800478,110000800478,,Friendship PCS - Blow Pierce Middle,middle,4-8,charter,regular,1100008,Friendship PCS,725 19TH STREET NE,Washington,DC,20002,11001,38.897839,-76.976372,,,237,ccd
+110000800479,110000800479,,Friendship PCS - Blow Pierce Elementary,elementary,PK-3,charter,regular,1100008,Friendship PCS,725 19TH STREET NE,Washington,DC,20002,11001,38.897839,-76.976372,,,273,ccd
+110000800480,110000800480,,Friendship PCS - Chamberlain Elementary,elementary,PK-3,charter,regular,1100008,Friendship PCS,1345 POTOMAC AVENUE SE,Washington,DC,20003,11001,38.87933,-76.986711,,,274,ccd
+110000800481,110000800481,,Friendship PCS - Woodridge International Middle,middle,4-8,charter,regular,1100008,Friendship PCS,2959 CARLTON AVENUE NE,Washington,DC,20018,11001,38.92924,-76.966101,,,214,ccd
+110000800482,110000800482,,Friendship PCS - Woodridge International Elementary,elementary,PK-3,charter,regular,1100008,Friendship PCS,2959 CARLTON AVENUE NE,Washington,DC,20018,11001,38.92924,-76.966101,,,244,ccd
+110000800483,110000800483,,Friendship PCS - Chamberlain Middle,middle,4-8,charter,regular,1100008,Friendship PCS,1345 POTOMAC AVENUE SE,Washington,DC,20003,11001,38.87933,-76.986711,,,303,ccd
+110000800495,110000800495,,Friendship PCS - Online Academy,elementary,K-8,charter,regular,1100008,Friendship PCS,1351 NICHOLSON STREET NW,Washington,DC,20011,11001,38.960491,-77.031617,,,397,ccd
+110000800496,110000800496,,Friendship PCS - Technology Preparatory HS,high,9-12,charter,regular,1100008,Friendship PCS,2705 MARTIN LUTHER KING JR AVENUE SE,Washington,DC,20032,11001,38.8483,-76.996292,,,327,ccd
+110000800497,110000800497,,Friendship PCS - Armstrong Elementary,elementary,PK-3,charter,regular,1100008,Friendship PCS,111 O STREET NW,Washington,DC,20001,11001,38.909033,-77.01328,,,245,ccd
+110000800515,110000800515,,Friendship PCS - Southeast Middle,middle,4-8,charter,regular,1100008,Friendship PCS,645 MILWAUKEE PLACE SE,Washington,DC,20032,11001,38.84765,-76.997018,,,326,ccd
+110000800526,110000800526,,Friendship PCS - Armstrong Middle,middle,4-8,charter,regular,1100008,Friendship PCS,111 O STREET NW,Washington,DC,20001,11001,38.909033,-77.01328,,,198,ccd
+110000800528,110000800528,,Friendship PCS - Ideal Middle,middle,4-8,charter,regular,1100008,Friendship PCS,6130 NORTH CAPITOL STREET NW,Washington,DC,20011,11001,38.964939,-77.009948,,,172,ccd
+110000800530,110000800530,,Friendship PCS - Ideal Elementary,elementary,PK-3,charter,regular,1100008,Friendship PCS,6130 NORTH CAPITOL STREET NW,Washington,DC,20011,11001,38.964939,-77.009948,,,218,ccd
+110000900223,110000900223,,Elsie Whitlow Stokes Community Freedom PCS - Brookland,elementary,PK-5,charter,regular,1100009,Elsie Whitlow Stokes Community Freedom PCS,3700 OAKVIEW TERRACE NE,Washington,DC,20017,11001,38.934926,-76.990084,,,351,ccd
+110000900520,110000900520,,Elsie Whitlow Stokes Community Freedom PCS - East End,elementary,PK-5,charter,regular,1100009,Elsie Whitlow Stokes Community Freedom PCS,5600 EAST CAPITOL STREET NE,Washington,DC,20019,11001,38.89032,-76.920334,,,342,ccd
+110001100225,110001100225,,Perry Street Preparatory PCS,elementary,PK-8,charter,regular,1100011,Perry Street Preparatory PCS,1800 PERRY STREET NE,Washington,DC,20018,11001,38.936912,-76.978912,,,455,ccd
+110001300227,110001300227,,IDEA PCS,high,9-12,charter,regular,1100013,IDEA PCS,1027 45TH STREET NE,Washington,DC,20019,11001,38.904535,-76.937028,,,309,ccd
+110001400391,110001400391,,Maya Angelou PCS - HS,high,9-12,charter,alternative,1100014,Maya Angelou PCS,5600 EAST CAPITOL STREET NE,Washington,DC,20019,11001,38.89032,-76.920334,,,224,ccd
+110001500229,110001500229,,Meridian PCS,elementary,PK-8,charter,regular,1100015,Meridian PCS,2120 13TH STREET NW,Washington,DC,20009,11001,38.918554,-77.030066,,,621,ccd
+110001900324,110001900324,,Washington Latin PCS - MS,middle,5-8,charter,regular,1100019,Washington Latin PCS,5200 2ND STREET NW,Washington,DC,20011,11001,38.954029,-77.013902,,,393,ccd
+110001900423,110001900423,,Washington Latin PCS - Upper School,high,9-12,charter,regular,1100019,Washington Latin PCS,5200 2ND STREET NW,Washington,DC,20011,11001,38.954029,-77.013902,,,356,ccd
+110001900779,110001900779,,Washington Latin PCS - Anna Julia Cooper MS,middle,5-7,charter,regular,1100019,Washington Latin PCS,711 EDGEWOOD STREET NE,Washington,DC,20011,11001,38.925052,-76.995325,,,285,ccd
+110002000234,110002000234,,Roots PCS,elementary,PK-5,charter,regular,1100020,Roots PCS,15 KENNEDY STREET NW,Washington,DC,20011,11001,38.956804,-77.010282,,,80,ccd
+110002200236,110002200236,,The SEED PCS of Washington DC,high,9-12,charter,regular,1100022,SEED PCS,4300 C STREET SE,Washington,DC,20019,11001,38.887059,-76.9462,,,252,ccd
+110002900245,110002900245,,Cedar Tree Academy PCS,elementary,PK-2,charter,regular,1100029,Cedar Tree Academy PCS,701 HOWARD ROAD SE,Washington,DC,20020,11001,38.864203,-76.999196,,,428,ccd
+110003000001,110003000001,1100001,Murch ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,4810 36th St. NW,Washington,DC,20008,11001,38.952715,-77.070503,9,11,636,ccd+soa
+110003000002,110003000002,1100002,Moten ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,1565 Morris Rd. SE,Washington,DC,20020,11001,38.856618,-76.982742,5,2,238,ccd+soa
+110003000004,110003000004,1100004,Miner ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,601 15th St. NE,Washington,DC,20002,11001,38.89737,-76.982707,4,9,410,ccd+soa
+110003000008,110003000008,1100008,Roosevelt HS,high,9-12,public,regular,1100030,District of Columbia Public Schools,4301 13th St. NW,Washington,DC,20011,11001,38.942971,-77.029177,3,5,908,ccd+soa
+110003000011,110003000011,1100010,Takoma ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,7010 Piney Branch Rd. NW,Washington,DC,20012,11001,38.975007,-77.022775,6,12,483,ccd+soa
+110003000013,110003000013,1100011,Stanton ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,2701 Naylor Rd. SE,Washington,DC,20020,11001,38.859297,-76.96858,6,29,306,ccd+soa
+110003000016,110003000016,1100013,Duke Ellington School of the Arts,high,9-12,public,regular,1100030,District of Columbia Public Schools,3500 R St. NW,Washington,DC,20007,11001,38.91318,-77.07035,6,12,579,ccd+soa
+110003000019,110003000019,1100014,Sousa MS,middle,6-8,public,regular,1100030,District of Columbia Public Schools,3650 Ely Pl. SE,Washington,DC,20019,11001,38.88401,-76.953382,3,4,229,ccd+soa
+110003000024,110003000024,1100019,Seaton ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,1503 10th St. NW,Washington,DC,20001,11001,38.910472,-77.024886,5,7,377,ccd+soa
+110003000025,110003000025,1100020,Savoy ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,2400 Shannon Pl. SE,Washington,DC,20020,11001,38.8628,-76.993812,5,2,199,ccd+soa
+110003000027,110003000027,1100022,Ross ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,1730 R St. NW,Washington,DC,20009,11001,38.912375,-77.039673,9,28,182,ccd+soa
+110003000029,110003000029,1100024,Randle Highlands ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,1650 30th St. SE,Washington,DC,20020,11001,38.870207,-76.964391,5,9,300,ccd+soa
+110003000030,110003000030,1100025,Shepherd ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,7800 14th St NW,Washington,DC,20012,11001,38.984623,-77.034048,10,18,363,ccd+soa
+110003000032,110003000032,1100026,Marie Reed ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,2201 18th St. NW,Washington,DC,20009,11001,38.919122,-77.040541,8,7,452,ccd+soa
+110003000033,110003000033,1100027,Raymond ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,915 Spring Rd. NW,Washington,DC,20010,11001,38.935789,-77.0263,7,3,400,ccd+soa
+110003000034,110003000034,1100028,Maury ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,1250 Constitution Ave. NE,Washington,DC,20002,11001,38.892437,-76.988693,8,8,549,ccd+soa
+110003000035,110003000035,1100029,Mann ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,4430 Newark St. NW,Washington,DC,20016,11001,38.934166,-77.087821,8,8,394,ccd+soa
+110003000036,110003000036,1100030,Malcolm X ES at Green,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,1500 Mississippi Ave. SE,Washington,DC,20032,11001,38.84157,-76.983554,2,7,200,ccd+soa
+110003000037,110003000037,1100031,Ludlow-Taylor ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,659 G St. NE,Washington,DC,20002,11001,38.898512,-76.99664,7,22,488,ccd+soa
+110003000041,110003000041,1100032,Leckie Education Campus,elementary,PK-8,public,regular,1100030,District of Columbia Public Schools,4201 M.L. King Ave. SW,Washington,DC,20032,11001,38.828171,-77.013269,6,17,458,ccd+soa
+110003000042,110003000042,1100033,LaSalle-Backus ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,501 Riggs Rd. NE,Washington,DC,20011,11001,38.959982,-76.999882,8,2,261,ccd+soa
+110003000044,110003000044,1100034,Langdon ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,1900 Evarts St. NE,Washington,DC,20018,11001,38.924864,-76.97693,7,12,390,ccd+soa
+110003000045,110003000045,1100035,Lafayette ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,5701 Broad Branch Rd. NW,Washington,DC,20015,11001,38.966611,-77.06809,9,42,933,ccd+soa
+110003000048,110003000048,1100036,Watkins ES (Capitol Hill Cluster),elementary,1-5,public,regular,1100030,District of Columbia Public Schools,420 12th St. SE,Washington,DC,20003,11001,38.883538,-76.989942,7,11,397,ccd+soa
+110003000049,110003000049,1100037,Thomas ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,650 Anacostia Ave. NE,Washington,DC,20019,11001,38.901253,-76.952168,9,4,275,ccd+soa
+110003000050,110003000050,1100038,Stoddert ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,4001 Calvert St. NW,Washington,DC,20007,11001,38.922955,-77.079064,9,9,447,ccd+soa
+110003000054,110003000054,1100042,Simon ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,401 Mississippi Ave. SE,Washington,DC,20032,11001,38.835932,-76.999994,2,5,207,ccd+soa
+110003000055,110003000055,1100043,H.D. Woodson HS,high,9-12,public,regular,1100030,District of Columbia Public Schools,540 55th St. NE,Washington,DC,20019,11001,38.896865,-76.922987,4,7,544,ccd+soa
+110003000062,110003000062,1100046,J.O. Wilson ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,660 K St. NE,Washington,DC,20002,11001,38.903077,-76.996847,5,22,464,ccd+soa
+110003000064,110003000064,1100048,Smothers ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,4400 Brooks St. NE,Washington,DC,20019,11001,38.893629,-76.938462,10,2,232,ccd+soa
+110003000065,110003000065,1100049,Whittier ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,6201 5th St. NW,Washington,DC,20011,11001,38.965908,-77.018994,8,12,413,ccd+soa
+110003000067,110003000067,1100051,John Lewis ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,1335 Farragut St NW,Washington,DC,20011,11001,38.95126,-77.032408,8,32,493,ccd+soa
+110003000068,110003000068,1100052,Wheatley Education Campus,elementary,PK-8,public,regular,1100030,District of Columbia Public Schools,1299 Neal St. NE,Washington,DC,20002,11001,38.904014,-76.98857,3,6,361,ccd+soa
+110003000070,110003000070,1100054,Walker-Jones Education Campus,elementary,PK-8,public,regular,1100030,District of Columbia Public Schools,1125 New Jersey Ave. NW,Washington,DC,20001,11001,38.904261,-77.01398,5,4,313,ccd+soa
+110003000072,110003000072,1100056,Tyler ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,1001 G St. SE,Washington,DC,20003,11001,38.88095,-76.992375,8,15,565,ccd+soa
+110003000073,110003000073,1100057,Turner ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,3264 Stanton Rd. SE,Washington,DC,20032,11001,38.847583,-76.980201,4,5,452,ccd+soa
+110003000074,110003000074,1100058,Tubman ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,3101 13th St. NW,Washington,DC,20010,11001,38.929153,-77.029141,6,9,560,ccd+soa
+110003000075,110003000075,1100059,Truesdell ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,800 Ingraham St. NW,Washington,DC,20011,11001,38.953928,-77.025064,4,9,384,ccd+soa
+110003000076,110003000076,1100060,Thomson ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,1200 L St. NW,Washington,DC,20005,11001,38.903467,-77.02853,4,15,253,ccd+soa
+110003000078,110003000078,1100061,Eastern HS,high,9-12,public,regular,1100030,District of Columbia Public Schools,1700 East Capitol St. NE,Washington,DC,20003,11001,38.890396,-76.979549,3,2,866,ccd+soa
+110003000079,110003000079,1100062,Dunbar HS,high,9-12,public,regular,1100030,District of Columbia Public Schools,101 N St. NW,Washington,DC,20001,11001,38.907695,-77.012836,4,9,984,ccd+soa
+110003000081,110003000081,1100063,Coolidge HS,high,9-12,public,regular,1100030,District of Columbia Public Schools,6315 5th St. NW,Washington,DC,20011,11001,38.967274,-77.019549,4,1,1093,ccd+soa
+110003000082,110003000082,1100064,Cardozo Education Campus,high,6-12,public,regular,1100030,District of Columbia Public Schools,1200 Clifton St. NW,Washington,DC,20009,11001,38.92215,-77.028371,2,8,706,ccd+soa
+110003000084,110003000084,1100065,Ballou HS,high,9-12,public,regular,1100030,District of Columbia Public Schools,3401 4th St. SE,Washington,DC,20032,11001,38.838443,-77.001373,4,3,585,ccd+soa
+110003000085,110003000085,1100066,Anacostia HS,high,9-12,public,regular,1100030,District of Columbia Public Schools,1601 16th St. SE,Washington,DC,20020,11001,38.86992,-76.982691,4,7,244,ccd+soa
+110003000096,110003000096,1100074,Eaton ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,3301 Lowell St NW,Washington,DC,20008,11001,38.932817,-77.06606,7,16,437,ccd+soa
+110003000097,110003000097,1100075,Drew ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,5600 Eads St. NE,Washington,DC,20019,11001,38.896037,-76.920013,3,2,189,ccd+soa
+110003000100,110003000100,1100078,H.D. Cooke ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,2525 17th St. NW,Washington,DC,20009,11001,38.924059,-77.038756,6,7,389,ccd+soa
+110003000102,110003000102,1100080,King ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,3200 6th St. SE,Washington,DC,20032,11001,38.842396,-76.99817,5,,202,ccd+soa
+110003000103,110003000103,1100081,Cleveland ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,1825 8th St. NW,Washington,DC,20001,11001,38.915069,-77.022694,5,12,299,ccd+soa
+110003000106,110003000106,1100083,Burrville ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,801 Division Ave. NE,Washington,DC,20019,11001,38.900411,-76.923753,3,5,236,ccd+soa
+110003000107,110003000107,1100084,Burroughs ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,1820 Monroe St. NE,Washington,DC,20018,11001,38.933576,-76.978472,7,4,297,ccd+soa
+110003000110,110003000110,1100086,Bruce-Monroe ES at Park View,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,3560 Warder St. NW,Washington,DC,20010,11001,38.934397,-77.021334,7,9,436,ccd+soa
+110003000111,110003000111,1100087,Bunker Hill ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,1401 Michigan Ave NE,Washington,DC,20017,11001,38.942033,-76.985009,,9,206,ccd+soa
+110003000112,110003000112,1100088,Brightwood ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,1300 Nicholson St. NW,Washington,DC,20011,11001,38.960625,-77.030166,6,3,603,ccd+soa
+110003000113,110003000113,1100089,Brent ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,301 North Carolina Ave. SE,Washington,DC,20003,11001,38.884642,-77.001516,6,17,421,ccd+soa
+110003000118,110003000118,1100093,Beers ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,3600 Alabama Ave. SE,Washington,DC,20020,11001,38.864597,-76.955856,4,11,392,ccd+soa
+110003000119,110003000119,1100094,Barnard ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,430 Decatur St. NW,Washington,DC,20011,11001,38.94789,-77.01779,8,18,591,ccd+soa
+110003000120,110003000120,1100095,Bancroft ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,1755 Newton St. NW,Washington,DC,20010,11001,38.934502,-77.04055,6,14,768,ccd+soa
+110003000121,110003000121,1100096,Amidon-Bowen ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,401 I St. SW,Washington,DC,20024,11001,38.879823,-77.018149,3,22,365,ccd+soa
+110003000122,110003000122,1100097,Lorraine H. Whitlock ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,1300 44th St. NE,Washington,DC,20019,11001,38.908123,-76.940567,3,1,146,ccd+soa
+110003000125,110003000125,1100099,Powell ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,1350 Upshur St. NW,Washington,DC,20011,11001,38.941588,-77.031373,8,19,497,ccd+soa
+110003000126,110003000126,1100100,Plummer ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,4601 Texas Ave. SE,Washington,DC,20019,11001,38.887051,-76.93974,1,7,224,ccd+soa
+110003000131,110003000131,1100103,School Without Walls HS,high,9-12,public,regular,1100030,District of Columbia Public Schools,2130 G St. NW,Washington,DC,20037,11001,38.898083,-77.047917,9,22,599,ccd+soa
+110003000133,110003000133,1100105,Jackson-Reed HS,high,9-12,public,regular,1100030,District of Columbia Public Schools,3950 Chesapeake St. NW,Washington,DC,20016,11001,38.950001,-77.077659,7,8,1994,ccd+soa
+110003000135,110003000135,1100106,Hart MS,middle,6-8,public,regular,1100030,District of Columbia Public Schools,601 Mississippi Ave. SE,Washington,DC,20032,11001,38.837418,-76.997357,2,6,367,ccd+soa
+110003000138,110003000138,1100108,Deal MS,middle,6-8,public,regular,1100030,District of Columbia Public Schools,3815 Fort Dr. NW,Washington,DC,20016,11001,38.952896,-77.075204,9,20,1420,ccd+soa
+110003000143,110003000143,1100111,Kramer MS,middle,6-8,public,regular,1100030,District of Columbia Public Schools,1700 Q St. SE,Washington,DC,20020,11001,38.871282,-76.980233,4,3,197,ccd+soa
+110003000144,110003000144,1100112,Johnson MS,middle,6-8,public,regular,1100030,District of Columbia Public Schools,1400 Bruce Pl. SE,Washington,DC,20020,11001,38.851297,-76.983723,4,3,297,ccd+soa
+110003000149,110003000149,1100909,School Without Walls at Francis-Stevens,elementary,PK-8,public,regular,1100030,District of Columbia Public Schools,800 Euclid St. NW,Washington,DC,20001,11001,38.923839,-77.02398,6,16,529,ccd+soa
+110003000151,110003000151,1100118,Eliot-Hine MS,middle,6-8,public,regular,1100030,District of Columbia Public Schools,1830 Constitution Ave. NE,Washington,DC,20002,11001,38.892684,-76.979015,4,9,374,ccd+soa
+110003000152,110003000152,1100333,Browne Education Campus,elementary,PK-8,public,regular,1100030,District of Columbia Public Schools,810 26th St. NE,Washington,DC,20002,11001,38.902592,-76.970808,4,4,442,ccd+soa
+110003000153,110003000153,1100120,Benjamin Banneker HS,high,9-12,public,regular,1100030,District of Columbia Public Schools,1600 9th St. NW,Washington,DC,20001,11001,38.912327,-77.024907,8,14,671,ccd+soa
+110003000156,110003000156,1100122,Peabody ES (Capitol Hill Cluster),elementary,PK-K,public,regular,1100030,District of Columbia Public Schools,425 C St. NE,Washington,DC,20002,11001,38.892854,-76.999863,,7,215,ccd+soa
+110003000157,110003000157,1100123,Payne ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,1445 C St. SE,Washington,DC,20003,11001,38.885093,-76.984729,8,4,376,ccd+soa
+110003000158,110003000158,1100124,Patterson ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,4399 South Capitol Terr. SW,Washington,DC,20032,11001,38.826796,-77.008202,6,7,253,ccd+soa
+110003000160,110003000160,1100126,Oyster-Adams Bilingual School,elementary,PK-8,public,regular,1100030,District of Columbia Public Schools,2801 Calvert St. NW and 2501 11th St. NW,Washington,DC,20008,11001,38.923549,-77.057264,8,31,781,ccd+soa
+110003000161,110003000161,1100127,Lawrence E. Boone ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,2200 Minnesota Ave. SE,Washington,DC,20020,11001,38.872214,-76.974376,6,15,436,ccd+soa
+110003000163,110003000163,1100128,Nalle ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,219 50th St. SE,Washington,DC,20019,11001,38.885988,-76.930876,4,3,307,ccd+soa
+110003000164,110003000164,1100129,Noyes ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,2725 10th St. NE,Washington,DC,20018,11001,38.925162,-76.991839,4,4,288,ccd+soa
+110003000165,110003000165,1100130,Garfield ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,4430 H St. SE,Washington,DC,20019,11001,38.879073,-76.937621,3,6,202,ccd+soa
+110003000171,110003000171,1100134,Garrison ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,1200 S St. NW,Washington,DC,20009,11001,38.913811,-77.028267,8,40,389,ccd+soa
+110003000173,110003000173,1100135,Kimball ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,3375 Minnesota Ave. SE,Washington,DC,20019,11001,38.883143,-76.957309,4,3,374,ccd+soa
+110003000174,110003000174,1100136,Key ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,5001 Dana Pl. NW,Washington,DC,20016,11001,38.92682,-77.100651,6,12,347,ccd+soa
+110003000176,110003000176,1100138,Ketcham ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,1919 15th St. SE,Washington,DC,20020,11001,38.866039,-76.983634,5,14,250,ccd+soa
+110003000179,110003000179,1100140,Janney ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,4130 Albemarle St. NW,Washington,DC,20016,11001,38.94747,-77.080985,8,8,684,ccd+soa
+110003000180,110003000180,1100141,Hyde-Addison ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,3219 O St. NW,Washington,DC,20007,11001,38.908151,-77.064601,10,27,396,ccd+soa
+110003000181,110003000181,1100142,Houston ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,1100 50th Pl. NE,Washington,DC,20019,11001,38.905417,-76.929992,4,1,307,ccd+soa
+110003000182,110003000182,1100143,Hendley ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,425 Chesapeake St. SE,Washington,DC,20032,11001,38.828872,-76.999555,3,3,251,ccd+soa
+110003000183,110003000183,1100144,Hearst ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,3950 37th St. NW,Washington,DC,20008,11001,38.940711,-77.072016,7,23,337,ccd+soa
+110003000185,110003000185,1100145,C.W. Harris ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,301 53rd St. SE,Washington,DC,20019,11001,38.883593,-76.926113,6,,261,ccd+soa
+110003000186,110003000186,1100146,Hardy MS,middle,6-8,public,regular,1100030,District of Columbia Public Schools,1819 35th St. NW,Washington,DC,20007,11001,38.915415,-77.068741,7,7,602,ccd+soa
+110003000191,110003000191,1100149,Stuart-Hobson MS (Capitol Hill Cluster),middle,6-8,public,regular,1100030,District of Columbia Public Schools,410 E St. NE,Washington,DC,20002,11001,38.896576,-77.000017,6,6,453,ccd+soa
+110003000198,110003000198,1100152,Luke C. Moore HS,high,9-12,public,alternative,1100030,District of Columbia Public Schools,1001 Monroe St. NE,Washington,DC,20017,11001,38.931745,-76.99229,,8,264,ccd+soa
+110003000203,110003000203,1100155,Tuition Grant,elementary,K-2,public,,1100030,District Of Columbia Public Schools,1200 First Street Northeast,Washington,DC,20002,,38.906063,-77.006332,,,,soa
+110003000207,110003000207,1100330,Ballou STAY HS,high,9-12,public,alternative,1100030,District of Columbia Public Schools,3401 4th St. SE,Washington,DC,20032,11001,38.838443,-77.001373,1,2,453,ccd+soa
+110003000264,110003000264,1100336,Roosevelt STAY HS,high,9-12,public,alternative,1100030,District of Columbia Public Schools,2001 10th St NW,Washington,DC,20001,11001,38.917557,-77.025753,1,,703,ccd+soa
+110003000265,110003000265,1100295,Residential Schools,elementary,K-2,public,,1100030,District Of Columbia Public Schools,1200 First Street Northeast,Washington,DC,20002,,38.906063,-77.006332,,,,soa
+110003000266,110003000266,1100898,LaShawn - DCPS Non Public,elementary,K-5,public,,1100030,District Of Columbia Public Schools,1200 First Street Northeast,Washington,DC,20002,,38.906063,-77.006332,,,,soa
+110003000267,110003000267,1100365,McKinley Technology HS,high,9-12,public,regular,1100030,District of Columbia Public Schools,151 T St. NE,Washington,DC,20002,11001,38.914918,-77.004311,8,5,704,ccd+soa
+110003000272,110003000272,1100366,Kelly Miller MS,middle,6-8,public,regular,1100030,District of Columbia Public Schools,301 49th St. NE,Washington,DC,20019,11001,38.893315,-76.932374,3,7,289,ccd+soa
+110003000396,110003000396,1100044,Columbia Heights Education Campus,high,6-12,public,regular,1100030,District of Columbia Public Schools,3101 16th St. NW,Washington,DC,20010,11001,38.92937,-77.035471,5,9,1494,ccd+soa
+110003000397,110003000397,1100621,Washington Metropolitan High School,combined,7-12,public,,1100030,District Of Columbia Public Schools,300 Bryant Street Northwest,Washington,DC,20001,,38.920185,-77.01664,,,,soa
+110003000407,110003000407,1100371,Phelps Architecture Construction and Engineering HS,high,9-12,public,regular,1100030,District of Columbia Public Schools,704 26th St. NE,Washington,DC,20002,11001,38.901818,-76.971932,6,4,310,ccd+soa
+110003000418,110003000418,1100292,C.H.O.I.C.E. Academy @ Washington Met,combined,7-12,public,,1100030,District Of Columbia Public Schools,300 Bryant Street NW,Washington,DC,20001,,38.920216,-77.016716,,1,,soa
+110003000445,110003000445,1100864,Langley ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,101 T Street NE,Washington,DC,20002,11001,38.91423,-77.005481,3,9,348,ccd+soa
+110003000446,110003000446,1100840,Capitol Hill Montessori School at Logan,elementary,PK-8,public,regular,1100030,District of Columbia Public Schools,215 G St NE,Washington,DC,20002,11001,38.898577,-77.002844,5,15,488,ccd+soa
+110003000453,110003000453,1100853,Jefferson MS Academy,middle,6-8,public,regular,1100030,District of Columbia Public Schools,801 7th St. SW,Washington,DC,20024,11001,38.880066,-77.022977,3,3,406,ccd+soa
+110003000466,110003000466,1101202,School-Within-School at Goding,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,920 F St. NW,Washington,DC,20002,11001,38.897617,-76.993189,5,3,325,ccd+soa
+110003000470,110003000470,1101215,McKinley MS,middle,6-8,public,regular,1100030,District of Columbia Public Schools,151 T. St. NE,Washington,DC,20002,11001,38.914918,-77.004311,3,,263,ccd+soa
+110003000494,110003000494,1101234,Brookland MS,middle,6-8,public,regular,1100030,District of Columbia Public Schools,1150 Michigan Ave NE,Washington,DC,20017,11001,38.938412,-76.991161,4,,370,ccd+soa
+110003000504,110003000504,1101233,Dorothy I. Height ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,4300 13th St. NW,Washington,DC,20011,11001,38.943632,-77.030242,6,,396,ccd+soa
+110003000505,110003000505,1100055,Van Ness ES,elementary,PK-5,public,regular,1100030,District of Columbia Public Schools,1150 5th St SE,Washington,DC,20003,11001,38.877035,-76.999041,3,1,392,ccd+soa
+110003000506,110003000506,1100023,River Terrace Education Campus,combined,3-12,public,special,1100030,District of Columbia Public Schools,405 Anacostia Ave. NE,Washington,DC,20019,11001,38.895331,-76.958009,,2,120,ccd+soa
+110003000511,110003000511,1100110,MacFarland MS,middle,6-8,public,regular,1100030,District of Columbia Public Schools,4400 Iowa Ave. NW,Washington,DC,20011,11001,38.943602,-77.027842,4,28,499,ccd+soa
+110003000512,110003000512,1101247,Ron Brown College Preparatory HS,high,9-12,public,regular,1100030,District of Columbia Public Schools,4800 Meade St. NE,Washington,DC,20019,11001,38.90655,-76.932456,5,9,161,ccd+soa
+110003000519,110003000519,1101253,Excel Academy,elementary,PK-8,public,regular,1100030,District of Columbia Public Schools,2501 Martin Luther King Jr. Ave. SE,Washington,DC,20020,11001,38.85977,-76.995361,5,,339,ccd+soa
+110003000524,110003000524,1101280,Ida B. Wells MS,middle,6-8,public,regular,1100030,District of Columbia Public Schools,405 Sheridan St. NW,Washington,DC,20011,11001,38.966588,-77.019323,4,,540,ccd+soa
+110003000529,110003000529,1101267,Bard HS Early College DC (Bard DC),high,9-12,public,regular,1100030,District of Columbia Public Schools,1351 Alabama Ave SE,Washington,DC,20032,11001,38.84499,-76.986149,5,,369,ccd+soa
+110003000531,110003000531,,Thaddeus Stevens Early Learning Center,other,PK-PK,public,regular,1100030,District of Columbia Public Schools,1050 21st Street NW,Washington,DC,20036,11001,38.903189,-77.046963,,,86,ccd
+110003000540,110003000540,,Military Road Early Learning Center,other,PK-PK,public,regular,1100030,District of Columbia Public Schools,1375 Missouri Ave NW,Washington,DC,20011,11001,38.962242,-77.032373,,,67,ccd
+110003000780,110003000780,,MacArthur HS,other,9-10,public,regular,1100030,District of Columbia Public Schools,4530 MacArthur Blvd NW,Washington,DC,20007,11001,38.9077,-77.086198,,,238,ccd
+110003100246,110003100246,,KIPP DC - KEY Academy PCS,middle,5-8,charter,regular,1100031,KIPP DC PCS,4801 BENNING ROAD SE,Washington,DC,20019,11001,38.88251,-76.934221,,,409,ccd
+110003100375,110003100375,,KIPP DC - LEAP Academy PCS,other,PK-PK,charter,regular,1100031,KIPP DC PCS,4801 BENNING ROAD SE,Washington,DC,20019,11001,38.88251,-76.934221,,,226,ccd
+110003100376,110003100376,,KIPP DC - WILL Academy PCS,middle,5-8,charter,regular,1100031,KIPP DC PCS,421 P STREET NW,Washington,DC,20001,11001,38.91011,-77.018071,,,323,ccd
+110003100381,110003100381,,KIPP DC - AIM Academy PCS,middle,5-8,charter,regular,1100031,KIPP DC PCS,2600 DOUGLASS ROAD SE,Washington,DC,20020,11001,38.856181,-76.988929,,,435,ccd
+110003100419,110003100419,,KIPP DC - Promise Academy PCS,elementary,K-4,charter,regular,1100031,KIPP DC PCS,4801 BENNING ROAD SE,Washington,DC,20019,11001,38.88251,-76.934221,,,621,ccd
+110003100421,110003100421,,KIPP DC - College Preparatory PCS,high,9-12,charter,regular,1100031,KIPP DC PCS,1405 BRENTWOOD PARKWAY NE,Washington,DC,20002,11001,38.909321,-76.994477,,,696,ccd
+110003100427,110003100427,,KIPP DC - Discover Academy PCS,elementary,PK-K,charter,regular,1100031,KIPP DC PCS,2600 DOUGLASS ROAD SE,Washington,DC,20020,11001,38.856181,-76.988929,,,319,ccd
+110003100432,110003100432,,KIPP DC - Grow Academy PCS,elementary,PK-K,charter,regular,1100031,KIPP DC PCS,421 P STREET NW,Washington,DC,20001,11001,38.91011,-77.018071,,,236,ccd
+110003100452,110003100452,,KIPP DC - Heights Academy PCS,elementary,1-4,charter,regular,1100031,KIPP DC PCS,2600 DOUGLASS ROAD SE,Washington,DC,20020,11001,38.856181,-76.988929,,,458,ccd
+110003100463,110003100463,,KIPP DC - Lead Academy PCS,elementary,1-4,charter,regular,1100031,KIPP DC PCS,421 P STREET NW,Washington,DC,20001,11001,38.91011,-77.018071,,,370,ccd
+110003100468,110003100468,,KIPP DC - Connect Academy PCS,elementary,PK-K,charter,regular,1100031,KIPP DC PCS,1375 MOUNT OLIVET ROAD NE,Washington,DC,20002,11001,38.90744,-76.981461,,,270,ccd
+110003100469,110003100469,,KIPP DC - Spring Academy PCS,elementary,1-4,charter,regular,1100031,KIPP DC PCS,1375 MOUNT OLIVET ROAD NE,Washington,DC,20002,11001,38.90744,-76.981461,,,376,ccd
+110003100486,110003100486,,KIPP DC - Valor Academy PCS,middle,5-8,charter,regular,1100031,KIPP DC PCS,5300 BLAINE STREET NE,Washington,DC,20019,11001,38.891978,-76.925058,,,336,ccd
+110003100487,110003100487,,KIPP DC - Northeast Academy PCS,middle,5-8,charter,regular,1100031,KIPP DC PCS,1375 MOUNT OLIVET ROAD NE,Washington,DC,20002,11001,38.90744,-76.981461,,,355,ccd
+110003100488,110003100488,,KIPP DC - Quest Academy PCS,elementary,1-4,charter,regular,1100031,KIPP DC PCS,5300 BLAINE STREET NE,Washington,DC,20019,11001,38.891978,-76.925058,,,390,ccd
+110003100489,110003100489,,KIPP DC - Arts and Technology Academy PCS,elementary,PK-K,charter,regular,1100031,KIPP DC PCS,5300 BLAINE STREET NE,Washington,DC,20019,11001,38.891978,-76.925058,,,270,ccd
+110003100522,110003100522,,KIPP DC - Honor Academy PCS,middle,5-8,charter,regular,1100031,KIPP DC PCS,3301 WHEELER ROAD SE,Washington,DC,20032,11001,38.841561,-76.994334,,,334,ccd
+110003100523,110003100523,,KIPP DC PCS - Legacy College Preparatory PCS,high,9-12,charter,regular,1100031,KIPP DC PCS,3999 8TH STREET SE,Washington,DC,20032,11001,38.832347,-76.995396,,,495,ccd
+110003100541,110003100541,,KIPP DC - Pride Academy PCS,elementary,PK-K,charter,regular,1100031,KIPP DC PCS,3301 WHEELER ROAD SE,Washington,DC,20032,11001,38.841561,-76.994334,,,167,ccd
+110003100542,110003100542,,KIPP DC - Inspire Academy PCS,elementary,1-4,charter,regular,1100031,KIPP DC PCS,3301 WHEELER ROAD SE,Washington,DC,20032,11001,38.841561,-76.994334,,,237,ccd
+110003200247,110003200247,,Latin American Montessori Bilingual PCS,elementary,PK-5,charter,regular,1100032,Latin American Montessori Bilingual PCS,5000 14TH STREET NW,Washington,DC,20011,11001,38.95098,-77.034071,,,555,ccd
+110003400249,110003400249,,Thurgood Marshall Academy PCS,high,9-12,charter,regular,1100034,Thurgood Marshall Academy PCS,2427 MARTIN LUTHER KING JR AVENUE SE,Washington,DC,20020,11001,38.862333,-76.993789,,,338,ccd
+110003500253,110003500253,,Capital City PCS - Lower School,elementary,PK-4,charter,regular,1100035,Capital City PCS,100 PEABODY STREET NW,Washington,DC,20011,11001,38.962224,-77.01293,,,326,ccd
+110003500464,110003500464,,Capital City PCS - MS,middle,5-8,charter,regular,1100035,Capital City PCS,100 PEABODY STREET NW,Washington,DC,20011,11001,38.962224,-77.01293,,,336,ccd
+110003500475,110003500475,,Capital City PCS - HS,high,9-12,charter,regular,1100035,Capital City PCS,100 PEABODY STREET NW,Washington,DC,20011,11001,38.962224,-77.01293,,,350,ccd
+110003900257,110003900257,,Paul PCS - MS,middle,5-8,charter,regular,1100039,Paul PCS,5800 8TH STREET NW,Washington,DC,20011,11001,38.961383,-77.025057,,,313,ccd
+110003900477,110003900477,,Paul PCS - International HS,high,9-12,charter,regular,1100039,Paul PCS,5800 8TH STREET NW,Washington,DC,20011,11001,38.961383,-77.025057,,,438,ccd
+110004200273,110004200273,,DC Bilingual PCS,elementary,PK-5,charter,regular,1100042,DC Bilingual PCS,33 RIGGS ROAD NE,Washington,DC,20011,11001,38.954823,-77.006602,,,579,ccd
+110004300274,110004300274,,E.L. Haynes PCS - MS,middle,5-8,charter,regular,1100043,E.L. Haynes PCS,3600 GEORGIA AVENUE NW,Washington,DC,20010,11001,38.934337,-77.024322,,,377,ccd
+110004300433,110004300433,,E.L. Haynes PCS - HS,high,9-12,charter,regular,1100043,E.L. Haynes PCS,4501 KANSAS AVENUE NW,Washington,DC,20011,11001,38.945521,-77.022433,,,439,ccd
+110004300472,110004300472,,E.L. Haynes PCS - ES,elementary,PK-4,charter,regular,1100043,E.L. Haynes PCS,4501 KANSAS AVENUE NW,Washington,DC,20011,11001,38.945521,-77.022433,,,357,ccd
+110004400275,110004400275,,Mary McLeod Bethune Day Academy PCS,elementary,PK-8,charter,regular,1100044,Mary McLeod Bethune Day Academy PCS,1404 JACKSON STREET NE,Washington,DC,20017,11001,38.929495,-76.986354,,,361,ccd
+110004500279,110004500279,,Two Rivers PCS - 4th Street,elementary,PK-5,charter,regular,1100045,Two Rivers PCS,1227 4TH STREET NE,Washington,DC,20002,11001,38.906727,-77.000203,,,390,ccd
+110004500498,110004500498,,Two Rivers PCS - Young ES,elementary,PK-5,charter,regular,1100045,Two Rivers PCS,820 26TH STREET NE,Washington,DC,20002,11001,38.901162,-76.971308,,,378,ccd
+110004500533,110004500533,,Two Rivers PCS - Young MS,middle,6-8,charter,regular,1100045,Two Rivers PCS,830 26TH STREET NE,Washington,DC,20002,11001,38.901162,-76.971308,,,254,ccd
+110004800277,110004800277,,DC Prep PCS - Edgewood MS,middle,4-8,charter,regular,1100048,DC Prep PCS,701 EDGEWOOD STREET NE,Washington,DC,20017,11001,38.924719,-76.996011,,,300,ccd
+110004800387,110004800387,,DC Prep PCS - Benning ES,elementary,PK-3,charter,regular,1100048,DC Prep PCS,100 41ST STREET NE,Washington,DC,20019,11001,38.890718,-76.944773,,,425,ccd
+110004800388,110004800388,,DC Prep PCS - Edgewood ES,elementary,PK-3,charter,regular,1100048,DC Prep PCS,707 EDGEWOOD STREET NE,Washington,DC,20017,11001,38.924243,-76.995631,,,420,ccd
+110004800474,110004800474,,DC Prep PCS - Benning MS,middle,4-8,charter,regular,1100048,DC Prep PCS,100 41ST STREET NE,Washington,DC,20019,11001,38.890718,-76.944773,,,311,ccd
+110004800501,110004800501,,DC Prep PCS - Anacostia ES,elementary,PK-3,charter,regular,1100048,DC Prep PCS,1409 V STREET SE,Washington,DC,20020,11001,38.864704,-76.984729,,,423,ccd
+110004800532,110004800532,,DC Prep PCS - Anacostia MS,middle,4-7,charter,regular,1100048,DC Prep PCS,2330 POMEROY RD SE,Washington,DC,20020,11001,38.856663,-76.985316,,,265,ccd
+110004900278,110004900278,,Eagle Academy PCS - Congress Heights,elementary,PK-3,charter,regular,1100049,Eagle Academy PCS,3400 WHEELER ROAD SE,Washington,DC,20032,11001,38.840242,-76.992913,,,269,ccd
+110004900434,110004900434,,Eagle Academy PCS - Capitol Riverfront,elementary,PK-3,charter,regular,1100049,Eagle Academy PCS,1900 HALF STREET SW,Washington,DC,20536,11001,38.866703,-77.010209,,,123,ccd
+110005100386,110005100386,,Hope Community PCS - Tolson,elementary,PK-8,charter,regular,1100051,Hope Community PCS,2917 8TH STREET NE,Washington,DC,20017,11001,38.92687,-76.994601,,,227,ccd
+110005400304,110005400304,,AppleTree Early Learning Center PCS - Columbia Heights,other,PK-PK,charter,regular,1100054,AppleTree Early Learning PCS,2750 14TH STREET NW,Washington,DC,20009,11001,38.925304,-77.032604,,,123,ccd
+110005400413,110005400413,,AppleTree Early Learning Center PCS - Southwest,other,PK-PK,charter,regular,1100054,AppleTree Early Learning PCS,488 VIRGINIA AVENUE SW,Washington,DC,20024,11001,38.884485,-77.019188,,,84,ccd
+110005400435,110005400435,,AppleTree Early Learning Center PCS - Oklahoma Avenue,other,PK-PK,charter,regular,1100054,AppleTree Early Learning PCS,330 21ST STREET NE,Washington,DC,20002,11001,38.89418,-76.975461,,,160,ccd
+110005400447,110005400447,,AppleTree Early Learning Center PCS - Douglas Knoll,other,PK-PK,charter,regular,1100054,AppleTree Early Learning PCS,2017 SAVANNAH TERRACE SE,Washington,DC,20020,11001,38.848622,-76.97456,,,51,ccd
+110005400448,110005400448,,AppleTree Early Learning Center PCS - Lincoln Park,other,PK-PK,charter,regular,1100054,AppleTree Early Learning PCS,138 12TH STREET NE,Washington,DC,20002,11001,38.89149,-76.990651,,,59,ccd
+110005400517,110005400517,,AppleTree Early Learning Center PCS - Parklands at THEARC,other,PK-PK,charter,regular,1100054,AppleTree Early Learning PCS,1801 MISSISSIPPI AVENUE SE,Washington,DC,20032,11001,38.843379,-76.97709,,,99,ccd
+110005500305,110005500305,,Bridges PCS,elementary,PK-5,charter,regular,1100055,Bridges PCS,100 GALLATIN STREET NE,Washington,DC,20011,11001,38.952962,-77.007484,,,365,ccd
+110005700431,110005700431,,Early Childhood Academy PCS,elementary,PK-3,charter,regular,1100057,Early Childhood Academy PCS,885 BARNABY STREET SE,Washington,DC,20032,11001,38.831501,-76.991473,,,247,ccd
+110005800308,110005800308,,Howard University MS of Mathematics and Science PCS,middle,6-8,charter,regular,1100058,Howard University Middle School of Math and Science PCS,405 HOWARD ROAD PLACE NW,Washington,DC,20059,11001,38.922853,-77.019038,,,253,ccd
+110006400367,110006400367,,St. Coletta Special Education PCS,combined,PK-12,charter,special,1100064,St. Coletta Special Education PCS,1901 INDEPENDENCE AVENUE SE,Washington,DC,20003,11001,38.887209,-76.97649,,,251,ccd
+110007200473,110007200473,,Achievement Preparatory Academy PCS - Wahler Place ES,elementary,PK-5,charter,regular,1100072,Achievement Preparatory Academy PCS,908 WAHLER PLACE SE,Washington,DC,20032,11001,38.834302,-76.992384,,,323,ccd
+110007300393,110007300393,,Center City PCS - Capitol Hill,elementary,PK-8,charter,regular,1100073,Center City PCS,1503 EAST CAPITOL STREET SE,Washington,DC,20003,11001,38.889365,-76.983233,,,215,ccd
+110007300395,110007300395,,Center City PCS - Petworth,elementary,PK-8,charter,regular,1100073,Center City PCS,510 WEBSTER STREET NW,Washington,DC,20011,11001,38.943726,-77.020908,,,242,ccd
+110007300400,110007300400,,Center City PCS - Brightwood,elementary,PK-8,charter,regular,1100073,Center City PCS,6008 GEORGIA AVENUE NW,Washington,DC,20011,11001,38.963159,-77.02822,,,261,ccd
+110007300403,110007300403,,Center City PCS - Trinidad,elementary,PK-8,charter,regular,1100073,Center City PCS,1217 WEST VIRGINIA AVENUE NE,Washington,DC,20002,11001,38.905293,-76.991158,,,200,ccd
+110007300404,110007300404,,Center City PCS - Shaw,elementary,PK-8,charter,regular,1100073,Center City PCS,711 N STREET NW,Washington,DC,20001,11001,38.907478,-77.022494,,,199,ccd
+110007300412,110007300412,,Center City PCS - Congress Heights,elementary,PK-8,charter,regular,1100073,Center City PCS,220 HIGHVIEW PLACE SE,Washington,DC,20032,11001,38.841559,-77.004521,,,243,ccd
+110007700411,110007700411,,Washington Yu Ying PCS,elementary,PK-5,charter,regular,1100077,Washington Yu Ying PCS,220 TAYLOR STREET NE,Washington,DC,20017,11001,38.94139,-77.003671,,,634,ccd
+110008000437,110008000437,,Inspired Teaching Demonstration PCS,elementary,PK-8,charter,regular,1100080,Inspired Teaching Demonstration PCS,200 DOUGLAS STREET NE,Washington,DC,20002,11001,38.923707,-77.002633,,,522,ccd
+110008100442,110008100442,,Shining Stars Montessori Academy PCS,elementary,PK-6,charter,regular,1100081,Shining Stars Montessori Academy PCS,1240 RANDOLPH STREET NE,Washington,DC,20017,11001,38.938528,-76.988703,,,215,ccd
+110008200441,110008200441,,Richard Wright PCS for Journalism and Media Arts,high,8-12,charter,regular,1100082,Richard Wright PCS for Journalism and Media Arts,475 SCHOOL STREET SW,Washington,DC,20024,11001,38.88423,-77.018811,,,309,ccd
+110008300443,110008300443,,BASIS DC PCS,high,5-12,charter,regular,1100083,BASIS DC PCS,410 8TH STREET NW,Washington,DC,20004,11001,38.895268,-77.023385,,,690,ccd
+110008400440,110008400440,,Creative Minds International PCS,elementary,PK-8,charter,regular,1100084,Creative Minds International PCS,3700 NORTH CAPITOL STREET NW,Washington,DC,20011,11001,38.942101,-77.011031,,,581,ccd
+110008500438,110008500438,,DC Scholars PCS,elementary,PK-8,charter,regular,1100085,DC Scholars PCS,5601 EAST CAPITOL STREET SE,Washington,DC,20019,11001,38.889408,-76.921014,,,491,ccd
+110008600444,110008600444,,Mundo Verde Bilingual PCS - J.F. Cook,elementary,PK-5,charter,regular,1100086,Mundo Verde Bilingual PCS,30 P STREET NW,Washington,DC,20001,11001,38.909371,-77.010471,,,530,ccd
+110008600527,110008600527,,Mundo Verde Bilingual PCS - Calle Ocho,elementary,PK-4,charter,regular,1100086,Mundo Verde Bilingual PCS,4401 8TH STREET NE,Washington,DC,20017,11001,38.943,-76.994542,,,498,ccd
+110008700213,110008700213,,Maya Angelou Academy at New Beginnings formerly Oak Hill,high,7-12,public,alternative,1100087,DYRS,8400 River Rd,Laurel,MD,20724,24003,39.101153,-76.787327,,,36,ccd
+110008700547,110008700547,1101298,Maya Angelou Academy at Youth Services Center,high,6-12,public,alternative,1100087,DYRS,1000 Mount Olivet Road NE,Washington,DC,20002,11001,38.912148,-76.988588,,,,ccd+soa
+110008800461,110008800461,,Sela PCS,elementary,PK-5,charter,regular,1100088,Sela PCS,6015 CHILLUM PLACE NE,Washington,DC,20011,11001,38.963862,-77.007391,,,285,ccd
+110009000460,110009000460,,Ingenuity Prep PCS,elementary,PK-8,charter,regular,1100090,Ingenuity Prep PCS,4600 LIVINGSTON ROAD SE,Washington,DC,20032,11001,38.823755,-77.003023,,,792,ccd
+110009300476,110009300476,,Lee Montessori PCS - Brookland,elementary,PK-6,charter,regular,1100093,Lee Montessori PCS,3025 4TH STREET NE,Washington,DC,20017,11001,38.927936,-76.999011,,,286,ccd
+110009300525,110009300525,,Lee Montessori PCS - East End,elementary,PK-3,charter,regular,1100093,Lee Montessori PCS,2345 R STREET SE,Washington,DC,20020,11001,38.869276,-76.972557,,,216,ccd
+110009600491,110009600491,,Harmony DC PCS - School of Excellence,elementary,PK-5,charter,regular,1100096,Harmony DC PCS,62 T STREET NE,Washington,DC,20002,11001,38.916004,-77.0067,,,178,ccd
+110009700492,110009700492,,District of Columbia International School,high,6-12,charter,regular,1100097,District of Columbia International School,1400 MAIN DRIVE NW,Washington,DC,20012,11001,38.972736,-77.034222,,,1619,ccd
+110009900502,110009900502,,Kingsman Academy PCS,high,6-12,charter,regular,1100099,Kingsman Academy PCS,1375 E STREET NE,Washington,DC,20002,11001,38.895795,-76.986256,,,326,ccd
+110010000500,110010000500,,Monument Academy PCS,middle,5-8,charter,regular,1100100,Monument Academy PCS,500 19TH STREET NE,Washington,DC,20002,11001,38.89656,-76.977791,,,127,ccd
+110010100499,110010100499,,The Children's Guild DC PCS,elementary,K-8,charter,regular,1100101,The Children's Guild DC PCS,2146 24TH PLACE NE,Washington,DC,20018,11001,38.92064,-76.972161,,,230,ccd
+110010200503,110010200503,,Washington Global PCS,middle,6-8,charter,regular,1100102,Washington Global PCS,525 SCHOOL STREET SW,Washington,DC,20024,11001,38.88412,-77.019531,,,219,ccd
+110010300510,110010300510,,Washington Leadership Academy PCS,high,9-12,charter,regular,1100103,Washington Leadership Academy PCS,3015 4TH STREET NE,Washington,DC,20017,11001,38.928035,-76.99884,,,398,ccd
+110010400507,110010400507,,Breakthrough Montessori PCS,elementary,PK-6,charter,regular,1100104,Breakthrough Montessori PCS,6923 WILLOW STREET NW,Washington,DC,20012,11001,38.973379,-77.014427,,,369,ccd
+110010500508,110010500508,,Goodwill Excel Center PCS,high,9-12,charter,regular,1100105,Goodwill Excel Center PCS,1776 G STREET NW,Washington,DC,20006,11001,38.89795,-77.041191,,,441,ccd
+110010600509,110010600509,,Rocketship PCS - Rise Academy,elementary,PK-5,charter,regular,1100106,Rocketship Education DC PCS,2335 RAYNOLDS PLACE SE,Washington,DC,20020,11001,38.855572,-76.974285,,,428,ccd
+110010600514,110010600514,,Rocketship PCS - Legacy Prep,elementary,PK-5,charter,regular,1100106,Rocketship Education DC PCS,4250 MASSACHUSETTS AVENUE SE,Washington,DC,20019,11001,38.87001,-76.940431,,,609,ccd
+110010600534,110010600534,,Rocketship PCS - Infinity Community Prep,elementary,PK-5,charter,regular,1100106,Rocketship Education DC PCS,5450 3RD STREET NE,WASHINGTON,DC,20011,11001,38.954964,-77.002733,,,341,ccd
+110010900521,110010900521,,Digital Pioneers Academy PCS - Johenning,middle,6-8,charter,regular,1100109,Digital Pioneers Academy PCS,908 WAHLER PLACE SE,Washington,DC,20032,11001,38.834302,-76.992384,,,312,ccd
+110010900544,110010900544,,Digital Pioneers Academy PCS - Capitol Hill,other,9-11,charter,regular,1100109,Digital Pioneers Academy PCS,709 12TH STREET SE,Washington,DC,20003,11001,38.880683,-76.990612,,,287,ccd
+110011000518,110011000518,,Statesmen College Preparatory  Academy for Boys PCS,middle,4-8,charter,regular,1100110,Statesmen College Preparatory Academy for Boys PCS,4600 LIVINGSTON ROAD SE,Washington,DC,20032,11001,38.823755,-77.003023,,,307,ccd
+110011100535,110011100535,,The Sojourner Truth School PCS,middle,6-10,charter,regular,1100111,The Sojourner Truth School PCS,1800 PERRY STREET NE,Washington,DC,20018,11001,38.936912,-76.978912,,,284,ccd
+110011200536,110011200536,,Capital Village PCS,middle,5-8,charter,regular,1100112,Capital Village PCS,705 EDGEWOOD STREET NE,Washington,DC,20017,11001,38.92365,-76.995861,,,103,ccd
+110011300537,110011300537,,Girls Global Academy PCS,high,9-12,charter,regular,1100113,Girls Global Academy PCS,733 8TH STREET NW,Washington,DC,20001,11001,38.899256,-77.02259,,,210,ccd
+110011400538,110011400538,,I Dream PCS,elementary,PK-5,charter,regular,1100114,I Dream PCS,2220 BRANCH AVENUE SE,Washington,DC,20020,11001,38.862505,-76.958573,,,84,ccd
+110011500539,110011500539,,Social Justice PCS,middle,5-8,charter,regular,1100115,Social Justice PCS,5450 3RD STREET NE,Washington,DC,20011,11001,38.954964,-77.002733,,,124,ccd
+110011600545,110011600545,,Global Citizens PCS,elementary,PK-1,charter,regular,1100116,Global Citizens PCS,4095 MINNESOTA AVENUE NE,Washington,DC,20019,11001,38.897511,-76.946307,,,161,ccd
+110011700546,110011700546,,LEARN DC PCS,elementary,PK-3,charter,regular,1100117,LEARN DC PCS,100 DUNCAN STREET SW,Washington,DC,20032,11001,38.83526,-77.014755,,,249,ccd
+110011800778,110011800778,,DC Wildflower PCS - The Riverseed School,elementary,PK-K,charter,regular,1100118,DC Wildflower PCS,913 55TH ST NE,WASHINGTON,DC,20019,11001,38.900239,-76.920744,,,28,ccd
+110011900781,110011900781,,DC Department of Corrections,high,9-12,public,alternative,1100119,DC Jail Education Program,1901 D Street SE,Washington,DC,20003,11001,38.883482,-76.976069,,,41,ccd
+A0101694,A0101694,1100311,National Children's Center,combined,n/a,private,,,,6200 2nd Street Northwest,Washington,DC,20011,,38.965435,-77.014511,,,,soa
+A0101695,A0101695,1100312,Washington School for Girls - THEARC Campus,middle,6-8,private,,,,"1901 Mississippi Avenue, SE",Washington,DC,20020,,38.843735,-76.97673,,8,,soa
+A0103989,A0103989,1100341,Jewish Primary Day School of the Nation's Capital,combined,PK-8,private,,,,6045 16th Street Northwest,Washington,DC,20011,,38.964073,-77.03598,,5,,soa
+A0300737,A0300737,1100394,Academia de la Recta Porta,combined,PK-12,private,,,,7614 Georgia Avenue Northwest,Washington,DC,20012,,38.982582,-77.026825,,3,,soa
+A0300740,A0300740,1100343,Washington Jesuit Academy,combined,4-8,private,,,,900 Varnum Street Northeast,Washington,DC,20017,,38.943451,-76.993561,,1,,soa
+A0304036,A0304036,1100346,The Episcopal Center for Children,combined,K-7,private,,,,5901 Utah Avenue Northwest,Washington,DC,20015,,38.96851,-77.059906,,,,soa
+A0304038,A0304038,1100347,"High Road Primary School of Washington, DC",middle,7-8,private,,,,1530 First Street SW,Washington,DC,20011,,38.871208,-77.011711,,,,soa
+A0304039,A0304039,1100348,Metropolitan Day School,elementary,"PK, K-5",private,,,,1240 Randolph St NE,Washington,DC,20017,,38.938553,-76.988846,,7,,soa
+A0304040,A0304040,1100349,Sacred Heart School,combined,PK-8,private,,,,1625 Park Road Northwest,Washington,DC,20010,,38.932343,-77.037674,,16,,soa
+A0307372,A0307372,1100352,Kuumba Learning Center,combined,"PK, K-10",private,,,,3328 Martin Luther King Junior Avenue Southeast Washington DC 20032,Washington,DC,20032,,38.842052,-77.002586,,49,,soa
+A0307375,A0307375,1100354,Smithsonian Early Enrichment Center,elementary,PK-K,private,,,,PO BOX 37012 NMNH MRC # 184,Washington,DC,20013,,38.900002,-77.040001,,1,,soa
+A0307377,A0307377,1100356,The River School,elementary,PK-3,private,,,,4880 MacArthur Boulevard Northwest,Washington,DC,20007,,38.917709,-77.097961,,8,,soa
+A0500912,A0500912,1100373,British International School of Washington,combined,PK-12,private,,,,2001 Wisconsin Avenue Northwest,Washington,DC,20007,,38.916878,-77.06823,,46,,soa
+A0500914,A0500914,1100393,Kennedy School,combined,n/a,private,,,,801 Buchanan Street Northeast,Washington,DC,20017,,38.945595,-76.993622,,,,soa
+A0500918,A0500918,1100391,San Miguel School,middle,6-8,private,,,,"7705 Georgia Avenue, NW",Washington,DC,20012,,38.983139,-77.026161,,2,,soa
+A0500919,A0500919,1100572,St. Anthony Catholic School,combined,PK-8,private,,,,3400 12th Street Northeast,Washington,DC,20017,,38.931976,-76.991394,,20,,soa
+A0700416,A0700416,1100574,Washington Middle School For Girls,combined,3-8,private,,,,1901 Mississippi Avenue Southeast,Washington,DC,20020,,38.843437,-76.975014,,1,,soa
+A0770704,A0770704,1100571,National Children's Center - SE Campus Ages 6-22,combined,1-12,private,,,,3400 Martin Luther King,Washington,DC,20032,,38.841328,-77.002831,,2,,soa
+A0770718,A0770718,1100573,The French Maternal School,elementary,PK-K,private,,,,3224 N Street Northwest,Washington,DC,20007,,38.906681,-77.064072,,3,,soa
+A0900738,A0900738,1100904,Bishop John T Walker School For Boys,elementary,K-5,private,,,,1801 MISSISSIPPI AVE SE,Washington,DC,20020,,38.862877,-76.97007,,,,soa
+A0900748,A0900748,1101014,Psychiatric Inst Of Washington (Sped),combined,"PK, K-11",private,,,,4228 Wisconsin Avenue Northwest,Washington,DC,20016,,38.943893,-77.078072,,,,soa
+A1100480,A1100480,1101012,Broad Branch Children's House,combined,n/a,private,,,,5608 Broad Branch Road Northwest,Washington,DC,20015,,38.965588,-77.068726,,,,soa
+A1100483,A1100483,1101015,St Thomas More Catholic,combined,PK-8,private,,,,4265 4th Street Southeast,Washington,DC,20032,,38.824669,-76.999794,,20,,soa
+A1100484,A1100484,1101016,The School For Ethics And Global Leadership,high,11,private,,,,1528 18th Street Northwest,Washington,DC,20036,,38.9105,-77.041908,,,,soa
+A1700682,A1700682,1101260,Bishop John T. Walker School for Boys,elementary,K-5,private,,,,1801 MISSISSIPPI AVE SE,Washington,DC,20020,,38.862877,-76.97007,,,,soa
+A1700683,A1700683,1101220,Templeton Academy,high,9-12,private,,,,406 7th Street Northwest,Washington,DC,20004,,38.895142,-77.022209,,10,,soa
+A1790117,A1790117,1101270,Fusion Academy Wdc: Washington D.C.,combined,6-12,private,,,,2000 Florida Avenue Northwest,Washington,DC,20009,,38.914612,-77.045204,,,,soa
+A1900982,A1900982,1101272,Lindamood-Bell Learning Process Washingtondc Lcoc,elementary,1-6,private,,,,4900 Massachusetts Avenue Northwest,Washington,DC,20016,,38.945675,-77.097137,,,,soa
+A1900984,A1900984,1101274,New Beginnings Vocational Program LLC,high,9-12,private,,,,2060 West Virginia Avenue Northeast,Washington,DC,20002,,38.915375,-76.980782,,,,soa
+A1902266,A1902266,1101273,Mysa School,combined,1-11,private,,,,1500 Harvard Street Northwest,Washington,DC,20009,,38.926044,-77.035896,,2,,soa
+A1970618,A1970618,1101275,Triangle Tots,elementary,PK-K,private,,,,1300 PENNSYLVANIA AVE NW,Washington,DC,20229,,38.894665,-77.029816,,,,soa
+A1990177,A1990177,1101269,Capitol Learning Academy,elementary,K-4,private,,,,725 8th Street Southeast,Washington,DC,20003,,38.88039,-76.995247,,5,,soa
+A1992190,A1992190,1101276,Whittle School & Studios,combined,PK-10,private,,,,3007 Tilden Street Northwest,Washington,DC,20008,,38.941219,-77.063705,,,,soa
+A9101622,A9101622,1100357,Kendall Demonstration Elementary School,combined,"PK, K-8",private,,,,800 Florida Ave NE,Washington,DC,20002,,38.9053,-76.996162,,3,,soa
+A9101623,A9101623,1100303,Kingsbury Day School,combined,PK-12,private,,,,5000 14th Street Northwest,Washington,DC,20011,,38.950977,-77.034363,,2,,soa
+A9101627,A9101627,1100217,Lowell School,combined,PK-8,private,,,,1640 Kalmia Road Northwest,Washington,DC,20012,,38.984791,-77.038414,,34,,soa
+A9101628,A9101628,1100358,Nationhouse Watoto School,combined,PK-8,private,,,,6101 Dix Street Northeast,Washington,DC,20019,,38.894287,-76.913437,,1,,soa
+A9101632,A9101632,1100313,Rhema Christian Center School,combined,K-12,private,,,,1825 Michigan Avenue Northeast,Washington,DC,20018,,38.944771,-76.978256,,2,,soa
+A9103171,A9103171,1101261,Christian Family Montessori,elementary,PK-6,private,,,,201 Allison Street Northwest,Washington,DC,20011,,38.94585,-77.013756,,,,soa
+A9300244,A9300244,1100221,National Cathedral School,combined,4-12,private,,,,Mount Saint Alban,Washington,DC,20016,,38.930668,-77.070534,,28,,soa
+A9302646,A9302646,1100224,Parkmont School,combined,6-12,private,,,,4842 16th Street NW,Washington,DC,20011,,38.949852,-77.036812,,8,,soa
+A9302652,A9302652,1100226,Tots Developmental School,elementary,"PK, K-3",private,,,,1317 Shepherd Street Northwest,Washington,DC,20011,,38.940041,-77.030807,,,,soa
+A9501060,A9501060,1100302,Georgetown Montessori School Inc.,elementary,PK-K,private,,,,1041 Wisconsin Avenue Northwest,Washington,DC,20007,,38.903568,-77.061996,,4,,soa
+A9501063,A9501063,1100229,Kirov Academy of Ballet,combined,7-12,private,,,,4301 Harewood Road Northeast,Washington,DC,20017,,38.9422,-77.006676,,1,,soa
+A9501069,A9501069,1100305,Montessori School Of Chevy Chase,elementary,PK-K,private,,,,5312 Connecticut Avenue Northwest,Washington,DC,20015,,38.959312,-77.072876,,4,,soa
+A9501074,A9501074,1100231,Preparatory School of the District of Columbia,combined,K-8,private,,,,5000 14th Street Northwest,Washington,DC,20011,,38.950977,-77.034363,,8,,soa
+A9700911,A9700911,1100237,Model Secondary School for The Deaf,high,9-12,private,,,,800 Florida Avenue Northeast,Washington,DC,20002,,38.907364,-76.993729,,1,,soa
+A9901122,A9901122,1100245,"Cornerstone Schools of Washington, D.C.",combined,"PK, K-12",private,,,,3742 Ely Place SE,Washington,DC,20019,,38.882893,-76.94812,,21,,soa
+A9901125,A9901125,1100246,Academy for Ideal Education - T Street,combined,1-12,private,,,,62 T st N.E washington,Washington,DC,20002,,38.91555,-77.008461,,6,,soa
+BB130115,BB130115,1101271,Georgetown Day High School,high,9-12,private,,,,4200 Davenport Street Northwest,Washington,DC,20016,,38.951885,-77.082756,,,,soa
+BB140257,BB140257,1101264,The Monroe School,combined,6-12,private,,,,601 50th Street Northeast,Washington,DC,20019,,38.897182,-76.928879,,,,soa
+BB160529,BB160529,1101262,Cornerstone Schools of Washington DC,combined,K-12,private,,,,3742 Ely Place Southeast,Washington,DC,20019,,38.883194,-76.947784,,,,soa
+BB160530,BB160530,1101263,Cornerstone Schools-Washington,combined,K-12,private,,,,3742 Ely Place Southeast,Washington,DC,20019,,38.883194,-76.947784,,,,soa
+BB160533,BB160533,1101265,Waterfront Academy,elementary,PK-6,private,,,,60 I Street Southwest,Washington,DC,20024,,38.878986,-77.011261,,,,soa
+K9301156,K9301156,1100239,Calvary Christian Academy,combined,PK-8,private,,,,806 Rhode Island Avenue Northeast,Washington,DC,20018,,38.922073,-76.994347,,6,,soa
+soa-1100576,,1100576,High Road Middle School of Washington,combined,n/a,private,,,,"1530 First Street, SW",Washington,DC,20001,,38.910564,-77.012436,,,,soa
+soa-1100577,,1100577,"High Road Upper School of Washington, DC",high,9-12,private,,,,711-B Edgewood Street NE,Washington,DC,20017,,38.925365,-76.995461,,,,soa
+soa-1100579,,1100579,Muhammad University of Islam,combined,"PK, K-12",private,,,,"1615 Kenilworth Avenue, NE",Washington,DC,20019,,38.911419,-76.934082,,,,soa
+soa-1100581,,1100581,National Children's Center - NW Campus Ages 6-22,combined,1-12,private,,,,"201 Rittenhouse St., NW",Washington,DC,20001,,38.964985,-77.013725,,1,,soa
+soa-1100583,,1100583,Monroe School,high,9-12,private,,,,"603 50th Street, NE",Washington,DC,20019,,38.897842,-76.929817,,3,,soa
+soa-1100584,,1100584,Washington International School - Primary School Campus,elementary,"PK, K-5",private,,,,1690 36th Street NW,Washington,DC,20001,,38.913528,-77.071129,,16,,soa
+soa-1100585,,1100585,Washington School for Girls - The VIEW Campus,elementary,4-5,private,,,,"1604 Morris Road, SE",Washington,DC,20020,,38.857067,-76.981949,,5,,soa
+soa-1100586,,1100586,"High Road Primary Academy of Washington, DC",elementary,1-6,private,,,,1530 First Street SW,Washington,DC,20011,,38.871208,-77.011711,,,,soa
+soa-1100828,,1100828,Georgetown Day School - Upper School,high,9-12,private,,,,4200 Davenport Street Northwest,Washington,DC,20016,,38.951824,-77.082748,,3,,soa
+soa-1100834,,1100834,Bishop John T. Walker School For Bo,elementary,"PK, K-4",private,,,,3640 Martin Luther King Jr Ave Ave Se,Washington,DC,20032,,38.838295,-77.005409,,4,,soa
+soa-1100852,,1100852,Lab School of Washington - Foxhall Campus,elementary,1-4,private,,,,4759 Reservoir Road,Washington,DC,20007,,38.915203,-77.092911,,10,,soa
+soa-1100862,,1100862,Academy for Ideal Education - Gallatin Street,elementary,"PK, K-5",private,,,,1501 Gallatin Street,Washington,DC,20001,,38.952175,-77.034737,,,,soa
+soa-1100881,,1100881,Alternative Solutions for Youth,combined,n/a,private,,,,1301 Lenfant Square,Washington,DC,20020,,38.873932,-76.970093,,,,soa
+soa-1100882,,1100882,Building for the Future/Seeds of Tomorrow,combined,n/a,private,,,,2041 Martin Luther King Jr. Ave,Washington,DC,20020,,38.86591,-76.989792,,,,soa
+soa-1100883,,1100883,Career Training Program,combined,n/a,private,,,,"700 Monroes St, NE",Washington,DC,20017,,38.932556,-76.995804,,,,soa
+soa-1100884,,1100884,"High Road Upper Academy of Washington, DC",high,9-12,private,,,,"711-A Edgewood Street, N.E.",Washington,DC,20017,,38.924938,-76.995285,,,,soa
+soa-1100901,,1100901,Christian Family Montessori School,elementary,"PK, K-6",private,,,,201 Allison St.,Washington,DC,20011,,38.945435,-77.014214,,3,,soa
+soa-1101203,,1101203,Waterfront Academy,combined,"PK, K-8",private,,,,60 I Street SW,Washington,DC,20024,,38.879025,-77.011421,,7,,soa
+soa-1101218,,1101218,"Acton Academy of Washington, DC",elementary,1-4,private,,,,2422 K Street,Washington,DC,20007,,38.9305,-77.070946,,,,soa
+soa-1101223,,1101223,IQRA Prep Academy,combined,K-12,private,,,,1050 Connecticut Ave NW,Washington,DC,20035,,38.903385,-77.040833,,1,,soa
+X0253211,X0253211,1100240,Washington International School - Tregaron Campus,combined,PK-12,private,,,,3100 Macomb Street Northwest,Washington,DC,20008,,38.931606,-77.061485,,6,,soa
+Y9101619,Y9101619,1100248,Georgetown Day School - Lower/Middle School,combined,"PK, K-8",private,,,,4200 Davenport Street Northwest,Washington,DC,20016,,38.951824,-77.082748,,6,,soa

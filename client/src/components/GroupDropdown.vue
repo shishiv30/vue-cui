@@ -1,5 +1,10 @@
 <template>
-	<div ref="rootEl" class="group-dropdown" :class="[phase, { compact }]" @focusout="onFocusOut">
+	<div
+		ref="rootEl"
+		class="group-dropdown"
+		:class="[phase, { compact, 'align-right': align === 'right' }]"
+		@focusout="onFocusOut"
+	>
 		<ul ref="barEl" class="group-dropdown-button small" :class="{ changed: barChanged }">
 			<li v-if="compact" class="group-dropdown-filter">
 				<button
@@ -102,10 +107,15 @@ const HIDE_MS = 220;
 const OFF_MARKET_STATUS = new Set(['sold', 'rental']);
 const OFF_MARKET_TAGS = new Set(['construction', 'openhouse']);
 
-const props = defineProps<{
-	/** Panels. The listing filter is the example. */
-	data: GroupDropdownField[];
-}>();
+const props = withDefaults(
+	defineProps<{
+		/** Panels. The listing filter is the example. */
+		data: GroupDropdownField[];
+		/** Desktop list anchor: `left` follows the button, `right` is offset from the right edge. */
+		align?: 'left' | 'right';
+	}>(),
+	{ align: 'left' },
+);
 
 const modelValue = defineModel<GroupDropdownValue>({ default: () => ({}) });
 
@@ -337,9 +347,7 @@ function emptyValue(field: GroupDropdownField) {
 }
 
 function resetSlider(panel: ParentNode | null | undefined) {
-	panel
-		?.querySelector('.range-slider')
-		?.dispatchEvent(new CustomEvent('reset'));
+	panel?.querySelector('.range-slider')?.dispatchEvent(new CustomEvent('reset'));
 }
 
 function resetField(field: GroupDropdownField) {
@@ -385,6 +393,26 @@ function targetLeft(button: HTMLElement) {
 	return aligned;
 }
 
+function targetRight(button: HTMLElement) {
+	const bar = barEl.value;
+	const list = listEl.value;
+	const root = rootEl.value;
+	if (!bar || !list || !root) {
+		return 0;
+	}
+	const item = (button.closest('li') as HTMLElement) || button;
+	const right = root.clientWidth - (item.offsetLeft - bar.scrollLeft + item.offsetWidth);
+	const maxRight = root.getBoundingClientRect().right - list.offsetWidth;
+	return Math.max(Math.min(right, maxRight), 0);
+}
+
+function targetPos(button: HTMLElement): Record<string, string> {
+	if (props.align === 'right') {
+		return { right: `${targetRight(button)}px`, left: 'auto' };
+	}
+	return { left: `${targetLeft(button)}px` };
+}
+
 async function placeList(id: string) {
 	const button = buttonEl(id);
 	const list = listEl.value;
@@ -394,10 +422,10 @@ async function placeList(id: string) {
 	await nextTick();
 	listStyle.value = { transition: 'none', width: '', left: '0px' };
 	await nextTick();
-	const left = targetLeft(button);
-	listStyle.value = { transition: 'none', left: `${left}px` };
+	const pos = targetPos(button);
+	listStyle.value = { transition: 'none', ...pos };
 	void list.offsetWidth;
-	listStyle.value = { left: `${left}px` };
+	listStyle.value = { ...pos };
 }
 
 async function switchList(id: string) {
@@ -407,20 +435,19 @@ async function switchList(id: string) {
 		return;
 	}
 	const prevWidth = list.offsetWidth;
-	const prevLeft = list.offsetLeft;
+	const prevPos: Record<string, string> =
+		props.align === 'right'
+			? { right: getComputedStyle(list).right, left: 'auto' }
+			: { left: `${list.offsetLeft}px` };
 	shownId.value = id;
 	await nextTick();
-	listStyle.value = { transition: 'none', width: 'auto', left: `${prevLeft}px` };
+	listStyle.value = { transition: 'none', width: 'auto', ...prevPos };
 	await nextTick();
 	const nextWidth = list.offsetWidth;
-	const nextLeft = targetLeft(button);
-	listStyle.value = {
-		transition: 'none',
-		width: `${prevWidth}px`,
-		left: `${prevLeft}px`,
-	};
+	const nextPos = targetPos(button);
+	listStyle.value = { transition: 'none', width: `${prevWidth}px`, ...prevPos };
 	void list.offsetWidth;
-	listStyle.value = { width: `${nextWidth}px`, left: `${nextLeft}px` };
+	listStyle.value = { width: `${nextWidth}px`, ...nextPos };
 }
 
 function cancelHide() {

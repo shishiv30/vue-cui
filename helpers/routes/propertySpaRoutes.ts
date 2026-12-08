@@ -26,8 +26,9 @@ export const PROPERTY_SPA_ROUTES = {
 		paramNames: ['state', 'place'],
 	},
 	map: {
-		source: `^/property/(${STATE})(?:/(${GEO_SLUG}))?(?:/(sold|rentals))?/(${MAP_COORD})/?$`,
-		paramNames: ['state', 'geoSlug', 'status', 'coords'],
+		// optional point of interest after the city: `/property/tx/austin/4805887_school/@lat,lng`
+		source: `^/property/(${STATE})(?:/(${GEO_SLUG}))?(?:/([^/@]+_school))?(?:/(sold|rentals))?/(${MAP_COORD})/?$`,
+		paramNames: ['state', 'geoSlug', 'poi', 'status', 'coords'],
 	},
 	geo: {
 		source: `^/property(${GEO_TAIL})/?$`,

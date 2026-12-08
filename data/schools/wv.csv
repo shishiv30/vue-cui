@@ -1,0 +1,960 @@
+id,nces_id,soa_id,name,level,grades,mode,type,district_id,district_name,street,city,state,zip,county_fips,lat,lng,rating,review_count,enrollment,source
+01489144,01489144,5400858,St. Anthony Catholic School,combined,"PK, K-9",private,,,,1027 6th St,Charleston,WV,25302,,38.366165,-81.655869,,4,,soa
+01489177,01489177,5400860,St Vincent De Paul School,combined,K-8,private,,,,127 Key Avenue,Wheeling,WV,26003,,40.042492,-80.655365,,1,,soa
+01489188,01489188,5400861,St. Agnes School,elementary,PK-5,private,,,,4801 Staunton Avenue Southeast,Charleston,WV,25304,,38.322361,-81.578644,,6,,soa
+01489199,01489199,5400862,Fairmont Catholic Grade School,combined,PK-8,private,,,,416 Madison Street,Fairmont,WV,26554,,39.487011,-80.141426,,6,,soa
+01489202,01489202,5400863,Sts. James & John School,combined,"PK, K-8",private,,,,52 7th Street,Benwood,WV,26031,,40.016232,-80.735031,,,,soa
+01489213,01489213,5400864,Bishop Donahue High School,high,9-12,private,,,,325 Logan Street,Mcmechen,WV,26040,,39.993,-80.7304,,4,,soa
+01489224,01489224,5400865,St Joseph Catholic High School,high,9-12,private,,,,600 13th Street,Huntington,WV,25701,,38.418964,-82.435707,,,,soa
+01489235,01489235,5400866,Sacred Heart Elementary School,elementary,"PK, K-6",private,,,,126 W 4th Ave,Williamson,WV,25661,,37.675785,-82.278259,,,,soa
+01489246,01489246,5400867,Our Lady of Fatima Parish School,combined,"PK, K-8",private,,,,535 Norway Avenue,Huntington,WV,25705,,38.403564,-82.400894,,6,,soa
+01489257,01489257,5400868,St Michael Parish School,combined,PK-8,private,,,,1221 National Road,Wheeling,WV,26003,,40.073257,-80.682709,,4,,soa
+01489268,01489268,5400869,Central Catholic High School,high,9-12,private,,,,75 14th Street,Wheeling,WV,26003,,40.066059,-80.719612,,5,,soa
+01489279,01489279,5400870,Our Lady of Peace School,combined,PK-8,private,,,,690 MOUNT OLIVET RD,Wheeling,WV,26003,,40.15535,-80.654884,,5,,soa
+01489304,01489304,5400871,Mount De Chantal Visitation Aca,combined,"PK, K-7, 9-12",private,,,,410 Washington Ave,Wheeling,WV,26003,,40.067513,-80.690788,,,,soa
+01489315,01489315,5400872,Corpus Christi Elementary School,combined,PK-8,private,,,,1512 Warwood Avenue,Wheeling,WV,26003,,40.116558,-80.697968,,8,,soa
+01489326,01489326,5400873,Wheeling Catholic Elementary School,combined,"PK, K-8",private,,,,77 14th St,Wheeling,WV,26003,,40.065945,-80.719131,,,,soa
+01489348,01489348,5400874,St Patrick School,elementary,"PK, K-6",private,,,,224 Center Avenue,Weston,WV,26452,,39.038063,-80.465324,,4,,soa
+01489359,01489359,5400875,St. John Parish School,elementary,"PK, K-4",private,,,,1340 Charles St,Wellsburg,WV,26070,,40.275776,-80.610352,,,,soa
+01489439,01489439,5400880,Parkersburg Catholic High School,combined,7-12,private,,,,3201 Fairview Avenue,Parkersburg,WV,26104,,39.281429,-81.52301,,1,,soa
+01489461,01489461,5400881,Parkersburg Catholic Elementary School,elementary,PK-6,private,,,,810 Juliana Street,Parkersburg,WV,26101,,39.268448,-81.55719,,5,,soa
+01489483,01489483,5400882,Ss Peter & Paul Catholic School,combined,"PK, K-8",private,,,,123 Elmore Street,Oak Hill,WV,25901,,37.985111,-81.142883,,1,,soa
+01489494,01489494,5400883,St Francis Xavier School,elementary,K-2,private,,,,600 Jefferson Avenue,Moundsville,WV,26041,,39.919411,-80.74305,,,,soa
+01489519,01489519,5400884,St Francis De Sales Central Catholic School,combined,PK-8,private,,,,41 Guthrie Lane,Morgantown,WV,26508,,39.581154,-79.952126,,19,,soa
+01489552,01489552,5400886,St. Joseph School,combined,1-8,private,,,,110 East Stephen Street,Martinsburg,WV,25401,,39.453396,-77.964142,,16,,soa
+01489574,01489574,5400887,St. Joseph Grade School,combined,PK-8,private,,,,1326 6th Avenue,Huntington,WV,25701,,38.419559,-82.435173,,5,,soa
+01489585,01489585,5400888,St Mary's Central Grade School,elementary,PK-6,private,,,,107 East Pike Street,Clarksburg,WV,26301,,39.279186,-80.333755,,,,soa
+01489596,01489596,5400889,Notre Dame High School,combined,7-12,private,,,,127 East Pike Street,Clarksburg,WV,26301,,39.279289,-80.333061,,1,,soa
+01489621,01489621,5400890,Sacred Heart Grade School,elementary,PK-5,private,,,,1035 Quarrier Street,Charleston,WV,25301,,38.347668,-81.632553,,2,,soa
+01489632,01489632,5400891,Charleston Catholic High School,combined,6-12,private,,,,1033 Virginia Street East,Charleston,WV,25301,,38.346916,-81.63356,,6,,soa
+01489654,01489654,5400892,St Francis De Sales School,combined,PK-8,private,,,,622 South Oakwood Avenue,Beckley,WV,25801,,37.769382,-81.197548,,3,,soa
+01489723,01489723,5400893,Mountain State Christian School,combined,K-12,private,,,,PO BOX 510,Culloden,WV,25510,,38.363293,-82.062508,,1,,soa
+01489745,01489745,5400894,The Linsly School,combined,5-12,private,,,,60 Knox Lane,Wheeling,WV,26003,,40.073639,-80.694565,,8,,soa
+01489767,01489767,5400895,Greater Beckley Christian School,combined,PK-12,private,,,,PO BOX 670,Prosperity,WV,25909,,37.83672,-81.199898,,2,,soa
+01489789,01489789,5400896,Wheeling Country Day School,combined,PK-7,private,,,,8 Park Road,Wheeling,WV,26003,,40.078552,-80.695663,,4,,soa
+01489814,01489814,5400988,Calvary Christian School,combined,K-12,private,,,,28 Fellowship Drive,Fairmont,WV,26554,,39.470444,-80.148781,,2,,soa
+01489858,01489858,5400897,Heritage Christian Academy,combined,K-12,private,,,,PO BOX 427,Ravenswood,WV,26164,,39.005413,-81.713051,,2,,soa
+01489891,01489891,5400898,Fairhaven Christian School,combined,"PK, K-11",private,,,,988 Fairhaven Drive,Charleston,WV,25306,,38.322823,-81.508278,,2,,soa
+01489905,01489905,5400899,Emmanuel Christian School,combined,PK-12,private,,,,1318 North 16th Street,Clarksburg,WV,26301,,39.292881,-80.346161,,4,,soa
+01489916,01489916,5400900,Elk Valley Christian School,combined,PK-12,private,,,,58 MOUNT PLEASANT DR,Elkview,WV,25071,,38.468033,-81.47184,,12,,soa
+01489982,01489982,5400902,Martinsburg Christian Academy,combined,PK-12,private,,,,2247 Williamsport Pike,Martinsburg,WV,25404,,39.50312,-77.939522,,3,,soa
+01490058,01490058,5400903,Charleston SDA School,combined,2-7,private,,,,622 Kanawha Blvd W,Charleston,WV,25302,,38.359402,-81.653198,,,,soa
+01612442,01612442,5400905,Rocky Knoll School,combined,PK-7,private,,,,52 Advent Drive,Martinsburg,WV,25403,,39.442341,-77.996925,,2,,soa
+01612464,01612464,5400906,Cross Lanes Christian School,combined,K-12,private,,,,5330 Floradale Drive,Cross Lanes,WV,25313,,38.438709,-81.783401,,10,,soa
+01925557,01925557,5400907,Mercer Christian Academy,combined,PK-12,private,,,,314 Oakvale Road,Princeton,WV,24740,,37.364761,-81.068703,,3,,soa
+01925568,01925568,5400908,Calvary Baptist Academy,combined,K-12,private,,,,3655 Teays Valley Road,Hurricane,WV,25526,,38.444523,-81.974571,,6,,soa
+01925615,01925615,5400910,Rainelle Christian Academy,combined,"PK, K-12",private,,,,Po Box 784,Rainelle,WV,25962,,37.968727,-80.767036,,,,soa
+01925637,01925637,5400911,Parkersburg Christian School,combined,K-12,private,,,,1093 Core Road,Parkersburg,WV,26104,,39.273685,-81.49633,,6,,soa
+02067347,02067347,5400912,Faith Christian Academy,combined,PK-12,private,,,,138 Greensburg Road,Martinsburg,WV,25404,,39.458015,-77.902618,,6,,soa
+02067391,02067391,5400913,Mountain View Christian School,combined,PK-12,private,,,,PO BOX 1246,Oak Hill,WV,25901,,37.948551,-81.108574,,3,,soa
+02067405,02067405,5401056,Boomer Christian Academy,combined,n/a,private,,,,BOX 446,Boomer,WV,25031,,38.149551,-81.286079,,,,soa
+02067438,02067438,5400915,Seneca Trail Christian Academy,combined,PK-12,private,,,,321 Trailblazer Drive,Ronceverte,WV,24970,,37.727459,-80.446236,,6,,soa
+02067507,02067507,5400916,Bible Center School,combined,PK-8,private,,,,1111 Oakhurst Drive,Charleston,WV,25314,,38.343407,-81.67701,,10,,soa
+02067529,02067529,5400918,Beth Haven Christian School,combined,PK-12,private,,,,140 Beth Haven Road,Chauncey,WV,25612,,37.768665,-81.986679,,1,,soa
+02067573,02067573,5400919,Valley View Adventist School,combined,3-11,private,,,,Po Box 6312,Bluefield,WV,24701,,37.26984,-81.222321,,,,soa
+02067642,02067642,5400921,Alliance Christian School,combined,"PK, K-12",private,,,,200 Trinity Way,Morgantown,WV,26505,,39.620689,-79.916046,,,,soa
+02067653,02067653,5400922,Morgantown Christian Academy,combined,K-12,private,,,,809 Green Bag Road,Morgantown,WV,26508,,39.611397,-79.936844,,,,soa
+02067664,02067664,5400923,Lighthouse Christian Academy,combined,6-12,private,,,,275 Canyon Road,Morgantown,WV,26508,,39.670101,-79.912498,,1,,soa
+02067711,02067711,5400925,Summersville Sda School,combined,K-7,private,,,,70 Friends R Fun Drive,Summersville,WV,26651,,38.314487,-80.814362,,,,soa
+02067777,02067777,5400927,Teays Valley Christian School,combined,K-12,private,,,,6562 TEAYS VALLEY RD,Teays Valley,WV,25560,,38.446201,-81.898911,,5,,soa
+540003000001,540003000001,5400001,Belington Elementary,elementary,PK-4,public,regular,5400030,BARBOUR COUNTY BOARD OF EDUCATION,471 Morgantown Pike,Belington,WV,26250,54001,39.032069,-79.925964,4,2,291,ccd+soa
+540003000002,540003000002,5400002,Belington Middle School,middle,5-8,public,regular,5400030,BARBOUR COUNTY BOARD OF EDUCATION,469 Morgantown Pike,Belington,WV,26250,54001,39.033387,-79.925713,6,,267,ccd+soa
+540003000004,540003000004,,Junior Elementary,elementary,PK-4,public,regular,5400030,BARBOUR COUNTY BOARD OF EDUCATION,49 West 1st Street,Junior,WV,26275,54001,38.977675,-79.956732,,,106,ccd
+540003000005,540003000005,,Kasson Elementary/Middle School,elementary,PK-8,public,regular,5400030,BARBOUR COUNTY BOARD OF EDUCATION,19 Kasson Rd,Moatsville,WV,26405,54001,39.228572,-79.878367,,,165,ccd
+540003000007,540003000007,5400005,Mount Vernon Elementary School,elementary,K-5,public,,5400030,Barbour County Schools,27 Stillhouse Road,Flemington,WV,26347,,39.2202,-80.149384,,4,,soa
+540003000008,540003000008,5400006,Philip Barbour High School Complex,high,9-12,public,regular,5400030,BARBOUR COUNTY BOARD OF EDUCATION,99 Horseshoe Dr,Philippi,WV,26416,54001,39.108974,-79.993131,5,4,589,ccd+soa
+540003000009,540003000009,5400007,Philippi Elementary School,elementary,PK-4,public,regular,5400030,BARBOUR COUNTY BOARD OF EDUCATION,547 Cherry Hill Rd,Philippi,WV,26416,54001,39.151848,-80.063573,4,6,394,ccd+soa
+540003000010,540003000010,5400008,Philippi Middle School,middle,5-8,public,regular,5400030,BARBOUR COUNTY BOARD OF EDUCATION,611 Cherry Hill Rd,Philippi,WV,26416,54001,39.152068,-80.065495,4,2,271,ccd+soa
+540006000012,540006000012,5400011,Back Creek Valley Elementary School,elementary,PK-2,public,regular,5400060,BERKELEY COUNTY SCHOOLS,1962 Back Creek Valley Rd,Hedgesville,WV,25427,54003,39.407058,-78.148044,,,165,ccd+soa
+540006000013,540006000013,5400012,Bedington Elementary School,elementary,PK-2,public,regular,5400060,BERKELEY COUNTY SCHOOLS,149 Bedington Rd,Martinsburg,WV,25404,54003,39.525858,-77.916933,,9,193,ccd+soa
+540006000014,540006000014,,Bunker Hill Elementary,elementary,PK-3,public,regular,5400060,BERKELEY COUNTY SCHOOLS,58 Happy School Ave,Bunker Hill,WV,25413,54003,39.321423,-78.057792,,,459,ccd
+540006000015,540006000015,5400014,Burke Street Elementary School,elementary,PK-3,public,regular,5400060,BERKELEY COUNTY SCHOOLS,422 W Burke St,Martinsburg,WV,25401,54003,39.458598,-77.968136,9,7,169,ccd+soa
+540006000017,540006000017,,Gerrardstown Elementary School,elementary,PK-2,public,regular,5400060,BERKELEY COUNTY SCHOOLS,15 Dominion Rd,Gerrardstown,WV,25420,54003,39.37188,-78.093991,,,230,ccd
+540006000018,540006000018,5400017,Hedgesville Elementary School,elementary,PK-2,public,regular,5400060,BERKELEY COUNTY SCHOOLS,88 School House Dr,Hedgesville,WV,25427,54003,39.552184,-77.990922,,9,612,ccd+soa
+540006000019,540006000019,5400018,Hedgesville High School,high,9-12,public,regular,5400060,BERKELEY COUNTY SCHOOLS,109 Ridge Rd N,Hedgesville,WV,25427,54003,39.537435,-77.98222,8,7,1407,ccd+soa
+540006000020,540006000020,5400019,Hedgesville Middle School,middle,6-8,public,regular,5400060,BERKELEY COUNTY SCHOOLS,334 School House Dr,Hedgesville,WV,25427,54003,39.55582,-77.990871,5,6,769,ccd+soa
+540006000021,540006000021,5400020,Inwood Primary School,elementary,PK-2,public,regular,5400060,BERKELEY COUNTY SCHOOLS,7864 Winchester Ave,Inwood,WV,25428,54003,39.358821,-78.039431,,2,175,ccd+soa
+540006000023,540006000023,5400021,Marlowe Elementary School,elementary,PK-2,public,regular,5400060,BERKELEY COUNTY SCHOOLS,9580 Williamsport Pike,Falling Waters,WV,25419,54003,39.586903,-77.859877,,5,283,ccd+soa
+540006000024,540006000024,5400022,Martinsburg North Middle School,middle,6-8,public,regular,5400060,BERKELEY COUNTY SCHOOLS,250 East Rd,Martinsburg,WV,25404,54003,39.471763,-77.949534,3,10,639,ccd+soa
+540006000025,540006000025,5400023,Martinsburg South Middle School,middle,6-8,public,regular,5400060,BERKELEY COUNTY SCHOOLS,150 Bulldog Blvd,Martinsburg,WV,25401,54003,39.44967,-77.968863,3,4,746,ccd+soa
+540006000026,540006000026,5400024,Martinsburg High School,high,9-12,public,regular,5400060,BERKELEY COUNTY SCHOOLS,701 S Queen St,Martinsburg,WV,25401,54003,39.448591,-77.968208,3,2,1466,ccd+soa
+540006000027,540006000027,5400025,Musselman High School,high,9-12,public,regular,5400060,BERKELEY COUNTY SCHOOLS,126 Excellence Way,Inwood,WV,25428,54003,39.35179,-78.041444,8,4,1780,ccd+soa
+540006000028,540006000028,5400026,Opequon Elementary School,elementary,PK-2,public,regular,5400060,BERKELEY COUNTY SCHOOLS,395 East Rd,Martinsburg,WV,25404,54003,39.472194,-77.945035,,5,435,ccd+soa
+540006000031,540006000031,5400027,Rosemont Elementary School,elementary,PK-3,public,regular,5400060,BERKELEY COUNTY SCHOOLS,301 S Alabama Ave,Martinsburg,WV,25401,54003,39.459182,-77.982183,4,5,418,ccd+soa
+540006000032,540006000032,5400028,Tuscarora Elementary School,elementary,PK-2,public,regular,5400060,BERKELEY COUNTY SCHOOLS,2000 Tavern Rd,Martinsburg,WV,25401,54003,39.477035,-77.975253,,,346,ccd+soa
+540006000033,540006000033,5400029,Valley View Elementary School,elementary,PK-2,public,regular,5400060,BERKELEY COUNTY SCHOOLS,140 Nadenbousch Ln,Martinsburg,WV,25405,54003,39.3824,-78.014061,,3,433,ccd+soa
+540006000034,540006000034,5400030,Winchester Avenue Elementary School,elementary,PK-3,public,regular,5400060,BERKELEY COUNTY SCHOOLS,650 Winchester Ave,Martinsburg,WV,25401,54003,39.452219,-77.975858,4,,334,ccd+soa
+540006000910,540006000910,5400032,Potomack Intermediate School,elementary,3-5,public,regular,5400060,BERKELEY COUNTY SCHOOLS,5308 Williamsport Pike,Martinsburg,WV,25404,54003,39.541217,-77.906356,7,1,874,ccd+soa
+540006001029,540006001029,,Mill Creek Intermediate School,elementary,3-5,public,regular,5400060,BERKELEY COUNTY SCHOOLS,8785 Winchester Ave,Bunker Hill,WV,25413,54003,39.346793,-78.046093,,,508,ccd
+540006001121,540006001121,5401007,Eagle School Intermediate,elementary,3-5,public,regular,5400060,BERKELEY COUNTY SCHOOLS,730 Eagle School Rd,Martinsburg,WV,25404,54003,39.481332,-77.94684,3,6,626,ccd+soa
+540006001122,540006001122,5401008,Orchard View Intermediate School,elementary,3-5,public,regular,5400060,BERKELEY COUNTY SCHOOLS,1455 Delmar Orchard Rd,Martinsburg,WV,25403,54003,39.454271,-78.003688,3,4,654,ccd+soa
+540006001207,540006001207,5401097,Spring Mills Middle School,middle,6-8,public,regular,5400060,BERKELEY COUNTY SCHOOLS,255 Campus Dr,Martinsburg,WV,25404,54003,39.541155,-77.901697,4,8,930,ccd+soa
+540006001222,540006001222,5400033,Berkeley Heights Elementary School,elementary,PK-2,public,regular,5400060,BERKELEY COUNTY SCHOOLS,726 Hack Wilson Way,Martinsburg,WV,25401,54003,39.444713,-77.965989,,8,700,ccd+soa
+540006001229,540006001229,,Mountain Ridge Intermediate,elementary,3-5,public,regular,5400060,BERKELEY COUNTY SCHOOLS,2691 Gerrardstown Rd,Gerrardstown,WV,25420,54003,39.368204,-78.079313,,,571,ccd
+540006001375,540006001375,,Musselman Middle School,middle,6-8,public,regular,5400060,BERKELEY COUNTY SCHOOLS,105 Pride Ave,Bunker Hill,WV,25413,54003,39.347569,-78.049206,,,628,ccd
+540006001376,540006001376,5400035,James Rumsey Technical Institute,high,9-12,public,vocational,5400060,BERKELEY COUNTY SCHOOLS,3274 Hedgesville Rd,Martinsburg,WV,25403,54003,39.532875,-77.978914,,1,,ccd+soa
+540006001449,540006001449,5400037,Tomahawk Intermediate School,elementary,3-5,public,regular,5400060,BERKELEY COUNTY SCHOOLS,6665 Hedgesville Rd,Hedgesville,WV,25427,54003,39.553864,-78.020934,6,8,635,ccd+soa
+540006001479,540006001479,5401624,Spring Mills Primary,elementary,PK-2,public,regular,5400060,BERKELEY COUNTY SCHOOLS,401 Campus Dr,Martinsburg,WV,25404,54003,39.539756,-77.901176,,3,540,ccd+soa
+540006001487,540006001487,5401655,Spring Mills High School,high,9-12,public,regular,5400060,BERKELEY COUNTY SCHOOLS,499 Campus Dr,Martinsburg,WV,25404,54003,39.538449,-77.898888,6,,1547,ccd+soa
+540006001497,540006001497,,Mountain Ridge Middle School,middle,6-8,public,regular,5400060,BERKELEY COUNTY SCHOOLS,2771 Gerrardstown Rd,Gerrardstown,WV,25420,54003,39.370447,-78.078321,,,634,ccd
+540006001586,540006001586,5400036,Pikeside Learning Center,elementary,K-5,public,,5400060,Berkeley County Schools,3635 Winchester Avenue,Martinsburg,WV,25405,,39.407837,-77.992821,,,,soa
+540006201604,540006201604,,Eastern Panhandle Preparatory Academy,combined,PK-12,charter,regular,5400062,Eastern Panhandle Preparatory Academy,449 Rose Hill Drive,Kearneysville,WV,25430,54037,39.309998,-77.943959,,,374,ccd
+540006301605,540006301605,,Virtual Preparatory Academy of West Virginia,combined,K-12,charter,regular,5400063,Virtual Preparatory Academy of West Virginia,449 Rose Hill Drive,Kearneysville,WV,25430,54037,39.309998,-77.943959,,,667,ccd
+540006401606,540006401606,,West Virginia Virtual Academy,combined,K-11,charter,regular,5400064,West Virginia Virtual Academy,3508 Staunton Ave 3rd Floor,Charleston,WV,25304,54039,38.330341,-81.597677,,,936,ccd
+540009000035,540009000035,,Ashford-rumble Elementary,elementary,PK-5,public,regular,5400090,BOONE COUNTY  SCHOOLS,1649 Ashford Nellis Rd,Ashford,WV,25009,54005,38.183663,-81.700696,,,123,ccd
+540009000036,540009000036,,Boone Career And Technical Center,high,9-12,public,vocational,5400090,BOONE COUNTY  SCHOOLS,3505 Daniel Boone Pkwy Ste B,Foster,WV,25081,54005,38.103318,-81.809548,,,,ccd
+540009000042,540009000042,5400041,Madison Elementary,elementary,PK-5,public,regular,5400090,BOONE COUNTY  SCHOOLS,150 Josephine Ave,Madison,WV,25130,54005,38.062834,-81.816755,5,2,274,ccd+soa
+540009000048,540009000048,5400043,Ramage Elementary,elementary,PK-5,public,regular,5400090,BOONE COUNTY  SCHOOLS,15908 Spruce River Rd,Danville,WV,25053,54005,37.983013,-81.822673,6,2,208,ccd+soa
+540009000049,540009000049,5400044,Scott High School,high,9-12,public,regular,5400090,BOONE COUNTY  SCHOOLS,1 Skyhawk Pl,Madison,WV,25130,54005,38.073422,-81.830514,3,5,562,ccd+soa
+540009000051,540009000051,,Sherman High School,high,9-12,public,regular,5400090,BOONE COUNTY  SCHOOLS,10008 Coal River Rd,Set,WV,25181,54005,38.113667,-81.62198,,,325,ccd
+540009000054,540009000054,5400047,Van Elementary,elementary,PK-5,public,regular,5400090,BOONE COUNTY  SCHOOLS,338 Van High School Road,Van,WV,25053,54005,37.971877,-81.713979,3,,152,ccd+soa
+540009000055,540009000055,5400048,Van Junior/senior High School,high,6-12,public,regular,5400090,BOONE COUNTY  SCHOOLS,913 Van High School Road,Van,WV,25181,54005,37.970429,-81.712429,2,,152,ccd+soa
+540009000059,540009000059,5400049,Whitesville Elementary School,elementary,PK-5,public,regular,5400090,BOONE COUNTY  SCHOOLS,37949 Coal River Rd,Whitesville,WV,25209,54005,37.982185,-81.535815,4,3,103,ccd+soa
+540009000793,540009000793,5400050,Sherman Elementary School,elementary,PK-5,public,regular,5400090,BOONE COUNTY  SCHOOLS,7487 Coal River Road,Comfort,WV,25206,54005,38.130656,-81.614973,10,4,236,ccd+soa
+540009000880,540009000880,,Brookview Elementary,elementary,PK-5,public,regular,5400090,BOONE COUNTY  SCHOOLS,1 Learning Way,Foster,WV,25081,54005,38.104349,-81.825762,,,324,ccd
+540009001324,540009001324,5400053,Madison Middle School,middle,6-8,public,regular,5400090,BOONE COUNTY  SCHOOLS,404 Riverside Drive West,Madison,WV,25130,54005,38.072485,-81.827692,3,1,424,ccd+soa
+540009001325,540009001325,,Sherman Junior High School,middle,6-8,public,regular,5400090,BOONE COUNTY  SCHOOLS,9846 Coal River Road,Seth,WV,25181,54005,38.114954,-81.621491,,,226,ccd
+540012000006,540012000006,5400057,Braxton County Middle School,middle,6-8,public,regular,5400120,BRAXTON COUNTY SCHOOLS,100 Carter Braxton Dr,Sutton,WV,26601,54007,38.694798,-80.663406,2,5,382,ccd+soa
+540012000061,540012000061,5400058,Braxton County High School,high,9-12,public,regular,5400120,BRAXTON COUNTY SCHOOLS,200 Jerry Burton Dr,Sutton,WV,26601,54007,38.695896,-80.667074,4,2,507,ccd+soa
+540012000064,540012000064,5400059,Davis Elementary School,elementary,PK-5,public,regular,5400120,BRAXTON COUNTY SCHOOLS,113 5th St,Gassaway,WV,26624,54007,38.671476,-80.77484,6,2,151,ccd+soa
+540012000065,540012000065,5400060,Flatwoods Elementary School,elementary,PK-5,public,regular,5400120,BRAXTON COUNTY SCHOOLS,142 Flatwoods Corner Rd,Flatwoods,WV,26621,54007,38.720311,-80.655153,1,,163,ccd+soa
+540012000066,540012000066,,Frametown Elementary School,elementary,PK-5,public,regular,5400120,BRAXTON COUNTY SCHOOLS,65 Jeanie Ellis Dr,Frametown,WV,26623,54007,38.638171,-80.853786,,,152,ccd
+540012000068,540012000068,5400062,Little Birch Elementary School,elementary,PK-5,public,regular,5400120,BRAXTON COUNTY SCHOOLS,55 Little Birch Rd,Sutton,WV,26601,54007,38.57957,-80.709789,3,1,86,ccd+soa
+540012000069,540012000069,5400063,Sutton Elementary School,elementary,PK-5,public,regular,5400120,BRAXTON COUNTY SCHOOLS,288 N Hill Rd,Sutton,WV,26601,54007,38.667326,-80.707402,7,2,149,ccd+soa
+540012001328,540012001328,5400064,Burnsville Elementary School,elementary,PK-5,public,regular,5400120,BRAXTON COUNTY SCHOOLS,228 Kanawha Ave,Burnsville,WV,26335,54007,38.858965,-80.656935,2,,94,ccd+soa
+540015000072,540015000072,5400065,Beech Bottom Primary School,elementary,"PK, K-4",public,,5400150,Brooke County Schools,High Street,Beech Bottom,WV,26030,,40.22583,-80.650909,,1,,soa
+540015000075,540015000075,5400067,Brooke High School,high,9-12,public,regular,5400150,BROOKE COUNTY SCHOOLS,29 Bruin Dr,Wellsburg,WV,26070,54009,40.303484,-80.586185,5,2,967,ccd+soa
+540015000080,540015000080,5400070,Follansbee Middle School,combined,5-8,public,,5400150,Brooke County Schools,1400 Main Street,Follansbee,WV,26037,,40.335518,-80.595306,,4,,soa
+540015000081,540015000081,5400071,Franklin Primary School,elementary,K-4,public,,5400150,Brooke County Schools,1305 Washington Pike,Wellsburg,WV,26070,,40.272507,-80.538261,,,,soa
+540015000083,540015000083,5400072,Hooverson Heights Primary School,elementary,K-4,public,,5400150,Brooke County Schools,200 Rockdale Road,Follansbee,WV,26037,,40.324596,-80.57785,,4,,soa
+540015000084,540015000084,5400073,Jefferson Primary School,elementary,"PK, K-4",public,,5400150,Brooke County Schools,1098 Jefferson Street,Follansbee,WV,26037,,40.330898,-80.594177,,,,soa
+540015000086,540015000086,5400075,Wellsburg Middle School,combined,5-8,public,,5400150,Brooke County Schools,1447 Main Street,Wellsburg,WV,26070,,40.277454,-80.611809,,3,,soa
+540015000087,540015000087,5400076,Wellsburg Primary School,elementary,"PK, K-4",public,,5400150,Brooke County Schools,1448 Main Street,Wellsburg,WV,26070,,40.277931,-80.610184,,1,,soa
+540015001581,540015001581,5402023,Brooke Intermediate School South,elementary,3-4,public,regular,5400150,BROOKE COUNTY SCHOOLS,1305 Washington Pike,Wellsburg,WV,26070,54009,40.272595,-80.538215,4,,92,ccd+soa
+540015001582,540015001582,5402026,Brooke Middle School,middle,5-8,public,regular,5400150,BROOKE COUNTY SCHOOLS,5 Bruin Dr,Wellsburg,WV,26070,54009,40.304508,-80.588773,4,1,662,ccd+soa
+540015001583,540015001583,5402030,Brooke Primary School South,elementary,K-2,public,regular,5400150,BROOKE COUNTY SCHOOLS,1448 Main St,Wellsburg,WV,26070,54009,40.277821,-80.61009,,,204,ccd+soa
+540015001584,540015001584,5402029,Brooke Primary School North,elementary,K-2,public,regular,5400150,BROOKE COUNTY SCHOOLS,200 Rockdale Rd,Follansbee,WV,26037,54009,40.324556,-80.578858,,,250,ccd+soa
+540015001585,540015001585,5402022,Brooke Intermediate School North,elementary,3-4,public,regular,5400150,BROOKE COUNTY SCHOOLS,1098 Jefferson St,Follansbee,WV,26037,54009,40.330926,-80.594205,7,,163,ccd+soa
+540015001587,540015001587,5402027,The Bruin Bridge,combined,K-12,public,alternative,5400150,BROOKE COUNTY SCHOOLS,1447 Main St,Wellsburg,WV,26070,54009,40.277821,-80.61009,,,,ccd+soa
+540018000088,540018000088,5400078,Altizer Elementary School,elementary,PK-5,public,regular,5400180,CABELL COUNTY SCHOOLS,250 3rd St,Huntington,WV,25705,54011,38.41545,-82.364383,7,4,210,ccd+soa
+540018000091,540018000091,5400079,Barboursville Middle School,middle,6-8,public,regular,5400180,CABELL COUNTY SCHOOLS,1400 Central Ave,Barboursville,WV,25504,54011,38.403525,-82.29436,8,8,681,ccd+soa
+540018000092,540018000092,5400080,Beverly Hills Middle School,middle,6-8,public,,5400180,Cabell County Schools,2901 Saltwell Rd,Huntington,WV,25705,,38.407204,-82.391144,,2,,soa
+540018000097,540018000097,5400083,Cox Landing Elementary School,elementary,PK-5,public,regular,5400180,CABELL COUNTY SCHOOLS,910 Cox Landing Road,Lesage,WV,25537,54011,38.473423,-82.303825,3,2,211,ccd+soa
+540018000099,540018000099,5400084,Culloden Elementary School,elementary,PK-5,public,regular,5400180,CABELL COUNTY SCHOOLS,19799 US Route 60,Culloden,WV,25510,54011,38.42002,-82.061955,10,5,204,ccd+soa
+540018000100,540018000100,5400085,Davis Creek Elementary School,elementary,PK-5,public,regular,5400180,CABELL COUNTY SCHOOLS,6330 Davis Creek Rd,Barboursville,WV,25504,54011,38.385664,-82.332476,4,4,216,ccd+soa
+540018000103,540018000103,5400086,Enslow Middle School,middle,6-8,public,,5400180,Cabell County Schools,2613 Collis Ave,Huntington,WV,25702,,38.429062,-82.409164,,4,,soa
+540018000109,540018000109,5400088,Guyandotte Elementary School,elementary,PK-5,public,regular,5400180,CABELL COUNTY SCHOOLS,607 5th Ave,Huntington,WV,25702,54011,38.426709,-82.384714,4,2,238,ccd+soa
+540018000111,540018000111,5400089,Highlawn Elementary School,elementary,PK-5,public,regular,5400180,CABELL COUNTY SCHOOLS,2613 Collis Ave,Huntington,WV,25702,54011,38.429057,-82.409157,4,15,316,ccd+soa
+540018000112,540018000112,5400090,Hite Saunders Elementary School,elementary,PK-5,public,regular,5400180,CABELL COUNTY SCHOOLS,3708 Green Valley Rd,Huntington,WV,25701,54011,38.382364,-82.37724,8,5,194,ccd+soa
+540018000120,540018000120,5400091,Martha Elementary School,elementary,PK-5,public,regular,5400180,CABELL COUNTY SCHOOLS,3067 Martha Rd,Barboursville,WV,25504,54011,38.379359,-82.286286,8,6,196,ccd+soa
+540018000122,540018000122,5400092,Meadows Elementary School,elementary,PK-5,public,regular,5400180,CABELL COUNTY SCHOOLS,1601 Washington Blvd,Huntington,WV,25701,54011,38.404096,-82.427385,4,8,242,ccd+soa
+540018000125,540018000125,5400094,Milton Elementary School,elementary,PK-5,public,regular,5400180,CABELL COUNTY SCHOOLS,1201 Pike St,Milton,WV,25541,54011,38.437422,-82.136071,5,3,559,ccd+soa
+540018000129,540018000129,5400095,Nichols Elementary School,elementary,PK-5,public,regular,5400180,CABELL COUNTY SCHOOLS,3505 Erwin Rd,Barboursville,WV,25504,54011,38.418799,-82.254283,6,6,237,ccd+soa
+540018000130,540018000130,,Ona Elementary School,elementary,PK-5,public,regular,5400180,CABELL COUNTY SCHOOLS,2701 Elementary Dr,Ona,WV,25545,54011,38.424972,-82.215888,,,281,ccd
+540018000680,540018000680,5400100,Salt Rock Elementary School,elementary,PK-5,public,regular,5400180,CABELL COUNTY SCHOOLS,167 Madison Creek Rd,Salt Rock,WV,25559,54011,38.320984,-82.22091,6,2,225,ccd+soa
+540018000683,540018000683,5400101,Milton Middle School,middle,6-8,public,regular,5400180,CABELL COUNTY SCHOOLS,1 Panther Trl,Milton,WV,25541,54011,38.437656,-82.151072,7,5,570,ccd+soa
+540018000686,540018000686,,Cabell Midland High School,high,9-12,public,regular,5400180,CABELL COUNTY SCHOOLS,11315 US Route 60,Ona,WV,25545,54011,38.428327,-82.207522,,,1713,ccd
+540018000860,540018000860,5400103,Huntington High School,high,9-12,public,regular,5400180,CABELL COUNTY SCHOOLS,1 Highlander Way,Huntington,WV,25701,54011,38.393552,-82.398538,4,7,1721,ccd+soa
+540018000883,540018000883,5400104,Alternative Education Middle School,middle,6-8,public,,5400180,Cabell County Schools,2850 5th Ave,Huntington,WV,25702,,38.426929,-82.380341,,,,soa
+540018000884,540018000884,5400105,Crossroads Academy,high,6-12,public,alternative,5400180,CABELL COUNTY SCHOOLS,2850 5th Ave,Huntington,WV,25705,54011,38.42743,-82.399577,,,57,ccd+soa
+540018000938,540018000938,,Central City Elementary School,elementary,PK-5,public,regular,5400180,CABELL COUNTY SCHOOLS,2100 Washington Ave,Huntington,WV,25704,54011,38.410425,-82.490946,,,419,ccd
+540018001049,540018001049,5401018,Village Of Barboursville Elementary Sch,elementary,PK-5,public,regular,5400180,CABELL COUNTY SCHOOLS,718 Central Ave,Barboursville,WV,25504,54011,38.407613,-82.296443,8,10,614,ccd+soa
+540018001307,540018001307,5400107,Cabell County Career Technology Center,high,9-12,public,vocational,5400180,CABELL COUNTY SCHOOLS,1035 Norway Ave,Huntington,WV,25705,54011,38.403231,-82.372364,,,,ccd+soa
+540018001308,540018001308,5400108,Spring Hill Elementary School,elementary,PK-5,public,regular,5400180,CABELL COUNTY SCHOOLS,1901 Hall Ave,Huntington,WV,25701,54011,38.412033,-82.420242,5,1,372,ccd+soa
+540018001465,540018001465,5401608,Huntington Middle School,middle,6-8,public,regular,5400180,CABELL COUNTY SCHOOLS,925 3rd St,Huntington,WV,25701,54011,38.411147,-82.452275,5,7,616,ccd+soa
+540018001466,540018001466,5401607,Southside Elementary,elementary,PK-5,public,regular,5400180,CABELL COUNTY SCHOOLS,930 2nd St,Huntington,WV,25701,54011,38.410971,-82.453426,5,2,396,ccd+soa
+540018001483,540018001483,5401625,Huntington East Middle School,middle,6-8,public,regular,5400180,CABELL COUNTY SCHOOLS,1 Campbell Dr,Huntington,WV,25705,54011,38.409498,-82.372526,5,,559,ccd+soa
+540018001517,540018001517,5402009,Explorer Academy,elementary,PK-5,public,regular,5400180,CABELL COUNTY SCHOOLS,2901 Saltwell Rd,Huntington,WV,25705,54011,38.407548,-82.391615,4,,379,ccd+soa
+540021000139,540021000139,,Arnoldsburg School,elementary,PK-4,public,regular,5400210,CALHOUN COUNTY SCHOOLS,90 Spring Run Rd,Arnoldsburg,WV,25234,54013,38.788045,-81.131799,,,156,ccd
+540021000142,540021000142,,Calhoun Middle/High School,high,5-12,public,regular,5400210,CALHOUN COUNTY SCHOOLS,50 Underwood Cir,Mount Zion,WV,26151,54013,38.837444,-81.113261,,,516,ccd
+540021000144,540021000144,5400112,Pleasant Hill School,elementary,PK-4,public,regular,5400210,CALHOUN COUNTY SCHOOLS,3254 N Calhoun Hwy,Grantsville,WV,26147,54013,38.949812,-81.059264,7,4,160,ccd+soa
+540021001379,540021001379,5400114,Calhoun-Gilmer Career Center,high,9-12,public,vocational,5400210,CALHOUN COUNTY SCHOOLS,5260 E Little Kanawha Hwy,Grantsville,WV,26147,54013,38.89936,-81.01426,,,,ccd+soa
+540024000030,540024000030,,Clay Middle School,middle,6-8,public,regular,5400240,CLAY COUNTY SCHOOLS,419 Church Street,Clay,WV,25043,54015,38.460488,-81.081536,,,344,ccd
+540024000147,540024000147,,Clay County High School,high,9-12,public,regular,5400240,CLAY COUNTY SCHOOLS,1 Panther Drive,Clay,WV,25043,54015,38.446068,-81.092485,,,534,ccd
+540024000148,540024000148,,Clay Elementary School,elementary,PK-5,public,regular,5400240,CLAY COUNTY SCHOOLS,219 Church Street,Clay,WV,25043,54015,38.461177,-81.084195,,,361,ccd
+540024000151,540024000151,,H E White Elementary School,elementary,PK-5,public,regular,5400240,CLAY COUNTY SCHOOLS,501 Bomont Rd,Bomont,WV,25030,54015,38.44652,-81.229927,,,33,ccd
+540024000153,540024000153,,Lizemore Elementary School,elementary,PK-5,public,regular,5400240,CLAY COUNTY SCHOOLS,100 Lizemore Lion Road,Lizemore,WV,25125,54015,38.330775,-81.179371,,,88,ccd
+540024001467,540024001467,,Big Otter Elementary School,elementary,PK-5,public,regular,5400240,CLAY COUNTY SCHOOLS,59 Ossia Rd,Duck,WV,25063,54015,38.587073,-81.034184,,,170,ccd
+540027000043,540027000043,5400122,Doddridge County Middle School,middle,5-8,public,regular,5400270,DODDRIDGE COUNTY SCHOOLS,65 Doddridge County School Rd,West Union,WV,26456,54017,39.28837,-80.741708,6,1,325,ccd+soa
+540027000159,540027000159,5400124,Doddridge County High School,high,9-12,public,regular,5400270,DODDRIDGE COUNTY SCHOOLS,79 Bulldog Dr,West Union,WV,26456,54017,39.277389,-80.784533,9,3,344,ccd+soa
+540027001059,540027001059,5401019,Doddridge County Elementary School,elementary,1-4,public,regular,5400270,DODDRIDGE COUNTY SCHOOLS,182 Doddridge County School Rd,West Union,WV,26456,54017,39.287666,-80.743417,6,1,313,ccd+soa
+540027001493,540027001493,5402003,Doddridge County Early Learning Academy,elementary,PK-K,public,regular,5400270,DODDRIDGE COUNTY SCHOOLS,289 Smithton Rd,West Union,WV,26456,54017,39.288776,-80.733583,,,181,ccd+soa
+540030000167,540030000167,5400128,Ansted Elementary,elementary,PK-5,public,regular,5400300,FAYETTE COUNTY SCHOOLS,27 School St,Ansted,WV,25812,54019,38.13485,-81.091541,8,2,195,ccd+soa
+540030000168,540030000168,5400129,Ansted Middle School,combined,5-8,public,,5400300,Fayette County Schools,118 Church Street,Ansted,WV,25812,,38.133514,-81.095787,,2,,soa
+540030000172,540030000172,5400131,Oak Hill Middle School,middle,6-8,public,regular,5400300,FAYETTE COUNTY SCHOOLS,320 W Oyler Ave,Oak Hill,WV,25901,54019,37.990508,-81.145435,4,17,639,ccd+soa
+540030000175,540030000175,,Divide Elementary,elementary,PK-5,public,regular,5400300,FAYETTE COUNTY SCHOOLS,334 Propps Rdg Rd,Lookout,WV,25868,54019,38.066003,-80.962963,,,198,ccd
+540030000179,540030000179,5400134,Fayetteville Elementary School,elementary,"PK, K-6",public,,5400300,Fayette County Schools,200 West Wiseman Avenue,Fayetteville,WV,25840,,38.052559,-81.106033,,3,,soa
+540030000180,540030000180,5400135,Fayetteville High School,combined,7-12,public,,5400300,Fayette County Schools,515 West Maple Avenue,Fayetteville,WV,25840,,38.04554,-81.113487,4,2,,soa
+540030000182,540030000182,5400137,Gatewood Elementary School,elementary,"PK, K-4",public,,5400300,Fayette County Schools,5094 Gatewood Road,Fayetteville,WV,25840,,38.006805,-81.065414,,6,,soa
+540030000183,540030000183,5400138,Gauley Bridge Elementary School,elementary,K-5,public,,5400300,Fayette County Schools,1 WALNUT AND JACKSON STREET,Gauley Bridge,WV,25085,,38.167564,-81.195908,4,1,,soa
+540030000189,540030000189,,Meadow Bridge Elementary,elementary,PK-6,public,regular,5400300,FAYETTE COUNTY SCHOOLS,804 Main St,Meadow Bridge,WV,25976,54019,37.868379,-80.86255,,,206,ccd
+540030000190,540030000190,,Meadow Bridge High,high,7-12,public,regular,5400300,FAYETTE COUNTY SCHOOLS,870 Main St,Meadow Bridge,WV,25976,54019,37.867942,-80.861471,,,194,ccd
+540030000191,540030000191,5400142,Midland Trail High,high,6-12,public,regular,5400300,FAYETTE COUNTY SCHOOLS,26719 MIDLAND TRAIL,Hico,WV,25854,54019,38.112278,-80.996441,5,,631,ccd+soa
+540030000194,540030000194,5400144,Mount Hope Elementary School,elementary,"PK, K-5",public,,5400300,Fayette County Schools,408 Lincoln Street,Mount Hope,WV,25880,,37.894432,-81.163315,,2,,soa
+540030000195,540030000195,5400145,Mount Hope High School,combined,5-12,public,,5400300,Fayette County Schools,110 High School Dr,Mount Hope,WV,25880,,37.898129,-81.157143,,,,soa
+540030000198,540030000198,5400148,Oak Hill East End Elementary School,elementary,K-4,public,,5400300,Fayette County Schools,103 Ingram St,Oak Hill,WV,25901,,37.98278,-81.137413,,1,,soa
+540030000199,540030000199,5400149,Oak Hill Elementary School,elementary,K-4,public,,5400300,Fayette County Schools,140 School St,Oak Hill,WV,25901,,37.975151,-81.14817,,1,,soa
+540030000200,540030000200,5400150,Oak Hill High,high,9-12,public,regular,5400300,FAYETTE COUNTY SCHOOLS,350 W Oyler Ave,Oak Hill,WV,25901,54019,37.991247,-81.148202,2,4,1089,ccd+soa
+540030000205,540030000205,5400154,Rosedale Elementary School,elementary,"PK, K-4",public,,5400300,Fayette County Schools,3950 Summerlee Road,Oak Hill,WV,25901,,37.998428,-81.134918,,,,soa
+540030000206,540030000206,5400155,Scarbro Elementary School,elementary,"PK, K-4",public,,5400300,Fayette County Schools,Rr 1 Box 420,Scarbro,WV,25917,,37.965199,-81.190399,,,,soa
+540030000208,540030000208,5400156,Valley Elementary School,elementary,"PK, K-5",public,,5400300,Fayette County Schools,Greyhound Lane,Smithers,WV,25186,,38.18195,-81.308464,,,,soa
+540030000209,540030000209,5400157,Valley High School,combined,6-12,public,,5400300,Fayette County Schools,1 Greyhound Lane,Smithers,WV,25186,,38.181625,-81.310425,2,6,,soa
+540030001380,540030001380,5400159,Fayette Institute Of Technology,high,9-12,public,vocational,5400300,FAYETTE COUNTY SCHOOLS,300 W Oyler Ave,Oak Hill,WV,25901,54019,37.988618,-81.147063,,1,,ccd+soa
+540030001475,540030001475,5401617,New River Elementary School,elementary,"PK, K-4",public,,5400300,Fayette County Schools,262 Oyler Avenue,Oak Hill,WV,25901,,37.985519,-81.142075,,5,,soa
+540030001595,540030001595,5402034,Fayetteville Pk-8,elementary,PK-8,public,regular,5400300,FAYETTE COUNTY SCHOOLS,515 W Maple Ave,Fayetteville,WV,25840,54019,38.045379,-81.113682,,,558,ccd+soa
+540030001596,540030001596,5402040,Valley Pk-8,elementary,PK-8,public,regular,5400300,FAYETTE COUNTY SCHOOLS,1 Greyhound Lane,Smithers,WV,25186,54019,38.181712,-81.310496,,,527,ccd+soa
+540030001597,540030001597,5402038,New River Intermediate,elementary,3-5,public,regular,5400300,FAYETTE COUNTY SCHOOLS,262 W Oyler Ave,Oak Hill,WV,25901,54019,37.987911,-81.145827,,,536,ccd+soa
+540030001598,540030001598,5402039,New River Primary,elementary,PK-2,public,regular,5400300,FAYETTE COUNTY SCHOOLS,308 W Oyler Avenue,Oak Hill,WV,25901,54019,37.987911,-81.145827,,,648,ccd+soa
+540033000210,540033000210,,Gilmer County High School,high,6-12,public,regular,5400330,GILMER COUNTY SCHOOLS,300 Pine St,Glenville,WV,26351,54021,38.939032,-80.834346,,,446,ccd
+540033001521,540033001521,,Gilmer County Elementary School,elementary,PK-5,public,regular,5400330,GILMER COUNTY SCHOOLS,99 Fairground Rd,Glenville,WV,26351,54021,38.935812,-80.818677,,,315,ccd
+540036000218,540036000218,,Maysville Elementary School,elementary,PK-6,public,regular,5400360,GRANT COUNTY SCHOOLS,7 Elementary School Dr Ste 1,Maysville,WV,26833,54023,39.115381,-79.162996,,,205,ccd
+540036000219,540036000219,5400167,Petersburg Elementary School,elementary,PK-6,public,regular,5400360,GRANT COUNTY SCHOOLS,333 Rig St,Petersburg,WV,26847,54023,39.001448,-79.116531,8,,644,ccd+soa
+540036000220,540036000220,5400168,Petersburg High School,high,7-12,public,regular,5400360,GRANT COUNTY SCHOOLS,207 Viking Drive,Petersburg,WV,26847,54023,39.000069,-79.122462,6,4,589,ccd+soa
+540036000687,540036000687,,Union Educational Complex,combined,PK-12,public,regular,5400360,GRANT COUNTY SCHOOLS,52 Tiger Drive,Mount Storm,WV,26739,54023,39.274324,-79.279745,,,193,ccd
+540036001383,540036001383,5400170,South Branch Vocational School,high,7-12,public,vocational,5400360,GRANT COUNTY SCHOOLS,401 Pierpont St,Petersburg,WV,26847,54023,39.001075,-79.120313,,,,ccd+soa
+540039000050,540039000050,5400171,Eastern Greenbrier Middle School,middle,6-8,public,regular,5400390,GREENBRIER COUNTY SCHOOLS,403 Knight Dr,Ronceverte,WV,24970,54025,37.773813,-80.472979,3,5,657,ccd+soa
+540039000224,540039000224,5400172,Alderson Elementary,elementary,PK-5,public,regular,5400390,GREENBRIER COUNTY SCHOOLS,305 Elmwood Ave,Alderson,WV,24910,54025,37.727001,-80.636071,6,,199,ccd+soa
+540039000227,540039000227,5400173,Crichton Elementary,elementary,PK-5,public,regular,5400390,GREENBRIER COUNTY SCHOOLS,133 School St,Quinwood,WV,25981,54025,38.05548,-80.7121,2,,87,ccd+soa
+540039000229,540039000229,,Frankford Elementary,elementary,PK-5,public,regular,5400390,GREENBRIER COUNTY SCHOOLS,21692 Seneca Trail North,Frankford,WV,24938,54025,37.927597,-80.38339,,,231,ccd
+540039000230,540039000230,5400175,Greenbrier East High School,high,9-12,public,regular,5400390,GREENBRIER COUNTY SCHOOLS,273 Spartan Ln,Lewisburg,WV,24901,54025,37.775643,-80.470452,6,9,1013,ccd+soa
+540039000232,540039000232,,Greenbrier West High School,high,9-12,public,regular,5400390,GREENBRIER COUNTY SCHOOLS,278 Cavalier Dr,Charmco,WV,25958,54025,38.003121,-80.732789,,,385,ccd
+540039000233,540039000233,5400177,Lewisburg Elementary,elementary,PK-5,public,regular,5400390,GREENBRIER COUNTY SCHOOLS,492 W Washington St,Lewisburg,WV,24901,54025,37.802902,-80.453889,5,3,447,ccd+soa
+540039000237,540039000237,5400178,Rainelle Elementary,elementary,PK-5,public,regular,5400390,GREENBRIER COUNTY SCHOOLS,643 Kanawha Ave,Rainelle,WV,25962,54025,37.968506,-80.780193,6,1,209,ccd+soa
+540039000239,540039000239,5400179,Ronceverte Elementary,elementary,PK-5,public,regular,5400390,GREENBRIER COUNTY SCHOOLS,879 Rocky Hill Rd,Ronceverte,WV,24970,54025,37.762565,-80.475821,3,2,376,ccd+soa
+540039000240,540039000240,,Rupert Elementary,elementary,PK-5,public,regular,5400390,GREENBRIER COUNTY SCHOOLS,190 Crimson Tide Way,Crawley,WV,24931,54025,37.955816,-80.668513,,,164,ccd
+540039000242,540039000242,5400181,White Sulphur Elementary,elementary,PK-5,public,regular,5400390,GREENBRIER COUNTY SCHOOLS,150 Reed St,White Sulphur Springs,WV,24986,54025,37.794596,-80.295073,5,2,324,ccd+soa
+540039001038,540039001038,,Western Greenbrier Middle School,middle,6-8,public,regular,5400390,GREENBRIER COUNTY SCHOOLS,315 Timberwolf Dr,Crawley,WV,24931,54025,37.955694,-80.667985,,,302,ccd
+540039001334,540039001334,,Smoot Elementary,elementary,PK-5,public,regular,5400390,GREENBRIER COUNTY SCHOOLS,223 Smokie Ln,Smoot,WV,24977,54025,37.883126,-80.664213,,,147,ccd
+540039001523,540039001523,5402035,Greenbrier School of Practical Nursing,high,9-12,public,,5400390,Greenbrier County Schools,273 Spartan Lane,Lewisburg,WV,24901,,37.775887,-80.470467,,,,soa
+540039001607,540039001607,5402083,The Achievement Center,high,6-12,public,alternative,5400390,GREENBRIER COUNTY SCHOOLS,197 Chestnut St.,Lewisburg,WV,24901,54025,37.80395,-80.441044,,,37,ccd+soa
+540042000245,540042000245,5400184,Capon Bridge Elementary School,elementary,PK-5,public,regular,5400420,HAMPSHIRE COUNTY SCHOOLS,99 Capon School St,Capon Bridge,WV,26711,54027,39.303068,-78.437055,4,1,304,ccd+soa
+540042000248,540042000248,5400186,Hampshire Senior High School,high,7-12,public,regular,5400420,HAMPSHIRE COUNTY SCHOOLS,157 Trojan Way,Romney,WV,26757,54027,39.325657,-78.698986,3,3,824,ccd+soa
+540042000251,540042000251,5400188,Romney Elementary School,elementary,PK-5,public,regular,5400420,HAMPSHIRE COUNTY SCHOOLS,45 School St,Romney,WV,26757,54027,39.343635,-78.764654,6,,475,ccd+soa
+540042000252,540042000252,5400189,Romney Middle School,middle,6-8,public,regular,5400420,HAMPSHIRE COUNTY SCHOOLS,296 Calvert Dr,Romney,WV,26757,54027,39.324157,-78.700796,4,2,345,ccd+soa
+540042000254,540042000254,,Slanesville Elementary School,elementary,PK-5,public,regular,5400420,HAMPSHIRE COUNTY SCHOOLS,6550 Bloomery Pike,Slanesville,WV,25444,54027,39.370701,-78.53057,,,205,ccd
+540042000255,540042000255,5400191,Springfield-Green Spring Elementary Sch,elementary,PK-5,public,regular,5400420,HAMPSHIRE COUNTY SCHOOLS,43 Education Ln,Springfield,WV,26763,54027,39.450145,-78.696501,6,1,71,ccd+soa
+540042000946,540042000946,5400192,Hampshire County Career Training Center,combined,"PK, K-12",public,,5400420,Hampshire County Schools,Hc 63 Box 1970,Romney,WV,26757,,39.325722,-78.698395,,,,soa
+540042001232,540042001232,,Augusta Elementary School,elementary,PK-5,public,regular,5400420,HAMPSHIRE COUNTY SCHOOLS,61 Pancione Loop,Augusta,WV,26704,54027,39.292994,-78.640513,,,303,ccd
+540042001336,540042001336,5400194,Capon Bridge Middle School,middle,6-8,public,regular,5400420,HAMPSHIRE COUNTY SCHOOLS,75 Capon School St,Capon Bridge,WV,26711,54027,39.304044,-78.439129,6,2,208,ccd+soa
+540045000267,540045000267,5400201,New Manchester Elementary School,elementary,PK-4,public,regular,5400450,HANCOCK COUNTY SCHOOLS,128 Frankfort Rd,New Cumberland,WV,26047,54029,40.529061,-80.576745,9,4,281,ccd+soa
+540045000268,540045000268,5400202,Oak Glen High School,high,9-12,public,regular,5400450,HANCOCK COUNTY SCHOOLS,195 Golden Bear Dr,New Cumberland,WV,26047,54029,40.543287,-80.559299,4,3,495,ccd+soa
+540045000269,540045000269,,Weir High School,high,9-12,public,regular,5400450,HANCOCK COUNTY SCHOOLS,100 Red Rider Rd,Weirton,WV,26062,54029,40.405449,-80.577215,,,570,ccd
+540045001186,540045001186,5401074,A. T. Allison Elementary School,elementary,PK-4,public,regular,5400450,HANCOCK COUNTY SCHOOLS,605 Railroad St,Chester,WV,26034,54029,40.615697,-80.561599,9,2,257,ccd+soa
+540045001193,540045001193,5401075,Oak Glen Middle School,middle,5-8,public,regular,5400450,HANCOCK COUNTY SCHOOLS,39 Golden Bear Dr,New Cumberland,WV,26047,54029,40.54477,-80.560281,8,1,468,ccd+soa
+540045001386,540045001386,5400206,John D. Rockefeller Career Center,high,9-12,public,vocational,5400450,HANCOCK COUNTY SCHOOLS,80 Rockefeller Circle,New Cumberland,WV,26047,54029,40.532584,-80.620689,,1,,ccd+soa
+540045001501,540045001501,,Weir Middle School,middle,5-8,public,regular,5400450,HANCOCK COUNTY SCHOOLS,125 Sinclair Ave,Weirton,WV,26062,54029,40.406209,-80.575398,,,538,ccd
+540045001513,540045001513,,Weirton Elementary,elementary,PK-4,public,regular,5400450,HANCOCK COUNTY SCHOOLS,3428 Pennsylvania Ave,Weirton,WV,26062,54029,40.408394,-80.533455,,,773,ccd
+540045001599,540045001599,,Hancock Co Alternative Learning Center,high,6-12,public,alternative,5400450,HANCOCK COUNTY SCHOOLS,3549 1/2 MAIN STREET,WEIRTON,WV,26062,54029,40.399787,-80.590647,,,,ccd
+540048000056,540048000056,,East Hardy Elementary School,elementary,PK-6,public,regular,5400480,HARDY COUNTY SCHOOLS,238 Cougar Dr,Baker,WV,26801,54031,39.048061,-78.758968,,,331,ccd
+540048000277,540048000277,5400209,Moorefield Elementary School,elementary,PK-2,public,regular,5400480,HARDY COUNTY SCHOOLS,400 N Main St,Moorefield,WV,26836,54031,39.068511,-78.969236,,1,433,ccd+soa
+540048000278,540048000278,5400210,Moorefield High School,high,9-12,public,regular,5400480,HARDY COUNTY SCHOOLS,401 N Main St,Moorefield,WV,26836,54031,39.068653,-78.967746,,2,492,ccd+soa
+540048000886,540048000886,5400211,Moorefield Middle School,middle,6-8,public,regular,5400480,HARDY COUNTY SCHOOLS,303 Caledonia Heights Rd,Moorefield,WV,26836,54031,39.069103,-78.945111,7,1,311,ccd+soa
+540048001253,540048001253,5401580,Moorefield Intermediate School,elementary,3-5,public,regular,5400480,HARDY COUNTY SCHOOLS,345 Caledonia Heights Rd,Moorefield,WV,26836,54031,39.068822,-78.948067,5,,299,ccd+soa
+540048001279,540048001279,,East Hardy High School,high,7-12,public,regular,5400480,HARDY COUNTY SCHOOLS,259 Cougar Dr,Baker,WV,26801,54031,39.047419,-78.76077,,,306,ccd
+540051000282,540051000282,5400213,Adamston Elementary School,elementary,"PK, K-5",public,,5400510,Harrison County Schools,1636 West Pike Street,Clarksburg,WV,26301,,39.291431,-80.359169,4,1,,soa
+540051000284,540051000284,5400214,Bridgeport High School,high,9-12,public,regular,5400510,HARRISON COUNTY SCHOOLS,515 Johnson Ave,Bridgeport,WV,26330,54033,39.28959,-80.263618,10,4,814,ccd+soa
+540051000285,540051000285,5400215,Bridgeport Middle School,middle,6-8,public,regular,5400510,HARRISON COUNTY SCHOOLS,413 Johnson Ave,Bridgeport,WV,26330,54033,39.288203,-80.262012,8,2,581,ccd+soa
+540051000296,540051000296,5400217,Johnson Elementary School,elementary,PK-5,public,regular,5400510,HARRISON COUNTY SCHOOLS,601 Johnson Ave,Bridgeport,WV,26330,54033,39.290869,-80.263536,7,2,741,ccd+soa
+540051000298,540051000298,5400218,Liberty High School,high,9-12,public,regular,5400510,HARRISON COUNTY SCHOOLS,1 Mountaineer Dr,Clarksburg,WV,26301,54033,39.276232,-80.397744,6,1,442,ccd+soa
+540051000300,540051000300,5400219,Lost Creek Elementary School,elementary,PK-5,public,regular,5400510,HARRISON COUNTY SCHOOLS,2919 Hawk Hwy,Lost Creek,WV,26385,54033,39.186852,-80.387077,2,,113,ccd+soa
+540051000301,540051000301,5400220,Lumberport Elementary School,elementary,PK-5,public,regular,5400510,HARRISON COUNTY SCHOOLS,38 E Lyndon St,Lumberport,WV,26386,54033,39.377338,-80.348866,5,3,232,ccd+soa
+540051000305,540051000305,5400221,Norwood Elementary School,elementary,"PK, K-5",public,,5400510,Harrison County Schools,208 Kidd Avenue,Stonewood,WV,26301,,39.250103,-80.316216,4,1,,soa
+540051000313,540051000313,5400222,Simpson Elementary School,elementary,PK-5,public,regular,5400510,HARRISON COUNTY SCHOOLS,250 Worthington Dr,Bridgeport,WV,26330,54033,39.286186,-80.252319,4,2,520,ccd+soa
+540051000314,540051000314,5400223,South Harrison High School,high,9-12,public,regular,5400510,HARRISON COUNTY SCHOOLS,3073 Hawk Hwy,Lost Creek,WV,26385,54033,39.187088,-80.388525,5,,348,ccd+soa
+540051000320,540051000320,5400225,Robert C Byrd High School,high,9-12,public,regular,5400510,HARRISON COUNTY SCHOOLS,1 Eagle Way,Clarksburg,WV,26301,54033,39.258598,-80.351657,5,3,696,ccd+soa
+540051000321,540051000321,5400226,West Milford Elementary School,elementary,PK-5,public,regular,5400510,HARRISON COUNTY SCHOOLS,182 School St,West Milford,WV,26451,54033,39.202355,-80.401668,4,2,387,ccd+soa
+540051000322,540051000322,5400227,Wilsonburg Elementary School,elementary,"PK, K-5",public,,5400510,Harrison County Schools,1040 Wilsonburg Road,Clarksburg,WV,26301,,39.293453,-80.397125,6,2,,soa
+540051000586,540051000586,5400228,Big Elm Elementary School,elementary,PK-5,public,regular,5400510,HARRISON COUNTY SCHOOLS,200 Tetrick Rd,Shinnston,WV,26431,54033,39.405025,-80.285843,5,2,591,ccd+soa
+540051000591,540051000591,5400229,Nutter Fort Primary School,elementary,PK-2,public,regular,5400510,HARRISON COUNTY SCHOOLS,1302 Buckhannon Pike,Nutter Fort,WV,26301,54033,39.260023,-80.325732,,,653,ccd+soa
+540051000592,540051000592,5400230,Nutter Fort Intermediate School,elementary,3-5,public,regular,5400510,HARRISON COUNTY SCHOOLS,1302 Buckhannon Pike,Nutter Fort,WV,26301,54033,39.260023,-80.325732,4,1,482,ccd+soa
+540051000605,540051000605,5400233,Washington Irving Middle School,middle,6-8,public,regular,5400510,HARRISON COUNTY SCHOOLS,443 Lee Ave,Clarksburg,WV,26301,54033,39.27808,-80.342684,5,7,541,ccd+soa
+540051000864,540051000864,5400235,South Harrison Middle School,middle,6-8,public,regular,5400510,HARRISON COUNTY SCHOOLS,3003 Hawk Hwy,Lost Creek,WV,26385,54033,39.186852,-80.387077,5,1,254,ccd+soa
+540051001230,540051001230,5401581,Salem Elementary,elementary,PK-5,public,regular,5400510,HARRISON COUNTY SCHOOLS,273 Education Way,Salem,WV,26426,54033,39.285632,-80.577378,8,,175,ccd+soa
+540051001231,540051001231,5401582,Mountaineer Middle School,middle,6-8,public,regular,5400510,HARRISON COUNTY SCHOOLS,2 Mountaineer Dr,Clarksburg,WV,26301,54033,39.278062,-80.397051,4,5,358,ccd+soa
+540051001238,540051001238,5400237,Lincoln High School,high,9-12,public,regular,5400510,HARRISON COUNTY SCHOOLS,100 Jerry Toth Dr,Shinnston,WV,26431,54033,39.380623,-80.310842,4,4,513,ccd+soa
+540051001389,540051001389,5400239,United Technical Center,high,9-12,public,vocational,5400510,HARRISON COUNTY SCHOOLS,251 Marietta St,Clarksburg,WV,26301,54033,39.309986,-80.355335,,,,ccd+soa
+540051001437,540051001437,5400240,North View Elementary School,elementary,PK-5,public,regular,5400510,HARRISON COUNTY SCHOOLS,1400 N 19th St,Clarksburg,WV,26301,54033,39.295042,-80.347902,2,2,263,ccd+soa
+540051001453,540051001453,5402013,Lincoln Middle School,middle,6-8,public,regular,5400510,HARRISON COUNTY SCHOOLS,78 Jerry Toth Dr,Shinnston,WV,26431,54033,39.37687,-80.345982,5,,421,ccd+soa
+540051001469,540051001469,5401609,Evolution High School,high,9-12,public,alternative,5400510,HARRISON COUNTY SCHOOLS,1040 Wilsonburg Rd,Clarksburg,WV,26301,54033,39.293442,-80.397126,,,30,ccd+soa
+540051001514,540051001514,5402005,Evolution Middle School,middle,6-8,public,alternative,5400510,HARRISON COUNTY SCHOOLS,1040 Wilsonburg Rd,Clarksburg,WV,26301,54033,39.293442,-80.397126,,,9,ccd+soa
+540051001544,540051001544,5400236,United High School,high,9-12,public,alternative,5400510,HARRISON COUNTY SCHOOLS,1040 Wilsonburg Rd,Clarksburg,WV,26301,54033,39.293442,-80.397126,,,164,ccd+soa
+540051001594,540051001594,5402010,Harrison County Transitional Elementary,combined,n/a,public,,5400510,Harrison County Schools,1349 Shinnston Pike,Clarksburg,WV,26301,,39.309937,-80.35527,,,,soa
+540051001608,540051001608,5402084,Victory Elementary School,elementary,PK-5,public,regular,5400510,HARRISON COUNTY SCHOOLS,1349 Shinnston Pike,Clarksburg,WV,26301,54033,39.309887,-80.354926,,,359,ccd+soa
+540051100105,540051100105,5400243,Elkins Mountain School,combined,8-11,public,,5400511,WV Schools of Diversion and Transition,100 Bell Street,Elkins,WV,26241,,38.924534,-79.834328,,,,soa
+540051100110,540051100110,5400244,Barboursville School,combined,7-12,public,,5400511,WV Schools of Diversion and Transition,1535 Martha Road,Barboursville,WV,25504,,38.395309,-82.284912,,,,soa
+540051100118,540051100118,5401061,Anthony Center,combined,"PK, K-12",public,,5400511,WV Schools of Diversion and Transition,HC 70 ROUTE 92,White Sulphur Springs,WV,24986,,37.96323,-80.127197,,,,soa
+540051100796,540051100796,5400248,Davis-Stuart School,high,"6, 9-11",public,,5400511,WV Schools of Diversion and Transition,163 Cottage Drive,Lewisburg,WV,24901,,37.759651,-80.507668,,1,,soa
+540051101047,540051101047,5401017,Wv Childrens Home,combined,8-12,public,,5400511,WV Schools of Diversion and Transition,109 Maple Street,Elkins,WV,26241,,38.934307,-79.857986,,,,soa
+540051101130,540051101130,5401009,Beckley Center,combined,6-12,public,,5400511,WV Schools of Diversion and Transition,4712 ROBERT C. BYRD DRIVE,Beckley,WV,25801,,37.825146,-81.193398,,,,soa
+540051101143,540051101143,5401062,Board Of Child Care,combined,7-12,public,,5400511,WV Schools of Diversion and Transition,715 Brown Road,Martinsburg,WV,25404,,39.531544,-77.899666,,,,soa
+540051101227,540051101227,5401098,Burlington Center,combined,"K-1, 3, 5-10, 12",public,,5400511,WV Schools of Diversion and Transition,161 Hope Lane,Burlington,WV,26710,,39.337433,-78.920891,,,,soa
+540051101235,540051101235,5401102,Potomac Center,combined,5-12,public,,5400511,WV Schools of Diversion and Transition,One Blue St,Romney,WV,26757,,39.349678,-78.758759,,,,soa
+540051101471,540051101471,5401615,Academy Programs,combined,7-12,public,,5400511,WV Schools of Diversion and Transition,Crosswinds Drive,Fairmont,WV,26554,,39.449505,-80.163208,,,,soa
+540051101519,540051101519,5402014,Pressley Ridge At Laurel Park,combined,8-11,public,,5400511,WV Schools of Diversion and Transition,591 PRESSLEY RIDGE ROAD,Clarksburg,WV,26301,,39.223999,-80.386658,,,,soa
+540051101593,540051101593,5402031,Cammack Children?s Center,combined,6-12,public,,5400511,WV Schools of Diversion and Transition,64 6th Avenue West,Huntington,WV,25701,,38.416122,-82.458649,,,,soa
+540054000326,540054000326,5400254,Cottageville Elementary School,elementary,PK-5,public,regular,5400540,JACKSON COUNTY SCHOOLS,270 2nd St,Cottageville,WV,25239,54035,38.866517,-81.826499,6,3,159,ccd+soa
+540054000328,540054000328,,Evans Elementary School,elementary,PK-5,public,regular,5400540,JACKSON COUNTY SCHOOLS,205 Schoolhouse Dr,Evans,WV,25241,54035,38.822316,-81.783376,,,162,ccd
+540054000329,540054000329,5400256,Fairplain Elementary School,elementary,PK-5,public,regular,5400540,JACKSON COUNTY SCHOOLS,51 Panther Dr,Ripley,WV,25271,54035,38.744796,-81.681959,5,2,168,ccd+soa
+540054000331,540054000331,,Gilmore Elementary School,elementary,PK-5,public,regular,5400540,JACKSON COUNTY SCHOOLS,7412 Parkersburg Rd,Sandyville,WV,25275,54035,38.91295,-81.659541,,,137,ccd
+540054000333,540054000333,,Kenna Elementary School,elementary,PK-5,public,regular,5400540,JACKSON COUNTY SCHOOLS,275 Business Park Dr,Kenna,WV,25248,54035,38.663261,-81.647562,,,234,ccd
+540054000334,540054000334,5400259,Henry J Kaiser Elementary School,elementary,PK-2,public,regular,5400540,JACKSON COUNTY SCHOOLS,803 Kaiser Ave,Ravenswood,WV,26164,54035,38.960622,-81.761411,,3,291,ccd+soa
+540054000335,540054000335,5400260,Ravenswood Grade School,elementary,3-5,public,regular,5400540,JACKSON COUNTY SCHOOLS,1 Grade School Rd,Ravenswood,WV,26164,54035,38.944143,-81.736874,6,4,235,ccd+soa
+540054000336,540054000336,5400261,Ravenswood High School,high,9-12,public,regular,5400540,JACKSON COUNTY SCHOOLS,100 Plaza Dr,Ravenswood,WV,26164,54035,38.952091,-81.760413,6,3,410,ccd+soa
+540054000337,540054000337,5400262,Ripley Elementary School,elementary,PK-5,public,regular,5400540,JACKSON COUNTY SCHOOLS,404 2nd Ave,Ripley,WV,25271,54035,38.815384,-81.699899,4,1,583,ccd+soa
+540054000338,540054000338,5400263,Ripley High School,high,9-12,public,regular,5400540,JACKSON COUNTY SCHOOLS,2 School St,Ripley,WV,25271,54035,38.812411,-81.701267,9,2,788,ccd+soa
+540054001239,540054001239,5400264,Ripley Middle School,middle,6-8,public,regular,5400540,JACKSON COUNTY SCHOOLS,1 W School St,Ripley,WV,25271,54035,38.807321,-81.705077,6,2,570,ccd+soa
+540054001240,540054001240,5400265,Ravenswood Middle School,middle,6-8,public,regular,5400540,JACKSON COUNTY SCHOOLS,514 S Ritchie Ave,Ravenswood,WV,26164,54035,38.952393,-81.759671,6,1,300,ccd+soa
+540054001391,540054001391,,Roane-Jackson Technical Center,high,9-12,public,vocational,5400540,JACKSON COUNTY SCHOOLS,9450 Spencer Rd,Le Roy,WV,25252,54035,38.822439,-81.560956,,,,ccd
+540057000057,540057000057,5400267,T A Lowery Elementary School,elementary,PK-5,public,regular,5400570,JEFFERSON COUNTY SCHOOLS,103 Shenandoah Junction Rd,Shenandoah Junction,WV,25442,54037,39.35689,-77.853543,4,9,492,ccd+soa
+540057000340,540057000340,5400268,Blue Ridge Elementary School,elementary,PK-5,public,regular,5400570,JEFFERSON COUNTY SCHOOLS,18866 Charles Town Rd,Harpers Ferry,WV,25425,54037,39.242294,-77.785688,2,9,407,ccd+soa
+540057000341,540057000341,5400269,Charles Town Middle School,middle,6-8,public,regular,5400570,JEFFERSON COUNTY SCHOOLS,193 High St,Charles Town,WV,25414,54037,39.277898,-77.848723,4,8,631,ccd+soa
+540057000342,540057000342,5400270,C. W. Shipley Elementary School,elementary,PK-5,public,regular,5400570,JEFFERSON COUNTY SCHOOLS,652 Shipley School Rd,Harpers Ferry,WV,25425,54037,39.31822,-77.780231,8,12,339,ccd+soa
+540057000343,540057000343,5400271,Harpers Ferry Middle School,middle,6-8,public,regular,5400570,JEFFERSON COUNTY SCHOOLS,1710 W Washington St,Harpers Ferry,WV,25425,54037,39.322721,-77.756019,7,1,544,ccd+soa
+540057000344,540057000344,5400272,Jefferson High School,high,9-12,public,regular,5400570,JEFFERSON COUNTY SCHOOLS,4141 Flowing Springs Rd,Shenandoah Junction,WV,25442,54037,39.352357,-77.833034,7,8,1394,ccd+soa
+540057000345,540057000345,,North Jefferson Elementary,elementary,PK-5,public,regular,5400570,JEFFERSON COUNTY SCHOOLS,6996 Charles Town Rd,Kearneysville,WV,25430,54037,39.368345,-77.881076,,,240,ccd
+540057000346,540057000346,5400274,Page Jackson Elementary,elementary,PK-2,public,regular,5400570,JEFFERSON COUNTY SCHOOLS,370 Page Jackson School Rd,Charles Town,WV,25414,54037,39.270474,-77.874704,,7,361,ccd+soa
+540057000347,540057000347,5400275,Ranson Elementary School,elementary,PK-5,public,regular,5400570,JEFFERSON COUNTY SCHOOLS,600 North Preston Street,Ranson,WV,25438,54037,39.303274,-77.861603,3,5,261,ccd+soa
+540057000348,540057000348,5400276,Shepherdstown Elementary School,elementary,PK-5,public,regular,5400570,JEFFERSON COUNTY SCHOOLS,662 S Church St,Shepherdstown,WV,25443,54037,39.42626,-77.808392,7,2,322,ccd+soa
+540057000349,540057000349,5400277,Shepherdstown Middle School,middle,6-8,public,regular,5400570,JEFFERSON COUNTY SCHOOLS,54 Minden St,Shepherdstown,WV,25443,54037,39.427158,-77.811127,5,1,325,ccd+soa
+540057000350,540057000350,5400278,South Jefferson Elementary School,elementary,PK-5,public,regular,5400570,JEFFERSON COUNTY SCHOOLS,4599 Summit Point Rd,Charles Town,WV,25414,54037,39.254792,-77.930512,5,5,448,ccd+soa
+540057000351,540057000351,5400279,Wright Denny Intermediate School,elementary,3-5,public,regular,5400570,JEFFERSON COUNTY SCHOOLS,209 W Congress St,Charles Town,WV,25414,54037,39.287152,-77.861046,5,4,337,ccd+soa
+540057001463,540057001463,5401612,Wildwood Middle School,middle,6-8,public,regular,5400570,JEFFERSON COUNTY SCHOOLS,1209 Shenandoah Junction Rd,Shenandoah Junction,WV,25442,54037,39.356492,-77.833651,5,9,406,ccd+soa
+540057001464,540057001464,5401610,Washington High School,high,9-12,public,regular,5400570,JEFFERSON COUNTY SCHOOLS,300 Washington Patriots Dr,Charles Town,WV,25414,54037,39.259533,-77.880301,7,8,1384,ccd+soa
+540057001478,540057001478,5401626,Driswood Elementary School,elementary,PK-5,public,regular,5400570,JEFFERSON COUNTY SCHOOLS,75 Caspian Way,Shenandoah Junction,WV,25442,54037,39.337734,-77.821231,6,17,351,ccd+soa
+540060000060,540060000060,5400280,Elk Elementary Center,elementary,PK-5,public,regular,5400600,KANAWHA COUNTY SCHOOLS,3320 Pennsylvania Ave,Charleston,WV,25302,54039,38.394284,-81.565984,5,2,479,ccd+soa
+540060000063,540060000063,5400281,Bridgeview Elementary School,elementary,PK-5,public,regular,5400600,KANAWHA COUNTY SCHOOLS,5100 Ohio St,South Charleston,WV,25309,54039,38.352575,-81.73574,3,11,421,ccd+soa
+540060000352,540060000352,5400282,John Adams Middle School,middle,6-8,public,regular,5400600,KANAWHA COUNTY SCHOOLS,2002 Presidential Dr,Charleston,WV,25314,54039,38.327003,-81.659476,8,19,708,ccd+soa
+540060000353,540060000353,,Alban Elementary School,elementary,PK-5,public,regular,5400600,KANAWHA COUNTY SCHOOLS,2030 Harrison Ave,Saint Albans,WV,25177,54039,38.38565,-81.812971,,,261,ccd
+540060000354,540060000354,5400284,Alum Creek Elementary School,elementary,PK-5,public,regular,5400600,KANAWHA COUNTY SCHOOLS,4540 Brounland Rd,South Charleston,WV,25309,54039,38.270971,-81.777085,5,1,149,ccd+soa
+540060000355,540060000355,5400285,Andrew Jackson Middle School,middle,6-8,public,regular,5400600,KANAWHA COUNTY SCHOOLS,5445 Big Tyler Rd,Charleston,WV,25313,54039,38.425991,-81.783003,7,8,494,ccd+soa
+540060000356,540060000356,5400286,Andrews Heights Elementary School,elementary,PK-5,public,regular,5400600,KANAWHA COUNTY SCHOOLS,7776 Coal River Rd,Tornado,WV,25202,54039,38.344064,-81.846511,8,9,261,ccd+soa
+540060000357,540060000357,,Anne Bailey Elementary School,elementary,PK-5,public,regular,5400600,KANAWHA COUNTY SCHOOLS,405 Winfield Rd,Saint Albans,WV,25177,54039,38.400734,-81.856968,,,199,ccd
+540060000359,540060000359,5400288,Belle Elementary School,elementary,PK-5,public,regular,5400600,KANAWHA COUNTY SCHOOLS,401 E 6th St,Belle,WV,25015,54039,38.232818,-81.539664,4,2,278,ccd+soa
+540060000361,540060000361,5400290,Ben Franklin Career Center,high,9-12,public,vocational,5400600,KANAWHA COUNTY SCHOOLS,500 28th St,Dunbar,WV,25064,54039,38.367846,-81.75374,,,,ccd+soa
+540060000363,540060000363,5400291,Bonham Elementary School,elementary,K-4,public,,5400600,Kanawha County Schools,Route 1 Box 425a,Charleston,WV,25312,,38.40926,-81.654564,,1,,soa
+540060000365,540060000365,5400292,Bridge Elementary School,elementary,"PK, K-5",public,,5400600,Kanawha County Schools,5120 Elk River Road North,Elkview,WV,25071,,38.444809,-81.467163,,1,,soa
+540060000367,540060000367,5400293,Carver Career Center,high,9-12,public,vocational,5400600,KANAWHA COUNTY SCHOOLS,4799 Midland Dr,Charleston,WV,25306,54039,38.289227,-81.562794,,2,,ccd+soa
+540060000370,540060000370,,Central Elementary School,elementary,PK-5,public,regular,5400600,KANAWHA COUNTY SCHOOLS,900 Helene St,Saint Albans,WV,25177,54039,38.3828,-81.831581,,,322,ccd
+540060000371,540060000371,5400295,Chamberlain Elementary School,elementary,PK-5,public,regular,5400600,KANAWHA COUNTY SCHOOLS,4901 Venable Ave,Charleston,WV,25304,54039,38.319213,-81.580382,5,7,216,ccd+soa
+540060000372,540060000372,5400296,Chandler Elementary School,elementary,"PK, K-5",public,,5400600,Kanawha County Schools,1900 School St,Charleston,WV,25312,,38.37936,-81.661331,,2,,soa
+540060000375,540060000375,5400298,Chesapeake Elementary School,elementary,PK-5,public,regular,5400600,KANAWHA COUNTY SCHOOLS,13620 Maccorkle Ave,Chesapeake,WV,25315,54039,38.215541,-81.52635,4,4,118,ccd+soa
+540060000376,540060000376,5400299,Clendenin Elementary School,elementary,PK-5,public,regular,5400600,KANAWHA COUNTY SCHOOLS,5120 Elk River Rd N,Elkview,WV,25071,54039,38.444876,-81.466931,4,2,322,ccd+soa
+540060000378,540060000378,5400301,Cross Lanes Elementary School,elementary,PK-5,public,regular,5400600,KANAWHA COUNTY SCHOOLS,5525 Big Tyler Rd,Charleston,WV,25313,54039,38.421512,-81.78921,7,3,303,ccd+soa
+540060000380,540060000380,5400302,Dunbar Primary Center,elementary,PK-2,public,regular,5400600,KANAWHA COUNTY SCHOOLS,2401 Myers Ave,Dunbar,WV,25064,54039,38.362027,-81.754177,,3,271,ccd+soa
+540060000382,540060000382,5400303,Dunbar Middle School,middle,6-8,public,regular,5400600,KANAWHA COUNTY SCHOOLS,325 27th St,Dunbar,WV,25064,54039,38.365501,-81.756018,4,4,297,ccd+soa
+540060000384,540060000384,5400305,Du Pont Middle School,middle,6-8,public,regular,5400600,KANAWHA COUNTY SCHOOLS,1 Panther Dr,Belle,WV,25015,54039,38.269934,-81.567235,3,1,407,ccd+soa
+540060000386,540060000386,5400307,East Bank Middle School,middle,6-8,public,regular,5400600,KANAWHA COUNTY SCHOOLS,1st Ave and Brannon Street,East Bank,WV,25067,54039,38.214991,-81.451716,3,3,243,ccd+soa
+540060000390,540060000390,5400308,Elkview Middle School,middle,6-8,public,regular,5400600,KANAWHA COUNTY SCHOOLS,5090 Elk River Rd N,Elkview,WV,25071,54039,38.44258,-81.478186,4,5,636,ccd+soa
+540060000393,540060000393,5400310,Flinn Elementary School,elementary,PK-4,public,regular,5400600,KANAWHA COUNTY SCHOOLS,2006 McClure Pkwy,Charleston,WV,25312,54039,38.480513,-81.670927,4,3,420,ccd+soa
+540060000397,540060000397,5400312,George Washington High School,high,9-12,public,regular,5400600,KANAWHA COUNTY SCHOOLS,1522 Tennis Club Rd,Charleston,WV,25314,54039,38.333621,-81.656389,9,10,1186,ccd+soa
+540060000398,540060000398,,George C. Weimer Elementary School,elementary,PK-5,public,regular,5400600,KANAWHA COUNTY SCHOOLS,3040 Kanawha Ter,Saint Albans,WV,25177,54039,38.375396,-81.78877,,,134,ccd
+540060000399,540060000399,5400314,Glenwood Elementary School,elementary,"PK, K-5",public,,5400600,Kanawha County Schools,810 Grant St,Charleston,WV,25302,,38.362499,-81.654396,,,,soa
+540060000400,540060000400,5400315,Grandview Elementary School,elementary,PK-5,public,regular,5400600,KANAWHA COUNTY SCHOOLS,959 Woodward Dr,Charleston,WV,25387,54039,38.381751,-81.681412,3,2,134,ccd+soa
+540060000402,540060000402,,Hayes Middle School,middle,6-8,public,regular,5400600,KANAWHA COUNTY SCHOOLS,830 Strawberry Rd,Saint Albans,WV,25177,54039,38.373258,-81.842,,,442,ccd
+540060000403,540060000403,5400317,Herbert Hoover High School,high,9-12,public,regular,5400600,KANAWHA COUNTY SCHOOLS,5096 Elk River Rd N,Elkview,WV,25071,54039,38.44258,-81.478186,5,1,783,ccd+soa
+540060000405,540060000405,5400319,Holz Elementary School,elementary,PK-5,public,regular,5400600,KANAWHA COUNTY SCHOOLS,1505 Hampton Rd,Charleston,WV,25314,54039,38.324663,-81.641539,8,22,289,ccd+soa
+540060000406,540060000406,5400320,Horace Mann Middle School,middle,6-8,public,regular,5400600,KANAWHA COUNTY SCHOOLS,4300 Maccorkle Ave SE,Charleston,WV,25304,54039,38.324411,-81.585946,5,21,395,ccd+soa
+540060000409,540060000409,5400322,Kanawha City Elementary School,elementary,PK-5,public,regular,5400600,KANAWHA COUNTY SCHOOLS,3601 Staunton Ave SE,Charleston,WV,25304,54039,38.329691,-81.595587,4,8,217,ccd+soa
+540060000410,540060000410,5400323,Kenna Elementary School,elementary,PK-5,public,regular,5400600,KANAWHA COUNTY SCHOOLS,198 Eureka Rd,Charleston,WV,25314,54039,38.338576,-81.683199,7,2,180,ccd+soa
+540060000412,540060000412,,Lakewood Elementary School,elementary,PK-5,public,regular,5400600,KANAWHA COUNTY SCHOOLS,2089 Lakewood Dr,Saint Albans,WV,25177,54039,38.368699,-81.837286,,,308,ccd
+540060000416,540060000416,5400325,Malden Elementary School,elementary,PK-5,public,regular,5400600,KANAWHA COUNTY SCHOOLS,4001 Salines Dr,Charleston,WV,25306,54039,38.300807,-81.558321,5,3,171,ccd+soa
+540060000417,540060000417,5400326,Marmet Elementary School,elementary,PK-5,public,regular,5400600,KANAWHA COUNTY SCHOOLS,408 94th St,Marmet,WV,25315,54039,38.245908,-81.566743,5,1,103,ccd+soa
+540060000419,540060000419,5400327,Mary Ingles Elementary School,elementary,PK-5,public,regular,5400600,KANAWHA COUNTY SCHOOLS,559 Big Bottom Hollow Road,Tad,WV,25201,54039,38.33382,-81.493591,6,,148,ccd+soa
+540060000420,540060000420,,Mckinley Middle School,middle,6-8,public,regular,5400600,KANAWHA COUNTY SCHOOLS,3000 Kanawha Ter,Saint Albans,WV,25177,54039,38.375643,-81.79087,,,289,ccd
+540060000421,540060000421,,Midland Trail Elementary School,elementary,PK-5,public,regular,5400600,KANAWHA COUNTY SCHOOLS,200 Ferry St,Diamond,WV,25015,54039,38.210416,-81.5154,,,164,ccd
+540060000423,540060000423,5400331,Montrose Elementary School,elementary,PK-5,public,regular,5400600,KANAWHA COUNTY SCHOOLS,631 Montrose Dr,Charleston,WV,25303,54039,38.356645,-81.685276,6,,232,ccd+soa
+540060000425,540060000425,5400333,Nitro Elementary School,elementary,PK-5,public,regular,5400600,KANAWHA COUNTY SCHOOLS,1921 19th St,Nitro,WV,25143,54039,38.420447,-81.840484,3,6,357,ccd+soa
+540060000426,540060000426,5400334,Nitro High School,high,9-12,public,regular,5400600,KANAWHA COUNTY SCHOOLS,1300 Park Ave,Nitro,WV,25143,54039,38.419431,-81.845144,7,9,798,ccd+soa
+540060000429,540060000429,5400336,Overbrook Elementary School,elementary,K-5,public,regular,5400600,KANAWHA COUNTY SCHOOLS,218 Oakwood Road,Charleston,WV,25314,54039,38.337747,-81.657716,6,6,337,ccd+soa
+540060000433,540060000433,5400337,Pinch Elementary School,elementary,K-5,public,regular,5400600,KANAWHA COUNTY SCHOOLS,300 S Pinch Rd,Elkview,WV,25071,54039,38.405247,-81.481701,7,5,297,ccd+soa
+540060000434,540060000434,5400338,Point Harmony Elementary School,elementary,PK-5,public,regular,5400600,KANAWHA COUNTY SCHOOLS,5312 Big Tyler Rd,Cross Lanes,WV,25313,54039,38.431324,-81.771352,4,12,472,ccd+soa
+540060000435,540060000435,5400339,Pratt Elementary School,elementary,PK-5,public,regular,5400600,KANAWHA COUNTY SCHOOLS,Center and Stark Street,Pratt,WV,25162,54039,38.20857,-81.390101,3,3,147,ccd+soa
+540060000437,540060000437,5400341,Richmond Elementary School,elementary,PK-5,public,regular,5400600,KANAWHA COUNTY SCHOOLS,4620 Spring Hill Ave,South Charleston,WV,25309,54039,38.345416,-81.724531,4,6,228,ccd+soa
+540060000440,540060000440,5400344,Ruffner Elementary School,elementary,PK-5,public,regular,5400600,KANAWHA COUNTY SCHOOLS,809 Litz Dr,Charleston,WV,25311,54039,38.350219,-81.592221,5,5,281,ccd+soa
+540060000441,540060000441,,Ruthlawn Elementary School,elementary,PK-5,public,regular,5400600,KANAWHA COUNTY SCHOOLS,736 Ruthdale Rd,Charleston,WV,25309,54039,38.322141,-81.720056,,,250,ccd
+540060000442,540060000442,5400346,South Charleston High School,high,9-12,public,regular,5400600,KANAWHA COUNTY SCHOOLS,1 Eagle Way,South Charleston,WV,25309,54039,38.348136,-81.735485,5,3,913,ccd+soa
+540060000443,540060000443,5400347,South Charleston Middle School,middle,6-8,public,regular,5400600,KANAWHA COUNTY SCHOOLS,400 3rd Ave,South Charleston,WV,25303,54039,38.36625,-81.690858,3,13,364,ccd+soa
+540060000444,540060000444,,Saint Albans High School,high,9-12,public,regular,5400600,KANAWHA COUNTY SCHOOLS,2100 Kanawha Ter,Saint Albans,WV,25177,54039,38.379219,-81.812396,,,900,ccd
+540060000446,540060000446,,Sharon Dawes Elementary School,elementary,PK-5,public,regular,5400600,KANAWHA COUNTY SCHOOLS,5118 Cabin Creek Rd,Miami,WV,25134,54039,38.148818,-81.448404,,,151,ccd
+540060000448,540060000448,5400350,Shoals Elementary School,elementary,PK-5,public,regular,5400600,KANAWHA COUNTY SCHOOLS,100 Dutch Rd,Charleston,WV,25302,54039,38.390027,-81.593658,7,2,187,ccd+soa
+540060000449,540060000449,5400351,Sissonville Elementary School,elementary,PK-4,public,regular,5400600,KANAWHA COUNTY SCHOOLS,8324 Sissonville Dr,Sissonville,WV,25320,54039,38.529015,-81.629646,2,2,233,ccd+soa
+540060000450,540060000450,5400352,Sissonville High School,high,9-12,public,regular,5400600,KANAWHA COUNTY SCHOOLS,6100 Sissonville Dr,Charleston,WV,25312,54039,38.474994,-81.672655,5,1,572,ccd+soa
+540060000451,540060000451,5400353,Sissonville Middle School,middle,5-8,public,regular,5400600,KANAWHA COUNTY SCHOOLS,100 Middle School Ln,Charleston,WV,25312,54039,38.463854,-81.669475,6,3,513,ccd+soa
+540060000464,540060000464,5400360,Weberwood Elementary School,elementary,PK-5,public,regular,5400600,KANAWHA COUNTY SCHOOLS,732 Gordon Dr,Charleston,WV,25303,54039,38.35311,-81.670308,7,8,257,ccd+soa
+540060000872,540060000872,5400361,Piedmont Year-round Education,elementary,PK-5,public,regular,5400600,KANAWHA COUNTY SCHOOLS,203 Bradford St,Charleston,WV,25301,54039,38.343992,-81.626771,3,4,289,ccd+soa
+540060000898,540060000898,5400362,KCS Alternative Learning,combined,K-12,public,alternative,5400600,KANAWHA COUNTY SCHOOLS,1900 School St,Charleston,WV,25387,54039,38.38008,-81.66221,,,146,ccd+soa
+540060001043,540060001043,5401004,Riverside High School,high,9-12,public,regular,5400600,KANAWHA COUNTY SCHOOLS,1 Warrior Way,Belle,WV,25015,54039,38.207609,-81.513091,3,9,1126,ccd+soa
+540060001124,540060001124,5401012,Dunbar Intermediate Center,elementary,3-5,public,regular,5400600,KANAWHA COUNTY SCHOOLS,1330 Myers Ave,Dunbar,WV,25064,54039,38.359522,-81.743077,4,5,247,ccd+soa
+540060001252,540060001252,5401583,Cedar Grove Middle School,middle,6-8,public,,5400600,Kanawha County Schools,200 John Street,Cedar Grove,WV,25039,,38.217083,-81.428978,3,1,,soa
+540060001340,540060001340,5400364,Cedar Grove Elementary School,elementary,PK-5,public,regular,5400600,KANAWHA COUNTY SCHOOLS,200 John Street,Cedar Grove,WV,25039,54039,38.217237,-81.428836,5,,163,ccd+soa
+540060001442,540060001442,5400365,West Side Middle School,middle,6-8,public,regular,5400600,KANAWHA COUNTY SCHOOLS,812 Park Ave,Charleston,WV,25302,54039,38.367756,-81.649477,2,,354,ccd+soa
+540060001443,540060001443,5400366,Capital High School,high,9-12,public,regular,5400600,KANAWHA COUNTY SCHOOLS,1500 Greenbrier St,Charleston,WV,25311,54039,38.372238,-81.576532,3,8,1042,ccd+soa
+540060001458,540060001458,,William J Raglin Center,other,PK-PK,public,regular,5400600,KANAWHA COUNTY SCHOOLS,142 Marshall Ave,Dunbar,WV,25064,54039,38.373039,-81.75638,,,29,ccd
+540060001476,540060001476,5401627,Mary C. Snow West Side Elementary,elementary,PK-5,public,regular,5400600,KANAWHA COUNTY SCHOOLS,100 Florida St,Charleston,WV,25302,54039,38.364399,-81.661334,3,1,341,ccd+soa
+540060001499,540060001499,5402006,Edgewood Elementary,elementary,PK-5,public,regular,5400600,KANAWHA COUNTY SCHOOLS,550 Hawks Rdg,Charleston,WV,25302,54039,38.384108,-81.637136,5,,372,ccd+soa
+540060001535,540060001535,5402017,Garnet Career Center,high,9-12,public,,5400600,Kanawha County Schools,422 Dickinson Street,Charleston,WV,25301,,38.35104,-81.629921,,,,soa
+540063000472,540063000472,5400369,Lewis County High School,high,9-12,public,regular,5400630,LEWIS COUNTY SCHOOLS,205 Minuteman Dr,Weston,WV,26452,54041,39.01971,-80.478793,7,4,729,ccd+soa
+540063000475,540063000475,,Roanoke Elementary School,elementary,PK-5,public,regular,5400630,LEWIS COUNTY SCHOOLS,1176 Oil Creek Rd,Roanoke,WV,26447,54041,38.921804,-80.509781,,,178,ccd
+540063000478,540063000478,5400373,Peterson-Central Elementary School,elementary,PK-5,public,regular,5400630,LEWIS COUNTY SCHOOLS,509 Berlin Rd,Weston,WV,26452,54041,39.024573,-80.415123,2,3,513,ccd+soa
+540063000699,540063000699,5400374,Jane Lew Elementary School,elementary,PK-5,public,regular,5400630,LEWIS COUNTY SCHOOLS,6536 Main St,Jane Lew,WV,26378,54041,39.115028,-80.40667,5,,292,ccd+soa
+540063001459,540063001459,5400375,Robert L. Bland Middle School,middle,6-8,public,regular,5400630,LEWIS COUNTY SCHOOLS,358 Court Ave,Weston,WV,26452,54041,39.03894,-80.462101,4,2,504,ccd+soa
+540063001518,540063001518,,Leading Creek Elementary,elementary,PK-6,public,regular,5400630,LEWIS COUNTY SCHOOLS,15300 US Highway 33 W,Linn,WV,26384,54041,39.011135,-80.716966,,,130,ccd
+540066000498,540066000498,5400386,Midway Elementary School,elementary,PK-5,public,regular,5400660,LINCOLN COUNTY SCHOOLS,267 Midway Rd,Alum Creek,WV,25003,54043,38.259786,-81.836285,5,6,255,ccd+soa
+540066000500,540066000500,,Ranger Elementary,elementary,PK-5,public,regular,5400660,LINCOLN COUNTY SCHOOLS,59 Vanatters Crk,Ranger,WV,25557,54043,38.121944,-82.190894,,,73,ccd
+540066000502,540066000502,5400389,West Hamlin Elementary,elementary,PK-5,public,regular,5400660,LINCOLN COUNTY SCHOOLS,114 Dairy Rd,West Hamlin,WV,25571,54043,38.293877,-82.196229,2,4,428,ccd+soa
+540066001236,540066001236,,Duval Pk-8,elementary,PK-8,public,regular,5400660,LINCOLN COUNTY SCHOOLS,5304 Straight Frk,Griffithsville,WV,25521,54043,38.238904,-81.993056,,,319,ccd
+540066001237,540066001237,5401585,Hamlin Pk-8,elementary,PK-8,public,regular,5400660,LINCOLN COUNTY SCHOOLS,8130 Court Ave,Hamlin,WV,25523,54043,38.279055,-82.101078,5,3,445,ccd+soa
+540066001242,540066001242,,Guyan Valley Middle,middle,6-8,public,regular,5400660,LINCOLN COUNTY SCHOOLS,5312 McClellan Hwy,Branchland,WV,25506,54043,38.248816,-82.189857,,,207,ccd
+540066001245,540066001245,5401589,Lincoln County High School,high,9-12,public,regular,5400660,LINCOLN COUNTY SCHOOLS,81 Panther Way,Hamlin,WV,25523,54043,38.275691,-82.116833,3,1,837,ccd+soa
+540066001484,540066001484,5401651,Harts Pk-8,elementary,PK-8,public,regular,5400660,LINCOLN COUNTY SCHOOLS,1246 McClellan Hwy,Harts,WV,25524,54043,38.0378,-82.135652,3,,301,ccd+soa
+540069000506,540069000506,5400393,Buffalo Elementary School,elementary,PK-4,public,regular,5400690,LOGAN COUNTY SCHOOLS,2367 Buffalo Creek Road,Accoville,WV,25606,54045,37.769765,-81.836215,8,1,190,ccd+soa
+540069000507,540069000507,5400394,Chapmanville East Elementary School,elementary,"PK, K-4",public,,5400690,Logan County Schools,161 Conley Street,Chapmanville,WV,25508,,37.968269,-82.020607,,,,soa
+540069000508,540069000508,5400395,Chapmanville Regional High School,high,9-12,public,regular,5400690,LOGAN COUNTY SCHOOLS,506 Crawley Creek Rd,Chapmanville,WV,25508,54045,37.977344,-82.026622,6,2,666,ccd+soa
+540069000515,540069000515,5400399,Holden Central Elementary School,elementary,PK-4,public,regular,5400690,LOGAN COUNTY SCHOOLS,1034 Copperas Fork Rd,Holden,WV,25625,54045,37.827943,-82.076935,5,1,143,ccd+soa
+540069000516,540069000516,5400400,Hugh Dingess Elementary School,elementary,PK-4,public,regular,5400690,LOGAN COUNTY SCHOOLS,29 Hugh Dingess Elementary School Rd,Harts,WV,25524,54045,37.978327,-82.138512,5,1,97,ccd+soa
+540069000517,540069000517,5400401,Justice Elementary School,elementary,PK-4,public,regular,5400690,LOGAN COUNTY SCHOOLS,70 Circle Dr,Logan,WV,25601,54045,37.893862,-81.991875,4,,97,ccd+soa
+540069000519,540069000519,5400402,Logan Middle School,middle,5-8,public,regular,5400690,LOGAN COUNTY SCHOOLS,14 Wildcat Way,Logan,WV,25601,54045,37.849774,-81.99592,3,4,499,ccd+soa
+540069000520,540069000520,5400403,Logan Elementary School,elementary,PK-4,public,regular,5400690,LOGAN COUNTY SCHOOLS,18 Wildcat Way,Logan,WV,25601,54045,37.852228,-81.994496,7,,200,ccd+soa
+540069000521,540069000521,5400404,Logan Senior High School,high,9-12,public,regular,5400690,LOGAN COUNTY SCHOOLS,1 Wildcat Way,Logan,WV,25601,54045,37.852094,-81.995794,1,3,554,ccd+soa
+540069000524,540069000524,5400406,Man Senior High School,high,9-12,public,regular,5400690,LOGAN COUNTY SCHOOLS,1 Hillbilly Circle,Man,WV,25635,54045,37.730498,-81.876757,3,3,337,ccd+soa
+540069000532,540069000532,5400408,South Man Elementary School,elementary,PK-4,public,regular,5400690,LOGAN COUNTY SCHOOLS,301 E McDonald Ave,Man,WV,25635,54045,37.737898,-81.876686,4,2,68,ccd+soa
+540069000536,540069000536,5400409,Verdunville Elementary School,elementary,PK-4,public,regular,5400690,LOGAN COUNTY SCHOOLS,251 Mustang Hill Rd,Verdunville,WV,25649,54045,37.848004,-82.045798,4,1,110,ccd+soa
+540069000537,540069000537,5400410,West Chapmanville Elementary School,elementary,"PK, K-4",public,,5400690,Logan County Schools,100 Tiger Circle,Chapmanville,WV,25508,,37.977596,-82.023697,,1,,soa
+540069000611,540069000611,5400411,Omar Elementary,elementary,PK-4,public,regular,5400690,LOGAN COUNTY SCHOOLS,7061 Jerry West Highway,Omar,WV,25638,54045,37.769714,-81.989375,5,2,145,ccd+soa
+540069000729,540069000729,5400412,Chapmanville Middle School,middle,5-8,public,regular,5400690,LOGAN COUNTY SCHOOLS,774 Crawley Creek Rd,Chapmanville,WV,25508,54045,37.974721,-82.030162,5,2,520,ccd+soa
+540069001060,540069001060,5401020,Man Middle School,middle,5-8,public,regular,5400690,LOGAN COUNTY SCHOOLS,1 Pioneer Way,Mallory,WV,25634,54045,37.727391,-81.855119,2,,372,ccd+soa
+540069001251,540069001251,5401590,Man Elementary School,elementary,PK-4,public,regular,5400690,LOGAN COUNTY SCHOOLS,1 Pioneer Path,Mallory,WV,25634,54045,37.727391,-81.855119,6,,241,ccd+soa
+540069001395,540069001395,5400414,Ralph R Willis Career/technical Center,high,9-12,public,vocational,5400690,LOGAN COUNTY SCHOOLS,144 Vocational Rd,Stollings,WV,25646,54045,37.826947,-81.94276,,1,,ccd+soa
+540069001589,540069001589,5402033,Chapmanville Primary School,elementary,PK-1,public,regular,5400690,LOGAN COUNTY SCHOOLS,100 W Tiger Ln,Chapmanville,WV,25508,54045,37.977732,-82.023803,,,263,ccd+soa
+540069001590,540069001590,5402024,Chapmanville Intermediate School,elementary,2-4,public,regular,5400690,LOGAN COUNTY SCHOOLS,329 W Tiger Ln,Chapmanville,WV,25508,54045,37.977742,-82.024548,2,,291,ccd+soa
+540072000104,540072000104,5400415,Blackshere Elementary School,elementary,PK-4,public,regular,5400720,MARION COUNTY SCHOOLS,41 Blackshere Dr.,Mannington,WV,26582,54049,39.522242,-80.321849,5,2,327,ccd+soa
+540072000542,540072000542,5400417,Barrackville Elementary/Middle School,elementary,PK-8,public,regular,5400720,MARION COUNTY SCHOOLS,509 Pike Street,Barrackville,WV,26559,54049,39.501993,-80.166088,7,3,346,ccd+soa
+540072000550,540072000550,5400419,East Dale Elementary School,elementary,PK-4,public,regular,5400720,MARION COUNTY SCHOOLS,57 E Dale Rd,Fairmont,WV,26554,54049,39.493312,-80.095851,7,6,362,ccd+soa
+540072000551,540072000551,5400420,East Fairmont High School,high,9-12,public,regular,5400720,MARION COUNTY SCHOOLS,1993 Airport Rd,Fairmont,WV,26554,54049,39.451336,-80.156374,8,2,700,ccd+soa
+540072000552,540072000552,5400421,East Park Elementary School,elementary,PK-4,public,regular,5400720,MARION COUNTY SCHOOLS,1025 Fairfax St,Fairmont,WV,26554,54049,39.481378,-80.12182,5,5,318,ccd+soa
+540072000553,540072000553,5400422,Fairmont Senior High School,high,9-12,public,regular,5400720,MARION COUNTY SCHOOLS,1 Loop Park Dr,Fairmont,WV,26554,54049,39.478311,-80.15735,8,5,779,ccd+soa
+540072000554,540072000554,5400423,Fairview Elementary School,elementary,PK-3,public,regular,5400720,MARION COUNTY SCHOOLS,100 School Street,Fairview,WV,26570,54049,39.593949,-80.247949,4,2,135,ccd+soa
+540072000564,540072000564,5400424,Jayenne Elementary School,elementary,PK-4,public,regular,5400720,MARION COUNTY SCHOOLS,1504 Country Club Rd,Fairmont,WV,26554,54049,39.473086,-80.176961,9,4,312,ccd+soa
+540072000570,540072000570,5400426,Monongah Elementary School,elementary,PK-4,public,regular,5400720,MARION COUNTY SCHOOLS,628 Walnut Street,Monongah,WV,26554,54049,39.464966,-80.223419,6,3,247,ccd+soa
+540072000572,540072000572,5400427,Pleasant Valley Elementary School,elementary,PK-4,public,regular,5400720,MARION COUNTY SCHOOLS,1858 Valley School Rd,Pleasant Valley,WV,26554,54049,39.459017,-80.144536,7,4,185,ccd+soa
+540072000574,540072000574,5400428,Rivesville Elementary/Middle School,elementary,PK-8,public,regular,5400720,MARION COUNTY SCHOOLS,229 Phillips Ave,Rivesville,WV,26588,54049,39.531535,-80.12801,5,5,329,ccd+soa
+540072000579,540072000579,5400429,Watson Elementary School,elementary,PK-4,public,regular,5400720,MARION COUNTY SCHOOLS,1579 Mary Lou Retton Dr,Fairmont,WV,26554,54049,39.462022,-80.166649,5,7,376,ccd+soa
+540072000581,540072000581,5400430,White Hall Elementary School,elementary,PK-4,public,regular,5400720,MARION COUNTY SCHOOLS,38 Emerald Ln,White Hall,WV,26554,54049,39.418991,-80.176849,7,1,191,ccd+soa
+540072000627,540072000627,5400431,East Fairmont Middle School,middle,5-8,public,regular,5400720,MARION COUNTY SCHOOLS,221 Mason St,Fairmont,WV,26554,54049,39.480541,-80.131057,5,3,712,ccd+soa
+540072000997,540072000997,5400432,Barnes Learning Center (Alc),combined,K-12,public,alternative,5400720,MARION COUNTY SCHOOLS,100 Naomi St,Fairmont,WV,26554,54049,39.501129,-80.137043,,3,,ccd+soa
+540072001249,540072001249,5401591,West Fairmont Middle School,middle,5-8,public,regular,5400720,MARION COUNTY SCHOOLS,110 10th St,Fairmont,WV,26554,54049,39.470085,-80.15059,6,3,626,ccd+soa
+540072001281,540072001281,5400433,Fairview Middle School,middle,4-8,public,regular,5400720,MARION COUNTY SCHOOLS,17 Jesses Run Rd,Fairview,WV,26570,54049,39.592332,-80.252764,8,2,162,ccd+soa
+540072001282,540072001282,5400434,North Marion High School,high,9-12,public,regular,5400720,MARION COUNTY SCHOOLS,1 North Marion Dr,Farmington,WV,26571,54049,39.512054,-80.301887,7,3,715,ccd+soa
+540072001283,540072001283,5400435,Monongah Middle School,middle,5-8,public,regular,5400720,MARION COUNTY SCHOOLS,550 Camden Ave,Monongah,WV,26554,54049,39.461972,-80.218049,6,2,212,ccd+soa
+540072001284,540072001284,5400436,Mannington Middle School,middle,5-8,public,regular,5400720,MARION COUNTY SCHOOLS,113 Clarksburg St,Mannington,WV,26582,54049,39.528802,-80.343796,5,1,246,ccd+soa
+540072001396,540072001396,5400437,Marion County Technical Center,high,9-12,public,vocational,5400720,MARION COUNTY SCHOOLS,2 North Marion Dr,Farmington,WV,26571,54049,39.512268,-80.29974,,,,ccd+soa
+540072001541,540072001541,5402037,Marion Co. Adult & Community Ed. Center,high,9-12,public,,5400720,Marion County Schools,601 Locust Avenue,Fairmont,WV,26554,,39.483746,-80.154282,,,,soa
+540075000588,540075000588,5400438,Cameron Elementary School,elementary,PK-5,public,regular,5400750,MARSHALL COUNTY SCHOOLS,12 Church St,Cameron,WV,26033,54051,39.825922,-80.56471,3,2,225,ccd+soa
+540075000589,540075000589,5400439,Cameron High School,high,6-12,public,regular,5400750,MARSHALL COUNTY SCHOOLS,2012 Blue and Gold Rd,Cameron,WV,26033,54051,39.848429,-80.554532,5,,298,ccd+soa
+540075000590,540075000590,5400440,Central Elementary School,elementary,3-5,public,regular,5400750,MARSHALL COUNTY SCHOOLS,750 Tomlinson Ave,Moundsville,WV,26041,54051,39.918121,-80.744636,3,1,258,ccd+soa
+540075000593,540075000593,5400441,Glen Dale Elementary School,elementary,PK-5,public,regular,5400750,MARSHALL COUNTY SCHOOLS,407 7th St,Glen Dale,WV,26038,54051,39.947554,-80.752895,6,3,212,ccd+soa
+540075000594,540075000594,5400442,John Marshall High School,high,9-12,public,regular,5400750,MARSHALL COUNTY SCHOOLS,1300 Wheeling Ave,Glen Dale,WV,26038,54051,39.941629,-80.753455,8,2,1067,ccd+soa
+540075000596,540075000596,5400443,Limestone Elementary School,elementary,K-5,public,,5400750,Marshall County Schools,Rr 1 Box 245,Moundsville,WV,26041,,39.905201,-80.793198,,,,soa
+540075000597,540075000597,5400444,Center McMechen Elementary School,elementary,PK-5,public,regular,5400750,MARSHALL COUNTY SCHOOLS,800 Marshall St,McMechen,WV,26040,54051,39.989004,-80.728158,6,2,161,ccd+soa
+540075000598,540075000598,5400445,Moundsville Middle School,middle,6-8,public,regular,5400750,MARSHALL COUNTY SCHOOLS,223 Tomlinson Ave,Moundsville,WV,26041,54051,39.922368,-80.74559,3,2,402,ccd+soa
+540075000601,540075000601,,Sand Hill Elementary School,elementary,K-5,public,regular,5400750,MARSHALL COUNTY SCHOOLS,169 Sand Hill Rd,Dallas,WV,26036,54051,40.01583,-80.558591,,,47,ccd
+540075000603,540075000603,5400449,Sherrard Elementary School,elementary,"PK, K-5",public,,5400750,Marshall County Schools,Rr 3 Box 505,Wheeling,WV,26003,,39.9893,-80.6763,,,,soa
+540075000604,540075000604,5400450,Sherrard Middle School,middle,6-8,public,regular,5400750,MARSHALL COUNTY SCHOOLS,1000 Fairmont Pike,Wheeling,WV,26003,54051,39.996835,-80.679567,6,3,444,ccd+soa
+540075000607,540075000607,5400452,Washington Lands Elementary School,elementary,PK-5,public,regular,5400750,MARSHALL COUNTY SCHOOLS,116 School Rd,Moundsville,WV,26041,54051,39.894258,-80.792639,6,1,238,ccd+soa
+540075001285,540075001285,5400453,Mcninch Primary School,elementary,PK-2,public,regular,5400750,MARSHALL COUNTY SCHOOLS,119 Tiger Ln,Moundsville,WV,26041,54051,39.922432,-80.722608,,4,366,ccd+soa
+540075001474,540075001474,5401616,Hilltop Elementary School,elementary,PK-5,public,regular,5400750,MARSHALL COUNTY SCHOOLS,2 Ram Dr,Wheeling,WV,26003,54051,39.9966,-80.67495,4,1,396,ccd+soa
+540075001481,540075001481,5401628,Gateway Achievement Center,high,5-12,public,alternative,5400750,MARSHALL COUNTY SCHOOLS,37 Oak Ave,Moundsville,WV,26041,54051,39.930257,-80.736924,,,42,ccd+soa
+540075001536,540075001536,5402036,John Marshall Adult Prep,high,9-12,public,,5400750,Marshall County Schools,JOHN MARSHALL HIGH SCHOOL,Glen Dale,WV,26038,,39.941628,-80.753456,,,,soa
+540078000609,540078000609,5400454,Beale Elementary School,elementary,PK-6,public,regular,5400780,MASON COUNTY SCHOOLS,12897 Huntington Rd,Gallipolis Ferry,WV,25515,54053,38.766245,-82.195622,3,4,218,ccd+soa
+540078000614,540078000614,,Hannan Junior/Senior High School,high,7-12,public,regular,5400780,MASON COUNTY SCHOOLS,1 Wildcat Way,Ashton,WV,25503,54053,38.5674,-82.073142,,,230,ccd
+540078000616,540078000616,5400457,Leon Elementary School,elementary,PK-6,public,regular,5400780,MASON COUNTY SCHOOLS,1226 Burdette St,Leon,WV,25123,54053,38.744667,-81.954523,5,1,123,ccd+soa
+540078000618,540078000618,5400458,Mason County Career Center,high,7-12,public,vocational,5400780,MASON COUNTY SCHOOLS,281 Scenic Dr,Point Pleasant,WV,25550,54053,38.88176,-82.120979,,2,,ccd+soa
+540078000622,540078000622,,New Haven Elementary School,elementary,PK-6,public,regular,5400780,MASON COUNTY SCHOOLS,135 Mill Street,New Haven,WV,25265,54053,38.987759,-81.969207,,,453,ccd
+540078000625,540078000625,5400463,Point Pleasant Junior/Senior High School,high,7-12,public,regular,5400780,MASON COUNTY SCHOOLS,280 Scenic Dr,Point Pleasant,WV,25550,54053,38.879903,-82.121036,4,1,1026,ccd+soa
+540078000628,540078000628,5400465,Roosevelt Elementary School,elementary,PK-6,public,regular,5400780,MASON COUNTY SCHOOLS,7953 Ripley Rd,Point Pleasant,WV,25550,54053,38.845809,-82.064721,4,1,244,ccd+soa
+540078000630,540078000630,5400466,Wahama Junior/Senior High School,high,7-12,public,regular,5400780,MASON COUNTY SCHOOLS,1 White Falcon Drive PO Box 348,Mason,WV,25260,54053,39.009755,-82.036361,7,3,369,ccd+soa
+540078001086,540078001086,5401067,Pt. Pleasant Primary,elementary,PK-2,public,regular,5400780,MASON COUNTY SCHOOLS,2200 Lincoln Ave,Pt Pleasant,WV,25550,54053,38.863713,-82.130113,,1,337,ccd+soa
+540078001136,540078001136,5401068,Pt. Pleasant Intermediate,elementary,3-6,public,regular,5400780,MASON COUNTY SCHOOLS,1 Walden Roush Way,Pt Pleasant,WV,25550,54053,38.872945,-82.127633,4,1,314,ccd+soa
+540078001505,540078001505,,Ashton Elementary School,elementary,PK-6,public,regular,5400780,MASON COUNTY SCHOOLS,997 Ashton Upland Rd,Ashton,WV,25503,54053,38.625316,-82.155516,,,305,ccd
+540078001516,540078001516,5402012,Mason County School For Success,high,7-12,public,alternative,5400780,MASON COUNTY SCHOOLS,758 Scenic Dr,Point Pleasant,WV,25550,54053,38.879998,-82.117038,,,13,ccd+soa
+540081000633,540081000633,5400469,Anawalt Elementary School,elementary,K-5,public,,5400810,Mcdowell County Schools,230 SCHOOLHOUSE ROAD,Anawalt,WV,24808,,37.329445,-81.436264,,3,,soa
+540081000636,540081000636,5400472,Big Creek High School,high,9-12,public,,5400810,Mcdowell County Schools,1 Owl's Nest Dr,War,WV,24892,,37.304787,-81.674309,,4,,soa
+540081000650,540081000650,5400474,Iaeger High School,high,9-12,public,,5400810,Mcdowell County Schools,Waters St,Iaeger,WV,24844,,37.462009,-81.818626,,2,,soa
+540081000654,540081000654,5400476,Kimball Elementary School,elementary,PK-5,public,regular,5400810,MCDOWELL COUNTY SCHOOLS,28631 Coal Heritage Road,Kimball,WV,24853,54047,37.420396,-81.497483,3,1,169,ccd+soa
+540081000657,540081000657,5400478,Mcdowell Career & Technology Center,high,9-12,public,vocational,5400810,MCDOWELL COUNTY SCHOOLS,1 Stadium Dr,Welch,WV,24801,54047,37.415034,-81.59602,,,,ccd+soa
+540081000669,540081000669,5400484,Welch Elementary School,elementary,PK-5,public,regular,5400810,MCDOWELL COUNTY SCHOOLS,1235 Stewart St,Welch,WV,24801,54047,37.44956,-81.563768,3,5,216,ccd+soa
+540081001046,540081001046,,Sandy River Middle School,middle,6-8,public,regular,5400810,MCDOWELL COUNTY SCHOOLS,36 Sandy River Way,Bradshaw,WV,24817,54047,37.418535,-81.789548,,,221,ccd
+540081001246,540081001246,5400486,Mount View High School,high,6-12,public,regular,5400810,MCDOWELL COUNTY SCHOOLS,950 Mount View Rd,Welch,WV,24801,54047,37.403757,-81.542691,3,3,553,ccd+soa
+540081001247,540081001247,5400487,Iaeger Elementary School,elementary,PK-5,public,regular,5400810,MCDOWELL COUNTY SCHOOLS,182 Water Street,Iaeger,WV,24844,54047,37.462518,-81.819251,3,2,221,ccd+soa
+540081001248,540081001248,5400488,Fall River Elementary School,elementary,PK-5,public,regular,5400810,MCDOWELL COUNTY SCHOOLS,13 Falcon Drive,Big Sandy,WV,24816,54047,37.45804,-81.704458,6,,118,ccd+soa
+540081001398,540081001398,5400489,Bradshaw Elementary School,elementary,PK-5,public,regular,5400810,MCDOWELL COUNTY SCHOOLS,740 Mountaineer Highway,Bradshaw,WV,24817,54047,37.359525,-81.80275,4,,256,ccd+soa
+540081001468,540081001468,5401613,Southside K-8,elementary,PK-8,public,regular,5400810,MCDOWELL COUNTY SCHOOLS,13509 Rocket Boy Drive,War,WV,24892,54047,37.304775,-81.674462,2,,293,ccd+soa
+540081001477,540081001477,5401629,River View High School,high,9-12,public,regular,5400810,MCDOWELL COUNTY SCHOOLS,512 Mountaineer Highway,Bradshaw,WV,24817,54047,37.358089,-81.802096,3,,397,ccd+soa
+540084000672,540084000672,5400490,Athens Elementary School,elementary,PK-5,public,regular,5400840,MERCER COUNTY SCHOOLS,205 S State Street,Athens,WV,24712,54055,37.421893,-81.015359,7,1,231,ccd+soa
+540084000674,540084000674,5400491,Bluefield High School,high,9-12,public,regular,5400840,MERCER COUNTY SCHOOLS,535 W Cumberland Rd,Bluefield,WV,24701,54055,37.248694,-81.217878,5,4,639,ccd+soa
+540084000675,540084000675,5400492,Bluewell Elementary School,elementary,PK-5,public,regular,5400840,MERCER COUNTY SCHOOLS,205 Bluewell School Rd,Bluefield,WV,24701,54055,37.313651,-81.258997,3,3,170,ccd+soa
+540084000678,540084000678,5400494,Brushfork Elementary School,elementary,K-5,public,regular,5400840,MERCER COUNTY SCHOOLS,140 Brushfork School Rd,Bluefield,WV,24701,54055,37.28247,-81.25341,4,4,175,ccd+soa
+540084000681,540084000681,5400495,Mountain Valley Elementary School,elementary,PK-5,public,regular,5400840,MERCER COUNTY SCHOOLS,977 Blue Prince Rd,Bluefield,WV,24701,54055,37.304615,-81.142069,2,,283,ccd+soa
+540084000685,540084000685,5400497,Glenwood School (K-8),elementary,K-8,public,regular,5400840,MERCER COUNTY SCHOOLS,1734 Glenwood Park Rd,Princeton,WV,24739,54055,37.337373,-81.152355,7,1,620,ccd+soa
+540084000689,540084000689,5400499,Lashmeet/Matoaka Elementary School,elementary,PK-5,public,regular,5400840,MERCER COUNTY SCHOOLS,5709 Matoaka Rd,Matoaka,WV,24736,54055,37.426763,-81.222389,4,6,178,ccd+soa
+540084000692,540084000692,5400500,Melrose Elementary School,elementary,K-5,public,regular,5400840,MERCER COUNTY SCHOOLS,2121 Athens Rd,Princeton,WV,24739,54055,37.388926,-81.053821,6,1,241,ccd+soa
+540084000693,540084000693,5400501,Memorial Elementary School,elementary,K-2,public,,5400840,Mercer County Schools,319 Memorial Avenue,Bluefield,WV,24701,,37.258324,-81.209679,,7,,soa
+540084000695,540084000695,5400502,Mercer Elementary,elementary,3-5,public,regular,5400840,MERCER COUNTY SCHOOLS,1200 Mercer St,Princeton,WV,24740,54055,37.367167,-81.100142,4,4,258,ccd+soa
+540084000696,540084000696,,Montcalm Elementary School,elementary,PK-6,public,regular,5400840,MERCER COUNTY SCHOOLS,838 Rock Rd,Rock,WV,24747,54055,37.357588,-81.242579,,,262,ccd
+540084000697,540084000697,,Montcalm High School,high,7-12,public,regular,5400840,MERCER COUNTY SCHOOLS,5366 Simmons River Rd,Rock,WV,24747,54055,37.345954,-81.255609,,,282,ccd
+540084000698,540084000698,5400505,Oakvale School,elementary,PK-5,public,regular,5400840,MERCER COUNTY SCHOOLS,2503 Goodwins Chapel Rd,Princeton,WV,24739,54055,37.33996,-80.954712,4,1,186,ccd+soa
+540084000701,540084000701,5400506,Princeton Senior High School,high,9-12,public,regular,5400840,MERCER COUNTY SCHOOLS,1321 Stafford Dr,Princeton,WV,24740,54055,37.359423,-81.101503,4,5,967,ccd+soa
+540084000702,540084000702,5400507,Princeton Middle School,middle,6-8,public,regular,5400840,MERCER COUNTY SCHOOLS,300 N Johnston St,Princeton,WV,24740,54055,37.369205,-81.10323,5,5,506,ccd+soa
+540084000705,540084000705,,Spanishburg,elementary,PK-5,public,regular,5400840,MERCER COUNTY SCHOOLS,8544 Beckley Road,Spanisburg,WV,25922,54055,37.440746,-81.118992,,,182,ccd
+540084000707,540084000707,,Sun Valley Elementary School,elementary,K-5,public,regular,5400840,MERCER COUNTY SCHOOLS,5281 Hinton Road,Lerona,WV,25971,54055,37.484813,-80.997889,,,107,ccd
+540084000710,540084000710,5400514,Whitethorn Elementary School,elementary,K-2,public,,5400840,Mercer County Schools,1919 Maryland Avenue,Bluefield,WV,24701,,37.249943,-81.230675,,3,,soa
+540084000737,540084000737,5400515,Bluefield Middle School,middle,6-8,public,regular,5400840,MERCER COUNTY SCHOOLS,2002 Stadium Dr,Bluefield,WV,24701,54055,37.251827,-81.245783,6,3,425,ccd+soa
+540084000741,540084000741,5400516,Pikeview High School,high,9-12,public,regular,5400840,MERCER COUNTY SCHOOLS,3566 Eads Mill Rd,Princeton,WV,24739,54055,37.428669,-81.059825,8,3,610,ccd+soa
+540084001087,540084001087,,Silver Springs Early Learning Center,other,PK-PK,public,regular,5400840,MERCER COUNTY SCHOOLS,731 Cove Street,Princeton,WV,24740,54055,37.380507,-81.096174,,,380,ccd
+540084001101,540084001101,5401014,Bluefield Intermediate School,elementary,3-5,public,regular,5400840,MERCER COUNTY SCHOOLS,1301 Southview Dr,Bluefield,WV,24701,54055,37.242778,-81.22872,4,6,303,ccd+soa
+540084001120,540084001120,5401015,Princeton Primary School,elementary,K-2,public,regular,5400840,MERCER COUNTY SCHOOLS,180 Tiger Dr,Princeton,WV,24739,54055,37.356642,-81.10173,,1,475,ccd+soa
+540084001311,540084001311,5400518,Straley Elementary School,elementary,3-5,public,regular,5400840,MERCER COUNTY SCHOOLS,810 Straley Ave,Princeton,WV,24740,54055,37.370768,-81.094441,5,,171,ccd+soa
+540084001400,540084001400,5400519,Mercer County Technical Education Center,high,9-12,public,vocational,5400840,MERCER COUNTY SCHOOLS,1397 Stafford Dr,Princeton,WV,24739,54055,37.360024,-81.104624,,,,ccd+soa
+540084001480,540084001480,5401630,Pikeview Middle School,middle,6-8,public,regular,5400840,MERCER COUNTY SCHOOLS,3550 Eads Mill Rd,Princeton,WV,24739,54055,37.426871,-81.061306,6,1,517,ccd+soa
+540084001525,540084001525,5400517,Alternative Learning Center,combined,n/a,public,,5400840,Mercer County Schools,105 Old Princeton Road,Bluefield,WV,24701,,37.279331,-81.193382,,,,soa
+540084001531,540084001531,5402018,Bluefield Alc,combined,n/a,public,,5400840,Mercer County Schools,2002 Stadium Drive,Bluefield,WV,24701,,37.249451,-81.243629,,,,soa
+540084001601,540084001601,5402076,Bluefield Primary School,elementary,PK-2,public,regular,5400840,MERCER COUNTY SCHOOLS,673 West Cumberland Road,Bluefield,WV,24701,54055,37.247785,-81.221167,,1,358,ccd+soa
+540087000071,540087000071,5400520,Frankfort Middle School,middle,5-8,public,regular,5400870,MINERAL COUNTY SCHOOLS,356 Golden Dr,Ridgeley,WV,26753,54057,39.541077,-78.803694,4,4,499,ccd+soa
+540087000711,540087000711,5400521,Burlington Primary,elementary,PK-4,public,regular,5400870,MINERAL COUNTY SCHOOLS,10474 Upper Patterson Creek Rd,Burlington,WV,26710,54057,39.336145,-78.918813,3,1,103,ccd+soa
+540087000712,540087000712,5400522,Mineral County Alternative Program,combined,1-12,public,alternative,5400870,MINERAL COUNTY SCHOOLS,89 Baker Pl,Keyser,WV,26726,54057,39.427183,-78.988996,,,8,ccd+soa
+540087000715,540087000715,5400523,Fort Ashby Primary School,elementary,PK-2,public,regular,5400870,MINERAL COUNTY SCHOOLS,44 Fort Ashby Primary School St,Fort Ashby,WV,26719,54057,39.505156,-78.764602,,,226,ccd+soa
+540087000716,540087000716,5400524,Fountain Primary School,elementary,PK-4,public,regular,5400870,MINERAL COUNTY SCHOOLS,289 Fountain School Rd,Keyser,WV,26726,54057,39.420995,-78.936924,6,,112,ccd+soa
+540087000717,540087000717,5400525,Frankfort High School,high,9-12,public,regular,5400870,MINERAL COUNTY SCHOOLS,393 Falcon Way,Ridgeley,WV,26753,54057,39.548168,-78.803476,9,2,476,ccd+soa
+540087000718,540087000718,5400526,Keyser High School,high,9-12,public,regular,5400870,MINERAL COUNTY SCHOOLS,328 One Tornado Way,Keyser,WV,26726,54057,39.399411,-79.020442,6,3,662,ccd+soa
+540087000720,540087000720,5400527,Mineral County Technical Center,high,9-12,public,vocational,5400870,MINERAL COUNTY SCHOOLS,981 Harley O Staggers Dr,Keyser,WV,26726,54057,39.428054,-78.987423,,,,ccd+soa
+540087000721,540087000721,,New Creek Primary School,elementary,PK-4,public,regular,5400870,MINERAL COUNTY SCHOOLS,85 New Creek School Rd,New Creek,WV,26743,54057,39.374539,-79.030638,,,97,ccd
+540087000725,540087000725,5400529,Wiley Ford Primary School,elementary,PK-2,public,regular,5400870,MINERAL COUNTY SCHOOLS,71 Wiley Ford School Rd,Wiley Ford,WV,26767,54057,39.610363,-78.773674,,2,180,ccd+soa
+540087000747,540087000747,5400530,Frankfort Intermediate School,elementary,PK-4,public,regular,5400870,MINERAL COUNTY SCHOOLS,284 Intermediate Dr,Fort Ashby,WV,26719,54057,39.508345,-78.757521,3,1,284,ccd+soa
+540087001346,540087001346,5400531,Elk Garden School,elementary,PK-4,public,regular,5400870,MINERAL COUNTY SCHOOLS,86 Elk Garden Hwy,Elk Garden,WV,26717,54057,39.380867,-79.152361,,1,72,ccd+soa
+540087001402,540087001402,5400532,Keyser Middle School,middle,5-8,public,regular,5400870,MINERAL COUNTY SCHOOLS,879 Harley O Staggers Dr,Keyser,WV,26726,54057,39.426833,-78.989112,3,3,689,ccd+soa
+540087001403,540087001403,5400533,Keyser Headstart,combined,"PK, K-12",public,,5400870,Mineral County Schools,251 West Piedmont St,Keyser,WV,26726,,39.442612,-78.982201,,,,soa
+540087001498,540087001498,5402007,Keyser Primary School,elementary,PK-4,public,regular,5400870,MINERAL COUNTY SCHOOLS,1123 Harley O Staggers Dr,Keyser,WV,26726,54057,39.42917,-78.98856,4,,556,ccd+soa
+540090000632,540090000632,5400534,Riverside Elementary School,elementary,"PK, K-4",public,,5400900,Mingo County Schools,5 Parkway Dr,Williamson,WV,25661,,37.669342,-82.288124,,1,,soa
+540090000728,540090000728,5400535,Burch High School,combined,7-12,public,,5400900,Mingo County Schools,Rt. 2 Box 521a,Delbarton,WV,25670,,37.677212,-82.179314,,2,,soa
+540090000736,540090000736,,Dingess Elementary School,elementary,PK-5,public,regular,5400900,MINGO COUNTY SCHOOLS,495 Messenger Branch,Dingess,WV,25671,54059,37.85483,-82.150188,,,110,ccd
+540090000739,540090000739,5400539,Gilbert High School,combined,7-12,public,,5400900,Mingo County Schools,1 Lion Country Way,Gilbert,WV,25621,,37.611191,-81.863594,,1,,soa
+540090000746,540090000746,5400541,Matewan High School,high,9-12,public,,5400900,Mingo County Schools,100 Tiger Ln,Matewan,WV,25678,,37.642437,-82.175545,,1,,soa
+540090000751,540090000751,5400542,Mingo Career & Technical Center,high,9-12,public,,5400900,Mingo County Schools,Route 2 Box 52 A,Delbarton,WV,25670,,37.73399,-82.156616,,,,soa
+540090000759,540090000759,5400544,Williamson High School,high,9-12,public,,5400900,Mingo County Schools,801 Alderson St,Williamson,WV,25661,,37.675568,-82.27317,,2,,soa
+540090000906,540090000906,5400546,Kermit Pre K8,elementary,PK-8,public,regular,5400900,MINGO COUNTY SCHOOLS,300 Blue Devil Ln,Kermit,WV,25674,54059,37.809542,-82.398877,6,2,295,ccd+soa
+540090001063,540090001063,5401024,Lenore Pk8 School,elementary,PK-8,public,regular,5400900,MINGO COUNTY SCHOOLS,100 Ranger Ave,Williamson,WV,25661,54059,37.797854,-82.289744,4,1,390,ccd+soa
+540090001214,540090001214,5401100,Gilbert Elementary School,elementary,"PK, K-4",public,,5400900,Mingo County Schools,132 U.S. 52,Gilbert,WV,25621,,37.618618,-81.881821,,,,soa
+540090001254,540090001254,5400547,Williamson Pk8,elementary,PK-8,public,regular,5400900,MINGO COUNTY SCHOOLS,5 Parkway Dr,Williamson,WV,25661,54059,37.669486,-82.288492,5,,502,ccd+soa
+540090001404,540090001404,5400549,Matewan Pk8,elementary,PK-8,public,regular,5400900,MINGO COUNTY SCHOOLS,100 Chambers St,Matewan,WV,25678,54059,37.624393,-82.153444,6,,398,ccd+soa
+540090001407,540090001407,5400551,Tug Valley High School,high,9-12,public,regular,5400900,MINGO COUNTY SCHOOLS,50 Panther Blvd,Williamson,WV,25661,54059,37.792783,-82.340312,7,2,335,ccd+soa
+540090001485,540090001485,5401648,Mingo Central Comprehensive High School,high,9-12,public,regular,5400900,MINGO COUNTY SCHOOLS,4000 KING COAL HIGHWAY,DELBARTON,WV,25670,54059,37.641458,-82.084923,6,,618,ccd+soa
+540090001488,540090001488,5401994,MINGO COUNTY EXTENDED LEARNING CENTER - Adult Only,other,14-14,public,vocational,5400900,MINGO COUNTY SCHOOLS,165 BULLDOG BLVD,DELBARTON,WV,25670,54059,37.676999,-82.17714,,,,ccd+soa
+540090001491,540090001491,5401649,Gilbert Pk8,elementary,PK-8,public,regular,5400900,MINGO COUNTY SCHOOLS,100 Lion Dr,Gilbert,WV,25621,54059,37.636012,-81.912381,3,,415,ccd+soa
+540090001492,540090001492,5401650,Burch Pk8,elementary,PK-8,public,regular,5400900,MINGO COUNTY SCHOOLS,275 Bulldog Blvd,Delbarton,WV,25670,54059,37.677239,-82.178967,3,,488,ccd+soa
+540093000073,540093000073,5400553,Cheat Lake Elementary School,elementary,PK-5,public,regular,5400930,MONONGALIA COUNTY SCHOOLS,154 Crosby Rd,Morgantown,WV,26508,54061,39.65219,-79.867568,7,9,769,ccd+soa
+540093000078,540093000078,5400554,Mountainview Elementary School,elementary,PK-5,public,regular,5400930,MONONGALIA COUNTY SCHOOLS,661 Greenbag Rd,Morgantown,WV,26508,54061,39.610522,-79.943586,6,4,659,ccd+soa
+540093000655,540093000655,5400557,Mountaineer Middle School,middle,6-8,public,regular,5400930,MONONGALIA COUNTY SCHOOLS,991 Price St,Morgantown,WV,26505,54061,39.637433,-79.946799,7,4,600,ccd+soa
+540093000750,540093000750,5400558,Mason Dixon  Elementary,elementary,PK-5,public,regular,5400930,MONONGALIA COUNTY SCHOOLS,7041 Mason Dixon Hwy,Blacksville,WV,26521,54061,39.710246,-80.253454,3,2,298,ccd+soa
+540093000755,540093000755,5400559,Westwood Middle School,middle,6-8,public,regular,5400930,MONONGALIA COUNTY SCHOOLS,670 River Rd,Morgantown,WV,26501,54061,39.618231,-79.978993,4,4,332,ccd+soa
+540093000762,540093000762,5400561,Brookhaven Elementary School,elementary,PK-5,public,regular,5400930,MONONGALIA COUNTY SCHOOLS,1215 Baker St,Morgantown,WV,26508,54061,39.610283,-79.905049,7,3,538,ccd+soa
+540093000763,540093000763,5400562,Ridgedale Elementary School,elementary,PK-5,public,regular,5400930,MONONGALIA COUNTY SCHOOLS,1550 Goshen Rd,Morgantown,WV,26508,54061,39.550555,-79.939877,7,9,556,ccd+soa
+540093000769,540093000769,5400564,Clay-Battelle High School,high,6-12,public,regular,5400930,MONONGALIA COUNTY SCHOOLS,6226 Mason-Dixon Highway,Blacksville,WV,26521,54061,39.719871,-80.223144,5,5,346,ccd+soa
+540093000775,540093000775,5400567,Easton Elementary School,elementary,"PK, K-5",public,,5400930,Monongalia County Schools,677 201st Memorial Highway,Morgantown,WV,26505,,39.644444,-79.931946,,,,soa
+540093000786,540093000786,5400568,Morgantown High School,high,9-12,public,regular,5400930,MONONGALIA COUNTY SCHOOLS,109 Wilson Ave,Morgantown,WV,26501,54061,39.624063,-79.955997,7,9,1824,ccd+soa
+540093000801,540093000801,5400571,Suncrest Middle School,middle,6-8,public,regular,5400930,MONONGALIA COUNTY SCHOOLS,360 Baldwin St,Morgantown,WV,26505,54061,39.652825,-79.970789,7,6,498,ccd+soa
+540093000802,540093000802,5400572,Suncrest Elementary School,elementary,PK-5,public,regular,5400930,MONONGALIA COUNTY SCHOOLS,3647 Collins Ferry Rd,Morgantown,WV,26505,54061,39.670156,-79.978481,6,3,546,ccd+soa
+540093000803,540093000803,5400573,University High School,high,9-12,public,regular,5400930,MONONGALIA COUNTY SCHOOLS,131 Bakers Ridge Rd,Morgantown,WV,26508,54061,39.687482,-79.928571,8,7,1374,ccd+soa
+540093000804,540093000804,5400574,Monongalia Technical Education Center,high,9-12,public,vocational,5400930,MONONGALIA COUNTY SCHOOLS,1000 Mississippi St,Morgantown,WV,26501,54061,39.61102,-79.95705,,,,ccd+soa
+540093000833,540093000833,5400578,Dorsey Center,elementary,"PK, K-5",public,,5400930,Monongalia County Schools,1433 Dorsey Ave,Morgantown,WV,26505,,39.609264,-79.945183,,,,soa
+540093001220,540093001220,5401592,Skyview Elementary School,elementary,PK-5,public,regular,5400930,MONONGALIA COUNTY SCHOOLS,668 River Rd,Morgantown,WV,26501,54061,39.617008,-79.981525,5,3,413,ccd+soa
+540093001224,540093001224,5401101,Mylan Park Elementary School,elementary,PK-5,public,regular,5400930,MONONGALIA COUNTY SCHOOLS,901 Mylan Park Ln,Morgantown,WV,26501,54061,39.642386,-80.030356,7,2,425,ccd+soa
+540093001291,540093001291,5400580,North Elementary School,elementary,PK-5,public,regular,5400930,MONONGALIA COUNTY SCHOOLS,825 Chestnut Ridge Rd,Morgantown,WV,26505,54061,39.660611,-79.956834,6,13,526,ccd+soa
+540093001299,540093001299,5400581,South Middle School,middle,6-8,public,regular,5400930,MONONGALIA COUNTY SCHOOLS,500 E Parkway Dr,Morgantown,WV,26501,54061,39.612669,-79.955087,6,3,768,ccd+soa
+540093001490,540093001490,5401997,Eastwood Elementary School,elementary,PK-5,public,regular,5400930,MONONGALIA COUNTY SCHOOLS,677 201st Memorial Hwy,Morgantown,WV,26505,54061,39.644776,-79.931235,5,6,635,ccd+soa
+540096000765,540096000765,5400583,Peterstown Middle School,middle,5-8,public,regular,5400960,MONROE COUNTY SCHOOLS,5414 BALLARD RED SULPHUR PKWY,Peterstown,WV,24963,54063,37.465615,-80.779782,5,2,294,ccd+soa
+540096000768,540096000768,,James Monroe High School,high,9-12,public,regular,5400960,MONROE COUNTY SCHOOLS,142 James Monroe Dr,Lindside,WV,24951,54063,37.482092,-80.65913,,,477,ccd
+540096000814,540096000814,5400586,Peterstown Elementary School,elementary,PK-4,public,regular,5400960,MONROE COUNTY SCHOOLS,5414 Ballard Red Sulphur Parkway,Peterstown,WV,24963,54063,37.465615,-80.779782,2,1,387,ccd+soa
+540096001044,540096001044,,Mountain View Elementary & Middle School,elementary,PK-8,public,regular,5400960,MONROE COUNTY SCHOOLS,121 Mountain View Drive,Union,WV,24983,54063,37.586281,-80.54568,,,479,ccd
+540096001409,540096001409,,Monroe County Vocational Center,high,9-12,public,vocational,5400960,MONROE COUNTY SCHOOLS,74 James Monroe Dr,Lindside,WV,24951,54063,37.483314,-80.657716,,,,ccd
+540099000819,540099000819,,Berkeley Springs High School,high,9-12,public,regular,5400990,MORGAN COUNTY SCHOOLS,149 Concord Ave,Berkeley Springs,WV,25411,54065,39.618088,-78.232457,,,605,ccd
+540099000823,540099000823,5400593,Paw Paw Elementary School,elementary,K-6,public,regular,5400990,MORGAN COUNTY SCHOOLS,60 Pirate Cir,Paw Paw,WV,25434,54065,39.527536,-78.453951,6,2,79,ccd+soa
+540099000824,540099000824,5400594,Paw Paw High School,high,7-12,public,regular,5400990,MORGAN COUNTY SCHOOLS,60 Pirate Cir,Paw Paw,WV,25434,54065,39.527688,-78.454855,3,5,77,ccd+soa
+540099000825,540099000825,5400595,Pleasant View Elementary School,elementary,K-5,public,regular,5400990,MORGAN COUNTY SCHOOLS,10500 Martinsburg Rd,Hedgesville,WV,25427,54065,39.609083,-78.080658,1,1,128,ccd+soa
+540099000909,540099000909,,Warm Springs Middle School,middle,6-8,public,regular,5400990,MORGAN COUNTY SCHOOLS,271 Warm Springs Way,Berkeley Springs,WV,25411,54065,39.632781,-78.202162,,,440,ccd
+540099001139,540099001139,,Widmyer Elementary,elementary,PK-2,public,regular,5400990,MORGAN COUNTY SCHOOLS,128 Widmyer Cir,Berkeley Springs,WV,25411,54065,39.613676,-78.236226,,,475,ccd
+540099001141,540099001141,,Warm Springs Intermediate School,elementary,3-5,public,regular,5400990,MORGAN COUNTY SCHOOLS,575 Warm Springs Way,Berkeley Springs,WV,25411,54065,39.629063,-78.205595,,,352,ccd
+540102000827,540102000827,5400598,Beaver Elementary School,elementary,"PK, K-5",public,,5401020,Nicholas County Schools,16414 Webster Rd,Craigsville,WV,26205,,38.30925,-80.699661,,,,soa
+540102000828,540102000828,5400599,Birch River Elementary School,elementary,PK-5,public,regular,5401020,NICHOLAS COUNTY SCHOOLS,379 Birch River Rd,Birch River,WV,26610,54067,38.497338,-80.748366,6,4,78,ccd+soa
+540102000834,540102000834,5400602,Glade Creek Elementary School,elementary,PK-5,public,regular,5401020,NICHOLAS COUNTY SCHOOLS,7950 Webster Rd,Summersville,WV,26651,54067,38.319471,-80.800026,6,,130,ccd+soa
+540102000837,540102000837,5400603,Panther Creek Elementary School,elementary,PK-5,public,regular,5401020,NICHOLAS COUNTY SCHOOLS,10068 Canvas Nettie Road,Nettie,WV,26681,54067,38.228941,-80.705427,6,2,227,ccd+soa
+540102000838,540102000838,,MT Lookout Elementary School,elementary,PK-5,public,regular,5401020,NICHOLAS COUNTY SCHOOLS,1945 E Mount Lookout Rd,Mount Lookout,WV,26678,54067,38.156301,-80.873685,,,118,ccd
+540102000839,540102000839,,MT Nebo Elementary School,elementary,PK-5,public,regular,5401020,NICHOLAS COUNTY SCHOOLS,110 Schoolhouse Ln,Mount Nebo,WV,26679,54067,38.208486,-80.85332,,,103,ccd
+540102000843,540102000843,5400606,Nicholas County High School,high,9-12,public,regular,5401020,NICHOLAS COUNTY SCHOOLS,30 Grizzley Ln,Summersville,WV,26651,54067,38.321624,-80.831572,4,8,697,ccd+soa
+540102000846,540102000846,5400607,Richwood Middle School,middle,6-8,public,regular,5401020,NICHOLAS COUNTY SCHOOLS,16414 Webster Rd,Craigsville,WV,26205,54067,38.338062,-80.676827,3,1,231,ccd+soa
+540102000847,540102000847,5400608,Richwood High School,high,9-12,public,regular,5401020,NICHOLAS COUNTY SCHOOLS,16414 Webster Rd,Craigsville,WV,26205,54067,38.338062,-80.676827,6,3,322,ccd+soa
+540102000849,540102000849,5400609,Summersville Elementary School,elementary,PK-5,public,regular,5401020,NICHOLAS COUNTY SCHOOLS,108 McKees Creek Rd,Summersville,WV,26651,54067,38.278351,-80.856846,4,2,369,ccd+soa
+540102000852,540102000852,5400610,Zela Elementary School,elementary,PK-5,public,regular,5401020,NICHOLAS COUNTY SCHOOLS,165 Country Rd,Summersville,WV,26651,54067,38.285056,-80.950869,5,1,80,ccd+soa
+540102001262,540102001262,5400611,Summersville Middle School,middle,6-8,public,regular,5401020,NICHOLAS COUNTY SCHOOLS,40 Grizzley Ln,Summersville,WV,26651,54067,38.32244,-80.83006,3,5,549,ccd+soa
+540102001263,540102001263,5400612,Cherry River Elementary School,elementary,PK-5,public,regular,5401020,NICHOLAS COUNTY SCHOOLS,190 Riverside Dr,Richwood,WV,26261,54067,38.219013,-80.553274,1,4,155,ccd+soa
+540102001410,540102001410,5400613,Nicholas County Career/technical Center,high,9-12,public,vocational,5401020,NICHOLAS COUNTY SCHOOLS,215 Milam Addition Rd,Craigsville,WV,26205,54067,38.327366,-80.649848,,,,ccd+soa
+540102001496,540102001496,5402001,Gauley River Elementary School,elementary,PK-5,public,regular,5401020,NICHOLAS COUNTY SCHOOLS,100 School St,Craigsville,WV,26205,54067,38.328335,-80.651305,4,,321,ccd+soa
+540105000853,540105000853,5400614,Bethlehem Elementary School,elementary,PK-5,public,regular,5401050,OHIO COUNTY SCHOOLS,22 Chapel Rd,Wheeling,WV,26003,54069,40.044877,-80.691901,5,3,133,ccd+soa
+540105000854,540105000854,5400615,Bridge Street Middle School,middle,6-8,public,regular,5401050,OHIO COUNTY SCHOOLS,19 Junior Ave,Wheeling,WV,26003,54069,40.042698,-80.66077,5,1,278,ccd+soa
+540105000857,540105000857,5400616,Elm Grove Elementary School,elementary,PK-5,public,regular,5401050,OHIO COUNTY SCHOOLS,85 Mil Acres Dr,Wheeling,WV,26003,54069,40.028758,-80.652063,7,2,305,ccd+soa
+540105000861,540105000861,5400617,Madison Elementary School,elementary,PK-5,public,regular,5401050,OHIO COUNTY SCHOOLS,91 Zane St,Wheeling,WV,26003,54069,40.072319,-80.733597,7,2,213,ccd+soa
+540105000862,540105000862,5400618,Middle Creek Elementary School,elementary,PK-5,public,regular,5401050,OHIO COUNTY SCHOOLS,579 Middle Creek Rd,Triadelphia,WV,26059,54069,40.042822,-80.629004,6,5,229,ccd+soa
+540105000866,540105000866,5400619,Ritchie Elementary School,elementary,PK-5,public,regular,5401050,OHIO COUNTY SCHOOLS,3700 Wood St,Wheeling,WV,26003,54069,40.044785,-80.723541,9,3,305,ccd+soa
+540105000868,540105000868,5400620,Steenrod Elementary School,elementary,PK-5,public,regular,5401050,OHIO COUNTY SCHOOLS,100 Clarks Ln,Wheeling,WV,26003,54069,40.060047,-80.676286,7,4,268,ccd+soa
+540105000869,540105000869,5400621,Triadelphia Middle School,middle,6-8,public,regular,5401050,OHIO COUNTY SCHOOLS,1636 National Rd,Wheeling,WV,26003,54069,40.06,-80.674978,5,2,409,ccd+soa
+540105000871,540105000871,5400623,Warwood School,elementary,PK-8,public,regular,5401050,OHIO COUNTY SCHOOLS,150 Viking Dr,Wheeling,WV,26003,54069,40.11411,-80.70073,4,3,497,ccd+soa
+540105000873,540105000873,5400624,West Liberty Elementary School,elementary,PK-5,public,regular,5401050,OHIO COUNTY SCHOOLS,745 Van Meter Way,West Liberty,WV,26074,54069,40.169843,-80.598348,9,2,118,ccd+soa
+540105000874,540105000874,5400625,Wheeling Middle School,middle,6-8,public,regular,5401050,OHIO COUNTY SCHOOLS,3500 Chapline St,Wheeling,WV,26003,54069,40.047186,-80.726226,5,4,185,ccd+soa
+540105000875,540105000875,5400626,Wheeling Park High School,high,9-12,public,regular,5401050,OHIO COUNTY SCHOOLS,1976 Park View Rd,Wheeling,WV,26003,54069,40.068398,-80.652847,9,8,1492,ccd+soa
+540105000876,540105000876,5400627,Woodsdale Elementary School,elementary,PK-5,public,regular,5401050,OHIO COUNTY SCHOOLS,1 Bethany Pike,Wheeling,WV,26003,54069,40.079081,-80.692192,7,4,420,ccd+soa
+540108000878,540108000878,5400628,Brandywine Elementary School,elementary,PK-6,public,regular,5401080,PENDLETON COUNTY SCHOOLS,11480 Blue Gray Trail,Brandywine,WV,26802,54071,38.627715,-79.24403,7,1,106,ccd+soa
+540108000881,540108000881,5400629,Franklin Elementary School,elementary,PK-6,public,regular,5401080,PENDLETON COUNTY SCHOOLS,67 South Branch St,Franklin,WV,26807,54071,38.645326,-79.327699,6,,260,ccd+soa
+540108000882,540108000882,5400630,Pendleton County Middle/High School,high,7-12,public,regular,5401080,PENDLETON COUNTY SCHOOLS,409 Maple Ave,Franklin,WV,26807,54071,38.652267,-79.325821,6,,381,ccd+soa
+540108001007,540108001007,,North Fork Elementary School,elementary,PK-6,public,regular,5401080,PENDLETON COUNTY SCHOOLS,189 Price Way,Circleville,WV,26804,54071,38.6733,-79.493151,,,99,ccd
+540111000888,540111000888,,St. Marys Elementary School,elementary,PK-4,public,regular,5401110,PLEASANTS COUNTY SCHOOLS,317 Washington St,Saint Marys,WV,26170,54073,39.390192,-81.202911,,,232,ccd
+540111000889,540111000889,,St. Marys High School,high,9-12,public,regular,5401110,PLEASANTS COUNTY SCHOOLS,2330 N Pleasants Hwy,Saint Marys,WV,26170,54073,39.424267,-81.179237,,,298,ccd
+540111001264,540111001264,5400634,Pleasants County Middle School,middle,5-8,public,regular,5401110,PLEASANTS COUNTY SCHOOLS,510 Riverview Dr,Belmont,WV,26134,54073,39.377815,-81.26364,3,4,290,ccd+soa
+540111001265,540111001265,5400635,Belmont Elementary School,elementary,PK-4,public,regular,5401110,PLEASANTS COUNTY SCHOOLS,512 Riverview Dr,Belmont,WV,26134,54073,39.377888,-81.264296,5,,233,ccd+soa
+540111001411,540111001411,,Mid Ohio Valley Technical Institute,high,9-12,public,vocational,5401110,PLEASANTS COUNTY SCHOOLS,2134 N Pleasants Hwy,Saint Marys,WV,26170,54073,39.422785,-81.18021,,,,ccd
+540114000892,540114000892,5400637,Hillsboro Elementary School,elementary,PK-5,public,regular,5401140,POCAHONTAS COUNTY SCHOOLS,7724 Seneca Trl,Hillsboro,WV,24946,54075,38.137246,-80.209306,8,2,80,ccd+soa
+540114000894,540114000894,5400638,Marlinton Elementary School,elementary,PK-5,public,regular,5401140,POCAHONTAS COUNTY SCHOOLS,926 5th Ave,Marlinton,WV,24954,54075,38.22061,-80.093642,7,,211,ccd+soa
+540114000895,540114000895,,Marlinton Middle School,middle,6-8,public,regular,5401140,POCAHONTAS COUNTY SCHOOLS,1 Copperhead Way,Buckeye,WV,24924,54075,38.200495,-80.110799,,,135,ccd
+540114000896,540114000896,,Pocahontas County High School,high,9-12,public,regular,5401140,POCAHONTAS COUNTY SCHOOLS,271 Warrior Way,Dunmore,WV,24934,54075,38.287834,-79.932475,,,291,ccd
+540114001448,540114001448,5400641,Green Bank Elementary-Middle School,elementary,PK-8,public,regular,5401140,POCAHONTAS COUNTY SCHOOLS,5917 Potomac Highlands Trl,Green Bank,WV,24944,54075,38.425883,-79.825936,4,4,204,ccd+soa
+540117000901,540117000901,5400642,Bruceton School,elementary,PK-8,public,regular,5401170,PRESTON COUNTY SCHOOLS,70 Morgantown Street,Bruceton Mills,WV,26425,54077,39.65848,-79.641491,5,3,588,ccd+soa
+540117000903,540117000903,5400643,Central Preston Middle School,middle,5-8,public,regular,5401170,PRESTON COUNTY SCHOOLS,64 Wildcat Way,Kingwood,WV,26537,54077,39.461933,-79.68262,6,1,310,ccd+soa
+540117000905,540117000905,5400644,Fellowsville Elementary,elementary,PK-4,public,regular,5401170,PRESTON COUNTY SCHOOLS,139 Fellowsville School Rd,Tunnelton,WV,26444,54077,39.329613,-79.822869,5,,75,ccd+soa
+540117000907,540117000907,5400645,Kingwood Elementary,elementary,PK-4,public,regular,5401170,PRESTON COUNTY SCHOOLS,207 S Price St,Kingwood,WV,26537,54077,39.468667,-79.686481,3,1,383,ccd+soa
+540117000913,540117000913,5400646,Terra Alta/east Preston School,elementary,PK-8,public,regular,5401170,PRESTON COUNTY SCHOOLS,1103 E State Ave,Terra Alta,WV,26764,54077,39.443171,-79.535404,5,,303,ccd+soa
+540117001358,540117001358,5400649,Aurora School,elementary,PK-8,public,regular,5401170,PRESTON COUNTY SCHOOLS,125 Aurora School Dr,Aurora,WV,26705,54077,39.323677,-79.550324,4,,167,ccd+soa
+540117001431,540117001431,5400650,Rowlesburg School,elementary,K-8,public,regular,5401170,PRESTON COUNTY SCHOOLS,46 Center St,Rowlesburg,WV,26425,54077,39.35611,-79.686121,,2,45,ccd+soa
+540117001511,540117001511,5400653,Preston High School,high,9-12,public,regular,5401170,PRESTON COUNTY SCHOOLS,400 Knight Dr,Kingwood,WV,26537,54077,39.46012,-79.677951,3,2,1120,ccd+soa
+540117001520,540117001520,5402019,West Preston School,elementary,PK-8,public,regular,5401170,PRESTON COUNTY SCHOOLS,113 Eby School Road,Arthurdale,WV,26444,54077,39.496549,-79.811525,3,1,628,ccd+soa
+540117001522,540117001522,5402008,South Preston School,elementary,PK-8,public,regular,5401170,PRESTON COUNTY SCHOOLS,5258 S Preston Hwy,Tunnelton,WV,26444,54077,39.38075,-79.771381,4,1,330,ccd+soa
+540120000918,540120000918,5400654,Buffalo Elementary School,elementary,PK-5,public,regular,5401200,PUTNAM COUNTY SCHOOLS,19366 Buffalo Rd,Buffalo,WV,25033,54079,38.609671,-81.987002,6,2,192,ccd+soa
+540120000919,540120000919,5400655,Buffalo High School,high,9-12,public,regular,5401200,PUTNAM COUNTY SCHOOLS,19005 Charleston Road,Buffalo,WV,25033,54079,38.60603,-81.992587,8,1,376,ccd+soa
+540120000920,540120000920,,Confidence Elementary,elementary,PK-5,public,regular,5401200,PUTNAM COUNTY SCHOOLS,8786 McLane Pike,Liberty,WV,25124,54079,38.581272,-81.776531,,,106,ccd
+540120000921,540120000921,5400657,Conner Street Elementary,elementary,PK-5,public,regular,5401200,PUTNAM COUNTY SCHOOLS,445 Conner St,Hurricane,WV,25526,54079,38.434633,-82.022349,7,2,337,ccd+soa
+540120000922,540120000922,5400658,George Washington Elementary,elementary,PK-5,public,regular,5401200,PUTNAM COUNTY SCHOOLS,409 Eleanor Circle,Eleanor,WV,25070,54079,38.537274,-81.926896,5,2,214,ccd+soa
+540120000923,540120000923,5400659,George Washington Middle,middle,6-8,public,regular,5401200,PUTNAM COUNTY SCHOOLS,Route 62N 400 Roosevelt Blvd.,Eleanor,WV,25070,54079,38.536677,-81.925408,6,4,284,ccd+soa
+540120000924,540120000924,5400660,Hometown Elementary,elementary,PK-5,public,regular,5401200,PUTNAM COUNTY SCHOOLS,Route 62 107 School Lane,Hometown,WV,25109,54079,38.536307,-81.86204,3,,45,ccd+soa
+540120000925,540120000925,5400661,Hurricane Town Elementary,elementary,PK-5,public,regular,5401200,PUTNAM COUNTY SCHOOLS,300 Harbour Ln,Hurricane,WV,25526,54079,38.424143,-82.030849,7,2,296,ccd+soa
+540120000926,540120000926,5400662,Hurricane High School,high,9-12,public,regular,5401200,PUTNAM COUNTY SCHOOLS,3350 Teays Valley Rd,Hurricane,WV,25526,54079,38.437695,-82.005784,10,4,1228,ccd+soa
+540120000927,540120000927,5400663,Hurricane Middle,middle,6-8,public,regular,5401200,PUTNAM COUNTY SCHOOLS,518 Midland Trl,Hurricane,WV,25526,54079,38.428346,-82.019265,8,2,838,ccd+soa
+540120000930,540120000930,5400664,Poca Elementary,elementary,PK-5,public,regular,5401200,PUTNAM COUNTY SCHOOLS,Route 62 2986 Charleston Rd.,Poca,WV,25159,54079,38.477318,-81.813119,5,2,291,ccd+soa
+540120000931,540120000931,5400665,Poca High School,high,9-12,public,regular,5401200,PUTNAM COUNTY SCHOOLS,1 Dot Way,Poca,WV,25159,54079,38.458699,-81.816634,7,3,432,ccd+soa
+540120000932,540120000932,5400666,Poca Middle School,middle,6-8,public,regular,5401200,PUTNAM COUNTY SCHOOLS,2884 Charleston Rd,Poca,WV,25159,54079,38.476213,-81.812543,7,,297,ccd+soa
+540120000933,540120000933,5400667,Putnam Career & Technical Center,high,9-12,public,vocational,5401200,PUTNAM COUNTY SCHOOLS,300 Roosevelt Blvd.,Eleanor,WV,25070,54079,38.53509,-81.92363,,,,ccd+soa
+540120000934,540120000934,5400668,Rock Branch Elementary,elementary,PK-5,public,regular,5401200,PUTNAM COUNTY SCHOOLS,4616 1st Ave,Nitro,WV,25143,54079,38.44763,-81.819257,9,2,197,ccd+soa
+540120000935,540120000935,5400669,Scott Teays Elementary,elementary,PK-5,public,regular,5401200,PUTNAM COUNTY SCHOOLS,6153 Teays Valley Rd,Scott Depot,WV,25560,54079,38.44818,-81.910453,6,2,464,ccd+soa
+540120000936,540120000936,5400670,Winfield Elementary,elementary,PK-5,public,regular,5401200,PUTNAM COUNTY SCHOOLS,75 Wall St,Winfield,WV,25213,54079,38.530704,-81.894915,8,2,533,ccd+soa
+540120000937,540120000937,5400671,Winfield High School,high,9-12,public,regular,5401200,PUTNAM COUNTY SCHOOLS,11268 Winfield Rd,Winfield,WV,25213,54079,38.538271,-81.878126,10,5,792,ccd+soa
+540120001301,540120001301,5400672,Eastbrook Elementary School,elementary,PK-5,public,regular,5401200,PUTNAM COUNTY SCHOOLS,2092 Bills Creek Rd,Winfield,WV,25213,54079,38.46583,-81.866261,6,1,267,ccd+soa
+540120001302,540120001302,5400673,Lakeside Elementary,elementary,PK-5,public,regular,5401200,PUTNAM COUNTY SCHOOLS,2554 U.S. Rout 60,Hurricane,WV,25526,54079,38.412668,-82.006741,6,3,171,ccd+soa
+540120001303,540120001303,5400674,West Teays Elementary,elementary,PK-5,public,regular,5401200,PUTNAM COUNTY SCHOOLS,3676 Teays Valley Road,Hurricane,WV,25526,54079,38.44613,-81.972899,8,4,465,ccd+soa
+540120001304,540120001304,5400675,Winfield Middle School,middle,6-8,public,regular,5401200,PUTNAM COUNTY SCHOOLS,11883 Winfield Rd,Winfield,WV,25213,54079,38.535091,-81.888677,8,2,523,ccd+soa
+540120001470,540120001470,5401611,Mountain View Elementary,elementary,PK-5,public,regular,5401200,PUTNAM COUNTY SCHOOLS,3967 Teays Valley Rd,Hurricane,WV,25526,54079,38.446577,-81.942824,6,17,453,ccd+soa
+540123000779,540123000779,5400676,Independence Middle School,middle,6-8,public,regular,5401230,RALEIGH COUNTY SCHOOLS,800 Independence Rd,Coal City,WV,25823,54081,37.697204,-81.225613,8,7,444,ccd+soa
+540123000848,540123000848,,Marsh Fork Elementary,elementary,PK-5,public,regular,5401230,RALEIGH COUNTY SCHOOLS,5960 Coal River Rd,Rock Creek,WV,25174,54081,37.878086,-81.526262,,,156,ccd
+540123000940,540123000940,5400680,Beckley-Stratton Middle School,middle,6-8,public,regular,5401230,RALEIGH COUNTY SCHOOLS,401 Grey Flats Rd,Beckley,WV,25801,54081,37.785036,-81.155107,4,4,634,ccd+soa
+540123000941,540123000941,5400681,Bradley Elementary School,elementary,PK-5,public,regular,5401230,RALEIGH COUNTY SCHOOLS,210 Bradley School Rd,Mount Hope,WV,25880,54081,37.847858,-81.193402,6,3,338,ccd+soa
+540123000945,540123000945,,Clear Fork District Elementary,elementary,PK-5,public,regular,5401230,RALEIGH COUNTY SCHOOLS,4851 Clear Fork Rd,Artie,WV,25008,54081,37.929349,-81.35729,,,99,ccd
+540123000947,540123000947,5400684,Coal City Elementary,elementary,PK-5,public,regular,5401230,RALEIGH COUNTY SCHOOLS,900 Independence Rd,Coal City,WV,25823,54081,37.695265,-81.22085,5,2,386,ccd+soa
+540123000948,540123000948,5400685,Crab Orchard Elementary School,elementary,"PK, K-5",public,,5401230,Raleigh County Schools,1404 Robert C Byrd Drive,Crab Orchard,WV,25827,,37.739479,-81.229965,,3,,soa
+540123000949,540123000949,5400686,Cranberry-Prosperity Elementary,elementary,PK-5,public,regular,5401230,RALEIGH COUNTY SCHOOLS,4575 Robert C Byrd Dr,Beckley,WV,25801,54081,37.821233,-81.191254,4,2,246,ccd+soa
+540123000950,540123000950,5400687,Crescent Elementary,elementary,PK-5,public,regular,5401230,RALEIGH COUNTY SCHOOLS,205 Crescent Rd,Beckley,WV,25801,54081,37.787428,-81.209978,8,2,292,ccd+soa
+540123000951,540123000951,5400688,Daniels Elementary,elementary,PK-5,public,regular,5401230,RALEIGH COUNTY SCHOOLS,351 4-H Lake Rd.,Daniels,WV,25832,54081,37.744572,-81.110109,6,7,540,ccd+soa
+540123000954,540123000954,,Fairdale Elementary School,elementary,PK-5,public,regular,5401230,RALEIGH COUNTY SCHOOLS,772 Bolt Rd.,Fairdale,WV,25839,54081,37.782959,-81.366987,,,399,ccd
+540123000956,540123000956,5400690,Ghent Elementary,elementary,PK-5,public,regular,5401230,RALEIGH COUNTY SCHOOLS,2750 Flat Top Rd.,Ghent,WV,25843,54081,37.630297,-81.10878,6,3,219,ccd+soa
+540123000957,540123000957,5400691,Hollywood Elementary,elementary,PK-5,public,regular,5401230,RALEIGH COUNTY SCHOOLS,412 Old Mill Rd,Beckley,WV,25801,54081,37.772309,-81.22354,9,3,246,ccd+soa
+540123000958,540123000958,5400692,Independence High School,high,9-12,public,regular,5401230,RALEIGH COUNTY SCHOOLS,850 Independence Rd,Sophia,WV,25921,54081,37.696589,-81.22352,2,7,592,ccd+soa
+540123000960,540123000960,5400694,Lester Elementary School,elementary,"PK, K-5",public,,5401230,Raleigh County Schools,1970 Lester Highway,Lester,WV,25865,,37.729599,-81.306374,,2,,soa
+540123000961,540123000961,,Liberty High School,high,9-12,public,regular,5401230,RALEIGH COUNTY SCHOOLS,1700 Coal River Rd,Glen Daniel,WV,25844,54081,37.795079,-81.332969,,,459,ccd
+540123000963,540123000963,5400696,Mabscott Elementary,elementary,PK-5,public,regular,5401230,RALEIGH COUNTY SCHOOLS,104 Pershing Avenue,Mabscott,WV,25871,54081,37.771646,-81.205991,5,2,218,ccd+soa
+540123000968,540123000968,5400698,Maxwell Hill Elementary,elementary,PK-5,public,regular,5401230,RALEIGH COUNTY SCHOOLS,1001 Maxwell Hill Rd,Beckley,WV,25801,54081,37.807823,-81.197535,6,2,210,ccd+soa
+540123000972,540123000972,5400699,Park Middle School,middle,6-8,public,regular,5401230,RALEIGH COUNTY SCHOOLS,212 Park Ave,Beckley,WV,25801,54081,37.771553,-81.191217,7,5,411,ccd+soa
+540123000977,540123000977,5400701,Academy Of Careers And Technology,high,8-12,public,vocational,5401230,RALEIGH COUNTY SCHOOLS,390 Stanaford Rd,Beckley,WV,25801,54081,37.79534,-81.165522,,1,,ccd+soa
+540123000979,540123000979,5400702,Shady Spring Elementary,elementary,PK-5,public,regular,5401230,RALEIGH COUNTY SCHOOLS,600 Flat Top Rd,Shady Spring,WV,25918,54081,37.690592,-81.102203,6,3,420,ccd+soa
+540123000980,540123000980,5400703,Shady Spring High,high,9-12,public,regular,5401230,RALEIGH COUNTY SCHOOLS,300 Hinton Rd,Shady Spring,WV,25918,54081,37.701977,-81.092588,6,2,786,ccd+soa
+540123000981,540123000981,5400704,Shady Spring Middle School,middle,6-8,public,regular,5401230,RALEIGH COUNTY SCHOOLS,500 Flat Top Rd,Shady Spring,WV,25918,54081,37.694059,-81.10249,7,2,606,ccd+soa
+540123000983,540123000983,5400705,Sophia-Soak Creek Elementary School,elementary,"PK, K-5",public,,5401230,Raleigh County Schools,200 Mills Avenue,Beckley,WV,25801,,37.704777,-81.273262,,1,,soa
+540123000985,540123000985,5400706,Stanaford Elementary School,elementary,PK-5,public,regular,5401230,RALEIGH COUNTY SCHOOLS,950 Stanaford Rd,Beckley,WV,25801,54081,37.812443,-81.153965,7,3,224,ccd+soa
+540123000990,540123000990,,Trap Hill Middle School,middle,6-8,public,regular,5401230,RALEIGH COUNTY SCHOOLS,665 Coal River Rd,Glen Daniel,WV,25844,54081,37.794567,-81.33627,,,347,ccd
+540123000991,540123000991,5400708,Woodrow Wilson High School,high,9-12,public,regular,5401230,RALEIGH COUNTY SCHOOLS,400 Stanaford Rd,Beckley,WV,25801,54081,37.798678,-81.164125,4,2,1265,ccd+soa
+540123001012,540123001012,5400709,Stratton Elementary,elementary,PK-5,public,regular,5401230,RALEIGH COUNTY SCHOOLS,1129 S Fayette St,Beckley,WV,25801,54081,37.76647,-81.173734,4,,328,ccd+soa
+540123001014,540123001014,5400710,Raleigh-Boone Technical Center,combined,"PK, K-12",public,,5401230,Raleigh County Schools,11823 Coal River Rd,Whitesville,WV,25209,,37.958408,-81.535034,,,,soa
+540123001176,540123001176,5401079,Beckley Elementary,elementary,PK-5,public,regular,5401230,RALEIGH COUNTY SCHOOLS,399 Grey Flats Rd,Beckley,WV,25801,54081,37.783134,-81.155079,4,1,282,ccd+soa
+540123001591,540123001591,5402025,Ridgeview Elementary,elementary,PK-5,public,regular,5401230,RALEIGH COUNTY SCHOOLS,388 Water Tank Hill Road,Sophia,WV,25921,54081,37.725898,-81.253866,7,1,437,ccd+soa
+540126000662,540126000662,5400711,Elkins High School,high,9-12,public,regular,5401260,RANDOLPH COUNTY SCHOOLS,100 Kennedy Dr,Elkins,WV,26241,54083,38.891507,-79.852578,7,1,740,ccd+soa
+540126000992,540126000992,5400712,Beverly Elementary School,elementary,PK-5,public,regular,5401260,RANDOLPH COUNTY SCHOOLS,505 Main St,Beverly,WV,26253,54083,38.843368,-79.872389,2,,243,ccd+soa
+540126000993,540126000993,,Coalton Elementary School,elementary,PK-5,public,regular,5401260,RANDOLPH COUNTY SCHOOLS,278 Broadway Ave,Coalton,WV,26257,54083,38.896081,-79.968499,,,161,ccd
+540126000996,540126000996,5400714,Elkins Middle School,middle,6-8,public,regular,5401260,RANDOLPH COUNTY SCHOOLS,308 Robert E. Lee Avenue,Elkins,WV,26241,54083,38.927274,-79.86355,2,4,600,ccd+soa
+540126000998,540126000998,,George Ward Elementary School,elementary,PK-5,public,regular,5401260,RANDOLPH COUNTY SCHOOLS,10007 Seneca Trail,Mill Creek,WV,26280,54083,38.729127,-79.97044,,,325,ccd
+540126000999,540126000999,5400716,Harman Elementary/High School,combined,PK-12,public,regular,5401260,RANDOLPH COUNTY SCHOOLS,22476 Allegheny Highway,Harman,WV,26270,54083,38.920501,-79.522198,6,3,125,ccd+soa
+540126001001,540126001001,5400717,Homestead Elementary School,elementary,"PK, K-5",public,,5401260,Randolph County Schools,250 U.S. 219,Elkins,WV,26241,,38.924706,-79.844849,,3,,soa
+540126001002,540126001002,5400718,Midland Elementary School,elementary,PK-5,public,regular,5401260,RANDOLPH COUNTY SCHOOLS,150 Kennedy Dr,Elkins,WV,26241,54083,38.891507,-79.852578,7,2,168,ccd+soa
+540126001004,540126001004,5400719,North Elementary School,elementary,PK-5,public,regular,5401260,RANDOLPH COUNTY SCHOOLS,410 Kennedy St,Elkins,WV,26241,54083,38.94547,-79.848867,4,1,189,ccd+soa
+540126001010,540126001010,5400720,Elkins Third Ward Elementary School,elementary,PK-5,public,regular,5401260,RANDOLPH COUNTY SCHOOLS,111 Nathan St,Elkins,WV,26241,54083,38.934116,-79.86658,5,1,299,ccd+soa
+540126001011,540126001011,,Tygarts Valley Middle/High School,high,6-12,public,regular,5401260,RANDOLPH COUNTY SCHOOLS,10189 Seneca Trl,Mill Creek,WV,26280,54083,38.72684,-79.971974,,,401,ccd
+540126001013,540126001013,5400722,Valley Head Elementary School,elementary,K-5,public,,5401260,Randolph County Schools,Rt 219s,Valley Head,WV,26294,,38.543262,-80.035141,,,,soa
+540126001017,540126001017,5400723,Randolph County Alternative Center,high,6-12,public,alternative,5401260,RANDOLPH COUNTY SCHOOLS,1425 S Davis Ave,Elkins,WV,26241,54083,38.917031,-79.851374,,,25,ccd+soa
+540126001363,540126001363,5400724,Pickens Elementary/High School,combined,PK-12,public,regular,5401260,RANDOLPH COUNTY SCHOOLS,One Panther Place,Pickens,WV,26230,54083,38.649553,-80.214527,1,4,29,ccd+soa
+540126001371,540126001371,5400725,Jennings Randolph Elementary School,elementary,PK-5,public,regular,5401260,RANDOLPH COUNTY SCHOOLS,101 Scott Ford Rd,Elkins,WV,26241,54083,38.912391,-79.860651,6,,229,ccd+soa
+540126001416,540126001416,5400727,Randolph Technical Center,high,9-12,public,vocational,5401260,RANDOLPH COUNTY SCHOOLS,200 Kennedy Dr,Elkins,WV,26241,54083,38.890335,-79.852168,,,,ccd+soa
+540129000663,540129000663,5400728,Ritchie County Middle,middle,5-8,public,regular,5401290,RITCHIE COUNTY SCHOOLS,201 Ritchie County School Rd,Ellenboro,WV,26346,54085,39.262784,-81.064148,6,,302,ccd+soa
+540129001018,540129001018,5400730,Creed Collins Elementary,elementary,PK-4,public,regular,5401290,RITCHIE COUNTY SCHOOLS,512 Collins Ave,Pennsboro,WV,26415,54085,39.286072,-80.971972,5,,204,ccd+soa
+540129001019,540129001019,5400731,Ellenboro Elementary School,elementary,"PK, K-5",public,,5401290,Ritchie County Schools,100 School Street,Ellenboro,WV,26346,,39.267815,-81.055199,,1,,soa
+540129001020,540129001020,5400732,Harrisville Elementary,elementary,PK-4,public,regular,5401290,RITCHIE COUNTY SCHOOLS,95 Elementary Drive,Harrisville,WV,26362,54085,39.213482,-81.044248,6,1,211,ccd+soa
+540129001021,540129001021,5400733,Ritchie County High School,high,9-12,public,regular,5401290,RITCHIE COUNTY SCHOOLS,201 Ritchie County School Rd,Ellenboro,WV,26346,54085,39.262784,-81.064148,7,3,348,ccd+soa
+540129001024,540129001024,,Smithville Elementary,elementary,PK-4,public,regular,5401290,RITCHIE COUNTY SCHOOLS,157 Main Street,Smithville,WV,26178,54085,39.074023,-81.091727,,,94,ccd
+540132000666,540132000666,5400735,Roane County High,high,9-12,public,regular,5401320,ROANE COUNTY SCHOOLS,1 Raider Way,Spencer,WV,25276,54087,38.773857,-81.366036,4,2,518,ccd+soa
+540132001031,540132001031,5400737,Spencer Elementary School,elementary,PK-4,public,regular,5401320,ROANE COUNTY SCHOOLS,85 Clay Rd,Spencer,WV,25276,54087,38.792014,-81.349982,2,1,427,ccd+soa
+540132001033,540132001033,,Walton Elementary/Middle School,elementary,PK-8,public,regular,5401320,ROANE COUNTY SCHOOLS,90 School Dr,Walton,WV,25286,54087,38.63346,-81.400103,,,234,ccd
+540132001270,540132001270,5400739,Spencer Middle School,middle,5-8,public,regular,5401320,ROANE COUNTY SCHOOLS,102 Chapman Ave,Spencer,WV,25276,54087,38.804859,-81.352627,2,2,315,ccd+soa
+540132001305,540132001305,,Geary Elementary/Middle School,elementary,PK-8,public,regular,5401320,ROANE COUNTY SCHOOLS,9538 Clay Rd,Left Hand,WV,25251,54087,38.620698,-81.241161,,,199,ccd
+540135000785,540135000785,5400741,Summers Middle School,middle,6-8,public,,5401350,Summers County Schools,400 Temple Street,Hinton,WV,25951,,37.6745,-80.888367,,3,,soa
+540135000787,540135000787,5400742,Summers County High School,high,"PK, 9-12",public,,5401350,Summers County Schools,37 Bobcat Drive,Hinton,WV,25951,,37.706703,-80.888107,2,2,,soa
+540135001042,540135001042,,Jumping Branch Elementary School,elementary,PK-5,public,regular,5401350,SUMMERS COUNTY SCHOOLS,6617 Beech Run Rd,Jumping Branch,WV,25969,54089,37.65343,-80.971031,,,92,ccd
+540135001048,540135001048,,Talcott Elementary School,elementary,PK-5,public,regular,5401350,SUMMERS COUNTY SCHOOLS,133 Talcott School Rd,Talcott,WV,24981,54089,37.653319,-80.75548,,,160,ccd
+540135001306,540135001306,5400745,Hinton Area Elementary,elementary,PK-5,public,regular,5401350,SUMMERS COUNTY SCHOOLS,121 Park Ave,Hinton,WV,25951,54089,37.670294,-80.891566,2,,292,ccd+soa
+540135001603,540135001603,5402065,6-12 Summers County Comprehensive HS,high,6-12,public,regular,5401350,SUMMERS COUNTY SCHOOLS,37 Bobcat Dr,Hinton,WV,25951,54089,37.707193,-80.888135,,,669,ccd+soa
+540138001050,540138001050,5400746,Anna Jarvis Elementary School,elementary,PK-4,public,regular,5401380,TAYLOR COUNTY SCHOOLS,650 N Pike St,Grafton,WV,26354,54091,39.347532,-80.018992,2,4,477,ccd+soa
+540138001051,540138001051,5400747,Flemington Elementary School,elementary,PK-4,public,regular,5401380,TAYLOR COUNTY SCHOOLS,824 Simpson Rd,Flemington,WV,26347,54091,39.266916,-80.118619,3,1,114,ccd+soa
+540138001053,540138001053,5400748,Grafton High School,high,9-12,public,regular,5401380,TAYLOR COUNTY SCHOOLS,400 Yates Ave,Grafton,WV,26354,54091,39.339077,-80.032168,5,8,666,ccd+soa
+540138001056,540138001056,5400749,West Taylor Elementary School,elementary,PK-4,public,regular,5401380,TAYLOR COUNTY SCHOOLS,200 Morrow Cross Rd,Flemington,WV,26347,54091,39.322314,-80.153121,7,2,256,ccd+soa
+540138001319,540138001319,5400751,Taylor County Vocational Center,combined,"PK, K-12",public,,5401380,Taylor County Schools,115 Sam Bord Drive,Grafton,WV,26354,,39.338303,-80.033241,,,,soa
+540138001462,540138001462,5400752,Taylor County Middle School,middle,5-8,public,regular,5401380,TAYLOR COUNTY SCHOOLS,670 Spring Hills Rd,Grafton,WV,26354,54091,39.340579,-80.076246,5,6,651,ccd+soa
+540141000851,540141000851,5400753,Tucker Valley Elementary Middle School,elementary,PK-8,public,regular,5401410,TUCKER COUNTY SCHOOLS,81 Tucker Valley School Rd,Hambleton,WV,26269,54093,39.102579,-79.670035,5,2,455,ccd+soa
+540141001067,540141001067,5400754,Davis Thomas Elementary Middle School,elementary,PK-8,public,regular,5401410,TUCKER COUNTY SCHOOLS,426 Second Street,Thomas,WV,26292,54093,39.146627,-79.493119,3,,194,ccd+soa
+540141001272,540141001272,5400755,Tucker County High School,high,9-12,public,regular,5401410,TUCKER COUNTY SCHOOLS,116 Mountain Lion Way,Hambleton,WV,26269,54093,39.1378,-79.583139,6,1,293,ccd+soa
+540144000667,540144000667,5400756,Tyler Consolidated Middle School,middle,6-8,public,regular,5401440,TYLER COUNTY SCHOOLS,1993 Silver Knight Dr,Sistersville,WV,26175,54095,39.520712,-80.894765,6,1,266,ccd+soa
+540144000671,540144000671,5400757,Tyler Consolidated High School,high,9-12,public,regular,5401440,TYLER COUNTY SCHOOLS,1993 Silver Knight Dr,Sistersville,WV,26175,54095,39.520712,-80.894765,9,5,369,ccd+soa
+540144001068,540144001068,5400758,Arthur I Boreman Elementary School,elementary,PK-5,public,regular,5401440,TYLER COUNTY SCHOOLS,51 Boreman School Road,Middlebourne,WV,26149,54095,39.475752,-80.858988,7,1,279,ccd+soa
+540144001071,540144001071,5400759,Sistersville Elementary School,elementary,PK-5,public,regular,5401440,TYLER COUNTY SCHOOLS,651 Sistersville Elementary School Road,Sistersville,WV,26175,54095,39.554695,-80.999073,6,,280,ccd+soa
+540147001077,540147001077,5400761,B-u Middle School,middle,6-8,public,regular,5401470,UPSHUR COUNTY SCHOOLS,553 Route 20 South Rd,Buckhannon,WV,26201,54097,38.97074,-80.231128,2,2,742,ccd+soa
+540147001078,540147001078,5400762,Buckhannon Upshur High School,high,9-12,public,regular,5401470,UPSHUR COUNTY SCHOOLS,270 Bu Dr,Buckhannon,WV,26201,54097,38.951163,-80.243042,1,4,1120,ccd+soa
+540147001080,540147001080,,French Creek Elementary,elementary,PK-5,public,regular,5401470,UPSHUR COUNTY SCHOOLS,7619 Route 20 South Rd,French Creek,WV,26218,54097,38.890105,-80.290918,,,229,ccd
+540147001082,540147001082,5400765,Hodgesville Elementary,elementary,PK-5,public,regular,5401470,UPSHUR COUNTY SCHOOLS,918 Teter Rd,Buckhannon,WV,26201,54097,39.063798,-80.17985,3,,163,ccd+soa
+540147001084,540147001084,5400766,Rock Cave Elementary,elementary,PK-5,public,regular,5401470,UPSHUR COUNTY SCHOOLS,12292 Route 20 South Rd,Rock Cave,WV,26234,54097,38.844091,-80.332244,4,3,147,ccd+soa
+540147001088,540147001088,5400767,Tennerton Elementary,elementary,PK-5,public,regular,5401470,UPSHUR COUNTY SCHOOLS,167 Gawthrop Rd,Buckhannon,WV,26201,54097,38.963577,-80.237981,6,5,304,ccd+soa
+540147001320,540147001320,5400769,Washington District Elementary,elementary,PK-5,public,regular,5401470,UPSHUR COUNTY SCHOOLS,5078 Tallmansville Rd,Buckhannon,WV,26201,54097,38.924781,-80.189326,6,1,121,ccd+soa
+540147001423,540147001423,5400770,Fred W Eberle Tech Center,high,10-12,public,vocational,5401470,UPSHUR COUNTY SCHOOLS,208 Morton Ave,Buckhannon,WV,26201,54097,39.001593,-80.22539,,,,ccd+soa
+540147001432,540147001432,5400771,Union Elementary School,elementary,PK-5,public,regular,5401470,UPSHUR COUNTY SCHOOLS,481 Heavner Grove Rd,Buckhannon,WV,26201,54097,38.967019,-80.168076,1,3,258,ccd+soa
+540147001472,540147001472,5401614,Buckhannon Academy Elementary School,elementary,PK-5,public,regular,5401470,UPSHUR COUNTY SCHOOLS,16 College Ave,Buckhannon,WV,26201,54097,38.986356,-80.225075,4,2,517,ccd+soa
+540150001023,540150001023,,Spring Valley High School,high,9-12,public,regular,5401500,WAYNE COUNTY SCHOOLS,1 Timberwolf Ln,Huntington,WV,25704,54099,38.378679,-82.527261,,,985,ccd
+540150001091,540150001091,5400773,Buffalo Elementary School,elementary,PK-5,public,regular,5401500,WAYNE COUNTY SCHOOLS,331 Buffalo Creek Rd,Kenova,WV,25530,54099,38.349367,-82.515815,6,1,427,ccd+soa
+540150001097,540150001097,5400775,Crum Elementary School,elementary,"PK, K-5",public,,5401500,Wayne County Schools,152 Crum Road,Crum,WV,25669,,37.906528,-82.447594,,1,,soa
+540150001099,540150001099,,Dunlow Elementary School,elementary,PK-5,public,regular,5401500,WAYNE COUNTY SCHOOLS,32800 Route 152,Dunlow,WV,25511,54099,38.027414,-82.433332,,,82,ccd
+540150001100,540150001100,,East Lynn Elementary School,elementary,PK-5,public,regular,5401500,WAYNE COUNTY SCHOOLS,19594 E Lynn Rd,East Lynn,WV,25512,54099,38.16248,-82.383494,,,127,ccd
+540150001104,540150001104,,Genoa Elementary School,elementary,PK-5,public,regular,5401500,WAYNE COUNTY SCHOOLS,21269 Route 152,Genoa,WV,25517,54099,38.127111,-82.462669,,,49,ccd
+540150001105,540150001105,,Kellogg Elementary School,elementary,PK-5,public,regular,5401500,WAYNE COUNTY SCHOOLS,4415 Piedmont Rd,Huntington,WV,25704,54099,38.397244,-82.517813,,,323,ccd
+540150001106,540150001106,5400781,Kenova Elementary School,elementary,"PK, K-5",public,,5401500,Wayne County Schools,300 9th Street,Kenova,WV,25530,,38.399612,-82.56913,,1,,soa
+540150001107,540150001107,5400782,Lavalette Elementary School,elementary,PK-5,public,regular,5401500,WAYNE COUNTY SCHOOLS,1150 Beech Fork Road,Lavalette,WV,25535,54099,38.321879,-82.444375,6,2,229,ccd+soa
+540150001108,540150001108,5400783,Prichard Elementary School,elementary,PK-5,public,regular,5401500,WAYNE COUNTY SCHOOLS,500 Prichard Rd,Prichard,WV,25555,54099,38.240889,-82.598981,8,,144,ccd+soa
+540150001111,540150001111,5400784,Wayne Elementary School,elementary,PK-5,public,regular,5401500,WAYNE COUNTY SCHOOLS,80 Mcginnis Drive,Wayne,WV,25570,54099,38.254309,-82.428897,5,1,455,ccd+soa
+540150001112,540150001112,5400785,Wayne High School,high,9-12,public,regular,5401500,WAYNE COUNTY SCHOOLS,100 Pioneer Rd,Wayne,WV,25570,54099,38.246688,-82.434344,1,1,575,ccd+soa
+540150001113,540150001113,5400786,Wayne Middle School,middle,6-8,public,regular,5401500,WAYNE COUNTY SCHOOLS,200 Pioneer Road,Wayne,WV,25570,54099,38.245436,-82.434594,5,,370,ccd+soa
+540150001114,540150001114,,Vinson Middle School,middle,6-8,public,regular,5401500,WAYNE COUNTY SCHOOLS,3851 Piedmont Rd,Huntington,WV,25704,54099,38.398956,-82.510809,,,179,ccd
+540150001293,540150001293,5400788,Ceredo-Kenova Middle School,middle,6-8,public,regular,5401500,WAYNE COUNTY SCHOOLS,500 High Street,Ceredo,WV,25507,54099,38.391518,-82.564206,4,3,271,ccd+soa
+540150001294,540150001294,5400789,Buffalo Middle School,middle,6-8,public,regular,5401500,WAYNE COUNTY SCHOOLS,298 Buffalo Creek Rd,Kenova,WV,25530,54099,38.348318,-82.513025,8,4,232,ccd+soa
+540150001433,540150001433,5400791,Crum Middle School,middle,6-8,public,,5401500,Wayne County Schools,150 Crum Road,Crum,WV,25669,,37.906487,-82.448044,,,,soa
+540150001435,540150001435,5400793,Tolsia High School,high,9-12,public,regular,5401500,WAYNE COUNTY SCHOOLS,1 Rebel Dr,Fort Gay,WV,25514,54099,38.000668,-82.500024,3,2,345,ccd+soa
+540150001495,540150001495,5401999,Fort Gay Pre K-8,elementary,PK-8,public,regular,5401500,WAYNE COUNTY SCHOOLS,1 Viking Dr,Fort Gay,WV,25514,54099,38.114682,-82.591493,4,,505,ccd+soa
+540150001579,540150001579,5402020,Crum Pre K-8 School,elementary,PK-8,public,regular,5401500,WAYNE COUNTY SCHOOLS,150 Crum Rd,Crum,WV,25669,54099,37.906487,-82.448047,6,,219,ccd+soa
+540150001580,540150001580,5402021,Ceredo-Kenova Elementary,elementary,PK-5,public,regular,5401500,WAYNE COUNTY SCHOOLS,1 Wonder Ln,Kenova,WV,25530,54099,38.400109,-82.568161,7,,621,ccd+soa
+540153001116,540153001116,5400795,Glade Elementary School,elementary,PK-6,public,regular,5401530,WEBSTER COUNTY SCHOOLS,25 Mill St,Cowen,WV,26206,54101,38.407678,-80.55515,3,5,350,ccd+soa
+540153001117,540153001117,,Hacker Valley Elementary School,elementary,PK-8,public,regular,5401530,WEBSTER COUNTY SCHOOLS,11 School Loop Rd,Hacker Valley,WV,26222,54101,38.651398,-80.388906,,,40,ccd
+540153001118,540153001118,,Webster County High School,high,7-12,public,regular,5401530,WEBSTER COUNTY SCHOOLS,1 Highlander Dr,Upperglade,WV,26266,54101,38.407171,-80.506107,,,520,ccd
+540153001119,540153001119,,Webster Springs Elementary School,elementary,PK-6,public,regular,5401530,WEBSTER COUNTY SCHOOLS,318 River Dr,Webster Springs,WV,26288,54101,38.473834,-80.411691,,,208,ccd
+540156001123,540156001123,5400800,Hundred High School,high,9-12,public,regular,5401560,WETZEL COUNTY SCHOOLS,3490 Hornet Highway,Hundred,WV,26575,54103,39.678538,-80.454645,2,2,78,ccd+soa
+540156001125,540156001125,,Long Drain School,elementary,PK-8,public,regular,5401560,WETZEL COUNTY SCHOOLS,3538 Long Drain Rd.,Metz,WV,26585,54103,39.661633,-80.484493,,,181,ccd
+540156001126,540156001126,5400802,Magnolia High School,high,9-12,public,regular,5401560,WETZEL COUNTY SCHOOLS,601 Maple Ave,New Martinsville,WV,26155,54103,39.646175,-80.860703,8,7,302,ccd+soa
+540156001127,540156001127,5400803,New Martinsville School,elementary,PK-8,public,regular,5401560,WETZEL COUNTY SCHOOLS,20 E Benjamin Dr,New Martinsville,WV,26155,54103,39.681301,-80.855808,4,4,812,ccd+soa
+540156001128,540156001128,5400804,Paden City Elementary School,elementary,PK-6,public,regular,5401560,WETZEL COUNTY SCHOOLS,510 N 2nd Ave,Paden City,WV,26159,54103,39.610533,-80.925652,4,1,166,ccd+soa
+540156001129,540156001129,5400805,Paden City High School,high,7-12,public,regular,5401560,WETZEL COUNTY SCHOOLS,201 N 4th Ave,Paden City,WV,26159,54103,39.605674,-80.931943,5,5,160,ccd+soa
+540156001132,540156001132,5400806,Valley High School,high,9-12,public,regular,5401560,WETZEL COUNTY SCHOOLS,44 Lumberjack Ln,Pine Grove,WV,26419,54103,39.564053,-80.677337,5,1,139,ccd+soa
+540156001295,540156001295,5400807,Short Line School,elementary,PK-8,public,regular,5401560,WETZEL COUNTY SCHOOLS,9817 Shortline Hwy,Reader,WV,26167,54103,39.570269,-80.725588,5,1,367,ccd+soa
+540156001592,540156001592,5402041,Wetzel County Technical Education Center,high,8-12,public,vocational,5401560,WETZEL COUNTY SCHOOLS,2213 Mountaineer Hwy,New Martinsville,WV,26155,54103,39.614909,-80.842021,,,,ccd+soa
+540159000102,540159000102,5400808,Wirt County Middle School,middle,5-8,public,regular,5401590,WIRT COUNTY SCHOOLS,426 Schoolview,Elizabeth,WV,26143,54105,39.058249,-81.391292,5,,263,ccd+soa
+540159001135,540159001135,5400809,Wirt County Primary Center,elementary,PK-4,public,regular,5401590,WIRT COUNTY SCHOOLS,438 Schoolview Street,Elizabeth,WV,26143,54105,39.058014,-81.391642,7,3,350,ccd+soa
+540159001140,540159001140,5400810,Wirt County High School,high,9-12,public,regular,5401590,WIRT COUNTY SCHOOLS,431 Mulberry Street,Elizabeth,WV,26143,54105,39.063294,-81.391765,3,1,286,ccd+soa
+540162000679,540162000679,5400811,Franklin Elementary Center,elementary,PK-5,public,regular,5401620,WOOD COUNTY SCHOOLS,1511 Division Street Ext,Parkersburg,WV,26101,54107,39.243641,-81.554667,4,,266,ccd+soa
+540162000792,540162000792,5400812,Martin Elementary School,elementary,PK-5,public,regular,5401620,WOOD COUNTY SCHOOLS,1301 Hillcrest St,Parkersburg,WV,26101,54107,39.2323,-81.529788,5,1,224,ccd+soa
+540162001142,540162001142,5400814,Blennerhassett Elementary School,elementary,PK-5,public,regular,5401620,WOOD COUNTY SCHOOLS,448 Jewell Rd,Parkersburg,WV,26101,54107,39.259564,-81.616076,8,6,527,ccd+soa
+540162001147,540162001147,5400815,Criss Elementary School,elementary,PK-5,public,regular,5401620,WOOD COUNTY SCHOOLS,2800 22nd St,Parkersburg,WV,26101,54107,39.270426,-81.520393,10,1,258,ccd+soa
+540162001148,540162001148,5400816,Edison Middle School,middle,6-8,public,regular,5401620,WOOD COUNTY SCHOOLS,1201 Hillcrest St,Parkersburg,WV,26101,54107,39.231469,-81.532331,7,4,568,ccd+soa
+540162001149,540162001149,5400817,Emerson Elementary School,elementary,PK-5,public,regular,5401620,WOOD COUNTY SCHOOLS,1605 36th St,Parkersburg,WV,26104,54107,39.287659,-81.528664,8,2,407,ccd+soa
+540162001150,540162001150,5400818,Fairplains Elementary School,elementary,PK-5,public,regular,5401620,WOOD COUNTY SCHOOLS,615 Broadway Ave,Parkersburg,WV,26101,54107,39.244271,-81.53215,5,3,162,ccd+soa
+540162001152,540162001152,5400819,Gihon Elementary School,elementary,PK-5,public,regular,5401620,WOOD COUNTY SCHOOLS,2000 Belmont Rd,Parkersburg,WV,26101,54107,39.234182,-81.552223,8,4,234,ccd+soa
+540162001153,540162001153,5400820,Greenmont Elementary School,elementary,PK-5,public,regular,5401620,WOOD COUNTY SCHOOLS,209 58th St,Vienna,WV,26105,54107,39.347239,-81.539634,9,4,234,ccd+soa
+540162001154,540162001154,5400821,Hamilton Middle School,middle,6-8,public,regular,5401620,WOOD COUNTY SCHOOLS,3501 Cadillac Dr,Parkersburg,WV,26104,54107,39.285367,-81.521993,7,,413,ccd+soa
+540162001156,540162001156,5400822,Jackson Middle School,middle,6-8,public,regular,5401620,WOOD COUNTY SCHOOLS,1601 34th St,Vienna,WV,26105,54107,39.324582,-81.536746,6,5,476,ccd+soa
+540162001157,540162001157,5400823,Jefferson Elementary Center,elementary,PK-5,public,regular,5401620,WOOD COUNTY SCHOOLS,1103 Plum St,Parkersburg,WV,26101,54107,39.266822,-81.541799,5,2,525,ccd+soa
+540162001158,540162001158,,Kanawha Elementary School,elementary,PK-5,public,regular,5401620,WOOD COUNTY SCHOOLS,6465 Staunton Tpke,Davisville,WV,26142,54107,39.199635,-81.459589,,,280,ccd
+540162001161,540162001161,5400826,Lubeck Elementary School,elementary,PK-5,public,regular,5401620,WOOD COUNTY SCHOOLS,206 Lubeck Rd,Parkersburg,WV,26101,54107,39.236707,-81.629011,6,1,381,ccd+soa
+540162001162,540162001162,5400827,Madison Elementary School,elementary,PK-5,public,regular,5401620,WOOD COUNTY SCHOOLS,1426 32nd St,Parkersburg,WV,26104,54107,39.283542,-81.533615,8,4,270,ccd+soa
+540162001165,540162001165,,Mineral Wells Elementary School,elementary,PK-5,public,regular,5401620,WOOD COUNTY SCHOOLS,1776 Elizabeth Pike,Mineral Wells,WV,26150,54107,39.176942,-81.512794,,,485,ccd
+540162001168,540162001168,5400830,Neale Elementary School,elementary,PK-5,public,regular,5401620,WOOD COUNTY SCHOOLS,2305 Grand Central Ave,Vienna,WV,26105,54107,39.32232,-81.552334,8,7,368,ccd+soa
+540162001170,540162001170,5400831,Parkersburg High School,high,9-12,public,regular,5401620,WOOD COUNTY SCHOOLS,2101 Dudley Ave,Parkersburg,WV,26101,54107,39.278617,-81.544852,5,6,1552,ccd+soa
+540162001171,540162001171,5400832,Parkersburg South High School,high,9-12,public,regular,5401620,WOOD COUNTY SCHOOLS,1511 Blizzard Dr,Parkersburg,WV,26101,54107,39.243898,-81.548789,5,3,1385,ccd+soa
+540162001180,540162001180,5400833,Van Devender Middle School,middle,6-8,public,regular,5401620,WOOD COUNTY SCHOOLS,918 31st St,Parkersburg,WV,26104,54107,39.286611,-81.542902,4,4,286,ccd+soa
+540162001181,540162001181,5400834,Vienna Elementary School,elementary,PK-5,public,regular,5401620,WOOD COUNTY SCHOOLS,700 41st St,Vienna,WV,26105,54107,39.331358,-81.542546,8,3,291,ccd+soa
+540162001187,540162001187,5400836,Williamstown Elementary School,elementary,PK-5,public,regular,5401620,WOOD COUNTY SCHOOLS,430 Caroline Ave,Williamstown,WV,26187,54107,39.40023,-81.458572,7,5,540,ccd+soa
+540162001188,540162001188,5400837,Williamstown High School,high,6-12,public,regular,5401620,WOOD COUNTY SCHOOLS,219 W 5th St,Williamstown,WV,26187,54107,39.400251,-81.451546,7,5,639,ccd+soa
+540162001365,540162001365,5400839,Blennerhassett Middle School,middle,6-8,public,regular,5401620,WOOD COUNTY SCHOOLS,444 Jewell Rd,Parkersburg,WV,26101,54107,39.259564,-81.616076,6,6,520,ccd+soa
+540162001427,540162001427,5400840,Wood Co Voc Tech Ctr,high,9-12,public,vocational,5401620,WOOD COUNTY SCHOOLS,1515 Blizzard Dr,Parkersburg,WV,26101,54107,39.242573,-81.547924,,,,ccd+soa
+540162001530,540162001530,5402032,Caperton Center For Applied Technology,high,9-12,public,vocational,5401620,WOOD COUNTY SCHOOLS,212 Technology Dr,Parkersburg,WV,26104,54107,39.216033,-81.508096,,,,ccd+soa
+540162001602,540162001602,5402079,Summit Success Center,elementary,K-K,public,alternative,5401620,WOOD COUNTY SCHOOLS,2507 9th Ave,Parkersburg,WV,26101,54107,39.250523,-81.547128,,,,ccd+soa
+540162101195,540162101195,5400841,West Virginia School For The Deaf-Elementary,combined,"PK, K-12",public,,5401621,Wv Schools For The Deaf And The Blind,301 East Main Street,Romney,WV,26757,,39.341572,-78.752007,,,,soa
+540162101200,540162101200,5401072,WV School for the Deaf & the Blind,combined,PK-12,public,special,5401621,WV SCHOOLS FOR THE DEAF AND THE BLIND,301 E Main St,Romney,WV,26757,54027,39.341941,-78.75231,,1,50,ccd+soa
+540162101204,540162101204,5401073,West Virginia School For The Blind,combined,"PK, 1-12",public,,5401621,Wv Schools For The Deaf And The Blind,301 East Main Street,Romney,WV,26757,,39.341572,-78.752007,,2,,soa
+540165001028,540165001028,5400842,Wyoming County East High School,high,9-12,public,regular,5401650,WYOMING COUNTY SCHOOLS,260 Warrior Way,New Richmond,WV,24867,54109,37.570151,-81.470855,6,5,446,ccd+soa
+540165001085,540165001085,,Westside High School,high,9-12,public,regular,5401650,WYOMING COUNTY SCHOOLS,122 Renegade Way,Clear Fork,WV,24822,54109,37.656403,-81.662756,,,557,ccd
+540165001191,540165001191,5400843,Baileysville Elementary & Middle School,elementary,PK-8,public,regular,5401650,WYOMING COUNTY SCHOOLS,11618 R. D. Bailey Highway,Brenton,WV,24818,54109,37.590409,-81.673184,3,,276,ccd+soa
+540165001196,540165001196,5400845,Glen Fork Elementary & Middle School,elementary,PK-8,public,regular,5401650,WYOMING COUNTY SCHOOLS,111 Glen Fork Hollow Road,Glen Fork,WV,25845,54109,37.695378,-81.524788,7,2,169,ccd+soa
+540165001201,540165001201,5400847,Herndon Cons Elementary & Middle School,elementary,PK-8,public,regular,5401650,WYOMING COUNTY SCHOOLS,4456 Herndon Road,Bud,WV,24716,54109,37.525967,-81.371599,7,2,178,ccd+soa
+540165001203,540165001203,,Huff Cons Elementary & Middle School,elementary,PK-8,public,regular,5401650,WYOMING COUNTY SCHOOLS,374 Lizard Creek Road,Hanover,WV,24839,54109,37.585558,-81.806741,,,248,ccd
+540165001209,540165001209,5400849,Mullens Elementary School,elementary,PK-4,public,regular,5401650,WYOMING COUNTY SCHOOLS,2107 Caloric Rd,Mullens,WV,25882,54109,37.600883,-81.377712,5,2,176,ccd+soa
+540165001211,540165001211,5400850,Mullens Middle School,middle,5-8,public,regular,5401650,WYOMING COUNTY SCHOOLS,801 Moran Ave,Mullens,WV,25882,54109,37.589145,-81.375379,6,5,133,ccd+soa
+540165001213,540165001213,5400852,Oceana Middle School,middle,5-8,public,regular,5401650,WYOMING COUNTY SCHOOLS,309 Cook Pkwy,Oceana,WV,24870,54109,37.686678,-81.625299,5,5,215,ccd+soa
+540165001215,540165001215,5400853,Pineville Elementary School,elementary,PK-4,public,regular,5401650,WYOMING COUNTY SCHOOLS,541 River Road,Pineville,WV,24874,54109,37.577999,-81.535538,5,,304,ccd+soa
+540165001217,540165001217,5400854,Pineville Middle School,middle,5-8,public,regular,5401650,WYOMING COUNTY SCHOOLS,607 River Road,Pineville,WV,24874,54109,37.577293,-81.536455,7,,233,ccd+soa
+540165001218,540165001218,,Road Branch Elementary & Middle School,elementary,PK-8,public,regular,5401650,WYOMING COUNTY SCHOOLS,1165 Huff Creek Rd,Cyclone,WV,24827,54109,37.75376,-81.670051,,,144,ccd
+540165001274,540165001274,5400856,Berlin Mckinney Elementary School,elementary,PK-4,public,regular,5401650,WYOMING COUNTY SCHOOLS,405 Cook Pkwy,Oceana,WV,24870,54109,37.687777,-81.624282,3,,374,ccd+soa
+540165001429,540165001429,5400857,Wyoming County Career & Technical Center,high,9-12,public,vocational,5401650,WYOMING COUNTY SCHOOLS,1201 Bear Hole Road,Pineville,WV,24874,54109,37.590969,-81.512773,,,,ccd+soa
+540165101610,540165101610,,WIN Academy at BVCTC,high,11-12,charter,regular,5401651,WIN Academy at BVCTC,2001 Union Carbide Drive,South Charleston,WV,25303,54039,38.353842,-81.69836,,,18,ccd
+540165201611,540165201611,,West Virginia Academy,combined,PK-12,charter,regular,5401652,West Virginia Academy,763 Chestnut Ridge Road,Morgantown,WV,26505,54061,39.659893,-79.960263,,,282,ccd
+A0110189,A0110189,5401057,Av-Technical Academy,combined,n/a,private,,,,P.O. Box 656,Alderson,WV,24910,,37.729698,-80.661697,,,,soa
+A0110191,A0110191,5401059,Brushy Fork Adventist Christia,combined,K-8,private,,,,P.O. Box 205,Buckhannon,WV,26201,,38.9911,-80.212502,,,,soa
+A0110192,A0110192,5401060,Adventist Christian School,combined,3-8,private,,,,437 Drummond St,Morgantown,WV,26505,,39.652699,-79.967201,,,,soa
+A0110193,A0110193,5401027,Alldredge Wilderness Journey,high,9-12,private,,,,P.O. Box 310,Davis,WV,26260,,39.0742,-79.427002,,,,soa
+A0110200,A0110200,5401031,Brookside Christian Academy,combined,3-9,private,,,,P.O. Box 112,Charleston,WV,25321,,38.3503,-81.638802,,,,soa
+A0110201,A0110201,5401033,Seventh Day Adventist School,elementary,2-5,private,,,,P.O. Box 205,Buckhannon,WV,26201,,38.9911,-80.212502,,,,soa
+A0110202,A0110202,5401034,Christian Family Academy,combined,"PK, K-10",private,,,,P.O. Box 7536,Charleston,WV,25356,,38.35022,-81.638931,,,,soa
+A0110208,A0110208,5401035,Joshua Scott Boarding School,combined,K-10,private,,,,P.O. Box 67,Belva,WV,26656,,38.25338,-81.161507,,,,soa
+A0110213,A0110213,5401039,Lighthouse Christian Academy,elementary,"PK, K-6",private,,,,U.S. 60,Hurricane,WV,25526,,38.408916,-81.970383,,,,soa
+A0110215,A0110215,5401040,Morgantown SDA Christian School,combined,3-8,private,,,,437 Drummond Street,Morgantown,WV,26505,,39.652699,-79.967201,,,,soa
+A0110216,A0110216,5401041,Mount Salem Baptist School,combined,"4-7, 10-12",private,,,,P.O. Box 215,West Union,WV,26456,,39.278198,-80.786598,,,,soa
+A0110222,A0110222,5401043,Regional Christian School,combined,PK-12,private,,,,PO BOX 701,Williamson,WV,25661,,37.746838,-82.280052,,10,,soa
+A0110225,A0110225,5401046,Teel Educational Center,combined,"K-8, 10-11",private,,,,219 Front Street,Beckley,WV,25801,,37.797699,-81.183502,,,,soa
+A0110227,A0110227,5401047,Trinity Christian Academy,combined,"PK, K-12",private,,,,224 Pinewood Drive,Beckley,WV,25801,,37.809746,-81.189468,,1,,soa
+A0110228,A0110228,5401048,Upshur County Christian Academy,combined,"1-4, 6-9, 12",private,,,,176 S Kanawha St,Buckhannon,WV,26201,,38.982292,-80.223938,,,,soa
+A0303323,A0303323,5401080,Believers Mennonite Fellowship Christian School,combined,3-9,private,,,,3671 Johnson Run Road,Petersburg,WV,26847,,38.994457,-79.171677,,,,soa
+A0303327,A0303327,5401082,Fairmont Christian Academy,combined,7-12,private,,,,1501 Pennsylvania Avenue,Fairmont,WV,26554,,39.504398,-80.134598,,,,soa
+A0303328,A0303328,5401083,Greenbrier Episcopal School,elementary,PK-3,private,,,,3100 Houfnaggle Road,Lewisburg,WV,24901,,37.805969,-80.466309,,,,soa
+A0303330,A0303330,5401084,Kingsway Christian Academy,combined,K-8,private,,,,419 E 13th Ave,Ranson,WV,25438,,39.305599,-77.858002,,,,soa
+A0303331,A0303331,5401085,Kare Academy,elementary,5-6,private,,,,P.O. Box 92,Kingwood,WV,26537,,39.485817,-79.743172,,,,soa
+A0303334,A0303334,5401086,Living Faith Christian Academy,elementary,"PK, K-2, 4, 6",private,,,,9203 Ohio Ave,Marmet,WV,25315,,38.246433,-81.569084,,,,soa
+A0303335,A0303335,5401016,Morgantown Learning Academy,combined,PK-8,private,,,,123 Discovery Place,Morgantown,WV,26508,,39.6488,-79.911484,,10,,soa
+A0303338,A0303338,5401088,Peoples Christian Academy,high,"9-10, 12",private,,,,P.O. Box 239,Great Cacapon,WV,25422,,39.580116,-78.361465,,,,soa
+A0303339,A0303339,5401089,Ridgeview,combined,1-7,private,,,,4173 Parkersburg Road,Reedy,WV,25270,,38.889263,-81.407082,,,,soa
+A0303342,A0303342,5401091,Sophia Christian Academy,elementary,PK-6,private,,,,PO BOX 987,Sophia,WV,25921,,37.710155,-81.247749,,,,soa
+A0303343,A0303343,5401092,Speiro Academy,combined,"K-2, 5-6, 8-9, 11",private,,,,135 Stewarts Hill Rd,Wheeling,WV,26003,,40.093422,-80.626038,,3,,soa
+A0303345,A0303345,5401093,Revolution Christian Academy,combined,"PK, K-12",private,,,,P.O. Box 1087,Ceredo,WV,25507,,38.396702,-82.561699,,,,soa
+A0303347,A0303347,5401094,Windhover Montessori School,elementary,"PK, 1-3, 5",private,,,,500 Fairmont Pike,Wheeling,WV,26003,,40.030083,-80.69149,,1,,soa
+A0503682,A0503682,5401112,Lewisburg Baptist Academy,combined,PK-12,private,,,,246 Grand Avenue,Lewisburg,WV,24901,,37.815105,-80.433434,,,,soa
+A0503685,A0503685,5401107,Greenbrier Valley Academy,elementary,3-6,private,,,,235 North Court Street,Lewisburg,WV,24901,,37.803967,-80.44487,,,,soa
+A0503688,A0503688,5401113,Nu Hu School for Holistic & Scholastic Achievement,combined,K-12,private,,,,Rr 1 Box 25b,Huttonsville,WV,26273,,38.67012,-79.972328,,,,soa
+A0503689,A0503689,5401106,Parkersburg SDA School,combined,1-7,private,,,,1800 38th Street,Parkersburg,WV,26104,,39.289822,-81.525391,,,,soa
+A0503692,A0503692,5401108,The Academy of Huntington,combined,"PK, K-8",private,,,,2400 Johnstown Road,Huntington,WV,25701,,38.398628,-82.456863,,,,soa
+A0503694,A0503694,5401111,Trinity Baptist Academy,combined,K-12,private,,,,PO BOX 436,Birch River,WV,26610,,38.475136,-80.743614,,,,soa
+A0503695,A0503695,5401604,Trinity Family Schools,combined,"1, 6, 11-12",private,,,,P.O. Box 28,Blacksville,WV,26521,,39.718674,-80.21563,,,,soa
+A0503696,A0503696,5401110,Turkey Ridge Independent Baptis,combined,"K-2, 4, 7-9, 11-12",private,,,,P.O. Box 1030,Oceana,WV,24870,,37.704842,-81.618317,,,,soa
+A0702427,A0702427,5401597,Kings Way Christian Academy,combined,"1, 3-5, 7-10",private,,,,134 Jenkins Dr,Charleston,WV,25312,,38.42429,-81.664871,,,,soa
+A0702435,A0702435,5401601,Sonlight Christian Academy,combined,"PK, K-7",private,,,,Po Box 81,Mullens,WV,25882,,37.583172,-81.380379,,,,soa
+A0702439,A0702439,5401603,The Highland School,combined,n/a,private,,,,98 SYCAMORE SPRINGS LN,Ellenboro,WV,26346,,39.258671,-81.086502,,1,,soa
+A0702442,A0702442,5401605,Twin City Christian Academy,combined,"K, 2-12",private,,,,100 1st Ave,Nitro,WV,25143,,38.408306,-81.843147,,,,soa
+A0903782,A0903782,5401631,Augusta Levy Learning Center,elementary,K,private,,,,Po Box 6711,Wheeling,WV,26003,,40.063961,-80.720917,,,,soa
+A0903783,A0903783,5401632,Berean Baptist School,combined,K-12,private,,,,Po Box 151 Route 19 N,Gypsy,WV,26361,,39.368683,-80.316933,,,,soa
+A0903785,A0903785,5401633,Bible Baptist Christian School,high,12,private,,,,7020 Sissonville Dr,Sissonville,WV,25320,,38.490612,-81.654701,,,,soa
+A0903788,A0903788,5401635,Brushy Fork Christian School,combined,3-7,private,,,,Po Box 205 Brushy Fork Rd,Buckhannon,WV,26201,,38.993988,-80.232025,,,,soa
+A0903794,A0903794,5401637,Dollie Hilll Christian Academy,combined,"5, 7-9, 11-12",private,,,,Rr 7 Box 112,South Charleston,WV,25309,,38.332394,-81.73777,,,,soa
+A0903799,A0903799,5401639,Potter's House Christian School,combined,"4-5, 7, 9-10",private,,,,1 Veach St,Petersburg,WV,26847,,38.990952,-79.124306,,,,soa
+A0903801,A0903801,5401640,South Charleston Christian Academy,combined,"PK, K-2, 4-12",private,,,,Seventh and E St,South Charleston,WV,25303,,38.367634,-81.69857,,1,,soa
+A0903803,A0903803,5401989,The Lighthouse Christian Academy,combined,2-12,private,,,,980 Stewartstown Road,Morgantown,WV,26505,,39.649387,-79.941803,,,,soa
+A0903804,A0903804,5401641,Tygart Valley Christian Academy,combined,PK-12,private,,,,496 Main Street,Beverly,WV,26253,,38.844055,-79.873329,,,,soa
+A0903807,A0903807,5401643,Williamson Christian School,combined,"PK, K-10",private,,,,Po Box 901,Williamson,WV,25661,,37.674267,-82.277367,,,,soa
+A0971983,A0971983,5401644,Kids' Zone Developmental Center,elementary,"PK, K-5",private,,,,421 Campbells Creek Dr,Charleston,WV,25306,,38.316925,-81.528343,,,,soa
+A0971991,A0971991,5401645,Small Scholars Preschool,elementary,"PK, K-5",private,,,,248 Cherry Tree Drive,Charles Town,WV,25414,,39.291557,-77.845192,,,,soa
+A0990141,A0990141,5401646,Greenbrier Academy,combined,8-12,private,,,,PO BOX 798,Alderson,WV,24910,,37.751854,-80.610489,,1,,soa
+A1102364,A1102364,5401979,Charleston Montessori School,elementary,PK-6,private,,,,PO BOX 11875,Charleston,WV,25339,,38.349998,-81.629997,,,,soa
+A1102366,A1102366,5401980,Cornerstone Academy,combined,K-8,private,,,,Po Box 307,Hartford City,WV,25247,,39.003452,-81.988289,,,,soa
+A1102367,A1102367,5401981,First Baptist Church Christian School,combined,K-7,private,,,,Po Box 4566,Chapmanville,WV,25508,,37.973709,-82.017349,,,,soa
+A1102368,A1102368,5401982,Freedom Christian Academy,combined,5-12,private,,,,Po Box 754,Nitro,WV,25143,,38.414814,-81.844017,,,,soa
+A1102370,A1102370,5401985,Lighthouse Christian Academy,combined,3-12,private,,,,PO BOX 66,Gassaway,WV,26624,,38.731895,-80.832245,,,,soa
+A1102373,A1102373,5401986,Nolan Christian Academy,elementary,"PK, K-6",private,,,,30 County Highway 52/20,Williamson,WV,25661,,37.739986,-82.330917,,,,soa
+A1303701,A1303701,5402045,BLVD Adventist Academy,combined,1-7,private,,,,622 KANAWHA BLVD W,Charleston,WV,25302,,38.388374,-81.598022,,,,soa
+A1303702,A1303702,5402047,Chestnut Mountain Ranch,combined,6-10,private,,,,244 Ponderosa Ponds Road,Morgantown,WV,26508,,39.573231,-79.912338,,,,soa
+A1303707,A1303707,5402057,Parkersburg Academy,combined,PK-9,private,,,,1800 38th Street,Parkersburg,WV,26104,,39.289742,-81.525208,,,,soa
+A1504059,A1504059,5402043,Ambassador Christian Academy,combined,K-11,private,,,,PO BOX 445,Elkins,WV,26241,,38.913933,-79.784843,,,,soa
+A1504065,A1504065,5402051,Harvest Jubilee Christian Academy,high,9-12,private,,,,PO BOX 994,Madison,WV,25130,,38.016186,-81.745888,,,,soa
+A1504070,A1504070,5402058,Salem Christian School,elementary,4-6,private,,,,171 East Main Street,Salem,WV,26426,,39.282578,-80.554649,,,,soa
+A1504073,A1504073,5402060,St Patrick School,combined,PK-8,private,,,,224 Center Avenue,Weston,WV,26452,,39.038013,-80.465286,,,,soa
+A1504075,A1504075,5402062,The Clarksburg Childrens Montessori School,elementary,PK-K,private,,,,425 North 4th Street,Clarksburg,WV,26301,,39.28421,-80.337868,,,,soa
+A1504077,A1504077,5402071,Turkey Ridge Independent Baptist School,combined,K-11,private,,,,PO BOX 1030,Oceana,WV,24870,,37.689137,-81.592545,,,,soa
+A1504078,A1504078,5402064,World Changers Christian Academy,combined,6-12,private,,,,PO BOX 74,Glen Ferris,WV,25090,,38.149891,-81.215431,,,,soa
+A1504079,A1504079,5402050,Friends in Faith Christian School,combined,4-11,private,,,,347 MILL FALL RD 6,Fairmont,WV,26554,,39.461796,-80.28788,,,,soa
+A1703806,A1703806,5402054,Morgantown Montessori,elementary,PK-K,private,,,,300 Wedgewood Drive,Morgantown,WV,26505,,39.667393,-79.9636,,,,soa
+A1703807,A1703807,5402055,Nolan Christian Academy,combined,K-11,private,,,,30 Nolan Street,Williamson,WV,25661,,37.740112,-82.331017,,,,soa
+A1703813,A1703813,5402070,Tender Treasures Academy,combined,3-7,private,,,,603 LOGAN ST,Williamson,WV,25661,,37.746838,-82.280052,,,,soa
+A1703814,A1703814,5402063,The Light of the Child Montessori School LLC,elementary,PK-K,private,,,,23 Doral Lane,Martinsburg,WV,25405,,39.441906,-77.925468,,,,soa
+A1771544,A1771544,5402044,Amplify Children's Academy,elementary,PK-K,private,,,,10000 Coombs Farm Drive,Morgantown,WV,26508,,39.658428,-79.893562,,,,soa
+A1771553,A1771553,5402059,Sikora Montessori School,elementary,PK-K,private,,,,2108 Lumber Avenue,Wheeling,WV,26003,,40.045113,-80.65831,,,,soa
+A1904764,A1904764,5402067,Mount Hope Christian Academy,combined,K-12,private,,,,296 Cross Road Drive,Mount Hope,WV,25880,,37.852432,-81.189117,,,,soa
+A1904766,A1904766,5402068,New Covenant Christian Academy,combined,3-9,private,,,,527 Midway Road,Alum Creek,WV,25003,,38.257206,-81.845871,,,,soa
+A1904767,A1904767,5402069,Practical Living Words Ministry Inc.,combined,3-8,private,,,,1880 Summerlee Road,Oak Hill,WV,25901,,37.998253,-81.166115,,,,soa
+A1904776,A1904776,5402073,Wood County Christian School,combined,PK-12,private,,,,113 West 9th Street,Williamstown,WV,26187,,39.395279,-81.449699,,,,soa
+A9107021,A9107021,5400930,Act Academy,combined,"PK, K-7",private,,,,P.O. Box 1757,Fairmont,WV,26555,,39.481499,-80.147003,,,,soa
+A9107036,A9107036,5400932,Christian Faith Academy,combined,PK-12,private,,,,PO BOX 210,Van,WV,25206,,37.985912,-81.72673,,2,,soa
+A9107041,A9107041,5400934,Claymont Childrens School,elementary,"PK, K-5",private,,,,Route 1 Box 279,Charles Town,WV,25414,,39.284,-77.861198,,,,soa
+A9107052,A9107052,5400937,Highland Adventist School,combined,PK-12,private,,,,777 KENNEDY ST,Elkins,WV,26241,,38.913933,-79.784843,,2,,soa
+A9107055,A9107055,5400938,Feed My Sheep Christian School,elementary,K-5,private,,,,P. O. BOX 233,Philippi,WV,26416,,39.184925,-80.05349,,1,,soa
+A9107074,A9107074,5400941,Lamp Of Youth Christian Academy,high,12,private,,,,Po Box 157,Green Bank,WV,24944,,38.419533,-79.83181,,,,soa
+A9107076,A9107076,5400990,Lewis County Christian School,combined,6-11,private,,,,Po Box 230,Weston,WV,26452,,39.038425,-80.467316,,,,soa
+A9107092,A9107092,5400945,Moundsville Christian School,elementary,K-3,private,,,,410 Annadale Avenue,Moundsville,WV,26041,,39.9203,-80.7314,,,,soa
+A9107096,A9107096,5400946,Mountaineer Montessori School,combined,PK-8,private,,,,308 20th Street Southeast,Charleston,WV,25304,,38.333893,-81.620506,,5,,soa
+A9107100,A9107100,5400947,New Life Christian Academy,combined,PK-12,private,,,,899 Broad Street,Summersville,WV,26651,,38.276688,-80.84803,,1,,soa
+A9107103,A9107103,5400948,Fellowship Christian Academy,combined,8-11,private,,,,4 Church St,Grafton,WV,26354,,39.346092,-79.999046,,,,soa
+A9107104,A9107104,5400949,North Fork Christian School,combined,2-11,private,,,,178 Sunrise Drive,Petersburg,WV,26847,,39.00621,-79.157188,,,,soa
+A9107111,A9107111,5400952,Philippi Christian Academy,combined,1-12,private,,,,Rt 2 Box 80,Philippi,WV,26416,,39.153702,-80.040802,,,,soa
+A9107125,A9107125,5400954,Truthway Christian Academy,combined,6-12,private,,,,Rr 1 Box 358,Chapmanville,WV,25508,,37.957901,-82.034798,,,,soa
+A9107126,A9107126,5400955,Twin Branch Pentecostal Academy,combined,1-10,private,,,,Po Box 580,Davy,WV,24828,,37.478447,-81.653442,,1,,soa
+A9107127,A9107127,5400956,Upper Kanawha Valley Christian School,middle,7,private,,,,12721 MacCorkle Ave,Charleston,WV,25315,,38.221981,-81.534279,,,,soa
+A9107135,A9107135,5400959,Wesleyan Holiness Academy,combined,"K-1, 6-8",private,,,,2300 Lincoln Ave,Point Pleasant,WV,25550,,38.865555,-82.129936,,,,soa
+A9301049,A9301049,5400960,Covenant Christian School,combined,PK-8,private,,,,PO BOX 342,Morgantown,WV,26507,,39.630001,-79.959999,,3,,soa
+A9301050,A9301050,5400961,Integrity Christian School,combined,"PK, K-12",private,,,,P.O. Box 457,Kingwood,WV,26537,,39.483002,-79.7062,,,,soa
+A9304039,A9304039,5400992,Outreach Christian School,combined,K-12,private,,,,385 Mid Ave,Weston,WV,26452,,39.052101,-80.469299,,,,soa
+A9304195,A9304195,5400962,Small World Academy,combined,"PK, K-4, 6-7",private,,,,Po Box 1460,Fort Ashby,WV,26719,,39.503147,-78.768631,,1,,soa
+A9504480,A9504480,5400965,Christ Academy,combined,"PK, K-2, 4, 6-12",private,,,,44 Cape Ln,Point Pleasant,WV,25550,,38.863228,-82.113228,,1,,soa
+A9504488,A9504488,5400966,Miracle Meadows School,combined,1-12,private,,,,Rr 1 Box 289b,Salem,WV,26426,,39.280174,-80.554672,,1,,soa
+A9504490,A9504490,5401030,New Life Christian School,combined,PK-12,private,,,,14 BROOKSIDE DR,Elkins,WV,26241,,38.913933,-79.784843,,1,,soa
+A9504492,A9504492,5400968,Teen Challenge,combined,8-11,private,,,,Box 2278,Wheeling,WV,26003,,40.070099,-80.686996,,,,soa
+A9504493,A9504493,5400969,Tucker Christian Academy,combined,1-12,private,,,,222 Water St,Parsons,WV,26287,,39.099098,-79.679901,,,,soa
+A9504495,A9504495,5400970,Welch Nazarene Christian Academy,combined,"PK, K-3, 5-11",private,,,,1049 Riverside Dr,Welch,WV,24801,,37.416763,-81.589409,,,,soa
+A9703610,A9703610,5400971,Lighthouse Baptist Christian A,high,11-12,private,,,,7200 Grand Central Ave,Vienna,WV,26105,,39.314098,-81.553497,,,,soa
+A9703614,A9703614,5400973,Covenant School,combined,K-12,private,,,,2400 Johnstown Road,Huntington,WV,25701,,38.398617,-82.456741,,4,,soa
+A9703616,A9703616,5400975,Heritage Christian School,combined,PK-12,private,,,,225 Newton Avenue,Bridgeport,WV,26330,,39.281662,-80.253998,,2,,soa
+A9703621,A9703621,5400979,Mt Tabor Christian School,combined,1-12,private,,,,262 Mount Tabor Road,Beckley,WV,25801,,37.794426,-81.232002,,1,,soa
+A9703622,A9703622,5401051,New Era Christian Academy,combined,K-10,private,,,,312 Wilson Street,Elkins,WV,26241,,38.925385,-79.857391,,,,soa
+A9703630,A9703630,5400982,Trinity Christian School,combined,PK-12,private,,,,200 Trinity Way,Morgantown,WV,26505,,39.621117,-79.916382,,2,,soa
+A9703633,A9703633,5400984,Wood County Christian School,combined,"PK, K-12",private,,,,113 West 9th Street,Williamstown,WV,26187,,39.396053,-81.449051,,16,,soa
+A9904455,A9904455,5400993,Abundant Life Christian School,combined,1-11,private,,,,976 Chapel Hill Road,Triadelphia,WV,26059,,40.065937,-80.630135,,1,,soa
+A9904456,A9904456,5401032,Davy Lighthouse Christian Academy,combined,3-12,private,,,,P.O. Box 204,Davy,WV,24828,,37.459301,-81.677597,,,,soa
+A9904462,A9904462,5400996,House Of Prayer Christian Academy,combined,K-12,private,,,,PO BOX 997,Sophia,WV,25921,,37.710155,-81.247749,,1,,soa
+A9904463,A9904463,5401598,Mabscott Christian Academy,combined,PK-12,private,,,,PO BOX 563,Mabscott,WV,25871,,37.769855,-81.208504,,1,,soa
+A9904464,A9904464,5400998,North Christian School,combined,PK-8,private,,,,3109 Emerson Avenue,Parkersburg,WV,26104,,39.28624,-81.538559,,25,,soa
+AA000306,AA000306,5400986,Clarksburg Wesleyan Meth School,combined,3-12,private,,,,401 Fowler Ave,Clarksburg,WV,26301,,39.2696,-80.318199,,,,soa
+AA890991,AA890991,5401095,Hart Chapel Christian Academy,high,12,private,,,,Rr 1 Box 155-1,Elkins,WV,26241,,38.923401,-79.851097,,,,soa
+BB122291,BB122291,5401984,Lamp Of Youth Christian Academy,high,12,private,,,,Po Box 127,Green Bank,WV,24944,,38.393063,-79.762421,,,,soa
+K9306516,K9306516,5401054,Mother Goose Land Kindergarten,elementary,K,private,,,,401 West Virginia Avenue,Nutter Fort,WV,26301,,39.264256,-80.322243,,,,soa
+soa-5401105,,5401105,First Steps Preschool & Covenant Christian School,elementary,"PK, K-5",private,,,,126 Goheen Street,Lewisburg,WV,24901,,37.784348,-80.454445,,,,soa
+soa-5401114,,5401114,South Charleston Christian Academy,combined,"PK, K-12",private,,,,7th Avenue & E Street,South Charleston,WV,25303,,38.36763,-81.698578,,18,,soa
+soa-5401594,,5401594,Williamson Christian School,combined,"PK, K-7",private,,,,6 East 2nd Avenue,Williamson,WV,25661,,37.673496,-82.278816,,1,,soa
+soa-5401620,,5401620,K12 International Academy,combined,K-12,private,,,,1900 Kanawha Boulevard East,Charleston,WV,25305,,38.337654,-81.614105,,,,soa
+soa-5401621,,5401621,The Keystone School,combined,6-12,private,,,,1900 Kanawha Boulevard East,Charleston,WV,25305,,38.337654,-81.614105,,,,soa
+soa-5401622,,5401622,Shepherdstown Montessori Academy,elementary,1-6,private,,,,7845 Shepherdstown Pike,Shepherdstown,WV,25443,,39.419296,-77.806084,,1,,soa
+soa-5402087,,5402087,IAWV Elementary School,elementary,"PK, K-2",private,,,,1 Valley Drive,Charleston,WV,25303,,38.359768,-81.696877,,,,soa

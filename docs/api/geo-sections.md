@@ -67,7 +67,7 @@ curl -s -m 15 -H "X-MData-Key: $KEY" \
 
 ## Risks
 
-- `GET /listings/nearbysearch/v2` and `/listings/nearbysoldsearch` returned 400 for `lat+lng`, `location=lat,lng`, id params, and with radius/paging. The `withLocation` helper comment says `location=` works; not reproduced here. Needs the exact working call from the user.
+- `GET /listings/nearbysearch/v2` and `/listings/nearbysoldsearch`: `location=lat,lng` works only with the required `size` param (no radius param; 400 without `size`). For a radius use the POST lat/lng box (see [school.md](school.md), home search by school id).
 - Nearby-by-id does not exist for homes: use name-based POST (id-based geo is not accepted).
 - Neighborhood homes search with an id string returned unrelated listings; do not rely on it.
 - Schools by county/state: no upstream path → `null`.

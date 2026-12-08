@@ -89,8 +89,9 @@ export interface MapUiModel {
 	autoMerge?: boolean;
 	/** Pins closer than this many screen px merge. `0` turns merging off. Default 48. */
 	mergeRadius?: number;
-	/** Above this zoom pins never merge. Default 16. */
-	mergeMaxZoom?: number;
+	/** Zoom level up to which close pins group. Zoomed in past it, every pin stands alone, except pins
+	 * at the same lat/lng (one building) stay one group. Default 13. */
+	groupLevel?: number;
 	/** Id of the highlighted marker. Its popover opens when it has an article, title or desc. */
 	selectedId?: string;
 	/** Show Google's own controls. */

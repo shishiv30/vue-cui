@@ -1,0 +1,591 @@
+id,nces_id,soa_id,name,level,grades,mode,type,district_id,district_name,street,city,state,zip,county_fips,lat,lng,rating,review_count,enrollment,source
+00023582,00023582,0200502,Holy Name Catholic School,elementary,PK-6,private,,,,433 Jackson Street,Ketchikan,AK,99901,,55.352703,-131.681335,,,,soa
+00023607,00023607,0200503,St Mary's School,combined,PK-8,private,,,,2932 Mill Bay Road,Kodiak,AK,99615,,57.810955,-152.361008,,1,,soa
+00023629,00023629,0200504,Monroe Jr Sr High Schools of Fairbanks,combined,PK-12,private,,,,615 Monroe Street,Fairbanks,AK,99701,,64.851303,-147.716156,,,,soa
+00023651,00023651,0200505,Monroe Catholic Junior/Senior High School,combined,7-12,private,,,,615 Monroe St,Fairbanks,AK,99701,,64.850571,-147.716736,,1,,soa
+00023786,00023786,0200507,Mount Bether Bible Center,combined,"1, 11",private,,,,10 Salmon Loop,Hoonah,AK,99829,,58.110222,-135.437439,,,,soa
+00023822,00023822,0200670,Hamilton Acres Baptist School,combined,"PK, K-8",private,,,,138 Farewell Avenue,Fairbanks,AK,99701,,64.844704,-147.688004,,2,,soa
+00023866,00023866,0200509,Anchorage Christian Schools,combined,PK-12,private,,,,6575 East Northern Lights Boulevard,Anchorage,AK,99504,,61.196377,-149.759598,,5,,soa
+00023924,00023924,0200510,Anchorage Junior Academy,combined,PK-8,private,,,,5511 O'Malley Road,Anchorage,AK,99507,,61.123646,-149.778641,,1,,soa
+00023935,00023935,0200511,Amazing Grace Academy,combined,PK-12,private,,,,PO BOX 3229,Palmer,AK,99645,,61.61367,-149.01297,,5,,soa
+00023957,00023957,0200512,Sitka Sda School,combined,2-9,private,,,,1613 Halibut Point Road,Sitka,AK,99835,,57.06496,-135.362045,,,,soa
+00023968,00023968,0200513,Dillingham Adventist School,combined,PK-8,private,,,,PO BOX 182,Dillingham,AK,99576,,60.134937,-158.490845,,,,soa
+00024021,00024021,0200514,Juneau Sda Christian School,combined,1-8,private,,,,4890 Glacier Highway,Juneau,AK,99801,,58.347401,-134.493103,,1,,soa
+01604012,01604012,0200515,St Elizabeth Ann Seton School,elementary,K-6,private,,,,2901 Huffman Road,Anchorage,AK,99516,,61.109379,-149.827759,,24,,soa
+01922068,01922068,0200517,Clover Pass Christian School,elementary,PK-3,private,,,,105 North Point Higgins Road,Ketchikan,AK,99901,,55.467327,-131.802399,,2,,soa
+01922079,01922079,0200518,Cook Inlet Academy,combined,PK-12,private,,,,45872 Kalifornsky Beach Road,Soldotna,AK,99669,,60.471947,-151.116287,,3,,soa
+01922115,01922115,0200519,Juneau Christian School,combined,K-8,private,,,,P.O. Box 32000,Juneau,AK,99803,,58.367802,-134.5793,,2,,soa
+01922137,01922137,0200565,Valley Christian School,combined,K-12,private,,,,Po Box 688,Palmer,AK,99645,,61.599724,-149.112778,,1,,soa
+020000100206,020000100206,0200001,Joann A. Alexie Memorial School,combined,PK-12,public,regular,0200001,Lower Kuskokwim School District,101 Village Rd,Atmautluak,AK,99559,2050,60.857371,-162.276467,2,,120,ccd+soa
+020000100207,020000100207,0200002,Gladys Jung Elementary,elementary,3-6,public,regular,0200001,Lower Kuskokwim School District,1007 Ron Edwards Memorial Dr,Bethel,AK,99559,2050,60.804358,-161.770708,2,1,303,ccd+soa
+020000100208,020000100208,0200003,Bethel Regional High School,high,7-12,public,regular,0200001,Lower Kuskokwim School District,1006 Ron Edwards Memorial Dr,Bethel,AK,99559,2050,60.802584,-161.770398,2,2,434,ccd+soa
+020000100209,020000100209,0200004,Chaputnguak School,combined,PK-12,public,regular,0200001,Lower Kuskokwim School District,102 Village Rd,Chefornak,AK,99561,2050,60.157612,-164.282245,3,,132,ccd+soa
+020000100210,020000100210,0200005,Chief Paul Memorial School,combined,PK-12,public,regular,0200001,Lower Kuskokwim School District,105 Village Rd,Kipnuk,AK,99614,2050,59.936533,-164.038046,5,,206,ccd+soa
+020000100211,020000100211,,Ayagina'ar Elitnaurvik,combined,PK-12,public,regular,0200001,Lower Kuskokwim School District,106 Village Rd,Kongiganak,AK,99559,2050,59.959437,-162.887161,,,177,ccd
+020000100212,020000100212,0200007,Kwigillingok School,combined,PK-12,public,regular,0200001,Lower Kuskokwim School District,108 Village Rd,Kwigillingok,AK,99622,2050,59.877153,-163.157701,4,,117,ccd+soa
+020000100213,020000100213,0200008,Nelson Island Area School,combined,PK-12,public,regular,0200001,Lower Kuskokwim School District,101 Sunny Side Rd,Toksook Bay,AK,99637,2050,60.533031,-165.109016,2,1,169,ccd+soa
+020000100214,020000100214,0200009,Anna Tobeluk Memorial School,combined,PK-12,public,regular,0200001,Lower Kuskokwim School District,114 Village Rd,Nunapitchuk,AK,99641,2050,60.896508,-162.456382,2,1,173,ccd+soa
+020000100215,020000100215,0200010,Arviq School,combined,K-12,public,regular,0200001,Lower Kuskokwim School District,116 Village Rd,Platinum,AK,99651,2050,59.011976,-161.817408,,,10,ccd+soa
+020000100318,020000100318,0200576,Kuskokwim Learning Academy,high,9-12,public,alternative,0200001,Lower Kuskokwim School District,1010 4th Ave,Bethel,AK,99559,2050,60.796131,-161.765194,1,,44,ccd+soa
+020000100329,020000100329,,Ayaprun Elitnaurvik,elementary,PK-8,charter,regular,0200001,Lower Kuskokwim School District,903 Chief Eddie Hoffman Highway,Bethel,AK,99559,2050,60.786653,-161.782705,,,184,ccd
+020000100389,020000100389,0200011,Paul T. Albert Memorial School,combined,PK-12,public,regular,0200001,Lower Kuskokwim School District,120 Village Rd,Tununak,AK,99681,2050,60.586072,-165.251625,4,1,110,ccd+soa
+020000100391,020000100391,0200012,Akula Elitnaurvik School,combined,PK-12,public,regular,0200001,Lower Kuskokwim School District,100 Akula Heights,Kasigluk,AK,99609,2050,60.872863,-162.516114,4,,125,ccd+soa
+020000100392,020000100392,0200013,Eek School,combined,PK-12,public,regular,0200001,Lower Kuskokwim School District,103 Village Rd,Eek,AK,99578,2050,60.215856,-162.025873,4,,104,ccd+soa
+020000100406,020000100406,0200014,Lewis Angapak Memorial School,combined,PK-12,public,regular,0200001,Lower Kuskokwim School District,119 Village Rd,Tuntutuliak,AK,99680,2050,60.342864,-162.676324,3,,141,ccd+soa
+020000100408,020000100408,0200015,Nuniwarmiut School,combined,PK-12,public,regular,0200001,Lower Kuskokwim School District,109 Village Rd,Mekoryuk,AK,99630,2050,60.386521,-166.189218,10,1,50,ccd+soa
+020000100409,020000100409,0200016,William Miller Memorial School,combined,PK-12,public,regular,0200001,Lower Kuskokwim School District,110 Village Rd,Napakiak,AK,99634,2050,60.694191,-161.97091,4,,100,ccd+soa
+020000100436,020000100436,0200017,Mikelnguut Elitnaurviat,elementary,PK-2,public,regular,0200001,Lower Kuskokwim School District,1005 Raven's Way,Bethel,AK,99559,2050,60.80468,-161.772468,,,278,ccd+soa
+020000100438,020000100438,0200018,Ket'acik/Aapalluk Memorial School,combined,PK-12,public,regular,0200001,Lower Kuskokwim School District,107 Village Rd,Kwethluk,AK,99621,2050,60.810742,-161.423994,2,,274,ccd+soa
+020000100439,020000100439,,Z. John Williams Memorial School,combined,PK-12,public,regular,0200001,Lower Kuskokwim School District,111 Village Rd,Napaskiak,AK,99634,2050,60.707837,-161.760468,,,124,ccd
+020000100440,020000100440,0200020,Ayaprun School,combined,PK-12,public,regular,0200001,Lower Kuskokwim School District,112 Village Rd,Newtok,AK,99559,2050,60.936833,-164.629312,5,1,33,ccd+soa
+020000100441,020000100441,0200021,Kuinerrarmiut Elitnaurviat,combined,PK-12,public,regular,0200001,Lower Kuskokwim School District,117 Village Rd,Quinhagak,AK,99655,2050,59.751599,-161.897479,3,,193,ccd+soa
+020000100474,020000100474,0200022,Negtemiut Elitnaurviat School,combined,PK-12,public,regular,0200001,Lower Kuskokwim School District,113 Village Rd,Nightmute,AK,99690,2050,60.476896,-164.722417,6,,84,ccd+soa
+020000100475,020000100475,0200023,Qugcuun Memorial School,combined,PK-12,public,regular,0200001,Lower Kuskokwim School District,115 Village Rd,Oscarville,AK,99559,2050,60.722684,-161.771339,3,,18,ccd+soa
+020000100476,020000100476,0200024,Rocky Mountain School,combined,PK-12,public,regular,0200001,Lower Kuskokwim School District,121 Village Rd,Goodnews Bay,AK,99589,2050,59.122128,-161.592127,2,,74,ccd+soa
+020000100619,020000100619,0200025,Akiuk Memorial School,combined,PK-12,public,regular,0200001,Lower Kuskokwim School District,104 Village Rd,Kasigluk,AK,99609,2050,60.894621,-162.519284,2,,77,ccd+soa
+020000100620,020000100620,0200026,Bethel Youth Facility,high,5-12,public,alternative,0200001,Lower Kuskokwim School District,Lower Kuskokwim School Dist,Bethel,AK,99559,2050,60.786936,-161.786984,1,,19,ccd+soa
+020000100765,020000100765,0201364,Mertarvik School,combined,PK-12,public,regular,0200001,Lower Kuskokwim School District,112 Village Rd,Mertarvik,AK,99559,2050,60.821722,-164.502877,,,44,ccd+soa
+020000300216,020000300216,0200027,Alakanuk School,combined,PK-12,public,regular,0200003,Lower Yukon School District,9 School Rd,Alakanuk,AK,99554,2158,62.684937,-164.669268,3,1,229,ccd+soa
+020000300217,020000300217,0200028,Emmonak School,combined,PK-12,public,regular,0200003,Lower Yukon School District,267 School Road,Emmonak,AK,99581,2158,62.778473,-164.528906,2,,226,ccd+soa
+020000300218,020000300218,0200029,Marshall School,combined,PK-12,public,regular,0200003,Lower Yukon School District,89 School Rd,Marshall,AK,99585,2158,61.879179,-162.087128,3,,130,ccd+soa
+020000300219,020000300219,0200030,Hooper Bay School,combined,PK-12,public,regular,0200003,Lower Yukon School District,General Delivery,Hooper Bay,AK,99604,2158,61.521812,-166.096304,3,,399,ccd+soa
+020000300220,020000300220,0200031,Mountain Village School,combined,PK-12,public,regular,0200003,Lower Yukon School District,100 High School Rd,Mountain Village,AK,99632,2158,62.089064,-163.728135,3,1,186,ccd+soa
+020000300222,020000300222,0200033,Russian Mission School,combined,PK-12,public,regular,0200003,Lower Yukon School District,90 School Rd,Russian Mission,AK,99657,2158,61.786345,-161.325695,4,,120,ccd+soa
+020000300410,020000300410,0200034,Pilot Station School,combined,PK-12,public,regular,0200003,Lower Yukon School District,5090 School Rd,Pilot Station,AK,99650,2158,61.93608,-162.892124,3,,197,ccd+soa
+020000300411,020000300411,0200035,Kotlik School,combined,PK-12,public,regular,0200003,Lower Yukon School District,20129 School Rd,Kotlik,AK,99620,2158,63.031678,-163.554855,5,,172,ccd+soa
+020000300412,020000300412,0200036,Scammon Bay School,combined,PK-12,public,regular,0200003,Lower Yukon School District,103 Askinuk Road,Scammon Bay,AK,99662,2158,61.838761,-165.566778,3,2,247,ccd+soa
+020000300413,020000300413,0200037,Nunam Iqua School,combined,PK-12,public,regular,0200003,Lower Yukon School District,32 School Rd,Nunam Iqua,AK,99666,2158,62.531773,-164.848136,3,1,71,ccd+soa
+020000300767,020000300767,,Hooper Bay Charter School,middle,4-8,charter,regular,0200003,Lower Yukon School District,83 School Road,Hooper Bay,AK,99604,2158,61.521812,-166.096304,,,68,ccd
+020000400579,020000400579,0200038,Akiachak School,combined,K-12,public,regular,0200004,Yupiit School District,Akiachak #51100,Akiachak,AK,99551,2050,60.913883,-161.448992,2,1,243,ccd+soa
+020000400623,020000400623,0200042,Tuluksak School,combined,K-12,public,regular,0200004,Yupiit School District,Tuluksak # 115,Tuluksak,AK,99679,2050,61.098677,-160.956438,2,,124,ccd+soa
+020000400624,020000400624,0200043,Akiak School,combined,K-12,public,regular,0200004,Yupiit School District,Akiak # 5227,Akiak,AK,99552,2050,60.907187,-161.229711,4,,139,ccd+soa
+020000500582,020000500582,0200044,Chevak School,combined,PK-12,public,regular,0200005,Kashunamiut School District,985 KSD Way,Chevak,AK,99563,2158,61.531048,-165.585866,3,,328,ccd+soa
+020000600558,020000600558,0200045,Mt. Edgecumbe High School,high,9-12,public,regular,0200006,Mount Edgecumbe,1330 Seward Ave,Sitka,AK,99835,2220,57.050928,-135.351918,5,2,401,ccd+soa
+020000700004,020000700004,0200046,Akutan School,combined,PK-12,public,regular,0200007,Aleutians East Borough School District,202 Volcano Dr,Akutan,AK,99553,2013,54.134961,-165.77227,,1,24,ccd+soa
+020000700007,020000700007,0200048,False Pass School,combined,PK-12,public,regular,0200007,Aleutians East Borough School District,300 Valley Rd,False Pass,AK,99583,2013,54.853163,-163.418383,,,6,ccd+soa
+020000700177,020000700177,0200050,King Cove School,combined,PK-12,public,regular,0200007,Aleutians East Borough School District,100 Slocum Dr,King Cove,AK,99612,2013,55.04728,-162.29577,6,,86,ccd+soa
+020000700461,020000700461,0200051,Sand Point School,combined,PK-12,public,regular,0200007,Aleutians East Borough School District,123 Red Cove Rd,Sand Point,AK,99661,2013,55.351546,-160.475841,5,,89,ccd+soa
+020001000005,020001000005,0200052,Yakov E. Netsvetov School,combined,K-12,public,regular,0200010,Aleutian Region School District,206 Atxax Way,Atka,AK,99547,2016,52.198659,-174.198594,,,10,ccd+soa
+020001000080,020001000080,0200053,Adak School,combined,K-12,public,,0200010,Aleutian Region School District,100 Mechanic Road,Adak,AK,99546,,51.841129,-176.631104,1,4,,soa
+020002000012,020002000012,0200055,Gambell School,combined,PK-12,public,regular,0200020,Bering Strait School District,169 Main St,Gambell,AK,99742,2180,63.776842,-171.715402,6,,169,ccd+soa
+020002000013,020002000013,0200056,Koyuk-Malimiut School,combined,PK-12,public,regular,0200020,Bering Strait School District,09 Main St,Koyuk,AK,99753,2180,64.932066,-161.15727,5,,82,ccd+soa
+020002000014,020002000014,0200057,Hogarth Kingeekuk Sr. Memorial School,combined,PK-12,public,regular,0200020,Bering Strait School District,200 Main St,Savoonga,AK,99769,2180,63.692377,-170.491327,3,2,234,ccd+soa
+020002000015,020002000015,0200058,Shishmaref School,combined,PK-12,public,regular,0200020,Bering Strait School District,Seaview Ln,Shishmaref,AK,99772,2180,66.255768,-166.072675,4,,184,ccd+soa
+020002000016,020002000016,0200059,James C. Isabell School,combined,PK-12,public,regular,0200020,Bering Strait School District,Main St,Teller,AK,99778,2180,65.263624,-166.366659,6,,69,ccd+soa
+020002000017,020002000017,0200060,Unalakleet School,combined,PK-12,public,regular,0200020,Bering Strait School District,Main St,Unalakleet,AK,99684,2180,63.87652,-160.795158,7,,169,ccd+soa
+020002000018,020002000018,0200061,Wales School,combined,PK-12,public,regular,0200020,Bering Strait School District,490 Main St,Wales,AK,99783,2180,65.605098,-168.085971,10,,33,ccd+soa
+020002000019,020002000019,0200062,White Mountain School,combined,PK-12,public,regular,0200020,Bering Strait School District,55 Main St,White Mountain,AK,99784,2180,64.678363,-163.396679,3,1,72,ccd+soa
+020002000421,020002000421,0200063,Aniguiin School,combined,PK-12,public,regular,0200020,Bering Strait School District,29 Main St,Elim,AK,99739,2180,64.615987,-162.264729,3,,106,ccd+soa
+020002000422,020002000422,0200064,Martin L. Olson School,combined,PK-12,public,regular,0200020,Bering Strait School District,40 Main St,Golovin,AK,99762,2180,64.542917,-163.03506,9,,39,ccd+soa
+020002000423,020002000423,0200065,Brevig Mission School,combined,PK-12,public,regular,0200020,Bering Strait School District,Main Street,Brevig Mission,AK,99785,2180,65.333225,-166.487804,5,,158,ccd+soa
+020002000466,020002000466,0200066,Shaktoolik School,combined,PK-12,public,regular,0200020,Bering Strait School District,40 Main St,Shaktoolik,AK,99771,2180,64.353789,-161.194283,6,,73,ccd+soa
+020002000467,020002000467,,Anthony A. Andrews School,combined,PK-12,public,regular,0200020,Bering Strait School District,100 Baker St,St. Michael,AK,99659,2180,63.482262,-162.02919,,,129,ccd
+020002000468,020002000468,0200068,Tukurngailnguq School,combined,PK-12,public,regular,0200020,Bering Strait School District,Main St,Stebbins,AK,99671,2180,63.519426,-162.287615,4,,244,ccd+soa
+020002000499,020002000499,0200069,Diomede School,combined,PK-12,public,regular,0200020,Bering Strait School District,Main St,Diomede,AK,99762,2180,65.758907,-168.951461,10,,22,ccd+soa
+020003000020,020003000020,0200070,Bristol Bay Middle/High School,high,7-12,public,regular,0200030,Bristol Bay Borough School District,#2 School Rd North,Naknek,AK,99633,2060,58.733307,-157.004582,6,,52,ccd+soa
+020003000626,020003000626,0200072,Naknek Elementary,elementary,PK-6,public,regular,0200030,Bristol Bay Borough School District,#2 School Rd North,Naknek,AK,99633,2060,58.733307,-157.004582,,,63,ccd+soa
+020003000751,020003000751,0201340,Bristol Bay Correspondence,combined,K-12,public,regular,0200030,Bristol Bay Borough School District,#2 School Rd North,Naknek,AK,99633,2060,58.733307,-157.004582,,,3,ccd+soa
+020005000023,020005000023,0200073,Alaska REACH Academy,combined,PK-12,public,regular,0200050,Alaska Gateway School District,249 Jon Summar Way,Tok,AK,99780,2240,63.327597,-142.979692,4,,34,ccd+soa
+020005000024,020005000024,0200074,Dot Lake School,combined,PK-12,public,regular,0200050,Alaska Gateway School District,MP 1361 AK Hwy,Dot Lake,AK,99737,2240,63.658001,-144.058775,10,3,12,ccd+soa
+020005000025,020005000025,0200075,Eagle Community School,combined,PK-12,public,regular,0200050,Alaska Gateway School District,168 3rd Avenue,Eagle,AK,99738,2240,64.784368,-141.206094,10,,10,ccd+soa
+020005000026,020005000026,0200076,Mentasta Lake School,combined,PK-12,public,regular,0200050,Alaska Gateway School District,6 mile Main Village Rd,Mentasta Lake,AK,99780,2066,62.929428,-143.797882,4,,30,ccd+soa
+020005000027,020005000027,0200077,Walter Northway School,combined,PK-12,public,regular,0200050,Alaska Gateway School District,Mile 7 Village Rd,Northway,AK,99764,2240,62.961784,-141.934161,10,3,62,ccd+soa
+020005000028,020005000028,0200078,Tok School,combined,PK-12,public,regular,0200050,Alaska Gateway School District,249 Jon Summar Way,Tok,AK,99780,2240,63.327597,-142.979692,4,3,178,ccd+soa
+020005000424,020005000424,0200079,Tanacross School,elementary,PK-8,public,regular,0200050,Alaska Gateway School District,100 Main St,Tanacross,AK,99776,2240,63.376298,-143.355967,,,9,ccd+soa
+020005000528,020005000528,0200080,Tetlin School,combined,PK-12,public,regular,0200050,Alaska Gateway School District,100 Main St,Tetlin,AK,99779,2240,63.13808,-142.519672,1,,34,ccd+soa
+020006000029,020006000029,0200081,Cordova Jr/Sr High School,high,7-12,public,regular,0200060,Cordova City School District,100 Fisherman Ave,Cordova,AK,99574,2063,60.540335,-145.758854,7,1,135,ccd+soa
+020006000627,020006000627,0200082,Mt. Eccles Elementary,elementary,PK-6,public,regular,0200060,Cordova City School District,201 Adams Ave,Cordova,AK,99574,2063,60.54358,-145.756038,9,,226,ccd+soa
+020006000750,020006000750,0201339,Cordova School District Innovative Learning,combined,K-12,public,regular,0200060,Cordova City School District,100 Fisherman Ave,Cordova,AK,99574,2063,60.540335,-145.758854,,,1,ccd+soa
+020007000031,020007000031,0200083,Chistochina School,combined,K-12,public,,0200070,Copper River School District,Mile 325 Tok Cutoff,Glennallen,AK,99588,,62.566521,-144.665665,,,,soa
+020007000034,020007000034,0200086,Glennallen Elementary,elementary,PK-6,public,regular,0200070,Copper River School District,1976 Aurora Dr,Glennallen,AK,99588,2066,62.11293,-145.526532,4,,117,ccd+soa
+020007000036,020007000036,0200087,Kenny Lake School,combined,PK-12,public,regular,0200070,Copper River School District,Mile 5 Edgerton Hwy,Copper Center,AK,99573,2066,61.726731,-145.008097,9,1,58,ccd+soa
+020007000039,020007000039,0200088,Glennallen Jr/Sr High School,high,7-12,public,regular,0200070,Copper River School District,1976 Aurora Dr,Glennallen,AK,99588,2066,62.11293,-145.526532,5,2,118,ccd+soa
+020007000398,020007000398,0200090,Upstream Learning Correspondence,combined,PK-12,public,regular,0200070,Copper River School District,1976 Aurora Dr,Glennallen,AK,99588,2066,62.11293,-145.526532,8,,120,ccd+soa
+020007000583,020007000583,0200091,Slana School,combined,PK-12,public,regular,0200070,Copper River School District,Mile 4 Nabesna Rd,Slana,AK,99586,2066,62.705118,-143.958155,10,1,10,ccd+soa
+020009000038,020009000038,0200093,Craig High School,high,9-12,public,regular,0200090,Craig City School District,100 Panther Way,Craig,AK,99921,2198,55.488495,-133.128001,7,,75,ccd+soa
+020009000160,020009000160,0200578,PACE Correspondence,combined,K-12,public,regular,0200090,Craig City School District,100 School Road Upper,Craig,AK,99921,2198,55.475526,-133.1372,3,1,469,ccd+soa
+020009000433,020009000433,0200613,Craig Middle School,middle,6-8,public,regular,0200090,Craig City School District,100 School Road Lower,Craig,AK,99921,2198,55.475526,-133.1372,5,,58,ccd+soa
+020009000629,020009000629,0200094,Craig Elementary,elementary,PK-5,public,regular,0200090,Craig City School District,100 School Road Upper,Craig,AK,99921,2198,55.475526,-133.1372,8,1,94,ccd+soa
+020010000434,020010000434,0200614,New Horizons High School,high,9-12,public,,0200100,Delta Greely School District,2610 Isabel Ave,Delta Junction,AK,99737,,64.042595,-145.71431,,1,,soa
+020010000510,020010000510,0200643,Gerstle River School,combined,K-12,public,regular,0200100,Delta/Greely School District,Milepost 1392 Alaska Hwy,Delta Junction,AK,99737,2240,63.860488,-144.860347,8,,36,ccd+soa
+020010000559,020010000559,0200096,Delta Junction Elementary,elementary,PK-5,public,regular,0200100,Delta/Greely School District,2659 Nistler Rd,Delta Junction,AK,99737,2240,64.040096,-145.710895,7,,335,ccd+soa
+020010000599,020010000599,0200097,Alaska Homeschool,combined,PK-12,public,regular,0200100,Delta/Greely School District,1680 N Clearwater Ave,Delta Junction,AK,99737,2240,64.043116,-145.711175,7,,309,ccd+soa
+020010000630,020010000630,0200098,Delta Junction Senior High School,high,9-12,public,regular,0200100,Delta/Greely School District,1655 N Clearwater Ave,Delta Junction,AK,99737,2240,64.042597,-145.714013,6,1,159,ccd+soa
+020010000764,020010000764,0201349,Delta Junction Junior High School,middle,6-8,public,regular,0200100,Delta/Greely School District,1655 N Clearwater Ave,Delta Junction,AK,99737,2240,64.042597,-145.714013,5,,167,ccd+soa
+020012000042,020012000042,0200101,Dillingham Elementary,elementary,PK-5,public,regular,0200120,Dillingham City School District,565 Seward St,Dillingham,AK,99576,2070,59.043634,-158.466969,3,,179,ccd+soa
+020012000634,020012000634,0200102,Dillingham Middle/High School,high,6-12,public,regular,0200120,Dillingham City School District,565 Seward St,Dillingham,AK,99576,2070,59.042379,-158.464858,4,1,224,ccd+soa
+02001294,02001294,0200520,Ketchikan Christian Academy,combined,2-12,private,,,,P.O. Box 7400,Ketchikan,AK,99901,,55.34901,-131.664703,,1,,soa
+020013000044,020013000044,0200103,Sidney C. Huntington Elementary,elementary,PK-6,public,regular,0200130,Galena City School District,299 Antoski Ave,Galena,AK,99741,2290,64.746135,-156.878509,3,1,60,ccd+soa
+020013000252,020013000252,0200104,Galena Interior Learning Academy (GILA),high,9-12,public,regular,0200130,Galena City School District,359 Challenger,Galena,AK,99741,2290,64.741777,-156.954394,4,2,186,ccd+soa
+020013000253,020013000253,0200105,Interior Distance Education of Alaska (IDEA),combined,PK-12,public,regular,0200130,Galena City School District,2157 Van Horn Rd,Fairbanks,AK,99701,2090,64.81243,-147.768486,6,2,7486,ccd+soa
+020013000635,020013000635,0200106,Sidney C. Huntington Jr/Sr High School,high,7-12,public,regular,0200130,Galena City School District,299 Antoski Ave,Galena,AK,99741,2290,64.746135,-156.878509,6,,36,ccd+soa
+02001308,02001308,0200655,Banner Chritian Academy,combined,"K-1, 3-4, 6-7, 9, 11",private,,,,12101 Brayton Dr,Anchorage,AK,99516,,61.110241,-149.850189,,,,soa
+02001352,02001352,0200522,Anchor Lutheran School,combined,PK-8,private,,,,8100 Arctic Boulevard,Anchorage,AK,99518,,61.14764,-149.894028,,6,,soa
+02001443,02001443,0200524,Grace Christian School,combined,K-12,private,,,,12407 Pintail Street,Anchorage,AK,99516,,61.107143,-149.817947,,12,,soa
+02001487,02001487,0200526,Wings Christian Academy,combined,"PK, K-12",private,,,,39030 Kalifornsky Beach Road,Kenai,AK,99611,,60.500622,-151.275726,,1,,soa
+02001498,02001498,0200527,Kalifonsky Christian School,combined,K-8,private,,,,P.O. Box 3339,Soldotna,AK,99669,,60.474701,-151.136002,,,,soa
+020015000046,020015000046,0200107,Houghtaling Elementary,elementary,PK-6,public,regular,0200150,Ketchikan Gateway Borough School District,2940 Baranof,Ketchikan,AK,99901,2130,55.355289,-131.682718,3,2,289,ccd+soa
+020015000047,020015000047,0200108,Ketchikan High School,high,9-12,public,regular,0200150,Ketchikan Gateway Borough School District,2610 4th Ave,Ketchikan,AK,99901,2130,55.353558,-131.677936,6,,516,ccd+soa
+020015000048,020015000048,0200109,Revilla Jr/Sr High School,high,7-12,public,alternative,0200150,Ketchikan Gateway Borough School District,3131 Baranof Ave,Ketchikan,AK,99901,2130,55.354597,-131.682928,4,2,107,ccd+soa
+020015000050,020015000050,0200110,Schoenbar Middle School,middle,7-8,public,regular,0200150,Ketchikan Gateway Borough School District,217 Schoenbar,Ketchikan,AK,99901,2130,55.344813,-131.637405,3,4,267,ccd+soa
+020015000052,020015000052,0200112,Fawn Mountain Elementary,elementary,PK-6,public,regular,0200150,Ketchikan Gateway Borough School District,400 Old Homestead Rd,Ketchikan,AK,99901,2130,55.311958,-131.569596,4,3,223,ccd+soa
+020015000306,020015000306,,Ketchikan Charter School,elementary,K-8,charter,regular,0200150,Ketchikan Gateway Borough School District,410 Schoenbar Rd,Ketchikan,AK,99901,2130,55.347575,-131.640006,,,189,ccd
+020015000427,020015000427,0200114,Fast Track,combined,K-12,public,regular,0200150,Ketchikan Gateway Borough School District,2610 4th Avenue,Ketchikan,AK,99901,2130,55.353558,-131.677936,2,,83,ccd+soa
+020015000523,020015000523,,Tongass School of Arts and Sciences Charter School,elementary,PK-6,charter,regular,0200150,Ketchikan Gateway Borough School District,410 Schoenbar Rd,Ketchikan,AK,99901,2130,55.347575,-131.640006,,,141,ccd
+020015000584,020015000584,0200115,Point Higgins School,elementary,PK-6,public,regular,0200150,Ketchikan Gateway Borough School District,981 North Point Higgins Rd NTG,Ketchikan,AK,99901,2130,55.469813,-131.821401,6,,234,ccd+soa
+02001534,02001534,0200529,Kodiak Christian School,combined,PK-8,private,,,,3300 East Rezanof Drive,Kodiak,AK,99615,,57.809948,-152.353607,,,,soa
+02001589,02001589,0200530,Golden Heart Christian School,combined,2-8,private,,,,1809 Farmers Loop Road,Fairbanks,AK,99709,,64.873833,-147.821365,,,,soa
+02001603,02001603,0200531,Far North Christian School,combined,"PK, K-10",private,,,,1110 20th Avenue,Fairbanks,AK,99701,,64.829323,-147.729111,,2,,soa
+02001614,02001614,0200532,Bible Baptist Christian School,combined,"2-4, 6, 9-12",private,,,,32 Adak Ave,Fairbanks,AK,99701,,64.84906,-147.691071,,,,soa
+02001625,02001625,0200533,North Pole Christian School,elementary,PK-3,private,,,,2936 Badger Road,North Pole,AK,99705,,64.776146,-147.363174,,1,,soa
+02001647,02001647,0200642,Sapa Christian School,elementary,1,private,,,,Hc 60 Box 289,Copper Center,AK,99573,,61.7234,-144.896805,,,,soa
+020018000053,020018000053,0200116,Abbott Loop Elementary School,elementary,"PK, K-6",public,,0200180,Anchorage School District,8427 Lake Otis Parkway,Anchorage,AK,99507,,61.144005,-149.83255,5,4,,soa
+020018000054,020018000054,0200117,Airport Heights Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,1510 Alder Dr,Anchorage,AK,99508,2020,61.207096,-149.829764,3,6,272,ccd+soa
+020018000056,020018000056,,Aurora Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,5085 10th St,JBER,AK,99506,2020,61.237295,-149.863361,,,488,ccd
+020018000057,020018000057,0200119,Bartlett High School,combined,PK-12,public,regular,0200180,Anchorage School District,1101 Golden Bear Dr,Anchorage,AK,99504,2020,61.232204,-149.7332,4,3,1416,ccd+soa
+020018000058,020018000058,0200120,Baxter Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,2991 Baxter Rd,Anchorage,AK,99504,2020,61.193233,-149.761245,2,1,293,ccd+soa
+020018000059,020018000059,0200121,Bayshore Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,10500 Bayshore Dr,Anchorage,AK,99515,2020,61.125555,-149.940139,9,6,434,ccd+soa
+020018000060,020018000060,,Birchwood ABC Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,17010 Birchtree St,Eagle River,AK,99567,2020,61.373888,-149.531876,,,239,ccd
+020018000062,020018000062,0200124,Campbell STEM Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,7206 Rovenna St,Anchorage,AK,99518,2020,61.155036,-149.900826,7,3,394,ccd+soa
+020018000063,020018000063,0200125,Central Middle School of Science,middle,7-8,public,regular,0200180,Anchorage School District,1405 E St,Anchorage,AK,99501,2020,61.208124,-149.88934,2,4,376,ccd+soa
+020018000064,020018000064,0200126,Clark Middle School,middle,6-8,public,regular,0200180,Anchorage School District,150 South Bragaw St,Anchorage,AK,99508,2020,61.22296,-149.811335,1,3,772,ccd+soa
+020018000065,020018000065,0200127,Chester Valley Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,1751 Patterson Rd,Anchorage,AK,99504,2020,61.204805,-149.747388,2,1,227,ccd+soa
+020018000066,020018000066,0200128,Chinook Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,3101 W 88th Ave,Anchorage,AK,99502,2020,61.141828,-149.939279,3,,474,ccd+soa
+020018000067,020018000067,0200129,Chugach Optional Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,1205 E St,Anchorage,AK,99501,2020,61.210443,-149.890461,9,6,265,ccd+soa
+020018000068,020018000068,,Chugiak Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,19932 Old Glenn Hwy,Chugiak,AK,99567,2020,61.400559,-149.463546,,,466,ccd
+020018000069,020018000069,,Chugiak High School,high,9-12,public,regular,0200180,Anchorage School District,16525 S Birchwood Loop Rd,Chugiak,AK,99567,2020,61.369301,-149.534616,,,912,ccd
+020018000070,020018000070,0200132,College Gate Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,3101 Sunflower St,Anchorage,AK,99508,2020,61.192782,-149.782884,5,1,413,ccd+soa
+020018000071,020018000071,0200133,Creekside Park Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,7500 E 6th Ave,Anchorage,AK,99504,2020,61.216396,-149.741964,2,4,384,ccd+soa
+020018000072,020018000072,0200134,Denali Montessori Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,148 East Ninth Ave,Anchorage,AK,99501,2020,61.213281,-149.881113,4,1,378,ccd+soa
+020018000073,020018000073,0200135,Dimond High School,high,9-12,public,regular,0200180,Anchorage School District,2909 W 88th Ave,Anchorage,AK,99502,2020,61.142796,-149.935215,6,6,1406,ccd+soa
+020018000074,020018000074,,Eagle River Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,19900 Old Eagle River Rd,Eagle River,AK,99577,2020,61.319485,-149.569769,,,325,ccd
+020018000075,020018000075,0200137,Bettye Davis East Anchorage High School,high,9-12,public,regular,0200180,Anchorage School District,4025 E Northern Lights Blvd,Anchorage,AK,99508,2020,61.199754,-149.805025,5,6,1681,ccd+soa
+020018000076,020018000076,0200138,Dr. Etheldra Davis - Fairview Elementary School,elementary,PK-6,public,regular,0200180,Anchorage School District,1327 Nelchina St,Anchorage,AK,99501,2020,61.210246,-149.855586,2,1,399,ccd+soa
+020018000077,020018000077,,Girdwood School,elementary,PK-8,public,regular,0200180,Anchorage School District,680 Hightower,Girdwood,AK,99587,2020,60.968693,-149.127653,,,175,ccd
+020018000078,020018000078,0200140,Gladys Wood Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,7001 Cranberry St,Anchorage,AK,99502,2020,61.157337,-149.935578,6,2,294,ccd+soa
+020018000082,020018000082,0200142,Huffman Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,12000 Lorraine St,Anchorage,AK,99516,2020,61.111382,-149.808302,9,8,325,ccd+soa
+020018000083,020018000083,0200143,Inlet View Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,1219 N St,Anchorage,AK,99501,2020,61.210173,-149.906772,6,5,233,ccd+soa
+020018000086,020018000086,0200146,Lake Otis Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,3331 Lake Otis Pkwy,Anchorage,AK,99508,2020,61.191006,-149.837101,3,2,337,ccd+soa
+020018000087,020018000087,0200147,Tudor Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,1666 Cache Dr,Anchorage,AK,99507,2020,61.173912,-149.850602,5,2,334,ccd+soa
+020018000088,020018000088,0200148,Turnagain Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,3500 W Northern Lights Blvd,Anchorage,AK,99517,2020,61.194333,-149.948227,6,7,296,ccd+soa
+020018000089,020018000089,0200149,Mountain View Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,4005 Mcphee Ave,Anchorage,AK,99508,2020,61.231843,-149.807035,2,,272,ccd+soa
+020018000092,020018000092,0200151,Muldoon Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,525 Cherry St,Anchorage,AK,99504,2020,61.218323,-149.719984,3,2,436,ccd+soa
+020018000093,020018000093,0200152,North Star Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,605 W Fireweed Ln,Anchorage,AK,99503,2020,61.199834,-149.893619,4,3,387,ccd+soa
+020018000094,020018000094,0200153,Northern Lights ABC K-8 School,elementary,PK-8,public,regular,0200180,Anchorage School District,2424 East Dowling Rd,Anchorage,AK,99507,2020,61.165416,-149.835334,9,13,572,ccd+soa
+020018000095,020018000095,0200154,Northwood ABC,elementary,PK-6,public,regular,0200180,Anchorage School District,4807 Northwood Dr,Anchorage,AK,99517,2020,61.176346,-149.925141,3,5,290,ccd+soa
+020018000096,020018000096,0200155,Nunaka Valley Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,1905 Twining Dr,Anchorage,AK,99504,2020,61.203463,-149.776051,4,3,207,ccd+soa
+020018000097,020018000097,0200156,O'Malley Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,11100 Rockridge Dr,Anchorage,AK,99516,2020,61.120276,-149.768366,9,4,374,ccd+soa
+020018000098,020018000098,0200157,Ocean View Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,11911 Johns Rd,Anchorage,AK,99515,2020,61.112839,-149.877085,5,4,367,ccd+soa
+020018000099,020018000099,0200579,Orion Elementary School,elementary,PK-6,public,regular,0200180,Anchorage School District,5112 Arctic Warrior Dr,JBER,AK,99506,2020,61.234393,-149.859688,9,7,446,ccd+soa
+020018000101,020018000101,0200158,Polaris K-12 School,combined,K-12,public,regular,0200180,Anchorage School District,6200 Ashwood St,Anchorage,AK,99507,2020,61.164783,-149.853932,8,13,497,ccd+soa
+020018000102,020018000102,0200159,Ptarmigan Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,888 Edwards St,Anchorage,AK,99504,2020,61.214235,-149.765324,4,5,393,ccd+soa
+020018000103,020018000103,0200160,Rabbit Creek Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,13650 Lake Otis Pkwy,Anchorage,AK,99516,2020,61.096725,-149.835006,9,9,427,ccd+soa
+020018000104,020018000104,,Alpenglow Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,19201 Driftwood Bay Dr,Eagle River,AK,99577,2020,61.301345,-149.524148,,,342,ccd
+020018000105,020018000105,0200162,Rogers Park Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,1400 E Northern Lights Blvd,Anchorage,AK,99508,2020,61.193731,-149.85576,7,3,428,ccd+soa
+020018000106,020018000106,0200163,Romig Middle School,middle,7-8,public,regular,0200180,Anchorage School District,2500 Minnesota Dr,Anchorage,AK,99503,2020,61.19828,-149.914896,4,3,705,ccd+soa
+020018000107,020018000107,0200164,Russian Jack Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,4300 E 20th Ave,Anchorage,AK,99508,2020,61.20088,-149.799439,2,2,278,ccd+soa
+020018000108,020018000108,0200165,Sand Lake Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,7500 Jewel Lake Rd,Anchorage,AK,99502,2020,61.152586,-149.953834,5,3,468,ccd+soa
+020018000109,020018000109,0200166,S.A.V.E. High School,high,9-12,public,alternative,0200180,Anchorage School District,410 East 56th,Anchorage,AK,99518,2020,61.169684,-149.874234,,,181,ccd+soa
+020018000110,020018000110,0200167,Benny Benson Alternative High School,high,9-12,public,alternative,0200180,Anchorage School District,4515 Campbell Airstrip Rd,Anchorage,AK,99507,2020,61.179553,-149.759556,2,,319,ccd+soa
+020018000112,020018000112,0200168,Scenic Park Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,3933 Patterson Rd,Anchorage,AK,99504,2020,61.185411,-149.747105,5,5,393,ccd+soa
+020018000115,020018000115,0200170,Steller Secondary School,high,7-12,public,regular,0200180,Anchorage School District,2508 Blueberry Ln,Anchorage,AK,99503,2020,61.197755,-149.893314,9,2,250,ccd+soa
+020018000116,020018000116,0200171,Susitna Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,7500 Tyone Circle,Anchorage,AK,99504,2020,61.19824,-149.737824,3,5,385,ccd+soa
+020018000117,020018000117,0200172,Taku Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,701 E 72nd Ave,Anchorage,AK,99518,2020,61.156443,-149.869519,4,2,300,ccd+soa
+020018000118,020018000118,,Ursa Minor Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,336 Hoonah Ave,JBER,AK,99505,2020,61.246814,-149.687397,,,344,ccd
+020018000119,020018000119,0200174,Wendler Middle School,middle,7-8,public,regular,0200180,Anchorage School District,2905 Lake Otis rkwy,Anchorage,AK,99508,2020,61.193871,-149.836286,2,5,384,ccd+soa
+020018000120,020018000120,0200175,West High School,high,9-12,public,regular,0200180,Anchorage School District,1700 Hillcrest Dr,Anchorage,AK,99517,2020,61.200929,-149.917099,5,4,1768,ccd+soa
+020018000121,020018000121,0200176,Whaley School,combined,PK-12,public,regular,0200180,Anchorage School District,2220 Nichols St,Anchorage,AK,99508,2020,61.200673,-149.814573,1,,316,ccd+soa
+020018000122,020018000122,0200177,Williwaw Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,1200 San Antonio St,Anchorage,AK,99508,2020,61.211295,-149.797317,2,3,334,ccd+soa
+020018000123,020018000123,0200178,Willow Crest Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,1004 W Tudor Rd,Anchorage,AK,99503,2020,61.180133,-149.903202,3,2,320,ccd+soa
+020018000124,020018000124,0200179,Wonder Park Elementary,elementary,PK-5,public,regular,0200180,Anchorage School District,5101 E 4th Ave,Anchorage,AK,99508,2020,61.219631,-149.785006,2,4,285,ccd+soa
+020018000147,020018000147,0200180,Kasuun Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,4000 E 68th Ave,Anchorage,AK,99507,2020,61.158125,-149.808123,6,1,426,ccd+soa
+020018000149,020018000149,0200181,Kincaid Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,4900 Raspberry Rd,Anchorage,AK,99502,2020,61.157312,-149.970907,6,3,435,ccd+soa
+020018000151,020018000151,0200182,Lake Hood Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,3601 W 40th Ave,Anchorage,AK,99517,2020,61.185334,-149.952219,6,,232,ccd+soa
+020018000154,020018000154,0200183,William Tyson Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,2801 Richmond Ave,Anchorage,AK,99508,2020,61.227004,-149.825327,4,,351,ccd+soa
+020018000172,020018000172,,Aquarian Charter School,elementary,K-6,charter,regular,0200180,Anchorage School District,1705 W 32nd Ave,Anchorage,AK,99517,2020,61.192407,-149.916872,,,390,ccd
+020018000178,020018000178,,Family Partnership Correspondence School,combined,K-12,public,regular,0200180,Anchorage School District,4400 Business Park Blvd # B22,Anchorage,AK,99503,2020,61.179836,-149.889683,,,984,ccd
+020018000229,020018000229,,Mirror Lake Middle School,middle,6-8,public,regular,0200180,Anchorage School District,22901 Lake Hill Dr,Chugiak,AK,99567,2020,61.427207,-149.424613,,,549,ccd
+020018000341,020018000341,0200589,Alaska State School for Deaf and Hard of Hearing,combined,PK-12,public,regular,0200180,Anchorage School District,5530 E Northern Lights Blvd,Anchorage,AK,99504,2020,61.193958,-149.775759,1,,24,ccd+soa
+020018000390,020018000390,0200596,Trailside Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,5151 Abbott Rd,Anchorage,AK,99507,2020,61.139811,-149.787951,8,2,427,ccd+soa
+020018000399,020018000399,0201331,The New Path High School,combined,7-12,public,,0200180,Anchorage School District,1400 East 4th Ave,Anchorage,AK,99507,,61.218491,-149.857025,,,,soa
+020018000401,020018000401,0200191,Martin Luther King Jr. Technical High School,high,10-12,public,vocational,0200180,Anchorage School District,2650 E Northern Lights Blvd,Anchorage,AK,99508,2020,61.193123,-149.832869,,1,106,ccd+soa
+020018000432,020018000432,0200192,McLaughlin Secondary School,high,6-12,public,alternative,0200180,Anchorage School District,2600 Providence Dr,Anchorage,AK,99508,2020,61.186973,-149.833637,3,,75,ccd+soa
+020018000454,020018000454,0200654,South Anchorage High School,high,9-12,public,regular,0200180,Anchorage School District,13400 Elmore Rd,Anchorage,AK,99516,2020,61.100283,-149.808494,7,14,1286,ccd+soa
+020018000458,020018000458,,Eagle River High School,high,9-12,public,regular,0200180,Anchorage School District,8701 Yosemite Dr,Eagle River,AK,99577,2020,61.298507,-149.57236,,,794,ccd
+020018000459,020018000459,,Winterberry School,elementary,K-8,charter,regular,0200180,Anchorage School District,4802 Bryn Mawr Ct,Anchorage,AK,99508,2020,61.194615,-149.792333,,,258,ccd
+020018000460,020018000460,,Eagle Academy Charter School,elementary,K-8,charter,regular,0200180,Anchorage School District,10901 Mausel St Ste 101,Eagle River,AK,99577,2020,61.319213,-149.579442,,,205,ccd
+020018000504,020018000504,0200193,Government Hill Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,525 Bluff Dr,Anchorage,AK,99501,2020,61.233668,-149.870514,4,3,478,ccd+soa
+020018000505,020018000505,,Gruening Middle School,middle,6-8,public,regular,0200180,Anchorage School District,9601 Lee St,Eagle River,AK,99577,2020,61.306684,-149.548209,,,596,ccd
+020018000506,020018000506,0200195,Klatt Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,11900 Puma St,Anchorage,AK,99515,2020,61.112675,-149.909458,5,3,340,ccd+soa
+020018000530,020018000530,,Frontier Charter School,combined,K-12,charter,regular,0200180,Anchorage School District,400 W Northern Lights Blvd #9,Anchorage,AK,99503,2020,61.194914,-149.891223,,,628,ccd
+020018000531,020018000531,0200198,Service High School,high,9-12,public,regular,0200180,Anchorage School District,5577 Abbott Rd,Anchorage,AK,99507,2020,61.139047,-149.781301,6,3,1536,ccd+soa
+020018000532,020018000532,,Ravenwood Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,9500 Wren Ln,Eagle River,AK,99577,2020,61.30583,-149.505261,,,461,ccd
+020018000533,020018000533,0200200,Bear Valley Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,15001 Mountain Air Dr,Anchorage,AK,99516,2020,61.084058,-149.749358,10,3,382,ccd+soa
+020018000534,020018000534,0200201,Hanshew Middle School,middle,7-8,public,regular,0200180,Anchorage School District,10121 Lake Otis Pkwy,Anchorage,AK,99507,2020,61.130299,-149.830446,3,15,583,ccd+soa
+020018000555,020018000555,,Highland Academy Charter,high,6-12,charter,regular,0200180,Anchorage School District,5530 E Northern Lights Ste 1,Anchorage,AK,99504,2020,61.193958,-149.775759,,,178,ccd
+020018000561,020018000561,0200202,Spring Hill Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,9911 Lake Otis Pwky,Anchorage,AK,99507,2020,61.133057,-149.829391,2,4,367,ccd+soa
+020018000562,020018000562,0200203,Mears Middle School,middle,7-8,public,regular,0200180,Anchorage School District,2700 W 100th,Anchorage,AK,99515,2020,61.128925,-149.931428,3,7,683,ccd+soa
+020018000598,020018000598,,Fire Lake Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,13801 Harry McDonald Rd,Eagle River,AK,99577,2020,61.344943,-149.547856,,,215,ccd
+020018000713,020018000713,0200206,Bowman Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,11700 Gregory Rd,Anchorage,AK,99516,2020,61.114945,-149.845382,6,4,572,ccd+soa
+020018000729,020018000729,0200933,Nicholas J. Begich Middle School,middle,6-8,public,regular,0200180,Anchorage School District,7440 Creekside Center Dr,Anchorage,AK,99504,2020,61.208203,-149.743084,2,5,874,ccd+soa
+020018000732,020018000732,,Rilke Schule Charter School,elementary,K-8,charter,regular,0200180,Anchorage School District,650 W International Airport Rd,Anchorage,AK,99507,2020,61.161904,-149.848426,,,467,ccd
+020018000736,020018000736,,Alaska Native Cultural Charter School,elementary,PK-8,charter,regular,0200180,Anchorage School District,4025 E Northern Lights Blvd,Anchorage,AK,99508,2020,61.199754,-149.805025,,,274,ccd
+020018000756,020018000756,0201342,AKChoice K-12 Learning,combined,K-12,public,regular,0200180,Anchorage School District,616 W 10th Ave,Anchorage,AK,99501,2020,61.212234,-149.894307,4,,273,ccd+soa
+020018000760,020018000760,,Anchorage STrEaM Academy,middle,6-8,charter,regular,0200180,Anchorage School District,7801 E 32nd Ave,Anchorage,AK,99504,2020,61.192258,-149.735536,,,179,ccd
+020018000763,020018000763,0201350,Alaska Middle College School,high,11-12,public,regular,0200180,Anchorage School District,2650 E Northern Lights Blvd,Eagle River,AK,99508,2020,61.193123,-149.832869,8,,276,ccd+soa
+020018010080,020018010080,,Homestead Elementary,elementary,PK-6,public,regular,0200180,Anchorage School District,18001 Baranoff St,Eagle River,AK,99577,2020,61.314932,-149.546652,,,315,ccd
+020018010162,020018010162,0200184,Goldenview Middle School,middle,7-8,public,regular,0200180,Anchorage School District,15800 Goldenview Dr,Anchorage,AK,99516,2020,61.078161,-149.778446,5,3,668,ccd+soa
+020021000125,020021000125,0200208,HomeBRIDGE,combined,PK-12,public,regular,0200210,Juneau Borough School District,1415 Glacier Ave - Marie Drake,Juneau,AK,99801,2110,58.303484,-134.42692,5,,192,ccd+soa
+020021000127,020021000127,0200209,Auke Bay Elementary,elementary,PK-5,public,regular,0200210,Juneau Borough School District,11860 Glacier Hwy,Juneau,AK,99801,2110,58.388986,-134.647892,5,4,319,ccd+soa
+020021000129,020021000129,0200210,Floyd Dryden Middle School,middle,6-8,public,regular,0200210,Juneau Borough School District,3800 Mendenhall Loop Rd,Juneau,AK,99801,2110,58.388179,-134.568169,3,2,370,ccd+soa
+020021000130,020021000130,,Sayeik: Gastineau Community School,elementary,PK-5,public,regular,0200210,Juneau Borough School District,1507 3rd St,Juneau,AK,99824,2110,58.279375,-134.400955,,,263,ccd
+020021000131,020021000131,0200212,Sit Eeti Shaanax - Glacier Valley School,elementary,PK-5,public,regular,0200210,Juneau Borough School District,3400 Tongass Blvd,Juneau,AK,99801,2110,58.382968,-134.571348,3,3,298,ccd+soa
+020021000132,020021000132,0200213,Harborview Elementary,elementary,PK-5,public,regular,0200210,Juneau Borough School District,1255 Glacier Ave,Juneau,AK,99801,2110,58.303201,-134.425604,6,4,310,ccd+soa
+020021000133,020021000133,0200214,Juneau-Douglas High School: Yadaa.at Kale,high,9-12,public,regular,0200210,Juneau Borough School District,1639 Glacier Ave,Juneau,AK,99801,2110,58.305326,-134.429418,7,2,561,ccd+soa
+020021000134,020021000134,0200215,Dzantik'i Heeni Middle School,middle,6-8,public,regular,0200210,Juneau Borough School District,1600 Renninger St,Juneau,AK,99801,2110,58.363095,-134.514533,5,1,437,ccd+soa
+020021000265,020021000265,0200216,Kax_dig_oowu Heen Elementary School,elementary,PK-5,public,regular,0200210,Juneau Borough School District,2901 Riverside Dr,Juneau,AK,99801,2110,58.374939,-134.591475,2,1,262,ccd+soa
+020021000268,020021000268,,Juneau Community Charter School,elementary,K-8,charter,regular,0200210,Juneau Borough School District,1639 Glacier Ave Rm 115,Juneau,AK,99801,2110,58.305326,-134.429418,,,76,ccd
+020021000396,020021000396,0200597,Johnson Youth Center,high,5-12,public,alternative,0200210,Juneau Borough School District,3252 Hospital Dr,Juneau,AK,99801,2110,58.329568,-134.467695,1,,8,ccd+soa
+020021000508,020021000508,0200218,Mendenhall River Community School,elementary,PK-5,public,regular,0200210,Juneau Borough School District,9001 Mendenhall Loop Rd,Juneau,AK,99801,2110,58.401612,-134.58359,4,3,294,ccd+soa
+020021000737,020021000737,0200939,Thunder Mountain High School,high,9-12,public,regular,0200210,Juneau Borough School District,3101 Dimond Park Loop,Juneau,AK,99801,2110,58.379312,-134.591021,6,5,589,ccd+soa
+020021000738,020021000738,0200940,Yaakoosge Daakahidi Alt. H.S.,high,9-12,public,alternative,0200210,Juneau Borough School District,1415 Glacier Ave - Marie Drake,Juneau,AK,99801,2110,58.303484,-134.42692,3,,88,ccd+soa
+020021000755,020021000755,0201344,Montessori Borealis Public Alternative School,elementary,PK-8,public,regular,0200210,Juneau Borough School District,1415 Glacier Ave - Marie Drake,Juneau,AK,99801,2110,58.303484,-134.42692,4,,198,ccd+soa
+020024000035,020024000035,0200219,Pacific High School,high,9-12,public,alternative,0200240,Sitka School District,509 Lincoln,Sitka,AK,99835,2220,57.051582,-135.330326,3,1,45,ccd+soa
+020024000135,020024000135,0200220,Baranof Elementary,elementary,PK-1,public,regular,0200240,Sitka School District,305 Baranof St,Sitka,AK,99835,2220,57.053438,-135.331056,,1,160,ccd+soa
+020024000136,020024000136,0200221,Blatchley Middle School,middle,6-8,public,regular,0200240,Sitka School District,601 Halibut Point Rd,Sitka,AK,99835,2220,57.056129,-135.344794,6,4,248,ccd+soa
+020024000142,020024000142,0200582,Sitka REACH,combined,K-12,public,regular,0200240,Sitka School District,305 Baranof St,Sitka,AK,99835,2220,57.053438,-135.331056,,,78,ccd+soa
+020024000143,020024000143,0200222,Sitka High School,high,9-12,public,regular,0200240,Sitka School District,1000 Lake St,Sitka,AK,99835,2220,57.062237,-135.34095,7,,335,ccd+soa
+020024000638,020024000638,0200223,Keet Gooshi Heen Elementary,elementary,2-5,public,regular,0200240,Sitka School District,307 Kashevaroff,Sitka,AK,99835,2220,57.064534,-135.351162,7,,277,ccd+soa
+020027000144,020027000144,0200224,Haines Elementary,elementary,PK-8,public,regular,0200270,Haines Borough School District,604 Haines Hwy,Haines,AK,99827,2100,59.234574,-135.453573,8,1,179,ccd+soa
+020027000639,020027000639,0200226,Haines High School,high,9-12,public,regular,0200270,Haines Borough School District,604 Haines Hwy,Haines,AK,99827,2100,59.234574,-135.453573,6,1,66,ccd+soa
+020027000670,020027000670,0200228,Haines Home School,combined,K-12,public,regular,0200270,Haines Borough School District,604 Haines Hwy,Haines,AK,99827,2100,59.234574,-135.453573,,,27,ccd+soa
+020030000146,020030000146,0200229,Hoonah City School,combined,PK-12,public,regular,0200300,Hoonah City School District,366 Garteeni Hwy,Hoonah,AK,99829,2105,58.108798,-135.442182,6,,113,ccd+soa
+020030000641,020030000641,0200230,Hoonah Jr/Sr High School,combined,6-12,public,,0200300,Hoonah City School District,366 Garteeni Highway,Hoonah,AK,99829,,58.108238,-135.439484,1,,,soa
+020033000148,020033000148,0201335,Hydaburg School,combined,PK-12,public,regular,0200330,Hydaburg City School District,100 Totem Pole Ln,Hydaburg,AK,99922,2198,55.207545,-132.825933,9,,73,ccd+soa
+020033000746,020033000746,0200231,Totem Correspondence School,combined,PK-12,public,regular,0200330,Hydaburg City School District,100 Totem Pole Ln,Hydaburg,AK,99922,2198,55.207545,-132.825933,1,,43,ccd+soa
+020036000150,020036000150,0200233,Kake Elementary & High School,combined,PK-12,public,regular,0200360,Kake City School District,175 Library Place,Kake,AK,99830,2198,56.977702,-133.947065,6,,107,ccd+soa
+020039000079,020039000079,0200235,Kenai Alternative High School,high,9-12,public,alternative,0200390,Kenai Peninsula Borough School District,705 Frontage Road Ste C,Kenai,AK,99611,2122,60.553799,-151.253696,,,49,ccd+soa
+020039000081,020039000081,0200236,Homer Flex School,high,9-12,public,alternative,0200390,Kenai Peninsula Borough School District,4122 Ben Walters Ln,Homer,AK,99603,2122,59.649981,-151.518955,5,1,34,ccd+soa
+020039000152,020039000152,0200237,Chapman School,elementary,PK-8,public,regular,0200390,Kenai Peninsula Borough School District,73286 School Ave,Anchor Point,AK,99556,2122,59.77662,-151.83394,3,2,160,ccd+soa
+020039000153,020039000153,0200238,Tebughna School,combined,PK-12,public,regular,0200390,Kenai Peninsula Borough School District,46400 D St,Tyonek,AK,99682,2122,61.068196,-151.143478,,,17,ccd+soa
+020039000155,020039000155,0200239,Cooper Landing School,combined,K-12,public,regular,0200390,Kenai Peninsula Borough School District,19030 Bean Creek Rd,Cooper Landing,AK,99572,2122,60.494995,-149.806138,,1,20,ccd+soa
+020039000156,020039000156,0200240,Paul Banks Elementary,elementary,PK-2,public,regular,0200390,Kenai Peninsula Borough School District,1340 East End Rd,Homer,AK,99603,2122,59.652548,-151.505751,,2,172,ccd+soa
+020039000157,020039000157,0200241,Nanwalek School,combined,PK-12,public,regular,0200390,Kenai Peninsula Borough School District,63550 Alexandrovsky St,Nanwalek,AK,99603,2122,59.354476,-151.920352,8,,81,ccd+soa
+020039000158,020039000158,0200242,Homer High School,high,9-12,public,regular,0200390,Kenai Peninsula Borough School District,600 E Fairview Ave,Homer,AK,99603,2122,59.651868,-151.528097,8,4,365,ccd+soa
+020039000159,020039000159,0200243,Hope School,combined,PK-12,public,regular,0200390,Kenai Peninsula Borough School District,64782 Nearhouse Ln,Hope,AK,99605,2122,60.917853,-149.622011,10,1,19,ccd+soa
+020039000163,020039000163,0200244,Moose Pass School,elementary,K-8,public,regular,0200390,Kenai Peninsula Borough School District,33752 Depot Rd,Moose Pass,AK,99631,2122,60.487523,-149.367748,,2,23,ccd+soa
+020039000164,020039000164,0200245,Nikolaevsk School,combined,PK-12,public,regular,0200390,Kenai Peninsula Borough School District,65524 Nikolaevsk,Nikolaevsk,AK,99556,2122,59.811384,-151.612927,10,2,27,ccd+soa
+020039000165,020039000165,0200246,Ninilchik School,combined,PK-12,public,regular,0200390,Kenai Peninsula Borough School District,15735 Sterling Hwy,Ninilchik,AK,99639,2122,60.043358,-151.675207,5,2,106,ccd+soa
+020039000168,020039000168,0200248,Port Graham School,combined,PK-12,public,regular,0200390,Kenai Peninsula Borough School District,63693 Graham Rd,Port Graham,AK,99603,2122,59.351643,-151.83221,5,,30,ccd+soa
+020039000169,020039000169,0200249,William H. Seward Elementary School,elementary,PK-5,public,regular,0200390,Kenai Peninsula Borough School District,606 Sea Lion Dr,Seward,AK,99664,2122,60.132594,-149.435911,4,1,223,ccd+soa
+020039000171,020039000171,0200250,Soldotna Elementary,elementary,PK-6,public,regular,0200390,Kenai Peninsula Borough School District,162 E Park Ave,Soldotna,AK,99669,2122,60.491918,-151.068765,4,3,253,ccd+soa
+020039000173,020039000173,0200251,Sterling Elementary,elementary,PK-6,public,regular,0200390,Kenai Peninsula Borough School District,35096 Sterling Hwy,Sterling,AK,99672,2122,60.537278,-150.796508,4,2,124,ccd+soa
+020039000175,020039000175,0200253,Susan B English School,combined,PK-12,public,regular,0200390,Kenai Peninsula Borough School District,365 Winifred Ave,Seldovia,AK,99663,2122,59.442217,-151.713651,9,,34,ccd+soa
+020039000176,020039000176,0200254,Tustumena Elementary,elementary,PK-6,public,regular,0200390,Kenai Peninsula Borough School District,58231 Sterling Hwy,Kasilof,AK,99610,2122,60.307798,-151.263775,7,,132,ccd+soa
+020039000274,020039000274,,Aurora Borealis Charter School,elementary,K-8,charter,regular,0200390,Kenai Peninsula Borough School District,705 Frontage Rd Ste A,Kenai,AK,99611,2122,60.554119,-151.254811,,,193,ccd
+020039000296,020039000296,,Fireweed Academy,elementary,K-6,charter,regular,0200390,Kenai Peninsula Borough School District,995 Soundview Ave,Homer,AK,99603,2122,59.6436,-151.56784,,,109,ccd
+020039000299,020039000299,0200258,West Homer Elementary,elementary,3-6,public,regular,0200390,Kenai Peninsula Borough School District,995 Soundview Ave Ste 1,Homer,AK,99603,2122,59.6436,-151.56784,6,3,209,ccd+soa
+020039000397,020039000397,0200598,Connections,combined,K-12,public,regular,0200390,Kenai Peninsula Borough School District,143 E. Park Avenue,Soldotna,AK,99669,2122,60.491095,-151.068076,7,1,1118,ccd+soa
+020039000399,020039000399,0200599,Spring Creek School,high,9-12,public,,0200390,Kenai Peninsula Borough School District,606 Sea Lion Ave,Seward,AK,99664,,60.131836,-149.436325,,,,soa
+020039000403,020039000403,0200259,Redoubt Elementary,elementary,PK-6,public,regular,0200390,Kenai Peninsula Borough School District,486 W Redoubt Ave,Soldotna,AK,99669,2122,60.488509,-151.099812,4,,347,ccd+soa
+020039000437,020039000437,0200615,Seward Middle School,middle,6-8,public,regular,0200390,Kenai Peninsula Borough School District,304 Sea Lion Ave,Seward,AK,99664,2122,60.131859,-149.441788,6,,110,ccd+soa
+020039000448,020039000448,,Soldotna Montessori Charter School,elementary,K-6,charter,regular,0200390,Kenai Peninsula Borough School District,158 E Park Ave,Soldotna,AK,99669,2122,60.491445,-151.070167,,,164,ccd
+020039000463,020039000463,,Kaleidoscope School of Arts & Science,elementary,K-5,charter,regular,0200390,Kenai Peninsula Borough School District,549 N Forest Dr,Kenai,AK,99611,2122,60.568277,-151.279143,,,200,ccd
+020039000512,020039000512,0200261,McNeil Canyon Elementary,elementary,K-6,public,regular,0200390,Kenai Peninsula Borough School District,52188 East End Rd,Homer,AK,99603,2122,59.746018,-151.257843,7,1,147,ccd+soa
+020039000513,020039000513,0200650,Marathon School,high,7-12,public,alternative,0200390,Kenai Peninsula Borough School District,405 Marathon Rd,Kenai,AK,99611,2122,60.567003,-151.232337,,,6,ccd+soa
+020039000536,020039000536,0200262,Razdolna School,combined,PK-12,public,regular,0200390,Kenai Peninsula Borough School District,31746 Basargin Rd,Homer,AK,99603,2122,59.812646,-151.082691,7,,78,ccd+soa
+020039000537,020039000537,0200263,Kenai Central High School,high,9-12,public,regular,0200390,Kenai Peninsula Borough School District,9583 Kenai Spur Hwy,Kenai,AK,99611,2122,60.561422,-151.212574,6,10,494,ccd+soa
+020039000538,020039000538,0200264,Kenai Middle School,middle,6-8,public,regular,0200390,Kenai Peninsula Borough School District,201 Tinker Ln,Kenai,AK,99611,2122,60.562633,-151.206256,4,1,419,ccd+soa
+020039000539,020039000539,0200265,Kalifornsky Beach Elementary,elementary,PK-6,public,regular,0200390,Kenai Peninsula Borough School District,1049 E Poppy Lane,Soldotna,AK,99669,2122,60.486871,-151.141121,5,5,412,ccd+soa
+020039000540,020039000540,0200266,Seward High School,high,9-12,public,regular,0200390,Kenai Peninsula Borough School District,2100 Swetmann,Seward,AK,99664,2122,60.129956,-149.443249,6,,164,ccd+soa
+020039000541,020039000541,0200267,Skyview Middle School,middle,7-8,public,regular,0200390,Kenai Peninsula Borough School District,46188 Sterling Hwy,Soldotna,AK,99669,2122,60.458105,-151.100758,3,,334,ccd+soa
+020039000542,020039000542,0200268,Soldotna High School,high,9-12,public,regular,0200390,Kenai Peninsula Borough School District,425 W Marydale Ave,Soldotna,AK,99669,2122,60.493495,-151.096317,6,4,738,ccd+soa
+020039000543,020039000543,0200269,Homer Middle School,middle,7-8,public,regular,0200390,Kenai Peninsula Borough School District,500 Sterling Hwy,Homer,AK,99603,2122,59.643262,-151.555096,8,2,184,ccd+soa
+020039000601,020039000601,0200270,Mt. View Elementary,elementary,PK-5,public,regular,0200390,Kenai Peninsula Borough School District,315 Swires Rd,Kenai,AK,99611,2122,60.565538,-151.176817,7,3,411,ccd+soa
+020039000602,020039000602,0200271,Nikiski North Star Elementary,elementary,PK-5,public,regular,0200390,Kenai Peninsula Borough School District,45600 Holt Lamplight Rd,Kenai,AK,99611,2122,60.660023,-151.293609,3,1,252,ccd+soa
+020039000612,020039000612,0200272,Voznesenka School,combined,PK-12,public,regular,0200390,Kenai Peninsula Borough School District,33002 Voznesenka Loop,Voznesenka,AK,99603,2122,59.794278,-151.096546,7,1,130,ccd+soa
+020039000645,020039000645,0200273,Nikiski Middle/Senior High School,high,6-12,public,regular,0200390,Kenai Peninsula Borough School District,52275 Education Dr,Nikiski,AK,99635,2122,60.734351,-151.296147,5,2,308,ccd+soa
+020039000718,020039000718,0200275,Kachemak Selo School,combined,PK-12,public,regular,0200390,Kenai Peninsula Borough School District,44032 Milton Rd #B11,Kachemak,AK,99603,2122,59.794733,-151.073968,10,,29,ccd+soa
+020039000735,020039000735,0200931,River City Academy,high,7-12,public,regular,0200390,Kenai Peninsula Borough School District,46188 Sterling Hwy,Soldotna,AK,99669,2122,60.458105,-151.100758,7,,74,ccd+soa
+020039000754,020039000754,0201337,Soldotna Prep School,combined,9,public,,0200390,Kenai Peninsula Borough School District,426 West Redoubt Avenue,Soldotna,AK,99669,,60.489094,-151.095871,,,,soa
+020045000179,020045000179,0200276,Klawock City School,combined,PK-12,public,regular,0200450,Klawock City School District,715 Bayview Blvd,Klawock,AK,99925,2198,55.553553,-133.099033,4,,133,ccd+soa
+020045000770,020045000770,0201366,Klawock Correspondence,combined,K-12,public,regular,0200450,Klawock City School District,715 Bayview Blvd,Klawock,AK,99925,2198,55.553553,-133.099033,,,,ccd+soa
+020048000137,020048000137,0200278,North Star Elementary,elementary,K-5,public,regular,0200480,Kodiak Island Borough School District,961 Mallard,Kodiak,AK,99615,2150,57.821445,-152.365127,3,,191,ccd+soa
+020048000180,020048000180,0200279,Akhiok School,combined,K-12,public,regular,0200480,Kodiak Island Borough School District,Main St,Akhiok,AK,99615,2150,56.946831,-154.17326,3,2,14,ccd+soa
+020048000181,020048000181,0200280,Chiniak School,combined,K-12,public,regular,0200480,Kodiak Island Borough School District,36158 Chiniak Hwy,Chiniak,AK,99615,2150,57.615864,-152.364389,5,,19,ccd+soa
+020048000183,020048000183,0200281,East Elementary,elementary,PK-5,public,regular,0200480,Kodiak Island Borough School District,200 Benny Benson Dr,Kodiak,AK,99615,2150,57.804774,-152.367699,5,3,307,ccd+soa
+020048000185,020048000185,0200283,Kodiak High School,high,9-12,public,regular,0200480,Kodiak Island Borough School District,917 Rezanof East,Kodiak,AK,99615,2150,57.793365,-152.393905,6,2,584,ccd+soa
+020048000186,020048000186,0200284,Kodiak Middle School,middle,6-8,public,regular,0200480,Kodiak Island Borough School District,1017 Rezanof East,Kodiak,AK,99615,2150,57.793709,-152.391497,3,4,418,ccd+soa
+020048000187,020048000187,0200285,Larsen Bay School,combined,K-12,public,,0200480,Kodiak Island Borough School District,Main Street,Larsen Bay,AK,99624,,57.540001,-153.978607,10,,,soa
+020048000188,020048000188,0200286,Main Elementary,elementary,K-5,public,regular,0200480,Kodiak Island Borough School District,128 Powell Ave,Kodiak,AK,99615,2150,57.795331,-152.391261,5,,201,ccd+soa
+020048000189,020048000189,0200287,Old Harbor School,combined,K-12,public,regular,0200480,Kodiak Island Borough School District,Main St,Old Harbor,AK,99643,2150,57.203488,-153.306139,9,,37,ccd+soa
+020048000190,020048000190,0200288,Peterson Elementary,elementary,PK-5,public,regular,0200480,Kodiak Island Borough School District,Avenue G Bldg 550,Kodiak,AK,99615,2150,57.747224,-152.49576,8,3,197,ccd+soa
+020048000191,020048000191,0200289,Port Lions School,combined,K-12,public,regular,0200480,Kodiak Island Borough School District,Main St,Port Lions,AK,99550,2150,57.869196,-152.878877,,,20,ccd+soa
+020048000192,020048000192,0200290,Ouzinkie School,combined,K-12,public,regular,0200480,Kodiak Island Borough School District,Main St,Ouzinkie,AK,99644,2150,57.922609,-152.507494,10,,13,ccd+soa
+020048000405,020048000405,,Karluk School,combined,K-12,public,regular,0200480,Kodiak Island Borough School District,Main St,Karluk,AK,99608,2150,57.56258,-154.436843,,,10,ccd
+020048000435,020048000435,0200291,AKTEACH,combined,K-12,public,regular,0200480,Kodiak Island Borough School District,722 Mill Bay Rd,Kodiak,AK,99615,2150,57.794069,-152.395226,3,,151,ccd+soa
+020048500194,020048500194,0200295,Chignik Lagoon School,combined,PK-12,public,regular,0200485,Lake and Peninsula Borough School District,School Rd,Chignik Lagoon,AK,99565,2164,56.30861,-158.537596,,1,19,ccd+soa
+020048500195,020048500195,0200296,Chignik Lake School,combined,PK-12,public,regular,0200485,Lake and Peninsula Borough School District,School Rd,Chignik Lake,AK,99548,2164,56.253616,-158.764525,,,23,ccd+soa
+020048500197,020048500197,0200298,Igiugig School,combined,PK-12,public,regular,0200485,Lake and Peninsula Borough School District,School Rd,Igiugig,AK,99613,2164,59.325284,-155.903355,,,21,ccd+soa
+020048500198,020048500198,0200299,Kokhanok School,combined,PK-12,public,regular,0200485,Lake and Peninsula Borough School District,School Rd,Kokhanok,AK,99606,2164,59.439978,-154.749078,2,,35,ccd+soa
+020048500199,020048500199,0200300,Newhalen School,combined,PK-12,public,regular,0200485,Lake and Peninsula Borough School District,School Rd,Iliamna,AK,99606,2164,59.71998,-154.896197,6,,102,ccd+soa
+020048500200,020048500200,0200301,Nondalton School,combined,PK-12,public,regular,0200485,Lake and Peninsula Borough School District,100 School Rd,Nondalton,AK,99640,2164,59.966913,-154.85703,10,,21,ccd+soa
+020048500202,020048500202,0200303,Perryville School,combined,PK-12,public,regular,0200485,Lake and Peninsula Borough School District,School Road,Perryville,AK,99648,2164,55.91169,-159.143534,10,,22,ccd+soa
+020048500203,020048500203,0200304,Pilot Point School,combined,"PK, K-12",public,,0200485,Lake And Peninsula Borough School District,School Rd,Pilot Point,AK,99649,,57.564175,-157.573425,,,,soa
+020048500204,020048500204,0200305,Tanalian School,combined,PK-12,public,regular,0200485,Lake and Peninsula Borough School District,School Rd,Port Alsworth,AK,99653,2164,60.196154,-154.328261,5,,42,ccd+soa
+020048500205,020048500205,0200306,Meshik School,combined,PK-12,public,regular,0200485,Lake and Peninsula Borough School District,School Rd,Port Heiden,AK,99549,2164,56.924032,-158.661435,10,,25,ccd+soa
+020048500334,020048500334,0200307,Levelock School,combined,PK-12,public,regular,0200485,Lake and Peninsula Borough School District,School Rd,Levelock,AK,99625,2164,59.1128,-156.857425,3,,10,ccd+soa
+020048500473,020048500473,,Lakeview Home School,combined,PK-12,public,regular,0200485,Lake and Peninsula Borough School District,Jensen Dr,King Salmon,AK,99613,2060,58.694199,-156.669991,,,12,ccd
+020051000011,020051000011,0200310,Goose Bay Elementary,elementary,PK-2,public,regular,0200510,Matanuska-Susitna Borough School District,6400 Hollywood Blvd,Wasilla,AK,99687,2170,61.540728,-149.613822,,2,317,ccd+soa
+020051000224,020051000224,0200311,Mat-Su Central School,combined,K-12,public,regular,0200510,Matanuska-Susitna Borough School District,600 E Railroad Ave #6,Wasilla,AK,99654,2170,61.579147,-149.434522,5,1,2558,ccd+soa
+020051000225,020051000225,0200312,Glacier View School,combined,K-12,public,regular,0200510,Matanuska-Susitna Borough School District,65975 S Wolverine Cir,Sutton,AK,99674,2170,61.793616,-147.725751,,4,31,ccd+soa
+020051000226,020051000226,0200313,Iditarod Elementary,elementary,PK-5,public,regular,0200510,Matanuska-Susitna Borough School District,455 E Carpenter Cir,Wasilla,AK,99654,2170,61.586986,-149.439948,5,9,416,ccd+soa
+020051000227,020051000227,0200314,Palmer High School,high,9-12,public,regular,0200510,Matanuska-Susitna Borough School District,1170 W Bogard Rd,Palmer,AK,99645,2170,61.605179,-149.137348,6,4,649,ccd+soa
+020051000230,020051000230,0200315,Sherrod Elementary,elementary,K-5,public,regular,0200510,Matanuska-Susitna Borough School District,561 N Gulkana St,Palmer,AK,99645,2170,61.612852,-149.101001,5,1,369,ccd+soa
+020051000232,020051000232,0200317,Susitna Valley High,high,6-12,public,regular,0200510,Matanuska-Susitna Borough School District,42728 S Parks Hwy,Talkeetna,AK,99676,2170,62.131208,-150.043869,5,1,236,ccd+soa
+020051000233,020051000233,0200318,Swanson Elementary,elementary,PK-2,public,regular,0200510,Matanuska-Susitna Borough School District,507 N Gulkana,Palmer,AK,99645,2170,61.611318,-149.101886,,1,343,ccd+soa
+020051000237,020051000237,0200319,Wasilla High School,high,9-12,public,regular,0200510,Matanuska-Susitna Borough School District,701 E Bogard Rd,Wasilla,AK,99654,2170,61.588204,-149.430625,5,5,859,ccd+soa
+020051000311,020051000311,,Academy Charter School,elementary,K-8,charter,regular,0200510,Matanuska-Susitna Borough School District,801 East Arctic,Palmer,AK,99645,2170,61.607242,-149.094387,,,267,ccd
+020051000312,020051000312,,Midnight Sun Family Learning Center,elementary,K-8,charter,regular,0200510,Matanuska-Susitna Borough School District,7275 W Midnight Sun Cir,Wasilla,AK,99654,2170,61.596948,-149.634682,,,179,ccd
+020051000407,020051000407,0200602,Mat-Su Secondary School,high,6-12,public,alternative,0200510,Matanuska-Susitna Borough School District,581 S Outer Springer Lp,Palmer,AK,99645,2170,61.585923,-149.104279,,,14,ccd+soa
+020051000414,020051000414,0200322,Snowshoe Elementary,elementary,PK-5,public,regular,0200510,Matanuska-Susitna Borough School District,2001 W Fairview Loop,Wasilla,AK,99654,2170,61.530739,-149.502199,6,4,356,ccd+soa
+020051000416,020051000416,0200603,Meadow Lakes Elementary,elementary,PK-5,public,regular,0200510,Matanuska-Susitna Borough School District,1741 Pittman Rd,Wasilla,AK,99687,2170,61.610738,-149.621349,3,,286,ccd+soa
+020051000425,020051000425,0200605,Valley Pathways,combined,PK-12,public,alternative,0200510,Matanuska-Susitna Borough School District,1150 North France Rd,Palmer,AK,99645,2170,61.59168,-149.16792,4,2,153,ccd+soa
+020051000443,020051000443,0200617,Larson Elementary,elementary,PK-5,public,regular,0200510,Matanuska-Susitna Borough School District,2722 E Seldon Rd,Wasilla,AK,99654,2170,61.610357,-149.384716,5,2,354,ccd+soa
+020051000444,020051000444,0200618,Teeland Middle School,elementary,PK-8,public,regular,0200510,Matanuska-Susitna Borough School District,2788 N Seward Meridian Pkwy,Wasilla,AK,99654,2170,61.611821,-149.363171,5,11,657,ccd+soa
+020051000450,020051000450,0200623,Houston Middle School,middle,6-8,public,regular,0200510,Matanuska-Susitna Borough School District,12801 W Hawk Ln,Houston,AK,99694,2170,61.586852,-149.772397,2,5,344,ccd+soa
+020051000452,020051000452,,American Charter Academy,combined,K-12,charter,regular,0200510,Matanuska-Susitna Borough School District,7362 W Parks Hwy #725,Wasilla,AK,99654,2170,61.581735,-149.634213,,,197,ccd
+020051000469,020051000469,,Twindly Bridge Charter School,combined,K-12,charter,regular,0200510,Matanuska-Susitna Borough School District,141 E Seldon Rd Ste C,Wasilla,AK,99654,2170,61.614254,-149.449683,,,592,ccd
+020051000480,020051000480,0200929,John Shaw Elementary,elementary,PK-5,public,regular,0200510,Matanuska-Susitna Borough School District,3750 E Paradise Ln,Wasilla,AK,99654,2170,61.62714,-149.357863,5,5,483,ccd+soa
+020051000514,020051000514,0200323,Cottonwood Creek Elementary,elementary,PK-5,public,regular,0200510,Matanuska-Susitna Borough School District,800 N Seward Meridian,Wasilla,AK,99645,2170,61.588077,-149.362315,7,5,428,ccd+soa
+020051000544,020051000544,0200324,Palmer Middle School,middle,6-8,public,regular,0200510,Matanuska-Susitna Borough School District,1159 S Chugach,Palmer,AK,99645,2170,61.593449,-149.109293,4,1,567,ccd+soa
+020051000545,020051000545,0200325,Wasilla Middle School,middle,6-8,public,regular,0200510,Matanuska-Susitna Borough School District,650 Bogard Rd,Wasilla,AK,99654,2170,61.584582,-149.433083,3,5,568,ccd+soa
+020051000547,020051000547,0200326,Tanaina Elementary,elementary,PK-5,public,regular,0200510,Matanuska-Susitna Borough School District,2550 Lucille St,Wasilla,AK,99654,2170,61.608289,-149.454189,4,5,377,ccd+soa
+020051000565,020051000565,0200327,Pioneer Peak Elementary,elementary,PK-5,public,regular,0200510,Matanuska-Susitna Borough School District,1959 N Stringfield Rd,Palmer,AK,99645,2170,61.602478,-149.242166,6,7,471,ccd+soa
+020051000585,020051000585,0200328,Finger Lake Elementary,elementary,PK-5,public,regular,0200510,Matanuska-Susitna Borough School District,5981 Eek St,Wasilla,AK,99654,2170,61.609068,-149.304358,4,5,402,ccd+soa
+020051000586,020051000586,0200329,Houston High School,high,9-12,public,regular,0200510,Matanuska-Susitna Borough School District,12501 W Hawk Lane,Big Lake,AK,99652,2170,61.590054,-149.769634,4,3,372,ccd+soa
+020051000711,020051000711,0200330,Colony High School,high,9-12,public,regular,0200510,Matanuska-Susitna Borough School District,9550 E Bogard Rd,Palmer,AK,99645,2170,61.607969,-149.211983,7,9,1092,ccd+soa
+020051000719,020051000719,0200331,Colony Middle School,elementary,PK-8,public,regular,0200510,Matanuska-Susitna Borough School District,9250 E Bogard Rd,Palmer,AK,99645,2170,61.608892,-149.219833,5,5,757,ccd+soa
+020051000720,020051000720,0200332,Burchell High School,high,9-12,public,alternative,0200510,Matanuska-Susitna Borough School District,1775 W Parks Hwy,Wasilla,AK,99654,2170,61.579813,-149.494934,3,2,217,ccd+soa
+020051000721,020051000721,0200333,Willow Elementary,elementary,PK-5,public,regular,0200510,Matanuska-Susitna Borough School District,31706 W Parks Hwy,Willow,AK,99688,2170,61.742258,-150.04596,9,2,119,ccd+soa
+020051000722,020051000722,0200334,Trapper Creek Elementary,elementary,PK-5,public,regular,0200510,Matanuska-Susitna Borough School District,6742 E Petersville Rd,Trapper Creek,AK,99683,2170,62.315513,-150.318671,,,24,ccd+soa
+020051000723,020051000723,0200335,Talkeetna Elementary,elementary,PK-5,public,regular,0200510,Matanuska-Susitna Borough School District,13930 E Timberwolf Lp,Talkeetna,AK,99676,2170,62.317681,-150.108103,7,,108,ccd+soa
+020051000724,020051000724,0200336,Butte Elementary,elementary,PK-5,public,regular,0200510,Matanuska-Susitna Borough School District,4006 S Butte Rd,Palmer,AK,99645,2170,61.536521,-149.006077,5,1,272,ccd+soa
+020051000725,020051000725,,Sutton Elementary,elementary,PK-5,public,regular,0200510,Matanuska-Susitna Borough School District,11672 N Wright Way,Sutton,AK,99674,2170,61.715973,-148.878746,,,45,ccd
+020051000726,020051000726,,Beryozova School,combined,K-12,public,regular,0200510,Matanuska-Susitna Borough School District,27297 W Beryozova Dr,Palmer,AK,99652,2170,61.704341,-150.138969,,,31,ccd
+020051000727,020051000727,0200339,Big Lake Elementary,elementary,PK-5,public,regular,0200510,Matanuska-Susitna Borough School District,Mile 4.5 South Big Lake Rd,Big Lake,AK,99652,2170,61.539151,-149.819386,3,7,320,ccd+soa
+020051000731,020051000731,0200932,Mat-Su Career & Tech Ed High School,high,9-12,public,vocational,0200510,Matanuska-Susitna Borough School District,2472 N Seward Meridian Pkwy,Wasilla,AK,99654,2170,61.60814,-149.363494,9,,723,ccd+soa
+020051000733,020051000733,0200935,Knik Elementary School,elementary,K-5,public,regular,0200510,Matanuska-Susitna Borough School District,6350 W Hollywood,Wasilla,AK,99654,2170,61.540514,-149.611298,5,,268,ccd+soa
+020051000734,020051000734,0200934,Mat-Su Day School,combined,K-12,public,regular,0200510,Matanuska-Susitna Borough School District,2360 N Tait Dr,Wasilla,AK,99654,2170,61.6057,-149.350691,1,,81,ccd+soa
+020051000740,020051000740,,Fronteras Charter School,elementary,K-8,charter,regular,0200510,Matanuska-Susitna Borough School District,2315 N Seward Meridian Pky,Wasilla,AK,99654,2170,61.605814,-149.357229,,,347,ccd
+020051000741,020051000741,0200946,Fred and Sara Machetanz Elementary School,elementary,PK-5,public,regular,0200510,Matanuska-Susitna Borough School District,4961 E Nelson Rd,Wasilla,AK,99654,2170,61.548977,-149.324286,6,6,476,ccd+soa
+020051000744,020051000744,,Birchtree Charter School,elementary,K-8,charter,regular,0200510,Matanuska-Susitna Borough School District,1675 N Nadina St.,Palmer,AK,99645,2170,61.598018,-149.273669,,,407,ccd
+020051000747,020051000747,0201332,Mat-Su Middle College School,high,8-12,public,regular,0200510,Matanuska-Susitna Borough School District,8295 East College Drive,Palmer,AK,99645,2170,61.579452,-149.24045,8,,204,ccd+soa
+020051000758,020051000758,0201341,Joe Redington Senior Jr/Sr High School,high,6-12,public,regular,0200510,Matanuska-Susitna Borough School District,10015 W Redington School Rd,Wasilla,AK,99623,2170,61.501287,-149.702793,5,1,516,ccd+soa
+020051000759,020051000759,0201346,Dena'ina Elementary School,elementary,PK-5,public,regular,0200510,Matanuska-Susitna Borough School District,7068 S Knik Knack Mud Shack Road,Wasilla,AK,99623,2170,61.49928,-149.692618,6,,384,ccd+soa
+020051010163,020051010163,,Knik Charter Correspondence School,combined,PK-12,charter,regular,0200510,Matanuska-Susitna Borough School District,758 N Shoreline Dr.,Wasilla,AK,99687,2170,61.586586,-149.340359,,,29,ccd
+020051010164,020051010164,,Knik Charter School,combined,PK-12,charter,regular,0200510,Matanuska-Susitna Borough School District,758 N Shoreline Dr.,Wasilla,AK,99687,2170,61.586586,-149.340359,,,156,ccd
+020052000240,020052000240,0200341,Blackwell School,combined,PK-12,public,regular,0200520,Iditarod Area School District,1 School Dr,Anvik,AK,99558,2290,62.649062,-160.194676,,,11,ccd+soa
+020052000241,020052000241,0200342,David Louis Memorial School,combined,PK-12,public,regular,0200520,Iditarod Area School District,90 School St,Grayling,AK,99590,2290,62.905677,-160.06631,4,,45,ccd+soa
+020052000242,020052000242,0200343,Jeffery A. Bader Memorial School,combined,K-12,public,regular,0200520,Iditarod Area School District,102 Main St,Holy Cross,AK,99602,2290,62.200651,-159.768423,10,,19,ccd+soa
+020052000244,020052000244,0200345,McGrath School,combined,PK-12,public,regular,0200520,Iditarod Area School District,90 Takotna Ave,McGrath,AK,99627,2290,62.95352,-155.59635,1,1,42,ccd+soa
+020052000245,020052000245,0200346,Top of the Kuskokwim School,combined,PK-12,public,regular,0200520,Iditarod Area School District,9190 Main St,Nikolai,AK,99691,2290,63.013549,-154.37417,,,12,ccd+soa
+020052000246,020052000246,0200347,Innoko River School,combined,PK-12,public,regular,0200520,Iditarod Area School District,101 Pine St,Shageluk,AK,99665,2290,62.654774,-159.532853,10,,29,ccd+soa
+020052000247,020052000247,0200348,Takotna Community School,combined,PK-12,public,regular,0200520,Iditarod Area School District,1 River Rd,Takotna,AK,99675,2290,62.987986,-156.061948,10,,10,ccd+soa
+020052000327,020052000327,,Distance Learning/Corresp. Ctr.,combined,K-12,public,regular,0200520,Iditarod Area School District,12812 Old Glen Hwy,Eagle River,AK,99577,2020,61.335782,-149.5655,,,156,ccd
+020052500111,020052500111,0200350,Charles R. Leask Sr. Middle School,middle,6-8,public,regular,0200525,Annette Island School District,89 4th Ave,Metlakatla,AK,99926,2198,55.127346,-131.577255,3,,77,ccd+soa
+020052500250,020052500250,0200351,Richard Johnson Elementary,elementary,PK-5,public,regular,0200525,Annette Island School District,89 Milton St,Metlakatla,AK,99926,2198,55.127791,-131.575178,1,,135,ccd+soa
+020052500648,020052500648,0200352,Metlakatla High School,high,9-12,public,regular,0200525,Annette Island School District,89 8th Ave,Metlakatla,AK,99926,2198,55.126236,-131.577064,4,2,102,ccd+soa
+020054000251,020054000251,0200353,Nenana City School,combined,K-12,public,regular,0200540,Nenana City School District,406 E 2nd St,Nenana,AK,99760,2290,64.561776,-149.088866,5,2,187,ccd+soa
+020054000321,020054000321,0200354,CyberLynx Correspondence Program,combined,PK-12,public,regular,0200540,Nenana City School District,406 E 2nd St,Nenana,AK,99760,2290,64.561784,-149.086068,3,,1977,ccd+soa
+020057000254,020057000254,0200355,Nome Elementary,elementary,PK-5,public,regular,0200570,Nome Public Schools,1057 E 5th Avenue,Nome,AK,99762,2180,64.497876,-165.383327,4,4,334,ccd+soa
+020057000323,020057000323,,Anvil City Science Academy,middle,5-8,charter,regular,0200570,Nome Public Schools,Mile 3.5 Nome-Teller Hwy,Nome,AK,99762,2180,64.542453,-165.40547,,,60,ccd
+020057000426,020057000426,0200606,Extensions Correspondence,combined,K-12,public,regular,0200570,Nome Public Schools,Mile 3.5 Nome-Teller Hwy,Nome,AK,99762,2180,64.542453,-165.40547,8,,25,ccd+soa
+020057000568,020057000568,0200358,Nome-Beltz Middle/High,high,6-12,public,regular,0200570,Nome Public Schools,Mile 3.5 Nome-Teller Hwy,Nome,AK,99762,2180,64.542453,-165.40547,3,2,291,ccd+soa
+020060000002,020060000002,0200359,Ladd Elementary,elementary,PK-8,public,regular,0200600,Fairbanks North Star Borough School District,601 F St,Fairbanks,AK,99701,2090,64.848429,-147.666593,5,11,392,ccd+soa
+020060000045,020060000045,0200360,University Park Elementary,elementary,PK-5,public,regular,0200600,Fairbanks North Star Borough School District,554 Loftus Rd,Fairbanks,AK,99709,2090,64.845684,-147.846334,4,10,371,ccd+soa
+020060000049,020060000049,0200361,Golden Heart Academy,high,5-12,public,alternative,0200600,Fairbanks North Star Borough School District,1502 Wilbur St,Fairbanks,AK,99701,2090,64.832813,-147.764598,1,,15,ccd+soa
+020060000055,020060000055,,Arctic Light Elementary,elementary,PK-5,public,regular,0200600,Fairbanks North Star Borough School District,4167 Neely Rd,Fort Wainwright,AK,99703,2090,64.826946,-147.690896,,,431,ccd
+020060000114,020060000114,0200363,Anne Wien Elementary,elementary,PK-5,public,regular,0200600,Fairbanks North Star Borough School District,1501 Hampstead Ave,Fairbanks,AK,99701,2090,64.857308,-147.748003,5,,367,ccd+soa
+020060000162,020060000162,,Chinook Montessori Charter School,elementary,K-8,charter,regular,0200600,Fairbanks North Star Borough School District,3002 International St,Fairbanks,AK,99701,2090,64.819641,-147.752261,,,155,ccd
+020060000238,020060000238,,Anderson Crawford Elementary,elementary,PK-5,public,regular,0200600,Fairbanks North Star Borough School District,692 Raven's Way,Eielson AFB,AK,99702,2090,64.672617,-147.072383,,,427,ccd
+020060000258,020060000258,0200368,Midnight Sun Elementary School,elementary,PK-5,public,regular,0200600,Fairbanks North Star Borough School District,2301 Bradway Rd,North Pole,AK,99705,2090,64.80465,-147.412831,4,6,320,ccd+soa
+020060000259,020060000259,0200369,Barnette Magnet School,elementary,PK-8,public,regular,0200600,Fairbanks North Star Borough School District,1000 Barnette St,Fairbanks,AK,99701,2090,64.838282,-147.729991,4,5,423,ccd+soa
+020060000260,020060000260,,Ben Eielson Jr/Sr High School,high,6-12,public,regular,0200600,Fairbanks North Star Borough School District,675 Raven's Way,Eielson AFB,AK,99702,2090,64.674796,-147.074375,,,357,ccd
+020060000262,020060000262,0200371,Denali Elementary,elementary,PK-5,public,regular,0200600,Fairbanks North Star Borough School District,1042 Lathrop St,Fairbanks,AK,99701,2090,64.840004,-147.74856,3,2,286,ccd+soa
+020060000267,020060000267,0200373,Hunter Elementary,elementary,PK-5,public,regular,0200600,Fairbanks North Star Borough School District,1630 Gillam Way,Fairbanks,AK,99701,2090,64.832395,-147.730149,5,3,378,ccd+soa
+020060000270,020060000270,0200375,Lathrop High School,high,9-12,public,regular,0200600,Fairbanks North Star Borough School District,901 Airport Way,Fairbanks,AK,99701,2090,64.835345,-147.732627,5,6,855,ccd+soa
+020060000273,020060000273,0200377,North Pole High School,high,9-12,public,regular,0200600,Fairbanks North Star Borough School District,601 NPHS Blvd,North Pole,AK,99705,2090,64.746564,-147.36948,5,6,582,ccd+soa
+020060000275,020060000275,0200378,Ryan Middle School,middle,6-8,public,regular,0200600,Fairbanks North Star Borough School District,1450 Cowles,Fairbanks,AK,99701,2090,64.835785,-147.734822,2,5,480,ccd+soa
+020060000276,020060000276,0200379,Salcha Elementary,elementary,PK-5,public,regular,0200600,Fairbanks North Star Borough School District,8530 Richardson Hwy,Fairbanks,AK,99701,2090,64.48245,-146.976999,3,1,73,ccd+soa
+020060000277,020060000277,0200380,Tanana Middle School,middle,6-8,public,regular,0200600,Fairbanks North Star Borough School District,600 Trainor Gate Rd,Fairbanks,AK,99701,2090,64.84566,-147.665956,4,13,544,ccd+soa
+020060000279,020060000279,0200381,Two Rivers School,elementary,PK-8,public,regular,0200600,Fairbanks North Star Borough School District,400 Two Rivers Rd,Fairbanks,AK,99701,2090,64.87727,-147.038497,4,2,61,ccd+soa
+020060000280,020060000280,0200382,Woodriver Elementary,elementary,PK-5,public,regular,0200600,Fairbanks North Star Borough School District,5000 Palo Verde Dr,Fairbanks,AK,99709,2090,64.839429,-147.87068,6,3,347,ccd+soa
+020060000281,020060000281,0200383,West Valley High School,high,9-12,public,regular,0200600,Fairbanks North Star Borough School District,3800 Geist Rd,Fairbanks,AK,99709,2090,64.851566,-147.825413,6,,818,ccd+soa
+020060000324,020060000324,0200585,Randy Smith Middle School,middle,6-8,public,regular,0200600,Fairbanks North Star Borough School District,1401 Bainbridge Blvd,Fairbanks,AK,99701,2090,64.855145,-147.750236,4,6,407,ccd+soa
+020060000325,020060000325,0200586,Alternative Learning Systems,combined,PK-12,public,alternative,0200600,Fairbanks North Star Borough School District,397 Hamilton Avenue,Fairbanks,AK,99701,2090,64.846853,-147.692704,3,,193,ccd+soa
+020060000464,020060000464,,Effie Kokrine Charter School,high,7-12,charter,regular,0200600,Fairbanks North Star Borough School District,601 Loftus Rd,Fairbanks,AK,99709,2090,64.847827,-147.840318,,,143,ccd
+020060000516,020060000516,0200384,Pearl Creek Elementary,elementary,PK-5,public,regular,0200600,Fairbanks North Star Borough School District,700 Auburn Dr,Fairbanks,AK,99709,2090,64.891363,-147.814813,6,3,394,ccd+soa
+020060000519,020060000519,0200385,Weller Elementary,elementary,PK-5,public,regular,0200600,Fairbanks North Star Borough School District,635 Elementary Dr,Fairbanks,AK,99701,2090,64.887735,-147.591857,7,2,459,ccd+soa
+020060000587,020060000587,0200386,Fairbanks B.E.S.T.,combined,PK-12,public,regular,0200600,Fairbanks North Star Borough School District,397 Hamilton Avenue,Fairbanks,AK,99701,2090,64.846853,-147.692704,5,,940,ccd+soa
+020060000600,020060000600,0200387,Ticasuk Brown Elementary,elementary,PK-5,public,regular,0200600,Fairbanks North Star Borough School District,785 Lakloey Dr,Fairbanks,AK,99705,2090,64.825081,-147.532789,3,6,376,ccd+soa
+020060000650,020060000650,0200388,Hutchison High School,high,9-12,public,vocational,0200600,Fairbanks North Star Borough School District,3750 Geist Rd,Fairbanks,AK,99709,2090,64.850273,-147.815486,6,1,376,ccd+soa
+020060000651,020060000651,0200389,North Pole Elementary,elementary,PK-5,public,regular,0200600,Fairbanks North Star Borough School District,250 Snowman Ln,North Pole,AK,99705,2090,64.752085,-147.349122,5,1,338,ccd+soa
+020060000652,020060000652,0200390,North Pole Middle School,middle,6-8,public,regular,0200600,Fairbanks North Star Borough School District,300 East 8th Ave,North Pole,AK,99705,2090,64.746907,-147.342566,4,5,478,ccd+soa
+020060000742,020060000742,,Watershed Charter School,elementary,K-8,charter,regular,0200600,Fairbanks North Star Borough School District,4975 Decathlon Ave,Fairbanks,AK,99709,2090,64.82705,-147.868291,,,200,ccd
+020060000761,020060000761,,Boreal Sun Charter School,elementary,K-8,charter,regular,0200600,Fairbanks North Star Borough School District,2404 S Barnette St,Fairbanks,AK,99701,2090,64.8248,-147.731661,,,189,ccd
+020060000766,020060000766,,Discovery Peak Charter School,elementary,K-8,charter,regular,0200600,Fairbanks North Star Borough School District,2880 Hurst Road,North Pole,AK,99705,2090,64.763026,-147.351277,,,194,ccd
+020060010165,020060010165,,North Star College,high,11-12,public,regular,0200600,Fairbanks North Star Borough School District,1790 Tanana Loop Bunnell Bld. Ste. 402,Fairbanks,AK,99775,2090,64.855571,-147.818493,,,172,ccd
+020061000139,020061000139,,Eben Hopson Middle School,middle,6-8,public,regular,0200610,North Slope Borough School District,6501 Transit St,Utqiagvik,AK,99723,2185,71.298478,-156.743762,,,220,ccd
+020061000283,020061000283,0200392,Nunamiut School,combined,PK-12,public,regular,0200610,North Slope Borough School District,114 Illinois St,Anaktuvuk Pass,AK,99721,2185,68.139781,-151.738503,6,1,104,ccd+soa
+020061000284,020061000284,0200393,Meade River School,combined,PK-12,public,regular,0200610,North Slope Borough School District,4001 Kippi St,Atqasuk,AK,99791,2185,70.481084,-157.418635,6,,85,ccd+soa
+020061000285,020061000285,,Fred Ipalook Elementary,elementary,PK-5,public,regular,0200610,North Slope Borough School District,2070 Ahkovak St,Utqiagvik,AK,99723,2185,71.29134,-156.753582,,,529,ccd
+020061000286,020061000286,,Barrow High School,high,9-12,public,regular,0200610,North Slope Borough School District,1684 Okpik St,Utqiagvik,AK,99723,2185,71.289513,-156.768165,,,266,ccd
+020061000287,020061000287,0200396,Harold Kaveolook School,combined,PK-12,public,regular,0200610,North Slope Borough School District,2001 Barter Ave,Kaktovik,AK,99747,2185,70.127419,-143.616203,9,,56,ccd+soa
+020061000288,020061000288,0200397,Nuiqsut Trapper School,combined,PK-12,public,regular,0200610,North Slope Borough School District,3310 3rd Ave,Nuiqsut,AK,99789,2185,70.219741,-150.993417,4,,163,ccd+soa
+020061000289,020061000289,0200398,Tikigaq School,combined,PK-12,public,regular,0200610,North Slope Borough School District,1837 Tikigaq Ave,Point Hope,AK,99766,2185,68.349569,-166.736003,3,2,257,ccd+soa
+020061000290,020061000290,0200399,Kali School,combined,PK-12,public,regular,0200610,North Slope Borough School District,1029 Qasigialik St,Point Lay,AK,99759,2185,69.743012,-163.00938,10,,88,ccd+soa
+020061000291,020061000291,0200400,Alak School,combined,PK-12,public,regular,0200610,North Slope Borough School District,567 Main St,Wainwright,AK,99782,2185,70.635981,-160.033909,3,,159,ccd+soa
+020061000470,020061000470,,Kiita Learning Community,high,9-12,public,alternative,0200610,North Slope Borough School District,5246 Karluk St,Utqiagvik,AK,99723,2185,71.300337,-156.754238,,,42,ccd
+020062500292,020062500292,0200401,Ambler School,combined,PK-12,public,regular,0200625,Northwest Arctic Borough School District,109 Ambler Dr,Ambler,AK,99786,2188,67.085664,-157.859775,1,1,64,ccd+soa
+020062500293,020062500293,0200402,Buckland School,combined,PK-12,public,regular,0200625,Northwest Arctic Borough School District,9900 University Dr,Buckland,AK,99727,2188,65.977963,-161.124947,3,,211,ccd+soa
+020062500294,020062500294,0200403,Deering School,combined,PK-12,public,regular,0200625,Northwest Arctic Borough School District,36 Main St,Deering,AK,99736,2188,66.074834,-162.719686,10,1,53,ccd+soa
+020062500295,020062500295,0200404,Kiana School,combined,PK-12,public,regular,0200625,Northwest Arctic Borough School District,190 Casanoff St,Kiana,AK,99749,2188,66.971608,-160.437426,2,,104,ccd+soa
+020062500297,020062500297,0200405,Kobuk School,combined,PK-12,public,regular,0200625,Northwest Arctic Borough School District,101 Mushers Way,Kobuk,AK,99751,2188,66.908064,-156.881928,10,2,32,ccd+soa
+020062500298,020062500298,0200406,June Nelson Elementary,elementary,PK-5,public,regular,0200625,Northwest Arctic Borough School District,744 Third Ave,Kotzebue,AK,99752,2188,66.902041,-162.585829,3,1,305,ccd+soa
+020062500300,020062500300,0200407,Kisimgiugtuq School,combined,PK-12,public,regular,0200625,Northwest Arctic Borough School District,#6 Oceanside Expressway,Kivalina,AK,99750,2188,67.725739,-164.53502,8,,159,ccd+soa
+020062500301,020062500301,0200408,Napaaqtugmiut School,combined,PK-12,public,regular,0200625,Northwest Arctic Borough School District,#2 Airport Rd,Noatak,AK,99761,2188,67.57182,-162.987837,5,,172,ccd+soa
+020062500302,020062500302,0200409,Aqqaluk High/Noorvik Elementary,combined,PK-12,public,regular,0200625,Northwest Arctic Borough School District,165 Fireweed Dr,Noorvik,AK,99763,2188,66.833137,-161.043714,2,,211,ccd+soa
+020062500303,020062500303,0200410,Shungnak School,combined,PK-12,public,regular,0200625,Northwest Arctic Borough School District,#6 West River Rd,Shungnak,AK,99773,2188,66.88957,-157.136697,7,1,72,ccd+soa
+020062500394,020062500394,0200411,Davis-Ramoth School,combined,PK-12,public,regular,0200625,Northwest Arctic Borough School District,2600 Musk Ox Pkwy,Selawik,AK,99770,2188,66.604624,-160.01188,3,1,269,ccd+soa
+020062500569,020062500569,0200413,Kotzebue Middle/High School,high,6-12,public,regular,0200625,Northwest Arctic Borough School District,744 Third Ave,Kotzebue,AK,99752,2188,66.902207,-162.58468,3,,336,ccd+soa
+020062500748,020062500748,0201333,NWABSD Home School,combined,K-12,public,regular,0200625,Northwest Arctic Borough School District,744 Third Ave,Kotzebue,AK,99752,2188,66.902207,-162.58468,1,,21,ccd+soa
+020063000304,020063000304,0200415,Pelican School,combined,K-12,public,regular,0200630,Pelican City School District,14 Chum Way,Pelican,AK,99832,2105,57.956804,-136.222059,1,,15,ccd+soa
+020066000305,020066000305,0200416,Rae C. Stedman Elementary,elementary,PK-5,public,regular,0200660,Petersburg Borough School District,303 Dolphin St,Petersburg,AK,99833,2195,56.8143,-132.952318,8,1,223,ccd+soa
+020066000570,020066000570,0200417,Petersburg High School,high,9-12,public,regular,0200660,Petersburg Borough School District,109 Charles W St,Petersburg,AK,99833,2195,56.815137,-132.955668,9,2,131,ccd+soa
+020066000604,020066000604,0200418,Mitkof Middle School,middle,6-8,public,regular,0200660,Petersburg Borough School District,500 N First St,Petersburg,AK,99833,2195,56.81506,-132.95583,8,1,122,ccd+soa
+020067000308,020067000308,,St Paul School,combined,PK-12,public,regular,0200670,Pribilof School District,930 Tolstoi,St. Paul,AK,99660,2016,57.120896,-170.279219,,,54,ccd
+020067000762,020067000762,,Pribilof Correspondence School,combined,K-12,public,regular,0200670,Pribilof School District,#1 Elementary,St George,AK,99591,2016,56.602558,-169.543863,,,4,ccd
+020068000659,020068000659,,Saint Mary's School,combined,PK-12,public,regular,0200680,Saint Mary's School District,1 Dixon Circle,Saint Mary's,AK,99658,2158,62.052226,-163.180707,,,191,ccd
+020069000310,020069000310,0200423,Skagway School,combined,PK-12,public,regular,0200690,Skagway School District,1563 Main St,Skagway,AK,99840,2230,59.463181,-135.307408,10,8,145,ccd+soa
+020070000314,020070000314,0200424,Howard Valentine Coffman Cove School,combined,PK-12,public,regular,0200700,Southeast Island School District,102 NW Fairbanks Ave,Coffman Cove,AK,99918,2198,56.015004,-132.828532,,1,16,ccd+soa
+020070000319,020070000319,0200426,Barry Craig Stewart Kasaan School,combined,PK-12,public,regular,0200700,Southeast Island School District,117 Kasaan St,Kasaan,AK,99950,2198,55.5389,-132.400394,,,25,ccd+soa
+020070000322,020070000322,0200427,Port Alexander School,combined,PK-12,public,regular,0200700,Southeast Island School District,Block 9 Tract A,Port Alexander,AK,99836,2198,56.249547,-134.646916,10,,22,ccd+soa
+020070000326,020070000326,0200428,Thorne Bay School,combined,PK-12,public,regular,0200700,Southeast Island School District,1010 Sandy Beach Rd,Thorne Bay,AK,99919,2198,55.689263,-132.524451,6,1,63,ccd+soa
+020070000484,020070000484,0200429,Hollis School,combined,PK-12,public,regular,0200700,Southeast Island School District,Tract 4A of ASLS 96-31,Hollis,AK,99921,2198,55.482206,-132.649963,,1,13,ccd+soa
+020070000486,020070000486,0200430,AK-TRAILS Correspondence,combined,PK-12,public,regular,0200700,Southeast Island School District,100 Heather Street Unit 2,Thorne Bay,AK,99950,2198,55.689263,-132.524451,,,22,ccd+soa
+020070000526,020070000526,,Whale Pass School,combined,PK-12,public,regular,0200700,Southeast Island School District,126 Bayview Rd,Whale Pass,AK,99950,2198,56.117096,-133.121861,,,11,ccd
+020070000589,020070000589,,Naukati School,combined,PK-12,public,regular,0200700,Southeast Island School District,100 Heather St,Naukati,AK,99950,2198,55.869043,-133.202839,,,22,ccd
+020071000330,020071000330,0200437,Aleknagik School,combined,PK-12,public,regular,0200710,Southwest Region School District,127 Lake St,Aleknagik,AK,99555,2070,59.281235,-158.626406,1,,23,ccd+soa
+020071000331,020071000331,,Clarks Point School,combined,PK-12,public,regular,0200710,Southwest Region School District,29 Sagayak Ave,Clarks Point,AK,99569,2070,58.835283,-158.544016,,,13,ccd
+020071000333,020071000333,0200439,Koliganek School,combined,PK-12,public,regular,0200710,Southwest Region School District,5052 Nushagak Way,Koliganek,AK,99576,2070,59.726411,-157.285912,9,3,61,ccd+soa
+020071000335,020071000335,0200440,Manokotak School,combined,PK-12,public,regular,0200710,Southwest Region School District,130 Heights Rd,Manokotak,AK,99628,2070,58.965845,-158.955297,4,1,148,ccd+soa
+020071000336,020071000336,0200441,Chief Ivan Blunka School,combined,PK-12,public,regular,0200710,Southwest Region School District,29 Old Airport Way,New Stuyahok,AK,99636,2070,59.450367,-157.311933,5,3,140,ccd+soa
+020071000338,020071000338,0200442,Togiak School,combined,PK-12,public,regular,0200710,Southwest Region School District,50 Togiak School Lane,Togiak,AK,99678,2070,59.055898,-160.425249,2,3,204,ccd+soa
+020071000465,020071000465,0200443,William Sonny Nelson School,combined,PK-12,public,regular,0200710,Southwest Region School District,#5 Ekwok School Rd,Ekwok,AK,99580,2070,59.349757,-157.476732,,,16,ccd+soa
+020071000573,020071000573,0200444,Twin Hills School,combined,PK-12,public,regular,0200710,Southwest Region School District,#5 Twin Hills School Rd,Twin Hills,AK,99576,2070,59.075118,-160.280687,10,1,22,ccd+soa
+020071500488,020071500488,0200445,Maudrey J. Sommer School,combined,K-12,public,regular,0200715,Tanana City School District,89 Front St,Tanana,AK,99777,2290,65.171308,-152.087844,7,1,32,ccd+soa
+020072000340,020072000340,0200446,Eagle's View Elementary School,elementary,PK-6,public,regular,0200720,Unalaska City School District,503 East Broadway,Unalaska,AK,99685,2016,53.86895,-166.522459,5,1,191,ccd+soa
+020072000661,020072000661,0200447,Unalaska Jr/Sr High School,high,7-12,public,regular,0200720,Unalaska City School District,55 E Broadway,Unalaska,AK,99685,2016,53.872671,-166.529624,8,,161,ccd+soa
+020073000342,020073000342,0200448,Angoon School,combined,PK-12,public,regular,0200730,Chatham School District,500 Big Dog Salmon Way,Angoon,AK,99820,2105,57.497734,-134.584631,9,,65,ccd+soa
+020073000344,020073000344,0200449,Gustavus School,combined,PK-12,public,regular,0200730,Chatham School District,12 Gustavus Rd,Gustavus,AK,99826,2105,58.41891,-135.710452,8,,61,ccd+soa
+020073000477,020073000477,0200665,Chatham Correspondence,combined,K-12,public,regular,0200730,Chatham School District,500 Big Dog Salmon Way,Angoon,AK,99820,2105,57.497734,-134.584631,,,24,ccd+soa
+020073000490,020073000490,0200451,Klukwan School,combined,K-12,public,regular,0200730,Chatham School District,Mile 22 Haines Hwy,Klukwan,AK,99827,2105,59.400524,-135.895954,10,1,13,ccd+soa
+020076000346,020076000346,0200453,Auntie Mary Nicoli Elementary,elementary,PK-5,public,regular,0200760,Kuspuk School District,200 Boundary Ave,Aniak,AK,99557,2050,61.582634,-159.540751,6,,53,ccd+soa
+020076000347,020076000347,0200454,Crow Village Sam School,combined,PK-12,public,regular,0200760,Kuspuk School District,202 Blueberry Hill,Chuathbaluk,AK,99557,2050,61.573296,-159.249298,10,,21,ccd+soa
+020076000348,020076000348,0200455,Johnnie John Sr. School,combined,PK-12,public,regular,0200760,Kuspuk School District,203 Mountville Dr,Crooked Creek,AK,99575,2050,61.87041,-158.105138,,,22,ccd+soa
+020076000350,020076000350,0200456,Zackar Levi Elementary,elementary,3-5,public,regular,0200760,Kuspuk School District,208 Beach Front Rd,Lower Kalskag,AK,99626,2050,61.512124,-160.361542,,,33,ccd+soa
+020076000351,020076000351,0200457,George Willis Senior School,combined,4-12,public,,0200760,Kuspuk School District,Red Devil,Red Devil,AK,99656,,61.782818,-157.337952,,,,soa
+020076000352,020076000352,0200458,Jack Egnaty Sr. School,combined,PK-12,public,regular,0200760,Kuspuk School District,206 River Bend Rd,Sleetmute,AK,99668,2050,61.70259,-157.170756,3,,18,ccd+soa
+020076000353,020076000353,0200459,Gusty Michael School,combined,PK-12,public,regular,0200760,Kuspuk School District,205 Elbow Rd,Stony River,AK,99557,2050,61.787082,-156.588355,,,10,ccd+soa
+020076000491,020076000491,0200460,Joseph S. & Olinga Gregory Elementary,elementary,PK-2,public,regular,0200760,Kuspuk School District,207 Kusko River Rd,Kalskag,AK,99607,2050,61.538147,-160.315055,,,49,ccd+soa
+020076000663,020076000663,0200461,Aniak Jr/Sr High School,high,6-12,public,regular,0200760,Kuspuk School District,201 High School Rd,Aniak,AK,99557,2050,61.580187,-159.551624,4,2,46,ccd+soa
+020076000665,020076000665,0200463,George Morgan Sr. H.S.,high,6-12,public,regular,0200760,Kuspuk School District,209 Airport Rd,Kalskag,AK,99607,2050,61.532419,-160.347052,3,,73,ccd+soa
+020077000354,020077000354,0200464,Anderson School,combined,PK-12,public,regular,0200770,Denali Borough School District,3120 First St,Anderson,AK,99744,2068,64.343044,-149.188463,,14,14,ccd+soa
+020077000356,020077000356,0200465,Cantwell School,combined,PK-12,public,regular,0200770,Denali Borough School District,29 Main St,Cantwell,AK,99729,2068,63.392497,-148.895231,10,1,10,ccd+soa
+020077000357,020077000357,0200466,Tri-Valley School,combined,PK-12,public,regular,0200770,Denali Borough School District,400 Suntrana St,Healy,AK,99743,2068,63.872984,-149.013975,9,3,155,ccd+soa
+020077000447,020077000447,0200625,Denali PEAK,combined,PK-12,public,regular,0200770,Denali Borough School District,1 Suntrana St,Healy,AK,99743,2068,63.872903,-149.015539,5,2,745,ccd+soa
+020077500358,020077500358,0200468,Arctic Village School,combined,PK-12,public,regular,0200775,Yukon Flats School District,305 Mountain St,Arctic Village,AK,99722,2290,68.128484,-145.535471,2,1,25,ccd+soa
+020077500360,020077500360,0200470,Tsuk Taih School,combined,PK-12,public,regular,0200775,Yukon Flats School District,#1 Marten Hill Dr,Chalkyitsik,AK,99788,2290,66.650379,-143.727861,,,12,ccd+soa
+020077500361,020077500361,0200471,Earla Hutchinson School,combined,PK-12,public,regular,0200775,Yukon Flats School District,161 MilePost Steese Hwy,Circle,AK,99733,2290,65.826664,-144.066809,10,,20,ccd+soa
+020077500362,020077500362,0200472,Fort Yukon School,combined,PK-12,public,regular,0200775,Yukon Flats School District,129 Main St,Fort Yukon,AK,99740,2290,66.564498,-145.252648,5,,83,ccd+soa
+020077500366,020077500366,0200475,John Fredson School,combined,PK-12,public,regular,0200775,Yukon Flats School District,360 Chandalar Dr,Venetie,AK,99781,2290,67.015535,-146.414316,2,1,43,ccd+soa
+020077500552,020077500552,0200477,Cruikshank School,combined,PK-12,public,regular,0200775,Yukon Flats School District,310 River Rd,Beaver,AK,99724,2290,66.360365,-147.39729,,,7,ccd+soa
+020078000367,020078000367,0200478,George H. Gilson Middle School,middle,6-8,public,regular,0200780,Valdez City School District,357 Robe River Dr,Valdez,AK,99686,2063,61.13846,-146.35974,6,2,140,ccd+soa
+020078000370,020078000370,0200479,Valdez High School,high,9-12,public,regular,0200780,Valdez City School District,319 Robe River Dr,Valdez,AK,99686,2063,61.138356,-146.357754,7,1,166,ccd+soa
+020078000495,020078000495,0200480,Hermon Hutchens Elementary,elementary,PK-5,public,regular,0200780,Valdez City School District,1009 West Klutina,Valdez,AK,99686,2063,61.132624,-146.374589,7,1,267,ccd+soa
+020078000753,020078000753,0201338,Valdez Home School,combined,"PK, K-12",public,,0200780,Valdez City School District,1112 West Klutina Street,Valdez,AK,99686,,61.132587,-146.373993,7,,,soa
+020080000371,020080000371,0200481,Tatitlek Community School,combined,PK-12,public,regular,0200800,Chugach School District,Main St,Tatitlek,AK,99677,2063,60.868481,-146.681802,10,,11,ccd+soa
+020080000372,020080000372,0200482,Whittier Community School,combined,PK-12,public,regular,0200800,Chugach School District,Portage St,Whittier,AK,99693,2063,60.771631,-148.68622,,3,55,ccd+soa
+020080000496,020080000496,0200483,FOCUS Homeschool,combined,PK-12,public,regular,0200800,Chugach School District,9312 Vanguard Dr,Anchorage,AK,99507,2020,61.1364,-149.848232,4,1,557,ccd+soa
+020080000553,020080000553,0200484,Chenega School,combined,PK-12,public,regular,0200800,Chugach School District,Main St,Chenega Bay,AK,99574,2063,60.065632,-148.012397,1,,12,ccd+soa
+020081000373,020081000373,0200485,Evergreen Elementary,elementary,PK-5,public,regular,0200810,Wrangell Public School District,350 Bennett St,Wrangell,AK,99929,2275,56.47256,-132.374653,9,,134,ccd+soa
+020081000576,020081000576,0200486,Wrangell High School,high,9-12,public,regular,0200810,Wrangell Public School District,310 Reid St,Wrangell,AK,99929,2275,56.472048,-132.380981,8,,68,ccd+soa
+020081000728,020081000728,0200487,Stikine Middle School,middle,6-8,public,regular,0200810,Wrangell Public School District,312 Church St,Wrangell,AK,99929,2275,56.47171,-132.380232,5,,69,ccd+soa
+020084000667,020084000667,0200490,Yakutat School,combined,PK-12,public,regular,0200840,Yakutat School District,429 Forest Hwy,Yakutat,AK,99689,2282,59.546637,-139.723329,5,,81,ccd+soa
+020084000749,020084000749,0201334,LEAD Correspondence,combined,K-12,public,regular,0200840,Yakutat School District,429 Forest Hwy,Yakutat,AK,99689,2282,59.546637,-139.723329,1,,25,ccd+soa
+020086200377,020086200377,0200491,Allakaket School,combined,PK-12,public,regular,0200862,Yukon-Koyukuk School District,3rd Street Complex,Allakaket,AK,99720,2290,66.563332,-152.644553,,,36,ccd+soa
+020086200379,020086200379,0200493,Johnny Oldman School,combined,PK-12,public,regular,0200862,Yukon-Koyukuk School District,Moose Loop 4,Hughes,AK,99745,2290,66.045496,-154.257562,,,28,ccd+soa
+020086200380,020086200380,0200494,Jimmy Huntington School,combined,PK-12,public,regular,0200862,Yukon-Koyukuk School District,Huslia School Blvd,Huslia,AK,99746,2290,65.701887,-156.389199,3,,88,ccd+soa
+020086200381,020086200381,0200495,Kaltag School,combined,PK-12,public,regular,0200862,Yukon-Koyukuk School District,Main St,Kaltag,AK,99748,2290,64.324664,-158.723724,,,25,ccd+soa
+020086200382,020086200382,0200496,Ella B. Vernetti School,elementary,PK-8,public,regular,0200862,Yukon-Koyukuk School District,100 Main St,Koyukuk,AK,99754,2290,64.879254,-157.706007,,,12,ccd+soa
+020086200384,020086200384,0200498,Minto School,combined,PK-12,public,regular,0200862,Yukon-Koyukuk School District,Laker One St,Minto,AK,99758,2290,65.152117,-149.347787,2,,59,ccd+soa
+020086200385,020086200385,0200499,Andrew K. Demoski School,combined,PK-12,public,regular,0200862,Yukon-Koyukuk School District,123 Front St,Nulato,AK,99765,2290,64.717856,-158.108929,9,,54,ccd+soa
+020086200386,020086200386,0200500,Merreline A Kangas School,combined,PK-12,public,regular,0200862,Yukon-Koyukuk School District,1st & Hilltop,Ruby,AK,99768,2290,64.741313,-155.466983,2,1,30,ccd+soa
+020086200453,020086200453,0200626,Raven School,combined,PK-12,public,regular,0200862,Yukon-Koyukuk School District,4762 Old Airport Way,Fairbanks,AK,99709,2090,64.83593,-147.826946,5,2,3273,ccd+soa
+020086200757,020086200757,0201347,Rampart School,combined,PK-12,public,regular,0200862,Yukon-Koyukuk School District,13 Wiehl Way,Rampart,AK,99767,2290,65.50336,-150.171896,,,15,ccd+soa
+02157038,02157038,0200638,Fairbanks Montessori School,elementary,PK-K,private,,,,2014 30th Avenue,Fairbanks,AK,99701,,64.820663,-147.760742,,1,,soa
+02157082,02157082,0200534,New Hope Community Church Training Center,elementary,2-3,private,,,,Hc 60 Box 4190,Delta Junction,AK,99737,,63.982201,-145.552994,,,,soa
+A0100441,A0100441,0200630,Academy of Higher Learning MLS,combined,"1, 3, 7-12",private,,,,P.O. Box 682,Sterling,AK,99672,,60.515999,-150.839294,,,,soa
+A0100442,A0100442,0200611,Atheneum School,combined,8-12,private,,,,1920 West Dimond Boulevard,Anchorage,AK,99515,,61.1366,-149.915665,,,,soa
+A0100443,A0100443,0200631,Gateway School & Learning Center,elementary,1-6,private,,,,P.O. Box 113149-10431 Brayton Dr,Anchorage,AK,99507,,61.1264,-149.855804,,,,soa
+A0100444,A0100444,0200632,Kingdom Kids,elementary,"PK, K-5",private,,,,297 W 5th Ave,North Pole,AK,99705,,64.750702,-147.3564,,,,soa
+A0100445,A0100445,0200633,Lighthouse Community Christian,combined,"PK, K-12",private,,,,1524 Westwood Way,Fairbanks,AK,99709,,64.858002,-147.787598,,,,soa
+A0100446,A0100446,0200634,Nikaitchuat Ilisagviat,elementary,PK-K,private,,,,PO BOX 389,Kotzebue,AK,99752,,67.01577,-161.854782,,,,soa
+A0100447,A0100447,0200635,Open Arms Lutheran Child Development Center,elementary,K,private,,,,2980 Davis Road,Fairbanks,AK,99709,,64.828575,-147.788086,,,,soa
+A0100448,A0100448,0200636,Rock Christian School,elementary,K-6,private,,,,10821 Totem Rd,Anchorage,AK,99516,,61.122898,-149.781799,,,,soa
+A0100449,A0100449,0200637,Wasilla Lake Christian School,combined,K-12,private,,,,2001 E Palmer Wasilla Hwy,Wasilla,AK,99654,,61.582321,-149.397995,,1,,soa
+A0300050,A0300050,0200656,Gateway Christian Schools,combined,K-8,private,,,,3704 Denali Avenue,Ketchikan,AK,99901,,55.360313,-131.687927,,,,soa
+A0300052,A0300052,0200657,Grace Lutheran School,combined,PK-8,private,,,,47585 Ciechanski Road,Kenai,AK,99611,,60.508884,-151.161743,,6,,soa
+A0300053,A0300053,0200658,Living Word Academy,combined,1-12,private,,,,HC 62 BOX 5220,Delta Junction,AK,99737,,63.836788,-145.129822,,1,,soa
+A0500039,A0500039,0200675,Denali Christian School,elementary,K-4,private,,,,P.O. Box 521498,Big Lake,AK,99652,,61.624329,-149.778122,,1,,soa
+A0500041,A0500041,0200673,Gateway School & Learning Center,combined,1-11,private,,,,2511 Sentry Dr,Anchorage,AK,99507,,61.13385,-149.835999,,,,soa
+A0500045,A0500045,0200676,Lighthouse Christian School,elementary,"PK, 1, 5",private,,,,Po Box 7496,Nikiski,AK,99635,,60.730968,-151.302032,,,,soa
+A0500047,A0500047,0200672,Northern Light Mennonite School,combined,1-8,private,,,,PO BOX 879031,Wasilla,AK,99687,,61.583511,-149.440659,,,,soa
+A0500049,A0500049,0200674,St. Innocent's Academy,high,9-12,private,,,,P.O. Box 1517,Kodiak,AK,99615,,57.739471,-152.496246,,,,soa
+A0900091,A0900091,0200950,Axios Academy,elementary,"PK, K-4",private,,,,300 East Kalli Circle,Wasilla,AK,99654,,61.589134,-149.444016,,2,,soa
+A0900096,A0900096,0200952,Faith Community School,combined,PK-8,private,,,,PO BOX 33317,Juneau,AK,99803,,58.369999,-134.589996,,,,soa
+A0900112,A0900112,0200953,Ya NE Dah Ah School,combined,1-12,private,,,,5505 N Glenn Hwy,Palmer,AK,99645,,61.599792,-149.111923,,,,soa
+A1100021,A1100021,0200669,Our Lady of the Valley Catholic School,combined,PK-8,private,,,,1201 East Bogard Road,Wasilla,AK,99654,,61.590473,-149.417526,,7,,soa
+A1300059,A1300059,0201355,Sprucetree Montessori School,elementary,PK-6,private,,,,286 North Cushman Street,Fairbanks,AK,99701,,64.847061,-147.723709,,,,soa
+A1300062,A1300062,0201358,The Seer School,combined,K-8,private,,,,PO BOX 1031,Sitka,AK,99835,,56.997372,-135,,,,soa
+A1300067,A1300067,0201359,Wasilla Lake Christian School,combined,PK-12,private,,,,2001 East Palmer-Wasilla Highway,Wasilla,AK,99654,,61.580791,-149.40033,,,,soa
+A1500040,A1500040,0201352,Aurora Tutoring School & Resource Center,combined,PK-12,private,,,,201 OLD STEESE HWY # 6,Fairbanks,AK,99701,,64.838821,-147.748932,,,,soa
+A1500048,A1500048,0201353,Eagles' Ridge School,combined,n/a,private,,,,PO BOX 1110,Delta Junction,AK,99737,,63.836788,-145.129822,,,,soa
+A1500058,A1500058,0201354,Northern Lights Academy,combined,6,private,,,,181 Carlyle Way,Fairbanks,AK,99709,,64.842667,-147.862061,,,,soa
+A1500063,A1500063,0201356,St Ann's Academy,combined,5-8,private,,,,2301 Wasilla-Fishhook Road,Wasilla,AK,99654,,61.604469,-149.414185,,,,soa
+A1500064,A1500064,0201357,Starbright Early Learning Center,elementary,PK-4,private,,,,3531 East Tudor Road,Anchorage,AK,99507,,61.181725,-149.813583,,1,,soa
+A1700048,A1700048,0201360,Whitestone Farms Training Center / Whitestone High School,combined,K-12,private,,,,PO BOX 1229,Delta Junction,AK,99737,,63.836788,-145.129822,,,,soa
+A9100008,A9100008,0200639,Bible Baptist Church School,elementary,K-5,private,,,,P.O. Box 649,Metlakatla,AK,99926,,55.1119,-131.574097,,,,soa
+A9100034,A9100034,0200537,Fairhill Christian School,combined,PK-8,private,,,,101 City Lights Boulevard,Fairbanks,AK,99712,,64.863762,-147.674927,,2,,soa
+A9100035,A9100035,0200538,Faith Evangelical Lutheran School,combined,PK-8,private,,,,5200 Lake Otis Parkway,Anchorage,AK,99507,,61.173351,-149.839005,,6,,soa
+A9100056,A9100056,0200540,Whitestone Farms Training Center,combined,K-12,private,,,,Po Box 1229,Delta Junction,AK,99737,,64.037781,-145.732224,,,,soa
+A9100059,A9100059,0200541,Matanuska Christian School,combined,"PK, K-12",private,,,,248 E Elmwood Ave,Palmer,AK,99645,,61.598896,-149.110809,,2,,soa
+A9100103,A9100103,0200544,Tom Thumb Montessori School,elementary,"PK, K-6",private,,,,1901 Spenard Road,Anchorage,AK,99503,,61.2034,-149.906006,,1,,soa
+A9302004,A9302004,0200549,Covenant Life Center,combined,1-12,private,,,,Hc60 Box 2662,Haines,AK,99827,,59.247601,-135.535706,,,,soa
+A9504592,A9504592,0200551,Holy Rosary Academy,combined,K-12,private,,,,1010 West Fireweed Lane,Anchorage,AK,99503,,61.19862,-149.901489,,12,,soa
+A9700054,A9700054,0200554,Anchorage Waldorf School,combined,PK-8,private,,,,3250 Baxter Road,Anchorage,AK,99504,,61.190998,-149.76413,,10,,soa
+A9700068,A9700068,0200555,Pacific Northern Academy,combined,PK-8,private,,,,2511 Sentry Drive,Anchorage,AK,99507,,61.1334,-149.835678,,21,,soa
+A9700070,A9700070,0200557,Reads Primary School,elementary,"PK, K-2",private,,,,105 N Gill St,Kenai,AK,99611,,60.560226,-151.280609,,1,,soa
+A9700072,A9700072,0200559,True Vine Christian School,combined,3-12,private,,,,744 East 13th Avenue,Anchorage,AK,99501,,61.209465,-149.869553,,,,soa
+A9900084,A9900084,0200567,Cornerstone Christian School,combined,"PK, K-11",private,,,,4001 E Darrington Village Ave,Wasilla,AK,99654,,61.613049,-149.354858,,1,,soa
+A9900087,A9900087,0200569,Eagle Crest Academy,combined,7-12,private,,,,P.O. Box 113330,Anchorage,AK,99511,,60.947601,-149.175095,,2,,soa
+A9900089,A9900089,0200570,Frontier High School,high,10-12,private,,,,946 Cowles St Ste 210,Fairbanks,AK,99701,,64.840286,-147.736008,,,,soa
+A9900090,A9900090,0200627,Childrens Garden Montessori,combined,n/a,private,,,,1520 O'Malley Road,Anchorage,AK,99507,,61.122303,-149.85376,,10,,soa
+A9900095,A9900095,0200571,Lumen Christi,combined,7-12,private,,,,8110 Jewel Lake Road,Anchorage,AK,99502,,61.14724,-149.955414,,14,,soa
+A9900102,A9900102,0200574,Thunder Mountain Academy,middle,6-9,private,,,,3017 Clinton Drive,Juneau,AK,99801,,58.3713,-134.600006,,1,,soa
+A9900104,A9900104,0200575,Tom Thumb Montessori-O'Malley,elementary,"PK, K-6",private,,,,2421 & 2321 O'Malley,Anchorage,AK,99516,,61.103199,-149.779099,,,,soa
+AA001065,AA001065,0200562,Nome Adventist School,combined,"1-2, 8",private,,,,P.O. Box 2069,Nome,AK,99762,,64.661102,-165.156601,,,,soa
+BB060008,BB060008,0200671,Kenai Montessori School,elementary,"PK, K-1",private,,,,220 Main Street Loop,Kenai,AK,99611,,60.558838,-151.246185,,,,soa
+K9300004,K9300004,0200564,Anchorage Montessori School,elementary,PK-6,private,,,,5001 Northwood Drive,Anchorage,AK,99517,,61.175537,-149.926849,,16,,soa
+soa-0200944,,0200944,The Keystone School,combined,6-12,private,,,,801 West 10th Street,Juneau,AK,99811,,58.301498,-134.421997,,,,soa

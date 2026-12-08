@@ -172,13 +172,89 @@ npm run sync:profile -- --state TX --city Austin
 
 ## Client geo cache (offline search)
 
-- `GET /api/geo/manifest` → `{ format, states: { TX: <version> } }` (version = hash of the state's rows).
+- `GET /api/geo/manifest` → `{ format, states: { TX: <version> }, profiles: ['tx/austin'] }` (version = hash of the state's rows; `profiles` = geo paths with a `data/geo-profile` record, listed once at server start).
 - `GET /api/geo/pack/:state?v=<version>` (the version in the URL keeps the 1-day browser cache correct) → `{ format, state, version, rows }`. Row: `[typeIndex, name, path, lat, lng, population, parent]`.
 - Client: `client/src/utils/geoCache.ts` stores each state pack in IndexedDB via localforage (`vue-cui` / `geo`, key = state code).
   `loadGeo()` reads the stored packs into memory; `syncGeo()` downloads only states whose version changed (4 in parallel) and drops removed states.
 - Search: `helpers/geoQuery.ts` (`searchGeoItems`), shared code. The `/geo` page always searches the local copy; it calls `/api/geo` only while nothing is stored yet.
 - Noisy input: numbers other than a 3–5 digit zip, and words like "homes", "for sale", "near" are dropped. A 2-letter state code counts only as the last place word or after a comma, and only boosts the score.
 - Bump `GEO_PACK_FORMAT` when the row shape changes; clients then ignore and re-download old packs.
+
+## Geo page (`/geo`, canvas + results; `/geo/canvas` redirects)
+
+- Layout: landscape → canvas left, result cards right (max 460px); portrait → canvas full width, cards in a horizontal carousel on top (max 200px, hidden while empty).
+- Cards are `searchGeoOffline` results for each resolved place; final geos are outlined, a click opens the detail panel.
+
+A full-screen canvas report for one free-text query (REQ-20261207-geo-canvas). The old `/geo` page is unchanged.
+
+- **Page:** `client/src/pages/GeoCanvas.vue`. Pure query logic (no DOM, no storage) is in `helpers/geoCanvas/`: `extract.ts` (text → chips, `hasSignal`) and `filterLinks.ts` (chips → listing links); tests call them directly. UI pieces (scene, query machine, NLP worker, learning in localStorage) are in `client/src/components/geoCanvas/`. Styles in `client/scss/_geo-canvas.scss`, and the vocabulary in `data/comps/geoCanvasVocab.js`.
+- **Input:** a real `<input>` sits invisibly over line 03 (raw). The canvas mirrors its value and selection every frame.
+- **Pipeline** (`queryMachine.ts`):
+  1. Enter, or 2 s with no typing, starts the run.
+  2. `nlpWorker.ts` adds part-of-speech tags with winkNLP. It runs lazily in a Web Worker and is the only chunk with wink in it.
+  3. `extract.ts` builds the chips: metrics, dimensions, ranges and corrections against the vocabulary and geo name words. Only corrections that became a keyword are shown, and the raw text is never changed.
+  4. Places come from the geo index (`geoCandidates` and `pickGeoMentions` in `helpers/geoQuery.ts`), never from word shape. Any run of words that is a full geo name is a candidate. Each candidate is scored by population, plus 3 when its state is also named, plus 0.5 for a city; a neighborhood counts as small. Mentions below 4, or more than 1.5 behind the best, are dropped, and state mentions join the place they locate. So in "so happy … tx … austin … teaxs" the result is Austin, TX, and Happy, TX is dropped. The 20 noisy sentences in `test/fixtures/geoCanvasSentences.js` pin this down.
+  5. A result is clickable when the manifest lists its profile.
+- **Graph:** query chips are the top row. Geo nodes sit on a centered grid with even gaps (`orderLayout` in `projection.ts`): lat orders the rows (north on top), lng orders each row (west on the left); real distance is ignored. Dots run from chip to geo to parents.
+- **Filters:** `filterLinks.ts` uses `helpers/filter.ts` query strings. A metric links only when the profile has the number to compare with.
+- **Tokens:**
+  - `tokens.ts` estimates tokens for the raw input and for what the active line sends: the matched geo labels.
+  - The graph footer shows the raw count live, then the sent and saved counts.
+  - Each time the active line refreshes, a "−N tokens" bubble rises from line 03 and fades out.
+- **Motion:**
+  - All numbers are in `SCENE_CONFIG` (`geoCanvas/config.ts`): `speed`, `motion` timings, node `radius`, `halo`, `ring`, `line` widths, `comet` and `layout` gaps. Colors are the `--gc-*` tokens in `_geo-canvas.scss` (`--gc-node`, `--gc-link`, `--gc-link-hot`, `--gc-comet`). Motion follows the mage_thesaurus word-graph style.
+  - Links grow out and retract, and nodes pop in as particles gather into them.
+  - Soft halos flare when the light arrives, and slow comets travel the links. Nodes are white; only matched nodes glow.
+  - Rendering is throttled: 30 fps while busy, 12 fps when idle; glides are time-based.
+- **Filters on the bench** (`extract.ts`, whitelist = `helpers/filter.ts` fields via `data/comps/geoCanvasVocab.js`):
+  - Shorthand: `3 beds`, `3br`, `3bd2ba`, `2b 2b` (first `b` = bed, second = bath), `3x2`, `300k-500k`, `under 600k`.
+  - Property types (incl. multi family, mobile home), status (rental, sold) and flags (photos, new construction, open house).
+  - `benchChips` keeps resolved places, non-empty filters and metrics with profile data; modifiers ("near", "best") stay in `chips` for filter links only.
+  - Graph: every filter / metric chip links to every final geo on the active line.
+  - Link nodes: each final geo grows one node per actionable filter link (`buildFilterLinks`, plus "all filters") in a row under it; a click opens the `/property/<path>?<query>` link in a new tab. Gaps: `layout.linkGapX/Y` in `config.ts`.
+  - Every `helpers/filter.ts` field has keywords: price / bed / bath min and max ("at most 2 beds", "between 300k and 500k", "1.2 million"), all 7 property types, status, and the photo / new construction / open house flags.
+  - Intents (`INTENTS` in `geoCanvasVocab.js`): budget / luxury → price vs the geo's median home value; investment → multi family; family → 3+ beds; studio → 0 beds; spacious → 4+ beds. Center / quiet / growth / deal / foreclosure have no `/property` URL field yet: they show on the bench and their link is reference only, naming the upstream field they need (`needs`).
+  - Tokens: numbers stay whole ("$400,000", "300k-500k", "3bd2ba"); words split on `- . / _` ("single-family", "austin.tx").
+  - Number phrases (`joinNumbers`): "three beds" → 3, "3/2" → 3 bed 2 bath, "2 to 3 bedrooms", "300-400k" / "300 to 400k" / "$300k to $500k" → a range, "half a million" → 500k, "around 500k" → ±10%, "500k or less" → max.
+  - Rent: a price with "/month", "a month" or "rent" nearby adds the Rental status.
+  - Typos: unit and range words fix with one edit from 4 letters ("bedrms", "undr", "rnet"); a two-word name fixes one short word when the pair then names a place ("sna francisco", "las vegs").
+  - Cases live in `test/fixtures/geoCanvasFilters.js` (one row per keyword → filter).
+  - Token stats count filters by their raw words.
+- **Later wins (streaming):**
+  - A later place replaces an earlier one ("austin … no, change to san mateo ca"), unless a list joins them ("miami or orlando").
+  - A real place said before the final one is still shown, struck through on the bench as its replacement lands (`supersededBy`); "real" means strong on its own, not only from a state named elsewhere.
+  - A later filter replaces an earlier one on the same fields ("2b under 500k, wait 3b under 700k"); a later bound replaces a whole range ("300k-500k, actually up to 450k").
+  - A change of mind ("I changed my mind", "on second thought", `WANT_CUES.CHANGE_MIND`) resets every preference said before it, so a later place wins again ("austin is better … I changed my mind … round rock tx").
+  - A bare amount after a price is a correction of that price ("under 500k, ok make it 600k", "no 400k").
+  - A bare "b" is a bath only right after a bed; "300k budget" is a max price; a type word next to a name picks that type ("city san mateo" → the city, not the county).
+  - Cases: `CHANGES` in `test/geoCanvas.sentences.test.js`.
+- **Want score** (`wantOf` in `extract.ts`, cues `WANT_CUES` in `geoCanvasVocab.js`):
+  - Each place / filter chip scores −1 (not wanted), 2 (preferred) or 1 from cues in its clause (split at `, ; . ! ?` and but / though / however).
+  - −1: "not / dont like / instead of / rather than / forget …" right before it, "too hot / too expensive …" after it, or a winkNLP negation flag with a close "not" and no other chip in between.
+  - 2: "prefer / rather / pick / switch to / actually …" before it, or "instead of / more than / over …" after it.
+  - Not-wanted chips are struck; the most wanted places win (they also get +3 / −3 when picking places); between equals the later wins unless a list joins them ("or", "and", "or maybe", "/"). "condo or townhouse" merges into one type filter.
+  - Cases: `PREFS` in `test/geoCanvas.sentences.test.js`, run with and without NLP tags.
+- **Place guards and nicknames** (`extract.ts`; lists in `geoCanvasVocab.js` `PLACE_GUARDS` and `data/comps/geoAliases.js`):
+  - A one-word name that is an everyday word ("hope", "paradise", "liberty") or a small lowercase town (< 50k) needs a cue: a preposition right before it ("in", "near", "to"…) or its state named in the query. Without one it is noise (not shown).
+  - A person cue ("my friend Jackson", "Madison likes…") needs the state named. Guards read the raw typed words, not spelling-corrected ones.
+  - A lowercase state code counts right after a city of that state ("springfield mo").
+  - A type hint ("city san mateo") stays in the same state; "area" is not a type hint.
+  - Nicknames (nyc, sf, philly, vegas, dc, "washington dc"…) and St / Ft / Mt short forms resolve to their geo; "la" stays Louisiana's code.
+  - Cases: `GUARDS` in `test/geoCanvas.sentences.test.js`.
+- **Noise gate and learning** (`client/src/components/geoCanvas/learn.ts`, offline, geo only; `hasSignal` is in `helpers/geoCanvas/extract.ts`):
+  - The whitelist is the geo index itself, refreshed by every data sync. There is no hand-kept blacklist.
+  - `hasSignal`: a run with no resolved place chip stays silent (status LISTENING, no bench, graph or bubble).
+  - `rememberPick`: a click on a result counts a pick per geo path in localStorage (`geo-canvas:picks`, top 500).
+  - `geoPrior` turns picks into a capped boost, min(2, 0.6·log2(1+picks)), added to the mention score in `pickGeoMentions`.
+- **Search patterns** (fixture `test/fixtures/geoCanvasSearchPatterns.js`, ~120 common buy / rent / sell / senior queries):
+  - Size, lot, year and HOA: "at least 2000 sqft" → `minSqft`, "lot over 1 acre" → `minLot` (acres × 43560 sqft), "built after 2010" → `minYear`, "hoa under 200" → `maxHoa`, "no hoa" → `maxHoa: 0`. `helpers/filter.ts` carries them as `sqft`, `lot`, `year`, `hoa` ranges.
+  - Household: counted people size the bedrooms ("3 boys 1 girl, my wife and her parents" → Household of 8 · 5+ beds): 1 room for the couple, 1 for live-in parents, kids 2 per room by gender. It replaces the Family default (3+) and yields to an explicit bed count. Live-in parents or in-laws add the Multigenerational wish; parents alone ("condo for my mom") do not.
+  - Rooms: "3 or 4 bedrooms" → 3–4; "more than 2 baths" → 3+ (the range words join the chip, so "more than" is not a refusal).
+  - Wishes with no SOA filter yet (`INTENTS[].needs`): Senior / 55+, Single Story, Accessible, Low Maintenance, Sell / Home Value, Find an Agent, Rent to Own, Income Based, Short Term, Near Me, and features (pool, garage, basement, waterfront, gated, golf, pet friendly, laundry, yard). Room for Rent sets the rental status.
+  - Negation: "without", "neither … nor" strike; an unwanted wish ("not downtown", "without pool") is struck too. A state stays a place when its only city is unwanted ("texas except houston").
+  - Near Me has no location yet (`derive: 'userLocation'`).
+- **Filter links:** `/property/<geo path>?<query>` from `getQueryStringByFilter` (`helpers/filter.ts`). A combined link drops a min price above the typed max.
+- **Accessibility:** focusable buttons mirror the chips, the status line is `aria-live`, and `prefers-reduced-motion` turns the animation off.
 
 ## Geo profile API
 
@@ -200,5 +276,5 @@ npm run sync:profile -- --state TX --city Austin
 - Free slots per type are filled from the anchor's relations (same state, biggest population first): state → its top counties / cities / zips / neighborhoods; county → its cities and their zips / neighborhoods; city / zip / neighborhood → its city, county, and the city's zips / neighborhoods. Then nearest places of that type (any state) until 5.
 - State row: no filler. The best match's state first, then the states of the places shown in the other rows (in order), so it can hold fewer than 5.
 - An exact 5-digit zip decides the state and beats a typed state ("78717 ca" → Texas); the typed state code is then ignored. County FIPS codes are not searchable.
-- Prefilled items carry `suggested: true` (card class `.geo-page-item.suggested`).
+- Prefilled items carry `suggested: true` (card class `.geo-results-item.suggested` on `/geo`).
 - `buildGeoIndex` sorts all geos by population once; every derived list (`byType`, `byStateType`, `children`) keeps that order, so prefill never sorts. ~40 ms to build for 71,690 geos; search + prefill ≤ 15 ms.

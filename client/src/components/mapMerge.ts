@@ -133,6 +133,7 @@ export function buildMergeTree(
 
 /** What to draw at `zoom`: the groups of that whole zoom level, or every pin above `maxZoom`. */
 export function groupsAt(tree: MapMergeTree, zoom: number): MapGroup[] {
-	const z = Math.max(0, Math.floor(zoom));
-	return tree.levels[z] ?? tree.singles;
+	// past the group level (13.5 > 13 too): every pin alone, same-spot pins still one group
+	if (zoom > tree.maxZoom) return tree.singles;
+	return tree.levels[Math.max(0, Math.floor(zoom))] ?? tree.singles;
 }

@@ -106,17 +106,26 @@ export function classifyPropertyPath(path: string): Classified | null {
 	return classifyPropertySitemapPath(path) ?? classifyPropertySearchPath(path);
 }
 
-function filterFields(component: { data?: { fields?: Record<string, unknown>[] } } | undefined) {
+/** Server filter fields → GroupDropdown fields (the state the client hydrates). */
+export function toDropdownFields(
+	component: { data?: { fields?: Record<string, unknown>[] } } | undefined,
+) {
 	const fields = component?.data?.fields;
 	if (!Array.isArray(fields)) return [];
 	return fields.map((field) => {
 		if (field.type === 'range') {
+			const stops = String(field.stops).split(',');
+			const stopValue = (index: unknown) => {
+				const stop = stops[Number(index)];
+				return stop === undefined || stop.startsWith('no_') ? '' : stop;
+			};
 			return {
 				id: field.id,
 				type: 'range',
 				label: field.label,
 				format: field.format === 'count' ? 'number' : field.format,
 				stops: field.stops,
+				value: [stopValue(field.minIndex), stopValue(field.maxIndex)],
 			};
 		}
 		const options = Array.isArray(field.options)
@@ -203,7 +212,7 @@ function toPageState(classified: ClassifiedPage, data: Record<string, unknown> |
 			classified.action === 'search' ? Number(pageData?.articleTotalCount) || 0 : 0,
 		filters:
 			classified.action === 'search'
-				? filterFields({
+				? toDropdownFields({
 						data: {
 							fields:
 								(pageData?.filters as Record<string, unknown>[]) ?? filterComponent?.data?.fields,
@@ -214,6 +223,7 @@ function toPageState(classified: ClassifiedPage, data: Record<string, unknown> |
 		heading: classified.action === 'search' ? (pageData?.heading ?? null) : null,
 		boundaryKey:
 			classified.action === 'search' ? ((pageData?.boundaryKey as string) ?? null) : null,
+		poi: classified.action === 'search' ? (pageData?.poi ?? null) : null,
 		market: geoPage ? (pageData?.market ?? null) : null,
 		trends: classified.action === 'trends' ? (pageData?.trends ?? null) : null,
 		nearby: geoPage ? (pageData?.nearby ?? []) : [],
@@ -243,6 +253,7 @@ function toPageState(classified: ClassifiedPage, data: Record<string, unknown> |
 					detail: page.detail,
 					heading: page.heading,
 					boundaryKey: page.boundaryKey,
+					poi: page.poi,
 					market: page.market,
 					trends: page.trends,
 					nearby: page.nearby,
@@ -280,6 +291,7 @@ function toPageState(classified: ClassifiedPage, data: Record<string, unknown> |
 				detail: page.detail,
 				heading: page.heading,
 				boundaryKey: page.boundaryKey,
+				poi: page.poi,
 				market: page.market,
 				trends: page.trends,
 				nearby: page.nearby,
@@ -304,8 +316,8 @@ async function loadClassified(req: Request, classified: ClassifiedPage) {
 				req.query.geoPath = tail;
 			}
 		} else if (classified.spa.id === 'map') {
-			const { state, geoSlug, status, coords } = classified.spa.params;
-			req.query.geoPath = [state, geoSlug, status, coords].filter(Boolean).join('/');
+			const { state, geoSlug, poi, status, coords } = classified.spa.params;
+			req.query.geoPath = [state, geoSlug, poi, status, coords].filter(Boolean).join('/');
 		}
 		if (req.query.id && !req.query.prId) {
 			req.query.prId = req.query.id;

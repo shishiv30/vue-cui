@@ -20,10 +20,11 @@ describe('mapMerge', () => {
 		assert.ok(items.some((i) => i.id === 'z'));
 	});
 
-	test('no merging above maxZoom, or when the radius is 0', () => {
+	test('no merging past the group level, or when the radius is 0', () => {
 		const tree = buildMergeTree(near, 48, 16);
 		assert.equal(groupsAt(tree, 17).length, 2);
-		assert.equal(groupsAt(tree, 16.9).length, 1);
+		assert.equal(groupsAt(tree, 16.5).length, 2);
+		assert.equal(groupsAt(tree, 16).length, 1);
 		assert.equal(groupsAt(buildMergeTree(near, 0, 16), 3).length, 2);
 	});
 
@@ -64,4 +65,17 @@ describe('mapMerge', () => {
 		assert.ok(Math.abs(group.position.lng - 10.0001) < 1e-9);
 		assert.ok(Math.abs(group.position.lat - 10) < 1e-9);
 	});
+});
+
+test('group level 13: past it only same lat/lng pins stay grouped', () => {
+	const markers = [
+		{ id: 'a', position: { lat: 30.4, lng: -97.7 } },
+		{ id: 'b', position: { lat: 30.4, lng: -97.7 } }, // same building
+		{ id: 'c', position: { lat: 30.4001, lng: -97.7001 } }, // next door
+	];
+	const tree = buildMergeTree(markers, 48, 13);
+	assert.equal(groupsAt(tree, 13).length, 1);
+	const past = groupsAt(tree, 14);
+	assert.equal(past.length, 2);
+	assert.deepEqual(past.find((g) => g.memberIds.length === 2).memberIds.sort(), ['a', 'b']);
 });

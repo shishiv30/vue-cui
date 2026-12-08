@@ -1,0 +1,992 @@
+id,nces_id,soa_id,name,level,grades,mode,type,district_id,district_name,street,city,state,zip,county_fips,lat,lng,rating,review_count,enrollment,source
+00846835,00846835,3200472,St Anne Catholic School,combined,PK-8,private,,,,1813 South Maryland Parkway,Las Vegas,NV,89104,,36.149422,-115.136711,,12,,soa
+00846846,00846846,3200473,St Albert The Great School,combined,K-8,private,,,,1255 Saint Alberts Drive,Reno,NV,89503,,39.535435,-119.845406,,10,,soa
+00846857,00846857,3200474,Our Lady Of The Snows School,combined,K-8,private,,,,1125 Lander Street,Reno,NV,89509,,39.513378,-119.815636,,2,,soa
+00846868,00846868,3200475,Little Flower School,combined,K-8,private,,,,1300 Casazza Drive,Reno,NV,89502,,39.507248,-119.790092,,14,,soa
+00846879,00846879,3200476,Bishop Manogue Catholic High School,high,9-12,private,,,,110 Bishop Manogue Drive,Reno,NV,89511,,39.42395,-119.764587,,7,,soa
+00846904,00846904,3200477,St Christopher Catholic School,combined,K-8,private,,,,1840 North Bruce Street,North Las Vegas,NV,89030,,36.193428,-115.124481,,12,,soa
+00846915,00846915,3200478,St Viator Catholic School,combined,PK-8,private,,,,4246 S EASTERN AVE,Las Vegas,NV,89119,,36.076519,-115.153343,,20,,soa
+00846926,00846926,3200479,St Joseph School,combined,K-8,private,,,,1300 Bridger Avenue,Las Vegas,NV,89101,,36.16222,-115.13308,,6,,soa
+00846937,00846937,3200480,St Francis De Sales School,combined,K-8,private,,,,1111 Michael Way,Las Vegas,NV,89108,,36.183224,-115.216194,,6,,soa
+00846948,00846948,3200481,Our Lady Of Las Vegas School,combined,PK-8,private,,,,3046 Alta Drive,Las Vegas,NV,89107,,36.166695,-115.181595,,19,,soa
+00846981,00846981,3200482,Bishop Gorman High School,high,9-12,private,,,,5959 South Hualapai Way,Las Vegas,NV,89148,,36.081333,-115.316162,,15,,soa
+00847089,00847089,3200485,Las Vegas Day School,combined,"PK, K-8",private,,,,3275 Red Rock St.,Las Vegas,NV,89146,,36.1297,-115.222801,,23,,soa
+00847103,00847103,3200486,First Good Shepherd Lutheran School,elementary,PK-5,private,,,,301 South Maryland Parkway,Las Vegas,NV,89101,,36.162647,-115.134117,,16,,soa
+00847169,00847169,3200487,Trinity Christian Schools,elementary,"PK, K-6",private,,,,950 E St. Louis,Las Vegas,NV,89104,,36.147808,-115.142418,,1,,soa
+00847227,00847227,3200489,Dr Miriam & Sheldon G Adelson Educational Campus,combined,PK-12,private,,,,9700 Hillpointe Road,Las Vegas,NV,89134,,36.20113,-115.306496,,33,,soa
+00847282,00847282,3200490,Riverview Christian Academy,combined,1-8,private,,,,7125 West 4th Street,Reno,NV,89523,,39.511658,-119.873459,,11,,soa
+00847307,00847307,3200492,Fallon Seventh-Day Adventist School,combined,K-7,private,,,,380 East Front Street,Fallon,NV,89406,,39.467636,-118.772202,,,,soa
+01924054,01924054,3200493,Faith Lutheran Middle School & High School,combined,6-12,private,,,,2015 S HUALAPAI WAY,Las Vegas,NV,89117,,36.145332,-115.277832,,55,,soa
+01924065,01924065,3200738,New Horizons Academy,combined,K-12,private,,,,6701 West Charleston Boulevard,Las Vegas,NV,89146,,36.158127,-115.240181,,12,,soa
+01924076,01924076,3200495,Brookfield School Elementary Campus,combined,PK-8,private,,,,6800 South McCarran Boulevard,Reno,NV,89509,,39.475895,-119.803825,,58,,soa
+01924098,01924098,3200496,Las Vegas Junior Academy,combined,K-10,private,,,,6059 West Oakey Boulevard,Las Vegas,NV,89146,,36.151253,-115.224945,,2,,soa
+01924112,01924112,3200498,Redeemer Lutheran Elementary School & Preschool,elementary,PK-2,private,,,,1730 North Pecos Road,Las Vegas,NV,89115,,36.190624,-115.097519,,1,,soa
+02042581,02042581,3200499,Echoes Christian Academy,combined,K-12,private,,,,P.O. Box 363308 1401 E Washington Avenue,North Las Vegas,NV,89036,,36.292679,-114.999947,,1,,soa
+02042694,02042694,3200501,The Church Academy,combined,1-12,private,,,,1205 N McCarran Blvd,Reno,NV,89512,,39.556519,-119.796677,,9,,soa
+02117913,02117913,3200503,The Meadows School,combined,PK-12,private,,,,8601 Scholar Lane,Las Vegas,NV,89128,,36.194683,-115.279884,,12,,soa
+320000100608,320000100608,,Nevada State High School Henderson,high,11-12,charter,regular,3200001,State Sponsored Charter Schools,233 N. Stephanie St.,Henderson,NV,89074,32003,36.0439,-115.047161,,,229,ccd
+320000100680,320000100680,3200861,The Davidson Academy of Nevada,combined,6-12,public,,3200001,State-Sponsored Charter Schools,1164 North Virginia Street,Reno,NV,89503,,39.538456,-119.816322,,8,,soa
+320000100731,320000100731,,Nevada Connections Academy,high,9-12,charter,regular,3200001,State Sponsored Charter Schools,555 Double Eagle Court Suite 1000,Reno,NV,89521,32031,39.442153,-119.764137,,,1052,ccd
+320000100734,320000100734,,Nevada Virtual Charter School,high,6-12,charter,regular,3200001,State Sponsored Charter Schools,8645 S. Eastern Ave. Suite 100,Las Vegas,NV,89123,32003,36.032685,-115.120183,,,1717,ccd
+320000100742,320000100742,,Coral Academy Sandy Ridge,high,8-12,charter,regular,3200001,State Sponsored Charter Schools,1051 Sandy Ridge Ave,Henderson,NV,89052,32003,35.99174,-115.093301,,,867,ccd
+320000100751,320000100751,,Beacon Academy of Nevada,high,9-12,charter,regular,3200001,State Sponsored Charter Schools,7360 W. Flamingo Road,Las Vegas,NV,89147,32003,36.11554,-115.252321,,,743,ccd
+320000100759,320000100759,,Quest Academy Northwest,elementary,K-8,charter,regular,3200001,State Sponsored Charter Schools,4025 N. Rancho Dr.,Las Vegas,NV,89130,32003,36.233164,-115.228562,,,452,ccd
+320000100781,320000100781,,Silver Sands Montessori,elementary,K-8,charter,regular,3200001,State Sponsored Charter Schools,1841 Whitney Mesa Drive,Henderson,NV,89014,32003,36.077061,-115.066379,,,242,ccd
+320000100784,320000100784,,Elko Institute for Academic Achievement,elementary,K-8,charter,regular,3200001,State Sponsored Charter Schools,1031 Railroad St Ste 107,Elko,NV,89801,32007,40.83629,-115.757738,,,309,ccd
+320000100800,320000100800,,Alpine Academy High School,high,9-12,charter,regular,3200001,State Sponsored Charter Schools,605 Boxington Way Ste 112,Sparks,NV,89434,32031,39.540117,-119.714115,,,157,ccd
+320000100817,320000100817,,Oasis Academy,combined,K-12,charter,regular,3200001,State Sponsored Charter Schools,920 West Williams Avenue Ste 100,Fallon,NV,89406,32001,39.477236,-118.788766,,,770,ccd
+320000100818,320000100818,,Discovery Charter School HillPointe,elementary,K-8,charter,regular,3200001,State Sponsored Charter Schools,8941 Hillpointe Road,Las Vegas,NV,89134,32003,36.198028,-115.2905,,,400,ccd
+320000100820,320000100820,,Somerset Academy Sky Pointe,combined,K-12,charter,regular,3200001,State Sponsored Charter Schools,7058 Sky Pointe Drive,Las Vegas,NV,89131,32003,36.288539,-115.275203,,,2152,ccd
+320000100821,320000100821,,Imagine School Mountain View,elementary,K-6,charter,regular,3200001,State Sponsored Charter Schools,6610 Grand Montecito Pkwy,Las Vegas,NV,89149,32003,36.281351,-115.279251,,,674,ccd
+320000100825,320000100825,,Pinecrest Academy of Nevada Cadence,combined,K-12,charter,regular,3200001,State Sponsored Charter Schools,225 Grand Cadence Dr.,Henderson,NV,89015,32003,36.045494,-114.980201,,,2299,ccd
+320000100826,320000100826,,Honors Academy of Literature,elementary,K-8,charter,regular,3200001,State Sponsored Charter Schools,195 N. Arlington Avenue,Reno,NV,89501,32031,39.52547,-119.817361,,,217,ccd
+320000100830,320000100830,,Doral Academy Red Rock,combined,K-12,charter,regular,3200001,State Sponsored Charter Schools,610 Crossbridge Dr.,Las Vegas,NV,89138,32003,36.168151,-115.369979,,,2365,ccd
+320000100833,320000100833,,Learning Bridge,elementary,K-8,charter,regular,3200001,State Sponsored Charter Schools,1400 E 13th Street,Ely,NV,89301,32033,39.250503,-114.85855,,,164,ccd
+320000100842,320000100842,,Freedom Classical Academy K-8,elementary,K-8,charter,regular,3200001,State Sponsored Charter Schools,777 E. Ann Rd,North Las Vegas,NV,89031,32003,36.260636,-115.13138,,,1064,ccd
+320000100843,320000100843,,Founders Academy of Las Vegas,combined,K-12,charter,regular,3200001,State Sponsored Charter Schools,5730 W. Alexander Road,Las Vegas,NV,89130,32003,36.232595,-115.222292,,,1083,ccd
+320000100848,320000100848,,Amplus Durango,combined,K-12,charter,regular,3200001,State Sponsored Charter Schools,8377 W Patrick Lane,Las Vegas,NV,89113,32003,36.076905,-115.274184,,,1690,ccd
+320000100851,320000100851,,Mater Mountain Vista,elementary,PK-8,charter,regular,3200001,State Sponsored Charter Schools,3445 Mountain Vista Street,Las Vegas,NV,89121,32003,36.127177,-115.074673,,,1103,ccd
+320000100856,320000100856,,Equipo Academy,high,6-12,charter,regular,3200001,State Sponsored Charter Schools,4131 E. Bonanza Road,Las Vegas,NV,89110,32003,36.172896,-115.086731,,,855,ccd
+320000100870,320000100870,,Sports Leadership and Management Academy,combined,K-12,charter,regular,3200001,State Sponsored Charter Schools,1095 Fielders Street,Henderson,NV,89011,32003,36.081743,-115.042105,,,1843,ccd
+320000100881,320000100881,,Futuro Academy Elementary,elementary,K-5,charter,regular,3200001,State Sponsored Charter Schools,920 N. Lamb Blvd,Las Vegas,NV,89110,32003,36.181172,-115.080786,,,456,ccd
+320000100882,320000100882,,Democracy Prep at Agassi High,high,9-12,charter,regular,3200001,State Sponsored Charter Schools,1201 W Lake Mead Blvd,Las Vegas,NV,89106,32003,36.195055,-115.15699,,,355,ccd
+320000100883,320000100883,,Democracy Prep at Agassi Elementary,elementary,K-5,charter,regular,3200001,State Sponsored Charter Schools,1201 W Lake Mead Blvd,Las Vegas,NV,89106,32003,36.195055,-115.15699,,,533,ccd
+320000100884,320000100884,,Democracy Prep at Agassi Middle,middle,6-8,charter,regular,3200001,State Sponsored Charter Schools,1201 W Lake Mead Blvd,Las Vegas,NV,89106,32003,36.195055,-115.15699,,,389,ccd
+320000100885,320000100885,,Discovery Charter School Sandhill,elementary,K-5,charter,regular,3200001,State Sponsored Charter Schools,4801 S Sandhill Rd,Las Vegas,NV,89121,32003,36.101353,-115.092278,,,93,ccd
+320000100886,320000100886,,Leadership Academy of Nevada,high,6-12,charter,regular,3200001,State Sponsored Charter Schools,7495 West Azure Drive Suite #120,Las Vegas,NV,89130,32003,36.274513,-115.259471,,,277,ccd
+320000100888,320000100888,,Doral Academy Cactus,elementary,K-8,charter,regular,3200001,State Sponsored Charter Schools,9025 West Cactus Avenue,Las Vegas,NV,89178,32003,35.99719,-115.289767,,,999,ccd
+320000100890,320000100890,,Coral Academy Tamarus,elementary,K-4,charter,regular,3200001,State Sponsored Charter Schools,8185 Tamarus St,Las Vegas,NV,89123,32003,36.041335,-115.132377,,,394,ccd
+320000100891,320000100891,,Doral Academy of Northern Nevada,elementary,K-8,charter,regular,3200001,State Sponsored Charter Schools,3725 Butch Cassidy Dr.,Reno,NV,89511,32031,39.390735,-119.779402,,,996,ccd
+320000100892,320000100892,,Doral Academy West Pebble,elementary,K-8,charter,regular,3200001,State Sponsored Charter Schools,6435 W. Pebble,Las Vegas,NV,89139,32003,36.026231,-115.232692,,,1000,ccd
+320000100893,320000100893,,Doral Academy Fire Mesa,elementary,K-8,charter,regular,3200001,State Sponsored Charter Schools,2568 Fire Mesa Street,Las Vegas,NV,89128,32003,36.207017,-115.257083,,,988,ccd
+320000100894,320000100894,,Coral Academy Windmill,middle,5-7,charter,regular,3200001,State Sponsored Charter Schools,2150 Windmill Pkwy,Henderson,NV,89074,32003,36.042391,-115.080982,,,415,ccd
+320000100895,320000100895,,Legacy Traditional School North Valley,elementary,K-8,charter,regular,3200001,State Sponsored Charter Schools,5024 Valley Dr,North Las Vegas,NV,89031,32003,36.251327,-115.197337,,,1349,ccd
+320000100896,320000100896,,Mater Academy of Northern Nevada,elementary,K-8,charter,regular,3200001,State Sponsored Charter Schools,2680 E. Ninth Street,Reno,NV,89512,32031,39.538002,-119.780977,,,490,ccd
+320000100897,320000100897,,Pinecrest Academy of Nevada Horizon,elementary,K-5,charter,regular,3200001,State Sponsored Charter Schools,1360 S Boulder Hwy,Henderson,NV,89015,32003,36.017217,-114.954502,,,901,ccd
+320000100898,320000100898,,Somerset Academy Losee,combined,K-12,charter,regular,3200001,State Sponsored Charter Schools,4650 Losee Road,North Las Vegas,NV,89081,32003,36.24428,-115.115011,,,2393,ccd
+320000100899,320000100899,,Pinecrest Academy of Nevada St Rose,elementary,K-8,charter,regular,3200001,State Sponsored Charter Schools,1385 E. Cactus Ave.,Las Vegas,NV,89183,32003,35.998693,-115.133708,,,1025,ccd
+320000100900,320000100900,,Nevada State High School Downtown,high,11-12,charter,regular,3200001,State Sponsored Charter Schools,300 N 13th St 2nd Floor,Las Vegas,NV,89101,32003,36.167904,-115.129626,,,40,ccd
+320000100901,320000100901,,Somerset Academy Lone Mountain,elementary,K-8,charter,regular,3200001,State Sponsored Charter Schools,4491 N. Rainbow Blvd.,Las Vegas,NV,89108,32003,36.242974,-115.243418,,,993,ccd
+320000100902,320000100902,,Mater Bonanza,elementary,PK-8,charter,regular,3200001,State Sponsored Charter Schools,4760 East Bonanza Road,Las Vegas,NV,89110,32003,36.174514,-115.07031,,,1105,ccd
+320000100903,320000100903,,Nevada State High School Summerlin,high,11-12,charter,regular,3200001,State Sponsored Charter Schools,850 South Durango Ste 100,Las Vegas,NV,89145,32003,36.161946,-115.277707,,,131,ccd
+320000100904,320000100904,,Somerset Academy North Las Vegas,elementary,K-5,charter,regular,3200001,State Sponsored Charter Schools,385 W. Centennial Parkway,North Las Vegas,NV,89084,32003,36.275172,-115.146038,,,770,ccd
+320000100906,320000100906,,Doral Academy Saddle,elementary,K-8,charter,regular,3200001,State Sponsored Charter Schools,9625 West Saddle Ave,Las Vegas,NV,89147,32003,36.116161,-115.301971,,,995,ccd
+320000100907,320000100907,,Coral Academy Nellis AFB,elementary,PK-8,charter,regular,3200001,State Sponsored Charter Schools,107 Stafford,Las Vegas,NV,89191,32003,36.246567,-115.062151,,,895,ccd
+320000100908,320000100908,,Coral Academy Centennial Hills,elementary,K-8,charter,regular,3200001,State Sponsored Charter Schools,7951 Deer Springs Way,Las Vegas,NV,89131,32003,36.283552,-115.268696,,,681,ccd
+320000100909,320000100909,,Pinecrest Academy of Nevada Inspirada,elementary,K-8,charter,regular,3200001,State Sponsored Charter Schools,2840 Via Contessa,Henderson,NV,89044,32003,35.930604,-115.113362,,,1191,ccd
+320000100910,320000100910,,Somerset Academy Stephanie,elementary,K-8,charter,regular,3200001,State Sponsored Charter Schools,50 N Stephanie Street,Henderson,NV,89074,32003,36.032438,-115.0442,,,956,ccd
+320000100911,320000100911,,Somerset Academy Skye Canyon,elementary,K-8,charter,regular,3200001,State Sponsored Charter Schools,8151 N. Shaumber Road,Las Vegas,NV,89166,32003,36.308205,-115.329929,,,996,ccd
+320000100912,320000100912,,Legacy Traditional School Cadence,elementary,K-8,charter,regular,3200001,State Sponsored Charter Schools,325 Inflection Street,Henderson,NV,89011,32003,36.060772,-114.967017,,,1185,ccd
+320000100917,320000100917,,NV Rise Academy Charter School,elementary,K-5,charter,regular,3200001,State Sponsored Charter Schools,2525 Emerson Ave,Las Vegas,NV,89121,32003,36.125455,-115.115995,,,369,ccd
+320000100921,320000100921,,Somerset Academy Aliante,elementary,K-8,charter,regular,3200001,State Sponsored Charter Schools,6475 Valley Drive,North Las Vegas,NV,89084,32003,36.277697,-115.198617,,,1163,ccd
+320000100922,320000100922,,Coral Academy Eastgate,elementary,K-5,charter,regular,3200001,State Sponsored Charter Schools,7777 Eastgate Rd,Las Vegas,NV,89011,32003,36.045407,-115.021139,,,582,ccd
+320000100924,320000100924,,Nevada State High School II Meadowwood,high,11-12,charter,regular,3200001,State Sponsored Charter Schools,7530 Longley Lane Suite 103,Reno,NV,89511,32031,39.456247,-119.777671,,,30,ccd
+320000100928,320000100928,,Nevada State High School Sunrise,high,11-12,charter,regular,3200001,State Sponsored Charter Schools,2425 North Lamb Boulevard Suite 130,Las Vegas,NV,89115,32003,36.203492,-115.080574,,,51,ccd
+320000100929,320000100929,,Nevada Prep Charter School,middle,3-8,charter,regular,3200001,State Sponsored Charter Schools,1780 Betty Lane,Las Vegas,NV,89156,32003,36.192023,-115.056877,,,314,ccd
+320000100934,320000100934,,Legacy Traditional School Southwest Las Vegas,elementary,K-8,charter,regular,3200001,State Sponsored Charter Schools,7077 W. Wigwam Avenue,Las Vegas,NV,89113,32003,36.033218,-115.24601,,,1518,ccd
+320000100937,320000100937,,Nevada State High School Southwest,high,11-12,charter,regular,3200001,State Sponsored Charter Schools,7885 West Sunset Road Suite 170,Las Vegas,NV,89113,32003,36.069612,-115.262541,,,139,ccd
+320000100938,320000100938,,Signature Preparatory,elementary,K-8,charter,regular,3200001,State Sponsored Charter Schools,498 S Boulder Hwy,Henderson,NV,89015,32003,36.034001,-114.974611,,,1006,ccd
+320000100941,320000100941,,Pinecrest Academy of Nevada Sloan Canyon,combined,K-12,charter,regular,3200001,State Sponsored Charter Schools,675 E. Dale Ave.,Henderson,NV,89044,32003,35.961323,-115.148468,,,2183,ccd
+320000100944,320000100944,,Nevada State High School Downtown Henderson,high,11-12,charter,regular,3200001,State Sponsored Charter Schools,303 S. Water St. Ste 120,Henderson,NV,89015,32003,36.029618,-114.979474,,,118,ccd
+320000100948,320000100948,,Nevada State High School Northwest,high,11-12,charter,regular,3200001,State Sponsored Charter Schools,7240 West Azure Dr Ste 110,Las Vegas,NV,89130,32003,36.274565,-115.252552,,,122,ccd
+320000100952,320000100952,,Explore Academy,high,6-12,charter,regular,3200001,State Sponsored Charter Schools,3551 N Ferrell St,North Las Vegas,NV,89032,32003,36.223933,-115.185361,,,268,ccd
+320000100953,320000100953,,Pinecrest Academy of Northern Nevada,elementary,K-8,charter,regular,3200001,State Sponsored Charter Schools,1150 Silent Sparrow Drive,Sparks,NV,89441,32031,39.667693,-119.71411,,,997,ccd
+320000100955,320000100955,,Mater Academy East,combined,PK-12,charter,regular,3200001,State Sponsored Charter Schools,3900 E. Bonanza Rd.,Las Vegas,NV,89110,32003,36.174152,-115.091699,,,2373,ccd
+320000100956,320000100956,,Amplus Rainbow,elementary,K-5,charter,regular,3200001,State Sponsored Charter Schools,7077 W Patrick Lane,Las Vegas,NV,89118,32003,36.076739,-115.245139,,,628,ccd
+320000100962,320000100962,,CIVICA Academy,combined,K-9,charter,regular,3200001,State Sponsored Charter Schools,1501 E Carey Ave.,North Las Vegas,NV,89030,32003,36.202713,-115.123987,,,905,ccd
+320000100963,320000100963,,TEACH Las Vegas,elementary,K-8,charter,regular,3200001,State Sponsored Charter Schools,4660 N Rancho Dr,Las Vegas,NV,89130,32003,36.244534,-115.236556,,,383,ccd
+320000100965,320000100965,,Nevada State High School North Las Vegas,high,11-12,charter,regular,3200001,State Sponsored Charter Schools,4280 West Craig Road Ste. 102/103,North Las Vegas,NV,89031,32003,36.239642,-115.197836,,,80,ccd
+320000100966,320000100966,,Coral Academy Cadence,combined,K-9,charter,regular,3200001,State Sponsored Charter Schools,10 Cadence Crest Ave,Henderson,NV,89011,32003,36.062845,-114.992952,,,1573,ccd
+320000100971,320000100971,,Sage Collegiate Public Charter School,elementary,K-6,charter,regular,3200001,State Sponsored Charter Schools,4100 W. Charleston Blvd,Las Vegas,NV,89107,32003,36.159651,-115.196333,,,241,ccd
+320000100972,320000100972,,Young Women's Leadership Academy of Las Vegas,middle,6-10,charter,regular,3200001,State Sponsored Charter Schools,3415 S Mojave Rd,Las Vegas,NV,89121,32003,36.127095,-115.105817,,,141,ccd
+320000100973,320000100973,,pilotED Cactus Park,elementary,K-5,charter,regular,3200001,State Sponsored Charter Schools,3115 Las Vegas Blvd N.,Las Vegas,NV,89115,32003,36.215955,-115.097562,,,296,ccd
+320000100974,320000100974,,Strong Start Academy,elementary,K-3,charter,regular,3200001,State Sponsored Charter Schools,310 S 9th St,Las Vegas,NV,89101,32003,36.164439,-115.138323,,,142,ccd
+320000100975,320000100975,,Battle Born Academy,elementary,K-7,charter,regular,3200001,State Sponsored Charter Schools,2101 E. Owens Ave,Las Vegas,NV,89030,32003,36.187932,-115.119914,,,267,ccd
+320000100976,320000100976,,Pinecrest Academy Virtual,other,6-11,charter,regular,3200001,State Sponsored Charter Schools,225 Grand Cadence Dr.,Henderson,NV,89015,32003,36.045494,-114.980201,,,117,ccd
+320000100990,320000100990,,Pinecrest Academy of Nevada Springs,elementary,K-3,charter,regular,3200001,State Sponsored Charter Schools,6151 W. Charleston Blvd,Las Vegas,NV,89146,32003,36.158116,-115.225279,,,186,ccd
+320000100991,320000100991,,Eagle Charter Schools of Nevada,elementary,K-5,charter,regular,3200001,State Sponsored Charter Schools,2025 E Sahara Ave,Las Vegas,NV,89104,32003,36.143481,-115.124836,,,170,ccd
+320000100993,320000100993,,Southern Nevada Trades High School,other,9-10,charter,regular,3200001,State Sponsored Charter Schools,1580 Bledsoe Lane,Las Vegas,NV,89110,32003,36.187811,-115.054531,,,83,ccd
+320002100680,320002100680,3201256,Davidson Academy,high,5-12,public,regular,3200021,Davidson Academy,Jot Travis Building 048 1164 N. Virginia St.,Reno,NV,89503,32031,39.538754,-119.816216,10,,171,ccd+soa
+320002300808,320002300808,3201561,Independence High School,high,6-12,public,alternative,3200023,Correctional School District,100 Youth Center Rd,Elko,NV,89801,32007,40.88057,-115.726859,,,46,ccd+soa
+320003000001,320003000001,3200001,Churchill County High School,high,9-12,public,regular,3200030,Churchill,1 Greenwave Circle,Fallon,NV,89406,32001,39.463251,-118.784108,3,9,1089,ccd+soa
+320003000003,320003000003,3200003,Churchill County Middle School,middle,6-8,public,regular,3200030,Churchill,650 South Maine Street,Fallon,NV,89406,32001,39.46897,-118.777999,5,3,724,ccd+soa
+320003000004,320003000004,3200004,E C Best Elementary,elementary,2-3,public,regular,3200030,Churchill,750 E Williams Ave,Fallon,NV,89406,32001,39.474252,-118.764761,,6,465,ccd+soa
+320003000005,320003000005,,Northside Early Learning Center,other,PK-PK,public,regular,3200030,Churchill,340 Venturacci Ln,Fallon,NV,89406,32001,39.479532,-118.785659,,,105,ccd
+320003000021,320003000021,3200007,Lahontan Elementary School,elementary,K-1,public,regular,3200030,Churchill,1099 Merton Drive,Fallon,NV,89406,32001,39.462426,-118.79012,,3,445,ccd+soa
+320003000431,320003000431,3200009,Numa Elementary School,elementary,4-5,public,regular,3200030,Churchill,601 Discovery Way,Fallon,NV,89406,32001,39.469481,-118.759959,4,,454,ccd+soa
+320003000868,320003000868,3201149,Churchill County Adult Ed,other,15-15,public,alternative,3200030,Churchill,280 South Russell Street,Fallon,NV,89406,32001,39.472176,-118.783372,,,53,ccd+soa
+320006000007,320006000007,3200010,Basic Academy of Int'l Studies HS,high,9-12,public,regular,3200060,Clark County,400 Palo Verde Dr,Henderson,NV,89015,32003,36.033947,-114.962065,3,14,2514,ccd+soa
+320006000008,320006000008,3200011,Ronzone Bertha ES,elementary,PK-5,public,regular,3200060,Clark County,5701 Stacey Ave,Las Vegas,NV,89108,32003,36.196762,-115.218776,5,4,683,ccd+soa
+320006000009,320006000009,3200012,Tomiyasu Bill Y ES,elementary,PK-5,public,regular,3200060,Clark County,5445 S Annie Oakley Dr,Las Vegas,NV,89120,32003,36.090415,-115.08766,4,7,424,ccd+soa
+320006000010,320006000010,3200013,Blue Diamond ES,elementary,PK-5,public,regular,3200060,Clark County,6 Diamond St,Blue Diamond,NV,89004,32003,36.047463,-115.405944,,1,54,ccd+soa
+320006000011,320006000011,3200014,Bonanza HS,high,9-12,public,regular,3200060,Clark County,6665 W Del Rey,Las Vegas,NV,89146,32003,36.154497,-115.237227,2,13,2025,ccd+soa
+320006000012,320006000012,3200015,Mitchell Andrew ES,elementary,PK-2,public,regular,3200060,Clark County,900 Ave B,Boulder City,NV,89005,32003,35.97098,-114.838062,,5,373,ccd+soa
+320006000013,320006000013,3200016,Boulder City HS,high,9-12,public,regular,3200060,Clark County,1101 Fifth St,Boulder City,NV,89005,32003,35.971797,-114.833985,5,8,661,ccd+soa
+320006000014,320006000014,3200017,Ronnow C C ES,elementary,PK-5,public,regular,3200060,Clark County,1100 Lena St,Las Vegas,NV,89101,32003,36.183311,-115.100651,2,4,491,ccd+soa
+320006000015,320006000015,3200018,Squires C P ES,elementary,PK-5,public,regular,3200060,Clark County,1312 E Tonopah Ave,N  Las Vegas,NV,89030,32003,36.192773,-115.123003,4,6,529,ccd+soa
+320006000016,320006000016,3200019,Gilbert CVT ES,elementary,PK-5,public,regular,3200060,Clark County,2101 W Cartier Ave,N  Las Vegas,NV,89032,32003,36.20585,-115.171323,7,14,472,ccd+soa
+320006000017,320006000017,3200020,Woodbury C W MS,middle,6-8,public,regular,3200060,Clark County,3875 E Harmon Ave,Las Vegas,NV,89121,32003,36.106829,-115.090433,3,7,769,ccd+soa
+320006000018,320006000018,3200021,Chaparral HS,high,9-12,public,regular,3200060,Clark County,3850 Annie Oakley Dr,Las Vegas,NV,89121,32003,36.119976,-115.087715,2,9,2242,ccd+soa
+320006000019,320006000019,3200022,Sewell C T ES,elementary,PK-5,public,regular,3200060,Clark County,700 E Lake Mead Dr,Henderson,NV,89015,32003,36.049385,-114.969831,3,9,511,ccd+soa
+320006000020,320006000020,,Juvenile Detention 6-12 J-SHS,high,6-12,public,alternative,3200060,Clark County,601 N Pecos Rd Suite 70,Las Vegas,NV,89101,32003,36.174724,-115.099364,,,97,ccd
+320006000022,320006000022,3200024,Decker C H ES,elementary,PK-5,public,regular,3200060,Clark County,3850 S Redwood,Las Vegas,NV,89103,32003,36.11894,-115.237758,7,14,606,ccd+soa
+320006000023,320006000023,3200025,Crestwood ES,elementary,PK-5,public,regular,3200060,Clark County,1300 Pauline Way,Las Vegas,NV,89104,32003,36.154717,-115.127228,5,6,559,ccd+soa
+320006000024,320006000024,3200026,Wengert Cyril ES,elementary,PK-5,public,regular,3200060,Clark County,2001 Winterwood Blvd,Las Vegas,NV,89142,32003,36.149241,-115.058628,4,4,543,ccd+soa
+320006000025,320006000025,3200027,Robison Dell H MS,middle,6-8,public,regular,3200060,Clark County,825 Marion Dr,Las Vegas,NV,89110,32003,36.178542,-115.070186,4,14,726,ccd+soa
+320006000026,320006000026,3200028,French Doris ES,elementary,PK-5,public,regular,3200060,Clark County,3235 E Hacienda,Las Vegas,NV,89120,32003,36.092768,-115.104556,6,6,466,ccd+soa
+320006000027,320006000027,3200029,Hancock Doris ES,elementary,PK-5,public,regular,3200060,Clark County,1661 Lindell Rd,Las Vegas,NV,89146,32003,36.152834,-115.2158,3,12,505,ccd+soa
+320006000028,320006000028,3200030,Griffith E W ES,elementary,PK-5,public,regular,3200060,Clark County,324 Essex Dr,Las Vegas,NV,89107,32003,36.16907,-115.199909,3,8,585,ccd+soa
+320006000029,320006000029,3200031,Von Tobel Ed MS,middle,6-8,public,regular,3200060,Clark County,2436 N Pecos Rd,Las Vegas,NV,89115,32003,36.20418,-115.097412,4,6,888,ccd+soa
+320006000030,320006000030,3200032,Clark Ed W HS,high,9-12,public,regular,3200060,Clark County,4291 W Pennwood Ave,Las Vegas,NV,89102,32003,36.136305,-115.198001,5,11,2835,ccd+soa
+320006000031,320006000031,3200033,Edwards Elbert ES,elementary,PK-5,public,regular,3200060,Clark County,4551 Diamond Head,Las Vegas,NV,89110,32003,36.171089,-115.074969,4,,536,ccd+soa
+320006000032,320006000032,3200034,Eldorado HS,high,9-12,public,regular,3200060,Clark County,1139 N Linn Ln,Las Vegas,NV,89110,32003,36.180519,-115.049452,2,7,2046,ccd+soa
+320006000033,320006000033,3200035,Herron Fay ES,elementary,PK-5,public,regular,3200060,Clark County,2421 N Kenneth,N  Las Vegas,NV,89030,32003,36.203899,-115.102628,7,5,573,ccd+soa
+320006000034,320006000034,3200036,Garside Frank F JHS,middle,6-8,public,regular,3200060,Clark County,300 S Torrey Pines Dr,Las Vegas,NV,89107,32003,36.169084,-115.23415,2,17,1078,ccd+soa
+320006000035,320006000035,3200037,Ward Gene ES,elementary,PK-5,public,regular,3200060,Clark County,1555 E Hacienda Ave,Las Vegas,NV,89119,32003,36.092832,-115.1315,4,9,624,ccd+soa
+320006000036,320006000036,3200038,Harris George E ES,elementary,PK-5,public,regular,3200060,Clark County,3850 E. Twain Ave,Las Vegas,NV,89121,32003,36.122764,-115.090955,4,6,647,ccd+soa
+320006000037,320006000037,3200039,Goodsprings ES,elementary,PK-5,public,regular,3200060,Clark County,385 W San Pedro Ave,Goodsprings,NV,89019,32003,35.831547,-115.435589,,2,3,ccd+soa
+320006000038,320006000038,3200040,McCaw Gordon ES,elementary,PK-5,public,regular,3200060,Clark County,330 Tin Street,Henderson,NV,89015,32003,36.027366,-114.98018,8,13,742,ccd+soa
+320006000039,320006000039,3200041,Hewetson Halle ES,elementary,PK-5,public,regular,3200060,Clark County,701 N 20th St,Las Vegas,NV,89101,32003,36.176534,-115.12259,2,3,619,ccd+soa
+320006000040,320006000040,3200042,Harmon Harley ES,elementary,PK-5,public,regular,3200060,Clark County,4820 E. MESA VISTA AVENUE,Las Vegas,NV,89120,32003,36.092235,-115.067986,4,11,592,ccd+soa
+320006000041,320006000041,3200043,Dondero Harvey N ES,elementary,PK-5,public,regular,3200060,Clark County,4450 S Ridgeville St,Las Vegas,NV,89103,32003,36.108008,-115.228627,4,7,699,ccd+soa
+320006000042,320006000042,3200044,Cannon Helen C JHS,middle,6-8,public,regular,3200060,Clark County,5850 Euclid Ave,Las Vegas,NV,89120,32003,36.083449,-115.11559,5,6,782,ccd+soa
+320006000044,320006000044,3200046,Smith Helen M ES,elementary,PK-5,public,regular,3200060,Clark County,7101 Pinedale Ave,Las Vegas,NV,89145,32003,36.169167,-115.253516,5,11,477,ccd+soa
+320006000045,320006000045,3200047,Bartlett Selma F ES,elementary,PK-5,public,regular,3200060,Clark County,1961 Wigwam Pkwy,Henderson,NV,89074,32003,36.027664,-115.071009,,15,541,ccd+soa
+320006000046,320006000046,3200048,Wasden Howard ES,elementary,PK-5,public,regular,3200060,Clark County,2831 Palomino Ln,Las Vegas,NV,89107,32003,36.162184,-115.180133,6,10,453,ccd+soa
+320006000047,320006000047,3200049,Hyde Park MS,middle,6-8,public,regular,3200060,Clark County,900 Hinson St,Las Vegas,NV,89107,32003,36.161493,-115.194167,8,37,1339,ccd+soa
+320006000050,320006000050,3200052,Earl Ira J ES,elementary,PK-5,public,regular,3200060,Clark County,4620 E. Monroe Ave.,Las Vegas,NV,89110,32003,36.185614,-115.072342,3,3,635,ccd+soa
+320006000051,320006000051,3200053,Smith J D MS,middle,6-8,public,regular,3200060,Clark County,1880 E Stanley Ave,N  Las Vegas,NV,89030,32003,36.191193,-115.121301,3,4,1244,ccd+soa
+320006000052,320006000052,3200054,Manch J E ES,elementary,PK-5,public,regular,3200060,Clark County,4351 Lamont St,Las Vegas,NV,89115,32003,36.23901,-115.067421,4,7,708,ccd+soa
+320006000053,320006000053,3200055,Brinley J Harold MS,middle,6-8,public,regular,3200060,Clark County,2480 Maverick,Las Vegas,NV,89108,32003,36.20487,-115.227696,4,10,885,ccd+soa
+320006000054,320006000054,3200056,Ullom J M ES,elementary,PK-5,public,regular,3200060,Clark County,4869 E Sun Valley Dr,Las Vegas,NV,89121,32003,36.104054,-115.06696,5,9,572,ccd+soa
+320006000055,320006000055,3200057,McWilliams J T ES,elementary,PK-5,public,regular,3200060,Clark County,1315 Hiawatha Rd,Las Vegas,NV,89108,32003,36.185156,-115.21107,4,3,626,ccd+soa
+320006000056,320006000056,3200058,Cashman James MS,middle,6-8,public,regular,3200060,Clark County,4622 W Desert Inn Rd,Las Vegas,NV,89102,32003,36.130927,-115.204562,4,18,1079,ccd+soa
+320006000057,320006000057,3200059,Bridger Jim MS,middle,6-8,public,regular,3200060,Clark County,2505 N Bruce St,N  Las Vegas,NV,89030,32003,36.204877,-115.126118,5,14,1095,ccd+soa
+320006000058,320006000058,3200060,Mackey Jo ES,elementary,PK-5,public,regular,3200060,Clark County,2726 Englestad,N  Las Vegas,NV,89030,32003,36.209307,-115.146742,8,15,504,ccd+soa
+320006000059,320006000059,3200061,Fremont John C Professional Dev MS,middle,6-8,public,regular,3200060,Clark County,1100 E St Louis Ave,Las Vegas,NV,89104,32003,36.147266,-115.139357,6,8,663,ccd+soa
+320006000060,320006000060,3200062,Bendorf Patricia A ES,elementary,PK-5,public,regular,3200060,Clark County,3550 S Kevin Way,Las Vegas,NV,89147,32003,36.125304,-115.289343,4,29,535,ccd+soa
+320006000061,320006000061,3200063,Park John S ES,elementary,PK-5,public,regular,3200060,Clark County,931 Franklin Ave,Las Vegas,NV,89104,32003,36.15475,-115.141619,2,9,538,ccd+soa
+320006000062,320006000062,3200064,Knudson K O Academy of the Arts,middle,6-8,public,regular,3200060,Clark County,2400 Atlantic St,Las Vegas,NV,89104,32003,36.145307,-115.11539,5,11,1175,ccd+soa
+320006000063,320006000063,3200065,Booker Kermit R Sr ES,elementary,PK-5,public,regular,3200060,Clark County,2277 N MLK Blvd,Las Vegas,NV,89106,32003,36.200251,-115.162347,3,4,340,ccd+soa
+320006000064,320006000064,3200066,Toland Helen Anderson Intl Academy,elementary,PK-5,public,regular,3200060,Clark County,1735 D St,Las Vegas,NV,89106,32003,36.19302,-115.146586,6,3,267,ccd+soa
+320006000065,320006000065,3200067,Las Vegas HS,high,9-12,public,regular,3200060,Clark County,6500 E Sahara Ave,Las Vegas,NV,89142,32003,36.146428,-115.032792,3,18,2552,ccd+soa
+320006000066,320006000066,3200068,Dearing Laura ES,elementary,PK-5,public,regular,3200060,Clark County,3046 S Ferndale,Las Vegas,NV,89121,32003,36.134586,-115.078867,4,10,750,ccd+soa
+320006000067,320006000067,3200069,Rowe Lewis E ES,elementary,PK-5,public,regular,3200060,Clark County,4338 S Bruce St,Las Vegas,NV,89119,32003,36.110369,-115.125082,8,16,619,ccd+soa
+320006000068,320006000068,3200070,Lincoln ES,elementary,PK-5,public,regular,3200060,Clark County,3010 Berg St,N  Las Vegas,NV,89030,32003,36.215909,-115.112239,4,3,604,ccd+soa
+320006000069,320006000069,3200071,Craig Lois ES,elementary,PK-5,public,regular,3200060,Clark County,2637 E Gowan Rd,N  Las Vegas,NV,89030,32003,36.224225,-115.113544,3,2,501,ccd+soa
+320006000070,320006000070,3200072,Lomie G Heard Elementary School,combined,n/a,public,,3200060,Clark County School District,42 Baer Drive,Las Vegas,NV,89115,,36.235439,-115.057976,,13,,soa
+320006000072,320006000072,3200074,Hoggard Mabel ES,elementary,PK-5,public,regular,3200060,Clark County,950 N Tonopah Dr,Las Vegas,NV,89106,32003,36.18229,-115.16936,8,10,535,ccd+soa
+320006000073,320006000073,3200075,Williams Wendell ES,elementary,PK-5,public,regular,3200060,Clark County,1030 J St,Las Vegas,NV,89106,32003,36.182363,-115.155325,,,314,ccd+soa
+320006000074,320006000074,3200076,Cahlan Marion ES,elementary,PK-5,public,regular,3200060,Clark County,2801 Ft Sumter Dr,N  Las Vegas,NV,89030,32003,36.211047,-115.126195,4,2,523,ccd+soa
+320006000075,320006000075,3200077,Kelly Matt ES,elementary,PK-5,public,regular,3200060,Clark County,1900 J St,Las Vegas,NV,89106,32003,36.192842,-115.155575,,2,337,ccd+soa
+320006000076,320006000076,3200078,Thorpe Jim ES,elementary,PK-5,public,regular,3200060,Clark County,1650 Patrick Ln,Henderson,NV,89014,32003,36.079173,-115.055895,5,11,397,ccd+soa
+320006000077,320006000077,3200079,Antonello Lee ES,elementary,PK-5,public,regular,3200060,Clark County,1101 W Tropical Pkwy,N  Las Vegas,NV,89031,32003,36.268418,-115.157705,5,9,526,ccd+soa
+320006000078,320006000078,3200080,Moapa Valley HS,high,9-12,public,regular,3200060,Clark County,2400 St Joseph St,Overton,NV,89040,32003,36.5845,-114.4586,7,,589,ccd+soa
+320006000079,320006000079,3200081,Mountain View ES,elementary,PK-5,public,regular,3200060,Clark County,5436 E Kell Ln,Las Vegas,NV,89156,32003,36.193247,-115.054653,3,5,361,ccd+soa
+320006000080,320006000080,3200082,Lundy Earl B ES,elementary,PK-5,public,regular,3200060,Clark County,4405 Yellow Pine Ave,Mt  Charleston,NV,89124,32003,36.258874,-115.640525,,1,,ccd+soa
+320006000081,320006000081,3200083,Tate Myrtle ES,elementary,PK-5,public,regular,3200060,Clark County,4150 East Carey Ave,Las Vegas,NV,89115,32003,36.20394,-115.083375,6,6,655,ccd+soa
+320006000082,320006000082,3200084,Adcock O K ES,elementary,PK-5,public,regular,3200060,Clark County,6350 Hyde Ave,Las Vegas,NV,89107,32003,36.172734,-115.234685,4,6,430,ccd+soa
+320006000084,320006000084,3200086,Swainston Theron L MS,middle,6-8,public,regular,3200060,Clark County,3500 W Gilmore Ave,N  Las Vegas,NV,89032,32003,36.229214,-115.185881,4,22,1036,ccd+soa
+320006000085,320006000085,3200087,Paradise Prof Dev ES,elementary,PK-5,public,regular,3200060,Clark County,900 Cottage Grove Ave,Las Vegas,NV,89119,32003,36.111786,-115.145072,6,5,383,ccd+soa
+320006000086,320006000086,3200088,Diskin P A ES,elementary,PK-5,public,regular,3200060,Clark County,4220 S Ravenwood,Las Vegas,NV,89147,32003,36.112242,-115.247873,7,7,538,ccd+soa
+320006000087,320006000087,3200089,Culley Paul E ES,elementary,PK-5,public,regular,3200060,Clark County,1200 N Mallard,Las Vegas,NV,89108,32003,36.183679,-115.221643,6,4,595,ccd+soa
+320006000088,320006000088,3200090,McCall Quannah ES,elementary,PK-5,public,regular,3200060,Clark County,800 E Carey Ave,N  Las Vegas,NV,89030,32003,36.203728,-115.130709,5,1,288,ccd+soa
+320006000089,320006000089,3200091,Rancho HS,high,9-12,public,regular,3200060,Clark County,1900 Searles Avenue,Las Vegas,NV,89101,32003,36.185561,-115.1227,5,18,2994,ccd+soa
+320006000090,320006000090,3200092,Red Rock ES,elementary,PK-5,public,regular,3200060,Clark County,408 Upland Blvd,Las Vegas,NV,89107,32003,36.167275,-115.2169,4,9,452,ccd+soa
+320006000091,320006000091,3200093,Bell Rex ES,elementary,PK-5,public,regular,3200060,Clark County,2900 Wilmington Way,Las Vegas,NV,89102,32003,36.140524,-115.18145,6,10,543,ccd+soa
+320006000092,320006000092,3200094,Lake Robert E ES,elementary,PK-5,public,regular,3200060,Clark County,2904 Meteoro St,Las Vegas,NV,89169,32003,36.138928,-115.128728,4,11,591,ccd+soa
+320006000093,320006000093,3200095,Taylor Robert L ES,elementary,PK-5,public,regular,3200060,Clark County,144 Westminster Way,Henderson,NV,89015,32003,36.036558,-114.970946,3,7,447,ccd+soa
+320006000094,320006000094,3200096,Gibson Robert O MS Leadership Academy,middle,6-8,public,regular,3200060,Clark County,3900 W Washington Ave,Las Vegas,NV,89107,32003,36.182006,-115.197462,5,13,1142,ccd+soa
+320006000095,320006000095,3200097,Warren Rose ES,elementary,PK-5,public,regular,3200060,Clark County,6451 Brandywine Way,Las Vegas,NV,89107,32003,36.164332,-115.234067,5,3,516,ccd+soa
+320006000096,320006000096,3200098,Martin Roy W MS,middle,6-8,public,regular,3200060,Clark County,200 N 28th Street,Las Vegas,NV,89101,32003,36.164039,-115.110646,4,8,1199,ccd+soa
+320006000097,320006000097,3200099,Thomas Ruby S ES,elementary,PK-5,public,regular,3200060,Clark County,1560 E Cherokee Ln,Las Vegas,NV,89169,32003,36.125371,-115.130809,3,2,624,ccd+soa
+320006000099,320006000099,3200101,Reid Harry ES,elementary,PK-5,public,regular,3200060,Clark County,300 Michael Wendell Way,Searchlight,NV,89046,32003,35.468694,-114.906725,,,12,ccd+soa
+320006000101,320006000101,3200103,Spring Mountain J-SHS,high,6-12,public,alternative,3200060,Clark County,SR 89038 Box 252,Las Vegas,NV,89115,32003,36.318937,-115.583755,,2,77,ccd+soa
+320006000102,320006000102,3200104,Sunrise Acres ES,elementary,PK-5,public,regular,3200060,Clark County,211 28th Street,Las Vegas,NV,89101,32003,36.164552,-115.112708,2,9,549,ccd+soa
+320006000103,320006000103,3200105,Morris Sunset HS,high,9-12,public,alternative,3200060,Clark County,3801 E Washington Ave,Las Vegas,NV,89110,32003,36.180085,-115.09317,10,2,47,ccd+soa
+320006000104,320006000104,3200106,Williams Tom ES,elementary,PK-5,public,regular,3200060,Clark County,3000 E Tonopah Ave,N  Las Vegas,NV,89030,32003,36.193849,-115.106002,4,5,601,ccd+soa
+320006000105,320006000105,3200107,Twin Lakes ES,elementary,PK-5,public,regular,3200060,Clark County,1205 Silver Lake Drive,Las Vegas,NV,89108,32003,36.184107,-115.185941,5,1,542,ccd+soa
+320006000106,320006000106,3200108,Pittman Vail ES,elementary,PK-5,public,regular,3200060,Clark County,6333 Fargo Ave,Las Vegas,NV,89107,32003,36.179198,-115.231002,5,5,481,ccd+soa
+320006000107,320006000107,3200109,Valley HS,high,9-12,public,regular,3200060,Clark County,2839 S Burnham Ave,Las Vegas,NV,89169,32003,36.138354,-115.121895,1,3,2466,ccd+soa
+320006000108,320006000108,3200714,Variety J-SHS,high,6-12,public,special,3200060,Clark County,2800 E Stewart Ave,Las Vegas,NV,89101,32003,36.166115,-115.111007,,,106,ccd+soa
+320006000109,320006000109,3200111,Vegas Verdes ES,elementary,PK-5,public,regular,3200060,Clark County,4000 El Parque Ave,Las Vegas,NV,89102,32003,36.150267,-115.195493,5,9,707,ccd+soa
+320006000110,320006000110,3200112,Virgin Valley ES,elementary,PK-5,public,regular,3200060,Clark County,200 Woodbury Ln,Mesquite,NV,89027,32003,36.806607,-114.077487,6,6,613,ccd+soa
+320006000111,320006000111,3200113,Virgin Valley HS,high,9-12,public,regular,3200060,Clark County,820 Valley View Dr,Mesquite,NV,89027,32003,36.814001,-114.051279,4,4,780,ccd+soa
+320006000112,320006000112,3200114,Bracken Walter ES,elementary,PK-5,public,regular,3200060,Clark County,1200 N 27th St,Las Vegas,NV,89101,32003,36.184121,-115.112255,9,17,520,ccd+soa
+320006000113,320006000113,3200115,Long Walter V ES,elementary,PK-5,public,regular,3200060,Clark County,2000 S Walnut Rd,Las Vegas,NV,89104,32003,36.150548,-115.088606,3,8,773,ccd+soa
+320006000114,320006000114,3200116,Western HS,high,9-12,public,regular,3200060,Clark County,4601 W Bonanza Rd,Las Vegas,NV,89107,32003,36.176163,-115.202879,1,9,2745,ccd+soa
+320006000115,320006000115,3200117,Whitney ES,elementary,PK-5,public,regular,3200060,Clark County,5005 Keenan Ave,Las Vegas,NV,89122,32003,36.099822,-115.044836,4,9,379,ccd+soa
+320006000116,320006000116,3200118,Beckley Will ES,elementary,PK-5,public,regular,3200060,Clark County,3223 S Glenhurst,Las Vegas,NV,89121,32003,36.131106,-115.100157,5,9,752,ccd+soa
+320006000117,320006000117,3200119,Orr William E MS,middle,6-8,public,regular,3200060,Clark County,1562 E Katie Ave,Las Vegas,NV,89119,32003,36.121296,-115.131653,5,8,854,ccd+soa
+320006000118,320006000118,3200120,Ferron William E ES,elementary,PK-5,public,regular,3200060,Clark County,4225 El Oro Street,Las Vegas,NV,89121,32003,36.112804,-115.071551,5,7,538,ccd+soa
+320006000127,320006000127,3200121,White Thurman Academy of the Arts MS,middle,6-8,public,regular,3200060,Clark County,1661 Galleria Dr,Henderson,NV,89014,32003,36.079269,-115.060202,8,13,1533,ccd+soa
+320006000259,320006000259,3200123,McMillan James B ES,elementary,PK-5,public,regular,3200060,Clark County,7000 Walt Lott Dr,Las Vegas,NV,89128,32003,36.193528,-115.248151,3,20,498,ccd+soa
+320006000260,320006000260,3200124,Eisenberg Dorothy ES,elementary,PK-5,public,regular,3200060,Clark County,7770 Delhi Ave,Las Vegas,NV,89129,32003,36.224721,-115.264225,7,11,467,ccd+soa
+320006000264,320006000264,3200125,Kahre Marc ES,elementary,PK-5,public,regular,3200060,Clark County,7887 W Gowan Rd,Las Vegas,NV,89129,32003,36.225044,-115.266473,5,11,367,ccd+soa
+320006000265,320006000265,3200126,Katz Edythe & Lloyd ES,elementary,PK-5,public,regular,3200060,Clark County,1800 Rock Springs Dr,Las Vegas,NV,89128,32003,36.191366,-115.247946,3,19,570,ccd+soa
+320006000266,320006000266,3200127,Lummis William ES,elementary,PK-5,public,regular,3200060,Clark County,9000 Hillpointe Rd,Las Vegas,NV,89134,32003,36.19962,-115.29044,,14,484,ccd+soa
+320006000268,320006000268,3200128,Wiener Jr  Louis ES,elementary,PK-5,public,regular,3200060,Clark County,450 E Eldorado Ln,Las Vegas,NV,89123,32003,36.053973,-115.153166,3,14,419,ccd+soa
+320006000269,320006000269,3200129,Fitzgerald H P ES,elementary,PK-5,public,regular,3200060,Clark County,2651 N Revere St,N  Las Vegas,NV,89030,32003,36.207725,-115.153077,7,2,423,ccd+soa
+320006000270,320006000270,3200130,Lowman Mary & Zel ES,elementary,PK-5,public,regular,3200060,Clark County,4225 N Lamont St,Las Vegas,NV,89115,32003,36.237504,-115.067592,2,15,714,ccd+soa
+320006000271,320006000271,3200131,Piggott Academy ES,elementary,PK-5,public,regular,3200060,Clark County,9601 Red Hills Rd,Las Vegas,NV,89117,32003,36.153337,-115.304825,6,17,718,ccd+soa
+320006000272,320006000272,3200132,Newton Ulis ES,elementary,PK-5,public,regular,3200060,Clark County,571 Greenway Rd,Henderson,NV,89015,32003,36.015137,-114.975257,6,9,558,ccd+soa
+320006000273,320006000273,3200133,Becker Ernest MS,middle,6-8,public,regular,3200060,Clark County,9151 Pinewood Hills Dr,Las Vegas,NV,89134,32003,36.20073,-115.294123,6,14,1044,ccd+soa
+320006000274,320006000274,3200134,Sawyer Grant MS,middle,6-8,public,regular,3200060,Clark County,5450 Redwood St,Las Vegas,NV,89118,32003,36.089516,-115.23766,5,18,1175,ccd+soa
+320006000275,320006000275,3200135,Lyon Mack MS,middle,6-8,public,regular,3200060,Clark County,179 S Andersen,Overton,NV,89040,32003,36.541734,-114.448435,,3,410,ccd+soa
+320006000276,320006000276,3200136,Durango HS,high,9-12,public,regular,3200060,Clark County,7100 W Dewey Dr,Las Vegas,NV,89113,32003,36.088577,-115.247477,3,19,2326,ccd+soa
+320006000277,320006000277,3200137,Las Vegas Academy of the Arts HS,high,9-12,public,regular,3200060,Clark County,315 S 7th St,Las Vegas,NV,89101,32003,36.165335,-115.139766,9,18,1751,ccd+soa
+320006000289,320006000289,3200139,Guinn Kenny C MS,middle,6-8,public,regular,3200060,Clark County,4150 S Torrey Pines Dr,Las Vegas,NV,89103,32003,36.113641,-115.2328,6,8,1047,ccd+soa
+320006000290,320006000290,3200140,Galloway Fay ES,elementary,PK-5,public,regular,3200060,Clark County,701 Skyline Rd,Henderson,NV,89002,32003,36.007799,-114.980098,3,13,485,ccd+soa
+320006000291,320006000291,3200141,Garrett Elton M JHS,middle,6-8,public,regular,3200060,Clark County,1200 Ave G,Boulder City,NV,89005,32003,35.969715,-114.832705,7,13,414,ccd+soa
+320006000292,320006000292,3200142,Gragson Oran K ES,elementary,PK-5,public,regular,3200060,Clark County,555 N Honolulu,Las Vegas,NV,89110,32003,36.171652,-115.09197,5,2,539,ccd+soa
+320006000294,320006000294,3200143,Clark County Detention Ctr J-SHS,high,6-12,public,alternative,3200060,Clark County,601 N Pecos Rd Suite 70,Las Vegas,NV,89101,32003,36.174724,-115.099364,,,37,ccd+soa
+320006000297,320006000297,3200145,Mack Nate ES,elementary,PK-5,public,regular,3200060,Clark County,3170 Laurel Ave,Henderson,NV,89014,32003,36.059399,-115.091999,7,12,538,ccd+soa
+320006000298,320006000298,3200146,Gray R Guild ES,elementary,PK-5,public,regular,3200060,Clark County,2825 S Torrey Pines Dr,Las Vegas,NV,89146,32003,36.137997,-115.235042,6,7,368,ccd+soa
+320006000301,320006000301,3200147,Brown B Mahlon JHS,middle,6-8,public,regular,3200060,Clark County,307 Cannes St,Henderson,NV,89015,32003,36.051723,-114.955207,6,14,779,ccd+soa
+320006000302,320006000302,3200148,Bowler Grant ES,elementary,PK-5,public,regular,3200060,Clark County,1415 W Whipple Rd,Logandale,NV,89021,32003,36.607463,-114.473309,,3,661,ccd+soa
+320006000303,320006000303,3200149,Tobler R E ES,elementary,PK-5,public,regular,3200060,Clark County,6510 Buckskin Ave,Las Vegas,NV,89108,32003,36.222193,-115.234803,7,11,516,ccd+soa
+320006000304,320006000304,3200150,Sandy Valley J-SHS,high,6-12,public,regular,3200060,Clark County,1420 E. Pearl Ave.,Sandy Valley,NV,89019,32003,35.813294,-115.610032,4,1,196,ccd+soa
+320006000313,320006000313,3200153,Burk Horizon-Southwest Sunset HS,high,9-12,public,alternative,3200060,Clark County,4560 W Harmon Ave,Las Vegas,NV,89103,32003,36.108943,-115.203044,,3,31,ccd+soa
+320006000328,320006000328,3200155,Global Community HS,high,9-12,public,alternative,3200060,Clark County,1725 S MARYLAND PARKWAY,Las Vegas,NV,89104,32003,36.150846,-115.135813,4,1,240,ccd+soa
+320006000329,320006000329,3200156,Cowan Sunset Southeast HS,high,9-12,public,alternative,3200060,Clark County,5300 E Russell Rd,Las Vegas,NV,89122,32003,36.083907,-115.05593,,1,10,ccd+soa
+320006000331,320006000331,3200157,Bennett William G ES,elementary,PK-5,public,regular,3200060,Clark County,2750 S Needles Hwy,Laughlin,NV,89029,32003,35.147458,-114.622026,4,4,365,ccd+soa
+320006000337,320006000337,3200158,Cox Clyde C ES,elementary,PK-5,public,regular,3200060,Clark County,3855 Timberlake Dr,Las Vegas,NV,89115,32003,36.230054,-115.094822,3,4,604,ccd+soa
+320006000338,320006000338,3200159,Stanford ES,elementary,PK-5,public,regular,3200060,Clark County,5350 Harris Ave,Las Vegas,NV,89110,32003,36.17853,-115.056863,6,6,498,ccd+soa
+320006000339,320006000339,3200160,Reed Doris M ES,elementary,PK-5,public,regular,3200060,Clark County,2501 Winwood St,Las Vegas,NV,89108,32003,36.205344,-115.218687,4,7,604,ccd+soa
+320006000340,320006000340,3200161,Earl Marion B ES,elementary,PK-5,public,regular,3200060,Clark County,6650 W Reno Ave,Las Vegas,NV,89118,32003,36.096774,-115.237785,5,10,528,ccd+soa
+320006000341,320006000341,3200162,Hinman Edna F ES,elementary,PK-5,public,regular,3200060,Clark County,450 Merlayne Dr,Henderson,NV,89015,32003,36.063205,-114.999972,1,15,373,ccd+soa
+320006000342,320006000342,3200163,McDoniel Estes M ES,elementary,PK-5,public,regular,3200060,Clark County,1831 Fox Ridge Dr,Henderson,NV,89014,32003,36.058567,-115.067009,9,11,416,ccd+soa
+320006000343,320006000343,3200164,King Jr  Martin Luther ES,elementary,PK-5,public,regular,3200060,Clark County,2260 Betty Ln,Las Vegas,NV,89156,32003,36.201168,-115.056944,3,7,363,ccd+soa
+320006000344,320006000344,3200165,Deskin Ruthe ES,elementary,PK-5,public,regular,3200060,Clark County,4550 N Pioneer Way,Las Vegas,NV,89129,32003,36.243562,-115.25513,4,12,527,ccd+soa
+320006000345,320006000345,3200166,Kim Frank ES,elementary,PK-5,public,regular,3200060,Clark County,7600 Peace Way,Las Vegas,NV,89147,32003,36.105926,-115.255501,7,9,427,ccd+soa
+320006000346,320006000346,3200167,Beatty John R ES,elementary,PK-5,public,regular,3200060,Clark County,8685 Hidden Palms Pkwy,Las Vegas,NV,89123,32003,36.031724,-115.151741,8,8,503,ccd+soa
+320006000354,320006000354,3200168,Christensen M J ES,elementary,PK-5,public,regular,3200060,Clark County,9001 Mariner Cove Dr,Las Vegas,NV,89117,32003,36.136978,-115.293948,6,9,492,ccd+soa
+320006000355,320006000355,3200169,Parson Claude & Stella ES,elementary,PK-5,public,regular,3200060,Clark County,4100 Thom Blvd,Las Vegas,NV,89130,32003,36.234135,-115.211279,4,6,312,ccd+soa
+320006000356,320006000356,3200170,Dooley John ES,elementary,PK-5,public,regular,3200060,Clark County,1940 Chickasaw Dr,Henderson,NV,89002,32003,36.007999,-114.935653,6,9,339,ccd+soa
+320006000357,320006000357,3200171,Mendoza John F ES,elementary,PK-5,public,regular,3200060,Clark County,2000 S Sloan Ln,Las Vegas,NV,89142,32003,36.149674,-115.046293,6,6,645,ccd+soa
+320006000359,320006000359,,Perkins Ute ES,elementary,PK-5,public,regular,3200060,Clark County,1255 Patriots Way,Moapa,NV,89025,32003,36.672773,-114.592117,,,153,ccd
+320006000371,320006000371,3200175,Lynch Ann ES,elementary,PK-5,public,regular,3200060,Clark County,4850 Kell Ln,Las Vegas,NV,89115,32003,36.193257,-115.06765,4,3,426,ccd+soa
+320006000372,320006000372,3200176,Woolley Gwendolyn ES,elementary,PK-5,public,regular,3200060,Clark County,3955 Timberlake Dr,Las Vegas,NV,89115,32003,36.231704,-115.09505,5,4,707,ccd+soa
+320006000373,320006000373,3200177,Lunt Robert ES,elementary,PK-5,public,regular,3200060,Clark County,2701 Harris St,Las Vegas,NV,89101,32003,36.178184,-115.113166,4,8,447,ccd+soa
+320006000375,320006000375,3200178,Fong Wing and Lilly ES,elementary,PK-5,public,regular,3200060,Clark County,2200 James Bilbray Dr,Las Vegas,NV,89108,32003,36.200881,-115.23678,6,11,604,ccd+soa
+320006000376,320006000376,3200179,Gibson James ES,elementary,PK-5,public,regular,3200060,Clark County,271 Leisure Cir,Henderson,NV,89074,32003,36.047128,-115.074163,8,8,411,ccd+soa
+320006000377,320006000377,3200180,Wynn Elaine ES,elementary,PK-5,public,regular,3200060,Clark County,5655 Edna Ave,Las Vegas,NV,89146,32003,36.13621,-115.218646,3,2,703,ccd+soa
+320006000378,320006000378,3200181,Hill Charlotte ES,elementary,PK-5,public,regular,3200060,Clark County,560 E Eldorado Ln,Las Vegas,NV,89123,32003,36.054081,-115.151274,6,13,507,ccd+soa
+320006000379,320006000379,3200182,Jacobson Walter ES,elementary,PK-5,public,regular,3200060,Clark County,8400 Boseck Dr,Las Vegas,NV,89145,32003,36.163504,-115.274706,6,10,519,ccd+soa
+320006000380,320006000380,3200183,Derfelt Herbert A ES,elementary,PK-5,public,regular,3200060,Clark County,1900 S Lisa Ln,Las Vegas,NV,89117,32003,36.150414,-115.276518,7,18,513,ccd+soa
+320006000381,320006000381,3200184,Cunningham Cynthia ES,elementary,PK-5,public,regular,3200060,Clark County,4145 Jimmy Durante,Las Vegas,NV,89122,32003,36.113721,-115.052282,4,10,632,ccd+soa
+320006000382,320006000382,3200185,Cox David M ES,elementary,PK-5,public,regular,3200060,Clark County,280 Clark Dr,Henderson,NV,89074,32003,36.048986,-115.104502,7,19,491,ccd+soa
+320006000383,320006000383,3200186,Treem Harriet ES,elementary,PK-5,public,regular,3200060,Clark County,1698 Patrick Ln,Henderson,NV,89014,32003,36.079068,-115.057476,8,7,493,ccd+soa
+320006000384,320006000384,3200715,Miller John F,combined,PK-12,public,special,3200060,Clark County,3840 Pecos McLeod Interconnect,Las Vegas,NV,89121,32003,36.121185,-115.102556,,,111,ccd+soa
+320006000395,320006000395,3200188,Adams Kirk ES,elementary,PK-5,public,regular,3200060,Clark County,580 N Fogg St,Las Vegas,NV,89110,32003,36.170001,-115.033567,3,6,404,ccd+soa
+320006000396,320006000396,3200189,Dailey Jack ES,elementary,PK-5,public,regular,3200060,Clark County,2001 E Reno Ave,Las Vegas,NV,89119,32003,36.096277,-115.124644,6,12,494,ccd+soa
+320006000397,320006000397,3200190,Herr Helen ES,elementary,PK-5,public,regular,3200060,Clark County,6475 Eagle Creek Ln,Las Vegas,NV,89156,32003,36.201092,-115.031462,6,9,594,ccd+soa
+320006000398,320006000398,3200191,Jydstrup Helen ES,elementary,PK-5,public,regular,3200060,Clark County,5150 Duneville St,Las Vegas,NV,89118,32003,36.095607,-115.219937,7,18,580,ccd+soa
+320006000399,320006000399,3200192,King Martha P ES,elementary,3-5,public,regular,3200060,Clark County,888 Adams Blvd,Boulder City,NV,89005,32003,35.969233,-114.837815,9,6,371,ccd+soa
+320006000400,320006000400,3200193,May Ernest ES,elementary,PK-5,public,regular,3200060,Clark County,6350 W Washburn Rd,Las Vegas,NV,89130,32003,36.255115,-115.232741,6,4,582,ccd+soa
+320006000401,320006000401,3200194,Rundle Richard ES,elementary,PK-5,public,regular,3200060,Clark County,425 N Christy Ln,Las Vegas,NV,89110,32003,36.167842,-115.053916,4,1,621,ccd+soa
+320006000402,320006000402,3200195,Greenspun Barbara & Hank JHS,middle,6-8,public,regular,3200060,Clark County,140 N Valle Verde,Henderson,NV,89074,32003,36.035372,-115.065448,6,20,1341,ccd+soa
+320006000403,320006000403,3200196,Johnson Walter JHS Academy of Int'l Studies,middle,6-8,public,regular,3200060,Clark County,7701 Ducharme Ave,Las Vegas,NV,89145,32003,36.169167,-115.262127,5,24,1298,ccd+soa
+320006000404,320006000404,3200197,O'Callaghan Mike MS i3 Learn Academy,middle,6-8,public,regular,3200060,Clark County,1450 Radwick Dr,Las Vegas,NV,89110,32003,36.184714,-115.020433,8,4,1426,ccd+soa
+320006000405,320006000405,3200198,Cheyenne HS,high,9-12,public,regular,3200060,Clark County,3200 W Alexander Rd,N  Las Vegas,NV,89032,32003,36.234043,-115.183638,3,11,2004,ccd+soa
+320006000406,320006000406,3200199,Cimarron-Memorial HS,high,9-12,public,regular,3200060,Clark County,2301 N Tenaya Way,Las Vegas,NV,89128,32003,36.201567,-115.252427,3,14,2517,ccd+soa
+320006000407,320006000407,3200200,Green Valley HS,high,9-12,public,regular,3200060,Clark County,460 Arroyo Grande Blvd,Henderson,NV,89014,32003,36.057642,-115.053364,6,15,2640,ccd+soa
+320006000408,320006000408,3200201,Laughlin J-SHS,high,6-12,public,regular,3200060,Clark County,1900 Cougar Dr,Laughlin,NV,89029,32003,35.163729,-114.614471,4,12,330,ccd+soa
+320006000417,320006000417,3200202,Bruner Lucile ES,elementary,PK-5,public,regular,3200060,Clark County,4289 Allen Ln,N  Las Vegas,NV,89032,32003,36.236619,-115.190149,3,21,554,ccd+soa
+320006000419,320006000419,3200204,Advanced Technologies Academy HS,high,9-12,public,regular,3200060,Clark County,1411 Robin Street,Las Vegas,NV,89106,32003,36.186245,-115.176863,10,31,1208,ccd+soa
+320006000420,320006000420,3200205,Silverado HS,high,9-12,public,regular,3200060,Clark County,1650 Silver Hawk Ave,Las Vegas,NV,89123,32003,36.02351,-115.130568,7,16,2052,ccd+soa
+320006000434,320006000434,3200207,Bryan Richard H ES,elementary,PK-5,public,regular,3200060,Clark County,8050 Cielo Vista Ave,Las Vegas,NV,89128,32003,36.194294,-115.268437,6,13,465,ccd+soa
+320006000435,320006000435,3200208,Wilhelm Elizabeth ES,elementary,PK-5,public,regular,3200060,Clark County,609 W Alexander Rd,N  Las Vegas,NV,89032,32003,36.231038,-115.149011,5,12,503,ccd+soa
+320006000436,320006000436,3200209,Roberts Aggie ES,elementary,PK-5,public,regular,3200060,Clark County,227 Charter Oak St,Henderson,NV,89074,32003,36.045101,-115.105195,1,15,496,ccd+soa
+320006000437,320006000437,3200210,Allen Dean LaMar ES,elementary,PK-5,public,regular,3200060,Clark County,8680 W Hammer Ln,Las Vegas,NV,89149,32003,36.260101,-115.283279,,18,408,ccd+soa
+320006000438,320006000438,3200211,Wolfe Eva ES,elementary,PK-5,public,regular,3200060,Clark County,4027 W Washburn Rd,N  Las Vegas,NV,89031,32003,36.253349,-115.195056,4,3,453,ccd+soa
+320006000439,320006000439,3200212,Goldfarb Daniel ES,elementary,PK-5,public,regular,3200060,Clark County,1651 Orchard Valley Dr,Las Vegas,NV,89142,32003,36.154725,-115.037007,3,4,593,ccd+soa
+320006000440,320006000440,3200213,Vanderburg John ES,elementary,PK-5,public,regular,3200060,Clark County,2040 Desert Shadow Trail,Henderson,NV,89012,32003,36.023724,-115.076365,,43,554,ccd+soa
+320006000441,320006000441,3200214,Cambeiro Arturo ES,elementary,PK-5,public,regular,3200060,Clark County,2851 E Harris Ave,Las Vegas,NV,89101,32003,36.178406,-115.110991,3,3,504,ccd+soa
+320006000442,320006000442,3200215,Bryan Roger M ES,elementary,PK-5,public,regular,3200060,Clark County,8255 Katie Ave,Las Vegas,NV,89147,32003,36.11939,-115.270993,8,14,599,ccd+soa
+320006000443,320006000443,3200216,College of So NV HS East,high,11-12,public,regular,3200060,Clark County,3200 E Cheyenne Ave,N  Las Vegas,NV,89030,32003,36.222345,-115.105665,9,2,161,ccd+soa
+320006000444,320006000444,3200217,College of So NV HS West,high,11-12,public,regular,3200060,Clark County,6375 W Charleston Blvd,Las Vegas,NV,89146,32003,36.154666,-115.233753,10,4,222,ccd+soa
+320006000445,320006000445,3200218,Mojave HS,high,9-12,public,regular,3200060,Clark County,5302 Goldfield St,N  Las Vegas,NV,89031,32003,36.256161,-115.138327,3,9,2463,ccd+soa
+320006000446,320006000446,3200219,Palo Verde HS,high,9-12,public,regular,3200060,Clark County,333 S Pavilion Center Dr,Las Vegas,NV,89144,32003,36.171326,-115.33257,8,30,3141,ccd+soa
+320006000454,320006000454,3200220,Bonner John W ES,elementary,PK-5,public,regular,3200060,Clark County,765 Crestdale Ln,Las Vegas,NV,89144,32003,36.180613,-115.324907,,26,817,ccd+soa
+320006000455,320006000455,3200221,Cartwright Roberta C ES,elementary,PK-5,public,regular,3200060,Clark County,1050 E Gary Ave,Las Vegas,NV,89123,32003,36.015993,-115.140312,5,12,545,ccd+soa
+320006000456,320006000456,3200222,Bowler Joseph L ES,elementary,PK-5,public,regular,3200060,Clark County,451 Vincen Leavitt Ave,Bunkerville,NV,89007,32003,36.768467,-114.133258,3,2,456,ccd+soa
+320006000457,320006000457,3200223,Rhodes Betsy ES,elementary,PK-5,public,regular,3200060,Clark County,7350 Tealwood St,Las Vegas,NV,89131,32003,36.294313,-115.261928,5,16,609,ccd+soa
+320006000458,320006000458,3200224,Guy Addeliar D III ES,elementary,PK-5,public,regular,3200060,Clark County,4028 La Madre Way,N  Las Vegas,NV,89031,32003,36.251317,-115.195176,2,7,488,ccd+soa
+320006000459,320006000459,3200225,Morrow Sue H ES,elementary,PK-5,public,regular,3200060,Clark County,1070 Featherwood Ave,Henderson,NV,89015,32003,36.020385,-114.942754,8,17,458,ccd+soa
+320006000460,320006000460,3200226,West Preparatory Institute J-SHS,high,6-12,public,regular,3200060,Clark County,2050 Saphire Stone Ave,Las Vegas,NV,89106,32003,36.194116,-115.167043,5,2,1210,ccd+soa
+320006000461,320006000461,3200227,Lied STEM Academy MS,middle,6-8,public,regular,3200060,Clark County,5350 W Tropical Pkwy,Las Vegas,NV,89130,32003,36.269303,-115.215079,8,25,1564,ccd+soa
+320006000462,320006000462,3200228,Keller Duane D MS,middle,6-8,public,regular,3200060,Clark County,301 N Fogg St,Las Vegas,NV,89110,32003,36.166253,-115.036357,4,18,1070,ccd+soa
+320006000463,320006000463,3200229,College of So NV HS South,high,11-12,public,regular,3200060,Clark County,700 College Dr,Henderson,NV,89002,32003,36.007563,-114.965858,10,1,138,ccd+soa
+320006000469,320006000469,3200230,Bunker Berkeley L ES,elementary,PK-5,public,regular,3200060,Clark County,6350 Peak Dr,Las Vegas,NV,89108,32003,36.211221,-115.232114,3,4,654,ccd+soa
+320006000470,320006000470,3200231,Elizondo Raul P ES,elementary,PK-5,public,regular,3200060,Clark County,4865 Goldfield St,N  Las Vegas,NV,89031,32003,36.247895,-115.140527,4,6,620,ccd+soa
+320006000471,320006000471,3200232,Cortez Manuel J ES,elementary,PK-5,public,regular,3200060,Clark County,4245 E Tonopah Ave,Las Vegas,NV,89115,32003,36.191188,-115.081642,5,8,613,ccd+soa
+320006000472,320006000472,3200233,Lamping Frank ES,elementary,PK-5,public,regular,3200060,Clark County,2551 Summit Grove Dr,Henderson,NV,89052,32003,35.986485,-115.097403,,21,632,ccd+soa
+320006000473,320006000473,3200234,Garehime Edith ES,elementary,PK-5,public,regular,3200060,Clark County,3850 Campbell Rd,Las Vegas,NV,89129,32003,36.231252,-115.29198,6,12,614,ccd+soa
+320006000474,320006000474,3200235,Molasky Irwin & Susan JHS,middle,6-8,public,regular,3200060,Clark County,7801 W Gilmore Ave,Las Vegas,NV,89129,32003,36.228603,-115.265411,4,15,893,ccd+soa
+320006000475,320006000475,3200236,Silvestri Charles JHS,middle,6-8,public,regular,3200060,Clark County,1055 Silverado Ranch Blvd,Las Vegas,NV,89123,32003,36.012626,-115.141238,3,22,1144,ccd+soa
+320006000476,320006000476,3200237,Cortney Francis H JHS,middle,6-8,public,regular,3200060,Clark County,5301 E Hacienda Ave,Las Vegas,NV,89122,32003,36.092118,-115.058056,3,9,1017,ccd+soa
+320006000485,320006000485,3200568,Hayes Keith C & Karen W ES,elementary,PK-5,public,regular,3200060,Clark County,9620 W Twain Ave,Las Vegas,NV,89147,32003,36.123297,-115.303141,7,10,549,ccd+soa
+320006000486,320006000486,3200569,Kesterson Lorna J ES,elementary,PK-5,public,regular,3200060,Clark County,231 Bailey Island Dr,Henderson,NV,89074,32003,36.044993,-115.036599,6,20,546,ccd+soa
+320006000487,320006000487,3200570,Neal Joseph M ES,elementary,PK-5,public,regular,3200060,Clark County,6651 W Azure Drive,Las Vegas,NV,89130,32003,36.271817,-115.239434,6,14,557,ccd+soa
+320006000488,320006000488,,Odyssey Charter Schools K-5 ES,elementary,PK-5,charter,regular,3200060,Clark County,2251 S Jones Blvd,Las Vegas,NV,89146,32003,36.146949,-115.226415,,,331,ccd
+320006000489,320006000489,3200572,Detwiler Ollie ES,elementary,PK-5,public,regular,3200060,Clark County,1960 Ferrell St,Las Vegas,NV,89106,32003,36.194938,-115.182245,5,5,555,ccd+soa
+320006000490,320006000490,3200573,Lawrence Clifford J JHS,middle,6-8,public,regular,3200060,Clark County,4410 S Juliano Rd,Las Vegas,NV,89147,32003,36.108185,-115.284691,6,20,1289,ccd+soa
+320006000493,320006000493,3200576,Centennial HS,high,9-12,public,regular,3200060,Clark County,10200 Centennial Pkwy,Las Vegas,NV,89149,32003,36.279102,-115.319965,5,12,2988,ccd+soa
+320006000494,320006000494,3200577,Foothill HS,high,9-12,public,regular,3200060,Clark County,800 College Dr,Henderson,NV,89002,32003,36.004826,-114.965936,6,22,2362,ccd+soa
+320006000495,320006000495,3200578,Desert Pines HS,high,9-12,public,regular,3200060,Clark County,3800 Harris Ave,Las Vegas,NV,89110,32003,36.178674,-115.092904,1,11,3040,ccd+soa
+320006000499,320006000499,3200582,South Academic Center J-SHS,high,6-12,public,alternative,3200060,Clark County,4560 W Harmon Ave,Las Vegas,NV,89103,32003,36.108943,-115.203044,,,121,ccd+soa
+320006000500,320006000500,3200583,Washington Continuation Junior High School,middle,6-8,public,,3200060,Clark County School District,1901 White Street,North Las Vegas,NV,89030,,36.194981,-115.132568,,2,,soa
+320006000501,320006000501,3200584,Biltmore Continuation High School,combined,n/a,public,,3200060,Clark County School District,801 North Veterans Memorial Drive,Las Vegas,NV,89101,,36.180111,-115.137199,,2,,soa
+320006000506,320006000506,3200589,Bass John C ES,elementary,PK-5,public,regular,3200060,Clark County,10377 Rancho Destino Rd,Las Vegas,NV,89183,32003,36.001469,-115.167014,7,10,543,ccd+soa
+320006000507,320006000507,3200590,Martinez Reynaldo L ES,elementary,PK-5,public,regular,3200060,Clark County,350 E Judson Ave,N  Las Vegas,NV,89030,32003,36.200217,-115.135369,4,6,429,ccd+soa
+320006000508,320006000508,3200591,Moore William K ES,elementary,PK-5,public,regular,3200060,Clark County,491 N Lamb Blvd,Las Vegas,NV,89110,32003,36.168917,-115.083009,4,2,487,ccd+soa
+320006000509,320006000509,3200592,Ober D'Vorre & Hal ES,elementary,PK-5,public,regular,3200060,Clark County,3035 Desert Marigold Ln,Las Vegas,NV,89135,32003,36.13625,-115.321215,8,33,583,ccd+soa
+320006000510,320006000510,3200593,Smith Hal ES,elementary,PK-5,public,regular,3200060,Clark County,5150 E Desert Inn Rd,Las Vegas,NV,89122,32003,36.130507,-115.062102,3,13,740,ccd+soa
+320006000511,320006000511,3200594,Tarr Sheila Academy of Int'l Studies ES,elementary,PK-5,public,regular,3200060,Clark County,9400 W Gilmore Ave,Las Vegas,NV,89129,32003,36.230537,-115.301284,6,13,766,ccd+soa
+320006000512,320006000512,3200595,Staton Ethel W ES,elementary,PK-5,public,regular,3200060,Clark County,1700 Sageberry Dr,Las Vegas,NV,89144,32003,36.19023,-115.335187,,21,677,ccd+soa
+320006000513,320006000513,3200596,Wolff Elise L ES,elementary,PK-5,public,regular,3200060,Clark County,1001 Seven Hills Dr,Henderson,NV,89052,32003,35.990759,-115.122,,38,750,ccd+soa
+320006000514,320006000514,3200597,Miller Bob MS,middle,6-8,public,regular,3200060,Clark County,2400 Cozy Hill Cir,Henderson,NV,89052,32003,36.013116,-115.093381,,30,1449,ccd+soa
+320006000515,320006000515,3200598,Rogich Sig MS,middle,6-8,public,regular,3200060,Clark County,235 N Pavilion Center Dr,Las Vegas,NV,89144,32003,36.175896,-115.33455,,32,1668,ccd+soa
+320006000518,320006000518,3200601,Summit View Youth J-SHS,high,6-12,public,alternative,3200060,Clark County,5730 Range Rd,Las Vegas,NV,89115,32003,36.264784,-115.054713,,,32,ccd+soa
+320006000526,320006000526,3200610,Carl Kay ES,elementary,PK-5,public,regular,3200060,Clark County,5625 Corbett St,Las Vegas,NV,89130,32003,36.265704,-115.21997,5,17,687,ccd+soa
+320006000527,320006000527,3200611,Darnell Marshall C ES,elementary,PK-5,public,regular,3200060,Clark County,9480 W Tropical Pkwy,Las Vegas,NV,89149,32003,36.270828,-115.302976,3,14,589,ccd+soa
+320006000528,320006000528,3200612,Heckethorn Howard E ES,elementary,PK-5,public,regular,3200060,Clark County,5150 Whispering Sands Dr,Las Vegas,NV,89131,32003,36.302973,-115.213392,,8,755,ccd+soa
+320006000529,320006000529,3200613,Rogers Lucille S ES,elementary,PK-5,public,regular,3200060,Clark County,5535 S Riley St,Las Vegas,NV,89148,32003,36.088271,-115.285124,8,19,717,ccd+soa
+320006000530,320006000530,3200614,Snyder William E ES,elementary,PK-5,public,regular,3200060,Clark County,4317 E Colorado Ave,Las Vegas,NV,89104,32003,36.15443,-115.080883,4,2,696,ccd+soa
+320006000531,320006000531,3200615,Twitchell Neil C ES,elementary,PK-5,public,regular,3200060,Clark County,2060 Desert Shadow Trail,Henderson,NV,89012,32003,36.02346,-115.078256,,23,541,ccd+soa
+320006000532,320006000532,3200616,Watson Fredric W ES,elementary,PK-5,public,regular,3200060,Clark County,5845 N Commerce St,N  Las Vegas,NV,89031,32003,36.266166,-115.145355,3,11,683,ccd+soa
+320006000534,320006000534,3200618,Leavitt Justice Myron E MS,middle,6-8,public,regular,3200060,Clark County,4701 Quadrel St,Las Vegas,NV,89129,32003,36.245344,-115.263925,6,12,1420,ccd+soa
+320006000535,320006000535,3200619,Cram Brian & Teri MS,middle,6-8,public,regular,3200060,Clark County,1900 W Deer Springs Way,N  Las Vegas,NV,89084,32003,36.285137,-115.16977,5,17,1369,ccd+soa
+320006000536,320006000536,3200620,Monaco Mario C & JoAnne MS,middle,6-8,public,regular,3200060,Clark County,1870 N Lamont St,Las Vegas,NV,89115,32003,36.193379,-115.065249,5,7,1020,ccd+soa
+320006000537,320006000537,3200621,Schofield Jack Lund MS,middle,6-8,public,regular,3200060,Clark County,8625 Spencer St,Las Vegas,NV,89123,32003,36.032519,-115.128636,3,10,1001,ccd+soa
+320006000538,320006000538,3200622,Sedway Marvin M MS,middle,6-8,public,regular,3200060,Clark County,3465 Englestad St,N  Las Vegas,NV,89032,32003,36.222427,-115.148976,5,18,1027,ccd+soa
+320006000539,320006000539,3200623,Sierra Vista HS,high,9-12,public,regular,3200060,Clark County,8100 W Robindale Rd,Las Vegas,NV,89113,32003,36.04969,-115.268422,5,23,3149,ccd+soa
+320006000540,320006000540,3200624,Coronado HS,high,9-12,public,regular,3200060,Clark County,1001 Coronado Center Dr,Henderson,NV,89052,32003,35.993971,-115.111466,7,33,3156,ccd+soa
+320006000547,320006000547,3200632,Alamo Tony ES,elementary,PK-5,public,regular,3200060,Clark County,7455 El Camino Rd,Las Vegas,NV,89139,32003,36.053285,-115.231737,7,11,871,ccd+soa
+320006000548,320006000548,3200633,Brookman Eileen B ES,elementary,PK-5,public,regular,3200060,Clark County,6225 E Washington Ave,Las Vegas,NV,89110,32003,36.180405,-115.036209,5,13,662,ccd+soa
+320006000549,320006000549,3200634,Cozine Steve and Linda ES,elementary,PK-5,public,regular,3200060,Clark County,5335 Coleman Street,N  Las Vegas,NV,89031,32003,36.256667,-115.176877,4,7,638,ccd+soa
+320006000550,320006000550,3200635,Gehring Roger D Acad of Science & Technology ES,elementary,PK-5,public,regular,3200060,Clark County,1155 E Richmar Ave,Las Vegas,NV,89123,32003,36.015873,-115.137483,10,33,628,ccd+soa
+320006000551,320006000551,3200636,Iverson Mervin ES,elementary,PK-5,public,regular,3200060,Clark County,1575 S Hollywood Blvd,Las Vegas,NV,89142,32003,36.154886,-115.027177,5,5,563,ccd+soa
+320006000552,320006000552,3200637,Walker J Marlan Int'l School ES,elementary,PK-5,public,regular,3200060,Clark County,850 Scholar St,Henderson,NV,89002,32003,35.995625,-114.95955,,22,552,ccd+soa
+320006000553,320006000553,3200638,Harney Kathleen & Tim MS,middle,6-8,public,regular,3200060,Clark County,1580 S Hollywood Blvd,Las Vegas,NV,89142,32003,36.154428,-115.021241,3,14,1248,ccd+soa
+320006000554,320006000554,3200639,Fertitta Victoria MS,middle,6-8,public,regular,3200060,Clark County,9905 W Mesa Vista Ave,Las Vegas,NV,89148,32003,36.089855,-115.309998,6,33,1216,ccd+soa
+320006000565,320006000565,3200774,Saville Anthony MS,middle,6-8,public,regular,3200060,Clark County,8101 N Torrey Pines Dr,Las Vegas,NV,89131,32003,36.306155,-115.234626,4,26,1415,ccd+soa
+320006000567,320006000567,3200765,Canyon Springs HS,high,9-12,public,regular,3200060,Clark County,350 E Alexander Rd,N  Las Vegas,NV,89032,32003,36.233566,-115.135695,3,4,2810,ccd+soa
+320006000570,320006000570,3200771,Findlay Clifford O MS,middle,6-8,public,regular,3200060,Clark County,333 W Tropical Pkwy,N  Las Vegas,NV,89031,32003,36.267945,-115.145483,3,30,1211,ccd+soa
+320006000571,320006000571,3200767,Del Sol Academy of Performing Arts HS,high,9-12,public,regular,3200060,Clark County,3100 E Patrick Ln,Las Vegas,NV,89120,32003,36.080564,-115.10798,4,7,2481,ccd+soa
+320006000572,320006000572,,Desert Willow ES,elementary,PK-5,public,special,3200060,Clark County,245 N Pecos,Las Vegas,NV,89101,32003,36.164359,-115.099482,,,1,ccd
+320006000573,320006000573,3200777,Conners Eileen ES,elementary,PK-5,public,regular,3200060,Clark County,3810 Shadow Peak Dr,Las Vegas,NV,89129,32003,36.229911,-115.321185,7,22,585,ccd+soa
+320006000574,320006000574,3200786,Simmons Eva G ES,elementary,PK-5,public,regular,3200060,Clark County,2328 Silver Clouds Dr,N  Las Vegas,NV,89031,32003,36.26837,-115.174675,6,12,613,ccd+soa
+320006000577,320006000577,3200050,Indian Springs ES,elementary,PK-5,public,regular,3200060,Clark County,400 Sky Rd,Indian Springs,NV,89018,32003,36.573916,-115.677697,7,5,157,ccd+soa
+320006000578,320006000578,3200773,Mannion Jack & Terry MS,middle,6-8,public,regular,3200060,Clark County,155 E Paradise Hills Dr,Henderson,NV,89002,32003,35.989893,-114.980039,,15,1390,ccd+soa
+320006000580,320006000580,3200782,Hummel John R ES,elementary,PK-5,public,regular,3200060,Clark County,9800 Placid St,Las Vegas,NV,89183,32003,36.011185,-115.158083,5,13,629,ccd+soa
+320006000581,320006000581,3200779,Goolsby Judy & John L ES,elementary,PK-5,public,regular,3200060,Clark County,11175 W Desert Inn Rd,Las Vegas,NV,89135,32003,36.12783,-115.337002,,23,729,ccd+soa
+320006000582,320006000582,,Child Haven K-12,combined,K-12,public,alternative,3200060,Clark County,601 N Pecos Rd Suite 70,Las Vegas,NV,89101,32003,36.174724,-115.099364,,,,ccd
+320006000583,320006000583,3200716,Taylor Glen C ES,elementary,PK-5,public,regular,3200060,Clark County,2655 Siena Heights Dr,Henderson,NV,89052,32003,36.010382,-115.104678,,21,628,ccd+soa
+320006000584,320006000584,3200717,Priest Richard C ES,elementary,PK-5,public,regular,3200060,Clark County,4150 Fuselier Dr,N  Las Vegas,NV,89032,32003,36.234971,-115.176607,5,8,687,ccd+soa
+320006000585,320006000585,3200718,Bilbray James ES,elementary,PK-5,public,regular,3200060,Clark County,9370 Brent Ln,Las Vegas,NV,89143,32003,36.318637,-115.300372,8,14,659,ccd+soa
+320006000586,320006000586,3200719,Frias Charles & Phyllis ES,elementary,PK-5,public,regular,3200060,Clark County,5800 Broken Top Ave,Las Vegas,NV,89141,32003,35.989204,-115.221607,,25,657,ccd+soa
+320006000587,320006000587,3200720,Hollingsworth Howard ES,elementary,PK-5,public,regular,3200060,Clark County,1776 East Ogden Ave,Las Vegas,NV,89101,32003,36.164041,-115.124439,5,3,500,ccd+soa
+320006000588,320006000588,3200721,Miller Sandy Searles ES,elementary,PK-5,public,regular,3200060,Clark County,4851 E Lake Mead Blvd,Las Vegas,NV,89115,32003,36.194956,-115.067388,8,29,594,ccd+soa
+320006000589,320006000589,3200722,Petersen Dean ES,elementary,PK-5,public,regular,3200060,Clark County,3650 Cambridge St,Las Vegas,NV,89169,32003,36.123504,-115.140498,4,1,727,ccd+soa
+320006000590,320006000590,3200723,Cadwallader Ralph MS,middle,6-8,public,regular,3200060,Clark County,7775 Elkhorn Rd,Las Vegas,NV,89131,32003,36.2897,-115.263739,6,23,1522,ccd+soa
+320006000591,320006000591,3200724,Canarelli Lawrence & Heidi MS,middle,6-8,public,regular,3200060,Clark County,7808 S Torrey Pines Dr,Las Vegas,NV,89139,32003,36.046425,-115.233228,6,22,1529,ccd+soa
+320006000592,320006000592,3200725,Hughes Charles Arthur MS,middle,6-8,public,regular,3200060,Clark County,550 Hafen Ln,Mesquite,NV,89027,32003,36.795645,-114.082861,7,3,548,ccd+soa
+320006000595,320006000595,3200728,Shadow Ridge HS,high,9-12,public,regular,3200060,Clark County,5050 Brent Ln,Las Vegas,NV,89131,32003,36.318921,-115.210867,6,19,3119,ccd+soa
+320006000596,320006000596,,Explore Knowledge Academy ES,elementary,PK-5,charter,regular,3200060,Clark County,5871 Mountain Vista St,Las Vegas,NV,89120,32003,36.08226,-115.073761,,,369,ccd
+320006000597,320006000597,3200730,Cowan Academic Center J-SHS,high,6-12,public,alternative,3200060,Clark County,5300 E Russell Rd,Las Vegas,NV,89122,32003,36.083768,-115.055767,,,127,ccd+soa
+320006000598,320006000598,3200731,Peterson Academic Center J-SHS,high,6-12,public,alternative,3200060,Clark County,10250 W Centennial Pkwy,Las Vegas,NV,89149,32003,36.278145,-115.321885,,,154,ccd+soa
+320006000599,320006000599,3200732,Morris Behavior Jr/Sr High School,combined,n/a,public,,3200060,Clark County School District,3801 East Washington Avenue,Las Vegas,NV,89110,,36.180084,-115.093071,,,,soa
+320006000604,320006000604,3200768,Liberty HS,high,9-12,public,regular,3200060,Clark County,3700 Liberty Heights Ave,Henderson,NV,89052,32003,35.988943,-115.153463,5,19,3270,ccd+soa
+320006000605,320006000605,3200778,Givens Linda Rankin ES,elementary,PK-5,public,regular,3200060,Clark County,655 Park Vista Dr,Las Vegas,NV,89138,32003,36.167339,-115.344163,,36,725,ccd+soa
+320006000607,320006000607,3200792,Miley Achievement Center ES,elementary,PK-5,public,special,3200060,Clark County,245 N Pecos,Las Vegas,NV,89101,32003,36.164359,-115.099482,,1,12,ccd+soa
+320006000609,320006000609,,Odyssey Charter Schools 9-12 HS,high,9-12,charter,regular,3200060,Clark County,2251 S Jones Blvd,Las Vegas,NV,89146,32003,36.146949,-115.226415,,,1405,ccd
+320006000612,320006000612,3200151,Sandy Valley ES,elementary,PK-5,public,regular,3200060,Clark County,1420 E. Pearl Ave.,Sandy Valley,NV,89019,32003,35.813294,-115.610032,,2,125,ccd+soa
+320006000615,320006000615,3200791,Southwest Behavior J/Shs,combined,n/a,public,,3200060,Clark County School District,6480 Fairbanks Road,Las Vegas,NV,89103,,36.112625,-115.233566,,,,soa
+320006000616,320006000616,3200769,Spring Valley HS,high,9-12,public,regular,3200060,Clark County,3750 S Buffalo Dr,Las Vegas,NV,89147,32003,36.120901,-115.259135,6,16,2677,ccd+soa
+320006000619,320006000619,3200733,Variety ES,elementary,PK-5,public,special,3200060,Clark County,2800 E Stewart Ave,Las Vegas,NV,89101,32003,36.166115,-115.111007,,1,21,ccd+soa
+320006000620,320006000620,3200766,Ccsd Virtual High School,high,9-12,public,,3200060,Clark County School District,3050 East Flamingo Road,Las Vegas,NV,89121,,36.115871,-115.108856,,6,,soa
+320006000621,320006000621,3200787,Tanaka Wayne N ES,elementary,PK-5,public,regular,3200060,Clark County,9135 W Maule Ave,Las Vegas,NV,89148,32003,36.061786,-115.291532,6,10,733,ccd+soa
+320006000623,320006000623,3200785,Scherkenbach William & Mary ES,elementary,PK-5,public,regular,3200060,Clark County,9371 Iron Mountain Rd,Las Vegas,NV,89143,32003,36.320401,-115.300319,6,14,540,ccd+soa
+320006000652,320006000652,3200788,Tartan John ES,elementary,PK-5,public,regular,3200060,Clark County,3030 E Tropical Pkwy,N  Las Vegas,NV,89081,32003,36.269928,-115.106001,5,12,485,ccd+soa
+320006000653,320006000653,3200789,Thiriot Joseph E ES,elementary,PK-5,public,regular,3200060,Clark County,5700 W Harmon Ave,Las Vegas,NV,89103,32003,36.108437,-115.219763,6,12,622,ccd+soa
+320006000654,320006000654,3200776,Batterman Kathy L ES,elementary,PK-5,public,regular,3200060,Clark County,10135 W Quail Ave,Las Vegas,NV,89148,32003,36.082208,-115.313906,,14,657,ccd+soa
+320006000655,320006000655,3200784,Ries Aldeane Comito ES,elementary,PK-5,public,regular,3200060,Clark County,9805 S Lindell Rd,Las Vegas,NV,89141,32003,36.011942,-115.218111,6,8,772,ccd+soa
+320006000656,320006000656,3200781,Hickey Liliam Lujan ES,elementary,PK-5,public,regular,3200060,Clark County,2450 N Hollywood Blvd,Las Vegas,NV,89156,32003,36.203701,-115.025506,3,13,623,ccd+soa
+320006000657,320006000657,3200783,Jeffers Jay W ES,elementary,PK-5,public,regular,3200060,Clark County,2320 Clifford St,Las Vegas,NV,89115,32003,36.201885,-115.094982,4,2,535,ccd+soa
+320006000658,320006000658,3200780,Goynes Theron H & Naomi D ES,elementary,PK-5,public,regular,3200060,Clark County,3409 Deer Springs Way,N  Las Vegas,NV,89084,32003,36.281531,-115.184651,8,13,680,ccd+soa
+320006000659,320006000659,3200775,Webb Del E MS,middle,6-8,public,regular,3200060,Clark County,2200 Reunion Dr,Henderson,NV,89052,32003,35.980876,-115.084848,,31,1640,ccd+soa
+320006000660,320006000660,3200772,Mack Jerome MS,middle,6-8,public,regular,3200060,Clark County,4250 Karen Ave,Las Vegas,NV,89121,32003,36.141521,-115.081508,3,10,956,ccd+soa
+320006000661,320006000661,3200764,Arbor View HS,high,9-12,public,regular,3200060,Clark County,7500 Whispering Sands D,Las Vegas,NV,89131,32003,36.302474,-115.257513,7,18,3177,ccd+soa
+320006000663,320006000663,3200770,Bailey Dr William H MS,middle,6-8,public,regular,3200060,Clark County,2500 N Hollywood Blvd,Las Vegas,NV,89156,32003,36.205246,-115.025635,3,18,1181,ccd+soa
+320006000670,320006000670,,100 Academy of Engineering and Technology ES,elementary,K-5,charter,regular,3200060,Clark County,2341 Comstock Dr,N  Las Vegas,NV,89032,32003,36.20172,-115.165992,,,168,ccd
+320006000672,320006000672,3200812,Johnston Carroll M MS,middle,6-8,public,regular,3200060,Clark County,5855 Lawrence Street,N  Las Vegas,NV,89081,32003,36.266208,-115.122615,4,10,1266,ccd+soa
+320006000675,320006000675,3200206,Academy for Individualized Study High School,combined,7-12,public,,3200060,Clark County School District,4601 West Bonanza Road,Las Vegas,NV,89107,,36.176167,-115.205315,,3,,soa
+320006000676,320006000676,3200851,Child Haven 6-12,combined,6-12,public,,3200060,Clark County School District,601 North Pecos Road,Las Vegas,NV,89101,,36.175388,-115.099121,,,,soa
+320006000679,320006000679,3200810,Hayden Don E ES,elementary,PK-5,public,regular,3200060,Clark County,150 W Rome Blvd,N  Las Vegas,NV,89084,32003,36.281207,-115.141159,4,16,744,ccd+soa
+320006000683,320006000683,3200581,Desert Willow J-SHS,high,6-12,public,special,3200060,Clark County,245 N Pecos,Las Vegas,NV,89101,32003,36.164326,-115.099372,,,20,ccd+soa
+320006000686,320006000686,3200051,Indian Springs HS,high,9-12,public,regular,3200060,Clark County,400 Sky Road,Indian Springs,NV,89018,32003,36.574247,-115.676645,7,3,123,ccd+soa
+320006000689,320006000689,3200807,Schorr Steve ES,elementary,PK-5,public,regular,3200060,Clark County,11420 Placid Street,Las Vegas,NV,89183,32003,35.982796,-115.158052,6,22,701,ccd+soa
+320006000690,320006000690,3200809,Thompson Sandra L ES,elementary,PK-5,public,regular,3200060,Clark County,7351 N Campbell Road,Las Vegas,NV,89149,32003,36.294915,-115.293574,7,18,622,ccd+soa
+320006000694,320006000694,3200174,Miley Achievement Ctr J-SHS,high,6-12,public,special,3200060,Clark County,245 N Pecos,Las Vegas,NV,89101,32003,36.164359,-115.099482,,1,54,ccd+soa
+320006000695,320006000695,3200808,Ward Kitty McDonough ES,elementary,PK-5,public,regular,3200060,Clark County,5555 Horse Drive,Las Vegas,NV,89183,32003,36.311939,-115.217659,,17,692,ccd+soa
+320006000698,320006000698,,Odyssey Charter Schools 6-8 MS,middle,6-8,charter,regular,3200060,Clark County,2251 S Jones Blvd,Las Vegas,NV,89146,32003,36.146949,-115.226415,,,595,ccd
+320006000699,320006000699,3200238,Indian Springs MS,middle,6-8,public,regular,3200060,Clark County,400 Sky Rd,Indian Springs,NV,89018,32003,36.574247,-115.676645,9,,82,ccd+soa
+320006000700,320006000700,3200813,Tarkanian Lois & Jerry MS,middle,6-8,public,regular,3200060,Clark County,5800 W Pyle Avenue,Las Vegas,NV,89141,32003,36.006992,-115.221214,7,20,1271,ccd+soa
+320006000707,320006000707,,Explore Knowledge Academy J-SHS,high,6-12,charter,regular,3200060,Clark County,5871 Mountain Vista St,Las Vegas,NV,89120,32003,36.08226,-115.073761,,,282,ccd
+320006000714,320006000714,3200814,Legacy HS,high,9-12,public,regular,3200060,Clark County,150 W Deer Springs Way,N  Las Vegas,NV,89084,32003,36.284568,-115.141605,2,15,2640,ccd+soa
+320006000716,320006000716,3200811,Wright William V ES,elementary,PK-5,public,regular,3200060,Clark County,8425 Bob Fisk Avenue,Las Vegas,NV,89178,32003,36.013962,-115.274998,6,19,565,ccd+soa
+320006000717,320006000717,,Innovations Int'l Charter ES,elementary,PK-5,charter,regular,3200060,Clark County,1600 E Oakey Blvd,Las Vegas,NV,89104,32003,36.152348,-115.129635,,,373,ccd
+320006000722,320006000722,3200806,Steele Judith D ES,elementary,PK-5,public,regular,3200060,Clark County,6995 W Eldorado Ln,Las Vegas,NV,89113,32003,36.051485,-115.245716,7,13,765,ccd+soa
+320006000730,320006000730,3200842,Faiss Wilbur & Theresa MS,middle,6-8,public,regular,3200060,Clark County,9525 W Maule Ave,Las Vegas,NV,89148,32003,36.062078,-115.300982,5,31,1252,ccd+soa
+320006000732,320006000732,3200833,Smalley James E & A Rae ES,elementary,PK-5,public,regular,3200060,Clark County,304 E Paradise Hills Dr,Henderson,NV,89002,32003,35.991939,-114.97524,,15,707,ccd+soa
+320006000733,320006000733,3200834,Perkins Dr Claude G ES,elementary,PK-5,public,regular,3200060,Clark County,3700 Shadow Tree St,N  Las Vegas,NV,89032,32003,36.226903,-115.145669,2,7,572,ccd+soa
+320006000736,320006000736,3200837,Bailey Sister Robert Joseph ES,elementary,PK-5,public,regular,3200060,Clark County,4525 Jimmy Durante Blvd,Las Vegas,NV,89122,32003,36.107231,-115.051965,6,13,595,ccd+soa
+320006000737,320006000737,3200839,Forbuss Robert L ES,elementary,PK-5,public,regular,3200060,Clark County,8601 S Grand Canyon Dr,Las Vegas,NV,89178,32003,36.031428,-115.308315,6,24,612,ccd+soa
+320006000738,320006000738,3200073,Burkholder Lyal MS,middle,6-8,public,regular,3200060,Clark County,355 W Van Wagenen,Henderson,NV,89015,32003,36.029358,-114.992483,4,8,498,ccd+soa
+320006000739,320006000739,3200841,Escobedo Edmundo Eddie Sr MS,middle,6-8,public,regular,3200060,Clark County,9501 Echelon Point Dr,Las Vegas,NV,89149,32003,36.282046,-115.303921,3,31,865,ccd+soa
+320006000740,320006000740,,Rainbow Dreams Early Learning Academy,elementary,PK-K,charter,regular,3200060,Clark County,950 W Lake Mead Blvd,Las Vegas,NV,89106,32003,36.196273,-115.154471,,,265,ccd
+320006000741,320006000741,3200836,Dickens D L Dusty ES,elementary,PK-5,public,regular,3200060,Clark County,5550 Milan Peak St,N  Las Vegas,NV,89081,32003,36.260932,-115.090299,5,12,751,ccd+soa
+320006000743,320006000743,3200838,Roundy Dr C Owen ES,elementary,PK-5,public,regular,3200060,Clark County,2755 Mohawk St,Las Vegas,NV,89146,32003,36.140141,-115.215805,3,8,629,ccd+soa
+320006000744,320006000744,3200832,West Prep ES,elementary,PK-5,public,regular,3200060,Clark County,1950 Pink Rose St.,Las Vegas,NV,89106,32003,36.194116,-115.167043,7,2,361,ccd+soa
+320006000745,320006000745,,The Delta Academy J-SHS,high,6-12,charter,regular,3200060,Clark County,818 West Brooks Avenue,North Las Vegas,NV,89030,32003,36.214673,-115.152421,,,1218,ccd
+320006000747,320006000747,3200829,Diaz Ruben P ES,elementary,PK-5,public,regular,3200060,Clark County,4450 E Owens Ave,Las Vegas,NV,89110,32003,36.18946,-115.07678,7,4,590,ccd+soa
+320006000748,320006000748,3200850,East Career and Technical Academy HS,high,9-12,public,regular,3200060,Clark County,6705 Vegas Valley Dr,Las Vegas,NV,89142,32003,36.136217,-115.026679,10,9,1911,ccd+soa
+320006000749,320006000749,,Innovations Int'l Charter J-SHS,high,6-12,charter,regular,3200060,Clark County,1600 E Oakey Blvd,Las Vegas,NV,89104,32003,36.144524,-115.141544,,,302,ccd
+320006000753,320006000753,3200830,Scott Jesse D ES,elementary,PK-5,public,regular,3200060,Clark County,5700 N Bruce St,N  Las Vegas,NV,89081,32003,36.26441,-115.124678,5,18,692,ccd+soa
+320006000754,320006000754,3200849,Desert Oasis HS,high,9-12,public,regular,3200060,Clark County,6600 W Erie Ave,Las Vegas,NV,89141,32003,35.992219,-115.237358,5,16,3183,ccd+soa
+320006000755,320006000755,3200846,Northwest Career-Technical Academy HS,high,9-12,public,regular,3200060,Clark County,8200 W Tropical Pkwy,Las Vegas,NV,89149,32003,36.27207,-115.273711,9,28,1883,ccd+soa
+320006000756,320006000756,,100 Academy of Engineering and Technology MS,middle,6-8,charter,regular,3200060,Clark County,2341 Comstock Dr,N  Las Vegas,NV,89032,32003,36.20172,-115.165992,,,71,ccd
+320006000757,320006000757,3200828,Reedom Carolyn S ES,elementary,PK-5,public,regular,3200060,Clark County,10025 Rumrill St,Las Vegas,NV,89178,32003,36.006824,-115.26996,6,28,525,ccd+soa
+320006000758,320006000758,3200827,O Roarke Thomas ES,elementary,PK-5,public,regular,3200060,Clark County,8455 O'Hare Road,Las Vegas,NV,89143,32003,36.32345,-115.27994,,12,632,ccd+soa
+320006000767,320006000767,3200852,Desert Rose HS,high,9-12,public,alternative,3200060,Clark County,444 W Brooks Ave,N  Las Vegas,NV,89030,32003,36.214764,-115.150018,1,2,114,ccd+soa
+320006000770,320006000770,3200154,Area Technical Trade Center,combined,n/a,public,,3200060,Clark County School District,444 West Brooks Ave,North Las Vegas,NV,89030,,36.214291,-115.145676,,,,soa
+320006000771,320006000771,3201199,Fine Mark L ES,elementary,PK-5,public,regular,3200060,Clark County,6635 W Cougar Ave,Las Vegas,NV,89139,32003,36.031384,-115.236776,3,12,758,ccd+soa
+320006000774,320006000774,3200713,Stewart Helen J,combined,PK-12,public,special,3200060,Clark County,2375 E Viking,Las Vegas,NV,89169,32003,36.117695,-115.120857,,,118,ccd+soa
+320006000777,320006000777,3201200,Sunrise Mountain HS,high,9-12,public,regular,3200060,Clark County,2575 N Los Feliz St,Las Vegas,NV,89156,32003,36.20512,-115.019491,1,5,2486,ccd+soa
+320006000778,320006000778,3201201,Veterans Tribute CTA HS,high,9-12,public,regular,3200060,Clark County,2531 Vegas Dr,Las Vegas,NV,89106,32003,36.188103,-115.177192,9,3,831,ccd+soa
+320006000780,320006000780,3201202,Southwest Career & Technical Academy HS,high,9-12,public,regular,3200060,Clark County,7050 W Shelbourne Ave,Las Vegas,NV,89113,32003,36.038155,-115.247086,9,10,1579,ccd+soa
+320006000785,320006000785,3201483,So Desert Correctional Center Adult,other,15-15,public,alternative,3200060,Clark County,20825 Cold Creek Rd,Indian Springs,NV,89070,32003,36.515002,-115.555598,,,,ccd+soa
+320006000786,320006000786,3201203,Bozarth Henry & Evelyn ES,elementary,PK-5,public,regular,3200060,Clark County,7431 Egan Crest Dr,Las Vegas,NV,89149,32003,36.29629,-115.321016,,18,771,ccd+soa
+320006000790,320006000790,,High Desert State Prison Adult HS,other,15-15,public,alternative,3200060,Clark County,22010 Cold Creek Rd,Indian Springs,NV,89070,32003,36.517292,-115.586596,,,,ccd
+320006000794,320006000794,3201558,McClure Florence Women's Corr,other,15-15,public,alternative,3200060,Clark County,4370 Smiley Rd,N Las Vegas,NV,89115,32003,36.257057,-115.07676,,,,ccd+soa
+320006000795,320006000795,3201555,Adult Education Programs,other,15-15,public,alternative,3200060,Clark County,2701 E. St. Louis Ave,Las Vegas,NV,89104,32003,36.148329,-115.111708,,,4829,ccd+soa
+320006000796,320006000796,3200102,Southeast Career Technical Academy HS,high,9-12,public,regular,3200060,Clark County,5710 Mountain Vista,Las Vegas,NV,89120,32003,36.082783,-115.069321,9,1,2038,ccd+soa
+320006000797,320006000797,3200203,Early Childhood ES,elementary,PK-K,public,special,3200060,Clark County,3656 S. Pecos-McLeod Interconnect,Las Vegas,NV,89121,32003,36.123391,-115.105975,,1,76,ccd+soa
+320006000801,320006000801,3201205,Keller Charlotte & Jerry ES,elementary,PK-5,public,regular,3200060,Clark County,5445 Cedar Ave,Las Vegas,NV,89110,32003,36.169533,-115.054646,6,1,496,ccd+soa
+320006000804,320006000804,3201206,Wallin Shirley & Bill ES,elementary,PK-5,public,regular,3200060,Clark County,2333 Canyon Retreat Dr,Henderson,NV,89044,32003,35.931663,-115.088387,,20,702,ccd+soa
+320006000805,320006000805,3201207,Duncan Ruby ES,elementary,PK-5,public,regular,3200060,Clark County,250 W Rome Blvd,N  Las Vegas,NV,89084,32003,36.281159,-115.143115,5,14,690,ccd+soa
+320006000806,320006000806,3201208,Triggs Vincent L ES,elementary,PK-5,public,regular,3200060,Clark County,4470 W Rome Blvd,N  Las Vegas,NV,89084,32003,36.280878,-115.201863,5,12,761,ccd+soa
+320006000807,320006000807,,Juvenile Detention 3-5 ES,elementary,3-5,public,alternative,3200060,Clark County,601 N Pecos Rd Suite 70,Las Vegas,NV,89101,32003,36.174724,-115.099364,,,,ccd
+320006000812,320006000812,3201209,West Career & Technical Academy HS,high,9-12,public,regular,3200060,Clark County,11945 W Charleston Blvd,Las Vegas,NV,89135,32003,36.158356,-115.354566,7,11,1511,ccd+soa
+320006000814,320006000814,3201210,NW Career-Technical Academy ES,elementary,K-K,public,regular,3200060,Clark County,8200 W Tropical Pkwy,Las Vegas,NV,89149,32003,36.27207,-115.273711,,1,17,ccd+soa
+320006000816,320006000816,3201211,Stuckey Evelyn ES,elementary,PK-5,public,regular,3200060,Clark County,4905 Chartan Ave,Las Vegas,NV,89141,32003,35.986963,-115.208218,7,10,608,ccd+soa
+320006000837,320006000837,3201475,Eldorado Prep,combined,n/a,public,,3200060,Clark County School District,1139 North Linn Lane,Las Vegas,NV,89110,,36.179646,-115.050507,,,,soa
+320006000845,320006000845,3201477,NV Learning Academy J-SHS,high,6-12,public,regular,3200060,Clark County,3050 E Flamingo Rd,Las Vegas,NV,89121,32003,36.115832,-115.109201,3,5,3204,ccd+soa
+320006000847,320006000847,,High Desert State Prison YOP,high,9-12,public,alternative,3200060,Clark County,22010 Cold Creek Rd,Indian Springs,NV,89018,32003,36.517292,-115.586596,,,,ccd
+320006000853,320006000853,3201469,Red Rock Academy,combined,n/a,public,,3200060,Clark County School District,5760 Range Road,Las Vegas,NV,89115,,36.265263,-115.054901,,1,,soa
+320006000872,320006000872,3201508,Snyder Don & Dee ES,elementary,PK-5,public,regular,3200060,Clark County,8951 W Ford Ave,Las Vegas,NV,89148,32003,36.028744,-115.286656,5,3,693,ccd+soa
+320006000873,320006000873,3201538,Berkley Shelley ES,elementary,PK-5,public,regular,3200060,Clark County,9850 Copper Edge Rd,Las Vegas,NV,89148,32003,36.061539,-115.307841,9,5,725,ccd+soa
+320006000874,320006000874,3201519,Jones Blackhurst Jan L ES,elementary,PK-5,public,regular,3200060,Clark County,11141 S Pioneer Wy,Las Vegas,NV,89179,32003,35.986923,-115.258439,,1,851,ccd+soa
+320006000875,320006000875,3201520,Stevens Josh ES,elementary,PK-5,public,regular,3200060,Clark County,550 Dave Wood Circle,Henderson,NV,89011,32003,36.084577,-114.961259,7,4,789,ccd+soa
+320006000876,320006000876,3201513,Mathis Dr. Beverly S ES,elementary,PK-5,public,regular,3200060,Clark County,7950 Arville St,Las Vegas,NV,89139,32003,36.045495,-115.198325,6,,887,ccd+soa
+320006000877,320006000877,3201495,Vassiliadis Billy & Rosemary ES,elementary,PK-5,public,regular,3200060,Clark County,215 Antelope Ridge Dr,Las Vegas,NV,89138,32003,36.177048,-115.359653,,5,1083,ccd+soa
+320006000878,320006000878,3201568,Mission High School,high,6-12,public,alternative,3200060,Clark County,801 Veterans Memorial Drive,Las Vegas,NV,89101,32003,36.179847,-115.137059,,,18,ccd+soa
+320006000879,320006000879,3201524,Heard Lomie G ES,elementary,PK-5,public,regular,3200060,Clark County,4497 Kell Ln,Las Vegas,NV,89110,32003,36.191324,-115.077326,4,1,685,ccd+soa
+320006000915,320006000915,3201505,Ortwein Dennis ES,elementary,PK-5,public,regular,3200060,Clark County,10926 Dean Martin Drive,Las Vegas,NV,89141,32003,35.990627,-115.182683,7,,790,ccd+soa
+320006000916,320006000916,3201539,Barber Shirley A ES,elementary,PK-5,public,regular,3200060,Clark County,2002 Dave Street,Las Vegas,NV,89183,32003,36.005397,-115.12484,7,8,779,ccd+soa
+320006000923,320006000923,,Quest Program,combined,K-12,public,regular,3200060,Clark County,601 N Pecos Rd Suite 70,Las Vegas,NV,89101,32003,36.174724,-115.099364,,,11,ccd
+320006000927,320006000927,3201521,Divich Kenneth ES,elementary,PK-5,public,regular,3200060,Clark County,9851 Donald Nelson Avenue,Las Vegas,NV,89149,32003,36.300483,-115.309901,7,7,1112,ccd+soa
+320006000930,320006000930,3201537,Ellis Robert & Sandy ES,elementary,PK-5,public,regular,3200060,Clark County,3200 Artella Avenue,Henderson,NV,89044,32003,35.948956,-115.127726,8,4,882,ccd+soa
+320006000933,320006000933,3201562,Jenkins Earl N ES,elementary,PK-5,public,regular,3200060,Clark County,6950 Vegas Valley Dr,Las Vegas,NV,89142,32003,36.138403,-115.020939,4,,635,ccd+soa
+320006000935,320006000935,3201553,Abston Sandra B ES,elementary,PK-5,public,regular,3200060,Clark County,9950 W Tompkins Ave,Las Vegas,NV,89147,32003,36.104891,-115.309627,5,2,715,ccd+soa
+320006000945,320006000945,3201632,Mackey Jo MS,middle,6-8,public,regular,3200060,Clark County,2726 ENGLESTAD STREET,NORTH LAS VEGAS,NV,89030,32003,36.209307,-115.146742,5,1,254,ccd+soa
+320006000946,320006000946,3201637,Thompson Tyrone ES,elementary,PK-5,public,regular,3200060,Clark County,10250 S. El Capitan Way,Las Vegas,NV,89178,32003,36.002712,-115.287674,7,,861,ccd+soa
+320006000947,320006000947,3201634,Gunderson Barry and June MS,middle,6-8,public,regular,3200060,Clark County,10155 Marnie St,Las Vegas,NV,89178,32003,36.004233,-115.257372,,,1438,ccd+soa
+320006000949,320006000949,3201644,NV Learning Academy ES,elementary,PK-5,public,regular,3200060,Clark County,3050 E. FLAMINGO ROAD,Las Vegas,NV,89121,32003,36.115832,-115.109201,,,1204,ccd+soa
+320006000950,320006000950,3201613,Acceleration Academy,high,9-12,public,alternative,3200060,Clark County,2020 W. Craig Road Suite 301,North Las Vegas,NV,89032,32003,36.240695,-115.171605,1,,1594,ccd+soa
+320006000967,320006000967,3201648,Brown Hannah Marie ES,elementary,PK-5,public,regular,3200060,Clark County,10 CHAPATA DRIVE,Henderson,NV,89012,32003,36.028516,-115.04206,,,661,ccd+soa
+320006000970,320006000970,3201646,Central Technical Training Academy,high,9-12,public,regular,3200060,Clark County,1725 S. Maryland Pkwy,Las Vegas,NV,89104,32003,36.150846,-115.135813,,,113,ccd+soa
+320006000977,320006000977,,Northeast Career and Technical Academy HS,high,9-12,public,regular,3200060,Clark County,405 W. Dorrell Lane,North Las Vegas,NV,89084,32003,36.286575,-115.146884,,,687,ccd
+320009000119,320009000119,3200239,Carson Valley Middle School,middle,6-8,public,regular,3200090,Douglas,1477 Hwy 395,Gardnerville,NV,89410,32005,38.944285,-119.751141,8,17,603,ccd+soa
+320009000120,320009000120,3200240,Douglas High School,high,9-12,public,regular,3200090,Douglas,1670 Hwy 88,Minden,NV,89423,32005,38.95844,-119.780736,6,3,1584,ccd+soa
+320009000121,320009000121,3200241,Gardnerville Elementary School,elementary,PK-5,public,regular,3200090,Douglas,1290 Toler Avenue,Gardnerville,NV,89410,32005,38.939899,-119.743105,6,3,315,ccd+soa
+320009000122,320009000122,3200242,George Whittell High School,high,6-12,public,regular,3200090,Douglas,240 Warrior Way,Zephyr Cove,NV,89448,32005,39.013978,-119.942119,6,8,128,ccd+soa
+320009000124,320009000124,3200244,Zephyr Cove Elementary School,elementary,PK-5,public,regular,3200090,Douglas,226 Warrior Way,Zephyr Cove,NV,89448,32005,39.012018,-119.945709,9,5,151,ccd+soa
+320009000293,320009000293,3200245,C. C. Meneley Elementary School,elementary,PK-5,public,regular,3200090,Douglas,1446 Muir Dr,Gardnerville,NV,89460,32005,38.902588,-119.728576,6,1,374,ccd+soa
+320009000307,320009000307,,Jacks Valley Elementary School,elementary,PK-5,public,regular,3200090,Douglas,701 Jacks Valley Road,Carson City,NV,89705,32005,39.093503,-119.798154,,,330,ccd
+320009000347,320009000347,3200247,G. L. Scarselli Elementary School,elementary,PK-5,public,regular,3200090,Douglas,699 Long Valley Rd,Gardnerville,NV,89460,32005,38.886547,-119.725732,8,6,327,ccd+soa
+320009000348,320009000348,3200248,Jacobsen High School,high,7-12,public,alternative,3200090,Douglas,225 China Spring Rd,Gardnerville,NV,89410,32005,38.82214,-119.660631,,,22,ccd+soa
+320009000422,320009000422,3200249,Pau Wa Lu Middle School,middle,6-8,public,regular,3200090,Douglas,701 Long Valley Rd,Gardnerville,NV,89460,32005,38.887487,-119.723693,6,4,459,ccd+soa
+320009000447,320009000447,3200250,Pinon Hills Elementary School,elementary,PK-5,public,regular,3200090,Douglas,1479 Stephanie Way,Minden,NV,89423,32005,39.04043,-119.725858,7,5,252,ccd+soa
+320009000448,320009000448,3200251,Minden Elementary School,elementary,PK-5,public,regular,3200090,Douglas,1170 Baler Street,Minden,NV,89423,32005,38.963265,-119.756138,5,5,386,ccd+soa
+320009000764,320009000764,3200602,ALT School,combined,4-12,public,alternative,3200090,Douglas,1680 Bently Parkway South,Minden,NV,89423,32005,38.959323,-119.730078,,,2,ccd+soa
+320009000832,320009000832,3201467,ASPIRE Academy High School,high,9-12,public,alternative,3200090,Douglas,1680 Bently Parkway South,Minden,NV,89423,32005,38.959323,-119.730078,,,79,ccd+soa
+320009000861,320009000861,3201557,Douglas County Adult School,other,15-15,public,alternative,3200090,Douglas,1680 Bently Parkway South,Minden,NV,89423,32005,38.959323,-119.730078,,,4,ccd+soa
+320009000951,320009000951,,Douglas Nevada Online,middle,6-8,public,alternative,3200090,Douglas,1680 Bently Parkway,Minden,NV,89423,32005,38.959323,-119.730078,,,20,ccd
+320012000125,320012000125,3200252,Carlin Elementary School,elementary,K-6,public,regular,3200120,Elko,552 8th Street,Carlin,NV,89822,32007,40.716797,-116.110229,,,183,ccd+soa
+320012000129,320012000129,3200254,Grammar School 2,elementary,PK-4,public,regular,3200120,Elko,1055 7th Street,Elko,NV,89801,32007,40.83736,-115.767088,6,3,334,ccd+soa
+320012000130,320012000130,3200255,Elko High School,high,7-12,public,regular,3200120,Elko,987 College Avenue,Elko,NV,89801,32007,40.839167,-115.761052,2,4,1433,ccd+soa
+320012000131,320012000131,3200256,Independence Valley Elementary School,elementary,K-8,public,regular,3200120,Elko,1645 Sewell Drive,Elko,NV,89801,32007,41.304324,-116.11464,,,8,ccd+soa
+320012000132,320012000132,3200257,Jackpot Elementary School,elementary,K-6,public,regular,3200120,Elko,2201 Progressive Drive,Jackpot,NV,89825,32007,41.982371,-114.668852,,1,74,ccd+soa
+320012000133,320012000133,3200258,Montello Elementary School,elementary,K-8,public,regular,3200120,Elko,254 B Street,Montello,NV,89830,32007,41.262363,-114.196788,,,9,ccd+soa
+320012000134,320012000134,3200259,Mound Valley Elementary School,elementary,K-8,public,regular,3200120,Elko,208 Boyd Kennedy Road,Spring Creek,NV,89815,32007,40.428706,-115.665253,,,8,ccd+soa
+320012000135,320012000135,3200260,Northside Elementary School,elementary,PK-4,public,regular,3200120,Elko,1645 Sewell Drive,Elko,NV,89801,32007,40.836624,-115.777755,7,2,354,ccd+soa
+320012000139,320012000139,3200264,Ruby Valley Elementary School,elementary,K-8,public,regular,3200120,Elko,1129 Lake Avenue,Wells,NV,89835,32007,40.538236,-115.325515,,,8,ccd+soa
+320012000140,320012000140,3200265,Southside Elementary School,elementary,PK-4,public,regular,3200120,Elko,501 South 9th Street,Elko,NV,89801,32007,40.83071,-115.75204,6,3,553,ccd+soa
+320012000141,320012000141,3200266,Wells Elementary School,elementary,K-6,public,regular,3200120,Elko,1378 Lake Avenue,Wells,NV,89835,32007,41.109099,-114.966964,6,1,153,ccd+soa
+320012000308,320012000308,3200268,West Wendover Elementary School,elementary,PK-5,public,regular,3200120,Elko,2332 Florence Way,West Wendover,NV,89883,32007,40.729098,-114.086284,6,,448,ccd+soa
+320012000326,320012000326,3200269,Adobe Middle School,middle,7-8,public,regular,3200120,Elko,3375 Jennings Way,Elko,NV,89801,32007,40.844806,-115.802304,5,3,681,ccd+soa
+320012000330,320012000330,3200270,Spring Creek High School,high,9-12,public,regular,3200120,Elko,14550 Lamoille Highway,Spring Creek,NV,89815,32007,40.77441,-115.642822,5,4,897,ccd+soa
+320012000349,320012000349,3200274,Mountain View Elementary School,elementary,K-4,public,regular,3200120,Elko,3300 Argent Avenue,Elko,NV,89801,32007,40.843668,-115.786683,6,7,555,ccd+soa
+320012000350,320012000350,3200275,Spring Creek Elementary School,elementary,PK-5,public,regular,3200120,Elko,7 East Licht Parkway,Spring Creek,NV,89815,32007,40.737455,-115.623259,6,1,411,ccd+soa
+320012000385,320012000385,3200276,Sage Elementary School,elementary,PK-5,public,regular,3200120,Elko,208 Boyd-Kennedy Road,Spring Creek,NV,89815,32007,40.778865,-115.642418,3,5,417,ccd+soa
+320012000449,320012000449,3200278,West Wendover High School,high,9-12,public,regular,3200120,Elko,2055 Elko Avenue,West Wendover,NV,89883,32007,40.732559,-114.083553,4,4,310,ccd+soa
+320012000464,320012000464,3200279,Spring Creek Middle School,middle,6-8,public,regular,3200120,Elko,14650 Lamoille Highway,Spring Creek,NV,89815,32007,40.777136,-115.645719,4,,728,ccd+soa
+320012000568,320012000568,3200253,Carlin High School,high,9-12,public,regular,3200120,Elko,552 8th Street,Carlin,NV,89822,32007,40.716797,-116.110229,4,1,96,ccd+soa
+320012000579,320012000579,3200273,Jackpot High School,high,9-12,public,regular,3200120,Elko,2201 Progressive Drive,Jackpot,NV,89825,32007,41.982371,-114.668852,7,1,46,ccd+soa
+320012000610,320012000610,3200263,Owyhee High School,high,9-12,public,regular,3200120,Elko,100 Academic Way,Owyhee,NV,89832,32007,41.943123,-116.097321,1,1,89,ccd+soa
+320012000622,320012000622,3200267,Wells High School,high,9-12,public,regular,3200120,Elko,1129 Lake Avenue,Wells,NV,89835,32007,41.108354,-114.970202,8,,99,ccd+soa
+320012000674,320012000674,3201143,Carlin Jr High School,middle,7-8,public,regular,3200120,Elko,552 8th Street,Carlin,NV,89822,32007,40.716797,-116.110229,,,56,ccd+soa
+320012000684,320012000684,3201156,Owyhee Jr High School,middle,7-8,public,regular,3200120,Elko,100 Academic Way,Owyhee,NV,89832,32007,41.943123,-116.097321,,,57,ccd+soa
+320012000685,320012000685,3200853,Wells Jr High School,middle,7-8,public,regular,3200120,Elko,1129 Lake Avenue,Wells,NV,89835,32007,41.108354,-114.970202,,,51,ccd+soa
+320012000692,320012000692,3200854,Jackpot Jr High School,middle,7-8,public,regular,3200120,Elko,2201 Progressive Drive,Jackpot,NV,89825,32007,41.982371,-114.668852,,1,14,ccd+soa
+320012000727,320012000727,3200262,Owyhee Elementary School,elementary,PK-6,public,regular,3200120,Elko,100 Academic Way,Owyhee,NV,89832,32007,41.943123,-116.097321,,,172,ccd+soa
+320012000728,320012000728,3201163,West Wendover Middle School,middle,6-8,public,regular,3200120,Elko,2000 Elko Avenue,West Wendover,NV,89883,32007,40.732983,-114.081116,5,,208,ccd+soa
+320012000750,320012000750,3201169,Flagview Intermediate School,middle,5-6,public,regular,3200120,Elko,777 Country Club Dr,Elko,NV,89801,32007,40.846334,-115.754646,8,,686,ccd+soa
+320012000829,320012000829,3201479,Early Childhood GBC,elementary,PK-K,public,special,3200120,Elko,850 Elm Street,Elko,NV,89801,32007,40.84013,-115.766751,,,,ccd+soa
+320012000836,320012000836,,Early Childhood,other,PK-PK,public,special,3200120,Elko,850 Elm Street,Elko,NV,89801,32007,40.84013,-115.766751,,,7,ccd
+320012000839,320012000839,3201480,Northeastern Nevada Virtual Academy,combined,K-12,public,regular,3200120,Elko,850 Elm Street,Elko,NV,89801,32007,40.84013,-115.766751,1,,60,ccd+soa
+320012000854,320012000854,3201146,Adult Education,other,15-15,public,alternative,3200120,Elko,850 Elm Street,Elko,NV,89801,32007,40.84013,-115.766751,,,20,ccd+soa
+320012000931,320012000931,3201564,Liberty Peak Elementary School,elementary,PK-5,public,regular,3200120,Elko,250 Parkchester Drive,Spring Creek,NV,89815,32007,40.747298,-115.590447,6,,644,ccd+soa
+320012000969,320012000969,,Battle Born Youth Challenge Academy,high,9-12,public,alternative,3200120,Elko,100 University Ave,Carlin,NV,89822,32007,40.7308,-116.033916,,,39,ccd
+320015000143,320015000143,3200280,Dyer Elementary School,elementary,PK-8,public,regular,3200150,Esmeralda,Hwy 264 MM 11,Dyer,NV,89010,32009,37.704854,-118.086476,,2,45,ccd+soa
+320015000144,320015000144,3200281,Goldfield Elementary School,elementary,PK-8,public,regular,3200150,Esmeralda,5th & Ramsey,Goldfield,NV,89013,32009,37.709061,-117.233903,,1,22,ccd+soa
+320015000145,320015000145,3200282,Silver Peak Elementary School,elementary,PK-8,public,regular,3200150,Esmeralda,500 Galena St.,Silver Peak,NV,89047,32009,37.757522,-117.635841,,,11,ccd+soa
+320015000943,320015000943,3201630,Esmeralda Virtual High School,high,9-12,public,alternative,3200150,Esmeralda,MM11 Hwy 264,Dyer,NV,89010,32009,37.704854,-118.086476,,,11,ccd+soa
+320018000146,320018000146,3200283,Crescent Valley Elementary,elementary,PK-6,public,regular,3200180,Eureka,444 4th Street,Crescent Valley,NV,89821,32011,40.414303,-116.579049,,,35,ccd+soa
+320018000147,320018000147,3200284,Eureka Elementary School,elementary,PK-6,public,regular,3200180,Eureka,431 McCoy Street,Eureka,NV,89316,32011,39.507851,-115.963629,8,,125,ccd+soa
+320018000148,320018000148,3200285,Eureka County High School,high,7-12,public,regular,3200180,Eureka,1 Vandal Way,Eureka,NV,89316,32011,39.514075,-115.96722,6,1,165,ccd+soa
+320018000823,320018000823,3201441,Eureka County Online School,combined,n/a,public,,3200180,Eureka County School District,#1 McCoy Street  Room D,Eureka,NV,89316,,39.508038,-115.963425,,,,soa
+320021000149,320021000149,3200286,Albert M. Lowry High School,high,9-12,public,regular,3200210,Humboldt,5375 Kluncy Canyon Road,Winnemucca,NV,89445,32013,40.971603,-117.708087,6,4,989,ccd+soa
+320021000150,320021000150,3200287,Denio,elementary,PK-8,public,regular,3200210,Humboldt,130 Juniper Dr. Box 76,Denio,NV,89404,32013,41.989741,-118.63278,,,6,ccd+soa
+320021000151,320021000151,3200288,Kings River,elementary,PK-8,public,regular,3200210,Humboldt,134 Kings River Road,Kings River,NV,89425,32013,41.78424,-118.246503,,1,9,ccd+soa
+320021000153,320021000153,3200290,McDermitt Elementary,elementary,PK-6,public,regular,3200210,Humboldt,100 Olavarria Street,McDermitt,NV,89421,32013,41.997862,-117.716764,,,52,ccd+soa
+320021000154,320021000154,3200291,McDermitt High School,high,9-12,public,regular,3200210,Humboldt,100 Olavarria Street,McDermitt,NV,89421,32013,41.997862,-117.716764,,,36,ccd+soa
+320021000155,320021000155,,Orovada School,elementary,PK-8,public,regular,3200210,Humboldt,Kings River Ranch Rd. Box 85,Orovada,NV,89425,32013,41.569084,-117.790362,,,37,ccd
+320021000156,320021000156,3200293,Paradise Valley School,elementary,PK-8,public,regular,3200210,Humboldt,275 Bridge St Box 33,Paradise Valley,NV,89426,32013,41.493592,-117.537977,,,27,ccd+soa
+320021000157,320021000157,3200294,Sonoma Heights Elementary,elementary,PK-6,public,regular,3200210,Humboldt,1500 Melarkey Street,Winnemucca,NV,89445,32013,40.965856,-117.722546,,,469,ccd+soa
+320021000158,320021000158,3200295,Winnemucca Grammar School,elementary,PK-4,public,regular,3200210,Humboldt,522 Lay Street,Winnemucca,NV,89445,32013,40.970156,-117.734495,5,4,274,ccd+soa
+320021000159,320021000159,3200296,Winnemucca Junior High School,middle,7-8,public,regular,3200210,Humboldt,451 Reinhart Street,Winnemucca,NV,89445,32013,40.974813,-117.729321,8,7,489,ccd+soa
+320021000325,320021000325,3200298,Grass Valley Elementary,elementary,PK-4,public,regular,3200210,Humboldt,6465 South Grass Valley Road,Winnemucca,NV,89445,32013,40.923169,-117.762069,,3,472,ccd+soa
+320021000416,320021000416,3200300,French Ford Middle School,middle,5-6,public,regular,3200210,Humboldt,5495 Palisade Drive,Winnemucca,NV,89445,32013,40.967845,-117.707618,6,1,464,ccd+soa
+320021000708,320021000708,3201155,McDermitt Junior High School,middle,7-8,public,regular,3200210,Humboldt,100 Olavarria Street,McDermitt,NV,89421,32013,41.997862,-117.716764,,,25,ccd+soa
+320021000793,320021000793,,Leighton Hall,high,5-12,public,alternative,3200210,Humboldt,310 East 4th Street,Winnemucca,NV,89445,32013,40.975071,-117.73043,,,,ccd
+320021000858,320021000858,,Humboldt Adult Education Program,other,15-15,public,alternative,3200210,Humboldt,310 East 4th Street,Winnemucca,NV,89445,32013,40.975071,-117.73043,,,7,ccd
+320024000162,320024000162,3200303,Austin Combined Schools,elementary,PK-8,public,regular,3200240,Lander,200 Highway 305 North Box 160,Austin,NV,89310,32015,39.509442,-117.086216,,,11,ccd+soa
+320024000163,320024000163,3200304,Battle Mountain High School,high,9-12,public,regular,3200240,Lander,425 Weaver Ave,Battle Mountain,NV,89820,32015,40.634918,-116.942274,6,4,308,ccd+soa
+320024000165,320024000165,3200306,Battle Mountain Elementary School,elementary,PK-4,public,regular,3200240,Lander,650 Altenburg Avenue,Battle Mountain,NV,89820,32015,40.636177,-116.938855,5,,438,ccd+soa
+320024000309,320024000309,3200307,Battle Mountain Junior High School,middle,7-8,public,,3200240,Lander County School District,650 Altenburg Avenue,Battle Mountain,NV,89820,,40.636589,-116.935516,,,,soa
+320024000478,320024000478,3200308,Eleanor Lemaire Elementary School,elementary,4-6,public,,3200240,Lander County School District,985 West Humboldt Street,Battle Mountain,NV,89820,,40.640251,-116.954758,,1,,soa
+320024000864,320024000864,3201141,Lander County Adult Ed,other,15-15,public,alternative,3200240,Lander,350 E. Front Street,Battle Mountain,NV,89820,32015,40.63896,-116.931711,,,,ccd+soa
+320024000866,320024000866,3201490,Eleanor Lemaire Junior High School,middle,5-8,public,regular,3200240,Lander,985 W. Humboldt,Battle Mountain,NV,89820,32015,40.640967,-116.954873,3,,320,ccd+soa
+320027000166,320027000166,3200309,Caliente Elementary School,elementary,PK-6,public,regular,3200270,Lincoln,289 Lincoln Street,Caliente,NV,89008,32017,37.616395,-114.513821,,2,82,ccd+soa
+320027000168,320027000168,3200310,Lincoln County High School,high,9-12,public,regular,3200270,Lincoln,1111 East Edwards Street,Panaca,NV,89042,32017,37.793068,-114.386742,7,2,160,ccd+soa
+320027000169,320027000169,3200311,C O Bastian High School,high,7-12,public,alternative,3200270,Lincoln,500 Youth Center Drive,Caliente,NV,89008,32017,37.619018,-114.503227,,2,43,ccd+soa
+320027000170,320027000170,3200312,Pahranagat Valley Elementary School,elementary,PK-5,public,regular,3200270,Lincoln,593 Broadway,Alamo,NV,89001,32017,37.364783,-115.170793,8,4,167,ccd+soa
+320027000171,320027000171,3200313,Pahranagat Valley High School,high,9-12,public,regular,3200270,Lincoln,158 Main Street,Alamo,NV,89001,32017,37.361766,-115.165017,9,1,102,ccd+soa
+320027000172,320027000172,3200314,Panaca Elementary School,elementary,PK-6,public,regular,3200270,Lincoln,1000 East Edwards,Panaca,NV,89042,32017,37.791653,-114.38895,7,,202,ccd+soa
+320027000173,320027000173,3200315,Pioche Elementary School,elementary,PK-6,public,regular,3200270,Lincoln,651 Airport Road,Pioche,NV,89043,32017,37.937313,-114.458743,,,61,ccd+soa
+320027000410,320027000410,3200316,Meadow Valley Middle School,middle,7-8,public,regular,3200270,Lincoln,91 N 4th Street,Panaca,NV,89042,32017,37.791361,-114.387746,6,1,82,ccd+soa
+320027000423,320027000423,3200317,Pahranagat Valley Middle School,middle,6-8,public,regular,3200270,Lincoln,158 Main Street,Alamo,NV,89001,32017,37.361766,-115.165017,,1,60,ccd+soa
+320027000840,320027000840,3201157,Lincoln County Adult School,combined,n/a,public,,3200270,Lincoln County School District,500 Youth Center Drive,Caliente,NV,89008,,37.619034,-114.50338,,,,soa
+320027000850,320027000850,,Lincoln County Adult Corrections,other,15-15,public,alternative,3200270,Lincoln,1005 Main ST. Suite 108,Panaca,NV,89042,32017,37.790477,-114.388769,,,,ccd
+320027000865,320027000865,3201565,Lincoln County Adult High School,other,15-15,public,alternative,3200270,Lincoln,1005 Main ST. Suite 108,Panaca,NV,89042,32017,37.790477,-114.388769,,,,ccd+soa
+320030000174,320030000174,3200318,Dayton Elementary School,elementary,PK-6,public,regular,3200300,Lyon,285 Dayton Valley Road,Dayton,NV,89403,32019,39.23814,-119.58006,3,4,454,ccd+soa
+320030000175,320030000175,3200319,Fernley Elementary School,elementary,PK-4,public,regular,3200300,Lyon,450 Hardie Lane,Fernley,NV,89408,32019,39.604341,-119.247066,2,4,421,ccd+soa
+320030000176,320030000176,3200320,Fernley High School,high,9-12,public,regular,3200300,Lyon,1300 Hwy 95A South,Fernley,NV,89408,32019,39.581889,-119.242858,4,4,1321,ccd+soa
+320030000178,320030000178,3200322,Smith Valley Schools,combined,PK-12,public,regular,3200300,Lyon,20 Day Lane,Smith,NV,89430,32019,38.80267,-119.327526,9,6,189,ccd+soa
+320030000179,320030000179,3200323,Yerington Elementary School,elementary,PK-4,public,regular,3200300,Lyon,112 N. California Street,Yerington,NV,89447,32019,38.98764,-119.15996,4,2,466,ccd+soa
+320030000180,320030000180,3200324,Yerington High School,high,9-12,public,regular,3200300,Lyon,114 Pearl Street,Yerington,NV,89447,32019,38.990646,-119.160937,3,8,408,ccd+soa
+320030000299,320030000299,3200325,Silver Stage Elementary School,elementary,PK-4,public,regular,3200300,Lyon,3900 W. Spruce Avenue,Silver Springs,NV,89429,32019,39.390622,-119.285863,2,2,355,ccd+soa
+320030000310,320030000310,3200326,Dayton High School,high,9-12,public,regular,3200300,Lyon,335 Dayton Valley Road,Dayton,NV,89403,32019,39.238846,-119.572622,5,6,756,ccd+soa
+320030000311,320030000311,3200327,Fernley Intermediate School,middle,5-6,public,regular,3200300,Lyon,320 Hwy 95A South,Fernley,NV,89408,32019,39.602881,-119.248858,6,6,669,ccd+soa
+320030000312,320030000312,3200328,Yerington Intermediate School,middle,5-8,public,regular,3200300,Lyon,215 Pearl Street,Yerington,NV,89447,32019,38.990073,-119.159565,3,1,400,ccd+soa
+320030000386,320030000386,3200329,Dayton Intermediate School,middle,7-8,public,regular,3200300,Lyon,315 Dayton Valley Road,Dayton,NV,89403,32019,39.239366,-119.576423,5,3,366,ccd+soa
+320030000387,320030000387,3200330,Cottonwood Elementary School,elementary,PK-4,public,regular,3200300,Lyon,925 Farm District Road,Fernley,NV,89408,32019,39.592128,-119.22833,3,5,575,ccd+soa
+320030000424,320030000424,3200331,Silver Stage Middle School,middle,5-8,public,regular,3200300,Lyon,3800 W. Spruce Avenue,Silver Springs,NV,89429,32019,39.390878,-119.283588,4,1,324,ccd+soa
+320030000450,320030000450,3200332,Sutro Elementary School,elementary,PK-6,public,regular,3200300,Lyon,190 Dayton Village Parkway,Dayton,NV,89403,32019,39.274593,-119.581054,3,1,416,ccd+soa
+320030000555,320030000555,3200640,Silver Stage High School,high,9-12,public,regular,3200300,Lyon,3755 W. Spruce Avenue,Silver Springs,NV,89429,32019,39.388703,-119.285354,5,9,346,ccd+soa
+320030000704,320030000704,3200817,East Valley Elementary School,elementary,PK-4,public,regular,3200300,Lyon,4180 Farm District Road,Fernley,NV,89408,32019,39.581216,-119.137127,7,13,503,ccd+soa
+320030000746,320030000746,3200855,Riverview Elementary School,elementary,PK-6,public,regular,3200300,Lyon,1200 Ferretto Parkway,Dayton,NV,89403,32019,39.296506,-119.501891,4,3,435,ccd+soa
+320030000768,320030000768,3200605,Eagle Ridge High School,high,7-12,public,alternative,3200300,Lyon,3755 W. Spruce Street,Silver Springs,NV,89429,32019,39.388703,-119.285354,,,10,ccd+soa
+320030000810,320030000810,3201214,Silverland Middle School,middle,7-8,public,regular,3200300,Lyon,1100 Jasmine Lane,Fernley,NV,89408,32019,39.590958,-119.195562,3,,643,ccd+soa
+320030000860,320030000860,3201150,Lyon County Adult Education,other,15-15,public,alternative,3200300,Lyon,1340 Hwy 95A South,Fernley,NV,89408,32019,39.579316,-119.240279,,,28,ccd+soa
+320030000988,320030000988,,LyOnline,combined,K-12,public,regular,3200300,Lyon,3655 Spruce Avenue,Silver Springs,NV,89429,32019,39.390226,-119.280543,,,,ccd
+320033000183,320033000183,3200335,Mineral County High School,high,9-12,public,regular,3200330,Mineral,601 A St,Hawthorne,NV,89415,32021,38.526407,-118.629443,2,4,138,ccd+soa
+320033000184,320033000184,3200336,Schurz Elementary,elementary,PK-6,public,regular,3200330,Mineral,4048 S. Hwy 95,Schurz,NV,89427,32021,38.938739,-118.808253,,1,76,ccd+soa
+320033000479,320033000479,3200337,Hawthorne Junior High,middle,7-8,public,regular,3200330,Mineral,601 A St,Hawthorne,NV,89415,32021,38.526407,-118.629443,,,78,ccd+soa
+320033000811,320033000811,3200333,Hawthorne Elementary,elementary,PK-6,public,regular,3200330,Mineral,301 W. 9th St,Hawthorne,NV,89415,32021,38.529781,-118.63071,4,2,302,ccd+soa
+320033000859,320033000859,3201567,Mineral County Adult Education,other,15-15,public,alternative,3200330,Mineral,751 A St,Hawthorne,NV,89415,32021,38.528467,-118.629119,,,2,ccd+soa
+320036000185,320036000185,3200338,Amargosa Valley Elementary School,elementary,PK-5,public,regular,3200360,Nye,1560 E. Amargosa Farm Rd.,Amargosa,NV,89020,32023,36.569404,-116.461016,,1,97,ccd+soa
+320036000186,320036000186,3200339,Beatty Elementary School,elementary,PK-5,public,regular,3200360,Nye,301 N 4th St,Beatty,NV,89003,32023,36.907381,-116.762877,,3,61,ccd+soa
+320036000187,320036000187,3200340,Beatty High School,high,9-12,public,regular,3200360,Nye,1 Hornet Ave,Beatty,NV,89003,32023,36.901163,-116.758142,7,,99,ccd+soa
+320036000189,320036000189,3200342,Gabbs Elementary School,elementary,PK-5,public,regular,3200360,Nye,511 East Ave,Gabbs,NV,89409,32023,38.859349,-117.932327,,,13,ccd+soa
+320036000190,320036000190,3200343,Gabbs High School,high,9-12,public,regular,3200360,Nye,511 East Ave,Gabbs,NV,89409,32023,38.859349,-117.932327,,,8,ccd+soa
+320036000191,320036000191,3200344,Manse Elementary School,elementary,PK-5,public,regular,3200360,Nye,4881 N Lola Ln,Pahrump,NV,89060,32023,36.29109,-116.022362,5,3,514,ccd+soa
+320036000192,320036000192,3200345,Pahrump Valley High School,high,9-12,public,regular,3200360,Nye,501 E Calvada Blvd,Pahrump,NV,89048,32023,36.190057,-116.005345,5,5,1349,ccd+soa
+320036000193,320036000193,,Round Mountain Elementary School,elementary,PK-5,public,regular,3200360,Nye,59 Hadley Cir,Round Mountain,NV,89045,32023,38.695806,-117.156663,,,128,ccd
+320036000194,320036000194,3200347,Tonopah Elementary School,elementary,PK-5,public,regular,3200360,Nye,1220 Idaho Cir,Tonopah,NV,89049,32023,38.061129,-117.232703,,3,128,ccd+soa
+320036000195,320036000195,3200348,Tonopah High School,high,9-12,public,regular,3200360,Nye,1 Ray Tennant Dr,Tonopah,NV,89049,32023,38.058361,-117.213971,4,,80,ccd+soa
+320036000351,320036000351,3200350,J G Johnson Elementary School,elementary,PK-5,public,regular,3200360,Nye,900 E Jack Rabbit St,Pahrump,NV,89048,32023,36.195239,-115.997368,2,4,527,ccd+soa
+320036000363,320036000363,,Round Mountain High School,high,9-12,public,regular,3200360,Nye,61 Hadley Cir,Round Mountain,NV,89045,32023,38.697216,-117.156477,,,81,ccd
+320036000412,320036000412,3200352,Rosemary Clarke Middle School,middle,6-8,public,regular,3200360,Nye,4201 N Blagg Rd,Pahrump,NV,89060,32023,36.282012,-116.013257,5,4,1056,ccd+soa
+320036000425,320036000425,,Mt Charleston Elementary School,other,PK-PK,public,regular,3200360,Nye,1521 E Idaho St,Pahrump,NV,89048,32023,36.18219,-115.986588,,,200,ccd
+320036000543,320036000543,3200627,Hafen Elementary School,elementary,PK-5,public,regular,3200360,Nye,7120 S Hafen Ranch Rd,Pahrump,NV,89061,32023,36.115967,-115.905706,4,8,406,ccd+soa
+320036000556,320036000556,3200641,Pathways Middle School,middle,6-8,public,alternative,3200360,Nye,2765 Mt. Charleston Drive,Pahrump,NV,89048,32023,36.19104,-116.003083,,,53,ccd+soa
+320036000557,320036000557,3200642,Pathways High School,high,9-12,public,alternative,3200360,Nye,2765 Mt. Charleston Drive,Pahrump,NV,89048,32023,36.19104,-116.003083,1,1,97,ccd+soa
+320036000564,320036000564,3201140,Amargosa Valley Middle School,middle,6-8,public,regular,3200360,Nye,1560 E. Amargosa Farm Rd.,Amargosa,NV,89020,32023,36.569404,-116.461016,,,54,ccd+soa
+320036000566,320036000566,3201142,Beatty Middle School,middle,6-8,public,regular,3200360,Nye,301 N 4th St,Beatty,NV,89003,32023,36.907381,-116.762877,,,29,ccd+soa
+320036000575,320036000575,3201151,Gabbs Middle School,middle,6-8,public,regular,3200360,Nye,511 East Ave,Gabbs,NV,89409,32023,38.859349,-117.932327,,,7,ccd+soa
+320036000611,320036000611,,Round Mountain Middle School,middle,6-8,public,regular,3200360,Nye,61 Hadley Cir,Round Mountain,NV,89045,32023,38.697216,-117.156477,,,59,ccd
+320036000618,320036000618,3201162,Tonopah Middle School,middle,6-8,public,regular,3200360,Nye,1220 Idaho Cir,Tonopah,NV,89049,32023,38.061129,-117.232703,,,64,ccd+soa
+320036000752,320036000752,3200857,Floyd Elementary School,elementary,PK-5,public,regular,3200360,Nye,6181 S Jane Ave,Pahrump,NV,89061,32023,36.129102,-115.930542,7,3,547,ccd+soa
+320036000852,320036000852,3201476,Pathways Elementary School,elementary,3-5,public,alternative,3200360,Nye,2765 Mt. Charleston Drive,Pahrump,NV,89048,32023,36.19104,-116.003083,,,,ccd+soa
+320036000862,320036000862,3201577,NCSD Adult Education,other,15-15,public,alternative,3200360,Nye,2765 Mt. Charleston Drive,Pahrump,NV,89048,32023,36.19104,-116.003083,,,25,ccd+soa
+320039000160,320039000160,,Mark Twain Elementary,elementary,PK-5,public,regular,3200390,Carson City,2111 Carriage Crest Dr.,Carson City,NV,89706,32510,39.180184,-119.750808,,,500,ccd
+320039000280,320039000280,,Carson High School,high,9-12,public,regular,3200390,Carson City,1111 N. Saliman Rd.,Carson City,NV,89701,32510,39.16908,-119.748958,,,2275,ccd
+320039000281,320039000281,,Carson Middle School,middle,6-8,public,regular,3200390,Carson City,1140 W. King St.,Carson City,NV,89703,32510,39.16489,-119.777217,,,844,ccd
+320039000282,320039000282,,Al Seeliger Elementary,elementary,PK-5,public,regular,3200390,Carson City,2800 S. Saliman Rd.,Carson City,NV,89701,32510,39.142042,-119.753602,,,525,ccd
+320039000285,320039000285,,Fremont Elementary,elementary,PK-5,public,regular,3200390,Carson City,1511 Firebox Rd.,Carson City,NV,89701,32510,39.155734,-119.750661,,,546,ccd
+320039000286,320039000286,,Edith W. Fritsch Elementary,elementary,PK-5,public,regular,3200390,Carson City,504 Bath St.,Carson City,NV,89703,32510,39.175938,-119.771369,,,492,ccd
+320039000288,320039000288,,Bordewich/Bray Elementary,elementary,PK-5,public,regular,3200390,Carson City,110 S. Thompson St.,Carson City,NV,89703,32510,39.163353,-119.771886,,,528,ccd
+320039000315,320039000315,,Eagle Valley Middle School,middle,6-8,public,regular,3200390,Carson City,4151 E. Fifth St.,Carson City,NV,89701,32510,39.158859,-119.72001,,,803,ccd
+320039000364,320039000364,,Empire Elementary,elementary,PK-5,public,regular,3200390,Carson City,1260 Monte Rosa Dr.,Carson City,NV,89701,32510,39.171453,-119.729463,,,434,ccd
+320039000480,320039000480,,Pioneer Academy,high,6-12,public,regular,3200390,Carson City,202 E. Corbett St.,Carson City,NV,89706,32510,39.172191,-119.764883,,,195,ccd
+320039000569,320039000569,,Carson Montessori,elementary,K-6,charter,regular,3200390,Carson City,2263 Mouton Dr.,Carson City,NV,89706,32510,39.205932,-119.743978,,,297,ccd
+320039000792,320039000792,,Carson Adult High School,other,15-15,public,alternative,3200390,Carson City,275 East Park St. Bldg. E,Carson City,NV,89706,32510,39.172517,-119.763892,,,38,ccd
+320039000803,320039000803,,Early Childhood Center,other,PK-PK,public,special,3200390,Carson City,710 W. 4th St.,Carson City,NV,89701,32510,39.162141,-119.772925,,,45,ccd
+320042000167,320042000167,3200367,Pershing County Middle School,middle,6-8,public,regular,3200420,Pershing,1295 Elmhurst Avenue,Lovelock,NV,89419,32027,40.183187,-118.478465,2,1,154,ccd+soa
+320042000196,320042000196,3200368,Imlay Elementary School,elementary,K-5,public,regular,3200420,Pershing,380 Main Street,Imlay,NV,89418,32027,40.659374,-118.148113,,,15,ccd+soa
+320042000197,320042000197,3200369,Lovelock Elementary School,elementary,PK-5,public,regular,3200420,Pershing,1100 Harvard Way,Lovelock,NV,89419,32027,40.181466,-118.482579,5,2,293,ccd+soa
+320042000198,320042000198,3200370,Pershing County High School,high,9-12,public,regular,3200420,Pershing,1215 Franklin Avenue,Lovelock,NV,89419,32027,40.183142,-118.47991,6,,174,ccd+soa
+320042000762,320042000762,,Coal Canyon High School,other,15-15,public,alternative,3200420,Pershing,1200 Prison Road,Lovelock,NV,89419,32027,40.22278,-118.388039,,,,ccd
+320042000867,320042000867,,Pershing Adult High School,other,15-15,public,alternative,3200420,Pershing,765 Western Avenue,Lovelock,NV,89419,32027,40.179932,-118.482012,,,,ccd
+320045000199,320045000199,3200371,Virginia City High School,high,9-12,public,regular,3200450,Storey,95 South R Street,Virginia City,NV,89440,32029,39.307697,-119.641681,8,4,129,ccd+soa
+320045000200,320045000200,3200372,Hugh Gallagher Elementary School,elementary,PK-5,public,regular,3200450,Storey,191 South D Street,Virginia City,NV,89440,32029,39.308015,-119.64951,9,4,126,ccd+soa
+320045000365,320045000365,3200373,Virginia City Middle School,middle,6-8,public,regular,3200450,Storey,127 South D street,Virginia City,NV,89440,32029,39.309015,-119.649175,6,2,102,ccd+soa
+320045000413,320045000413,3200374,Hillside Elementary School,elementary,PK-5,public,regular,3200450,Storey,1250 Peri Ranch Road,Sparks,NV,89434,32029,39.509271,-119.639669,,2,43,ccd+soa
+320048000201,320048000201,3200375,AGNES RISLEY ELEMENTARY,elementary,PK-5,public,regular,3200480,Washoe County,1900 Sullivan Lane,SPARKS,NV,89431,32031,39.550667,-119.770544,2,,354,ccd+soa
+320048000202,320048000202,3200376,ALICE MAXWELL ELEMENTARY,elementary,PK-5,public,regular,3200480,Washoe County,2300 North Rock Blvd,SPARKS,NV,89431,32031,39.552183,-119.76139,8,3,392,ccd+soa
+320048000203,320048000203,3200377,ANDERSON ELEMENTARY,elementary,K-5,public,regular,3200480,Washoe County,1055 BERRUM LANE,RENO,NV,89509,32031,39.494325,-119.809636,5,3,309,ccd+soa
+320048000204,320048000204,3200378,ARCHIE CLAYTON PRE-A.P. ACADEMY,middle,6-8,public,regular,3200480,Washoe County,1295 Wyoming Avenue,RENO,NV,89503,32031,39.536596,-119.84712,7,11,695,ccd+soa
+320048000205,320048000205,3200379,BROWN ELEMENTARY,elementary,PK-5,public,regular,3200480,Washoe County,13815 Spelling Court,RENO,NV,89521,32031,39.403207,-119.725838,7,11,560,ccd+soa
+320048000206,320048000206,3200380,DARREL SWOPE MIDDLE SCHOOL,middle,6-8,public,regular,3200480,Washoe County,901 Keele Drive,RENO,NV,89509,32031,39.51007,-119.847053,8,4,998,ccd+soa
+320048000207,320048000207,3200381,E. OTIS VAUGHN MIDDLE SCHOOL,middle,6-8,public,regular,3200480,Washoe County,1200 Bresson Avenue,RENO,NV,89502,32031,39.514125,-119.792125,3,3,572,ccd+soa
+320048000208,320048000208,3200382,EARL WOOSTER HIGH SCHOOL,high,9-12,public,regular,3200480,Washoe County,1331 East Plumb Lane,RENO,NV,89502,32031,39.506534,-119.782192,4,10,1483,ccd+soa
+320048000209,320048000209,3200383,ECHO LODER ELEMENTARY SCHOOL,elementary,PK-5,public,regular,3200480,Washoe County,600 Apple Street,RENO,NV,89502,32031,39.503274,-119.792771,3,3,346,ccd+soa
+320048000210,320048000210,3200384,EDWARD C. REED HIGH SCHOOL,high,9-12,public,regular,3200480,Washoe County,1350 Baring Blvd.,SPARKS,NV,89434,32031,39.557595,-119.719752,3,17,2119,ccd+soa
+320048000211,320048000211,3200385,EDWARD L. PINE MIDDLE SCHOOL,middle,6-8,public,regular,3200480,Washoe County,4800 Neil Road,RENO,NV,89502,32031,39.479921,-119.780691,4,4,806,ccd+soa
+320048000212,320048000212,3200386,ELMCREST ELEMENTARY,elementary,K-5,public,regular,3200480,Washoe County,855 MCDONALD DR,RENO,NV,89503,32031,39.532775,-119.842146,2,9,277,ccd+soa
+320048000214,320048000214,3200388,FLORENCE DRAKE ELEMENTARY,elementary,PK-5,public,regular,3200480,Washoe County,2755 Fourth Street,SPARKS,NV,89431,32031,39.555406,-119.748748,9,5,247,ccd+soa
+320048000215,320048000215,3200389,FRED W. TRANER MIDDLE SCHOOL,middle,6-8,public,regular,3200480,Washoe County,1700 Carville Drive,RENO,NV,89512,32031,39.541394,-119.792507,3,2,574,ccd+soa
+320048000216,320048000216,3200390,GEORGE L. DILWORTH S.T.E.M ACADEMY,middle,6-8,public,regular,3200480,Washoe County,255 PRATER WAY,SPARKS,NV,89431,32031,39.540964,-119.74557,5,3,598,ccd+soa
+320048000217,320048000217,3200391,GERLACH K-12 SCHOOL,combined,K-12,public,regular,3200480,Washoe County,555 E. Sunset Blvd,GERLACH,NV,89412,32031,40.652981,-119.35389,,1,23,ccd+soa
+320048000218,320048000218,3200392,GLENN DUNCAN S.T.E.M. ACADEMY,elementary,PK-5,public,regular,3200480,Washoe County,1200 MONTELLO ST,RENO,NV,89512,32031,39.541345,-119.794595,4,1,348,ccd+soa
+320048000219,320048000219,3200393,GRACE WARNER ELEMENTARY,elementary,PK-5,public,regular,3200480,Washoe County,3075 Heights Drive,RENO,NV,89503,32031,39.528876,-119.855508,4,7,374,ccd+soa
+320048000220,320048000220,3200394,GREENBRAE ELEMENTARY,elementary,PK-5,public,regular,3200480,Washoe County,1840 4TH STREET,SPARKS,NV,89431,32031,39.548697,-119.747709,5,4,334,ccd+soa
+320048000221,320048000221,3200395,MARVIN MOSS ELEMENTARY,elementary,PK-5,public,regular,3200480,Washoe County,2200 PRIMIO WAY,SPARKS,NV,89434,32031,39.550638,-119.697476,5,13,333,ccd+soa
+320048000222,320048000222,3200396,HUFFAKER ELEMENTARY,elementary,PK-5,public,regular,3200480,Washoe County,980 WHEATLAND RD,RENO,NV,89511,32031,39.470177,-119.804625,6,15,367,ccd+soa
+320048000223,320048000223,3200397,HUNTER LAKE ELEMENTARY,elementary,K-5,public,regular,3200480,Washoe County,909 HUNTER LAKE DR,RENO,NV,89509,32031,39.51128,-119.836506,9,10,308,ccd+soa
+320048000224,320048000224,3200398,INCLINE ELEMENTARY,elementary,PK-5,public,regular,3200480,Washoe County,915 NORTHWOOD BLVD,INCLINE VILLAGE,NV,89451,32031,39.252372,-119.950349,5,12,242,ccd+soa
+320048000225,320048000225,3200399,INCLINE HIGH SCHOOL,high,9-12,public,regular,3200480,Washoe County,499 VILLAGE BLVD,INCLINE VILLAGE,NV,89451,32031,39.255443,-119.952102,8,5,302,ccd+soa
+320048000226,320048000226,3200400,JESSIE BECK ELEMENTARY,elementary,PK-5,public,regular,3200480,Washoe County,1900 Sharon Way,RENO,NV,89509,32031,39.504817,-119.82602,8,14,466,ccd+soa
+320048000227,320048000227,3200401,KATE SMITH ELEMENTARY,elementary,K-5,public,regular,3200480,Washoe County,1925 F STREET,SPARKS,NV,89431,32031,39.538641,-119.769637,5,2,190,ccd+soa
+320048000228,320048000228,3200402,LEMMON VALLEY ELEMENTARY,elementary,PK-5,public,regular,3200480,Washoe County,255 W Patrician Drive,RENO,NV,89506,32031,39.645936,-119.838422,2,13,642,ccd+soa
+320048000229,320048000229,3200403,LENA JUNIPER ELEMENTARY,elementary,K-5,public,regular,3200480,Washoe County,225 QUEEN WAY,SPARKS,NV,89431,32031,39.561051,-119.745071,4,12,375,ccd+soa
+320048000230,320048000230,3200404,LIBBY BOOTH ELEMENTARY,elementary,PK-5,public,regular,3200480,Washoe County,1450 STEWART ST,RENO,NV,89502,32031,39.520746,-119.794448,4,3,343,ccd+soa
+320048000231,320048000231,3200405,LINCOLN PARK ELEMENTARY,elementary,PK-5,public,regular,3200480,Washoe County,201 Lincoln Way,SPARKS,NV,89431,32031,39.538568,-119.745582,5,5,417,ccd+soa
+320048000232,320048000232,3200406,MAMIE TOWLES ELEMENTARY,elementary,PK-5,public,regular,3200480,Washoe County,2800 Kings Row,RENO,NV,89503,32031,39.53763,-119.850555,7,6,307,ccd+soa
+320048000233,320048000233,3200735,MARVIN PICOLLO ELEMENTARY,combined,PK-12,public,special,3200480,Washoe County,900 FOOTHILL ROAD,RENO,NV,89511,32031,39.431855,-119.775154,,1,87,ccd+soa
+320048000234,320048000234,3200408,NATCHEZ ELEMENTARY,elementary,K-5,public,regular,3200480,Washoe County,1 Hwy 447,WADSWORTH,NV,89442,32031,39.635832,-119.28958,,3,111,ccd+soa
+320048000235,320048000235,3200409,WILLIAM OBRIEN MIDDLE SCHOOL,middle,6-8,public,regular,3200480,Washoe County,5000 Silver Lake Rd,RENO,NV,89506,32031,39.622622,-119.879244,2,5,1056,ccd+soa
+320048000236,320048000236,3200410,PEAVINE ELEMENTARY,elementary,PK-5,public,regular,3200480,Washoe County,1601 Grandview Ave,RENO,NV,89503,32031,39.54067,-119.833499,6,3,344,ccd+soa
+320048000237,320048000237,3200411,PLEASANT VALLEY ELEMENTARY,elementary,PK-5,public,regular,3200480,Washoe County,405 SURREY DRIVE,RENO,NV,89511,32031,39.351474,-119.781069,7,4,332,ccd+soa
+320048000238,320048000238,3200412,PROCTER R. HUG HIGH SCHOOL,high,9-12,public,regular,3200480,Washoe County,3530 Sullivan Lane,Sparks,NV,89431,32031,39.564553,-119.768289,2,5,2091,ccd+soa
+320048000239,320048000239,3200413,RENO HIGH SCHOOL,high,9-12,public,regular,3200480,Washoe County,395 BOOTH STREET,RENO,NV,89509,32031,39.517456,-119.827985,5,8,1770,ccd+soa
+320048000240,320048000240,3200414,RITA CANNAN ELEMENTARY,elementary,PK-5,public,regular,3200480,Washoe County,2450 Cannan Street,RENO,NV,89512,32031,39.55009,-119.784812,6,5,384,ccd+soa
+320048000241,320048000241,3200415,ROBERT MITCHELL ELEMENTARY,elementary,K-5,public,regular,3200480,Washoe County,1216 Prater Way,SPARKS,NV,89431,32031,39.539559,-119.758573,5,8,290,ccd+soa
+320048000242,320048000242,3200416,ROGER CORBETT ELEMENTARY,elementary,PK-5,public,regular,3200480,Washoe County,1901 Villanova Drive,RENO,NV,89502,32031,39.509917,-119.784787,4,1,328,ccd+soa
+320048000243,320048000243,3200417,ROY GOMM ELEMENTARY,elementary,K-5,public,regular,3200480,Washoe County,4000 MAYBERRY DR,RENO,NV,89519,32031,39.506771,-119.860559,8,3,400,ccd+soa
+320048000245,320048000245,3200419,SMITHRIDGE S.T.E.M. ACADEMY,elementary,PK-5,public,regular,3200480,Washoe County,4801 Neil Road,RENO,NV,89502,32031,39.479903,-119.782564,4,4,513,ccd+soa
+320048000246,320048000246,3200420,SPARKS HIGH SCHOOL,high,9-12,public,regular,3200480,Washoe County,820 15TH ST,SPARKS,NV,89431,32031,39.540992,-119.761387,2,5,1278,ccd+soa
+320048000247,320048000247,3200421,SPARKS MIDDLE SCHOOL,middle,6-8,public,regular,3200480,Washoe County,2275 18th Street,SPARKS,NV,89431,32031,39.551923,-119.768564,2,3,606,ccd+soa
+320048000248,320048000248,3200422,STEAD ELEMENTARY,elementary,K-5,public,regular,3200480,Washoe County,10580 Stead Blvd,RENO,NV,89506,32031,39.624001,-119.881033,4,8,674,ccd+soa
+320048000249,320048000249,3200423,SUN VALLEY ELEMENTARY,elementary,K-5,public,regular,3200480,Washoe County,5490 LEON DRIVE,SPARKS,NV,89433,32031,39.592073,-119.775148,3,1,482,ccd+soa
+320048000250,320048000250,3200424,VERDI ELEMENTARY,elementary,K-5,public,regular,3200480,Washoe County,250 Bridge Street,VERDI,NV,89439,32031,39.520949,-119.989747,7,6,232,ccd+soa
+320048000251,320048000251,3200425,VETERANS MEMORIAL S.T.E.M. ACADEMY,elementary,K-5,public,regular,3200480,Washoe County,1200 Locust Street,RENO,NV,89502,32031,39.513371,-119.799598,5,4,269,ccd+soa
+320048000252,320048000252,3200426,Washoe Innovations Academy,combined,"PK, K-12",public,,3200480,Washoe County School District,777 West 2nd Street,Reno,NV,89503,,39.525314,-119.823158,,4,,soa
+320048000257,320048000257,3200428,GALENA HIGH SCHOOL,high,9-12,public,regular,3200480,Washoe County,3600 Butch Cassidy Way,RENO,NV,89511,32031,39.387879,-119.777268,6,5,1287,ccd+soa
+320048000316,320048000316,3200429,EDWIN S. DODSON ELEMENTARY,elementary,PK-5,public,regular,3200480,Washoe County,4355 HOUSTON DR,RENO,NV,89502,32031,39.489918,-119.750935,5,3,237,ccd+soa
+320048000317,320048000317,3200430,ELIZABETH LENZ ELEMENTARY,elementary,PK-5,public,regular,3200480,Washoe County,2500 HOMELAND DRIVE,RENO,NV,89511,32031,39.427158,-119.7755,8,12,395,ccd+soa
+320048000318,320048000318,3200431,INCLINE MIDDLE SCHOOL,middle,6-8,public,regular,3200480,Washoe County,931 SOUTHWOOD BLVD,INCLINE VILLAGE,NV,89451,32031,39.246856,-119.946913,6,8,124,ccd+soa
+320048000319,320048000319,3200432,KATHERINE DUNN ELEMENTARY,elementary,PK-5,public,regular,3200480,Washoe County,1135 O CALLAGHAN DR,SPARKS,NV,89434,32031,39.547642,-119.725781,4,3,460,ccd+soa
+320048000320,320048000320,3200433,LLOYD DIEDRICHSEN ELEMENTARY,elementary,K-5,public,regular,3200480,Washoe County,1735 DEL ROSA WAY,SPARKS,NV,89434,32031,39.551966,-119.711222,4,5,339,ccd+soa
+320048000321,320048000321,3200434,MOUNT ROSE K-8 ACADEMY OF LANGUAGES,elementary,K-8,public,regular,3200480,Washoe County,915 Lander Street,RENO,NV,89509,32031,39.515273,-119.81579,9,9,413,ccd+soa
+320048000322,320048000322,3200435,NANCY GOMES ELEMENTARY,elementary,PK-5,public,regular,3200480,Washoe County,3870 LIMKIN STREET,RENO,NV,89508,32031,39.680316,-119.96829,5,3,263,ccd+soa
+320048000323,320048000323,3200436,ROBERT MCQUEEN HIGH SCHOOL,high,9-12,public,regular,3200480,Washoe County,6055 Lancer Street,RENO,NV,89523,32031,39.534583,-119.883773,6,9,1737,ccd+soa
+320048000324,320048000324,3200437,VIRGINIA PALMER ELEMENTARY,elementary,PK-5,public,regular,3200480,Washoe County,5890 KLONDIKE,SPARKS,NV,89433,32031,39.606459,-119.760796,3,1,408,ccd+soa
+320048000336,320048000336,3200438,JERRY WHITEHEAD ELEMENTARY,elementary,K-5,public,regular,3200480,Washoe County,3570 WATERFALL DR,SPARKS,NV,89434,32031,39.564568,-119.710867,3,11,230,ccd+soa
+320048000366,320048000366,3200441,HIDDEN VALLEY ELEMENTARY,elementary,PK-5,public,regular,3200480,Washoe County,2115 Alphabet Drive,RENO,NV,89502,32031,39.499951,-119.716795,8,6,228,ccd+soa
+320048000367,320048000367,3200442,SILVER LAKE ELEMENTARY,elementary,K-5,public,regular,3200480,Washoe County,8719 Red Baron Blvd,RENO,NV,89506,32031,39.633011,-119.901889,4,9,424,ccd+soa
+320048000368,320048000368,3200443,GEORGE WESTERGARD ELEMENTARY,elementary,PK-5,public,regular,3200480,Washoe County,1785 Ambassador Drive,RENO,NV,89523,32031,39.526916,-119.892689,7,9,459,ccd+soa
+320048000388,320048000388,3200445,ALICE SMITH ELEMENTARY,elementary,PK-5,public,regular,3200480,Washoe County,1070 Beckwourth Drive,RENO,NV,89506,32031,39.606793,-119.837161,5,7,532,ccd+soa
+320048000389,320048000389,3200446,CAUGHLIN RANCH ELEMENTARY,elementary,PK-5,public,regular,3200480,Washoe County,4885 VILLAGE GREEN PKWY,RENO,NV,89519,32031,39.482716,-119.857484,8,9,467,ccd+soa
+320048000390,320048000390,3200447,ALYCE TAYLOR ELEMENTARY,elementary,PK-5,public,regular,3200480,Washoe County,252 Egyptian Way,SPARKS,NV,89441,32031,39.653016,-119.710501,8,4,439,ccd+soa
+320048000391,320048000391,3200448,BILLINGHURST MIDDLE SCHOOL,middle,6-8,public,regular,3200480,Washoe County,6685 CHESTERFIELD LANE,RENO,NV,89523,32031,39.521776,-119.894305,6,11,935,ccd+soa
+320048000414,320048000414,3200449,LOIS ALLEN ELEMENTARY,elementary,PK-5,public,regular,3200480,Washoe County,5155 MCGUFFY ROAD,SPARKS,NV,89433,32031,39.579709,-119.786013,3,4,446,ccd+soa
+320048000426,320048000426,3200450,DESERT HEIGHTS ELEMENTARY,elementary,PK-6,public,regular,3200480,Washoe County,13948 MOUNT BISMARK STREET,RENO,NV,89506,32031,39.65359,-119.882579,5,8,507,ccd+soa
+320048000427,320048000427,3200451,SPANISH SPRINGS ELEMENTARY,elementary,PK-5,public,regular,3200480,Washoe County,100 Marilyn Mae Drive,SPARKS,NV,89441,32031,39.644254,-119.693216,7,10,463,ccd+soa
+320048000428,320048000428,3200452,SARAH WINNEMUCCA ELEMENTARY,elementary,PK-5,public,regular,3200480,Washoe County,1349 BACKER WY,RENO,NV,89523,32031,39.523417,-119.878932,5,8,491,ccd+soa
+320048000432,320048000432,3200453,BUD BEASLEY ELEMENTARY,elementary,PK-5,public,regular,3200480,Washoe County,2100 Canyon Parkway,SPARKS,NV,89436,32031,39.580689,-119.706962,6,13,626,ccd+soa
+320048000433,320048000433,3200454,LOU MENDIVE MIDDLE SCHOOL,middle,6-8,public,regular,3200480,Washoe County,1900 Whitewood Drive,SPARKS,NV,89434,32031,39.551525,-119.70705,5,7,902,ccd+soa
+320048000452,320048000452,3200455,DONNER SPRINGS ELEMENTARY,elementary,PK-5,public,regular,3200480,Washoe County,5125 Escuela Way,RENO,NV,89502,32031,39.476171,-119.744315,4,7,470,ccd+soa
+320048000466,320048000466,3200457,BERNICE MATHEWS ELEMENTARY,elementary,PK-5,public,regular,3200480,Washoe County,2750 ELEMENTARY DR,RENO,NV,89512,32031,39.541757,-119.779146,2,2,433,ccd+soa
+320048000467,320048000467,3200458,TED HUNSBERGER ELEMENTARY,elementary,K-5,public,regular,3200480,Washoe County,2505 Crossbow,RENO,NV,89511,32031,39.406497,-119.80073,8,13,607,ccd+soa
+320048000468,320048000468,3200459,TMCC MAGNET SCHOOL,high,10-12,public,regular,3200480,Washoe County,7000 DANDINI BLVD,RENO,NV,89512,32031,39.572311,-119.798208,10,4,239,ccd+soa
+320048000481,320048000481,3200460,ESTHER BENNETT ELEMENTARY,elementary,PK-5,public,regular,3200480,Washoe County,5900 Sidehill Drive,SPARKS,NV,89433,32031,39.608009,-119.783997,3,3,557,ccd+soa
+320048000503,320048000503,,Sierra Nevada Academy Charter,elementary,K-8,charter,regular,3200480,Washoe County,5600 Fox Ave,RENO,NV,89506,32031,39.651138,-119.882628,,,260,ccd
+320048000523,320048000523,3200606,VAN GORDER ELEMENTARY,elementary,PK-5,public,regular,3200480,Washoe County,7650 CAMPELLO DRIVE,SPARKS,NV,89436,32031,39.625191,-119.681866,7,7,558,ccd+soa
+320048000525,320048000525,,Coral Academy High School,high,9-12,charter,regular,3200480,Washoe County,6275 NEIL RD,RENO,NV,89511,32031,39.46892,-119.783701,,,382,ccd
+320048000544,320048000544,,Bailey Charter School,elementary,K-6,charter,regular,3200480,Washoe County,210 GENTRY WAY,RENO,NV,89502,32031,39.494547,-119.795007,,,154,ccd
+320048000545,320048000545,3200629,SPANISH SPRINGS HIGH SCHOOL,high,9-12,public,regular,3200480,Washoe County,1065 EAGLE CANYON DRIVE,SPARKS,NV,89441,32031,39.650052,-119.729515,7,7,2060,ccd+soa
+320048000546,320048000546,3200630,NORTH VALLEYS HIGH SCHOOL,high,9-12,public,regular,3200480,Washoe County,1470 EAST GOLDEN VALLEY ROAD,RENO,NV,89506,32031,39.60643,-119.823764,2,19,2302,ccd+soa
+320048000558,320048000558,3200643,ROLLAN MELTON ELEMENTARY,elementary,PK-5,public,regular,3200480,Washoe County,6575 Archimedes Lane,RENO,NV,89523,32031,39.545713,-119.893455,8,11,503,ccd+soa
+320048000559,320048000559,3200644,DOUBLE DIAMOND ELEMENTARY,elementary,PK-5,public,regular,3200480,Washoe County,1200 South Meadows Parkway,RENO,NV,89521,32031,39.441212,-119.747529,5,26,496,ccd+soa
+320048000560,320048000560,,Mariposa Language and Learning Academy,elementary,PK-5,charter,regular,3200480,Washoe County,3875 GLEN STREET,RENO,NV,89502,32031,39.488838,-119.778428,,,182,ccd
+320048000561,320048000561,,High Desert Montessori,elementary,PK-8,charter,regular,3200480,Washoe County,101 FANTASTIC DR,RENO,NV,89512,32031,39.548474,-119.784038,,,494,ccd
+320048000562,320048000562,,Academy For Career Education,high,9-12,charter,regular,3200480,Washoe County,2800 VASSAR ST,RENO,NV,89502,32031,39.512539,-119.775077,,,249,ccd
+320048000602,320048000602,3200736,DAMONTE RANCH HIGH SCHOOL,high,9-12,public,regular,3200480,Washoe County,10500 RIO WRANGLER PKWY,RENO,NV,89521,32031,39.424127,-119.713055,5,13,1791,ccd+soa
+320048000603,320048000603,,enCompass Academy,high,9-12,charter,regular,3200480,Washoe County,1300 FOSTER DR,RENO,NV,89509,32031,39.51569,-119.833011,,,137,ccd
+320048000624,320048000624,3200802,YVONNE SHAW MIDDLE SCHOOL,middle,6-8,public,regular,3200480,Washoe County,600 EAGLE CANYON DR,SPARKS,NV,89441,32031,39.647609,-119.72318,6,10,745,ccd+soa
+320048000664,320048000664,3200799,ACADEMY OF ARTS CAREERS & TECH,high,9-12,public,regular,3200480,Washoe County,380 EDISON WAY,RENO,NV,89502,32031,39.506095,-119.755057,10,9,551,ccd+soa
+320048000673,320048000673,3200823,COLD SPRINGS MIDDLE SCHOOL,middle,6-8,public,regular,3200480,Washoe County,18235 CODY COURT,RENO,NV,89508,32031,39.692494,-119.962765,3,11,651,ccd+soa
+320048000678,320048000678,3200800,KENDYL DEPOALI MIDDLE SCHOOL,middle,6-8,public,regular,3200480,Washoe County,9300 WILBUR MAY PARKWAY,RENO,NV,89521,32031,39.44853,-119.73473,7,3,870,ccd+soa
+320048000682,320048000682,,Coral Academy Elementary,elementary,K-4,charter,regular,3200480,Washoe County,1701 VALLEY ROAD,RENO,NV,89512,32031,39.543896,-119.80829,,,443,ccd
+320048000706,320048000706,3200822,MIGUEL SEPULVEDA ELEMENTARY SCHOOL,elementary,PK-5,public,regular,3200480,Washoe County,5075 ION DRIVE,SPARKS,NV,89436,32031,39.584004,-119.732229,5,9,551,ccd+soa
+320048000723,320048000723,3200821,JESSE HALL ELEMENTARY SCHOOL,elementary,PK-5,public,regular,3200480,Washoe County,185 SHELBY DRIVE,SPARKS,NV,89436,32031,39.634819,-119.734239,8,9,456,ccd+soa
+320048000766,320048000766,3201219,TURNING POINT,combined,1-12,public,alternative,3200480,Washoe County,350 Hunter Lake Dr,Reno,NV,89509,32031,39.5168,-119.834931,,,15,ccd+soa
+320048000775,320048000775,3201492,Washoe Online Learning,combined,n/a,public,,3200480,Washoe County School District,785 West 6th Street,Reno,NV,89503,,39.531006,-119.82579,,,,soa
+320048000822,320048000822,3201249,WASHOE INSPIRE ACADEMY,high,7-12,public,alternative,3200480,Washoe County,1155 CORPORATE BLVD,RENO,NV,89502,32031,39.511808,-119.750282,1,,130,ccd+soa
+320048000827,320048000827,,SPARKS MS INTEGRATED PRESCHOOL,other,PK-PK,public,regular,3200480,Washoe County,2275 18th Street,Reno,NV,89431,32031,39.551923,-119.768564,,,,ccd
+320048000834,320048000834,3201471,DOROTHY LEMELSON S.T.E.M. ACADEMY ES,elementary,PK-5,public,regular,3200480,Washoe County,2001 SOARING EAGLE DR,RENO,NV,89512,32031,39.546094,-119.80898,6,1,258,ccd+soa
+320048000838,320048000838,,KENDYL DEPOALI MS PRESCHOOL,other,PK-PK,public,regular,3200480,Washoe County,9300 WILBUR MAY PARKWAY,Reno,NV,89521,32031,39.44853,-119.73473,,,,ccd
+320048000844,320048000844,3201220,NORTH STAR ONLINE SCHOOL,combined,K-12,public,alternative,3200480,Washoe County,5450 RIGGINS COURST STE. #6,RENO,NV,89502,32031,39.473814,-119.775522,6,9,640,ccd+soa
+320048000863,320048000863,3201580,Rise Academy for Achievement,high,AE,public,,3200480,Washoe County School District,1301 Cordone Avenue,Reno,NV,89502,,39.512711,-119.791084,,,,soa
+320048000869,320048000869,3201485,INNOVATIONS HIGH SCHOOL,high,9-12,public,alternative,3200480,Washoe County,777 West Second Street,Reno,NV,89503,32031,39.525333,-119.823231,1,,122,ccd+soa
+320048000880,320048000880,,Coral Academy Middle School,middle,5-8,charter,regular,3200480,Washoe County,1350 E. NINTH ST,RENO,NV,89512,32031,39.538214,-119.79657,,,575,ccd
+320048000913,320048000913,3201581,SKY RANCH MIDDLE SCHOOL,middle,6-8,public,regular,3200480,Washoe County,1200 WINDMILL FARMS,SPARKS,NV,89436,32031,39.61006,-119.722463,6,1,1339,ccd+soa
+320048000932,320048000932,3201556,DESERT SKIES MIDDLE SCHOOL,middle,6-8,public,regular,3200480,Washoe County,7550 DONATELLO DR,SUN VALLEY,NV,89433,32031,39.622181,-119.764915,3,2,918,ccd+soa
+320048000936,320048000936,3201572,NICK POULAKIDAS ELEMENTARY SCHOOL,elementary,PK-5,public,regular,3200480,Washoe County,9600 MOJAVE SKY DR,RENO,NV,89521,32031,39.447463,-119.722488,7,4,522,ccd+soa
+320048000939,320048000939,3201633,MARCE HERZ MIDDLE SCHOOL,middle,6-8,public,regular,3200480,Washoe County,13455 THOMAS CREEK RD,RENO,NV,89511,32031,39.406396,-119.793847,7,,857,ccd+soa
+320048000942,320048000942,3201631,JOHN BOHACH ELEMENTARY SCHOOL,elementary,K-5,public,regular,3200480,Washoe County,1100 WINDMILL FARMS PKWY,SPARKS,NV,89436,32031,39.610178,-119.724384,7,,835,ccd+soa
+320048000960,320048000960,3201656,MICHAEL INSKEEP ELEMENTARY SCHOOL,elementary,PK-5,public,regular,3200480,Washoe County,18001 Briar Drive,RENO,NV,89508,32031,39.695147,-119.972602,,,497,ccd+soa
+320048000961,320048000961,,Coral Academy Elementary-South,elementary,K-5,charter,regular,3200480,Washoe County,6155 Neil Rd,Reno,NV,89511,32031,39.469221,-119.781437,,,468,ccd
+320048000978,320048000978,3201665,JWOOD RAW ELEMENTARY SCHOOL,elementary,PK-5,public,regular,3200480,Washoe County,10600 Green Pasture Dr,Reno,NV,89521,32031,39.41951,-119.72502,,,563,ccd+soa
+320048000979,320048000979,,Coral Academy Elementary-Northwest,elementary,K-4,charter,regular,3200480,Washoe County,1595 Sky Mountain Dr,Reno,NV,89503,32031,39.524616,-119.858868,,,125,ccd
+320051000254,320051000254,3200462,Baker Elementary,elementary,3-6,public,regular,3200510,White Pine County School District,120 Main Street,Baker,NV,89311,32033,39.010467,-114.125305,,,12,ccd+soa
+320051000255,320051000255,3200463,David E Norman Elementary,elementary,PK-5,public,regular,3200510,White Pine County School District,1001 E 11th ST,Ely,NV,89301,32033,39.251452,-114.86539,5,,362,ccd+soa
+320051000256,320051000256,3200464,White Pine Middle School,middle,6-8,public,regular,3200510,White Pine County School District,844 Aultman Street,Ely,NV,89301,32033,39.248989,-114.889666,6,3,248,ccd+soa
+320051000263,320051000263,3200467,McGill Elementary,elementary,PK-5,public,regular,3200510,White Pine County School District,25 Avenue F,McGill,NV,89318,32033,39.397846,-114.780321,,1,133,ccd+soa
+320051000267,320051000267,3200468,White Pine High School,high,9-12,public,regular,3200510,White Pine County School District,1800 Bobcat Drive,Ely,NV,89301,32033,39.239137,-114.874701,6,,377,ccd+soa
+320051000483,320051000483,3200469,Steptoe Valley High School,high,9-12,public,alternative,3200510,White Pine County School District,700 Aultman Street,Ely,NV,89301,32033,39.248543,-114.890611,1,,23,ccd+soa
+320051000606,320051000606,3200466,Lund High School,high,6-12,public,regular,3200510,White Pine County School District,301 E 2nd North,Lund,NV,89317,32033,38.862055,-114.999657,,2,61,ccd+soa
+320051000720,320051000720,3200465,Lund Elementary,elementary,K-5,public,regular,3200510,White Pine County School District,301 E 2nd North,Lund,NV,89317,32033,38.862055,-114.999657,,,53,ccd+soa
+320051000776,320051000776,,Early Childhood,other,PK-PK,public,special,3200510,White Pine County School District,1135 Avenue C,Ely,NV,89301,32033,39.258353,-114.867772,,,13,ccd
+320051000857,320051000857,3200648,Steptoe Valley Adult High School,other,15-15,public,alternative,3200510,White Pine County School District,700 Aultman Street,Ely,NV,89301,32033,39.248543,-114.890611,,,8,ccd+soa
+590006100137,590006100137,3200471,Pyramid Lake High School,combined,6-12,public,,5900061,Pyramid Lake High School,711 State Street,Nixon,NV,89424,,39.824295,-119.369583,,,,soa
+A0106099,A0106099,3200653,Black Mountain Academy & Preschool,combined,K-11,private,,,,220 East Horizon Drive,Henderson,NV,89015,,36.012798,-114.984451,,3,,soa
+A0106100,A0106100,3200659,Calvary Christian Learning Academy,combined,PK-7,private,,,,2900 North Torrey Pines Drive,Las Vegas,NV,89108,,36.213333,-115.232124,,34,,soa
+A0106108,A0106108,3200670,Kindercare Learning Centers,elementary,PK-K,private,,,,3085 Desert Marigold Lane,Las Vegas,NV,89135,,36.134777,-115.320663,,4,,soa
+A0106109,A0106109,3200671,Community Christian Academy,combined,K-10,private,,,,1061 East Wilson Road,Pahrump,NV,89048,,36.211555,-115.995438,,3,,soa
+A0106111,A0106111,3200680,Desert Torah Academy Ohel Menachem,combined,PK-8,private,,,,1312 Vista Drive,Las Vegas,NV,89102,,36.157215,-115.198616,,7,,soa
+A0106113,A0106113,3200681,Exodus Christian Academy,combined,K-9,private,,,,407 Spencer Street,Las Vegas,NV,89101,,36.159401,-115.1278,,,,soa
+A0106115,A0106115,3200684,Faith Christian Academy,combined,K-8,private,,,,1004 Dresslerville Road,Gardnerville,NV,89460,,38.911015,-119.730186,,2,,soa
+A0106116,A0106116,3200685,Foothills Montessori School,combined,PK-8,private,,,,1401 Amador Lane,Henderson,NV,89012,,36.013695,-115.048317,,26,,soa
+A0106117,A0106117,3200686,Glad Tidings Christian School,combined,K-11,private,,,,8612 Paddle Wheel Way,Las Vegas,NV,89117,,36.134899,-115.279602,,,,soa
+A0106118,A0106118,3200687,Grace Christian Academy,elementary,PK-5,private,,,,512 California Avenue,Boulder City,NV,89005,,35.977535,-114.835304,,2,,soa
+A0106119,A0106119,3200688,Happy Days Kindergarten,elementary,K,private,,,,2301 Las Verdes Street,Las Vegas,NV,89102,,36.146206,-115.193642,,2,,soa
+A0106120,A0106120,3200694,Hillcrest Academy,elementary,"PK, K-5",private,,,,1051 Sandy Ridge Ave,Henderson,NV,89052,,35.991741,-115.093307,,1,,soa
+A0106124,A0106124,3200698,Kids Turf Academy Center,elementary,"PK, K-1",private,,,,7885 W Rochelle Avenue,Las Vegas,NV,89147,,36.110462,-115.26255,,6,,soa
+A0106126,A0106126,3200700,Liberty Baptist Academy,combined,K-12,private,,,,6501 West Lake Mead Boulevard,Las Vegas,NV,89108,,36.195065,-115.236458,,3,,soa
+A0106127,A0106127,3200631,Logos Christian Academy,combined,K-8,private,,,,PO BOX 952,Fallon,NV,89407,,39.580002,-118.339996,,6,,soa
+A0106129,A0106129,3200701,Merryhill School at Peccole Ranch,elementary,PK-K,private,,,,10050 ALTA DR,Las Vegas,NV,89145,,36.168346,-115.265976,,7,,soa
+A0106131,A0106131,3200709,Montessori Visions Academy,combined,K-12,private,,,,3551 East Sunset Road,Las Vegas,NV,89120,,36.070866,-115.097519,,22,,soa
+A0106133,A0106133,3200710,Mt Olive Luteran School,combined,K-8,private,,,,3975 South Sandhill Road,Las Vegas,NV,89121,,36.117718,-115.092545,,4,,soa
+A0106136,A0106136,3200650,Northern Nevada Teen Challenge,high,9-12,private,,,,Po Box 1136,Sparks,NV,89432,,39.540001,-119.75,,1,,soa
+A0106137,A0106137,3200651,Omar Haikal Islamic Academy,combined,PK-8,private,,,,485 East Eldorado Lane,Las Vegas,NV,89123,,36.052647,-115.15274,,8,,soa
+A0106138,A0106138,3200652,Reno Christian Academy,combined,K-8,private,,,,Po Box 70723,Reno,NV,89570,,39.529999,-119.809998,,3,,soa
+A0106141,A0106141,3200664,Sierra Nevada High School,combined,n/a,private,,,,14175 Mount Charleston Street,Reno,NV,89506,,39.655773,-119.876244,,,,soa
+A0106143,A0106143,3200667,Spring Meadows Preschool & Kindergarten,elementary,"PK, K-1",private,,,,1600 East Oakey Boulevard,Las Vegas,NV,89104,,36.1516,-115.1306,,,,soa
+A0106144,A0106144,3200669,St Elizabeth Ann Seton Catholic School,combined,K-8,private,,,,1807 Pueblo Vista Drive,Las Vegas,NV,89128,,36.193039,-115.272232,,50,,soa
+A0106146,A0106146,3200672,Alexander Dawson School,combined,PK-8,private,,,,10845 West Desert Inn Road,Las Vegas,NV,89135,,36.127548,-115.331192,,41,,soa
+A0106147,A0106147,3200673,Tree of Life Christian School,elementary,"PK, K-2",private,,,,6565 Smoke Ranch Road,Las Vegas,NV,89108,,36.203033,-115.238182,,6,,soa
+A0106150,A0106150,3200682,Washiw Wagayay Mangal School,combined,"PK, K-8",private,,,,P.O. Box 2815,Gardnerville,NV,89410,,38.886799,-119.673599,,,,soa
+A0106151,A0106151,3200683,Word Of Life Christian Academy,combined,PK-12,private,,,,3510 North Buffalo Drive,Las Vegas,NV,89129,,36.224312,-115.259056,,240,,soa
+A0302017,A0302017,3200742,Challenger School - Summerlin,combined,"PK, K-8",private,,,,9900 W Isaac Newton Way,Las Vegas,NV,89129,,36.223198,-115.31208,,31,,soa
+A0302018,A0302018,3200743,Challenger School - Silverado,combined,"PK, K-8",private,,,,1725 E Serene Ave,Las Vegas,NV,89123,,36.019695,-115.128708,,31,,soa
+A0302019,A0302019,3200744,Cornerstone Christian Academy,combined,K-8,private,,,,5825 Eldora Avenue,Las Vegas,NV,89146,,36.139927,-115.221664,,49,,soa
+A0302022,A0302022,3200745,Faith Lutheran Academy,elementary,K-5,private,,,,2700 South Town Center Drive,Las Vegas,NV,89135,,36.141117,-115.32515,,28,,soa
+A0302024,A0302024,3200746,House Of Knowledge Christian Academy,combined,K-12,private,,,,Po Box 270097,Las Vegas,NV,89127,,36.18,-115.150002,,,,soa
+A0302025,A0302025,3200747,Imprints Day School,elementary,"PK, K-5",private,,,,8185 Tamarus Street,Las Vegas,NV,89123,,36.041218,-115.132271,,1,,soa
+A0302027,A0302027,3200748,Lamb Of God Lutheran School,elementary,PK-5,private,,,,6232 North Jones Boulevard,Las Vegas,NV,89130,,36.273705,-115.223274,,61,,soa
+A0302028,A0302028,3200749,Legacy Christian School,combined,K-8,private,,,,6255 Pyramid Way,Sparks,NV,89436,,39.586533,-119.742561,,2,,soa
+A0302031,A0302031,3200750,Rock Of Ages Baptist Academy,elementary,K-4,private,,,,1445 Lucas Road,Fallon,NV,89406,,39.49955,-118.894981,,1,,soa
+A0302036,A0302036,3200754,The Summit School,elementary,"PK, K-1",private,,,,2121 Harbor Island Dr,Las Vegas,NV,89128,,36.199799,-115.277298,,,,soa
+A0304089,A0304089,3200890,Faith Baptist Academy,combined,1-10,private,,,,5715 Elm Street,Silver Springs,NV,89429,,39.364864,-119.232124,,,,soa
+A0502189,A0502189,3200902,American Heritage Academy,combined,K-12,private,,,,2100 Olympic Avenue,Henderson,NV,89014,,36.073627,-115.078903,,32,,soa
+A0502190,A0502190,3200882,Back To Basics Preschool & Day Care,elementary,"PK, K-2",private,,,,4090 E Owens Avenue,Las Vegas,NV,89110,,36.189018,-115.084694,,,,soa
+A0502191,A0502191,3200887,Candil Hall Academy,elementary,PK-5,private,,,,5348 North Rainbow Boulevard,Las Vegas,NV,89130,,36.258381,-115.241577,,7,,soa
+A0502198,A0502198,3200825,Dj's Community Christian Academy,combined,K-7,private,,,,95 South Arroyo Grande Boulevard,Henderson,NV,89012,,36.0233,-115.056374,,21,,soa
+A0502200,A0502200,3200895,Excel Christian School,combined,PK-12,private,,,,850 Baring Boulevard,Sparks,NV,89434,,39.557121,-119.731827,,21,,soa
+A0502201,A0502201,3200867,Imagination Station,elementary,PK-2,private,,,,1410 Iratcabal Drive,Sparks,NV,89436,,39.580711,-119.717178,,1,,soa
+A0502204,A0502204,3200900,Kids R Kids Of Silverado Ranch,elementary,"PK, K-1",private,,,,985 East Serene Avenue,Las Vegas,NV,89123,,36.020058,-115.141495,,1,,soa
+A0502207,A0502207,3200877,The King's Academy,combined,K-8,private,,,,3195 Everett Drive,Reno,NV,89503,,39.527668,-119.855713,,14,,soa
+A0502209,A0502209,3200870,Mccarran Child Development Center,elementary,"PK, K-1",private,,,,1788 Landing Strip Avenue,Las Vegas,NV,89119,,36.086918,-115.128212,,,,soa
+A0502211,A0502211,3200899,Mount Sierra Christian School,combined,K-12,private,,,,925 Riverview Drive,Gardnerville,NV,89460,,38.905754,-119.721611,,,,soa
+A0502213,A0502213,3200865,Southern Highlands Preparatory School,combined,"PK, K-8",private,,,,11500 Southern Highlands Parkway,Las Vegas,NV,89141,,35.980385,-115.186882,,11,,soa
+A0502215,A0502215,3200901,Top Christian Learning Academy,elementary,K-3,private,,,,7550 Constantinople Ave,Las Vegas,NV,89129,,36.231277,-115.259659,,,,soa
+A0502216,A0502216,3200863,Solomon Schechter Day School Of Las Vegas,elementary,K-5,private,,,,10700 Havenwood Lane,Las Vegas,NV,89135,,36.133907,-115.325935,,8,,soa
+A0507832,A0507832,3200875,A Montessori Childrens Academy,elementary,K-3,private,,,,2560 N Green Valley Pkwy,Henderson,NV,89014,,36.06852,-115.081871,,,,soa
+A0507837,A0507837,3200868,Caughlin Preschool,elementary,"PK, K-1",private,,,,1524 Ambassador Drive,Reno,NV,89523,,39.52578,-119.88652,,2,,soa
+A0507839,A0507839,3200893,Centennial Academy,elementary,"PK, K-5",private,,,,6610 Grand Montecito Pkwy,Las Vegas,NV,89149,,36.28056,-115.279442,,1,,soa
+A0507843,A0507843,3200880,Childrens Choice Kindergarten,elementary,K,private,,,,3799 Las Vegas Blvd S,Las Vegas,NV,89109,,36.101688,-115.172112,,,,soa
+A0507851,A0507851,3201221,D J's Daycare Center,elementary,"PK, K-4",private,,,,101 S Arroyo Grande Blvd,Henderson,NV,89012,,36.022594,-115.056061,,,,soa
+A0507852,A0507852,3200898,Discovery Preschool & Learning Center LLC,elementary,K,private,,,,905 Taylor Pl,Fallon,NV,89406,,39.476456,-118.805008,,,,soa
+A0507861,A0507861,3200874,La Petite Academy,elementary,"PK, K-2",private,,,,2121 Harbor Island Drive,Las Vegas,NV,89128,,36.199772,-115.27813,,,,soa
+A0507875,A0507875,3201130,Seton Academy West,elementary,PK-K,private,,,,3801 North Campbell Road,Las Vegas,NV,89129,,36.230415,-115.293526,,2,,soa
+A0507879,A0507879,3200864,Sunflower Preschool,elementary,PK-K,private,,,,1080 Berrum Lane,Reno,NV,89509,,39.493507,-119.809883,,6,,soa
+A0701463,A0701463,3201127,Grace Christian Academy,combined,K-8,private,,,,2320 Heybourne Road,Minden,NV,89423,,39.007526,-119.762878,,4,,soa
+A0701465,A0701465,3200696,Imagination Plus Child Care Center,elementary,K,private,,,,1617 Alta Drive,Las Vegas,NV,89106,,36.165928,-115.162704,,4,,soa
+A0701466,A0701466,3201222,Kids Campus Learning Center,elementary,PK-K,private,,,,3901 North Martin Luther King Boulevard,North Las Vegas,NV,89032,,36.230228,-115.162468,,1,,soa
+A0701467,A0701467,3201129,Lighthouse Baptist Academy,combined,"1, 5-9, 12",private,,,,5350 Pembroke Dr,Reno,NV,89502,,39.495541,-119.74041,,,,soa
+A0701468,A0701468,3200516,Merryhill School Henderson,elementary,PK-1,private,,,,2150 Windmill Parkway,Henderson,NV,89074,,36.042343,-115.080818,,9,,soa
+A0792039,A0792039,3200826,Nevada Sage Waldorf School,elementary,K-2,private,,,,565 Reactor Way,Reno,NV,89509,,39.487717,-119.807037,,6,,soa
+A0792040,A0792040,3200693,Mountain Heights Montessori,elementary,PK-K,private,,,,3412 South Decatur Boulevard,Las Vegas,NV,89102,,36.127872,-115.207764,,14,,soa
+A0792041,A0792041,3201131,The Henderson International School,combined,PK-10,private,,,,1165 Sandy Ridge Avenue,Henderson,NV,89052,,35.986595,-115.092194,,72,,soa
+A0902081,A0902081,3201223,Calvary Chapel Green Valley Christian Academy,combined,K-12,private,,,,2615 West Horizon Ridge Parkway,Henderson,NV,89052,,36.001087,-115.101044,,1,,soa
+A0902083,A0902083,3201224,Christian Montessori Academy,elementary,PK-5,private,,,,5580 South Pecos Road,Las Vegas,NV,89120,,36.088257,-115.100578,,1,,soa
+A0902084,A0902084,3201225,Cumorah Academy Of Las Vegas,combined,"PK, K-8",private,,,,6000 West Oakey Boulevard,Las Vegas,NV,89146,,36.152744,-115.224014,,,,soa
+A0902088,A0902088,3201227,Northwest Academy,combined,8-12,private,,,,1472 Nevada 373,Amargosa Valley,NV,89020,,36.49593,-116.42308,,,,soa
+A0902089,A0902089,3201228,Kids Campus Learning Center,elementary,PK-K,private,,,,9572 West Tropicana Avenue,Las Vegas,NV,89147,,36.10062,-115.301125,,,,soa
+A0902090,A0902090,3201229,Kids R Kids Of Sw Las Vegas,elementary,PK-2,private,,,,5000 South Jones Boulevard,Las Vegas,NV,89118,,36.097614,-115.224396,,1,,soa
+A0902091,A0902091,3201428,Koinonia Day Treatment,combined,1-7,private,,,,1050 Bible Way,Reno,NV,89502,,39.515209,-119.77504,,,,soa
+A0902095,A0902095,3201231,Mountain View Baptist Academy,combined,"PK, K-10",private,,,,7830 West Ann Road,Las Vegas,NV,89149,,36.26403,-115.265999,,,,soa
+A0902096,A0902096,3201232,Oasis Baptist Church,combined,"PK, K-12",private,,,,5220 East Russell Road,Las Vegas,NV,89122,,36.086338,-115.058998,,,,soa
+A0902100,A0902100,3201185,Spring Valley Montessori School,elementary,"PK, K-6",private,,,,6940 Edna Avenue,Las Vegas,NV,89117,,36.137146,-115.243607,,4,,soa
+A0902101,A0902101,3201233,Summit Ridge Christian School,elementary,PK-K,private,,,,7075 Pyramid Way,Sparks,NV,89436,,39.594276,-119.740311,,,,soa
+A0902103,A0902103,3201234,Trinity International School,combined,5-12,private,,,,4141 Meadows Lane,Las Vegas,NV,89107,,36.168839,-115.19651,,,,soa
+A0902104,A0902104,3201235,University Baptist Academy,combined,K-12,private,,,,3770 West Washburn Road,North Las Vegas,NV,89031,,36.254696,-115.190308,,,,soa
+A0990079,A0990079,3201236,Green Valley Methodist Preschool & Kindergarten,elementary,PK-K,private,,,,2200 Robindale Road,Henderson,NV,89074,,36.049442,-115.083015,,13,,soa
+A0992039,A0992039,3201237,Kingdom Academy Christian School,elementary,"3, 5",private,,,,400 Howerton Hill,Tonopah,NV,89049,,38.061451,-117.217499,,,,soa
+A1101425,A1101425,3201586,Abundant Life Christian Academy,combined,K-8,private,,,,1720 J Street,Las Vegas,NV,89106,,36.191704,-115.156723,,,,soa
+A1101426,A1101426,3201421,Blue Kangaroo Learning Center,elementary,K,private,,,,Po Box 19400,Reno,NV,89511,,39.380901,-119.927795,,,,soa
+A1101427,A1101427,3201423,Child & Family Research Center,elementary,"PK, K-1",private,,,,1664 North Virginia Street,Reno,NV,89557,,39.545544,-119.82,,,,soa
+A1101428,A1101428,3201424,Choice Hills Baptist School,combined,7-12,private,,,,340 West Mesquite Avenue,Pahrump,NV,89060,,36.250053,-116.020889,,,,soa
+A1101429,A1101429,3201425,Early Learning Program,elementary,K,private,,,,1270 Foster Drive,Reno,NV,89509,,39.515991,-119.831657,,,,soa
+A1101431,A1101431,3201139,The Goddard School - Sparks,elementary,PK-K,private,,,,751 Los Altos Parkway,Sparks,NV,89436,,39.584969,-119.733238,,2,,soa
+A1101435,A1101435,3201430,New Hope Christian Academy,elementary,PK-5,private,,,,8425 West Windmill Lane,Las Vegas,NV,89113,,36.040165,-115.274918,,2,,soa
+A1101437,A1101437,3201431,Pebbles Preschool - The Rock Church,elementary,PK-K,private,,,,4950 Vista Boulevard,Sparks,NV,89436,,39.580616,-119.716225,,,,soa
+A1101441,A1101441,3201432,The Achievement Academy,combined,3-9,private,,,,95 South Arroyo Grande Boulevard,Henderson,NV,89012,,36.023254,-115.056389,,,,soa
+A1101443,A1101443,3201435,Yeshiva Day School Of Las Vegas,combined,PK-8,private,,,,55 North Valle Verde Drive,Henderson,NV,89074,,36.029346,-115.064484,,,,soa
+A1170972,A1170972,3201422,Challenger School - Los Prados,elementary,"PK, K-1",private,,,,5150 North Jones Boulevard,Las Vegas,NV,89130,,36.253212,-115.224762,,,,soa
+A1301849,A1301849,3201584,A Step Ahead,elementary,PK-2,private,,,,945 North Clover Lane,Fernley,NV,89408,,39.592564,-119.206787,,1,,soa
+A1301853,A1301853,3201588,Child & Family Research Center,elementary,PK-K,private,,,,1664 North Virginia Street,Reno,NV,89557,,39.545078,-119.818306,,,,soa
+A1301859,A1301859,3201593,Journey Education,combined,K-8,private,,,,2710 South Rainbow Boulevard,Las Vegas,NV,89146,,36.140278,-115.242157,,,,soa
+A1301860,A1301860,3201594,Kids Campus Learning Center,elementary,PK-K,private,,,,5730 Simmons Street,North Las Vegas,NV,89031,,36.264236,-115.17942,,,,soa
+A1301861,A1301861,3201596,Lone Mountain Academy,combined,K-12,private,,,,4295 North Rancho Drive,Las Vegas,NV,89130,,36.237309,-115.233238,,,,soa
+A1301865,A1301865,3201600,Newton Learning Center,combined,K-12,private,,,,4895 Village Green Parkway,Reno,NV,89519,,39.483948,-119.857224,,,,soa
+A1390238,A1390238,3201585,Abundant Life Christian Academy,combined,K-8,private,,,,1720 J Street,Las Vegas,NV,89106,,36.191704,-115.156723,,,,soa
+A1502286,A1502286,3201595,Lighthouse Baptist Academy,combined,K-9,private,,,,5350 Pembroke Drive,Reno,NV,89502,,39.495747,-119.740982,,,,soa
+A1502287,A1502287,3201601,Our Lady of the Snows Catholic School,combined,K-8,private,,,,1125 Lander Street,Reno,NV,89509,,39.513226,-119.815605,,,,soa
+A1502292,A1502292,3201602,Reno Christian Fellowship Preschool and Ministry,elementary,PK-K,private,,,,1700 Zolezzi Lane,Reno,NV,89511,,39.417225,-119.791252,,,,soa
+A1502294,A1502294,3201603,Rite of Passage High School Minden,high,9-12,private,,,,2560 Business Parkway,Minden,NV,89423,,39.023548,-119.749931,,,,soa
+A1502296,A1502296,3201605,Springstone Lakes Montessori School,elementary,PK-3,private,,,,2750 Lake Sahara Drive,Las Vegas,NV,89117,,36.140579,-115.282883,,,,soa
+A1502298,A1502298,3201606,Sunset Montessori Community,elementary,PK-1,private,,,,3525 Sunset Road,Las Vegas,NV,89120,,36.070717,-115.098099,,,,soa
+A1502300,A1502300,3201612,West Charleston Enrichment Academy,combined,K-8,private,,,,3216 West Charleston Boulevard,Las Vegas,NV,89102,,36.159401,-115.185654,,,,soa
+A1592104,A1592104,3201447,Anderson Academy of Mathematics and Science,elementary,2-4,private,,,,8601 Del Webb Boulevard,Las Vegas,NV,89134,,36.210239,-115.282974,,10,,soa
+A1592105,A1592105,3201597,Merryhill School,elementary,PK-1,private,,,,2150 Windmill Parkway,Henderson,NV,89074,,36.042343,-115.080818,,,,soa
+A1702352,A1702352,3201583,9thbridge School,elementary,PK-3,private,,,,310 South 9th Street,Las Vegas,NV,89101,,36.164421,-115.13829,,,,soa
+A1702357,A1702357,3201590,His Word Christian Academy,elementary,K-1,private,,,,PO BOX 254,Smith Valley,NV,89430,,38.773869,-119.301804,,,,soa
+A1702360,A1702360,3201592,J.O.Y. Academy of Southern Nevada,combined,K-11,private,,,,3883 East Mesa Vista Way,Las Vegas,NV,89120,,36.090916,-115.089363,,,,soa
+A1702362,A1702362,3201599,Montevista Academy,combined,6-12,private,,,,5900 West Rochelle Avenue,Las Vegas,NV,89103,,36.111763,-115.221611,,,,soa
+A1702363,A1702363,3201604,Seton Academy,elementary,PK-K,private,,,,9975 Placid Street,Las Vegas,NV,89183,,36.008591,-115.159737,,,,soa
+A1702364,A1702364,3201624,Spring Creek Christian Academy,combined,K-12,private,,,,285 Spring Creek Parkway,Spring Creek,NV,89815,,40.749619,-115.595169,,,,soa
+A1702366,A1702366,3201607,The Church Academy,combined,1-12,private,,,,1205 North McCarran Boulevard,Reno,NV,89512,,39.557304,-119.793251,,,,soa
+A1702367,A1702367,3201608,Triad School,combined,K-8,private,,,,780 Trademark Drive,Reno,NV,89521,,39.447334,-119.75663,,,,soa
+A1702368,A1702368,3201610,University Baptist Academy,combined,K-12,private,,,,3770 West Washburn Road,North Las Vegas,NV,89031,,36.254536,-115.190353,,,,soa
+A1702369,A1702369,3201611,Water of Life Lutheran School,elementary,PK-K,private,,,,5430 South Grand Canyon Drive,Las Vegas,NV,89148,,36.090473,-115.30619,,,,soa
+A1790341,A1790341,3201589,Griffin Academy Cooperative,combined,K-12,private,,,,1197 Dortmunder Drive,Sparks,NV,89441,,39.660423,-119.727875,,,,soa
+A1902717,A1902717,3201618,Brilliant Child Christian Academy,elementary,PK-4,private,,,,7885 West Rochelle Avenue,Las Vegas,NV,89147,,36.110294,-115.262688,,,,soa
+A1902718,A1902718,3201619,Far West Academy,combined,PK-11,private,,,,4660 North Rancho Drive,Las Vegas,NV,89130,,36.244492,-115.236435,,,,soa
+A1902721,A1902721,3201621,Mesivta of Las Vegas,high,9-12,private,,,,1940 Paseo Verde Parkway,Henderson,NV,89012,,36.020065,-115.069672,,,,soa
+A1902722,A1902722,3201622,Mesquite Christian Academy,combined,2-9,private,,,,70 South Yucca Street,Mesquite,NV,89027,,36.80302,-114.068054,,,,soa
+A1902723,A1902723,3201623,Nasri Academy for Gifted Children,combined,K-8,private,,,,3695 South Lindell Road,Las Vegas,NV,89103,,36.122417,-115.216843,,,,soa
+A1902728,A1902728,3201626,St Nicholas Orthodox Academy,combined,K-12,private,,,,16255 South Virginia Street,Reno,NV,89521,,39.374104,-119.747879,,,,soa
+A1902729,A1902729,3201625,St Gabriel Catholic School,combined,K-8,private,,,,2170 East Maule Avenue,Las Vegas,NV,89119,,36.065144,-115.122444,,,,soa
+A1902731,A1902731,3201629,Temple Beth Sholom-  Kindergarten,elementary,PK-K,private,,,,10700 Havenwood Lane,Las Vegas,NV,89135,,36.133907,-115.325935,,,,soa
+A1970857,A1970857,3201617,Brilliant  Child Christian Academy,elementary,PK-4,private,,,,7885 West Rochelle Avenue,Las Vegas,NV,89147,,36.110294,-115.262688,,,,soa
+A1970860,A1970860,3201620,Greater Las Vegas Academy,elementary,PK-2,private,,,,6531 Annie Oakley Drive,Henderson,NV,89014,,36.070332,-115.087486,,,,soa
+A1970863,A1970863,3201627,St Viator Catholic School,combined,PK-8,private,,,,4246 S EASTERN AVE,Las Vegas,NV,89119,,36.076519,-115.153343,,,,soa
+A1992159,A1992159,3201628,Strong Generation Christian Academy,combined,3-8,private,,,,1999 Whitney Mesa Drive,Henderson,NV,89014,,36.077644,-115.072266,,,,soa
+A9104650,A9104650,3200506,Lake Mead Christian Academy,combined,PK-12,private,,,,540 East Lake Mead Parkway,Henderson,NV,89015,,36.043995,-114.973747,,63,,soa
+A9104651,A9104651,3200507,His Little School,elementary,"PK, K-6",private,,,,445 Queen Way,Sparks,NV,89431,,39.5616,-119.747299,,,,soa
+A9104654,A9104654,3200509,Maranatha Academy of Las Vegas,combined,K-8,private,,,,700 Lola Avenue,North Las Vegas,NV,89030,,36.197281,-115.131462,,1,,soa
+A9104659,A9104659,3200510,Spring Creek Christian Academy,combined,K-9,private,,,,285 Spring Creek Parkway,Spring Creek,NV,89815,,40.74971,-115.595131,,,,soa
+A9104663,A9104663,3200511,Truckee Meadows School,combined,1-12,private,,,,690 Edison Way,Reno,NV,89502,,39.501842,-119.75721,,,,soa
+A9300552,A9300552,3200512,Mountain View Christian Schools,combined,PK-12,private,,,,3900 East Bonanza Road,Las Vegas,NV,89110,,36.174133,-115.091591,,24,,soa
+A9502688,A9502688,3200517,Lamplight Christian School,combined,K-8,private,,,,780 East Lincoln Way,Sparks,NV,89434,,39.53735,-119.733482,,,,soa
+A9502689,A9502689,3200518,Awaken Christian Academy,combined,K-12,private,,,,7175 West Oquendo Road,Las Vegas,NV,89118,,36.08086,-115.248093,,25,,soa
+A9502691,A9502691,3200520,Academy For Learning,combined,K-12,private,,,,7550 West Alexander Road,Las Vegas,NV,89129,,36.232765,-115.259888,,1,,soa
+A9502693,A9502693,3200521,Grace Christian Academy,combined,K-12,private,,,,3030 5th St,Elko,NV,89801,,40.849499,-115.787399,,1,,soa
+A9502703,A9502703,3200522,Spring Valley Christian Academy,combined,K-11,private,,,,7570 Peace Way,Las Vegas,NV,89147,,36.105122,-115.254845,,8,,soa
+A9502704,A9502704,3200523,Mountain View Montessori School,combined,PK-8,private,,,,565 Zolezzi Lane,Reno,NV,89511,,39.419121,-119.764275,,11,,soa
+A9502705,A9502705,3200524,University Baptist Academy,combined,1-11,private,,,,1490 E University Av,Las Vegas,NV,89119,,36.109402,-115.133003,,1,,soa
+A9702191,A9702191,3200525,Black Mountain Fellowship,combined,"PK, K-12",private,,,,107 S. Gibson Rd.,Henderson,NV,89012,,36.027699,-115.029602,,,,soa
+A9702195,A9702195,3200526,Fernely Christian School,combined,K-12,private,,,,P.O. Box 2410,Fernley,NV,89408,,39.589001,-119.207497,,,,soa
+A9702197,A9702197,3200527,Jewish Community Day School,combined,K-8,private,,,,2761 Emerson Avenue,Las Vegas,NV,89121,,36.126099,-115.112396,,,,soa
+A9702203,A9702203,3200529,New Life Christian Academy,combined,3-9,private,,,,1229 E Carson,Las Vegas,NV,89101,,36.279499,-115.226997,,1,,soa
+A9902771,A9902771,3200690,Green Valley Lutheran Kindergarten,elementary,PK-1,private,,,,1799 Wigwam Parkway,Henderson,NV,89074,,36.032848,-115.063972,,2,,soa
+A9902773,A9902773,3200536,Merryhill Elementary School,elementary,K-5,private,,,,2160 Snow Trail,Las Vegas,NV,89134,,36.199528,-115.316772,,4,,soa
+A9902775,A9902775,3200537,Lake Tahoe School,combined,PK-8,private,,,,995 Tahoe Boulevard,Incline Village,NV,89451,,39.24575,-119.939629,,24,,soa
+A9902778,A9902778,3200538,La Madre Mountain School,combined,7-12,private,,,,850 S. Durango Dr #106,Las Vegas,NV,89145,,36.162201,-115.278297,,1,,soa
+A9902784,A9902784,3200541,Merryhill Elementary School,elementary,K-5,private,,,,5055 South Durango Drive,Las Vegas,NV,89113,,36.097691,-115.280121,,23,,soa
+A9902788,A9902788,3200544,Truckee Meadows Christian Academy,combined,"5, 7-8, 10-11",private,,,,3940 Spring Dr,Reno,NV,89502,,39.478359,-119.76358,,2,,soa
+A9902792,A9902792,3200545,Sage Ridge School,combined,3-12,private,,,,2515 Crossbow Court,Reno,NV,89511,,39.409092,-119.799431,,36,,soa
+A9902794,A9902794,3200657,One World Learning Center,elementary,K-1,private,,,,1230 Corporate Boulevard,Reno,NV,89502,,39.509552,-119.750496,,5,,soa
+A9902795,A9902795,3200660,Shenker Academy,elementary,PK-K,private,,,,9001 Hillpointe Road,Las Vegas,NV,89134,,36.199142,-115.292671,,20,,soa
+A9902797,A9902797,3200662,The Lion & The Lamb Christian School,elementary,PK-K,private,,,,1220 Robb Drive,Reno,NV,89523,,39.523861,-119.881615,,4,,soa
+A9902799,A9902799,3200546,Wassell Academy,combined,"PK, K-8",private,,,,5000 Edna Avenue,Las Vegas,NV,89146,,36.137489,-115.209038,,4,,soa
+A9902800,A9902800,3201040,International Christian Academy,combined,PK-8,private,,,,8100 Westcliff Drive,Las Vegas,NV,89145,,36.174873,-115.270515,,36,,soa
+AA900044,AA900044,3200532,Shepherd of the Mountains Lutheran,combined,1-8,private,,,,953 West Peckham Lane,Reno,NV,89509,,39.487499,-119.807198,,1,,soa
+BB081147,BB081147,3200528,Legacy Christian School,combined,K-8,private,,,,6255 Pyramid Hwy,Sparks,NV,89436,,39.585999,-119.742104,,3,,soa
+K9303904,K9303904,3200533,GV Christian School,combined,PK-12,private,,,,711 Valle Verde Court,Henderson,NV,89014,,36.067459,-115.065781,,40,,soa
+K9303917,K9303917,3200757,Mountain View Lutheran School,elementary,PK-5,private,,,,9550 West Cheyenne Avenue,Las Vegas,NV,89129,,36.219604,-115.302299,,30,,soa
+K9303919,K9303919,3200758,ABC Preschool of Redeemer Luthe,elementary,"PK, K-2",private,,,,1730 North Pecos Road,Las Vegas,NV,89115,,36.190407,-115.097404,,2,,soa
+K9303931,K9303931,3200550,Nevada Sage Waldorf School,combined,PK-8,private,,,,565 Reactor Way,Reno,NV,89502,,39.504135,-119.761871,,1,,soa
+K9303933,K9303933,3200678,St John's Children's Center,elementary,PK-K,private,,,,1070 West Plumb Lane,Reno,NV,89509,,39.505131,-119.823875,,2,,soa
+soa-3200848,,3200848,Southeast Career Technical Academy,high,9-12,public,,3200060,Clark County School District,5710 Mountain Vista Drive,Las Vegas,NV,89120,,36.085361,-115.072975,,5,,soa
+soa-3200903,,3200903,Trinity International Schools,combined,5-12,private,,,,4141 Meadows Lane,Las Vegas,NV,89104,,36.169003,-115.196335,,5,,soa
+soa-3201180,,3201180,Advantages Online Private School,combined,K-12,private,,,,"2654 W. Horizon Ridge Pkwy., #B5-321",Henderson,NV,89052,,36.001118,-115.105286,,1,,soa
+soa-3201184,,3201184,Tahoe Prep,high,9-12,private,,,,862 Southwood Blvd,Incline Village,NV,89451,,39.246986,-119.955353,,,,soa
+soa-3201195,,3201195,The Achievement Academy,combined,1-12,private,,,,95 S Arroyo Grande Blvd,Henderson,NV,89012,,36.023125,-115.056007,,,,soa
+soa-3201238,,3201238,Foothills Church Academy,combined,K-12,private,,,,14770 Chamy Dr.,Reno,NV,89521,,39.392323,-119.720322,,1,,soa
+soa-3201239,,3201239,9th Bridge School,elementary,"PK, K-4",private,,,,310 S. 9th Street,Las Vegas,NV,89101,,36.164555,-115.138283,,12,,soa
+soa-3201242,,3201242,Journey Education,combined,K-8,private,,,,2710 South Rainbow Blvd,Las Vegas,NV,89146,,36.139896,-115.242165,,21,,soa
+soa-3201246,,3201246,West Charleston Enrichment Academy,combined,"PK, K-8",private,,,,3216 W. Charleston Blvd. Ste. B,Las Vegas,NV,89131,,36.159409,-115.185616,,17,,soa
+soa-3201444,,3201444,ISchool,combined,4-12,private,,,,889 Alder Avenue,Incline Village,NV,89451,,39.250664,-119.953819,,2,,soa
+soa-3201451,,3201451,Triad School,combined,K-7,private,,,,5690 Riggins Ste A,Reno,NV,89502,,39.471516,-119.774986,,6,,soa
+soa-3201454,,3201454,Sterling Academy,elementary,K-5,private,,,,5690 Riggins Court,Reno,NV,89502,,39.471516,-119.774986,,,,soa
+soa-3201458,,3201458,Nasri Academy for Gifted Children,elementary,1-4,private,,,,3695 South Lindell Road,Las Vegas,NV,89103,,36.122402,-115.216835,,8,,soa
+soa-3201481,,3201481,Brookfield School Middle School Campus,combined,"PK, K-10",private,,,,6778 S McCarran Blvd.,Reno,NV,89509,,39.474857,-119.803047,,,,soa

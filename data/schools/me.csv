@@ -1,0 +1,727 @@
+id,nces_id,soa_id,name,level,grades,mode,type,district_id,district_name,street,city,state,zip,county_fips,lat,lng,rating,review_count,enrollment,source
+00562977,00562977,2300724,Holy Cross School,combined,PK-8,private,,,,436 Broadway,South Portland,ME,04106,,43.636295,-70.247536,,3,,soa
+00562988,00562988,2300725,St Dominic Academy,combined,"PK, K-12",private,,,,121 Gracelawn Road,Auburn,ME,04210,,44.129002,-70.23455,,,,soa
+00562999,00562999,2300726,Notre Dame De Lourdes School,combined,"PK, K-8",private,,,,50 Beach St,Saco,ME,04072,,43.499832,-70.439888,,1,,soa
+00563063,00563063,2300731,Mount Merici Academy,combined,PK-8,private,,,,18 MOUNT MERICI AVE,Waterville,ME,04901,,42.34774,-85.085678,,8,,soa
+00563074,00563074,2300732,St Brigid School,combined,PK-8,private,,,,695 Stevens Avenue,Portland,ME,04103,,43.681988,-70.292999,,1,,soa
+00563085,00563085,2300733,St. Augustine School,combined,"PK, K-8",private,,,,24 Washington Street,Augusta,ME,04330,,44.324776,-69.773277,,,,soa
+00563121,00563121,2300734,St Thomas Consolidated School,combined,PK-7,private,,,,69 North Avenue,Sanford,ME,04073,,43.447517,-70.771004,,2,,soa
+00563143,00563143,2300735,St. Patrick's School,combined,"PK, K-8",private,,,,1251 Congress Street,Portland,ME,04102,,43.6576,-70.290802,,,,soa
+00563165,00563165,2300736,Trinity Catholic School,combined,"PK, K-8",private,,,,17 Baird Ave,Lewiston,ME,04240,,44.080219,-70.19381,,1,,soa
+00563198,00563198,2300739,The Maine Girls' Academy,high,9-12,private,,,,631 Stevens Avenue,Portland,ME,04103,,43.679928,-70.293617,,7,,soa
+00563201,00563201,2300740,Saint Dominic Academy,combined,"PK, K-12",private,,,,121 Gracelawn Rd,Auburn,ME,04210,,44.12619,-70.234467,,5,,soa
+00563234,00563234,2300741,St. Peter and Sacred Heart School,combined,"PK, K-8",private,,,,15 Sacred Heart Place,Auburn,ME,04210,,44.0895,-70.234596,,,,soa
+00563267,00563267,2300742,St Michael School,combined,PK-8,private,,,,56 Sewall Street,Augusta,ME,04330,,44.312111,-69.783554,,5,,soa
+00563278,00563278,2300743,Cheverus High School,high,9-12,private,,,,267 Ocean Avenue,Portland,ME,04103,,43.679199,-70.276108,,6,,soa
+00563493,00563493,2301799,Opportunity Training Center,combined,1-12,private,,,,25 Lombard Street,Presque Isle,ME,04769,,46.687431,-68.001579,,1,,soa
+00563551,00563551,2300750,Hyde School,high,9-12,private,,,,616 HIGH ST,Bath,ME,04530,,39.630402,-84.085442,,7,,soa
+00563595,00563595,2300752,Gould Academy,high,9-12,private,,,,PO BOX 860,Bethel,ME,04217,,44.367256,-70.84256,,1,,soa
+00563664,00563664,2300754,Berwick Academy,combined,"PK, K-12",private,,,,31 Academy St,South Berwick,ME,03908,,43.230095,-70.805611,,43,,soa
+00563788,00563788,2300911,Spurwink School,combined,n/a,private,,,,899 Riverside Street,Portland,ME,04103,,43.7043,-70.319801,,,,soa
+00563802,00563802,2300917,The School At Sweetser,combined,3-12,private,,,,50 Moody Street,Saco,ME,04072,,43.517757,-70.43557,,2,,soa
+00563824,00563824,2300762,Temple Academy,combined,PK-12,private,,,,60 West River Road,Waterville,ME,04901,,44.533955,-69.653488,,3,,soa
+00563857,00563857,2300763,Waynflete School,combined,"PK, K-12",private,,,,360 Spring Street,Portland,ME,04102,,43.646503,-70.270653,,35,,soa
+00563868,00563868,2300764,Thornton Academy,combined,6-12,private,,,,438 Main Street,Saco,ME,04072,,43.506748,-70.437782,,9,,soa
+00563959,00563959,2300766,Stillwater Academy,combined,1-12,private,,,,82 Sylvan Road,Bangor,ME,04401,,44.828053,-68.743813,,1,,soa
+00564023,00564023,2300769,Levey Day School,elementary,PK-6,private,,,,400 Deering Avenue,Portland,ME,04103,,43.665737,-70.284073,,6,,soa
+00564089,00564089,2300770,Grace Baptist Church School,combined,"PK, K-12",private,,,,476 Summit Street,Portland,ME,04103,,43.716888,-70.295563,,1,,soa
+00564205,00564205,2300776,Breakwater School,combined,PK-8,private,,,,856 Brighton Avenue,Portland,ME,04102,,43.672798,-70.314102,,10,,soa
+00564282,00564282,2300777,Bangor Christian Schools,combined,PK-12,private,,,,1476 BROADWAY,Bangor,ME,04401,,41.492928,-82.008011,,3,,soa
+02029662,02029662,2300784,Calvary Christian Academy,combined,K-12,private,,,,20 North Main Street,Turner,ME,04282,,44.257687,-70.257477,,2,,soa
+02029695,02029695,2300785,Penobscot Christian School,combined,PK-12,private,,,,1423 Ohio Street,Bangor,ME,04401,,44.835262,-68.821602,,3,,soa
+02029924,02029924,2300923,Dirigere Christian Academy,combined,K-12,private,,,,10 Wilson Street,Augusta,ME,04330,,44.371571,-69.795708,,,,soa
+02030011,02030011,2300790,Pen Bay Christian School,combined,PK-8,private,,,,1 WALDO AVE,Rockland,ME,04841,,43.068855,-83.186333,,2,,soa
+02030146,02030146,2300795,John Bapst Memorial High School,high,9-12,private,,,,100 BROADWAY,Bangor,ME,04401,,44.85041,-68.861862,,8,,soa
+02030339,02030339,2300846,Ossipee Valley Christian School,combined,PK-8,private,,,,1890 North Road,Cornish,ME,04020,,43.723415,-70.828636,,2,,soa
+230000800455,230000800455,,Fayette Central School,elementary,PK-5,public,regular,2300008,Fayette Public Schools,2023 Main Street,Fayette,ME,04349,23011,44.4073,-70.039147,,,79,ccd
+230000900032,230000900032,,Long Island Elementary School,elementary,K-5,public,regular,2300009,Long Island Public Schools,33 Fern AVE,Long Island,ME,04050,23005,43.684798,-70.162187,,,12,ccd
+230004900293,230004900293,,ME Sch of Science & Mathematics,high,9-12,public,regular,2300049,ME Sch of Science & Mathematics,95 High Street,Limestone,ME,04750,23003,46.907756,-67.828673,,,100,ccd
+230005000377,230005000377,2300006,Arthur R. Gould Sch--LCYDC,high,7-12,public,regular,2300050,Arthur R. Gould Sch--LCYDC,675 Westbrook Street,South Portland,ME,04106,23005,43.638574,-70.308979,,2,11,ccd+soa
+230005300504,230005300504,,Camden Hills Regional H S,high,9-12,public,regular,2300053,Five Town CSD,25 Keelson Drive,Rockport,ME,04856,23013,44.189017,-69.100509,,,745,ccd
+230006200560,230006200560,,Elm Street School-East Machias,elementary,PK-8,public,regular,2300062,East Machias Public Schools,38 Jacksonville Road,East Machias,ME,04630,23029,44.741216,-67.390488,,,194,ccd
+230006501020,230006501020,,Bay Ridge Elementary,elementary,PK-8,public,regular,2300065,Cutler Public Schools,2066 Cutler Rd,Cutler,ME,04626,23029,44.670383,-67.257177,,,42,ccd
+230006700561,230006700561,,Fort O'Brien School,elementary,PK-8,public,regular,2300067,Machiasport Public Schools,492 Port Road,Machiasport,ME,04655,23029,44.68903,-67.397329,,,47,ccd
+230006800564,230006800564,,Whiting Village School,elementary,PK-8,public,regular,2300068,Whiting Public Schools,145 U S Route 1,Whiting,ME,04691,23029,44.791272,-67.175265,,,22,ccd
+230222000001,230222000001,,Acton Elementary School,elementary,PK-8,public,regular,2302220,Acton Public Schools,700 Milton Mills Road,Acton,ME,04001,23031,43.507095,-70.897497,,,245,ccd
+230228000975,230228000975,,Alexander Elementary,elementary,PK-8,public,regular,2302280,Alexander Public Schools,1430 Airline Road,Alexander,ME,04694,23029,45.091418,-67.477282,,,41,ccd
+230237001041,230237001041,2300010,Alton Elementary School,elementary,K-5,public,,2302370,Alton School Department,22 Argyle Rd,Old Town,ME,04468,,45.045292,-68.731972,,3,,soa
+230250000007,230250000007,,Airline Community School,elementary,PK-8,public,regular,2302500,Airline CSD,26 Great Pond Road,Aurora,ME,04408,23009,44.864447,-68.307777,,,30,ccd
+230251000906,230251000906,,Appleton Village School,elementary,PK-8,public,regular,2302510,Appleton Public Schools,737 Union Road,Appleton,ME,04862,23013,44.273928,-69.268677,,,135,ccd
+230261000012,230261000012,2300015,East Auburn Community School,elementary,PK-6,public,regular,2302610,Auburn Public Schools,15 Andrew Drive,Auburn,ME,04210,23001,44.145967,-70.224089,5,2,155,ccd+soa
+230261000013,230261000013,2300016,Edward Little High School,high,9-12,public,regular,2302610,Auburn Public Schools,77 Harris Street,Auburn,ME,04210,23001,44.094171,-70.234875,4,5,1032,ccd+soa
+230261000014,230261000014,2300017,Fairview School,elementary,PK-6,public,regular,2302610,Auburn Public Schools,397 Minot Avenue,Auburn,ME,04210,23001,44.084608,-70.244306,8,1,495,ccd+soa
+230261000018,230261000018,2300019,Sherwood Heights Elementary Sch,elementary,PK-6,public,regular,2302610,Auburn Public Schools,32 Sherwood Drive,Auburn,ME,04210,23001,44.077706,-70.228672,1,6,292,ccd+soa
+230261000020,230261000020,2300020,Walton School,elementary,PK-6,public,regular,2302610,Auburn Public Schools,92 Mary Carroll Street,Auburn,ME,04210,23001,44.081997,-70.216956,3,10,152,ccd+soa
+230261000021,230261000021,2300021,Washburn School,elementary,PK-6,public,regular,2302610,Auburn Public Schools,35 Lake Auburn Avenue,Auburn,ME,04210,23001,44.107433,-70.229054,3,5,223,ccd+soa
+230261000626,230261000626,2302132,Park Avenue Elementary School,elementary,PK-6,public,regular,2302610,Auburn Public Schools,161 Park Avenue,Auburn,ME,04210,23001,44.0998,-70.245618,3,1,340,ccd+soa
+230261000907,230261000907,2300024,Auburn Middle School,middle,7-8,public,regular,2302610,Auburn Public Schools,38 Falcon Drive,Auburn,ME,04210,23001,44.092135,-70.250682,3,6,490,ccd+soa
+230264000040,230264000040,2300029,Lillian Parks Hussey School,elementary,K-6,public,regular,2302640,Augusta Public Schools,12 Gedney Street,Augusta,ME,04330,23011,44.320695,-69.760879,6,2,242,ccd+soa
+230264000042,230264000042,2300030,Sylvio J Gilbert School,elementary,PK-6,public,regular,2302640,Augusta Public Schools,16 Sunset Avenue,Augusta,ME,04330,23011,44.332763,-69.781683,3,1,319,ccd+soa
+230264000057,230264000057,2300031,Capital Area Technical Center,other,,public,vocational,2302640,Augusta Public Schools,40 Pierce Drive Suite # 1,Augusta,ME,04330,23011,44.31363,-69.74921,,1,,ccd+soa
+230264001002,230264001002,2300032,Farrington School,elementary,K-6,public,regular,2302640,Augusta Public Schools,249 Eastern Avenue,Augusta,ME,04330,23011,44.307384,-69.747906,1,3,308,ccd+soa
+230264001003,230264001003,2300033,Lincoln School,elementary,K-6,public,regular,2302640,Augusta Public Schools,30 Lincoln Street,Augusta,ME,04330,23011,44.312417,-69.786256,5,1,295,ccd+soa
+230264023118,230264023118,2302218,Cony,high,9-12,public,regular,2302640,Augusta Public Schools,60 Pierce Drive,Augusta,ME,04330,23011,44.314708,-69.749075,3,,677,ccd+soa
+230264023175,230264023175,2303007,Cony Middle School,middle,7-8,public,regular,2302640,Augusta Public Schools,60 Pierce Drive,Augusta,ME,04330,23011,44.314708,-69.749075,3,,329,ccd+soa
+230273000044,230273000044,,Woodland Elementary School,elementary,PK-6,public,regular,2302730,Baileyville Public Schools,23 Fourth Avenue,Baileyville,ME,04694,23029,45.156423,-67.413199,,,122,ccd
+230273000045,230273000045,,Woodland Jr-Sr High School,high,7-12,public,regular,2302730,Baileyville Public Schools,14 First Avenue,Baileyville,ME,04694,23029,45.152312,-67.403455,,,182,ccd
+230282000046,230282000046,2300036,Abraham Lincoln School,elementary,PK-3,public,regular,2302820,Bangor Public Schools,45 Forest Avenue,Bangor,ME,04401,23019,44.806342,-68.762442,,2,176,ccd+soa
+230282000047,230282000047,2300037,Bangor High School,high,9-12,public,regular,2302820,Bangor Public Schools,885 Broadway,Bangor,ME,04401,23019,44.831278,-68.78182,5,5,1074,ccd+soa
+230282000049,230282000049,2300038,Downeast School,elementary,PK-3,public,regular,2302820,Bangor Public Schools,100 Moosehead Blvd,Bangor,ME,04401,23019,44.839412,-68.82033,,5,311,ccd+soa
+230282000050,230282000050,2300039,Fairmount School,elementary,4-5,public,regular,2302820,Bangor Public Schools,58 Thirteenth Street,Bangor,ME,04401,23019,44.802348,-68.79111,6,4,257,ccd+soa
+230282000051,230282000051,2300040,James F. Doughty School,middle,6-8,public,regular,2302820,Bangor Public Schools,143 Fifth Street,Bangor,ME,04401,23019,44.797516,-68.783817,5,5,358,ccd+soa
+230282000053,230282000053,2300041,Fruit Street School,elementary,PK-3,public,regular,2302820,Bangor Public Schools,175 Fruit Street,Bangor,ME,04401,23019,44.813762,-68.757119,9,3,322,ccd+soa
+230282000054,230282000054,2300042,William S. Cohen School,middle,6-8,public,regular,2302820,Bangor Public Schools,304 Garland Street,Bangor,ME,04401,23019,44.811609,-68.754452,7,5,364,ccd+soa
+230282000058,230282000058,2300043,Vine Street School,elementary,PK-3,public,regular,2302820,Bangor Public Schools,66 Vine Street,Bangor,ME,04401,23019,44.795628,-68.785656,,4,176,ccd+soa
+230282001004,230282001004,2300044,Mary Snow School,elementary,4-5,public,regular,2302820,Bangor Public Schools,435 Broadway,Bangor,ME,04401,23019,44.817205,-68.772693,6,2,243,ccd+soa
+230282001005,230282001005,2300045,Fourteenth Street School,elementary,PK-3,public,regular,2302820,Bangor Public Schools,224 Fourteenth Street,Bangor,ME,04401,23019,44.803381,-68.793232,,,153,ccd+soa
+230285000060,230285000060,,Conners-Emerson School,elementary,K-8,public,regular,2302850,Bar Harbor Public Schools,11 Eagle Lake Road,Bar Harbor,ME,04609,23009,44.387195,-68.215851,,,346,ccd
+230294000063,230294000063,2300048,Bath Regional Vocational Center,high,9-12,public,,2302940,Bath School Department,800 High Street,Bath,ME,04530,,43.9132,-69.819603,,,,soa
+230295000070,230295000070,,Beals Elementary School,elementary,PK-8,public,regular,2302950,Beals Public Schools,24 Mill Pond Rd,Beals,ME,04611,23029,44.516279,-67.611607,,,37,ccd
+230315000064,230315000064,2300054,Biddeford Regional Ctr of Tech,other,,public,vocational,2303150,Biddeford Public Schools,10 Maplewood Avenue,Biddeford,ME,04005,23031,43.496372,-70.470891,,,,ccd+soa
+230315000072,230315000072,2300055,Biddeford High School,high,8-12,public,regular,2303150,Biddeford Public Schools,20 Maplewood Avenue,Biddeford,ME,04005,23031,43.495577,-70.471719,4,6,901,ccd+soa
+230315000076,230315000076,2300056,John F Kennedy Memorial School,elementary,PK-K,public,regular,2303150,Biddeford Public Schools,64 West Street,Biddeford,ME,04005,23031,43.47861,-70.464373,,,301,ccd+soa
+230315000622,230315000622,2302133,Biddeford Intermediate School,elementary,3-4,public,regular,2303150,Biddeford Public Schools,335 Hill Street,Biddeford,ME,04005,23031,43.473269,-70.46687,5,,329,ccd+soa
+230315001017,230315001017,2300057,Biddeford Middle School,middle,5-7,public,regular,2303150,Biddeford Public Schools,25 Tiger Drive,Biddeford,ME,04005,23031,43.473501,-70.464872,2,1,498,ccd+soa
+230315001042,230315001042,2300058,Biddeford Primary School,elementary,1-2,public,regular,2303150,Biddeford Public Schools,320 Hill Street,Biddeford,ME,04005,23031,43.475109,-70.469669,,4,369,ccd+soa
+230321000079,230321000079,,Blue Hill Consolidated School,elementary,PK-8,public,regular,2303210,Blue Hill Public Schools,60 High Street,Blue Hill,ME,04614,23009,44.414819,-68.592416,,,254,ccd
+230329000080,230329000080,,Boothbay Region Elem School,elementary,PK-8,public,regular,2303290,Boothbay-Boothbay Hbr CSD,238 Townsend Avenue,Boothbay Harbor,ME,04538,23015,43.864921,-69.630612,,,336,ccd
+230329000081,230329000081,,Boothbay Region High School,high,9-12,public,regular,2303290,Boothbay-Boothbay Hbr CSD,51 Emery Drive,Boothbay Harbor,ME,04538,23015,43.86426,-69.629527,,,171,ccd
+230345000082,230345000082,2300062,Viola Rand School,elementary,K-5,public,,2303450,Bradley School Department,55 Highland Ave,Bradley,ME,04411,,44.919418,-68.624939,,,,soa
+230351000084,230351000084,2300063,Brewer High School,high,9-12,public,regular,2303510,Brewer Public Schools,261 Center Street,Brewer,ME,04412,23019,44.781989,-68.755603,4,3,704,ccd+soa
+230351023130,230351023130,2302208,Brewer Community School,elementary,PK-8,public,regular,2303510,Brewer Public Schools,92 Pendleton Street,Brewer,ME,04412,23019,44.776879,-68.77062,6,,860,ccd+soa
+230360000090,230360000090,,Bristol Consolidated School,elementary,PK-8,public,regular,2303600,Bristol Public Schools,2153 Bristol Rd,Pemaquid,ME,04558,23015,43.901871,-69.504973,,,187,ccd
+230361000254,230361000254,,Brooklin School,elementary,PK-8,public,regular,2303610,Brooklin Public Schools,41 School Street,Brooklin,ME,04616,23009,44.26921,-68.570231,,,52,ccd
+230364000094,230364000094,,Brooksville Elementary School,elementary,PK-8,public,regular,2303640,Brooksville Public Schools,1527 Coastal Road,Brooksville,ME,04617,23009,44.39031,-68.756194,,,40,ccd
+230378000096,230378000096,,Brunswick Jr High School,middle,6-8,public,regular,2303780,Brunswick Public Schools,65 Columbia Avenue,Brunswick,ME,04011,23005,43.901963,-69.976327,,,537,ccd
+230378000097,230378000097,,Kate Furbish Elementary School,elementary,PK-2,public,regular,2303780,Brunswick Public Schools,75 Jordan Ave,Brunswick,ME,04011,23005,43.916218,-69.954917,,,638,ccd
+230378000268,230378000268,,Brunswick High School,high,9-12,public,regular,2303780,Brunswick Public Schools,71 Dragons Drive,Brunswick,ME,04011,23005,43.883374,-69.987722,,,715,ccd
+230378023129,230378023129,,Harriet Beecher Stowe Elementary,elementary,3-5,public,regular,2303780,Brunswick Public Schools,44 McKeen Street,Brunswick,ME,04011,23005,43.908147,-69.97188,,,508,ccd
+230387000074,230387000074,2300082,St Croix Regional Technical Center,other,,public,vocational,2303870,Calais Public Schools,34 Blue Devil Hill Suite 1,Calais,ME,04619,23029,45.164135,-67.24213,,,,ccd+soa
+230387000105,230387000105,2300083,Calais Elementary School,elementary,PK-6,public,regular,2303870,Calais Public Schools,53 Garfield Street,Calais,ME,04619,23029,45.180004,-67.284607,5,6,257,ccd+soa
+230387000106,230387000106,2300084,Calais Middle/High School,high,7-12,public,regular,2303870,Calais Public Schools,34 Blue Devil Hill Suite 2,Calais,ME,04619,23029,45.164135,-67.24213,4,5,300,ccd+soa
+230393000108,230393000108,,Cape Elizabeth High School,high,9-12,public,regular,2303930,Cape Elizabeth Public Schools,345 Ocean House Road,Cape Elizabeth,ME,04107,23005,43.590971,-70.229222,,,513,ccd
+230393000109,230393000109,,Cape Elizabeth Middle School,middle,5-8,public,regular,2303930,Cape Elizabeth Public Schools,14 Scott Dyer Road,Cape Elizabeth,ME,04107,23005,43.594869,-70.230613,,,443,ccd
+230393000110,230393000110,,Pond Cove Elementary,elementary,PK-4,public,regular,2303930,Cape Elizabeth Public Schools,12 Scott Dyer Road,Cape Elizabeth,ME,04107,23005,43.595348,-70.229789,,,569,ccd
+230396000077,230396000077,2300089,Caribou Regional Technology Center,high,9-12,public,,2303960,Caribou School Department,308 Sweden Street,Caribou,ME,04736,,46.863602,-68.030602,,,,soa
+230396000111,230396000111,2300090,Caribou High School,high,9-12,public,,2303960,Caribou School Department,308 Sweden St,Caribou,ME,04736,,46.864067,-68.031311,,7,,soa
+230396000113,230396000113,2300091,Caribou Middle School,combined,5-8,public,,2303960,Caribou School Department,21 Glenn St,Caribou,ME,04736,,46.86187,-68.006996,,2,,soa
+230396000116,230396000116,2300093,Teague Park School,elementary,"PK, K-4",public,,2303960,Caribou School Department,59 Glenn St,Caribou,ME,04736,,46.86491,-68.00692,,2,,soa
+230408000117,230408000117,,Adams School,elementary,PK-8,public,regular,2304080,Castine Public Schools,27 School Street,Castine,ME,04421,23009,44.390447,-68.799195,,,54,ccd
+230411000118,230411000118,,Dawn F Barnes Elementary Sch,elementary,PK-8,public,regular,2304110,Caswell Public Schools,1025 Van Buren Road,Caswell,ME,04750,23003,46.979152,-67.81964,,,38,ccd
+230416000119,230416000119,,Charlotte Elementary School,elementary,PK-8,public,regular,2304160,Charlotte Public Schools,1006 Ayers Junction Road,Charlotte,ME,04666,23029,44.997895,-67.261803,,,13,ccd
+230462023153,230462023153,,Cranberry Isles School,elementary,K-8,public,regular,2304620,Cranberry Isles Public Schools,251 Cranberry Road,Cranberry Isles,ME,04625,23009,44.249201,-68.266003,,,9,ccd
+230486000124,230486000124,,Dayton Consolidated School,elementary,PK-5,public,regular,2304860,Dayton Public Schools,21 Clarks Mills Road,Dayton,ME,04005,23031,43.545371,-70.592824,,,128,ccd
+230489000125,230489000125,,Dedham School,elementary,PK-8,public,regular,2304890,Dedham Public Schools,2065 Main Road,Dedham,ME,04429,23009,44.727099,-68.623097,,,147,ccd
+230489500127,230489500127,,Deer Isle-Stonington High Sch,high,9-12,public,regular,2304895,Deer Isle-Stonington CSD,251 North Deer Isle RD,Deer Isle,ME,04627,23009,44.241983,-68.680423,,,90,ccd
+230489500509,230489500509,,Deer Isle-Stonington Elementary Sch,elementary,K-8,public,regular,2304895,Deer Isle-Stonington CSD,249 North Deer Isle RD,Deer Isle,ME,04627,23009,44.243747,-68.675166,,,228,ccd
+230528000133,230528000133,,Opal Myrick Elementary School,elementary,PK-4,public,regular,2305280,East Millinocket Public Schools,45 North Street,East Millinocket,ME,04430,23019,45.632438,-68.571156,,,143,ccd
+230528000134,230528000134,,Schenck High School,high,9-12,public,regular,2305280,East Millinocket Public Schools,45 North Street,East Millinocket,ME,04430,23019,45.632391,-68.571769,,,102,ccd
+230530000249,230530000249,,Maine Region Ten Technical High Sch,other,,public,vocational,2305300,Brunswick-Region 10,68 Church Road,Brunswick,ME,04011,23005,43.90838,-69.993031,,,,ccd
+230531000135,230531000135,,Easton Elementary School,elementary,PK-6,public,regular,2305310,Easton Public Schools,33 Bangor Road,Easton,ME,04740,23003,46.640998,-67.901096,,,116,ccd
+230531000136,230531000136,,Easton Junior-Senior High Sch,high,7-12,public,regular,2305310,Easton Public Schools,173 Center Road,Easton,ME,04740,23003,46.641915,-67.903588,,,107,ccd
+230536000138,230536000138,2300114,Shead High School,high,9-12,public,regular,2305360,Eastport Public Schools,89 High Street,Eastport,ME,04631,23029,44.90732,-66.989082,,6,83,ccd+soa
+230536000912,230536000912,2300115,Eastport Elementary School,elementary,PK-8,public,regular,2305360,Eastport Public Schools,100 High Street,Eastport,ME,04631,23029,44.907992,-66.992034,1,11,91,ccd+soa
+230538000139,230538000139,,East Range II CSD School,elementary,PK-8,public,regular,2305380,East Range CSD,187 School St,Topsfield,ME,04490,23029,45.425242,-67.719433,,,19,ccd
+230540000140,230540000140,,Edgecomb Eddy School,elementary,PK-6,public,regular,2305400,Edgecomb Public Schools,51 Emery Drive,Edgecomb,ME,04556,23015,43.99432,-69.638519,,,101,ccd
+230550000078,230550000078,2300118,Hancock County Technical Center,other,,public,vocational,2305500,Ellsworth Public Schools,112 Boggy Brook Road,Ellsworth,ME,04605,23009,44.575391,-68.458496,,1,,ccd+soa
+230550000141,230550000141,2300119,Dr Charles C Knowlton School,elementary,K-2,public,,2305500,Ellsworth Public Schools,160 State St,Ellsworth,ME,04605,,44.547642,-68.427612,,1,,soa
+230550000270,230550000270,2302327,Ellsworth High School,high,9-12,public,regular,2305500,Ellsworth Public Schools,24 Lejok Street,Ellsworth,ME,04605,23009,44.556088,-68.428207,5,,536,ccd+soa
+230550023117,230550023117,2302194,Ellsworth Elementary-Middle School,elementary,K-8,public,regular,2305500,Ellsworth Public Schools,20 Forrest Avenue,Ellsworth,ME,04605,23009,44.549346,-68.432299,5,3,744,ccd+soa
+230567000145,230567000145,,Falmouth High School,high,9-12,public,regular,2305670,Falmouth Public Schools,74 Woodville Road,Falmouth,ME,04105,23005,43.740505,-70.272499,,,698,ccd
+230567000914,230567000914,,Falmouth Middle School,middle,6-8,public,regular,2305670,Falmouth Public Schools,52 Woodville Road,Falmouth,ME,04105,23005,43.737648,-70.274447,,,415,ccd
+230567023132,230567023132,,Falmouth Elementary School,elementary,PK-5,public,regular,2305670,Falmouth Public Schools,58 Woodville Road,Falmouth,ME,04105,23005,43.739169,-70.274542,,,874,ccd
+230597000154,230597000154,,Georgetown Central School,elementary,PK-6,public,regular,2305970,Georgetown Public Schools,52 Bay Point Road,Georgetown,ME,04548,23023,43.801123,-69.756024,,,52,ccd
+230600000155,230600000155,,Glenburn Elementary School,elementary,PK-8,public,regular,2306000,Glenburn Public Schools,991 Hudson Road,Glenburn,ME,04401,23019,44.916616,-68.847537,,,389,ccd
+230606000158,230606000158,,Gorham High School,high,9-12,public,regular,2306060,Gorham Public Schools,41 Morrill Avenue,Gorham,ME,04038,23005,43.67455,-70.445212,,,813,ccd
+230606000160,230606000160,,Village Elementary School-Gorham,elementary,K-5,public,regular,2306060,Gorham Public Schools,12 Robie Street,Gorham,ME,04038,23005,43.678085,-70.436756,,,428,ccd
+230606000688,230606000688,,Gorham Middle School,middle,6-8,public,regular,2306060,Gorham Public Schools,106 Weeks Road,Gorham,ME,04038,23005,43.665236,-70.442952,,,668,ccd
+230606000915,230606000915,,Narragansett Elementary School,elementary,PK-5,public,regular,2306060,Gorham Public Schools,284 Main Street,Gorham,ME,04038,23005,43.686269,-70.427708,,,440,ccd
+230606023126,230606023126,,Great Falls Elementary School,elementary,K-5,public,regular,2306060,Gorham Public Schools,73 Justice Way,Gorham,ME,04038,23005,43.735111,-70.432465,,,500,ccd
+230616000916,230616000916,,Great Salt Bay Community School,elementary,K-8,public,regular,2306160,Great Salt Bay CSD,767 Main St. Suite 2,Damariscotta,ME,04543,23015,44.04189,-69.508195,,,387,ccd
+230618000165,230618000165,,Helen S Dunn Elementary School,elementary,PK-8,public,regular,2306180,Greenbush Public Schools,129 Military Rd,Greenbush,ME,04418,23019,45.120302,-68.608111,,,142,ccd
+230625023138,230625023138,,Greenville Consolidated School,combined,PK-12,public,regular,2306250,Greenville Public Schools,130 Pritham Ave.,Greenville,ME,04441,23021,45.458473,-69.598056,,,184,ccd
+230626000166,230626000166,,Hancock Grammar School,elementary,K-8,public,regular,2306260,Hancock Public Schools,33 Cemetery Road,Hancock,ME,04640,23009,44.530394,-68.251423,,,169,ccd
+230633000167,230633000167,,Harmony Elementary,elementary,PK-8,public,regular,2306330,Harmony Public Schools,18 Main St,Harmony,ME,04942,23025,44.976921,-69.548532,,,63,ccd
+230651000168,230651000168,,Patricia A Duran School,elementary,PK-4,public,regular,2306510,Hermon Public Schools,235 Billings Road,Hermon,ME,04401,23019,44.820389,-68.893672,,,463,ccd
+230651000169,230651000169,,Hermon Middle School,middle,5-8,public,regular,2306510,Hermon Public Schools,29 Billings Road,Hermon,ME,04401,23019,44.811246,-68.907582,,,329,ccd
+230651000281,230651000281,,Hermon High School,high,9-12,public,regular,2306510,Hermon Public Schools,2415 Route 2,Hermon,ME,04401,23019,44.809957,-68.898934,,,567,ccd
+230661000980,230661000980,,Hope Elementary School,elementary,PK-8,public,regular,2306610,Hope Public Schools,34 Highfield Road,Hope,ME,04847,23013,44.223894,-69.223408,,,137,ccd
+230678000170,230678000170,,Isle au Haut Rural School,elementary,PK-8,public,regular,2306780,Isle Au Haut Public Schools,1 Schoolhouse lane,Isle Au Haut,ME,04645,23013,44.076746,-68.631304,,,4,ccd
+230681000171,230681000171,,Islesboro Central School,combined,K-12,public,regular,2306810,Islesboro Public Schools,159 Alumni Drive,Islesboro,ME,04848,23027,44.267852,-68.918428,,,76,ccd
+230687000175,230687000175,,Jefferson Village School,elementary,K-8,public,regular,2306870,Jefferson Public Schools,48 Washington Rd,Jefferson,ME,04348,23015,44.205487,-69.456274,,,235,ccd
+230690000177,230690000177,,Jonesboro Elementary School,elementary,PK-8,public,regular,2306900,Jonesboro Public Schools,57 School Road,Jonesboro,ME,04648,23029,44.653609,-67.583604,,,47,ccd
+230710000917,230710000917,2300158,Jonesport Elementary School,elementary,PK-8,public,regular,2307100,Jonesport Public Schools,139 Snare Creek LN,Jonesport,ME,04649,23029,44.556222,-67.61435,2,1,104,ccd+soa
+230714000182,230714000182,,Shapleigh School,middle,4-8,public,regular,2307140,Kittery Public Schools,43 Stevenson Road,Kittery,ME,03904,23031,43.114784,-70.743189,,,378,ccd
+230714000183,230714000183,2300161,Horace Mitchell Primary School,elementary,K-3,public,regular,2307140,Kittery Public Schools,7 School Lane,Kittery Point,ME,03905,23031,43.085274,-70.7008,6,7,259,ccd+soa
+230714000184,230714000184,,Robert W Traip Academy,high,9-12,public,regular,2307140,Kittery Public Schools,12 Williams Avenue,Kittery,ME,03904,23031,43.087409,-70.739388,,,296,ccd
+230718000241,230718000241,2300163,Mid-Coast Sch of Tech-Region 8,other,,public,vocational,2307180,Rockland-Region 8,One Main Street,Rockland,ME,04841,23013,44.091116,-69.107935,,,,ccd+soa
+230725000186,230725000186,,Lamoine Consolidated School,elementary,K-8,public,regular,2307250,Lamoine Public Schools,53 Lamoine Beach Road,Lamoine,ME,04605,23009,44.478496,-68.340793,,,126,ccd
+230732000091,230732000091,2300165,Lewiston Regional Technology Ctr,other,,public,vocational,2307320,Lewiston Public Schools,156 East Avenue,Lewiston,ME,04240,23001,44.093184,-70.202276,,,,ccd+soa
+230732000187,230732000187,2300166,Farwell Elementary School,elementary,PK-6,public,regular,2307320,Lewiston Public Schools,84-110 Farwell St,Lewiston,ME,04240,23001,44.097803,-70.192058,2,3,402,ccd+soa
+230732000190,230732000190,2300167,Lewiston High School,high,9-12,public,regular,2307320,Lewiston Public Schools,156 East Avenue,Lewiston,ME,04240,23001,44.093184,-70.202276,2,7,1645,ccd+soa
+230732000191,230732000191,2300168,Lewiston Middle School,middle,7-8,public,regular,2307320,Lewiston Public Schools,75 Central Avenue,Lewiston,ME,04240,23001,44.102676,-70.202725,1,3,716,ccd+soa
+230732000192,230732000192,2300169,Martel School,elementary,K-6,public,,2307320,Lewiston Public Schools,880 Lisbon Street,Lewiston,ME,04240,,44.084541,-70.202629,,5,,soa
+230732000193,230732000193,2300170,Montello School,elementary,PK-6,public,regular,2307320,Lewiston Public Schools,407 East Avenue,Lewiston,ME,04240,23001,44.108116,-70.183791,1,8,628,ccd+soa
+230732000194,230732000194,2300171,Governor James B Longley Elementary School,elementary,"PK, K-6",public,,2307320,Lewiston Public Schools,145 Birch Street,Lewiston,ME,04240,,44.094215,-70.205925,,3,,soa
+230732000196,230732000196,2300173,Thomas J McMahon Elementary Sch,elementary,PK-6,public,regular,2307320,Lewiston Public Schools,151 North Temple Street,Lewiston,ME,04240,23001,44.108413,-70.160374,1,4,488,ccd+soa
+230732023113,230732023113,2302161,Raymond A. Geiger Elementary School,elementary,PK-6,public,regular,2307320,Lewiston Public Schools,601 College Street,Lewiston,ME,04240,23001,44.122045,-70.187393,2,4,524,ccd+soa
+230732023179,230732023179,2303072,Robert V. Connors Elementary School,elementary,PK-6,public,regular,2307320,Lewiston Public Schools,400 Bartlett Street,Lewiston,ME,04240,23001,44.090669,-70.201331,1,,739,ccd+soa
+230745000601,230745000601,,Lincolnville Central School,elementary,PK-8,public,regular,2307450,Lincolnville Public Schools,523 Hope Road,Lincolnville,ME,04849,23027,44.294426,-69.110619,,,214,ccd
+230753000202,230753000202,,Lisbon High School,high,9-12,public,regular,2307530,Lisbon Public Schools,2 Sugg Drive,Lisbon Falls,ME,04252,23001,44.002909,-70.070915,,,365,ccd
+230753000204,230753000204,,Philip W Sugg Middle School,middle,6-8,public,regular,2307530,Lisbon Public Schools,4 Sugg Drive,Lisbon Falls,ME,04252,23001,44.000992,-70.070072,,,292,ccd
+230753000583,230753000583,2300948,Lisbon Community School,elementary,PK-5,public,regular,2307530,Lisbon Public Schools,33 Mill Street,Lisbon,ME,04250,23001,44.022555,-70.087766,3,8,655,ccd+soa
+230757000207,230757000207,2300182,Oak Hill High School,high,9-12,public,,2307570,Oak Hill Central School District,P.O. Box 400,Sabattus,ME,04280,,44.152363,-70.06089,,1,,soa
+230759000208,230759000208,,Frenchboro Elementary School,elementary,K-8,public,regular,2307590,Frenchboro Public Schools,22 High Road,Frenchboro,ME,04635,23009,44.11509,-68.365439,,,5,ccd
+230771000209,230771000209,,Machias Memorial High School,high,9-12,public,regular,2307710,Machias Public Schools,1 Bulldog Lane,Machias,ME,04654,23029,44.714065,-67.469102,,,167,ccd
+230771000210,230771000210,,Rose M Gaffney School,elementary,PK-8,public,regular,2307710,Machias Public Schools,15 Rose Gaffney Rd,Machias,ME,04654,23029,44.714972,-67.469027,,,342,ccd
+230771000981,230771000981,,Coastal Wash Cty Inst of Tech,other,,public,vocational,2307710,Machias Public Schools,1 Bulldog Lane,Machias,ME,04654,23029,44.712943,-67.468814,,,,ccd
+230780000214,230780000214,,Madawaska Middle/High School,high,6-12,public,regular,2307800,Madawaska Public Schools,135 Seventh AVE,Madawaska,ME,04756,23003,47.35265,-68.325557,,,212,ccd
+230780000282,230780000282,,Madawaska Elementary School,elementary,PK-5,public,regular,2307800,Madawaska Public Schools,353 Eleventh AVE,Madawaska,ME,04756,23003,47.339211,-68.340071,,,169,ccd
+230816000220,230816000220,,Medway Middle School,middle,5-8,public,regular,2308160,Medway Public Schools,25 Middle School Drive,Medway,ME,04460,23019,45.617915,-68.553955,,,119,ccd
+230825000222,230825000222,,Dr Lewis S Libby School,elementary,PK-8,public,regular,2308250,Milford Public Schools,13 School Street,Milford,ME,04461,23019,44.942909,-68.639846,,,281,ccd
+230828000224,230828000224,,Granite Street School,elementary,PK-5,public,regular,2308280,Millinocket Public Schools,191 Granite Street,Millinocket,ME,04462,23019,45.653291,-68.704951,,,216,ccd
+230828000227,230828000227,,Stearns Jr-Sr High School,high,6-12,public,regular,2308280,Millinocket Public Schools,199 State St,Millinocket,ME,04462,23019,45.66127,-68.705543,,,233,ccd
+230834000229,230834000229,,Monhegan School,elementary,PK-8,public,regular,2308340,Monhegan Plt School Dept,1 Monhegan Avenue,Monhegan Plantation,ME,04852,23015,43.765918,-69.318376,,,4,ccd
+230840000920,230840000920,2300201,Jonesport-Beals High School,high,9-12,public,regular,2308400,Moosabec CSD,180 Snare Creek Lane,Jonesport,ME,04649,23029,44.557762,-67.613596,,2,58,ccd+soa
+230849000232,230849000232,2300202,Mt Desert Elementary School,elementary,PK-8,public,regular,2308490,Mount Desert Public Schools,8 Joy Road,Northeast Harbor,ME,04662,23009,44.293388,-68.292099,,2,159,ccd+soa
+230850000061,230850000061,,Mt Desert Island High School,high,9-12,public,regular,2308500,Mt Desert CSD,1081 Eagle Lake Road,Bar Harbor,ME,04609,23009,44.372372,-68.301006,,,474,ccd
+230894000237,230894000237,,Nobleboro Central School,elementary,K-8,public,regular,2308940,Nobleboro Public Schools,194 Center Street,Nobleboro,ME,04555,23015,44.080746,-69.480026,,,149,ccd
+230910000233,230910000233,,No Penobscot Tech-Region 3,other,,public,vocational,2309100,Lincoln-Region 3,35 West Broadway,Lincoln,ME,04457,23019,45.363643,-68.507515,,,,ccd
+230911000247,230911000247,,Region 9 Sch of Applied Technology,other,,public,vocational,2309110,Rumford-Region 9,377 River Road,Mexico,ME,04257,23017,44.535746,-70.506669,,,,ccd
+230921000246,230921000246,2300217,Leonard Middle School,middle,6-8,public,,2309210,Old Town School Department,156 Oak St,Old Town,ME,04468,,44.93182,-68.656029,,4,,soa
+230921000248,230921000248,2300218,Old Town High School,high,9-12,public,,2309210,Old Town School Department,203 Stillwater Ave,Old Town,ME,04468,,44.935673,-68.653648,,10,,soa
+230921000699,230921000699,2300927,Old Town Elementary School,elementary,"PK, K-5",public,,2309210,Old Town School Department,576 Stillwater Ave,Old Town,ME,04468,,44.924934,-68.669693,,1,,soa
+230933000255,230933000255,,Center Drive School,elementary,PK-8,public,regular,2309330,Orrington Public Schools,19 School Street,Orrington,ME,04474,23019,44.72699,-68.815146,,,354,ccd
+230939000257,230939000257,,Beech Hill School,elementary,PK-8,public,regular,2309390,Otis Public Schools,105 Otis Road,Otis,ME,04605,23009,44.672636,-68.425141,,,77,ccd
+230956000259,230956000259,,Pembroke Elementary School,elementary,PK-8,public,regular,2309560,Pembroke Public Schools,36 U S Route 1,Pembroke,ME,04666,23029,44.94138,-67.218582,,,63,ccd
+230963000260,230963000260,,Penobscot Elementary School,elementary,PK-8,public,regular,2309630,Penobscot Public Schools,66 North Penobscot Road,Penobscot,ME,04476,23009,44.468293,-68.709385,,,67,ccd
+230965001006,230965001006,,Perry Elementary School,elementary,PK-8,public,regular,2309650,Perry Public Schools,1587 U S Route 1,Perry,ME,04667,23029,45.01154,-67.095698,,,72,ccd
+230993000130,230993000130,2300233,Portland Arts & Technology H S,other,,public,vocational,2309930,Portland Public Schools,196 Allen AV,Portland,ME,04103,23005,43.69728,-70.293745,,1,,ccd+soa
+230993000267,230993000267,,Cliff Island School,elementary,K-5,public,regular,2309930,Portland Public Schools,120 Church RD,Cliff Island,ME,04019,23005,43.697049,-70.103439,,,2,ccd
+230993000269,230993000269,2300236,Deering High School,high,9-12,public,regular,2309930,Portland Public Schools,370 Stevens Avenue,Portland,ME,04103,23005,43.671738,-70.295915,2,5,836,ccd+soa
+230993000271,230993000271,2300237,Amanda C Rowe School,elementary,PK-5,public,regular,2309930,Portland Public Schools,23 Orono RD,Portland,ME,04102,23005,43.678839,-70.317226,3,2,481,ccd+soa
+230993000272,230993000272,2300238,Harrison Lyseth Elem School,elementary,PK-5,public,regular,2309930,Portland Public Schools,175 Auburn ST,Portland,ME,04103,23005,43.707832,-70.28575,5,5,494,ccd+soa
+230993000273,230993000273,2300239,Howard C Reiche Community Sch,elementary,PK-5,public,regular,2309930,Portland Public Schools,166 Brackett ST,Portland,ME,04102,23005,43.650533,-70.267432,2,7,463,ccd+soa
+230993000274,230993000274,2300240,King Middle School,middle,6-8,public,regular,2309930,Portland Public Schools,92 Deering AV,Portland,ME,04102,23005,43.657445,-70.274638,2,5,442,ccd+soa
+230993000275,230993000275,2300241,Lincoln Middle School,middle,6-8,public,regular,2309930,Portland Public Schools,522 Stevens AV,Portland,ME,04103,23005,43.676258,-70.295731,4,1,418,ccd+soa
+230993000277,230993000277,2300242,Longfellow School-Portland,elementary,PK-5,public,regular,2309930,Portland Public Schools,432 Stevens AV,Portland,ME,04103,23005,43.673002,-70.295684,,5,274,ccd+soa
+230993000278,230993000278,2300243,Lyman Moore Middle School,middle,6-8,public,regular,2309930,Portland Public Schools,171 Auburn ST,Portland,ME,04103,23005,43.706505,-70.287274,3,9,483,ccd+soa
+230993000279,230993000279,2300244,East End Community School,elementary,PK-5,public,regular,2309930,Portland Public Schools,195 North ST,Portland,ME,04101,23005,43.671548,-70.253553,2,17,396,ccd+soa
+230993000283,230993000283,,Peaks Island School,elementary,PK-5,public,regular,2309930,Portland Public Schools,4 Church AV,Peaks Island,ME,04108,23005,43.660875,-70.196953,,,46,ccd
+230993000284,230993000284,2300247,Portland High School,high,9-12,public,regular,2309930,Portland Public Schools,284 Cumberland AV,Portland,ME,04101,23005,43.658799,-70.25917,3,8,968,ccd+soa
+230993000286,230993000286,2300248,Gerald E Talbot Community School,elementary,PK-5,public,regular,2309930,Portland Public Schools,1600 Forest AV,Portland,ME,04103,23005,43.695657,-70.309771,2,9,361,ccd+soa
+230993000603,230993000603,2300957,Casco Bay High School,high,9-12,public,regular,2309930,Portland Public Schools,196 Allen Avenue,Portland,ME,04103,23005,43.69728,-70.293745,4,9,381,ccd+soa
+230993001007,230993001007,2300250,Presumpscot School,elementary,PK-5,public,regular,2309930,Portland Public Schools,69 Presumpscot ST,Portland,ME,04103,23005,43.684273,-70.259449,4,7,243,ccd+soa
+230993023131,230993023131,2302211,Ocean Avenue,elementary,K-5,public,regular,2309930,Portland Public Schools,150 Ocean AV,Portland,ME,04103,23005,43.677092,-70.284069,4,2,357,ccd+soa
+230999001029,230999001029,,Princeton Elementary School,elementary,PK-8,public,regular,2309990,Princeton Public Schools,289 MAIN STREET,Princeton,ME,04668,23029,45.217605,-67.551119,,,110,ccd
+231002000291,231002000291,2300253,Rangeley Lakes Regional School,combined,K-12,public,,2310020,Rangeley School Department,43 Merdolia Rd,Rangeley,ME,04970,,44.983387,-70.632965,,2,,soa
+231038000306,231038000306,2300261,C K Burns School,elementary,3-5,public,regular,2310380,Saco Public Schools,135 Middle Street,Saco,ME,04072,23031,43.501375,-70.439985,4,6,609,ccd+soa
+231038000307,231038000307,2300262,Governor John Fairfield School,elementary,K-2,public,regular,2310380,Saco Public Schools,75 Beach Street,Saco,ME,04072,23031,43.498354,-70.439936,,,289,ccd+soa
+231038000308,231038000308,2300263,Saco Middle School,middle,6-8,public,regular,2310380,Saco Public Schools,40 Buxton Road,Saco,ME,04072,23031,43.52554,-70.466981,5,4,586,ccd+soa
+231038000309,231038000309,2300264,Young School,elementary,K-2,public,regular,2310380,Saco Public Schools,36 Tasker St,Saco,ME,04072,23031,43.512502,-70.452081,,4,313,ccd+soa
+231038000712,231038000712,2300929,Saco Transition Program,high,9-12,public,,2310380,Saco Public Schools,80 Common St Bldg 2,Saco,ME,04072,,43.496399,-70.442497,,,,soa
+231038023184,231038023184,,Saco Pre-K,other,PK-PK,public,regular,2310380,Saco Public Schools,5 Willey Rd.,Saco,ME,04072,23031,43.537439,-70.430431,,,127,ccd
+231050000137,231050000137,2300265,Sanford Regional Technical Center,other,,public,vocational,2310500,Sanford Public Schools,100 Alumni Blvd,Sanford,ME,04073,23031,43.421279,-70.748267,,1,,ccd+soa
+231050000313,231050000313,2300268,Lafayette School,elementary,"PK, K-3",public,,2310500,Sanford Public Schools,69 Brook Street,Sanford,ME,04073,,43.444363,-70.770782,,1,,soa
+231050000316,231050000316,2300270,Sanford High School,high,9-12,public,regular,2310500,Sanford Public Schools,100 Alumni Blvd,Sanford,ME,04073,23031,43.421279,-70.748267,4,7,1099,ccd+soa
+231050000317,231050000317,2300271,Sanford Jr High School,combined,5-7,public,,2310500,Sanford Public Schools,708 Main Street,Sanford,ME,04073,,43.450027,-70.786957,,6,,soa
+231050000983,231050000983,2300273,Margaret Chase Smith School-Sanford,elementary,K-3,public,,2310500,Sanford Public Schools,248 Twombley Road,Sanford,ME,04073,,43.42358,-70.776657,,4,,soa
+231050001030,231050001030,,Carl J Lamb School,elementary,PK-4,public,regular,2310500,Sanford Public Schools,233 Shaws Ridge Road,Springvale,ME,04083,23031,43.461142,-70.780144,,,424,ccd
+231050023143,231050023143,2300272,Sanford Pride Elementary School,elementary,PK-4,public,regular,2310500,Sanford Public Schools,708 Main Street,Sanford,ME,04073,23031,43.450083,-70.786845,4,4,378,ccd+soa
+231050023177,231050023177,2303074,Sanford Middle School,middle,5-8,public,regular,2310500,Sanford Public Schools,52 Spartan Dr,Sanford,ME,04073,23031,43.453446,-70.784667,3,,923,ccd+soa
+231050023190,231050023190,2303086,Margaret Chase Smith,elementary,PK-4,public,regular,2310500,Sanford Public Schools,248 Twombley Rd,Sanford,ME,04073,23031,43.423634,-70.776359,5,,439,ccd+soa
+231053000319,231053000319,,Blue Point School,elementary,K-2,public,regular,2310530,Scarborough Public Schools,174 Pine Point Road,Scarborough,ME,04074,23005,43.557913,-70.364755,,,205,ccd
+231053000321,231053000321,,Eight Corners Elementary School,elementary,K-2,public,regular,2310530,Scarborough Public Schools,22 Mussey Road,Scarborough,ME,04074,23005,43.618841,-70.350086,,,214,ccd
+231053000324,231053000324,,Pleasant Hill School,elementary,K-2,public,regular,2310530,Scarborough Public Schools,143 Highland Avenue,Scarborough,ME,04074,23005,43.588716,-70.299483,,,192,ccd
+231053000325,231053000325,,Scarborough High School,high,9-12,public,regular,2310530,Scarborough Public Schools,11 Municipal Drive,Scarborough,ME,04074,23005,43.591901,-70.336511,,,916,ccd
+231053000326,231053000326,,Scarborough Middle School,middle,6-8,public,regular,2310530,Scarborough Public Schools,21 Quentin Drive,Scarborough,ME,04074,23005,43.598204,-70.342233,,,651,ccd
+231053000923,231053000923,,Wentworth School,elementary,3-5,public,regular,2310530,Scarborough Public Schools,20 Quentin Drive,Scarborough,ME,04074,23005,43.596005,-70.339715,,,679,ccd
+231059000023,231059000023,2300281,Laura E Richards School,elementary,PK-2,public,regular,2310590,RSU 11/MSAD 11,279 Brunswick Avenue,Gardiner,ME,04345,23011,44.218564,-69.781201,,1,228,ccd+soa
+231059000024,231059000024,2300282,River View Community School,elementary,3-5,public,regular,2310590,RSU 11/MSAD 11,821 River Road,South Gardiner,ME,04359,23011,44.175305,-69.759445,4,,187,ccd+soa
+231059000300,231059000300,,Helen Thompson School,elementary,PK-5,public,regular,2310590,RSU 11/MSAD 11,309 Spears Corner Road,West Gardiner,ME,04345,23011,44.225679,-69.87661,,,257,ccd
+231059000329,231059000329,2300284,Gardiner Area High School,high,9-12,public,regular,2310590,RSU 11/MSAD 11,40 West Hill Road,Gardiner,ME,04345,23011,44.227734,-69.788842,4,5,582,ccd+soa
+231059000330,231059000330,2300285,Gardiner Regional Middle School,middle,6-8,public,regular,2310590,RSU 11/MSAD 11,161 Cobbossee Avenue,Gardiner,ME,04345,23011,44.216792,-69.801968,5,9,444,ccd+soa
+231059000332,231059000332,,Pittston-Randolph Consolidated School,elementary,K-5,public,regular,2310590,RSU 11/MSAD 11,1023 Pittston School Street,Pittston,ME,04345,23011,44.221666,-69.755428,,,199,ccd
+231062000337,231062000337,,Forest Hills Consolidated School,combined,K-12,public,regular,2310620,RSU 82/MSAD 12,606 Main Street,Jackman,ME,04945,23025,45.637794,-70.263577,,,149,ccd
+231065023165,231065023165,,Moscow Elementary,elementary,PK-4,public,regular,2310650,RSU 83/MSAD 13,125 Canada RD,Bingham,ME,04920,23025,45.072105,-69.894603,,,54,ccd
+231065023166,231065023166,,Upper Kennebec Valley Middle/Senior High School,high,5-12,public,regular,2310650,RSU 83/MSAD 13,110 Meadow ST,Bingham,ME,04920,23025,45.058583,-69.872674,,,122,ccd
+231068000344,231068000344,2300295,East Grand School,combined,PK-12,public,regular,2310680,RSU 84/MSAD 14,31 Houlton Road,Danforth,ME,04424,23029,45.661069,-67.862754,4,1,143,ccd+soa
+231071000346,231071000346,,Gray-New Gloucester High School,high,9-12,public,regular,2310710,RSU 15/MSAD 15,10 Libby Hill Road,Gray,ME,04039,23005,43.903129,-70.349056,,,611,ccd
+231071000347,231071000347,,Memorial School,elementary,K-2,public,regular,2310710,RSU 15/MSAD 15,86 Intervale Road,New Gloucester,ME,04260,23005,43.983704,-70.289642,,,190,ccd
+231071000348,231071000348,,Russell School,elementary,K-2,public,regular,2310710,RSU 15/MSAD 15,8 Gray Park,Gray,ME,04039,23005,43.888783,-70.331461,,,202,ccd
+231071000420,231071000420,,Burchard A Dunn School,elementary,PK-4,public,regular,2310710,RSU 15/MSAD 15,667 Morse Road,New Gloucester,ME,04260,23005,43.900808,-70.259441,,,349,ccd
+231071001019,231071001019,,Gray-New Gloucester Middle School,middle,5-8,public,regular,2310710,RSU 15/MSAD 15,31 Libby Hill Road,Gray,ME,04039,23005,43.901192,-70.35361,,,498,ccd
+231074000352,231074000352,2300304,Hall-Dale Elementary School,elementary,"PK, K-5",public,,2310740,Maine Area School District 16,26 Garden Ln,Hallowell,ME,04347,,44.292915,-69.81266,,1,,soa
+231077000354,231077000354,,Agnes Gray School,elementary,PK-6,public,regular,2310770,RSU 17/MSAD 17,170 Main Street,West Paris,ME,04289,23017,44.327178,-70.569516,,,122,ccd
+231077000361,231077000361,,Oxford Hills Comprehensive H S,high,9-12,public,regular,2310770,RSU 17/MSAD 17,256 Main Street,Paris,ME,04271,23017,44.211675,-70.527404,,,1019,ccd
+231077000362,231077000362,,Oxford Hills Middle School,middle,7-8,public,regular,2310770,RSU 17/MSAD 17,100 Pine Street,Paris,ME,04271,23017,44.218586,-70.513166,,,507,ccd
+231077000363,231077000363,,Waterford Memorial School,elementary,PK-2,public,regular,2310770,RSU 17/MSAD 17,148 Valley Road,Waterford,ME,04088,23017,44.189483,-70.722823,,,89,ccd
+231077000555,231077000555,,Hebron Station School,elementary,PK-6,public,regular,2310770,RSU 17/MSAD 17,884 Station Road,Hebron,ME,04238,23017,44.229969,-70.350202,,,101,ccd
+231077000607,231077000607,,Paris Elementary School,elementary,PK-6,public,regular,2310770,RSU 17/MSAD 17,4 Hathaway Road,Paris,ME,04271,23017,44.249012,-70.525179,,,369,ccd
+231077000925,231077000925,,Guy E Rowe School,elementary,PK-6,public,regular,2310770,RSU 17/MSAD 17,219 Main Street,Norway,ME,04268,23017,44.211929,-70.535141,,,414,ccd
+231077000984,231077000984,,Harrison Elementary,elementary,3-6,public,regular,2310770,RSU 17/MSAD 17,309 Naples Road,Harrison,ME,04040,23005,44.086287,-70.675104,,,106,ccd
+231077001032,231077001032,,Otisfield Community School,elementary,PK-6,public,regular,2310770,RSU 17/MSAD 17,416 Powhattan Road,Otisfield,ME,04270,23017,44.049742,-70.519214,,,125,ccd
+231077001051,231077001051,,Oxford Elementary School,elementary,PK-6,public,regular,2310770,RSU 17/MSAD 17,79 Pleasant Street,Oxford,ME,04270,23017,44.134209,-70.496154,,,320,ccd
+231083000365,231083000365,,Lubec Consolidated School,elementary,PK-8,public,regular,2310830,RSU 85/MSAD 19,44 South Street,Lubec,ME,04652,23029,44.854973,-66.988564,,,89,ccd
+231086000152,231086000152,2300318,Presque Isle Reg Career & Tech Ctr,other,,public,vocational,2310860,RSU 79/MSAD 01,79 Blake St Suite #3,Presque Isle,ME,04769,23003,46.685066,-68.005043,,,,ccd+soa
+231086000367,231086000367,2300320,Eva Hoyt Zippel School,elementary,3-5,public,regular,2310860,RSU 79/MSAD 01,42 Griffin St,Presque Isle,ME,04769,23003,46.686441,-68.004165,5,7,275,ccd+soa
+231086000369,231086000369,,Mapleton Elementary School,elementary,PK-5,public,regular,2310860,RSU 79/MSAD 01,1642 Main St,Mapleton,ME,04757,23003,46.680994,-68.150164,,,233,ccd
+231086000370,231086000370,2300322,Pine Street Elementary School,elementary,PK-2,public,regular,2310860,RSU 79/MSAD 01,50 Pine St,Presque Isle,ME,04769,23003,46.67247,-68.009146,,,357,ccd+soa
+231086000371,231086000371,2300323,Presque Isle High School,high,9-12,public,regular,2310860,RSU 79/MSAD 01,16 Griffin St,Presque Isle,ME,04769,23003,46.685254,-68.005927,5,3,464,ccd+soa
+231086000372,231086000372,2300324,Presque Isle Middle School,middle,6-8,public,regular,2310860,RSU 79/MSAD 01,569 Skyway St,Presque Isle,ME,04769,23003,46.700106,-68.033211,5,2,353,ccd+soa
+231089000375,231089000375,,Fort Fairfield Middle/High School,high,6-12,public,regular,2310890,RSU 86/MSAD 20,28 High School Drive Suite B,Fort Fairfield,ME,04742,23003,46.767546,-67.840319,,,268,ccd
+231089001052,231089001052,,Fort Fairfield Elementary School,elementary,PK-5,public,regular,2310890,RSU 86/MSAD 20,76 Brunswick Avenue,Fort Fairfield,ME,04742,23003,46.764711,-67.838186,,,205,ccd
+231098000353,231098000353,,Suzanne M Smith Elementary School,elementary,PK-5,public,regular,2310980,RSU 87/MSAD 23,169 South Levant Road,Levant,ME,04456,23019,44.860932,-68.999126,,,219,ccd
+231098000390,231098000390,,Caravel Middle School,middle,5-8,public,regular,2310980,RSU 87/MSAD 23,520 Irish Road,Carmel,ME,04419,23019,44.839933,-69.022255,,,226,ccd
+231098000391,231098000391,,Carmel Elementary School,elementary,PK-4,public,regular,2310980,RSU 87/MSAD 23,50 Plymouth Road,Carmel,ME,04419,23019,44.795293,-69.055885,,,161,ccd
+231101000176,231101000176,,Van Buren Regional Technology Ctr,other,,public,vocational,2311010,RSU 88/MSAD 24,169 Main St.  Suite 101,Van Buren,ME,04785,23003,47.160911,-67.941597,,,,ccd
+231101000396,231101000396,,Van Buren District Secondary Sch,high,9-12,public,regular,2311010,RSU 88/MSAD 24,169 Main Street Suite 102,Van Buren,ME,04785,23003,47.160911,-67.941597,,,54,ccd
+231101001059,231101001059,,Van Buren Elementary School,elementary,PK-8,public,regular,2311010,RSU 88/MSAD 24,169 Main Street Suite 101,Van Buren,ME,04785,23003,47.160911,-67.941597,,,206,ccd
+231110000405,231110000405,,Fort Kent Community High School,high,9-12,public,regular,2311100,MSAD 27,84 PLEASANT ST,Fort Kent,ME,04743,23003,47.249299,-68.58604,,,251,ccd
+231110000406,231110000406,,Fort Kent Elementary School,elementary,PK-6,public,regular,2311100,MSAD 27,108 PLEASANT ST,Fort Kent,ME,04743,23003,47.247954,-68.582808,,,465,ccd
+231110023137,231110023137,,Valley Rivers Middle School,middle,7-8,public,regular,2311100,MSAD 27,84 Pleasant Street,Fort Kent,ME,04743,23003,47.249299,-68.58604,,,96,ccd
+231113000412,231113000412,,Camden-Rockport Middle School,middle,5-8,public,regular,2311130,RSU 28/MSAD 28,34 Knowlton Street,Camden,ME,04843,23013,44.212495,-69.072424,,,357,ccd
+231113000413,231113000413,,Camden-Rockport Elementary School,elementary,PK-4,public,regular,2311130,RSU 28/MSAD 28,11 Children's Way,Rockport,ME,04856,23013,44.188671,-69.095407,,,348,ccd
+231116000035,231116000035,,Houlton Southside School,elementary,3-5,public,regular,2311160,RSU 29/MSAD 29,65 South Street,Houlton,ME,04730,23003,46.111153,-67.84773,,,293,ccd
+231116000301,231116000301,,Houlton Junior High School,middle,6-8,public,regular,2311160,RSU 29/MSAD 29,7 Bird Street,Houlton,ME,04730,23003,46.128604,-67.82754,,,290,ccd
+231116000415,231116000415,,Houlton Elementary School,elementary,PK-2,public,regular,2311160,RSU 29/MSAD 29,60 South Street,Houlton,ME,04730,23003,46.111214,-67.845044,,,288,ccd
+231116000416,231116000416,,Houlton High School,high,9-12,public,regular,2311160,RSU 29/MSAD 29,7 Bird Street,Houlton,ME,04730,23003,46.128604,-67.82754,,,387,ccd
+231122000029,231122000029,,Lee/Winn School,elementary,PK-4,public,regular,2311220,RSU 30/MSAD 30,1009 Route 168,Winn,ME,04495,23019,45.428917,-68.31885,,,83,ccd
+231122000427,231122000427,,Mt Jefferson Jr High School,middle,5-8,public,regular,2311220,RSU 30/MSAD 30,61 Winn Rd.,Lee,ME,04455,23019,45.363626,-68.284161,,,73,ccd
+231125000043,231125000043,,Enfield Station Elementary School,elementary,PK-5,public,regular,2311250,RSU 31/MSAD 31,561 Hammett Road,West Enfield,ME,04493,23019,45.246279,-68.587602,,,211,ccd
+231125000431,231125000431,,Hichborn Middle School,middle,6-8,public,regular,2311250,RSU 31/MSAD 31,23 Cross Street,Howland,ME,04448,23019,45.247677,-68.662022,,,97,ccd
+231125000432,231125000432,,Penobscot Valley High School,high,9-12,public,regular,2311250,RSU 31/MSAD 31,23 Cross Street,Howland,ME,04448,23019,45.247677,-68.662022,,,131,ccd
+231128023125,231128023125,,Ashland District School,combined,PK-12,public,regular,2311280,RSU 32/MSAD 32,180 Presque Isle Rd,Ashland,ME,04732,23003,46.627835,-68.39394,,,231,ccd
+231131000178,231131000178,,St John Valley Technology Center,other,,public,vocational,2311310,RSU 33/MSAD 33,431 US Rte 1,Frenchville,ME,04745,23003,47.277707,-68.424142,,,,ccd
+231131000437,231131000437,,Dr Levesque Elementary School,elementary,PK-5,public,regular,2311310,RSU 33/MSAD 33,368 Main St,Saint Agatha,ME,04772,23003,47.242249,-68.315417,,,130,ccd
+231131000439,231131000439,,Wisdom Middle High School,high,6-12,public,regular,2311310,RSU 33/MSAD 33,368 Main St,Saint Agatha,ME,04772,23003,47.242249,-68.315417,,,116,ccd
+231137000451,231137000451,2300386,Central School,elementary,PK-3,public,regular,2311370,RSU 35/MSAD 35,197 Main Street,South Berwick,ME,03908,23031,43.233067,-70.809487,7,5,387,ccd+soa
+231137000452,231137000452,,Eliot Elementary School,elementary,PK-3,public,regular,2311370,RSU 35/MSAD 35,1298 State Road,Eliot,ME,03903,23031,43.123802,-70.788228,,,309,ccd
+231137000453,231137000453,,Marshwood Middle School,middle,6-8,public,regular,2311370,RSU 35/MSAD 35,626 Dow Highway,Eliot,ME,03903,23031,43.15316,-70.797471,,,465,ccd
+231137000454,231137000454,2300389,Marshwood Great Works School,elementary,4-5,public,regular,2311370,RSU 35/MSAD 35,49 Academy Street,South Berwick,ME,03908,23031,43.225623,-70.801318,4,7,304,ccd+soa
+231137000491,231137000491,2300864,Marshwood High School,high,9-12,public,regular,2311370,RSU 35/MSAD 35,260 Dow Highway,South Berwick,ME,03908,23031,43.200528,-70.797592,7,9,669,ccd+soa
+231143000463,231143000463,,Daniel W Merritt School,elementary,PK-6,public,regular,2311430,RSU 37/MSAD 37,518 Indian River Road,Addison,ME,04606,23029,44.621667,-67.697418,,,88,ccd
+231143000465,231143000465,2300398,Milbridge Elementary School,elementary,PK-6,public,regular,2311430,RSU 37/MSAD 37,39 Washington Street,Milbridge,ME,04658,23029,44.536256,-67.886962,6,,123,ccd+soa
+231143000466,231143000466,,Narraguagus High School,high,7-12,public,regular,2311430,RSU 37/MSAD 37,1611 Main Street,Harrington,ME,04643,23029,44.620088,-67.841654,,,319,ccd
+231143000928,231143000928,,Harrington Elementary School,elementary,PK-6,public,regular,2311430,RSU 37/MSAD 37,1227 US Highway 1A,Harrington,ME,04643,23029,44.605635,-67.808261,,,129,ccd
+231152000471,231152000471,,Monroe Elementary School,elementary,PK-5,public,regular,2311520,RSU 03/MSAD 03,36 West Main Street,Monroe,ME,04951,23027,44.614211,-69.021374,,,62,ccd
+231152000472,231152000472,,Morse Memorial School,elementary,PK-5,public,regular,2311520,RSU 03/MSAD 03,27 School Street,Brooks,ME,04921,23027,44.554344,-69.128154,,,95,ccd
+231152000473,231152000473,,Mt View High School,high,9-12,public,regular,2311520,RSU 03/MSAD 03,577 Mount View Road,Thorndike,ME,04986,23027,44.551203,-69.270293,,,291,ccd
+231152000474,231152000474,,Mt View Middle School,middle,6-8,public,regular,2311520,RSU 03/MSAD 03,575 Mount View Road,Thorndike,ME,04986,23027,44.551203,-69.270293,,,235,ccd
+231152000475,231152000475,,Mt View Elementary School,elementary,K-5,public,regular,2311520,RSU 03/MSAD 03,573 Mount View Road,Thorndike,ME,04986,23027,44.551203,-69.270293,,,213,ccd
+231152000476,231152000476,,Troy Central School,elementary,K-5,public,regular,2311520,RSU 03/MSAD 03,733 Bangor Road,Troy,ME,04987,23027,44.663254,-69.261432,,,52,ccd
+231152000477,231152000477,,Unity Elementary School,other,PK-PK,public,regular,2311520,RSU 03/MSAD 03,84 School Street,Unity,ME,04988,23027,44.611661,-69.338664,,,18,ccd
+231152000478,231152000478,,Walker Memorial School,elementary,PK-5,public,regular,2311520,RSU 03/MSAD 03,33 West Main Street,Liberty,ME,04949,23027,44.396943,-69.313957,,,51,ccd
+231155000482,231155000482,,Friendship Village School,elementary,K-6,public,regular,2311550,RSU 40/MSAD 40,23 School Street,Friendship,ME,04547,23013,43.983479,-69.332484,,,69,ccd
+231155000483,231155000483,,Medomak Valley High School,high,9-12,public,regular,2311550,RSU 40/MSAD 40,320 Manktown Road,Waldoboro,ME,04572,23015,44.124406,-69.309207,,,560,ccd
+231155000484,231155000484,,Miller School,elementary,PK-6,public,regular,2311550,RSU 40/MSAD 40,145 Kalers Corner Road,Waldoboro,ME,04572,23015,44.098814,-69.38428,,,350,ccd
+231155000485,231155000485,,Prescott Memorial School,elementary,PK-6,public,regular,2311550,RSU 40/MSAD 40,100 Waldoboro Road,Washington,ME,04574,23013,44.267548,-69.371574,,,108,ccd
+231155000486,231155000486,,Union Elementary,elementary,PK-6,public,regular,2311550,RSU 40/MSAD 40,1070 Heald Highway,Union,ME,04862,23013,44.211327,-69.251856,,,115,ccd
+231155000508,231155000508,,Warren Community School,elementary,PK-6,public,regular,2311550,RSU 40/MSAD 40,117 Eastern Road,Warren,ME,04864,23013,44.126933,-69.238644,,,304,ccd
+231155023111,231155023111,,Medomak Middle School,middle,7-8,public,regular,2311550,RSU 40/MSAD 40,318 Manktown Road,Waldoboro,ME,04572,23015,44.122511,-69.30954,,,276,ccd
+231158000493,231158000493,,Penquis Valley Middle/High School,high,5-12,public,regular,2311580,RSU 41/MSAD 41,48 Penquis Drive,Milo,ME,04463,23021,45.251867,-68.995942,,,369,ccd
+231158023161,231158023161,,Milo Elementary School,elementary,PK-2,public,regular,2311580,RSU 41/MSAD 41,18 Belmont Street,Milo,ME,04463,23021,45.250217,-68.979491,,,157,ccd
+231158023163,231158023163,,Brownville Elementary School,elementary,3-4,public,regular,2311580,RSU 41/MSAD 41,774 Main Road,Brownville,ME,04414,23021,45.322486,-69.042126,,,94,ccd
+231161000497,231161000497,,Central Aroostook Jr-Sr H S,high,7-12,public,regular,2311610,RSU 42/MSAD 42,26 Pleasant Street,Mars Hill,ME,04758,23003,46.51565,-67.861156,,,166,ccd
+231161000499,231161000499,,Fort Street School,elementary,PK-6,public,regular,2311610,RSU 42/MSAD 42,38 Fort Street,Mars Hill,ME,04758,23003,46.522882,-67.867204,,,166,ccd
+231167000506,231167000506,2300433,Crescent Park School,elementary,PK-5,public,regular,2311670,RSU 44/MSAD 44,19 Crescent Lane,Bethel,ME,04217,23017,44.403492,-70.784098,6,4,278,ccd+soa
+231167000510,231167000510,2300434,Telstar High School,high,9-12,public,regular,2311670,RSU 44/MSAD 44,284 Walkers Mills Rd,Bethel,ME,04217,23017,44.418639,-70.765757,5,3,168,ccd+soa
+231167000990,231167000990,,Woodstock School,elementary,K-5,public,regular,2311670,RSU 44/MSAD 44,224 Rumford Avenue,Bryant Pond,ME,04219,23017,44.398053,-70.645448,,,58,ccd
+231167001010,231167001010,2300436,Telstar Middle School,middle,6-8,public,regular,2311670,RSU 44/MSAD 44,284 Walkers Mills Rd,Bethel,ME,04217,23017,44.418639,-70.765757,4,3,168,ccd+soa
+231170000514,231170000514,,Washburn District High School,high,9-12,public,regular,2311700,RSU 45/MSAD 45,33 School Street,Washburn,ME,04786,23003,46.791284,-68.150845,,,83,ccd
+231170001033,231170001033,,Washburn District Elem School,elementary,PK-8,public,regular,2311700,RSU 45/MSAD 45,33 School Street,Washburn,ME,04786,23003,46.790033,-68.152657,,,176,ccd
+231173023159,231173023159,,Piscataquis Community Elementary,elementary,PK-6,public,regular,2311730,RSU 80/MSAD 04,25 Campus Drive,Guilford,ME,04443,23021,45.174351,-69.378661,,,265,ccd
+231173023187,231173023187,,Piscataquis Community Secondary School,high,7-12,public,regular,2311730,RSU 80/MSAD 04,9 Campus Drive,Guilford,ME,04443,23021,45.172186,-69.378201,,,226,ccd
+231176000414,231176000414,2300446,Rockland District Middle School,middle,6-8,public,,2311760,Maine Area School District 05,30 Brdway,Rockland,ME,04841,,44.094219,-69.115227,,1,,soa
+231176000526,231176000526,2300448,MacDougal School,elementary,K-2,public,,2311760,Maine Area School District 05,338 Brdway,Rockland,ME,04841,,44.112217,-69.114853,,2,,soa
+231176000528,231176000528,2300450,Rockland District High School,high,9-12,public,,2311760,Maine Area School District 05,400 Brdway,Rockland,ME,04841,,44.115711,-69.112267,,2,,soa
+231176000530,231176000530,2300451,South School,elementary,2-5,public,,2311760,Maine Area School District 05,100 Holmes St,Rockland,ME,04841,,44.096779,-69.116585,,3,,soa
+231179000531,231179000531,,Bonny Eagle High School,high,9-12,public,regular,2311790,RSU 06/MSAD 06,700 Saco Road,Standish,ME,04084,23005,43.697255,-70.598854,,,1047,ccd
+231179000532,231179000532,,Bonny Eagle Middle School,middle,6-8,public,regular,2311790,RSU 06/MSAD 06,92 Sokokis Trail,Buxton,ME,04093,23031,43.695166,-70.596426,,,710,ccd
+231179000535,231179000535,,George E Jack School,elementary,4-5,public,regular,2311790,RSU 06/MSAD 06,15 Northeast Road,Standish,ME,04084,23005,43.736564,-70.548996,,,141,ccd
+231179000536,231179000536,,H B Emery Jr Memorial School,elementary,PK-5,public,regular,2311790,RSU 06/MSAD 06,908 Cape Road,Limington,ME,04049,23031,43.728802,-70.709448,,,208,ccd
+231179000538,231179000538,,Hollis School,elementary,PK-5,public,regular,2311790,RSU 06/MSAD 06,554 River Road,Hollis,ME,04042,23031,43.63724,-70.602626,,,284,ccd
+231179000543,231179000543,2300462,Steep Falls Elementary School,elementary,K-4,public,regular,2311790,RSU 06/MSAD 06,781 Boundary Road,Steep Falls,ME,04085,23005,43.783654,-70.636946,,1,80,ccd+soa
+231179000930,231179000930,,Edna Libby Elementary School,elementary,PK-3,public,regular,2311790,RSU 06/MSAD 06,45 Fort Hill Road,Standish,ME,04084,23005,43.75737,-70.523027,,,306,ccd
+231179023123,231179023123,,Buxton Center Elementary School,elementary,PK-5,public,regular,2311790,RSU 06/MSAD 06,912 Long Plains Road,Buxton,ME,04093,23031,43.651974,-70.541979,,,546,ccd
+231182000544,231182000544,,North Haven Community School,combined,K-12,public,regular,2311820,RSU 07/MSAD 07,93 Pulpit Harbor RD,North Haven,ME,04853,23013,44.151006,-68.875909,,,57,ccd
+231185000731,231185000731,,Vinalhaven School,combined,PK-12,public,regular,2311850,RSU 08/MSAD 08,22 Arcola Lane,Vinalhaven,ME,04863,23013,44.048692,-68.821811,,,150,ccd
+231191001056,231191001056,,Swans Island Elementary School,elementary,K-8,public,regular,2311910,MSAD 76,116 Rose Hill Road,Swans Island,ME,04685,23009,44.182475,-68.417419,,,23,ccd
+231210000958,231210000958,,Connor Consolidated School,elementary,PK-6,public,regular,2312100,Education in Unorganized Terr,1581 Van Buren RD,Connor Twp,ME,04736,23003,46.973066,-68.035269,,,31,ccd
+231210000959,231210000959,,Edmunds Consolidated School,elementary,PK-8,public,regular,2312100,Education in Unorganized Terr,21 Harrison RD,Edmunds Township,ME,04628,23029,44.895592,-67.223641,,,73,ccd
+231210000960,231210000960,,Kingman Elementary School,elementary,PK-6,public,regular,2312100,Education in Unorganized Terr,25 Park ST,Kingman,ME,04451,23019,45.550687,-68.194297,,,16,ccd
+231214001045,231214001045,,Sedgwick Elementary School,elementary,PK-8,public,regular,2312140,Sedgwick Public Schools,272 Snows Cove RD,Sedgwick,ME,04676,23009,44.360078,-68.664251,,,73,ccd
+231226000215,231226000215,,Region Two Sch of Applied Tech,other,,public,vocational,2312260,Houlton-Region 2,5 Bird Street,Houlton,ME,04730,23003,46.128777,-67.825325,,,,ccd
+231230000572,231230000572,,South Bristol Elementary School,elementary,PK-8,public,regular,2312300,South Bristol Public Schools,2024 State Route 129,South Bristol,ME,04568,23015,43.868127,-69.560131,,,59,ccd
+231232000253,231232000253,,Oxford Hills Tech - Region 11,other,,public,vocational,2312320,Oxford-Region 11,256 Main Street,South Paris,ME,04281,23017,44.211675,-70.527404,,,,ccd
+231233000033,231233000033,2300494,Waldo T Skillin Elementary School,elementary,K-4,public,regular,2312330,South Portland Public Schools,180 Wescott Road,South Portland,ME,04106,23005,43.625897,-70.305098,3,2,311,ccd+soa
+231233000574,231233000574,2300495,Daniel F. Mahoney Middle School,combined,5-8,public,,2312330,South Portland Public Schools,240 Ocean Street,South Portland,ME,04106,,43.633846,-70.251419,4,6,,soa
+231233000575,231233000575,2300496,Dora L Small Elementary School,elementary,K-4,public,regular,2312330,South Portland Public Schools,87 Thompson Street,South Portland,ME,04106,23005,43.64129,-70.233818,6,2,204,ccd+soa
+231233000578,231233000578,2300498,Dyer Elementary School,elementary,PK-4,public,regular,2312330,South Portland Public Schools,52 Alfred Street,South Portland,ME,04106,23005,43.622113,-70.274764,3,3,212,ccd+soa
+231233000581,231233000581,2300500,Memorial Middle School,middle,6-8,public,,2312330,South Portland Public Schools,120 Wescott Road,South Portland,ME,04106,,43.626808,-70.303513,4,4,,soa
+231233000585,231233000585,2300503,South Portland High School,high,9-12,public,regular,2312330,South Portland Public Schools,637 Highland Avenue,South Portland,ME,04106,23005,43.621826,-70.268003,4,3,995,ccd+soa
+231233000586,231233000586,2300497,Frank I Brown Elementary School,elementary,K-4,public,regular,2312330,South Portland Public Schools,37 Highland AVE,South Portland,ME,04106,23005,43.634772,-70.248928,5,8,222,ccd+soa
+231233000716,231233000716,2300931,James Otis Kaler Elementary School,elementary,PK-4,public,regular,2312330,South Portland Public Schools,165 South Kelsey Street,South Portland,ME,04106,23005,43.628914,-70.268695,3,7,179,ccd+soa
+231233023206,231233023206,,South Portland Middle School,middle,5-8,public,regular,2312330,South Portland Public Schools,120 Wescott Road,South Portland,ME,04106,23005,43.626182,-70.303384,,,819,ccd
+231236000588,231236000588,,Southport Central School,elementary,K-6,public,regular,2312360,Southport Public Schools,438 Hendricks Hill Road,Southport,ME,04576,23015,43.822928,-69.676398,,,18,ccd
+231237000216,231237000216,2300505,United Technologies Ctr-Region 4,other,,public,vocational,2312370,Bangor-Region 4,200 Hogan Road,Bangor,ME,04401,23019,44.820833,-68.741183,,,,ccd+soa
+231239000589,231239000589,,Pemetic Elementary School,elementary,PK-8,public,regular,2312390,Southwest Harbor Public Schools,327 Main Street,Southwest Harbor,ME,04679,23009,44.280965,-68.325028,,,122,ccd
+231275000993,231275000993,,Surry Elementary School,elementary,PK-8,public,regular,2312750,Surry Public Schools,754 N. Bend Road,Surry,ME,04684,23009,44.499254,-68.503346,,,138,ccd
+231296000594,231296000594,,Tremont Consolidated School,elementary,PK-8,public,regular,2312960,Tremont Public Schools,119 Tremont Road,Bass Harbor,ME,04653,23009,44.253908,-68.349568,,,135,ccd
+231298000595,231298000595,,Trenton Elementary School,elementary,PK-8,public,regular,2312980,Trenton Public Schools,51 School Road,Trenton,ME,04605,23009,44.454355,-68.368799,,,138,ccd
+231311001046,231311001046,,Vassalboro Community School,elementary,PK-8,public,regular,2313110,Vassalboro Public Schools,1116 Webber Pond Road,Vassalboro,ME,04989,23011,44.437785,-69.653392,,,404,ccd
+231314000384,231314000384,2300515,Veazie Community School,elementary,PK-8,public,regular,2313140,Veazie Public Schools,1040 School Street,Veazie,ME,04401,23019,44.833292,-68.707158,5,4,158,ccd+soa
+231321000219,231321000219,,Waldo County Tech Ctr-Region 7,other,,public,vocational,2313210,Waldo-Region 7,1022 Waterville Road,Waldo,ME,04915,23027,44.453872,-69.097389,,,,ccd
+231323000602,231323000602,2300517,Wales Central School,combined,K-8,public,,2313230,Wales School Department,175 Centre Rd,Sabattus,ME,04280,,44.161221,-70.062767,,,,soa
+231335000144,231335000144,2300518,Mid-Maine Technical Center,other,,public,vocational,2313350,Waterville Public Schools,3 Brooklyn Ave,Waterville,ME,04901,23011,44.552869,-69.644128,,2,,ccd+soa
+231335000604,231335000604,2300519,George J Mitchell School,elementary,PK-3,public,regular,2313350,Waterville Public Schools,58 Drummond Ave,Waterville,ME,04901,23011,44.566624,-69.632499,2,8,545,ccd+soa
+231335000605,231335000605,2300520,Albert S Hall School,elementary,4-5,public,regular,2313350,Waterville Public Schools,27 Pleasant St,Waterville,ME,04901,23011,44.54985,-69.636045,4,,238,ccd+soa
+231335000606,231335000606,2300521,Waterville Senior High School,high,9-12,public,regular,2313350,Waterville Public Schools,1 Brooklyn Ave,Waterville,ME,04901,23011,44.55236,-69.642938,3,6,502,ccd+soa
+231335000934,231335000934,2300522,Waterville Junior High School,middle,6-8,public,regular,2313350,Waterville Public Schools,100 West River Rd,Waterville,ME,04901,23011,44.529297,-69.660717,5,1,333,ccd+soa
+231341000587,231341000587,2300949,Sabattus Central School,combined,3-8,public,,2313410,Sabattus School Department,40 Ball Park Rd,Sabattus,ME,04280,,44.110172,-70.101646,,1,,soa
+231341000609,231341000609,2300525,Sabattus Primary School,combined,K-8,public,,2313410,Sabattus School Department,36 No Name Pond Rd,Sabattus,ME,04280,,44.121803,-70.115471,,,,soa
+231349000611,231349000611,,Wells Elementary School,elementary,K-4,public,regular,2313490,Wells-Ogunquit CSD,276 Sanford RD,Wells,ME,04090,23031,43.320381,-70.594317,,,559,ccd
+231349000612,231349000612,,Wells High School,high,9-12,public,regular,2313490,Wells-Ogunquit CSD,200 Sanford RD,Wells,ME,04090,23031,43.319946,-70.589604,,,402,ccd
+231349000613,231349000613,,Wells Junior High School,middle,5-8,public,regular,2313490,Wells-Ogunquit CSD,1470 Post RD,Wells,ME,04090,23031,43.319567,-70.582783,,,441,ccd
+231350001048,231350001048,,Wesley Elementary School,elementary,K-8,public,regular,2313500,Wesley Public Schools,13 Whining Pines,Wesley,ME,04686,23029,44.928987,-67.664796,,,,ccd
+231353000615,231353000615,,West Bath School,elementary,PK-5,public,regular,2313530,West Bath Public Schools,126 New Meadows Road,West Bath,ME,04530,23023,43.923658,-69.860301,,,97,ccd
+231356000147,231356000147,2300532,Westbrook Regional Technology Ctr,other,,public,vocational,2313560,Westbrook Public Schools,125 Stroudwater Street,Westbrook,ME,04092,23005,43.672989,-70.354595,,,,ccd+soa
+231356000616,231356000616,2300533,Congin School,elementary,PK-4,public,regular,2313560,Westbrook Public Schools,410 Bridge Street,Westbrook,ME,04092,23005,43.690142,-70.361381,4,,317,ccd+soa
+231356000618,231356000618,2300534,Oxford-Cumberland Canal School,elementary,K-4,public,regular,2313560,Westbrook Public Schools,102 Glenwood Avenue,Westbrook,ME,04092,23005,43.671065,-70.35592,3,3,185,ccd+soa
+231356000621,231356000621,2300536,Saccarappa School,elementary,K-4,public,regular,2313560,Westbrook Public Schools,110 Huntress Avenue,Westbrook,ME,04092,23005,43.672396,-70.376592,1,2,393,ccd+soa
+231356000623,231356000623,2300537,Westbrook High School,high,9-12,public,regular,2313560,Westbrook Public Schools,125 Stroudwater Street,Westbrook,ME,04092,23005,43.672989,-70.354595,2,8,704,ccd+soa
+231356000624,231356000624,2300538,Westbrook Middle School,middle,5-8,public,regular,2313560,Westbrook Public Schools,471 Stroudwater Street,Westbrook,ME,04092,23005,43.66365,-70.348201,3,2,711,ccd+soa
+231386000034,231386000034,,Winslow Elementary School,elementary,PK-6,public,regular,2313860,Winslow Schools,285 Benton Ave,Winslow,ME,04901,23011,44.555167,-69.617976,,,552,ccd
+231386000638,231386000638,,Winslow High School,high,9-12,public,regular,2313860,Winslow Schools,20 Danielson St,Winslow,ME,04901,23011,44.550561,-69.618077,,,372,ccd
+231386000639,231386000639,,Winslow Junior High School,middle,7-8,public,regular,2313860,Winslow Schools,30 Danielson St,Winslow,ME,04901,23011,44.550408,-69.617475,,,184,ccd
+231397000641,231397000641,,Winthrop Grade School,elementary,PK-5,public,regular,2313970,Winthrop Public Schools,23 Highland AVE,Winthrop,ME,04364,23011,44.30501,-69.967843,,,389,ccd
+231397000643,231397000643,,Winthrop Middle School,middle,6-8,public,regular,2313970,Winthrop Public Schools,400 Rambler Road,Winthrop,ME,04364,23011,44.30316,-69.985997,,,198,ccd
+231397000732,231397000732,,Winthrop High School,high,9-12,public,regular,2313970,Winthrop Public Schools,211 Rambler Road,Winthrop,ME,04364,23011,44.300409,-69.984873,,,232,ccd
+231398023146,231398023146,,Wiscasset Middle/High School,high,6-12,public,regular,2313980,Wiscasset Public Schools,225 Gardiner Road,Wiscasset,ME,04578,23015,44.022996,-69.672156,,,237,ccd
+231398023148,231398023148,,Wiscasset Elementary School,elementary,PK-5,public,regular,2313980,Wiscasset Public Schools,83 Federal Street,Wiscasset,ME,04578,23015,44.008237,-69.661881,,,191,ccd
+231401000647,231401000647,,Woodland Consolidated Sch,elementary,PK-8,public,regular,2314010,Woodland Public Schools,844 Woodland Center Road,Woodland,ME,04736,23003,46.876496,-68.112551,,,167,ccd
+231410000031,231410000031,,Frank H Harrison Middle School,middle,6-8,public,regular,2314100,Yarmouth Schools,220 McCartney Street,Yarmouth,ME,04096,23005,43.795979,-70.203498,,,371,ccd
+231410000650,231410000650,,William H Rowe School,elementary,PK-1,public,regular,2314100,Yarmouth Schools,52 School Street,Yarmouth,ME,04096,23005,43.803203,-70.18818,,,265,ccd
+231410000651,231410000651,,Yarmouth Elementary School,elementary,2-5,public,regular,2314100,Yarmouth Schools,121 McCartney Street,Yarmouth,ME,04096,23005,43.796777,-70.199428,,,466,ccd
+231410000652,231410000652,,Yarmouth High School,high,9-12,public,regular,2314100,Yarmouth Schools,286 West Elm Street,Yarmouth,ME,04096,23005,43.794087,-70.194715,,,556,ccd
+231413000653,231413000653,,York High School,high,9-12,public,regular,2314130,York Public Schools,1 Robert Stevens Drive,York,ME,03909,23031,43.154874,-70.628918,,,501,ccd
+231413000654,231413000654,,York Middle School,middle,5-8,public,regular,2314130,York Public Schools,30 Organug Road,York,ME,03909,23031,43.145604,-70.661988,,,484,ccd
+231413000655,231413000655,,Village Elementary School-York,elementary,K-1,public,regular,2314130,York Public Schools,124 York Street,York,ME,03909,23031,43.146899,-70.656138,,,188,ccd
+231413001049,231413001049,,Coastal Ridge Elementary,elementary,2-4,public,regular,2314130,York Public Schools,1 Coastal Ridge Drive,York,ME,03909,23031,43.151553,-70.640585,,,338,ccd
+231416000027,231416000027,2300567,Turner Primary School,elementary,PK-2,public,regular,2314160,RSU 52/MSAD 52,59 Cobb Road,Turner,ME,04282,23001,44.272129,-70.212868,,1,310,ccd+soa
+231416000656,231416000656,2300568,Tripp Middle School,middle,7-8,public,regular,2314160,RSU 52/MSAD 52,65 Mathews Way,Turner,ME,04282,23001,44.269514,-70.225571,4,6,326,ccd+soa
+231416000657,231416000657,2300569,Greene Central School,elementary,PK-6,public,regular,2314160,RSU 52/MSAD 52,41 Main Street,Greene,ME,04236,23001,44.18779,-70.148069,7,2,333,ccd+soa
+231416000658,231416000658,2300570,Leavitt Area High School,high,9-12,public,regular,2314160,RSU 52/MSAD 52,21 Matthews Way,Turner,ME,04282,23001,44.267121,-70.227189,6,9,565,ccd+soa
+231416000659,231416000659,,Leeds Central School,elementary,PK-6,public,regular,2314160,RSU 52/MSAD 52,1185 Route 106,Leeds,ME,04263,23001,44.295565,-70.117031,,,199,ccd
+231416000660,231416000660,2300572,Turner Elementary School,elementary,3-6,public,regular,2314160,RSU 52/MSAD 52,91 Matthews Way,Turner,ME,04282,23001,44.270013,-70.223292,3,,275,ccd+soa
+231419000667,231419000667,,Sacopee Valley High Sch,high,9-12,public,regular,2314190,RSU 55/MSAD 55,115 South Hiram Road,Hiram,ME,04041,23017,43.810771,-70.869503,,,290,ccd
+231419000995,231419000995,,Sacopee Valley Elementary School,elementary,PK-3,public,regular,2314190,RSU 55/MSAD 55,213 South Hiram,Hiram,ME,04041,23017,43.80963,-70.862553,,,380,ccd
+231419001057,231419001057,,Sacopee Valley Middle School,middle,4-8,public,regular,2314190,RSU 55/MSAD 55,137 South Hiram Road,Hiram,ME,04041,23017,43.809903,-70.867899,,,326,ccd
+231421000052,231421000052,,Songo Locks School,elementary,PK-2,public,regular,2314210,RSU 61/MSAD 61,25 Songo School Road,Naples,ME,04055,23005,43.958985,-70.572313,,,257,ccd
+231421000189,231421000189,,Lake Region Vocational Center,other,,public,vocational,2314210,RSU 61/MSAD 61,1879 Roosevelt Trail,Naples,ME,04055,23005,43.998327,-70.657548,,,,ccd
+231421000670,231421000670,,Stevens Brook School,elementary,PK-5,public,regular,2314210,RSU 61/MSAD 61,14 Frances Bell Lane,Bridgton,ME,04009,23005,44.051507,-70.702875,,,304,ccd
+231421000673,231421000673,,Lake Region High School,high,9-12,public,regular,2314210,RSU 61/MSAD 61,1877 Roosevelt Trail,Naples,ME,04055,23005,43.997881,-70.657081,,,519,ccd
+231421000939,231421000939,,Lake Region Middle School,middle,6-8,public,regular,2314210,RSU 61/MSAD 61,204 Kansas Road,Naples,ME,04055,23005,44.003341,-70.654532,,,383,ccd
+231421023193,231421023193,,Crooked River Elementary,elementary,3-5,public,regular,2314210,RSU 61/MSAD 61,1437 Poland Spring Road,Casco,ME,04015,23005,43.982007,-70.561565,,,177,ccd
+231424000577,231424000577,,Greely Middle School,middle,6-8,public,regular,2314240,RSU 51/MSAD 51,351 Tuttle Road,Cumberland,ME,04021,23005,43.796991,-70.251392,,,481,ccd
+231424000679,231424000679,,Greely High School,high,9-12,public,regular,2314240,RSU 51/MSAD 51,303 Main Street,Cumberland,ME,04021,23005,43.798778,-70.254145,,,609,ccd
+231424000681,231424000681,,Mabel I Wilson School,elementary,PK-3,public,regular,2314240,RSU 51/MSAD 51,353 Tuttle Road,Cumberland,ME,04021,23005,43.795337,-70.254366,,,737,ccd
+231424000682,231424000682,,Greely Middle School 4-5,elementary,4-5,public,regular,2314240,RSU 51/MSAD 51,351 Tuttle Road,Cumberland,ME,04021,23005,43.796991,-70.251392,,,361,ccd
+231430000686,231430000686,,Mt Abram Regional High School,high,9-12,public,regular,2314300,RSU 58/MSAD 58,1513 Salem Road,Salem,ME,04983,23007,44.90356,-70.270485,,,224,ccd
+231430000941,231430000941,2300596,Kingfield Elementary School,combined,"PK, K-8",public,,2314300,Regional School Unit 58 Msad 58,102 Salem Road,Kingfield,ME,04947,,44.952946,-70.162628,,1,,soa
+231430023199,231430023199,2303091,Kingfield Elementary Sch,elementary,PK-4,public,regular,2314300,RSU 58/MSAD 58,102 Salem Road,Kingfield,ME,04947,23007,44.951557,-70.160251,,,93,ccd+soa
+231430023200,231430023200,,Phillips Elementary Sch,elementary,PK-4,public,regular,2314300,RSU 58/MSAD 58,1401 Rangeley Road,Phillips,ME,04966,23007,44.82827,-70.357396,,,125,ccd
+231430023201,231430023201,,Day Mountain Regional Middle School,middle,5-8,public,regular,2314300,RSU 58/MSAD 58,110 N Main Street,Strong,ME,04983,23007,44.814775,-70.219125,,,147,ccd
+231433000691,231433000691,,Albion Elementary School,elementary,PK-6,public,regular,2314330,RSU 49/MSAD 49,20 School Street,Albion,ME,04910,23011,44.530945,-69.440499,,,111,ccd
+231433000695,231433000695,,Lawrence High School,high,9-12,public,regular,2314330,RSU 49/MSAD 49,9 School Street,Fairfield,ME,04937,23025,44.589091,-69.605281,,,553,ccd
+231433000696,231433000696,,Lawrence Jr High School,middle,7-8,public,regular,2314330,RSU 49/MSAD 49,7 School Street,Fairfield,ME,04937,23025,44.590309,-69.605495,,,281,ccd
+231433000698,231433000698,,Clinton Elementary School,elementary,PK-6,public,regular,2314330,RSU 49/MSAD 49,75 Morrison Ave,Clinton,ME,04927,23011,44.639919,-69.500816,,,241,ccd
+231433000997,231433000997,,Fairfield Primary School,elementary,PK-K,public,regular,2314330,RSU 49/MSAD 49,63 High Street,Fairfield,ME,04937,23025,44.589068,-69.599637,,,111,ccd
+231433001037,231433001037,,Benton Elementary School,elementary,1-6,public,regular,2314330,RSU 49/MSAD 49,68 School Drive,Benton,ME,04901,23011,44.588815,-69.578214,,,515,ccd
+231441000713,231441000713,,Matinicus Elementary School,elementary,K-8,public,regular,2314410,RSU 65/MSAD 65,101 Main Street,Matinicus Isle Plantation,ME,04851,23013,43.860905,-68.893102,,,,ccd
+231444000715,231444000715,,Central High School,high,9-12,public,regular,2314440,RSU 64/MSAD 64,402 Main St,Corinth,ME,04427,23019,44.99784,-69.019474,,,317,ccd
+231444000943,231444000943,,Central Middle School,middle,6-8,public,regular,2314440,RSU 64/MSAD 64,416 Main St,Corinth,ME,04427,23019,44.996808,-69.01785,,,228,ccd
+231444023158,231444023158,,Central Community Elementary School,elementary,PK-5,public,regular,2314440,RSU 64/MSAD 64,118 Main Street,Corinth,ME,04427,23019,45.018002,-69.024279,,,496,ccd
+231447000720,231447000720,,Eddington School,elementary,PK-1,public,regular,2314470,RSU 63/MSAD 63,440 Main Road,Eddington,ME,04428,23019,44.828996,-68.659209,,,124,ccd
+231447000721,231447000721,,Holbrook School,middle,5-8,public,regular,2314470,RSU 63/MSAD 63,202 Kidder Hill Road,Holden,ME,04429,23019,44.745492,-68.616183,,,170,ccd
+231447000722,231447000722,,Holden School,elementary,2-4,public,regular,2314470,RSU 63/MSAD 63,590 Main Road,Holden,ME,04429,23019,44.755699,-68.660641,,,141,ccd
+231450000724,231450000724,2300629,Corinna Elementary School,elementary,"PK, K-6",public,,2314500,Maine Area School District 48,42 Stetson Rd,Corinna,ME,04928,,44.968334,-69.140686,,2,,soa
+231453000179,231453000179,,Tri-County Technical Center,other,,public,vocational,2314530,MSAD 46,14 Abbott Hill Road,Dexter,ME,04930,23019,45.025794,-69.297658,,,,ccd
+231453000734,231453000734,,Dexter Regional High School,high,9-12,public,regular,2314530,MSAD 46,12 Abbott Hill Rd,Dexter,ME,04930,23019,45.025805,-69.296603,,,270,ccd
+231453023115,231453023115,,Ridge View Community School,elementary,PK-8,public,regular,2314530,MSAD 46,175 Fern Road Suite 1,Dexter,ME,04930,23019,45.01161,-69.27382,,,562,ccd
+231456023203,231456023203,,Madison Jr/Sr High School,high,7-12,public,regular,2314560,RSU 59/MSAD 59,486  Main Street,Madison,ME,04950,23025,44.801113,-69.848125,,,239,ccd
+231456023204,231456023204,,Main Street Middle School,elementary,3-6,public,regular,2314560,RSU 59/MSAD 59,205 Main Street,Madison,ME,04950,23025,44.797934,-69.874438,,,175,ccd
+231456023205,231456023205,,Madison Elementary School,elementary,PK-2,public,regular,2314560,RSU 59/MSAD 59,43 Learners Lane,Madison,ME,04950,23025,44.806769,-69.884783,,,135,ccd
+231459000185,231459000185,,Somerset Career & Technical Center,other,,public,vocational,2314590,RSU 54/MSAD 54,61 Academy Circle,Skowhegan,ME,04976,23025,44.750367,-69.729291,,,,ccd
+231459000746,231459000746,,Canaan Elementary School,elementary,PK-5,public,regular,2314590,RSU 54/MSAD 54,178 Main Street,Canaan,ME,04924,23025,44.763372,-69.571373,,,163,ccd
+231459000751,231459000751,,Margaret Chase Smith Sch - Skowhegan,elementary,4-5,public,regular,2314590,RSU 54/MSAD 54,40 Heselton Street,Skowhegan,ME,04976,23025,44.771671,-69.714356,,,173,ccd
+231459000753,231459000753,,North Elementary School,elementary,PK-K,public,regular,2314590,RSU 54/MSAD 54,33 Jewett Street,Skowhegan,ME,04976,23025,44.776393,-69.721349,,,130,ccd
+231459000755,231459000755,,Skowhegan Area High School,high,9-12,public,regular,2314590,RSU 54/MSAD 54,61 Academy Circle,Skowhegan,ME,04976,23025,44.750367,-69.729291,,,702,ccd
+231459000756,231459000756,,Skowhegan Area Middle School,middle,6-8,public,regular,2314590,RSU 54/MSAD 54,155 Academy Circle,Skowhegan,ME,04976,23025,44.752441,-69.732423,,,473,ccd
+231459000948,231459000948,,Bloomfield Elementary School,elementary,1-3,public,regular,2314590,RSU 54/MSAD 54,140 Academy Circle,Skowhegan,ME,04976,23025,44.750108,-69.732849,,,274,ccd
+231459023112,231459023112,,Mill Stream Elementary School,elementary,PK-5,public,regular,2314590,RSU 54/MSAD 54,26 Mercer Road,Norridgewock,ME,04957,23025,44.712062,-69.798193,,,323,ccd
+231461000760,231461000760,,Manson Park School,elementary,PK-K,public,regular,2314610,RSU 53/MSAD 53,179 Lancey Street,Pittsfield,ME,04967,23025,44.780266,-69.381622,,,93,ccd
+231461000763,231461000763,,Vickery School,elementary,1-4,public,regular,2314610,RSU 53/MSAD 53,170 School Street,Pittsfield,ME,04967,23025,44.788014,-69.393204,,,228,ccd
+231461000764,231461000764,,Warsaw Middle School,middle,5-8,public,regular,2314610,RSU 53/MSAD 53,167 School Street,Pittsfield,ME,04967,23025,44.787992,-69.391337,,,269,ccd
+231467000775,231467000775,,Massabesic High School,high,9-12,public,regular,2314670,RSU 57/MSAD 57,88 West Road,Waterboro,ME,04087,23031,43.536748,-70.724025,,,898,ccd
+231467000778,231467000778,,Shapleigh Memorial School,elementary,PK-5,public,regular,2314670,RSU 57/MSAD 57,467 Shapleigh Corner Road,Shapleigh,ME,04076,23031,43.532963,-70.850805,,,160,ccd
+231467000779,231467000779,,Waterboro Elementary School,elementary,PK-5,public,regular,2314670,RSU 57/MSAD 57,340 Sokokis Trail,East Waterboro,ME,04030,23031,43.586263,-70.706155,,,530,ccd
+231467000951,231467000951,,Lyman Elementary School,elementary,PK-5,public,regular,2314670,RSU 57/MSAD 57,39 Schoolhouse Road,Lyman,ME,04002,23031,43.487168,-70.633635,,,243,ccd
+231467000999,231467000999,,Alfred Elementary School,elementary,PK-5,public,regular,2314670,RSU 57/MSAD 57,21 Sanford Road,Alfred,ME,04002,23031,43.471332,-70.722423,,,189,ccd
+231467001013,231467001013,,Line Elementary,elementary,PK-5,public,regular,2314670,RSU 57/MSAD 57,818 Water Street,West Newfield,ME,04095,23031,43.655666,-70.839293,,,285,ccd
+231467001058,231467001058,,Massabesic Middle School,middle,6-8,public,regular,2314670,RSU 57/MSAD 57,134 Old Alfred Road,East Waterboro,ME,04030,23031,43.58068,-70.700625,,,629,ccd
+231470000512,231470000512,,Noble High School,high,8-12,public,regular,2314700,RSU 60/MSAD 60,100 Noble Way,North Berwick,ME,03906,23031,43.306408,-70.780808,,,1170,ccd
+231470000781,231470000781,,Lebanon Elementary School,elementary,4-5,public,regular,2314700,RSU 60/MSAD 60,65 Upper Guinea Road,Lebanon,ME,04027,23031,43.401663,-70.910185,,,148,ccd
+231470000783,231470000783,,Noble Middle School,middle,6-7,public,regular,2314700,RSU 60/MSAD 60,46 Cranberry Meadow Road,Berwick,ME,03901,23031,43.289442,-70.82559,,,434,ccd
+231470001001,231470001001,,North Berwick Elementary School,elementary,K-4,public,regular,2314700,RSU 60/MSAD 60,25 Varney Road,North Berwick,ME,03906,23031,43.306309,-70.741177,,,254,ccd
+231470023135,231470023135,,Eric L Knowlton School,elementary,4-5,public,regular,2314700,RSU 60/MSAD 60,8 Noble Lane,Berwick,ME,03901,23031,43.283504,-70.819744,,,225,ccd
+231470023180,231470023180,,Vivian E Hussey School,elementary,K-3,public,regular,2314700,RSU 60/MSAD 60,20 Blackberry Hill Road,Berwick,ME,03901,23031,43.262906,-70.840083,,,358,ccd
+231470023185,231470023185,,Hanson School,elementary,K-3,public,regular,2314700,RSU 60/MSAD 60,53 Upper Guinea Road,Lebanon,ME,04027,23031,43.40311,-70.909143,,,257,ccd
+231476100794,231476100794,,Se Do Mo Cha Middle School,middle,5-8,public,regular,2314761,RSU 68/MSAD 68,63 Harrison Avenue  Suite A,Dover-Foxcroft,ME,04426,23021,45.194212,-69.226729,,,297,ccd
+231476123108,231476123108,,Se Do Mo Cha Elementary School,elementary,PK-4,public,regular,2314761,RSU 68/MSAD 68,63 Harrison Avenue  Suite B,Dover-Foxcroft,ME,04426,23021,45.194212,-69.226729,,,345,ccd
+231476200797,231476200797,,Mill Pond School,elementary,PK-6,public,regular,2314762,RSU 70/MSAD 70,175 Hodgdon Mills Road,Hodgdon,ME,04730,23003,46.056795,-67.862938,,,293,ccd
+231476223151,231476223151,,Hodgdon Middle/High School,high,7-12,public,regular,2314762,RSU 70/MSAD 70,174 Hodgdon Mills Road,Hodgdon,ME,04730,23003,46.054208,-67.86439,,,209,ccd
+231476500807,231476500807,,New Suncook School,elementary,PK-4,public,regular,2314765,RSU 72/MSAD 72,95 Main Street,Lovell,ME,04051,23017,44.121815,-70.902482,,,105,ccd
+231476501025,231476501025,,Brownfield Denmark Elementary School,elementary,K-4,public,regular,2314765,RSU 72/MSAD 72,637 West Main Street,Denmark,ME,04022,23017,43.963778,-70.861372,,,73,ccd
+231476523172,231476523172,,Molly Ockett School,elementary,PK-8,public,regular,2314765,RSU 72/MSAD 72,25 Molly Ockett Drive,Fryeburg,ME,04037,23017,44.021983,-70.966123,,,529,ccd
+231476700541,231476700541,,Carrabec Community School,elementary,K-8,public,regular,2314767,RSU 74/MSAD 74,56 N Main St,North Anson,ME,04958,23025,44.858059,-69.897615,,,211,ccd
+231476700812,231476700812,,Garret Schenck School,elementary,PK-5,public,regular,2314767,RSU 74/MSAD 74,19 Ken Taylor St,Anson,ME,04911,23025,44.795688,-69.892773,,,93,ccd
+231476700954,231476700954,,Carrabec High School,high,9-12,public,regular,2314767,RSU 74/MSAD 74,160 N Main St,North Anson,ME,04958,23025,44.861535,-69.889052,,,191,ccd
+231476700955,231476700955,,Solon Elementary School,elementary,PK-5,public,regular,2314767,RSU 74/MSAD 74,76 S Main St,Solon,ME,04979,23025,44.946509,-69.853684,,,93,ccd
+231476800055,231476800055,,Mt Ararat Middle School,middle,6-8,public,regular,2314768,RSU 75/MSAD 75,66 Republic Avenue,Topsham,ME,04086,23023,43.948026,-69.96595,,,529,ccd
+231476800815,231476800815,,Bowdoin Central School,elementary,PK-5,public,regular,2314768,RSU 75/MSAD 75,1460 Main Street,Bowdoin,ME,04287,23023,44.0303,-69.938039,,,197,ccd
+231476800816,231476800816,,Bowdoinham Community School,elementary,K-5,public,regular,2314768,RSU 75/MSAD 75,23 Cemetery Road,Bowdoinham,ME,04008,23023,44.012363,-69.895397,,,189,ccd
+231476800817,231476800817,,Harpswell Community School,elementary,K-5,public,regular,2314768,RSU 75/MSAD 75,308 Harpswell Islands Road,Harpswell,ME,04079,23005,43.837536,-69.914978,,,129,ccd
+231476800819,231476800819,,Mt Ararat High School,high,9-12,public,regular,2314768,RSU 75/MSAD 75,68 Eagles Way,Topsham,ME,04086,23023,43.941167,-69.964679,,,748,ccd
+231476800821,231476800821,,Williams-Cone School,elementary,PK-5,public,regular,2314768,RSU 75/MSAD 75,19 Perkins Street,Topsham,ME,04086,23023,43.929855,-69.961192,,,232,ccd
+231476801055,231476801055,,Woodside Elementary School,elementary,K-5,public,regular,2314768,RSU 75/MSAD 75,42 Barrows Drive,Topsham,ME,04086,23023,43.931164,-69.971397,,,318,ccd
+231477100676,231477100676,,Chebeague Island School,elementary,PK-5,public,regular,2314771,Chebeague Island Public Schools,14 School House Road,Chebeague Island,ME,04017,23005,43.72905,-70.12775,,,12,ccd
+231477200062,231477200062,2300047,Bath Middle School,middle,6-8,public,regular,2314772,RSU 01 - LKRSU,6 Old Brunswick Road,Bath,ME,04530,23023,43.919672,-69.829671,5,7,336,ccd+soa
+231477200063,231477200063,2302354,Bath Regional Career & Technical,other,,public,vocational,2314772,RSU 01 - LKRSU,826 Shipbuilder Drive,Bath,ME,04530,23023,43.91673,-69.836943,,,,ccd+soa
+231477200067,231477200067,2300050,Fisher-Mitchell School,elementary,3-5,public,regular,2314772,RSU 01 - LKRSU,597 High Street,Bath,ME,04530,23023,43.905441,-69.819763,3,6,190,ccd+soa
+231477200068,231477200068,2300051,Morse High School,high,9-12,public,regular,2314772,RSU 01 - LKRSU,826 Shipbuilder Drive,Bath,ME,04530,23023,43.91673,-69.836943,5,9,629,ccd+soa
+231477200069,231477200069,2300052,Dike-Newell School,elementary,PK-2,public,regular,2314772,RSU 01 - LKRSU,3 Wright Drive,Bath,ME,04530,23023,43.922025,-69.82072,,6,240,ccd+soa
+231477200263,231477200263,,Phippsburg Elementary School,elementary,PK-5,public,regular,2314772,RSU 01 - LKRSU,1047 Main Road,Phippsburg,ME,04562,23023,43.809063,-69.821296,,,105,ccd
+231477200648,231477200648,,Woolwich Central School,elementary,PK-8,public,regular,2314772,RSU 01 - LKRSU,137 Nequasset Road,Woolwich,ME,04579,23023,43.941446,-69.782428,,,306,ccd
+231477300008,231477300008,,Mildred L Day School,elementary,K-5,public,regular,2314773,RSU 21,600 Limerick Road,Arundel,ME,04046,23031,43.445589,-70.537936,,,215,ccd
+231477300580,231477300580,,Kennebunk Elementary School,elementary,PK-2,public,regular,2314773,RSU 21,177 Alewive Road,Kennebunk,ME,04043,23031,43.417914,-70.561197,,,395,ccd
+231477300799,231477300799,,Kennebunk High School,high,9-12,public,regular,2314773,RSU 21,89 Fletcher Street,Kennebunk,ME,04043,23031,43.39675,-70.549656,,,707,ccd
+231477300800,231477300800,,Middle School of the Kennebunks,middle,6-8,public,regular,2314773,RSU 21,60 Thompson Road,Kennebunk,ME,04043,23031,43.412484,-70.574997,,,477,ccd
+231477300801,231477300801,,Kennebunkport Consolidated Sch,elementary,K-5,public,regular,2314773,RSU 21,25 School Street,Kennebunkport,ME,04046,23031,43.361928,-70.469539,,,192,ccd
+231477301054,231477301054,,Sea Road School,elementary,3-5,public,regular,2314773,RSU 21,29 Sea Road,Kennebunk,ME,04043,23031,43.377088,-70.530934,,,294,ccd
+231477500218,231477500218,,Elm Street School-Mechanic Falls,elementary,PK-6,public,regular,2314775,RSU 16,129 Elm Street,Mechanic Falls,ME,04256,23001,44.105206,-70.386628,,,231,ccd
+231477500228,231477500228,,Minot Consolidated School,elementary,PK-6,public,regular,2314775,RSU 16,23 Shaw Hill Road,Minot,ME,04258,23001,44.116556,-70.332171,,,215,ccd
+231477500265,231477500265,,Poland Community School,elementary,PK-6,public,regular,2314775,RSU 16,1250 Maine Street,Poland,ME,04274,23001,44.064214,-70.396883,,,432,ccd
+231477500436,231477500436,,Poland Regional H S,high,9-12,public,regular,2314775,RSU 16,1457 Maine Street,Poland,ME,04274,23001,44.070425,-70.41476,,,513,ccd
+231477500438,231477500438,,Bruce M Whittier Middle School,middle,7-8,public,regular,2314775,RSU 16,1457 Maine Street,Poland,ME,04274,23001,44.070425,-70.41476,,,274,ccd
+231477600131,231477600131,,Dresden Elementary School,elementary,PK-5,public,regular,2314776,RSU 02,86 Cedar Grove Road,Dresden,ME,04342,23015,44.127774,-69.747782,,,80,ccd
+231477600231,231477600231,,Monmouth Academy,high,9-12,public,regular,2314776,RSU 02,96 Academy Road,Monmouth,ME,04259,23011,44.250666,-70.037033,,,188,ccd
+231477600352,231477600352,2302250,Hall-Dale Elementary School,elementary,"PK, K-5",public,,2314776,Regional School Unit 02,26 Garden Lane,Hallowell,ME,04347,,44.291798,-69.803619,,2,,soa
+231477623162,231477623162,,Hall-Dale Middle and High School,high,6-12,public,regular,2314776,RSU 02,97 Maple ST,Farmingdale,ME,04344,23011,44.266913,-69.799896,,,476,ccd
+231477623188,231477623188,,Monmouth Memorial School,elementary,PK-8,public,regular,2314776,RSU 02,130 Academy Rd,Monmouth,ME,04259,23011,44.252116,-70.036791,,,383,ccd
+231477623196,231477623196,2303083,Hall-Dale Elementary Sch,elementary,PK-5,public,regular,2314776,RSU 02,26 Garden Lane,Hallowell,ME,04347,23011,44.292073,-69.803308,3,,309,ccd+soa
+231477700787,231477700787,,Ella P Burr School,elementary,PK-3,public,regular,2314777,RSU 67,23 Ella P Burr Street,Lincoln,ME,04457,23019,45.376987,-68.498425,,,325,ccd
+231477700788,231477700788,,Mattanawcook Academy,high,9-12,public,regular,2314777,RSU 67,33 Reed Drive,Lincoln,ME,04457,23019,45.378493,-68.49655,,,302,ccd
+231477700789,231477700789,,Mattanawcook Jr High School,middle,4-8,public,regular,2314777,RSU 67,45 School Street,Lincoln,ME,04457,23019,45.365926,-68.499719,,,327,ccd
+231477800251,231477800251,,Asa C Adams School,elementary,PK-5,public,regular,2314778,RSU 26,6 Goodridge Drive,Orono,ME,04473,23019,44.88256,-68.675921,,,323,ccd
+231477800252,231477800252,,Orono High School,high,9-12,public,regular,2314778,RSU 26,14 Goodridge Drive,Orono,ME,04473,23019,44.882319,-68.677375,,,369,ccd
+231477800297,231477800297,,Orono Middle School,middle,6-8,public,regular,2314778,RSU 26,10 Goodridge Drive,Orono,ME,04473,23019,44.881285,-68.677595,,,145,ccd
+231477900121,231477900121,,China Middle School,middle,5-8,public,regular,2314779,RSU 18,773 Lakeview Drive,China,ME,04926,23011,44.439917,-69.526767,,,182,ccd
+231477900694,231477900694,,Messalonskee Middle School,middle,6-8,public,regular,2314779,RSU 18,33 School Bus Drive,Oakland,ME,04963,23011,44.551977,-69.7156,,,468,ccd
+231477900701,231477900701,,Belgrade Central School,elementary,PK-5,public,regular,2314779,RSU 18,158 Depot Road,Belgrade,ME,04917,23011,44.453894,-69.833481,,,238,ccd
+231477900702,231477900702,,James H Bean School,elementary,PK-5,public,regular,2314779,RSU 18,2896 Middle Road,Sidney,ME,04330,23011,44.441126,-69.744553,,,297,ccd
+231477900704,231477900704,,Williams Elementary School,elementary,3-5,public,regular,2314779,RSU 18,55 Pleasant Street,Oakland,ME,04963,23011,44.550461,-69.717274,,,212,ccd
+231477900705,231477900705,,Messalonskee High School,high,9-12,public,regular,2314779,RSU 18,131 Messalonskee High Drive,Oakland,ME,04963,23011,44.55669,-69.716394,,,716,ccd
+231477901023,231477901023,,Ralph M Atwood Primary School,elementary,PK-2,public,regular,2314779,RSU 18,19 Heath Street,Oakland,ME,04963,23011,44.548674,-69.721569,,,217,ccd
+231477901043,231477901043,,China Primary School,elementary,PK-4,public,regular,2314779,RSU 18,763 Lakeview Drive,China,ME,04926,23011,44.439687,-69.526815,,,256,ccd
+231478000120,231478000120,,Chelsea Elementary School,elementary,PK-8,public,regular,2314780,RSU 12,566 Togus Road,Chelsea,ME,04330,23011,44.269159,-69.698742,,,278,ccd
+231478000258,231478000258,,Palermo Consolidated School,elementary,K-8,public,regular,2314780,RSU 12,501 Route 3,Palermo,ME,04354,23027,44.388509,-69.467402,,,111,ccd
+231478000571,231478000571,,Somerville Elementary School,other,PK-PK,public,regular,2314780,RSU 12,665 Patricktown Rd Suite 2,Somerville,ME,04348,23015,44.303911,-69.45019,,,20,ccd
+231478000625,231478000625,,Whitefield Elementary School,elementary,PK-8,public,regular,2314780,RSU 12,164 Grand Army Road,Whitefield,ME,04353,23015,44.222836,-69.603674,,,183,ccd
+231478000633,231478000633,,Windsor Elementary School,elementary,K-8,public,regular,2314780,RSU 12,366 Ridge Road,Windsor,ME,04363,23011,44.301234,-69.585503,,,288,ccd
+231478200082,231478200082,2302335,Viola Rand School,elementary,"PK, K-3",public,,2314782,Regional School Unit 34,55 Highland Avenue,Bradley,ME,04411,,44.919231,-68.624924,,1,,soa
+231478200246,231478200246,2302275,Leonard Middle School,middle,6-8,public,regular,2314782,RSU 34,156 Oak Street,Old Town,ME,04468,23019,44.930819,-68.654755,3,,284,ccd+soa
+231478200248,231478200248,2302318,Old Town High School,high,9-12,public,regular,2314782,RSU 34,203 Stillwater Avenue,Old Town,ME,04468,23019,44.935329,-68.657437,2,,546,ccd+soa
+231478200699,231478200699,2302219,Old Town Elementary School,elementary,PK-5,public,regular,2314782,RSU 34,576 Stillwater Avenue,Old Town,ME,04468,23019,44.924553,-68.665348,3,1,476,ccd+soa
+231478201041,231478201041,,Alton Elementary School,elementary,PK-3,public,regular,2314782,RSU 34,22 Argyle Rd,Alton,ME,04468,23019,45.046661,-68.734339,,,57,ccd
+231478223207,231478223207,,Viola Rand Sch,elementary,PK-1,public,regular,2314782,RSU 34,55 Highland Avenue,Bradley,ME,04411,23019,44.919526,-68.62498,,,40,ccd
+231478300207,231478300207,,Oak Hill High School,high,9-12,public,regular,2314783,RSU 04,56 School Road,Wales,ME,04280,23001,44.13543,-70.056671,,,403,ccd
+231478300609,231478300609,2302362,Sabattus Primary School,elementary,"PK, K-2",public,,2314783,Regional School Unit 04,36 No Name Pond Road,Sabattus,ME,04280,,44.121613,-70.113014,,,,soa
+231478323122,231478323122,2302213,Oak Hill Middle School,middle,5-8,public,regular,2314783,RSU 04,40 Ball Park Road,Sabattus,ME,04280,23001,44.112085,-70.098269,2,,401,ccd+soa
+231478323124,231478323124,,Carrie Ricker School,elementary,3-4,public,regular,2314783,RSU 04,573 Richmond Road,Litchfield,ME,04350,23011,44.132353,-69.972229,,,158,ccd
+231478323194,231478323194,,Libby-Tozier School,elementary,PK-K,public,regular,2314783,RSU 04,466 Academy Road,Litchfield,ME,04350,23011,44.132599,-69.965841,,,144,ccd
+231478323195,231478323195,2303089,Sabattus Primary School,elementary,1-2,public,regular,2314783,RSU 04,36 No Name Pond Road,Sabattus,ME,04280,23001,44.12054,-70.112765,,,172,ccd+soa
+231478400238,231478400238,,Jameson Elementary School,elementary,PK-2,public,regular,2314784,RSU 23,20 Jameson Hill Road,Old Orchard Beach,ME,04064,23031,43.512801,-70.394817,,,178,ccd
+231478400240,231478400240,,Loranger Memorial School,middle,3-8,public,regular,2314784,RSU 23,148 Saco Avenue,Old Orchard Beach,ME,04064,23031,43.513173,-70.392283,,,262,ccd
+231478400921,231478400921,,Old Orchard Beach High School,high,9-12,public,regular,2314784,RSU 23,40 E Emerson Cummings Blvd,Old Orchard Beach,ME,04064,23031,43.517718,-70.396111,,,199,ccd
+231478500724,231478500724,2302309,Corinna Elementary School,elementary,"PK, K-4",public,,2314785,Regional School Unit 19,42 Stetson Road,Corinna,ME,04928,,44.920372,-69.257141,,,,soa
+231478500729,231478500729,,Nokomis Regional High School,high,9-12,public,regular,2314785,RSU 19,291 Williams Road  Suite 2,Newport,ME,04953,23019,44.880582,-69.292075,,,610,ccd
+231478523178,231478523178,,Sebasticook Valley Elementary School,elementary,PK-4,public,regular,2314785,RSU 19,337 Williams Road,Newport,ME,04953,23019,44.88267,-69.293481,,,331,ccd
+231478523181,231478523181,,Nokomis Regional Middle School,middle,5-8,public,regular,2314785,RSU 19,291 Williams Road  Suite 1,Newport,ME,04953,23019,44.876861,-69.294675,,,527,ccd
+231478523182,231478523182,,Etna-Dixmont School,elementary,PK-4,public,regular,2314785,RSU 19,2100 Dixmont Road,Etna,ME,04434,23019,44.743527,-69.097841,,,180,ccd
+231478523183,231478523183,,Somerset Elementary School,elementary,PK-4,public,regular,2314785,RSU 19,45 Blake Street,Hartland,ME,04943,23025,44.887573,-69.444984,,,223,ccd
+231478700530,231478700530,2302310,South School,elementary,PK-5,public,regular,2314787,RSU 13,30 Broadway,Rockland,ME,04841,23013,44.095891,-69.117353,5,2,279,ccd+soa
+231478700707,231478700707,,Cushing Community School,elementary,K-5,public,regular,2314787,RSU 13,54 Cross Road,Cushing,ME,04563,23013,44.01952,-69.251888,,,76,ccd
+231478723154,231478723154,,Oceanside Middle School,middle,6-8,public,regular,2314787,RSU 13,47 Valley Street,Thomaston,ME,04861,23013,44.081406,-69.1868,,,308,ccd
+231478723156,231478723156,2303001,Oceanside High School,high,9-12,public,regular,2314787,RSU 13,400 Broadway,Rockland,ME,04841,23013,44.116186,-69.114201,2,,511,ccd+soa
+231478723157,231478723157,,Thomaston Grammar School,elementary,K-5,public,regular,2314787,RSU 13,65 Watts Lane,Thomaston,ME,04861,23013,44.082977,-69.183843,,,156,ccd
+231478723176,231478723176,,Ash Point Community School,elementary,PK-5,public,regular,2314787,RSU 13,54 Ash Point Drive,Owls Head,ME,04854,23013,44.074294,-69.099585,,,166,ccd
+231478800217,231478800217,,Manchester Elementary School,elementary,PK-5,public,regular,2314788,RSU 38,17 School St.,Manchester,ME,04351,23011,44.325533,-69.86408,,,166,ccd
+231478800234,231478800234,,Maranacook Community High Sch,high,9-12,public,regular,2314788,RSU 38,2250 Millard Harrison Drive,Readfield,ME,04355,23011,44.397115,-69.955025,,,370,ccd
+231478800235,231478800235,,Mt Vernon Elementary School,elementary,PK-5,public,regular,2314788,RSU 38,1507 North Road,Mount Vernon,ME,04352,23011,44.462613,-69.972044,,,81,ccd
+231478800294,231478800294,,Readfield Elementary School,elementary,PK-5,public,regular,2314788,RSU 38,84 South Road,Readfield,ME,04355,23011,44.372382,-69.939959,,,216,ccd
+231478800540,231478800540,,Maranacook Community Middle Sch,middle,6-8,public,regular,2314788,RSU 38,2100 Millard Harrison Drive,Readfield,ME,04355,23011,44.396686,-69.953641,,,297,ccd
+231478800608,231478800608,,Wayne Elementary School,elementary,K-5,public,regular,2314788,RSU 38,48 Pond Road,Wayne,ME,04284,23011,44.354281,-70.0701,,,62,ccd
+231478900132,231478900132,,Durham Community School,elementary,PK-8,public,regular,2314789,RSU 05,654 Hallowell Road,Durham,ME,04222,23001,43.971177,-70.126592,,,476,ccd
+231478900149,231478900149,,Freeport High School,high,9-12,public,regular,2314789,RSU 05,30 Holbrook Street,Freeport,ME,04032,23005,43.85759,-70.110001,,,632,ccd
+231478900153,231478900153,,Morse Street School,elementary,PK-2,public,regular,2314789,RSU 05,21 Morse Street,Freeport,ME,04032,23005,43.85853,-70.106461,,,316,ccd
+231478900683,231478900683,,Pownal Elementary School,elementary,PK-5,public,regular,2314789,RSU 05,587 Elmwood Road,Pownal,ME,04069,23005,43.897604,-70.193733,,,89,ccd
+231478900979,231478900979,,Freeport Middle School,middle,6-8,public,regular,2314789,RSU 05,19 Kendall Lane,Freeport,ME,04032,23005,43.86425,-70.104118,,,292,ccd
+231478901044,231478901044,,Mast Landing School,elementary,3-5,public,regular,2314789,RSU 05,20 Mollymauk Lane,Freeport,ME,04032,23005,43.856334,-70.091767,,,281,ccd
+231479000148,231479000148,,Sumner Memorial High School,high,9-12,public,regular,2314790,RSU 24,2456 US Hwy 1,Sullivan,ME,04664,23009,44.51355,-68.165714,,,246,ccd
+231479000403,231479000403,,Cave Hill Sch,elementary,PK-5,public,regular,2314790,RSU 24,1205 Eastbrook Road,Eastbrook,ME,04634,23009,44.685783,-68.286724,,,56,ccd
+231479000566,231479000566,,Mountain View Sch,elementary,PK-5,public,regular,2314790,RSU 24,542 Bert Gray Road,Sullivan,ME,04664,23009,44.555706,-68.202807,,,144,ccd
+231479000591,231479000591,,Ella Lewis Sch,elementary,PK-5,public,regular,2314790,RSU 24,15 Old Village Road,Steuben,ME,04680,23029,44.511927,-67.961157,,,83,ccd
+231479000640,231479000640,,Peninsula Sch,elementary,PK-5,public,regular,2314790,RSU 24,71 Main Street,Prospect Harbor,ME,04669,23009,44.405181,-68.031755,,,76,ccd
+231479023202,231479023202,,Sumner Middle Sch,middle,6-8,public,regular,2314790,RSU 24,2456 US Hwy 1,Sullivan,ME,04664,23009,44.51355,-68.165714,,,166,ccd
+231479100026,231479100026,,Searsport Elementary,elementary,PK-5,public,regular,2314791,RSU 20,30 Mortland Road,Searsport,ME,04974,23027,44.464196,-68.925879,,,195,ccd
+231479100768,231479100768,,Searsport District High School,high,9-12,public,regular,2314791,RSU 20,24 Mortland Road,Searsport,ME,04974,23027,44.462394,-68.925158,,,125,ccd
+231479100770,231479100770,,Searsport District Middle School,middle,6-8,public,regular,2314791,RSU 20,26 Mortland Road,Searsport,ME,04974,23027,44.463064,-68.925435,,,111,ccd
+231479300292,231479300292,,Jordan-Small Middle School,middle,5-8,public,regular,2314793,RSU 14,423 Webb's Mills Road,Raymond,ME,04071,23005,43.93724,-70.445091,,,184,ccd
+231479300503,231479300503,,Raymond Elementary School,elementary,PK-4,public,regular,2314793,RSU 14,434 Webbs Mills Road,Raymond,ME,04071,23005,43.936442,-70.449696,,,280,ccd
+231479300629,231479300629,,Windham Middle School,middle,6-8,public,regular,2314793,RSU 14,408 Gray Road,Windham,ME,04062,23005,43.788192,-70.411552,,,554,ccd
+231479300631,231479300631,,Manchester School,elementary,4-5,public,regular,2314793,RSU 14,709 Roosevelt Trail,Windham,ME,04062,23005,43.832083,-70.433793,,,403,ccd
+231479300632,231479300632,,Windham High School,high,9-12,public,regular,2314793,RSU 14,406 Gray Road,Windham,ME,04062,23005,43.786731,-70.412773,,,944,ccd
+231479301034,231479301034,,Windham Primary School,elementary,K-3,public,regular,2314793,RSU 14,404 Gray Road,Windham,ME,04062,23005,43.787963,-70.416958,,,726,ccd
+231479400077,231479400077,2302373,Caribou RegionalTechnology Ctr,other,,public,vocational,2314794,RSU 39,308 Sweden Street Suite 1,Caribou,ME,04736,23003,46.863448,-68.033672,,,,ccd+soa
+231479400111,231479400111,2302326,Caribou High School,high,9-12,public,,2314794,Regional School Unit 39,308 Sweden Street,Caribou,ME,04736,,46.863445,-68.034538,,,,soa
+231479400114,231479400114,2300092,Hilltop Elementary School,elementary,"PK, K-2",public,,2314794,Regional School Unit 39,19 Marshall Avenue,Caribou,ME,04736,,46.84544,-68.015594,,4,,soa
+231479400116,231479400116,2302294,Teague Park School,elementary,3-5,public,,2314794,Regional School Unit 39,59 Glenn Street,Caribou,ME,04736,,46.864803,-68.005524,,,,soa
+231479423170,231479423170,2303015,Caribou High School,high,9-12,public,regular,2314794,RSU 39,308 Sweden St,Caribou,ME,04736,23003,46.863448,-68.033672,3,,440,ccd+soa
+231479423171,231479423171,2303038,Teague Park School,elementary,"PK, K-3",public,,2314794,Regional School Unit 39,59 Glenn Street,Caribou,ME,04736,,46.865017,-68.005974,,,,soa
+231479423189,231479423189,2303078,Caribou Community School,elementary,PK-8,public,regular,2314794,RSU 39,24 Bennett Dr,Caribou,ME,04736,23003,46.863328,-68.005952,3,,773,ccd+soa
+231479500302,231479500302,,Rumford Elementary,elementary,PK-4,public,regular,2314795,RSU 10,121 Lincoln Avenue,Rumford,ME,04276,23017,44.5526,-70.552771,,,241,ccd
+231479500303,231479500303,,Mountain Valley High School,high,9-12,public,regular,2314795,RSU 10,799 Hancock Street,Rumford,ME,04276,23017,44.564557,-70.559729,,,422,ccd
+231479500470,231479500470,,Hartford-Sumner Elementary School,elementary,PK-6,public,regular,2314795,RSU 10,145 Main Street,Sumner,ME,04292,23017,44.362148,-70.384446,,,289,ccd
+231479500502,231479500502,,Mountain Valley Middle School,middle,5-8,public,regular,2314795,RSU 10,58 Highland Terrace,Mexico,ME,04257,23017,44.555386,-70.526977,,,367,ccd
+231479500823,231479500823,,Meroby Elementary School,elementary,PK-4,public,regular,2314795,RSU 10,21 Cross Street,Mexico,ME,04257,23017,44.556159,-70.531639,,,241,ccd
+231479501053,231479501053,,Buckfield Jr-Sr High School,high,7-12,public,regular,2314795,RSU 10,160 Morrill Street,Buckfield,ME,04220,23017,44.29888,-70.361359,,,239,ccd
+231479600102,231479600102,,Bucksport High School,high,9-12,public,regular,2314796,RSU 25,102 Broadway,Bucksport,ME,04416,23009,44.576581,-68.781926,,,359,ccd
+231479600103,231479600103,,G Herbert Jewett School,elementary,PK-K,public,regular,2314796,RSU 25,66 Bridge St,Bucksport,ME,04416,23009,44.575973,-68.787336,,,118,ccd
+231479600685,231479600685,,Bucksport Middle School,middle,5-8,public,regular,2314796,RSU 25,100 Miles Lane,Bucksport,ME,04416,23009,44.581742,-68.775622,,,291,ccd
+231479601027,231479601027,,Miles Lane School,elementary,1-4,public,regular,2314796,RSU 25,52 Miles Ln,Bucksport,ME,04416,23009,44.57942,-68.780737,,,306,ccd
+231480300291,231480300291,2302268,Rangeley Lakes Regional School,combined,PK-12,public,regular,2314803,RSU 78,43 Mendolia Road,Rangeley,ME,04970,23007,44.97341,-70.65297,4,,199,ccd+soa
+231480523133,231480523133,,Spruce Mountain Middle School,middle,6-8,public,regular,2314805,RSU 73,23 Community Drive,Jay,ME,04239,23007,44.493558,-70.201034,,,335,ccd
+231480523142,231480523142,,Spruce Mountain High School,high,9-12,public,regular,2314805,RSU 73,33 Community Drive,Jay,ME,04239,23007,44.493605,-70.199309,,,427,ccd
+231480523150,231480523150,,Spruce Mountain Elementary School,elementary,3-5,public,regular,2314805,RSU 73,12 Tiger Drive,Jay,ME,04239,23007,44.49609,-70.203411,,,297,ccd
+231480523152,231480523152,,Spruce Mountain Primary School,elementary,PK-2,public,regular,2314805,RSU 73,107 Gibbs Mill Road,Livermore,ME,04253,23001,44.437859,-70.202303,,,359,ccd
+231480600590,231480600590,,So Aroostook School,combined,PK-12,public,regular,2314806,RSU 50,922 Dyer Brook Road,Dyer Brook,ME,04747,23003,46.086582,-68.184566,,,332,ccd
+231480723136,231480723136,,Dimensions Academy,elementary,K-8,charter,regular,2314807,Community Regional Charter School,1192 West Ridge Road,Cornville,ME,04976,23025,44.891546,-69.697473,,,168,ccd
+231480723164,231480723164,,Overman Academy,high,6-12,charter,regular,2314807,Community Regional Charter School,78 Water Street Suite 2,Skowhegan,ME,04976,23025,44.76561,-69.718639,,,169,ccd
+231480723167,231480723167,,Creative Childrens Academy,elementary,PK-K,charter,regular,2314807,Community Regional Charter School,48 South Factory Street,Skowhegan,ME,04976,23025,44.759508,-69.70925,,,44,ccd
+231480823134,231480823134,,Maine Academy of Natural Sciences,high,9-12,charter,regular,2314808,Maine Academy of Natural Sciences,13 Easler Road,Hinckley,ME,04944,23025,44.661949,-69.626774,,,194,ccd
+231480900157,231480900157,,Foster Regional Applied Tech Ctr,other,,public,vocational,2314809,RSU 09,129 Seamon Rd,Farmington,ME,04938,23007,44.638287,-70.131754,,,,ccd
+231480900163,231480900163,,Cape Cod Hill Elem School,elementary,PK-5,public,regular,2314809,RSU 09,516 Cape Cod Hill Rd,New Sharon,ME,04955,23007,44.611061,-70.033258,,,170,ccd
+231480900548,231480900548,,Gerald D Cushing School,elementary,PK-1,public,regular,2314809,RSU 09,21 Cushing Dr,Wilton,ME,04294,23007,44.594866,-70.228018,,,101,ccd
+231480900549,231480900549,,Mt Blue High School,high,9-12,public,regular,2314809,RSU 09,129 Seamon Rd,Farmington,ME,04938,23007,44.638287,-70.131754,,,703,ccd
+231480900550,231480900550,,Mt Blue Middle School,middle,6-8,public,regular,2314809,RSU 09,269 Middle St,Farmington,ME,04938,23007,44.67459,-70.132277,,,507,ccd
+231480900553,231480900553,,W G Mallett School,elementary,PK-2,public,regular,2314809,RSU 09,116 Middle Street,Farmington,ME,04938,23007,44.671059,-70.147055,,,323,ccd
+231480900933,231480900933,,Academy Hill School,elementary,2-5,public,regular,2314809,RSU 09,585 Depot St,Wilton,ME,04294,23007,44.593183,-70.225917,,,182,ccd
+231480901050,231480901050,,Cascade Brook School,elementary,3-5,public,regular,2314809,RSU 09,162 Learning Ln,Farmington,ME,04938,23007,44.674989,-70.127101,,,264,ccd
+231481223141,231481223141,,Baxter Academy for Tech & Sciences,high,9-12,charter,regular,2314812,Baxter Academy for Technology and Science,185 Lancaster Street,Portland,ME,04101,23005,43.660498,-70.262019,,,373,ccd
+231481323140,231481323140,,Fiddlehead School of Arts & Science,elementary,PK-8,charter,regular,2314813,Fiddlehead School of Arts and Sciences,25 Shaker Rd,Gray,ME,04039,23005,43.887875,-70.333665,,,197,ccd
+231481400461,231481400461,,Cherryfield Elementary,elementary,PK-8,public,regular,2314814,Cherryfield Public Schools,85 School Street,Cherryfield,ME,04622,23029,44.60356,-67.934176,,,93,ccd
+231481500030,231481500030,,Samuel L Wagner Middle School,middle,5-8,public,regular,2314815,RSU 22,19 Williams Way,Winterport,ME,04496,23027,44.635956,-68.859614,,,198,ccd
+231481500164,231481500164,,Reeds Brook Middle School,middle,6-8,public,regular,2314815,RSU 22,28A Main Road South,Hampden,ME,04444,23019,44.738816,-68.842745,,,335,ccd
+231481500385,231481500385,,Earl C McGraw School,elementary,K-2,public,regular,2314815,RSU 22,20 Main Road North,Hampden,ME,04444,23019,44.74086,-68.841471,,,286,ccd
+231481500386,231481500386,,George B Weatherbee School,elementary,3-5,public,regular,2314815,RSU 22,22 Main Road North,Hampden,ME,04444,23019,44.741386,-68.840589,,,267,ccd
+231481500387,231481500387,,Hampden Academy,high,9-12,public,regular,2314815,RSU 22,89 Western Avenue,Hampden,ME,04444,23019,44.742303,-68.844396,,,761,ccd
+231481500388,231481500388,,Leroy H Smith School,elementary,PK-4,public,regular,2314815,RSU 22,319 South Main Street,Winterport,ME,04496,23027,44.633651,-68.851486,,,272,ccd
+231481500389,231481500389,,Newburgh Elementary School,other,PK-PK,public,regular,2314815,RSU 22,2220 Western Avenue,Newburgh,ME,04444,23019,44.731335,-68.979823,,,51,ccd
+231481700742,231481700742,,Athens Community School,elementary,PK-8,public,regular,2314817,Athens Public Schools,8 Fox Hill Road,Athens,ME,04912,23025,44.924118,-69.672367,,,111,ccd
+231481801035,231481801035,,Stratton Elementary School,elementary,PK-8,public,regular,2314818,Eustis Public Schools,65 School Street,Stratton,ME,04982,23007,45.143479,-70.433466,,,102,ccd
+231481923145,231481923145,,Maine Connections Academy,high,7-12,charter,regular,2314819,Maine Connections Academy,8 Science Park Road Floor 3,Scarborough,ME,04074,23005,43.60761,-70.318681,,,510,ccd
+231482000710,231482000710,,St George School,elementary,PK-8,public,regular,2314820,St George Public Schools,65 Main St,Tenants Harbor,ME,04860,23013,43.968011,-69.212738,,,197,ccd
+231482123147,231482123147,,Maine Virtual Academy,high,7-12,charter,regular,2314821,Maine Virtual Academy,6 East Chestnut Street,Augusta,ME,04330,23011,44.313039,-69.7686,,,442,ccd
+231482200048,231482200048,2300376,Troy A Howard Middle School,middle,6-8,public,regular,2314822,RSU 71,173 Lincolnville Avenue,Belfast,ME,04915,23027,44.41307,-69.02731,3,4,343,ccd+soa
+231482200440,231482200440,2300377,Belfast Area High School,high,9-12,public,regular,2314822,RSU 71,25 Lions Way,Belfast,ME,04915,23027,44.428428,-69.018076,4,1,478,ccd+soa
+231482200443,231482200443,2300378,East Belfast School,elementary,"PK, K-5",public,,2314822,Regional School Unit 71,14 Swan Lake Avenue,Belfast,ME,04915,,44.437553,-69.004768,,,,soa
+231482200446,231482200446,,Gladys Weymouth Elem School,elementary,PK-1,public,regular,2314822,RSU 71,2 South Main Street,Morrill,ME,04952,23027,44.442427,-69.146815,,,72,ccd
+231482200450,231482200450,,Ames Elementary School,elementary,2-5,public,regular,2314822,RSU 71,165 New England Road,Searsmont,ME,04973,23027,44.371392,-69.203225,,,129,ccd
+231482200556,231482200556,2300952,Captain Albert W. Stevens School,elementary,PK-5,public,regular,2314822,RSU 71,31 Elementary Avenue,Belfast,ME,04915,23027,44.41783,-69.012512,5,1,247,ccd+soa
+231482223191,231482223191,2303081,East Belfast School,elementary,PK-2,public,regular,2314822,RSU 71,14 Swan Lake Avenue,Belfast,ME,04915,23027,44.437148,-69.004643,,,87,ccd+soa
+231482223192,231482223192,,Kermit S Nickerson School,elementary,3-5,public,regular,2314822,RSU 71,18 Townhouse Road,Swanville,ME,04915,23027,44.521188,-69.002129,,,57,ccd
+231482300505,231482300505,,Andover Elementary School,elementary,PK-5,public,regular,2314823,Andover Public Schools,85 Pine St.,Andover,ME,04216,23017,44.632234,-70.752684,,,26,ccd
+231482400444,231482400444,,Edna Drinkwater School,elementary,K-8,public,regular,2314824,Northport Public Schools,56 Bayside Road,Northport,ME,04849,23027,44.383059,-68.978507,,,90,ccd
+231483123149,231483123149,,Acadia Academy School,elementary,PK-6,charter,regular,2314831,Acadia Academy,12 Westminster Street,Lewiston,ME,04240,23001,44.07482,-70.176245,,,246,ccd
+231483223155,231483223155,,Maine Arts Academy School,high,9-12,charter,regular,2314832,Maine Arts Academy,310 Cony Road,Augusta,ME,04330,23011,44.297624,-69.746297,,,237,ccd
+231483300382,231483300382,,Dirigo High School,high,9-12,public,regular,2314833,RSU 56,145 Weld Street,Dixfield,ME,04224,23017,44.540133,-70.452684,,,233,ccd
+231483300927,231483300927,,T W Kelly Dirigo Middle School,middle,6-8,public,regular,2314833,RSU 56,45 Middle School Drive,Dixfield,ME,04224,23017,44.550227,-70.453392,,,167,ccd
+231483323114,231483323114,,Dirigo Elementary School,elementary,PK-5,public,regular,2314833,RSU 56,117 Auburn Road,Peru,ME,04290,23017,44.522357,-70.45512,,,355,ccd
+231483700675,231483700675,,Sebago Elementary School,elementary,PK-5,public,regular,2314837,Sebago Public Schools,283 Sebago Road,Sebago,ME,04029,23005,43.855305,-70.63805,,,109,ccd
+231483800397,231483800397,,Katahdin Middle/High School,high,6-12,public,regular,2314838,RSU 89,800 Station Road,Stacyville,ME,04777,23019,45.924813,-68.439518,,,139,ccd
+231483800398,231483800398,,Katahdin Elementary School,elementary,PK-5,public,regular,2314838,RSU 89,805 Station Road,Stacyville,ME,04777,23019,45.926126,-68.437891,,,139,ccd
+231484123186,231484123186,,Ecology Learning Ctr,high,9-12,charter,regular,2314841,Ecology Learning Center,230 Main Street,Unity,ME,04988,23027,44.614579,-69.331315,,,105,ccd
+231484223169,231484223169,,Limestone Community School,elementary,PK-8,public,regular,2314842,Limestone Public Schools,93 High Street,Limestone,ME,04750,23003,46.906825,-67.829291,,,144,ccd
+231484400296,231484400296,,Marcia Buker School,other,,public,regular,2314844,Richmond Public Schools,28 High Street,Richmond,ME,04357,23023,44.084974,-69.806626,,,199,ccd
+231484400298,231484400298,,Richmond High School,other,,public,regular,2314844,Richmond Public Schools,132 Main Street,Richmond,ME,04357,23023,44.087558,-69.81237,,,132,ccd
+231484401008,231484401008,,Richmond Middle School,other,,public,regular,2314844,Richmond Public Schools,132 Main Street,Richmond,ME,04357,23023,44.087558,-69.81237,,,98,ccd
+A0103894,A0103894,2300897,The Little Dolphin School Foundation,elementary,PK-K,private,,,,101 County Road,Westbrook,ME,04092,,43.651089,-70.348137,,,,soa
+A0103897,A0103897,2300899,Margaret Murphy Center For Children-Main,combined,8-12,private,,,,655 Main Street,Lewiston,ME,04240,,44.118587,-70.203957,,7,,soa
+A0103899,A0103899,2300901,Midcoast Montessori School,elementary,"PK, K-3",private,,,,785 High Street,Bath,ME,04530,,43.912498,-69.819603,,,,soa
+A0103913,A0103913,2300908,Saco Island School,high,10,private,,,,Po Box 516,Biddeford,ME,04005,,43.492584,-70.453384,,,,soa
+A0103915,A0103915,2300909,The Master's House,elementary,"PK, K-5",private,,,,551 Alfred Road,Biddeford,ME,04005,,43.476501,-70.5065,,,,soa
+A0103919,A0103919,2300913,Vineyard Christian School,combined,"PK, K-12",private,,,,9 Foss Rd,Lewiston,ME,04240,,44.054867,-70.137665,,3,,soa
+A0301702,A0301702,2300941,St James School,combined,PK-8,private,,,,25 Graham Street,Biddeford,ME,04005,,43.490616,-70.459465,,7,,soa
+A0501771,A0501771,2300974,Fellowship Christian Academy,combined,"PK, K-7",private,,,,9 Bergeron Road,Greene,ME,04236,,44.143124,-70.120148,,,,soa
+A0501773,A0501773,2300975,East School,combined,"5, 7-8",private,,,,P.O. Box 15336,Portland,ME,04112,,43.659145,-70.256653,,,,soa
+A0501777,A0501777,2300964,Northeast Occupational Exchange,elementary,5-6,private,,,,22 Merchants Plaza,Bangor,ME,04401,,44.800598,-68.77095,,,,soa
+A0501778,A0501778,2301559,Open Door Christian Academy,combined,PK-12,private,,,,26 Gartley Street,Lisbon,ME,04250,,44.027531,-70.104027,,3,,soa
+A0501781,A0501781,2300965,Spurwink School-Auburn,combined,"3, 5, 7-11",private,,,,220 Danville Corner Rd,Auburn,ME,04210,,44.035942,-70.256844,,,,soa
+A0501786,A0501786,2300972,Spurwink School-Cummings,combined,8-12,private,,,,587 Ocean Avenue,Portland,ME,04103,,43.686451,-70.267296,,,,soa
+A0701084,A0701084,2300738,All Saints Catholic School,combined,PK-8,private,,,,PO BOX 1749,Bangor,ME,04402,,44.799999,-68.779999,,14,,soa
+A0701093,A0701093,2302139,Christian Academy of Portland,high,12,private,,,,1008 Congress St,Portland,ME,04102,,43.65353,-70.282066,,,,soa
+A0701152,A0701152,2302152,Sonlight Christian School,combined,"3-4, 6-9, 12",private,,,,308 Danforth St,Portland,ME,04101,,43.646065,-70.26844,,,,soa
+A0770875,A0770875,2302138,Children's Schoolhouse,elementary,"K-4, 6",private,,,,223 North St,Bath,ME,04530,,43.918087,-69.824326,,,,soa
+A0770878,A0770878,2302142,Cornerspring Children's House,elementary,K,private,,,,46 Congress St,Belfast,ME,04915,,44.42144,-69.007668,,,,soa
+A0790084,A0790084,2301092,The Children's Schoolhouse,elementary,"PK, 1-4, 6",private,,,,223 North St,Bath,ME,04530,,43.918087,-69.824326,,1,,soa
+A0790085,A0790085,2302156,The School At Sweetser - Belfast,combined,2-9,private,,,,9 School Street,Belfast,ME,04915,,44.419472,-69.011482,,,,soa
+A0901613,A0901613,2302378,Androscoggin Learning & Transition Center,combined,2-12,private,,,,31 Holbrook Road,Auburn,ME,04210,,44.173843,-70.278381,,,,soa
+A0901616,A0901616,2302380,Cornerstone Christian Academy,combined,"PK, K-12",private,,,,180 Houlton Road,Presque Isle,ME,04769,,46.640133,-67.99662,,,,soa
+A0901624,A0901624,2302386,River School,combined,8-12,private,,,,Po Box 41,Belfast,ME,04915,,44.425907,-69.006424,,,,soa
+A0901625,A0901625,2302387,Spring Harbor Academy,combined,3-10,private,,,,123 Andover Road,Westbrook,ME,04092,,43.653015,-70.339584,,,,soa
+A0901626,A0901626,2302388,Spurwink School--S Portland,combined,2-10,private,,,,341 Pine Street,South Portland,ME,04106,,43.636417,-70.240707,,,,soa
+A0901627,A0901627,2302389,Spurwink Services,combined,K-12,private,,,,899 Riverside St,Portland,ME,04103,,43.704334,-70.319763,,,,soa
+A1101154,A1101154,2302952,Florence Lombard Christian School,combined,3-8,private,,,,PO BOX 1298,Saco,ME,04072,,43.541779,-70.445038,,,,soa
+A1101163,A1101163,2302956,Margaret Murphy Center For Children-Charles,combined,1-8,private,,,,27 Charles Street,Auburn,ME,04210,,44.10162,-70.234512,,1,,soa
+A1101164,A1101164,2302957,Margaret Murphy Center For Children-Rodman,combined,n/a,private,,,,415 Rodman Road,Auburn,ME,04210,,44.079693,-70.261627,,,,soa
+A1501779,A1501779,2303046,Kidspeace National Centers of New England,combined,PK-12,private,,,,16 Kidspeace Way,Ellsworth,ME,04605,,44.590427,-68.433945,,,,soa
+A1501780,A1501780,2303047,MMCFC - Falcon,elementary,1-6,private,,,,24 Falcon Drive,Auburn,ME,04210,,44.090672,-70.249939,,,,soa
+A1501784,A1501784,2303050,St Dominic Academy-Auburn,combined,6-12,private,,,,121 Gracelawn Road,Auburn,ME,04210,,44.127457,-70.235153,,,,soa
+A1701892,A1701892,2303051,St Dominic Academy-Lewiston Campus,elementary,PK-5,private,,,,17 Baird Avenue,Lewiston,ME,04240,,44.080482,-70.193672,,,,soa
+A1790281,A1790281,2303048,Sanford Christian Academy,combined,PK-12,private,,,,47 High Street,Sanford,ME,04073,,43.441486,-70.768646,,,,soa
+A1902195,A1902195,2303056,Connections for Kids - Portland Academy,elementary,K-6,private,,,,100 Gannett Drive,South Portland,ME,04106,,43.635998,-70.355766,,,,soa
+A1902204,A1902204,2303061,Margaret Murphy Center for Childen - Mt. Auburn,combined,7-12,private,,,,180 Mount Auburn Avenue,Auburn,ME,04210,,44.121727,-70.239929,,,,soa
+A1902205,A1902205,2303062,Mirus Academy,combined,PK-9,private,,,,460 High Street,Ellsworth,ME,04605,,44.516815,-68.394211,,,,soa
+A1902209,A1902209,2303054,Center for Autism and Delvopmental Disorders,combined,1-12,private,,,,236 Gannett Drive,South Portland,ME,04106,,43.640316,-70.357635,,,,soa
+A1902211,A1902211,2303065,Spurwink-Lewiston/Auburn,combined,3-12,private,,,,581 Sabattus Street,Lewiston,ME,04240,,44.101746,-70.185059,,,,soa
+A9103347,A9103347,2300798,Apostolic Christian Academy,combined,1-11,private,,,,Po Box 98,Brewer,ME,04412,,44.796738,-68.761421,,,,soa
+A9103351,A9103351,2300896,Berean Christian Academy,combined,"4-9, 11-12",private,,,,1159 Pequawket Trl,Steep Falls,ME,04085,,43.79409,-70.651878,,,,soa
+A9103355,A9103355,2302951,Central Maine Christian Academy,combined,PK-12,private,,,,390 Main Street,Lewiston,ME,04240,,44.104523,-70.212723,,1,,soa
+A9103373,A9103373,2300805,Greater Portland Christian School,combined,PK-12,private,,,,1338 Broadway,South Portland,ME,04106,,43.629444,-70.287697,,5,,soa
+A9103390,A9103390,2300813,Seacoast Christian School,combined,K-12,private,,,,336 Main Street,South Berwick,ME,03908,,43.236,-70.810402,,9,,soa
+A9103394,A9103394,2300814,Wassookeag School,combined,2-8,private,,,,218 French Street,Bangor,ME,04401,,44.805275,-68.769485,,,,soa
+A9300441,A9300441,2300815,Cathedral School,combined,"PK, K-8",private,,,,14 Locust St,Portland,ME,04101,,43.661755,-70.253136,,3,,soa
+A9303485,A9303485,2300822,Toddy Pond School,elementary,K-2,private,,,,561 Oak Hill Rd,Belfast,ME,04915,,44.492386,-69.030838,,1,,soa
+A9303490,A9303490,2300823,Graham Lake School,combined,PK-12,private,,,,16 Kidspeace Way,Ellsworth,ME,04605,,44.590427,-68.433945,,,,soa
+A9501997,A9501997,2300887,Bangor Montessori School,elementary,PK-1,private,,,,30 Otis Street,Bangor,ME,04401,,44.80872,-68.755844,,1,,soa
+A9501999,A9501999,2300827,Dirigo Prace School,combined,8-11,private,,,,98 Russell St,Lewiston,ME,04240,,44.109501,-70.203598,,,,soa
+A9701717,A9701717,2301707,Stillwater Montessori School,elementary,PK-K,private,,,,1024 Stillwater Avenue,Old Town,ME,04468,,44.914196,-68.683983,,,,soa
+A9902150,A9902150,2300857,The Renaissance School,combined,1-8,private,,,,15 Sacred Heart Place,Auburn,ME,04210,,44.089191,-70.234505,,1,,soa
+soa-2300958,,2300958,The Discovery School,combined,"PK, K-12",private,,,,134 College Street,Lewiston,ME,04240,,44.1022,-70.210098,,,,soa
+soa-2300983,,2300983,River School Belfast,combined,8-12,private,,,,9A Beaver Street,Belfast,ME,04915,,44.425659,-69.006027,,1,,soa
+soa-2302185,,2302185,K12 International Academy,combined,K-12,private,,,,23 State House Station,Augusta,ME,04333,,44.504688,-69.780251,,,,soa
+soa-2302350,,2302350,Riverview Learning Center,combined,"PK, K-12",private,,,,221 Washington Street,Bath,ME,04530,,43.893295,-69.817116,,,,soa
+soa-2302979,,2302979,Arwo Learning Center,elementary,"PK, K-4, 6",private,,,,1037 Forest Ave Suite 6,Portland,ME,04103,,43.682812,-70.289619,,,,soa
+soa-2302986,,2302986,Sanford Christian Academy,combined,"PK, K-12",private,,,,47 High Street,Sanford,ME,04073,,43.443138,-70.767448,,,,soa
+soa-2302987,,2302987,Midcoast STEAM Microschool,elementary,K-5,private,,,,24 Lincoln St,Rockland,ME,04841,,44.105911,-69.115028,,,,soa

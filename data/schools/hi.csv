@@ -1,0 +1,450 @@
+id,nces_id,soa_id,name,level,grades,mode,type,district_id,district_name,street,city,state,zip,county_fips,lat,lng,rating,review_count,enrollment,source
+00326146,00326146,1500255,St. Anthony Junior/Senior High School,combined,7-12,private,,,,1618 Lower Main St,Wailuku,HI,96793,,20.891199,-156.496002,,7,,soa
+00326157,00326157,1500256,St Michael School,combined,PK-8,private,,,,67-340 HAONA ST,Waialua,HI,96791,,21.539227,-158.15506,,2,,soa
+00326168,00326168,1500257,Our Lady of Sorrows School,combined,K-8,private,,,,1403 California,Wahiawa,HI,96786,,21.503099,-158.015793,,,,soa
+00326179,00326179,1500258,Our Lady Of Good Counsel School,combined,PK-8,private,,,,1530 Hoolana Street,Pearl City,HI,96782,,21.405102,-157.963699,,4,,soa
+00326204,00326204,1500259,St. Joseph School,elementary,"PK, K-5",private,,,,1294 Makawao Ave,Makawao,HI,96768,,20.855427,-156.30954,,,,soa
+00326215,00326215,1500260,Sacred Hearts School & Early Learning Center,combined,PK-8,private,,,,239 Dickenson Street,Lahaina,HI,96761,,20.875751,-156.676041,,5,,soa
+00326226,00326226,1500261,St Theresa School,combined,PK-8,private,,,,PO BOX 277,Kekaha,HI,96752,,21.975454,-159.737854,,2,,soa
+00326237,00326237,1500262,St. Catherine School,combined,PK-8,private,,,,5021 KAWAIHAU RD,Kapaa,HI,96746,,22.116083,-159.502289,,1,,soa
+00326248,00326248,1500263,St Ann's Model Schools,combined,PK-8,private,,,,46 Haiku Road,Kaneohe,HI,96744,,21.421867,-157.804398,,2,,soa
+00326306,00326306,1500266,Christ The King School,elementary,"PK, K-4",private,,,,211 S Kaulauwahine St,Kahului,HI,96732,,20.88571,-156.466797,,1,,soa
+00326317,00326317,1500267,Sacred Hearts Academy,combined,"PK, K-12",private,,,,3253 Waialac Avenue,Honolulu,HI,96816,,21.2817,-157.797394,,15,,soa
+00326339,00326339,1500268,St Anthony School,combined,K-8,private,,,,640 Puuhale Road,Honolulu,HI,96819,,21.330517,-157.882294,,2,,soa
+00326361,00326361,1500269,St Francis School,combined,PK-12,private,,,,2707 Pamoa Road,Honolulu,HI,96822,,21.302773,-157.812515,,7,,soa
+00326394,00326394,1500270,St. John the Baptist Catholic School,combined,"PK, K-8",private,,,,2340 Omilo Lane,Honolulu,HI,96819,,21.3377,-157.881607,,4,,soa
+00326408,00326408,1500271,St Louis School,combined,K-12,private,,,,3142 Waialae Avenue,Honolulu,HI,96816,,21.288181,-157.809189,,1,,soa
+00326419,00326419,1500272,St Patrick School,combined,K-8,private,,,,3320 Harding Avenue,Honolulu,HI,96816,,21.284529,-157.806061,,8,,soa
+00326441,00326441,1500273,St. Theresa School,combined,PK-8,private,,,,712 North School Street,Honolulu,HI,96817,,21.324263,-157.861023,,22,,soa
+00326452,00326452,1500274,"Mary, Star Of The Sea School",combined,K-8,private,,,,4469 Malia Street,Honolulu,HI,96821,,21.28006,-157.781235,,6,,soa
+00326485,00326485,1500276,Maryknoll Grade School,combined,"PK, K-12",private,,,,1722 Dole Street,Honolulu,HI,96822,,21.3008,-157.831696,,2,,soa
+00326496,00326496,1500277,Holy Trinity School,combined,K-8,private,,,,5919 Kalanianaole Hwy,Honolulu,HI,96821,,21.282698,-157.728897,,2,,soa
+00326521,00326521,1500278,Holy Family Catholic Academy,combined,PK-8,private,,,,830 Main Street,Honolulu,HI,96818,,21.339006,-157.930542,,12,,soa
+00326532,00326532,1500279,Damien Memorial School,combined,6-12,private,,,,1401 Houghtailing Street,Honolulu,HI,96817,,21.330416,-157.867157,,5,,soa
+00326543,00326543,1500280,Cathedral Catholic Academy,combined,K-8,private,,,,1728 Nuuanu Avenue,Honolulu,HI,96817,,21.318892,-157.854477,,6,,soa
+00326554,00326554,1500281,St Joseph School,combined,PK-12,private,,,,1000 Ululani Street,Hilo,HI,96720,,19.713907,-155.084793,,3,,soa
+00326565,00326565,1500282,Our Lady Of Perpetual Help School,combined,K-8,private,,,,91-1010 N RD,Ewa Beach,HI,96706,,21.338955,-158.011978,,9,,soa
+00326576,00326576,1500283,St Elizabeth Elementary School,combined,PK-8,private,,,,99-310 MOANALUA RD,Aiea,HI,96701,,21.387106,-157.910629,,8,,soa
+00326587,00326587,1500284,St Joseph School,combined,PK-8,private,,,,94-651 FARRINGTON HWY,Waipahu,HI,96797,,21.409954,-158.035828,,4,,soa
+00326598,00326598,1500285,St. Joseph Elementary School,elementary,K-6,private,,,,999 Ululani St,Hilo,HI,96720,,19.713972,-155.08371,,,,soa
+00326601,00326601,1500286,St Anthony Grade School,combined,K-12,private,,,,1618 Lower Main Street,Wailuku,HI,96793,,20.892284,-156.496735,,2,,soa
+00326634,00326634,1500287,Iolani School,combined,K-12,private,,,,563 Kamoku Street,Honolulu,HI,96826,,21.286194,-157.824554,,11,,soa
+00326667,00326667,1500289,St Andrews Priory School,combined,K-12,private,,,,224 Queen Emma Square,Honolulu,HI,96813,,21.310265,-157.856491,,16,,soa
+00326678,00326678,1500290,Seabury Hall School,combined,6-12,private,,,,480 Olinda Road,Makawao,HI,96768,,20.841663,-156.31105,,14,,soa
+00326703,00326703,1500374,The Children's House,elementary,PK-6,private,,,,1840 Komo Mai Drive,Pearl City,HI,96782,,21.415701,-157.962357,,10,,soa
+00326714,00326714,1500430,Variety School Of Hawaii,combined,n/a,private,,,,710 Palekaua Street,Honolulu,HI,96816,,21.26363,-157.795242,,8,,soa
+00326747,00326747,1500292,Hongwanji Mission School,combined,PK-8,private,,,,1728 Pali Highway,Honolulu,HI,96813,,21.316656,-157.85289,,3,,soa
+00326769,00326769,1500294,Mid-Pacific Institute,combined,PK-12,private,,,,2445 Kaala Street,Honolulu,HI,96822,,21.303761,-157.816666,,16,,soa
+00326791,00326791,1500295,Hale Keiki School,elementary,PK-5,private,,,,153 Bougainville Drive,Honolulu,HI,96818,,21.3568,-157.93045,,26,,soa
+00326838,00326838,1500296,St. Mark Lutheran School,combined,K-8,private,,,,45-725 KAMEHAMEHA HWY,Kaneohe,HI,96744,,21.45137,-157.845062,,8,,soa
+00326849,00326849,1500297,Our Savior Lutheran School,combined,PK-8,private,,,,98-1098 MOANALUA RD,Aiea,HI,96701,,21.387106,-157.910629,,14,,soa
+00326882,00326882,1500298,Punahou School,combined,K-12,private,,,,1601 Punahou Street,Honolulu,HI,96822,,21.302879,-157.83223,,15,,soa
+00326893,00326893,1500299,La Pietra Hawaii School For Girls,combined,6-12,private,,,,2933 Poni Moi Road,Honolulu,HI,96815,,21.261272,-157.81601,,37,,soa
+00326907,00326907,1500300,Montessori Community School,elementary,PK-6,private,,,,1239 Nehoa Street,Honolulu,HI,96822,,21.308537,-157.836441,,8,,soa
+00326962,00326962,1500301,Sunset Beach Christian School,elementary,K-6,private,,,,59-578 Kamehameha Highway,Haleiwa,HI,96712,,21.655596,-158.058792,,,,soa
+00326995,00326995,1500302,"Playmate Kindergarten, Day Care",elementary,"PK, K-3",private,,,,1704 Keeaumoku Street,Honolulu,HI,96822,,21.306,-157.8349,,5,,soa
+00327015,00327015,1500304,Honolulu Waldorf School,combined,PK-12,private,,,,350 Ulua Street,Honolulu,HI,96821,,21.285557,-157.734543,,36,,soa
+00327037,00327037,1500305,Maili Bible School,combined,PK-12,private,,,,87-138 GILIPAKE ST,Waianae,HI,96792,,21.484367,-158.166992,,4,,soa
+00327048,00327048,1500306,Koolau Baptist Academy,combined,K-12,private,,,,45-633 KENEKE ST,Kaneohe,HI,96744,,21.45137,-157.845062,,18,,soa
+00327081,00327081,1500307,Kaimuki Christian School,combined,PK-12,private,,,,1117 Koko Head Avenue,Honolulu,HI,96816,,21.280802,-157.798248,,15,,soa
+00327106,00327106,1500308,Island School,combined,PK-12,private,,,,3-1875 KAUMUALII HWY,Lihue,HI,96766,,21.967201,-159.406952,,9,,soa
+00327161,00327161,1500310,Hanahauoli School,elementary,PK-6,private,,,,1922 Makiki Street,Honolulu,HI,96822,,21.30739,-157.831802,,5,,soa
+00327172,00327172,1500311,Hale O Ulu School,combined,7-12,private,,,,91-1841 FORT WEAVER RD,Ewa Beach,HI,96706,,21.338955,-158.011978,,,,soa
+00327194,00327194,1500312,Grace Bible Christian School,elementary,"PK, K-5",private,,,,1052 Ilima Drive,Honolulu,HI,96817,,21.3335,-157.856903,,1,,soa
+00327208,00327208,1500313,Doris Todd Christian Academy,combined,PK-12,private,,,,519 Baldwin Avenue,Paia,HI,96779,,20.90328,-156.369232,,5,,soa
+00327241,00327241,1500437,Assets School,combined,K-12,private,,,,1 Ohana Nui Way,Honolulu,HI,96818,,21.34128,-157.933945,,3,,soa
+00327285,00327285,1500315,Academy Of The Pacific,combined,6-12,private,,,,913 Alewa Drive,Honolulu,HI,96817,,21.33094,-157.854782,,2,,soa
+00327343,00327343,1500316,E Makaala School,elementary,PK-K,private,,,,440 West Lanikaula Street,Hilo,HI,96720,,19.703726,-155.081482,,1,,soa
+00327354,00327354,1500317,Kauai Christian Academy,combined,PK-12,private,,,,PO BOX 1121,Kilauea,HI,96754,,22.194571,-159.406952,,13,,soa
+00327365,00327365,1500318,Lanakila Baptist Elementary School,elementary,K-6,private,,,,94-1250 Waipahu Street,Waipahu,HI,96797,,21.393595,-158.000076,,7,,soa
+00327376,00327376,1500319,Haleakala Waldorf School,combined,PK-12,private,,,,4160 Lower Kula Road,Kula,HI,96790,,20.765484,-156.326736,,11,,soa
+00327398,00327398,1500320,Maui Adventist School,combined,1-8,private,,,,261 Puunene Avenue,Kahului,HI,96732,,20.88464,-156.463608,,,,soa
+00327401,00327401,1500321,Kohala Adventist School,combined,5-8,private,,,,PO BOX 99,Hawi,HI,96719,,20.228573,-155.86795,,,,soa
+00327423,00327423,1500322,Hawaiian Mission Academy K-8,combined,K-8,private,,,,1415 Makiki Street,Honolulu,HI,96814,,21.301533,-157.836929,,,,soa
+00327434,00327434,1500323,Leeward Adventist Mission School,combined,K-8,private,,,,1313 California Avenue,Wahiawa,HI,96786,,21.5016,-158.018494,,,,soa
+00327467,00327467,1500324,Mauna Loa School,combined,"PK, K-8",private,,,,172 Kapiolani Street,Hilo,HI,96720,,19.719614,-155.088654,,7,,soa
+00327478,00327478,1500325,Molokai Mission School,combined,"3-4, 7-8",private,,,,P.O. Box 248,Kaunakakai,HI,96748,,21.117092,-156.832016,,,,soa
+00327503,00327503,1500326,Hawaiian Mission Academy,high,9-12,private,,,,1438 Pensacola Street,Honolulu,HI,96822,,21.305428,-157.843445,,,,soa
+01613763,01613763,1500328,Haili Christian School,combined,PK-9,private,,,,190 Ululani Street,Hilo,HI,96720,,19.722263,-155.088913,,2,,soa
+01646948,01646948,1500329,Kona Adventist Christian School,combined,K-8,private,,,,P.O. Box 739,Captain Cook,HI,96704,,19.361601,-155.876907,,1,,soa
+02022791,02022791,1500431,Kula Kokua Intensive Learning Center,combined,K-8,private,,,,845 22nd Ave,Honolulu,HI,96816,,21.2719,-157.792007,,,,soa
+02022893,02022893,1500331,Kawaiaha'o Church School,elementary,PK-4,private,,,,872 Mission Lane,Honolulu,HI,96813,,21.303331,-157.858139,,3,,soa
+02022918,02022918,1500332,Waolani Judd Nazarene School,combined,PK-8,private,,,,408 Judd Street,Honolulu,HI,96817,,21.325258,-157.85228,,1,,soa
+02022951,02022951,1500333,Christian Academy,combined,PK-12,private,,,,3400 Moanalua Road,Honolulu,HI,96819,,21.365627,-157.902527,,7,,soa
+02023026,02023026,1500334,Hawaii Baptist Academy,high,9-12,private,,,,420 Wyllie Street,Honolulu,HI,96817,,21.329977,-157.847519,,7,,soa
+02023081,02023081,1500335,Windward Nazarene Academy,combined,PK-8,private,,,,PO BOX 1633,Kaneohe,HI,96744,,21.45137,-157.845062,,9,,soa
+02023106,02023106,1500337,Redemption Academy,combined,"PK, K-7",private,,,,423 Kamakee Street,Honolulu,HI,96814,,21.295019,-157.851059,,,,soa
+02023128,02023128,1500338,Hale Aloha Nazarene School,combined,"PK, K-9",private,,,,595 Kupulau Rd,Hilo,HI,96720,,19.676317,-155.106033,,1,,soa
+02023139,02023139,1500339,Emmanuel Lutheran School,combined,PK-8,private,,,,520 One Street,Kahului,HI,96732,,20.888357,-156.481445,,2,,soa
+02159589,02159589,1500340,Our Redeemer Lutheran School,combined,"PK, K-8",private,,,,2428 Wilder Avenue,Honolulu,HI,96822,,21.295925,-157.822815,,1,,soa
+150003000001,150003000001,,Enchanted Lake Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,770 Keolu Dr,Kailua,HI,96734,15003,21.382886,-157.732306,,,259,ccd
+150003000002,150003000002,1500002,Hauula Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,54-046 Kamehameha Hwy,Hauula,HI,96717,15003,21.606102,-157.908129,5,3,398,ccd+soa
+150003000003,150003000003,1500003,Heeia Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,46-202 Haiku Rd,Kaneohe,HI,96744,15003,21.418512,-157.80842,7,7,375,ccd+soa
+150003000004,150003000004,1500004,Kaaawa Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,51-296 Kamehameha Hwy,Kaaawa,HI,96730,15003,21.547942,-157.847046,7,1,114,ccd+soa
+150003000005,150003000005,,Kaelepulu Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,530 Keolu Dr,Kailua,HI,96734,15003,21.381273,-157.742515,,,195,ccd
+150003000006,150003000006,1500006,Kahaluu Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,47-280 Waihee Rd,Kaneohe,HI,96744,15003,21.457438,-157.845755,5,4,240,ccd+soa
+150003000007,150003000007,1500007,Kahuku High & Intermediate School,high,7-12,public,regular,1500030,Hawaii Department of Education,56-490 Kamehameha Hwy,Kahuku,HI,96731,15003,21.675348,-157.947764,4,8,1414,ccd+soa
+150003000008,150003000008,,Kailua Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,315 Kuulei Rd,Kailua,HI,96734,15003,21.394847,-157.741364,,,259,ccd
+150003000009,150003000009,,Kailua High School,high,9-12,public,regular,1500030,Hawaii Department of Education,451 Ulumanu Dr,Kailua,HI,96734,15003,21.385067,-157.74776,,,795,ccd
+150003000010,150003000010,,Kailua Intermediate School,middle,7-8,public,regular,1500030,Hawaii Department of Education,145 South Kainalu Dr,Kailua,HI,96734,15003,21.394223,-157.7363,,,719,ccd
+150003000011,150003000011,,Kainalu Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,165 Kaiholu St,Kailua,HI,96734,15003,21.412936,-157.74764,,,542,ccd
+150003000012,150003000012,,Kalaheo High School,high,9-12,public,regular,1500030,Hawaii Department of Education,730 Iliaina St,Kailua,HI,96734,15003,21.408113,-157.757387,,,882,ccd
+150003000013,150003000013,1500013,Kaneohe Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,45-495 Kamehameha Hwy,Kaneohe,HI,96744,15003,21.395775,-157.79665,6,7,526,ccd+soa
+150003000014,150003000014,1500014,Kapunahala Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,45-828 Anoi Rd,Kaneohe,HI,96744,15003,21.407999,-157.803742,9,5,422,ccd+soa
+150003000015,150003000015,,Keolu Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,1416 Keolu Dr,Kailua,HI,96734,15003,21.37168,-157.735455,,,98,ccd
+150003000016,150003000016,1500016,Governor Samuel Wilder King Intermediate School,middle,7-8,public,regular,1500030,Hawaii Department of Education,46-155 Kamehameha Hwy,Kaneohe,HI,96744,15003,21.427425,-157.805831,3,1,553,ccd+soa
+150003000017,150003000017,1500017,Laie Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,55-109 Kulanui St,Laie,HI,96762,15003,21.649163,-157.925491,5,2,685,ccd+soa
+150003000018,150003000018,,Ka'ohao Public Charter School,elementary,PK-6,charter,regular,1500030,Hawaii Department of Education,140 Alala Rd,Kailua,HI,96734,15003,21.393918,-157.725855,,,341,ccd
+150003000019,150003000019,,Maunawili Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,1465 Ulupii St,Kailua,HI,96734,15003,21.377223,-157.752124,,,350,ccd
+150003000020,150003000020,,Mokapu Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,KMCAS Bldg 1193 Mokapu Rd,Kailua,HI,96734,15003,21.444898,-157.749392,,,841,ccd
+150003000021,150003000021,1500021,Reverend Benjamin Parker Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,45-259 Waikalua Rd,Kaneohe,HI,96744,15003,21.413803,-157.798556,6,3,261,ccd+soa
+150003000022,150003000022,1500022,Blanche Pope Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,41-133 Huli St,Waimanalo,HI,96795,15003,21.328399,-157.694802,2,1,211,ccd+soa
+150003000023,150003000023,1500023,Puohala Elementary School,elementary,PK-8,public,regular,1500030,Hawaii Department of Education,45-233 Kulauli St,Kaneohe,HI,96744,15003,21.409798,-157.791346,2,2,314,ccd+soa
+150003000024,150003000024,1500024,Sunset Beach Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,59-360 Kamehameha Hwy,Haleiwa,HI,96712,15003,21.663428,-158.050109,4,,378,ccd+soa
+150003000025,150003000025,1500025,Waiahole Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,48-215 Waiahole Valley Rd,Kaneohe,HI,96744,15003,21.483061,-157.852348,3,3,106,ccd+soa
+150003000026,150003000026,1500026,Waimanalo Elementary & Intermediate School,elementary,PK-8,public,regular,1500030,Hawaii Department of Education,41-1330 Kalanianaole Hwy,Waimanalo,HI,96795,15003,21.346174,-157.71482,3,3,357,ccd+soa
+150003000027,150003000027,1500027,Ernest Bowen DeSilva Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,278 Ainako Ave,Hilo,HI,96720,15001,19.710702,-155.114399,9,1,465,ccd+soa
+150003000028,150003000028,1500028,Haaheo Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,121 Haaheo Rd,Hilo,HI,96720,15001,19.744529,-155.093322,8,3,132,ccd+soa
+150003000029,150003000029,1500029,Hilo High School,high,9-12,public,regular,1500030,Hawaii Department of Education,556 Waianuenue Ave,Hilo,HI,96720,15001,19.721774,-155.096713,4,4,1192,ccd+soa
+150003000030,150003000030,1500030,Hilo Intermediate School,middle,7-8,public,regular,1500030,Hawaii Department of Education,587 Waianuenue Ave,Hilo,HI,96720,15001,19.72014,-155.095936,7,4,486,ccd+soa
+150003000031,150003000031,1500031,Hilo Union Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,506 Waianuenue Ave,Hilo,HI,96720,15001,19.72299,-155.091669,7,2,446,ccd+soa
+150003000032,150003000032,1500032,Holualoa Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,76-5957 Mamalahoa Hwy,Holualoa,HI,96725,15001,19.616405,-155.94878,5,4,437,ccd+soa
+150003000033,150003000033,1500033,Honaunau Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,83-5360 Mamalahoa Hwy,Captain Cook,HI,96704,15001,19.450636,-155.878885,5,2,145,ccd+soa
+150003000034,150003000034,1500034,Honokaa High & Intermediate School,high,7-12,public,regular,1500030,Hawaii Department of Education,45-527 Pakalana St,Honokaa,HI,96727,15001,20.077179,-155.464148,4,4,669,ccd+soa
+150003000035,150003000035,1500035,Hookena Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,86-4355 Mamalahoa Hwy,Captain Cook,HI,96704,15001,19.386708,-155.879127,5,7,99,ccd+soa
+150003000036,150003000036,1500036,Prince Jonah Kalanianaole Elementary & Intermediate School,elementary,PK-8,public,regular,1500030,Hawaii Department of Education,27-330 Old Mamalahoa Hwy,Papaikou,HI,96781,15001,19.790308,-155.094006,4,4,244,ccd+soa
+150003000037,150003000037,1500037,Chiefess Kapiolani Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,966 Kilauea Ave,Hilo,HI,96720,15001,19.713905,-155.078346,4,4,384,ccd+soa
+150003000038,150003000038,1500038,Kau High & Pahala Elementary School,combined,PK-12,public,regular,1500030,Hawaii Department of Education,96-3150 Pikake St,Pahala,HI,96777,15001,19.201972,-155.47973,2,6,520,ccd+soa
+150003000039,150003000039,1500039,Kaumana Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,1710 Kaumana Dr,Hilo,HI,96720,15001,19.686601,-155.134755,8,3,228,ccd+soa
+150003000040,150003000040,1500040,Keaau Middle School,middle,6-8,public,regular,1500030,Hawaii Department of Education,15-565 Keaau-Pahoa Rd,Keaau,HI,96749,15001,19.621734,-155.038094,3,3,760,ccd+soa
+150003000041,150003000041,,Kealakehe Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,74-5118 Kealakaa St,Kailua-Kona,HI,96740,15001,19.668566,-155.982612,,,900,ccd
+150003000042,150003000042,1500042,Keaukaha Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,240 Desha Ave,Hilo,HI,96720,15001,19.728623,-155.044657,6,4,358,ccd+soa
+150003000043,150003000043,1500043,Kohala High School,high,9-12,public,regular,1500030,Hawaii Department of Education,54-3611 Akoni Pule Hwy,Kapaau,HI,96755,15001,20.238836,-155.818491,5,1,252,ccd+soa
+150003000044,150003000044,1500044,Konawaena Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,81-901 Onouli Rd,Kealakekua,HI,96750,15001,19.506218,-155.922237,7,5,530,ccd+soa
+150003000045,150003000045,1500045,Konawaena High School,high,9-12,public,regular,1500030,Hawaii Department of Education,81-1043 Konawaena School Rd,Kealakekua,HI,96750,15001,19.509758,-155.915333,3,2,924,ccd+soa
+150003000046,150003000046,,Laupahoehoe Community - PCS,combined,PK-12,charter,regular,1500030,Hawaii Department of Education,35-2065 Mamalahoa Hwy,Laupahoehoe,HI,96764,15001,19.979666,-155.228333,,,324,ccd
+150003000047,150003000047,1500047,Mountain View Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,18-1235 Volcano Hwy,Mountain View,HI,96771,15001,19.55411,-155.10237,5,3,484,ccd+soa
+150003000048,150003000048,1500048,Naalehu Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,95-5545 Mamalahoa Hwy,Naalehu,HI,96772,15001,19.061158,-155.579255,2,7,394,ccd+soa
+150003000049,150003000049,1500049,Paauilo Elementary & Intermediate School,combined,PK-9,public,regular,1500030,Hawaii Department of Education,43-1497 Hauola Rd,Paauilo,HI,96776,15001,20.039371,-155.372904,7,,202,ccd+soa
+150003000050,150003000050,1500050,Pahoa High & Intermediate School,high,7-12,public,regular,1500030,Hawaii Department of Education,15-3038 Puna Rd,Pahoa,HI,96778,15001,19.491144,-154.941894,2,7,758,ccd+soa
+150003000051,150003000051,1500051,Waiakea Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,180 W Puainako St,Hilo,HI,96720,15001,19.695139,-155.075093,5,5,725,ccd+soa
+150003000052,150003000052,1500052,Waiakea High School,high,9-12,public,regular,1500030,Hawaii Department of Education,155 W Kawili St,Hilo,HI,96720,15001,19.698909,-155.076625,7,7,1217,ccd+soa
+150003000053,150003000053,1500053,Waiakea Intermediate School,middle,6-8,public,regular,1500030,Hawaii Department of Education,200 W Puainako St,Hilo,HI,96720,15001,19.695254,-155.07724,4,3,854,ccd+soa
+150003000054,150003000054,1500054,Waiakeawaena Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,2420 Kilauea Ave,Hilo,HI,96720,15001,19.683444,-155.067726,8,,672,ccd+soa
+150003000055,150003000055,,Waimea Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,67-1225 Mamalahoa Hwy,Kamuela,HI,96743,15001,20.01915,-155.669873,,,456,ccd
+150003000056,150003000056,1500056,Henry Perrine Baldwin High School,high,9-12,public,regular,1500030,Hawaii Department of Education,1650 Kaahumanu Ave,Wailuku,HI,96793,15009,20.890858,-156.491099,3,7,1345,ccd+soa
+150003000057,150003000057,,Haiku Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,105 Pauwela Rd,Haiku,HI,96708,15009,20.928575,-156.321616,,,352,ccd
+150003000058,150003000058,1500058,Hana High & Elementary School,combined,PK-12,public,regular,1500030,Hawaii Department of Education,4111 Hana Hwy,Hana,HI,96713,15009,20.776853,-155.998863,7,2,400,ccd+soa
+150003000059,150003000059,1500059,Iao Intermediate School,middle,6-8,public,regular,1500030,Hawaii Department of Education,260 S Market St,Wailuku,HI,96793,15009,20.884856,-156.500318,5,3,950,ccd+soa
+150003000060,150003000060,1500060,Kahului Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,410 S Hina Ave,Kahului,HI,96732,15009,20.878521,-156.470841,8,1,814,ccd+soa
+150003000061,150003000061,1500061,King Kamehameha III Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,100 Akahele St,Lahaina,HI,96761,15009,20.962224,-156.67884,6,3,492,ccd+soa
+150003000062,150003000062,1500062,Kaunakakai Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,30 Ailoa St,Kaunakakai,HI,96748,15009,21.088548,-157.017732,4,2,274,ccd+soa
+150003000063,150003000063,1500063,Keanae Elementary School,combined,n/a,public,,1500030,Hawaii Department Of Education,4111 Hana Hwy,Hana,HI,96713,,20.78977,-156.04071,,,,soa
+150003000064,150003000064,1500064,Kihei Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,250 E Lipoa St,Kihei,HI,96753,15009,20.747704,-156.447551,5,4,733,ccd+soa
+150003000065,150003000065,1500065,Kilohana Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,Kamehameha V Hwy,Kaunakakai,HI,96748,15009,21.059478,-156.835731,6,2,79,ccd+soa
+150003000066,150003000066,,Kualapuu School - Public Conversion Charter,elementary,PK-6,charter,regular,1500030,Hawaii Department of Education,260 Farrington Hwy,Kualapuu,HI,96757,15009,21.15783,-157.04017,,,303,ccd
+150003000067,150003000067,1500067,Kula Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,5000 Kula Hwy,Kula,HI,96790,15009,20.761294,-156.329559,4,6,354,ccd+soa
+150003000068,150003000068,1500068,Lahaina Intermediate School,middle,6-8,public,regular,1500030,Hawaii Department of Education,871 Lahainaluna Rd,Lahaina,HI,96761,15009,20.886799,-156.6624,3,1,521,ccd+soa
+150003000069,150003000069,1500069,Lahainaluna High School,high,9-12,public,regular,1500030,Hawaii Department of Education,980 Lahainaluna Rd,Lahaina,HI,96761,15009,20.888993,-156.658132,3,6,870,ccd+soa
+150003000070,150003000070,1500070,Lanai High & Elementary School,combined,PK-12,public,regular,1500030,Hawaii Department of Education,555 Fraser Ave,Lanai City,HI,96763,15009,20.826139,-156.923206,3,4,567,ccd+soa
+150003000071,150003000071,1500071,Lihikai Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,335 S Papa Ave,Kahului,HI,96732,15009,20.8806,-156.484467,3,2,697,ccd+soa
+150003000072,150003000072,1500072,Makawao Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,3542 Baldwin Ave,Makawao,HI,96768,15009,20.85692,-156.313797,4,3,483,ccd+soa
+150003000073,150003000073,1500073,Maui High School,high,9-12,public,regular,1500030,Hawaii Department of Education,660 S Lono Ave,Kahului,HI,96732,15009,20.874323,-156.472451,4,6,1908,ccd+soa
+150003000074,150003000074,1500074,Maunaloa Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,128 Maunaloa Hwy,Maunaloa,HI,96770,15009,21.130993,-157.208935,5,1,43,ccd+soa
+150003000075,150003000075,,Molokai High School,high,9-12,public,regular,1500030,Hawaii Department of Education,2140 Farrington Ave,Hoolehua,HI,96729,15009,21.163578,-157.0483,,,332,ccd
+150003000076,150003000076,1500076,Paia Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,955 Baldwin Ave,Paia,HI,96779,15009,20.900581,-156.363352,3,1,423,ccd+soa
+150003000077,150003000077,1500077,Pukalani Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,2945 Iolani St,Pukalani,HI,96768,15009,20.83986,-156.345749,8,5,440,ccd+soa
+150003000079,150003000079,1500078,Waihee Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,2125 Kahekili Hwy,Wailuku,HI,96793,15009,20.9341,-156.514181,8,11,585,ccd+soa
+150003000080,150003000080,1500079,Wailuku Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,355 S High St,Wailuku,HI,96793,15009,20.883272,-156.505543,4,2,559,ccd+soa
+150003000081,150003000081,1500080,Eleele Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,4750 Uliuli Rd,Eleele,HI,96705,15007,21.91001,-159.58366,2,2,385,ccd+soa
+150003000082,150003000082,1500081,Hanalei Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,5-5415 Kuhio Hwy,Hanalei,HI,96714,15007,22.19989,-159.502373,7,2,218,ccd+soa
+150003000083,150003000083,1500082,Kalaheo Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,4400 Maka Rd,Kalaheo,HI,96741,15007,21.923298,-159.520895,5,1,365,ccd+soa
+150003000084,150003000084,1500083,Kapaa Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,4886 Kawaihau Rd,Kapaa,HI,96746,15007,22.089753,-159.313533,3,4,824,ccd+soa
+150003000085,150003000085,1500084,Kapaa High School,high,9-12,public,regular,1500030,Hawaii Department of Education,4695 Mailihuna Rd,Kapaa,HI,96746,15007,22.091075,-159.311509,8,3,1038,ccd+soa
+150003000086,150003000086,1500085,Kauai High School,high,9-12,public,regular,1500030,Hawaii Department of Education,3577 Lala Rd,Lihue,HI,96766,15007,21.958728,-159.359981,7,4,1036,ccd+soa
+150003000088,150003000088,1500086,Kekaha Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,8140 Kekaha Rd,Kekaha,HI,96752,15007,21.971836,-159.716254,7,1,347,ccd+soa
+150003000089,150003000089,1500087,Kilauea Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,2440 Kolo Rd,Kilauea,HI,96754,15007,22.206232,-159.409366,6,5,291,ccd+soa
+150003000090,150003000090,1500088,Koloa Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,3223 Poipu Rd,Koloa,HI,96756,15007,21.898524,-159.467437,5,2,344,ccd+soa
+150003000091,150003000091,1500089,Niihau High & Elementary School,combined,PK-12,public,regular,1500030,Hawaii Department of Education,c/o Waimea High School 9707 Tsuchiya Rd,Waimea,HI,96796,15007,21.95781,-159.668121,,,20,ccd+soa
+150003000092,150003000092,1500090,Waimea Canyon Middle School,middle,6-8,public,regular,1500030,Hawaii Department of Education,9555 Huakai Rd,Waimea,HI,96796,15007,21.961502,-159.67256,1,,485,ccd+soa
+150003000093,150003000093,1500091,Waimea High School,high,9-12,public,regular,1500030,Hawaii Department of Education,9707 Tsuchiya Rd,Waimea,HI,96796,15007,21.95781,-159.668121,6,6,759,ccd+soa
+150003000094,150003000094,1500092,Elsie H Wilcox Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,4319 Hardy St,Lihue,HI,96766,15007,21.97548,-159.364255,3,3,724,ccd+soa
+150003000096,150003000096,1500093,Hawaii School for the Deaf and Blind,combined,PK-12,public,special,1500030,Hawaii Department of Education,3440 Leahi Ave,Honolulu,HI,96815,15003,21.272619,-157.814692,,3,52,ccd+soa
+150003000098,150003000098,,Olomana School,high,7-12,public,alternative,1500030,Hawaii Department of Education,42-522 Kalanianaole Hwy,Kailua,HI,96734,15003,21.371806,-157.748972,,,78,ccd
+150003000099,150003000099,,Mililani Mauka Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,95-1111 Makaikai St,Mililani,HI,96789,15003,21.47105,-158.001355,,,652,ccd
+150003000100,150003000100,1500097,Castle High School,high,9-12,public,regular,1500030,Hawaii Department of Education,45-386 Kaneohe Bay Dr,Kaneohe,HI,96744,15003,21.40318,-157.794653,4,7,1036,ccd+soa
+150003000101,150003000101,,Aikahi Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,281 Ilihau St,Kailua,HI,96734,15003,21.425254,-157.750152,,,483,ccd
+150003000102,150003000102,,Mililani High School,high,9-12,public,regular,1500030,Hawaii Department of Education,95-1200 Meheula Pkwy,Mililani,HI,96789,15003,21.453997,-158.009303,,,2432,ccd
+150003000103,150003000103,1500100,Moanalua High School,high,9-12,public,regular,1500030,Hawaii Department of Education,2825 Ala Ilima St,Honolulu,HI,96819,15003,21.347097,-157.899688,8,15,1933,ccd+soa
+150003000104,150003000104,1500101,Moanalua Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,1337 Mahiole St,Honolulu,HI,96819,15003,21.349266,-157.891695,8,9,678,ccd+soa
+150003000105,150003000105,,Mililani Waena Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,95-502 Kipapa Dr,Mililani,HI,96789,15003,21.455487,-158.010535,,,679,ccd
+150003000106,150003000106,,Mililani Uka Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,94-380 Kuahelani Ave,Mililani,HI,96789,15003,21.437438,-158.01505,,,694,ccd
+150003000107,150003000107,1500104,Makalapa Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,4435 Salt Lake Blvd,Honolulu,HI,96818,15003,21.361413,-157.928704,5,16,592,ccd+soa
+150003000108,150003000108,1500105,Leilehua High School,high,9-12,public,regular,1500030,Hawaii Department of Education,1515 California Ave,Wahiawa,HI,96786,15003,21.501015,-158.012252,5,3,1581,ccd+soa
+150003000109,150003000109,1500106,Waiau Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,98-450 Hookanike St,Pearl City,HI,96782,15003,21.398551,-157.953693,8,10,479,ccd+soa
+150003000110,150003000110,1500107,Waianae High School,high,9-12,public,regular,1500030,Hawaii Department of Education,85-251 Farrington Hwy,Waianae,HI,96792,15003,21.455422,-158.199658,2,7,1643,ccd+soa
+150003000111,150003000111,1500108,Waianae Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,85-220 McArthur St,Waianae,HI,96792,15003,21.446028,-158.18449,5,2,412,ccd+soa
+150003000112,150003000112,1500109,Pohakea Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,91-750 Fort Weaver Rd,Ewa Beach,HI,96706,15003,21.314312,-158.009965,6,5,499,ccd+soa
+150003000113,150003000113,1500110,Pearl City Highlands School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,1419 Waimanalo Home Rd,Pearl City,HI,96782,15003,21.403361,-157.965211,6,7,551,ccd+soa
+150003000114,150003000114,1500111,Pearl City High School,high,9-12,public,regular,1500030,Hawaii Department of Education,2100 Hookiekie St,Pearl City,HI,96782,15003,21.413747,-157.951379,8,11,1418,ccd+soa
+150003000115,150003000115,1500112,Pearl City Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,1090 Waimano Home Rd,Pearl City,HI,96782,15003,21.395245,-157.972183,8,24,405,ccd+soa
+150003000116,150003000116,1500113,Palisades Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,2306 Auhuhu St,Pearl City,HI,96782,15003,21.425554,-157.952639,9,5,386,ccd+soa
+150003000117,150003000117,1500114,Nanakuli High & Intermediate School,high,7-12,public,regular,1500030,Hawaii Department of Education,89-980 Nanakuli Ave,Waianae,HI,96792,15003,21.387965,-158.132015,3,4,954,ccd+soa
+150003000118,150003000118,1500115,Nanakuli Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,89-778 Haleakala Ave,Waianae,HI,96792,15003,21.386096,-158.136049,3,,369,ccd+soa
+150003000119,150003000119,1500116,Nanaikapono Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,89-153 Mano Ave,Waianae,HI,96792,15003,21.383128,-158.143766,1,2,690,ccd+soa
+150003000120,150003000120,1500117,Momilani Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,2130 Hookiekie St,Pearl City,HI,96782,15003,21.412827,-157.954726,10,,407,ccd+soa
+150003000121,150003000121,1500118,Mauka Lani Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,92-1300 Panana St,Kapolei,HI,96707,15003,21.358692,-158.083462,3,8,538,ccd+soa
+150003000122,150003000122,1500119,Manana Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,1147 Kumano St,Pearl City,HI,96782,15003,21.408503,-157.971536,10,3,275,ccd+soa
+150003000123,150003000123,1500120,Makakilo Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,92-675 Anipeahi St,Kapolei,HI,96707,15003,21.344432,-158.084966,7,8,453,ccd+soa
+150003000124,150003000124,1500121,Makaha Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,84-200 Ala Naauao Pl,Waianae,HI,96792,15003,21.470602,-158.212311,5,3,403,ccd+soa
+150003000125,150003000125,1500122,Maili Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,87-360 Kulaaupuni St,Waianae,HI,96792,15003,21.419904,-158.172514,3,4,605,ccd+soa
+150003000126,150003000126,1500123,Lehua Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,791 Lehua Ave,Pearl City,HI,96782,15003,21.388977,-157.971126,9,11,254,ccd+soa
+150003000127,150003000127,1500124,Kaimiloa Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,91-1028 Kaunolu St,Ewa Beach,HI,96706,15003,21.319369,-158.008992,7,3,648,ccd+soa
+150003000128,150003000128,1500125,Iroquois Point Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,5553 Cormorant Ave,Ewa Beach,HI,96706,15003,21.320009,-157.982067,3,12,573,ccd+soa
+150003000129,150003000129,1500126,Ilima Intermediate School,middle,7-8,public,regular,1500030,Hawaii Department of Education,91-884 Fort Weaver Rd,Ewa Beach,HI,96706,15003,21.31679,-158.011534,4,9,700,ccd+soa
+150003000130,150003000130,1500127,Honowai Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,94-600 Honowai St,Waipahu,HI,96797,15003,21.383701,-158.02611,6,4,579,ccd+soa
+150003000131,150003000131,1500128,Highlands Intermediate School,middle,7-8,public,regular,1500030,Hawaii Department of Education,1460 Hoolaulea St,Pearl City,HI,96782,15003,21.401076,-157.962492,5,7,842,ccd+soa
+150003000132,150003000132,1500129,Ewa Beach Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,91-740 Papipi Rd,Ewa Beach,HI,96706,15003,21.315341,-158.014845,4,9,731,ccd+soa
+150003000133,150003000133,1500130,Ewa Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,91-1280 Renton Rd,Ewa Beach,HI,96706,15003,21.344431,-158.034345,5,1,1136,ccd+soa
+150003000134,150003000134,1500131,James Campbell High School,high,9-12,public,regular,1500030,Hawaii Department of Education,91-980 North Rd,Ewa Beach,HI,96706,15003,21.315597,-158.007986,5,8,2875,ccd+soa
+150003000135,150003000135,1500132,Barbers Point Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,3001 Boxer Rd,Kapolei,HI,96707,15003,21.322188,-158.081968,2,12,541,ccd+soa
+150003000136,150003000136,1500133,August Ahrens Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,94-1170 Waipahu St,Waipahu,HI,96797,15003,21.393624,-158.002345,5,2,1175,ccd+soa
+150003000137,150003000137,1500134,Major Sheldon Wheeler Middle School,middle,6-8,public,regular,1500030,Hawaii Department of Education,2 Wheeler Army Airfield,Wahiawa,HI,96786,15003,21.486776,-158.037845,10,17,697,ccd+soa
+150003000138,150003000138,1500135,Major Sheldon Wheeler Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,1 Wheeler Army Airfield,Wahiawa,HI,96786,15003,21.487,-158.039,6,13,628,ccd+soa
+150003000139,150003000139,1500136,Gustav H Webling Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,99-370 Paihi St,Aiea,HI,96701,15003,21.381169,-157.920458,6,5,435,ccd+soa
+150003000140,150003000140,1500137,Waimalu Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,98-825 Moanalua Rd,Aiea,HI,96701,15003,21.390305,-157.950086,8,3,342,ccd+soa
+150003000141,150003000141,1500138,Waialua High & Intermediate School,high,7-12,public,regular,1500030,Hawaii Department of Education,67-160 Farrington Hwy,Waialua,HI,96791,15003,21.565419,-158.126209,5,3,608,ccd+soa
+150003000142,150003000142,1500139,Waialua Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,67-020 Waialua Beach Rd,Waialua,HI,96791,15003,21.575296,-158.121339,4,11,435,ccd+soa
+150003000143,150003000143,1500140,Wahiawa Middle School,middle,6-8,public,regular,1500030,Hawaii Department of Education,275 Rose St,Wahiawa,HI,96786,15003,21.494311,-158.018525,3,9,686,ccd+soa
+150003000144,150003000144,1500141,Wahiawa Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,1402 Glen Ave,Wahiawa,HI,96786,15003,21.504836,-158.017923,6,3,425,ccd+soa
+150003000145,150003000145,1500142,Sergeant Samuel K Solomon Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,1 Schofield Barracks,Wahiawa,HI,96786,15003,21.49026,-158.072741,3,17,750,ccd+soa
+150003000146,150003000146,1500143,Major General William R Shafter Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,2 Fort Shafter,Honolulu,HI,96819,15003,21.341735,-157.885057,8,17,390,ccd+soa
+150003000147,150003000147,1500144,Alvah A Scott Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,98-1230 Moanalua Rd,Aiea,HI,96701,15003,21.382363,-157.9332,7,3,425,ccd+soa
+150003000148,150003000148,1500145,Salt Lake Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,1131 Ala Lilikoi St,Honolulu,HI,96818,15003,21.35164,-157.911877,9,6,659,ccd+soa
+150003000149,150003000149,1500146,Red Hill Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,1265 Ala Kula Pl,Honolulu,HI,96819,15003,21.368511,-157.899505,8,17,416,ccd+soa
+150003000150,150003000150,1500147,Admiral Arthur W Radford High School,high,9-12,public,regular,1500030,Hawaii Department of Education,4361 Salt Lake Blvd,Honolulu,HI,96818,15003,21.359537,-157.928105,9,7,1231,ccd+soa
+150003000151,150003000151,1500148,Pearl Ridge Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,98-940 Moanalua Rd,Aiea,HI,96701,15003,21.388534,-157.944971,7,11,404,ccd+soa
+150003000152,150003000152,1500149,Pearl Harbor Kai Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,1 C Ave,Honolulu,HI,96818,15003,21.348813,-157.937799,8,19,390,ccd+soa
+150003000153,150003000153,1500150,Pearl Harbor Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,1 Moanalua Ridge,Honolulu,HI,96818,15003,21.346549,-157.930222,7,9,446,ccd+soa
+150003000154,150003000154,1500151,Admiral Chester W Nimitz Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,520 Main St,Honolulu,HI,96818,15003,21.34087,-157.935273,9,19,583,ccd+soa
+150003000155,150003000155,1500152,Mokulele Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,250 Aupaka St,Honolulu,HI,96818,15003,21.34312,-157.94107,5,12,225,ccd+soa
+150003000156,150003000156,1500153,Moanalua Middle School,middle,7-8,public,regular,1500030,Hawaii Department of Education,1289 Mahiole St,Honolulu,HI,96819,15003,21.349623,-157.89341,6,8,788,ccd+soa
+150003000157,150003000157,1500154,Ahuimanu Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,47-470 Hui Aeko Pl,Kaneohe,HI,96744,15003,21.434611,-157.830889,5,13,276,ccd+soa
+150003000158,150003000158,1500155,Waipahu Intermediate School,middle,7-8,public,regular,1500030,Hawaii Department of Education,94-455 Farrington Hwy,Waipahu,HI,96797,15003,21.381308,-158.013472,5,3,1147,ccd+soa
+150003000159,150003000159,1500156,Waipahu Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,94-465 Waipahu St,Waipahu,HI,96797,15003,21.384715,-158.015618,7,2,853,ccd+soa
+150003000160,150003000160,1500157,Kalihi Kai Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,626 McNeill St,Honolulu,HI,96817,15003,21.326689,-157.877832,7,4,542,ccd+soa
+150003000161,150003000161,1500158,Waipahu High School,high,9-12,public,regular,1500030,Hawaii Department of Education,94-1211 Farrington Hwy,Waipahu,HI,96797,15003,21.389251,-157.993039,5,6,2516,ccd+soa
+150003000162,150003000162,1500159,Kalihi Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,2471 Kula Kolea Dr,Honolulu,HI,96819,15003,21.352661,-157.861181,2,3,183,ccd+soa
+150003000163,150003000163,1500160,Kalani High School,high,9-12,public,regular,1500030,Hawaii Department of Education,4680 Kalanianaole Hwy,Honolulu,HI,96821,15003,21.279228,-157.77329,9,8,1375,ccd+soa
+150003000164,150003000164,1500161,King David Kalakaua Middle School,middle,6-8,public,regular,1500030,Hawaii Department of Education,821 Kalihi St,Honolulu,HI,96819,15003,21.328604,-157.87613,6,2,889,ccd+soa
+150003000165,150003000165,1500162,Princess Victoria Kaiulani Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,783 North King St,Honolulu,HI,96817,15003,21.321464,-157.867498,6,2,256,ccd+soa
+150003000166,150003000166,1500163,Kapolei Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,91-1119 Kamaaha Lp,Kapolei,HI,96707,15003,21.334239,-158.064212,6,8,686,ccd+soa
+150003000167,150003000167,,Kipapa Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,95-076 Kipapa Dr,Mililani,HI,96789,15003,21.461221,-158.012469,,,504,ccd
+150003000168,150003000168,1500165,Kaala Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,130 California Ave,Wahiawa,HI,96786,15003,21.493993,-158.036618,5,4,383,ccd+soa
+150003000169,150003000169,1500166,Iliahi Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,2035 California Ave,Wahiawa,HI,96786,15003,21.505011,-157.998743,4,3,336,ccd+soa
+150003000170,150003000170,1500167,Lt Col Horrace Meek Hickam Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,Manzelman Cir,Honolulu,HI,96818,15003,21.343244,-157.963051,9,23,541,ccd+soa
+150003000171,150003000171,1500168,Helemano Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,1001 Ihi Ihi Ave,Wahiawa,HI,96786,15003,21.51406,-158.022962,5,7,435,ccd+soa
+150003000172,150003000172,1500169,Haleiwa Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,66-505 Haleiwa Rd,Haleiwa,HI,96712,15003,21.584523,-158.113912,6,8,223,ccd+soa
+150003000173,150003000173,1500170,Daniel K Inouye Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,Waianae & Ayres Ave,Wahiawa,HI,96786,15003,21.499049,-158.056543,5,18,659,ccd+soa
+150003000174,150003000174,1500171,Aliamanu Middle School,middle,7-8,public,regular,1500030,Hawaii Department of Education,3271 Salt Lake Blvd,Honolulu,HI,96818,15003,21.34299,-157.914655,4,45,777,ccd+soa
+150003000175,150003000175,1500172,Aliamanu Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,3265 Salt Lake Blvd,Honolulu,HI,96818,15003,21.342676,-157.913276,8,15,643,ccd+soa
+150003000176,150003000176,1500173,Aiea Intermediate School,middle,7-8,public,regular,1500030,Hawaii Department of Education,99-600 Kulawea St,Aiea,HI,96701,15003,21.380552,-157.923878,6,7,518,ccd+soa
+150003000177,150003000177,1500174,Aiea High School,high,9-12,public,regular,1500030,Hawaii Department of Education,98-1276 Ulune St,Aiea,HI,96701,15003,21.384469,-157.929743,6,11,891,ccd+soa
+150003000178,150003000178,1500175,Aiea Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,99-370 Moanalua Rd,Aiea,HI,96701,15003,21.375725,-157.928003,2,4,288,ccd+soa
+150003000179,150003000179,1500176,Mayor John H Wilson Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,4945 Kilauea Ave,Honolulu,HI,96816,15003,21.282109,-157.784689,5,7,519,ccd+soa
+150003000180,150003000180,1500177,President George Washington Middle School,middle,6-8,public,regular,1500030,Hawaii Department of Education,1633 South King St,Honolulu,HI,96826,15003,21.296351,-157.83553,8,14,604,ccd+soa
+150003000181,150003000181,1500178,Wailupe Valley Elementary School,elementary,"PK, K-5",public,,1500030,Hawaii Department Of Education,939 Hind Iuka Dr,Honolulu,HI,96821,,21.292112,-157.754074,,,,soa
+150003000182,150003000182,1500179,Waikiki Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,3710 Leahi Ave,Honolulu,HI,96815,15003,21.26817,-157.814399,7,4,571,ccd+soa
+150003000183,150003000183,,Waialae Elementary - PCS,elementary,PK-5,charter,regular,1500030,Hawaii Department of Education,1045 19th Ave,Honolulu,HI,96816,15003,21.276647,-157.792207,,,500,ccd
+150003000184,150003000184,1500181,Robert Louis Stevenson Middle School,middle,6-8,public,regular,1500030,Hawaii Department of Education,1202 Prospect St,Honolulu,HI,96822,15003,21.310488,-157.840599,6,11,548,ccd+soa
+150003000185,150003000185,1500182,Royal Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,1519 Queen Emma St,Honolulu,HI,96813,15003,21.311938,-157.85383,3,8,313,ccd+soa
+150003000186,150003000186,1500183,President Theodore Roosevelt High School,high,9-12,public,regular,1500030,Hawaii Department of Education,1120 Nehoa St,Honolulu,HI,96822,15003,21.310443,-157.837222,7,3,1337,ccd+soa
+150003000187,150003000187,1500184,Puuhale Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,345 Puuhale Rd,Honolulu,HI,96819,15003,21.327379,-157.884507,5,1,249,ccd+soa
+150003000188,150003000188,1500185,Pauoa Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,2301 Pauoa Rd,Honolulu,HI,96813,15003,21.318761,-157.844071,6,1,357,ccd+soa
+150003000189,150003000189,1500186,Palolo Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,2106 10th Ave,Honolulu,HI,96816,15003,21.299406,-157.792489,4,1,263,ccd+soa
+150003000190,150003000190,1500187,Nuuanu Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,3055 Puiwa Ln,Honolulu,HI,96817,15003,21.335706,-157.834033,5,3,307,ccd+soa
+150003000191,150003000191,1500188,Noelani Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,2655 Woodlawn Dr,Honolulu,HI,96822,15003,21.305992,-157.811559,6,4,419,ccd+soa
+150003000192,150003000192,1500189,Niu Valley Middle School,middle,6-8,public,regular,1500030,Hawaii Department of Education,310 Halemaumau St,Honolulu,HI,96821,15003,21.285746,-157.74037,8,15,817,ccd+soa
+150003000193,150003000193,1500190,President William McKinley High School,high,9-12,public,regular,1500030,Hawaii Department of Education,1039 South King St,Honolulu,HI,96814,15003,21.299808,-157.848716,3,4,1328,ccd+soa
+150003000194,150003000194,1500191,Manoa Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,3155 Manoa Rd,Honolulu,HI,96822,15003,21.316597,-157.808685,8,2,545,ccd+soa
+150003000195,150003000195,1500192,King William Lunalilo Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,810 Pumehana St,Honolulu,HI,96826,15003,21.292404,-157.832773,4,5,268,ccd+soa
+150003000196,150003000196,1500193,Maemae Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,319 Wyllie St,Honolulu,HI,96817,15003,21.328272,-157.847764,8,9,664,ccd+soa
+150003000197,150003000197,1500194,President Abraham Lincoln Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,615 Auwaiolimu St,Honolulu,HI,96813,15003,21.312814,-157.840574,8,4,376,ccd+soa
+150003000198,150003000198,1500195,Linapuni Elementary School,elementary,PK-1,public,regular,1500030,Hawaii Department of Education,1434 Linapuni St,Honolulu,HI,96819,15003,21.338933,-157.877258,,,127,ccd+soa
+150003000199,150003000199,1500196,Queen Lydia Liliuokalani Elementary School,elementary,"PK, K-6",public,,1500030,Hawaii Department Of Education,3633 Waialae Ave,Honolulu,HI,96816,,21.281948,-157.797455,,3,,soa
+150003000200,150003000200,1500197,Princess Miriam K Likelike Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,1618 Palama St,Honolulu,HI,96817,15003,21.325119,-157.863499,3,,253,ccd+soa
+150003000201,150003000201,1500198,King Liholiho Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,3430 Maunaloa Ave,Honolulu,HI,96816,15003,21.279089,-157.806466,8,7,457,ccd+soa
+150003000202,150003000202,1500199,Lanakila Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,717 North Kuakini St,Honolulu,HI,96817,15003,21.326795,-157.860999,9,2,317,ccd+soa
+150003000203,150003000203,1500200,Prince Jonah Kuhio Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,2759 South King St,Honolulu,HI,96826,15003,21.289101,-157.819783,4,6,187,ccd+soa
+150003000204,150003000204,1500201,Koko Head Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,189 Lunalilo Home Rd,Honolulu,HI,96825,15003,21.275057,-157.704533,7,10,302,ccd+soa
+150003000205,150003000205,1500202,Prince David Kawananakoa Middle School,middle,6-8,public,regular,1500030,Hawaii Department of Education,49 Funchal St,Honolulu,HI,96813,15003,21.3197,-157.8512,4,13,595,ccd+soa
+150003000206,150003000206,1500203,Kauluwela Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,1486 Aala St,Honolulu,HI,96817,15003,21.31901,-157.858834,5,3,446,ccd+soa
+150003000207,150003000207,1500204,Kapalama Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,1601 North School St,Honolulu,HI,96817,15003,21.334635,-157.869215,8,3,510,ccd+soa
+150003000208,150003000208,1500205,Kamiloiki Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,7788 Hawaii Kai Dr,Honolulu,HI,96825,15003,21.294695,-157.685247,8,9,391,ccd+soa
+150003000209,150003000209,1500206,Kalihi Waena Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,1240 Gulick Ave,Honolulu,HI,96819,15003,21.336013,-157.87575,6,,453,ccd+soa
+150003000210,150003000210,1500207,Kalihi Uka Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,2411 Kalihi St,Honolulu,HI,96819,15003,21.345436,-157.86203,6,2,240,ccd+soa
+150003000211,150003000211,1500208,Kaimuki Middle School,middle,6-8,public,regular,1500030,Hawaii Department of Education,631 18th Ave,Honolulu,HI,96816,15003,21.269938,-157.797179,9,7,1006,ccd+soa
+150003000212,150003000212,1500209,Kaimuki High School,high,9-12,public,regular,1500030,Hawaii Department of Education,2705 Kaimuki Ave,Honolulu,HI,96816,15003,21.286492,-157.81653,3,6,550,ccd+soa
+150003000213,150003000213,1500210,President Thomas Jefferson Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,324 Kapahulu Ave,Honolulu,HI,96815,15003,21.273181,-157.818673,8,11,351,ccd+soa
+150003000214,150003000214,1500211,Hokulani Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,2940 Kamakini St,Honolulu,HI,96816,15003,21.291803,-157.812978,9,8,250,ccd+soa
+150003000215,150003000215,1500212,Kahala Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,4559 Kilauea Ave,Honolulu,HI,96816,15003,21.273545,-157.784563,5,14,311,ccd+soa
+150003000216,150003000216,1500213,Kaewai Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,1929 Kamehameha IV Rd,Honolulu,HI,96819,15003,21.344829,-157.869043,7,,258,ccd+soa
+150003000217,150003000217,1500214,Queen Kaahumanu Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,1141 Kinau St,Honolulu,HI,96814,15003,21.302458,-157.843795,3,5,440,ccd+soa
+150003000218,150003000218,1500215,William P Jarrett Middle School,middle,6-8,public,regular,1500030,Hawaii Department of Education,1903 Palolo Ave,Honolulu,HI,96816,15003,21.297481,-157.796968,7,3,287,ccd+soa
+150003000219,150003000219,1500216,Hahaione Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,595 Pepeekeo St,Honolulu,HI,96825,15003,21.296215,-157.709951,6,13,511,ccd+soa
+150003000220,150003000220,1500217,Mayor Joseph J Fern Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,1121 Middle St,Honolulu,HI,96819,15003,21.338491,-157.881811,6,,394,ccd+soa
+150003000221,150003000221,1500218,Governor Wallace Rider Farrington High School,high,9-12,public,regular,1500030,Hawaii Department of Education,1564 North King St,Honolulu,HI,96817,15003,21.330988,-157.873522,3,5,2072,ccd+soa
+150003000222,150003000222,1500219,Governor Sanford B Dole Middle School,middle,6-8,public,regular,1500030,Hawaii Department of Education,1803 Kam IV Rd,Honolulu,HI,96819,15003,21.342523,-157.870415,3,7,568,ccd+soa
+150003000223,150003000223,1500220,Princess Ruth Keelikolani Middle School,middle,6-8,public,regular,1500030,Hawaii Department of Education,1302 Queen Emma St,Honolulu,HI,96813,15003,21.311735,-157.856581,6,7,372,ccd+soa
+150003000225,150003000225,1500221,Aliiolani Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,1240 7th Ave,Honolulu,HI,96816,15003,21.286816,-157.80518,7,9,228,ccd+soa
+150003000226,150003000226,1500222,Ala Wai Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,503 Kamoku St,Honolulu,HI,96826,15003,21.284985,-157.826931,3,5,347,ccd+soa
+150003000227,150003000227,1500223,Aina Haina Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,801 W Hind Dr,Honolulu,HI,96821,15003,21.279296,-157.757053,7,12,369,ccd+soa
+150003000228,150003000228,1500224,Henry J Kaiser High School,high,9-12,public,regular,1500030,Hawaii Department of Education,511 Lunalilo Home Rd,Honolulu,HI,96825,15003,21.284058,-157.695891,8,4,1088,ccd+soa
+150003000229,150003000229,1500225,Waianae Intermediate School,middle,7-8,public,regular,1500030,Hawaii Department of Education,85-626 Farrington Hwy,Waianae,HI,96792,15003,21.453181,-158.191874,3,4,785,ccd+soa
+150003000230,150003000230,1500226,Leihoku Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,86-285 Leihoku St,Waianae,HI,96792,15003,21.438774,-158.174393,8,10,787,ccd+soa
+150003000231,150003000231,1500227,Kanoelani Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,94-1091 Oli Lp,Waipahu,HI,96797,15003,21.416277,-157.99825,7,4,742,ccd+soa
+150003000232,150003000232,,Kahakai Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,76-147 Royal Poinciana Dr,Kailua-Kona,HI,96740,15001,19.614318,-155.977718,,,538,ccd
+150003000233,150003000233,1500229,Samuel Enoka Kalama Intermediate School,middle,6-8,public,regular,1500030,Hawaii Department of Education,120 Makani Rd,Makawao,HI,96768,15009,20.850564,-156.320938,5,10,937,ccd+soa
+150003000234,150003000234,1500230,Pahoa Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,15-3030 Puna Rd,Pahoa,HI,96778,15001,19.492126,-154.943222,4,7,394,ccd+soa
+150003000235,150003000235,,Kealakehe Intermediate School,middle,6-8,public,regular,1500030,Hawaii Department of Education,74-5062 Onipaa St,Kailua-Kona,HI,96740,15001,19.669643,-155.984387,,,690,ccd
+150003000236,150003000236,1500232,Kahuku Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,56-170 Pualalea St,Kahuku,HI,96731,15003,21.674357,-157.950775,2,2,349,ccd+soa
+150003000237,150003000237,1500233,Princess Nahienaena Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,816 Niheu St,Lahaina,HI,96761,15009,20.887931,-156.663619,2,,515,ccd+soa
+150003000238,150003000238,1500234,Lokelani Intermediate School,middle,6-8,public,regular,1500030,Hawaii Department of Education,1401 Liloa Dr,Kihei,HI,96753,15009,20.745833,-156.448308,3,9,489,ccd+soa
+150003000239,150003000239,1500235,Kaleiopuu Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,94-665 Kaaholo St,Waipahu,HI,96797,15003,21.391344,-158.027812,6,6,739,ccd+soa
+150003000240,150003000240,,Kamaile Academy PCS,combined,PK-12,charter,regular,1500030,Hawaii Department of Education,85-180 Ala Akau St,Waianae,HI,96792,15003,21.457018,-158.194873,,,901,ccd
+150003000241,150003000241,1500237,Maui Waena Intermediate School,middle,6-8,public,regular,1500030,Hawaii Department of Education,795 Onehee Ave,Kahului,HI,96732,15009,20.874035,-156.485142,5,2,1126,ccd+soa
+150003000242,150003000242,1500238,King Kaumualii Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,4381 Hanamaulu Rd,Lihue,HI,96766,15007,21.996412,-159.351039,6,,524,ccd+soa
+150003000243,150003000243,1500239,Jefferson School Orthopedic Unit,elementary,"PK, K-5",public,,1500030,Hawaii Department Of Education,324 Kapahulu Ave,Honolulu,HI,96815,,21.272638,-157.81813,,,,soa
+150003000244,150003000244,1500240,Keonepoko Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,15-890 Kahakai Blvd,Pahoa,HI,96778,15001,19.525557,-154.926622,4,7,552,ccd+soa
+150003000246,150003000246,1500242,Anuenue School,combined,PK-12,public,regular,1500030,Hawaii Department of Education,2528 10th Ave,Honolulu,HI,96816,15003,21.304205,-157.789977,7,10,450,ccd+soa
+150003000247,150003000247,1500243,Waikoloa Elementary and Middle School,elementary,PK-8,public,regular,1500030,Hawaii Department of Education,68-1730 Hooko St,Waikoloa,HI,96738,15001,19.946387,-155.790645,5,11,728,ccd+soa
+150003000248,150003000248,1500244,Holomua Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,91-1561 Keaunui Dr,Ewa Beach,HI,96706,15003,21.339194,-158.020032,5,7,1092,ccd+soa
+150003000249,150003000249,1500245,Honokaa Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,45-534 Pakalana St,Honokaa,HI,96727,15001,20.075455,-155.464772,5,6,376,ccd+soa
+150003000250,150003000250,1500246,Kohala Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,54-3609 Akoni Pule  Hwy,Kapaau,HI,96755,15001,20.237765,-155.81908,6,1,374,ccd+soa
+150003000251,150003000251,1500247,King Kekaulike High School,high,9-12,public,regular,1500030,Hawaii Department of Education,121 Kula Hwy,Pukalani,HI,96768,15009,20.827897,-156.327074,4,4,1233,ccd+soa
+150003000252,150003000252,1500248,Konawaena Middle School,middle,6-8,public,regular,1500030,Hawaii Department of Education,81-1045 Konawaena School Rd,Kealakekua,HI,96750,15001,19.510069,-155.914744,5,3,614,ccd+soa
+150003000253,150003000253,1500249,Kamalii Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,180 Kealii Alanui,Kihei,HI,96753,15009,20.721268,-156.44036,5,13,383,ccd+soa
+150003000254,150003000254,,Kealakehe High School,high,9-12,public,regular,1500030,Hawaii Department of Education,74-5000 Puohulihuli St,Kailua-Kona,HI,96740,15001,19.669007,-155.99934,,,1397,ccd
+150003000255,150003000255,1500251,Kapaa Middle School,middle,6-8,public,regular,1500030,Hawaii Department of Education,4867 Olohena Rd,Kapaa,HI,96746,15007,22.078693,-159.328324,2,10,523,ccd+soa
+150003000256,150003000256,,Mililani Middle School,middle,6-8,public,regular,1500030,Hawaii Department of Education,95-1140 Lehiwa Dr,Mililani,HI,96789,15003,21.475585,-157.988471,,,1672,ccd
+150003000257,150003000257,1500253,Waikele Elementary School,elementary,PK-6,public,regular,1500030,Hawaii Department of Education,94-1035 Kukula St,Waipahu,HI,96797,15003,21.402519,-158.012706,9,2,515,ccd+soa
+150003000258,150003000258,1500254,Keaau Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,16-680 Keaau-Pahoa Rd,Keaau,HI,96749,15001,19.613366,-155.035263,1,5,821,ccd+soa
+150003000259,150003000259,1500382,Kapolei Middle School,middle,6-8,public,regular,1500030,Hawaii Department of Education,91-5335 Kapolei Pkwy,Kapolei,HI,96707,15003,21.332847,-158.057623,7,9,738,ccd+soa
+150003000260,150003000260,1500383,Keaau High School,high,9-12,public,regular,1500030,Hawaii Department of Education,16-725 Keaau-Pahoa Rd,Keaau,HI,96749,15001,19.612481,-155.031565,5,5,1014,ccd+soa
+150003000261,150003000261,1500384,Kapolei High School,high,9-12,public,regular,1500030,Hawaii Department of Education,91-5007 Kapolei Pkwy,Kapolei,HI,96707,15003,21.328834,-158.06871,5,6,1898,ccd+soa
+150003000262,150003000262,,Connections - New Century PCS,combined,K-12,charter,regular,1500030,Hawaii Department of Education,174 Kamehameha Ave,Hilo,HI,96720,15001,19.725277,-155.08656,,,346,ccd
+150003000263,150003000263,,Kanu o ka Aina - New Century PCS,combined,K-12,charter,regular,1500030,Hawaii Department of Education,64-1043 Hiiaka St,Kamuela,HI,96743,15001,20.016148,-155.652684,,,625,ccd
+150003000264,150003000264,,Na Wai Ola - PCS,elementary,PK-6,charter,regular,1500030,Hawaii Department of Education,18-1355 Volcano Hwy,Mountain View,HI,96771,15001,19.5489,-155.108411,,,97,ccd
+150003000265,150003000265,,West Hawaii Explorations Academy,high,6-12,charter,regular,1500030,Hawaii Department of Education,73-4500 Kahilihili St,Kailua-Kona,HI,96740,15001,19.714,-156.036404,,,275,ccd
+150003000266,150003000266,1500389,Chiefess Kamakahelei Middle School,middle,6-8,public,regular,1500030,Hawaii Department of Education,4431 Nuhou St,Lihue,HI,96766,15007,21.967234,-159.388179,5,4,846,ccd+soa
+150003000267,150003000267,1500392,Kohala Middle School,middle,6-8,public,regular,1500030,Hawaii Department of Education,53-4155 Akoni Pule Hwy,Kapaau,HI,96755,15001,20.227305,-155.778459,5,3,165,ccd+soa
+150003000268,150003000268,,Waimea Middle - PCCS,middle,6-8,charter,regular,1500030,Hawaii Department of Education,67-1229 Mamalahoa Hwy,Kamuela,HI,96743,15001,20.01824,-155.669052,,,209,ccd
+150003000269,150003000269,,Kula Aupuni Niihau A Kahelelani Aloha - NCPCS,combined,PK-12,charter,regular,1500030,Hawaii Department of Education,8315 Kekaha Rd Suite K,Kekaha,HI,96752,15007,21.969257,-159.710955,,,45,ccd
+150003000270,150003000270,,Halau Ku Mana - A New Century PCS,high,5-12,charter,regular,1500030,Hawaii Department of Education,2101 Makiki Heights Dr,Honolulu,HI,96822,15003,21.312832,-157.829534,,,125,ccd
+150003000271,150003000271,,Voyager - A Public Charter School,elementary,K-8,charter,regular,1500030,Hawaii Department of Education,2428 Wilder Ave,Honolulu,HI,96822,15003,21.29592,-157.822901,,,258,ccd
+150003000273,150003000273,,University Laboratory School,combined,K-12,charter,regular,1500030,Hawaii Department of Education,1776 University Ave UHS Building 3 Room 121,Honolulu,HI,96822,15003,21.297947,-157.821646,,,446,ccd
+150003000274,150003000274,,Myron B. Thompson Academy - New Century PCS,combined,K-12,charter,regular,1500030,Hawaii Department of Education,1040 Richards St Suite 220,Honolulu,HI,96813,15003,21.307678,-157.859793,,,464,ccd
+150003000275,150003000275,,Hakipuu Academy,high,5-12,charter,regular,1500030,Hawaii Department of Education,45-720 Keaahala Rd Cottage #1,Kaneohe,HI,96744,15003,21.408472,-157.811078,,,65,ccd
+150003000276,150003000276,,Ke Kula o Samuel M Kamakau - A Laboratory PCS,combined,PK-12,charter,regular,1500030,Hawaii Department of Education,46-500 Kuneki St,Kaneohe,HI,96744,15003,21.405324,-157.825409,,,140,ccd
+150003000277,150003000277,,Innovations - PCS,elementary,K-8,charter,regular,1500030,Hawaii Department of Education,75-5815 Queen Kaahumanu Hwy,Kailua-Kona,HI,96740,15001,19.632031,-155.974707,,,240,ccd
+150003000278,150003000278,,Ke Ana Laahana - PCS,high,7-12,charter,regular,1500030,Hawaii Department of Education,160 Baker Ave,Hilo,HI,96720,15001,19.733868,-155.035553,,,26,ccd
+150003000279,150003000279,,Kihei Charter School,combined,K-12,charter,regular,1500030,Hawaii Department of Education,650 Lipoa Pkwy,Kihei,HI,96753,15009,20.748221,-156.436248,,,676,ccd
+150003000280,150003000280,,Ke Kula Niihau o Kekaha Learning Center,combined,PK-12,charter,regular,1500030,Hawaii Department of Education,8135 Kekaha Rd,Kekaha,HI,96752,15007,21.972798,-159.715428,,,43,ccd
+150003000281,150003000281,,Volcano School of Arts & Sciences - A Community PCS,combined,PK-12,charter,regular,1500030,Hawaii Department of Education,99-128 Old Volcano Rd,Volcano,HI,96785,15001,19.423863,-155.241402,,,308,ccd
+150003000282,150003000282,,Hawaii Academy of Arts & Science PCS,combined,K-12,charter,regular,1500030,Hawaii Department of Education,15-1397 Post Office Rd,Pahoa,HI,96778,15001,19.501048,-154.944526,,,708,ccd
+150003000283,150003000283,,Ka Umeke Kaeo - PCS,combined,PK-12,charter,regular,1500030,Hawaii Department of Education,1500 Kalanianaole Ave,Hilo,HI,96720,15001,19.7342,-155.035787,,,275,ccd
+150003000284,150003000284,,Ke Kula o Nawahiokalaniopuu Iki - Laboratory PCS,elementary,PK-8,charter,regular,1500030,Hawaii Department of Education,16-120 Opukahaia St Suite 2,Keaau,HI,96749,15001,19.605813,-155.028882,,,527,ccd
+150003000285,150003000285,,Mililani Ike Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,95-1330 Lehiwa Dr,Mililani,HI,96789,15003,21.479547,-157.986059,,,459,ccd
+150003000286,150003000286,,Ka Waihona o ka Naauao - PCS,elementary,K-8,charter,regular,1500030,Hawaii Department of Education,89-195 Farrington Hwy,Waianae,HI,96792,15003,21.379575,-158.144202,,,626,ccd
+150003000287,150003000287,1500412,Ke Kula o Ehunuikaimalino,combined,PK-12,public,regular,1500030,Hawaii Department of Education,81-1041 Konawaena School Rd,Kealakekua,HI,96750,15001,19.509265,-155.917695,10,2,284,ccd+soa
+150003000288,150003000288,,Kua o ka La - NCPCS,elementary,PK-8,charter,regular,1500030,Hawaii Department of Education,345 Makalika,Hilo,HI,96720,15001,19.672087,-155.055056,,,185,ccd
+150003000289,150003000289,,Kanuikapono - PCS,combined,K-12,charter,regular,1500030,Hawaii Department of Education,4333 Kukuihale Rd,Anahola,HI,96703,15007,22.138744,-159.301637,,,202,ccd
+150003000290,150003000290,,Molokai Middle School,middle,7-8,public,regular,1500030,Hawaii Department of Education,2175 Lihipali Ave,Hoolehua,HI,96729,15009,21.164088,-157.047725,,,189,ccd
+150003000291,150003000291,1500663,Keoneula Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,91-970 Kaileolea Dr,Ewa Beach,HI,96706,15003,21.323454,-158.020481,7,18,878,ccd+soa
+150003000292,150003000292,1500662,Pomaikai Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,4650 S Kamehameha Ave,Kahului,HI,96732,15009,20.864856,-156.487461,7,4,585,ccd+soa
+150003000293,150003000293,,Kona Pacific - PCS,elementary,PK-8,charter,regular,1500030,Hawaii Department of Education,79-7595 Mamalahoa Hwy,Kealakekua,HI,96750,15001,19.520021,-155.915824,,,178,ccd
+150003000294,150003000294,,Kawaikini - NCPCS,combined,K-12,charter,regular,1500030,Hawaii Department of Education,3-1821 J Kaumualii Hwy,Lihue,HI,96766,15007,21.968167,-159.399772,,,168,ccd
+150003000295,150003000295,,Hawaii Technology Academy - PCS,combined,K-12,charter,regular,1500030,Hawaii Department of Education,94-450 Mokuola St,Waipahu,HI,96797,15003,21.387435,-158.007369,,,1605,ccd
+150003000296,150003000296,1500681,Ewa Makai Middle School,middle,6-8,public,regular,1500030,Hawaii Department of Education,91-6291 Kapolei Pkwy,Ewa Beach,HI,96706,15003,21.322899,-158.027322,6,2,1253,ccd+soa
+150003000297,150003000297,1500848,Puu Kukui Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,3700 Kehalani Mauka Parkway,Wailuku,HI,96793,15009,20.8769,-156.508284,2,2,719,ccd+soa
+150003000298,150003000298,,School for Examining Essential Questions of Sustainability,middle,6-8,charter,regular,1500030,Hawaii Department of Education,1728 Nuuanu Ave,Honolulu,HI,96817,15003,21.318848,-157.854502,,,178,ccd
+150003000299,150003000299,,Malama Honua Charter School,elementary,K-8,charter,regular,1500030,Hawaii Department of Education,41-054 Ehukai St Suite 200,Waimanalo,HI,96795,15003,21.339034,-157.702317,,,166,ccd
+150003000300,150003000300,1500852,Hookele Elementary School,elementary,PK-5,public,regular,1500030,Hawaii Department of Education,91-511 Kunehi St,Kapolei,HI,96707,15003,21.327297,-158.072383,8,3,767,ccd+soa
+150003000302,150003000302,,Kapolei Charter School by Goodwill Hawaii,high,9-12,charter,regular,1500030,Hawaii Department of Education,2140 Lauwiliwili St,Kapolei,HI,96706,15003,21.318517,-158.091082,,,138,ccd
+150003000303,150003000303,,Kamalani Academy,elementary,PK-8,charter,regular,1500030,Hawaii Department of Education,1403 California Ave,Wahiawa,HI,96786,15003,21.50179,-158.015561,,,112,ccd
+150003000304,150003000304,,Alaka'i O Kaua'i Charter School,elementary,K-7,charter,regular,1500030,Hawaii Department of Education,2-4035 Kaumualii Hwy,Koloa,HI,96756,15007,21.962163,-159.47826,,,221,ccd
+150003000305,150003000305,,DreamHouse Ewa Beach,middle,6-10,charter,regular,1500030,Hawaii Department of Education,91-1245 Franklin D Roosevelt Ave #A,Kapolei,HI,96707,15003,21.322179,-158.077688,,,400,ccd
+150003000306,150003000306,1500878,Honouliuli Middle School,middle,6-8,public,regular,1500030,Hawaii Department of Education,91-559 Maunakapu St,Ewa Beach,HI,96706,15003,21.344634,-158.047993,3,1,814,ccd+soa
+150003000307,150003000307,1500879,Kulanihakoi High School,other,9-10,public,regular,1500030,Hawaii Department of Education,901 Piilani Hwy,Kihei,HI,96753,15009,20.761748,-156.446869,,,144,ccd+soa
+A0102965,A0102965,1500432,Adventist Malama Elementary School,combined,K-8,private,,,,86-072 FARRINGTON HWY,Waianae,HI,96792,,21.484367,-158.166992,,1,,soa
+A0102968,A0102968,1500433,Grace Christian Academy,combined,"PK, K-11",private,,,,99-833 Iwaena Street,Aiea,HI,96701,,21.372299,-157.914001,,,,soa
+A0102972,A0102972,1500416,Kamehameha Schools Hawaii Campus,combined,K-12,private,,,,16-714 Volcano Road,Keaau,HI,96749,,19.6112,-155.048004,,5,,soa
+A0102974,A0102974,1500418,Kamehameha Schools Maui,combined,K-12,private,,,,270 Aapueo Parkway,Makawao,HI,96768,,20.82147,-156.339127,,2,,soa
+A0102976,A0102976,1500420,Maryknoll School,combined,"PK, K-12",private,,,,1402 Punahou Street,Honolulu,HI,96822,,21.3013,-157.833603,,10,,soa
+A0301292,A0301292,1500438,Pearl Harbor Christian Academy,combined,PK-8,private,,,,94-1044 WAIPIO UKA ST,Waipahu,HI,96797,,21.409954,-158.035828,,18,,soa
+A0307448,A0307448,1500439,Abundant Life School,elementary,"PK, K-6",private,,,,650 Kilani Avenue,Wahiawa,HI,96786,,21.498703,-158.028671,,3,,soa
+A0307449,A0307449,1500440,Aikane O Hokulani,elementary,"PK, K-6",private,,,,2940 Kamakini St,Honolulu,HI,96816,,21.2908,-157.813293,,1,,soa
+A0307452,A0307452,1500442,Seagull School-Kapolei,elementary,"PK, K-1",private,,,,531 Farrington Highway,Kapolei,HI,96707,,21.344069,-158.116531,,1,,soa
+A0501476,A0501476,1500453,Hawaii Baptist Academy - Elementary,elementary,K-6,private,,,,21 Bates Street,Honolulu,HI,96817,,21.321449,-157.852631,,4,,soa
+A0501481,A0501481,1500457,Olelo Christian Academy,combined,PK-9,private,,,,PO BOX 3965,Lihue,HI,96766,,21.967201,-159.406952,,3,,soa
+A0501482,A0501482,1500671,Pacific Buddhist Academy,high,9-12,private,,,,1754 Lusitana Street,Honolulu,HI,96813,,21.316116,-157.851318,,9,,soa
+A0501483,A0501483,1500454,Samuel Mac Smith Christian School,elementary,K-6,private,,,,515 Main Street,Honolulu,HI,96818,,21.340509,-157.93605,,,,soa
+A0509228,A0509228,1500436,Island Pacific Academy,combined,K-12,private,,,,909 Haumea Street,Kapolei,HI,96707,,21.33346,-158.080505,,52,,soa
+A0700791,A0700791,1500664,Akaula School,combined,5-11,private,,,,PO BOX 2098,Kaunakakai,HI,96748,,21.11709,-156.832016,,1,,soa
+A0700792,A0700792,1500841,Calvary By The Sea School,elementary,PK-K,private,,,,5339 Kalanianaʻole Highway,Honolulu,HI,96821,,21.27795,-157.7491,,,,soa
+A0700795,A0700795,1500667,High School of the Pacific,high,9-12,private,,,,79-7486 Mamalahoa Hwy,Kealakekua,HI,96750,,19.531839,-155.926086,,,,soa
+A0700796,A0700796,1500669,Ho'omana Hou School,high,9-12,private,,,,PO BOX 2047,Kaunakakai,HI,96748,,21.11709,-156.832016,,,,soa
+A0700797,A0700797,1500668,Honolulu Waldorf School,combined,PK-12,private,,,,350 Ulua Street,Honolulu,HI,96821,,21.285557,-157.734543,,4,,soa
+A0700800,A0700800,1500275,Maryknoll School,combined,K-12,private,,,,1526 Alexander Street,Honolulu,HI,96822,,21.300903,-157.83046,,4,,soa
+A0700801,A0700801,1500670,Maui Preparatory Academy,combined,PK-12,private,,,,4910 HONOAPIILANI HWY,Lahaina,HI,96761,,20.926662,-156.677185,,11,,soa
+A0700804,A0700804,1500683,St John The Baptist Catholic School,combined,PK-8,private,,,,2340 Omilo Lane,Honolulu,HI,96819,,21.337837,-157.881393,,,,soa
+A0792023,A0792023,1500666,Carden Academy of Maui,combined,PK-8,private,,,,55 Makaena Place,Makawao,HI,96768,,20.8272,-156.33049,,6,,soa
+A0792024,A0792024,1500450,Isaiah Academy for Excellence,combined,4-12,private,,,,432 Waiehu Beach Road,Wailuku,HI,96793,,20.9062,-156.485703,,,,soa
+A0901384,A0901384,1500676,American Renaissance Academy,combined,K-12,private,,,,PO BOX 75357,Kapolei,HI,96707,,21.34873,-158.083527,,31,,soa
+A0901385,A0901385,1500685,Calvary Chapel Christian School,combined,K-12,private,,,,98-1016 KOMO MAI DR,Aiea,HI,96701,,21.387106,-157.910629,,,,soa
+A0971007,A0971007,1500688,Friendshp Christian Schools At Youth Center Campus,combined,PK-12,private,,,,91-1207 RENTON RD,Ewa Beach,HI,96706,,21.338955,-158.011978,,1,,soa
+A1100922,A1100922,1500458,Huakailani School for Girls,combined,K-8,private,,,,45-035 KANEOHE BAY DR,Kaneohe,HI,96744,,21.45137,-157.845062,,17,,soa
+A1100923,A1100923,1500844,Kahuahana Christian School,combined,3-10,private,,,,Po Box 532554,Kihei,HI,96753,,20.759167,-156.45723,,,,soa
+A1100924,A1100924,1500846,Kona Adventist Christian School,combined,K-8,private,,,,PO BOX 739,Captain Cook,HI,96704,,19.251886,-155.808502,,,,soa
+A1100925,A1100925,1500873,Lanakila Baptist Schools,elementary,K-6,private,,,,94-1250 WAIPAHU ST,Waipahu,HI,96797,,21.409954,-158.035828,,,,soa
+A1301213,A1301213,1500863,Kahalu'u Christian School,combined,4-10,private,,,,47-528 KAMEHAMEHA HWY A,Kaneohe,HI,96744,,21.45137,-157.845062,,,,soa
+A1301218,A1301218,1500876,New Hope Christian School,combined,PK-7,private,,,,94-050 FARRINGTON HWY STE C-2,Waipahu,HI,96797,,21.409954,-158.035828,,,,soa
+A1501498,A1501498,1500860,Ark of Safety Christian Academy,combined,K-8,private,,,,85-179 WAIANAE VALLEY RD,Waianae,HI,96792,,21.484367,-158.166992,,,,soa
+A1701397,A1701397,1500866,Mana'o'io Baptist Academy,combined,PK-12,private,,,,164 Fleming Road,Lahaina,HI,96761,,20.893854,-156.681503,,,,soa
+A1770988,A1770988,1500867,Manoa Japanese Language School,elementary,K-5,private,,,,2804 East Manoa Road,Honolulu,HI,96822,,21.309044,-157.811874,,,,soa
+A1901580,A1901580,1500871,Asia Pacific International School,combined,K-12,private,,,,54-230 KAMEHAMEHA HWY,Hauula,HI,96717,,21.570799,-157.892746,,,,soa
+A1901591,A1901591,1500877,St Anthony School,combined,K-12,private,,,,1618 Lower Main Street,Wailuku,HI,96793,,20.892284,-156.496735,,,,soa
+A9102265,A9102265,1500444,Christian Liberty School,combined,PK-12,private,,,,16-675 MILO ST,Keaau,HI,96749,,19.605303,-155.024582,,2,,soa
+A9102269,A9102269,1500345,Ho'ala School,combined,K-12,private,,,,1067 California Avenue,Wahiawa,HI,96786,,21.497721,-158.02301,,14,,soa
+A9102271,A9102271,1500346,Holy Nativity School,combined,PK-8,private,,,,5286 Kalanianaʻole Highway,Honolulu,HI,96821,,21.278646,-157.752045,,7,,soa
+A9102272,A9102272,1500347,Kaahumanu Hou Christian School,combined,K-12,private,,,,777 Mokulele Highway,Kahului,HI,96732,,20.876154,-156.459122,,,,soa
+A9102275,A9102275,1500348,Kauai Pacific School,elementary,"PK, K-6",private,,,,4480 Hookui Rd,Kilauea,HI,96754,,22.203566,-159.407181,,,,soa
+A9102277,A9102277,1500349,Malamalama Waldorf School,combined,PK-8,private,,,,HC 3 BOX 13068,Keaau,HI,96749,,19.605303,-155.024582,,23,,soa
+A9102280,A9102280,1500351,Lutheran High School Of Hawaii,high,9-12,private,,,,1404 University Avenue,Honolulu,HI,96822,,21.295923,-157.82164,,4,,soa
+A9102281,A9102281,1500352,Soto Academy,elementary,K-6,private,,,,1708 Nuuanu Avenue,Honolulu,HI,96817,,21.31852,-157.85495,,5,,soa
+A9102283,A9102283,1500353,Varsity International School,combined,7-12,private,,,,"2617 South King St., 3-D",Honolulu,HI,96826,,21.2917,-157.821503,,3,,soa
+A9701344,A9701344,1500357,Clearview Christian Girl School,middle,6-8,private,,,,Po Box 880678,Pukalani,HI,96788,,20.84,-156.339996,,1,,soa
+A9701349,A9701349,1500361,Kula High & Intermediate School,combined,7-12,private,,,,4551 Kapuna Road,Kilauea,HI,96754,,22.1894,-159.361694,,2,,soa
+A9701350,A9701350,1500362,Lanakila Baptist Junior/Senior High School,combined,7-12,private,,,,91-1219 RENTON RD,Ewa Beach,HI,96706,,21.338955,-158.011978,,13,,soa
+A9901542,A9901542,1500445,Friendship Christian Schools,combined,6-12,private,,,,91-1130 RENTON RD,Ewa Beach,HI,96706,,21.338955,-158.011978,,10,,soa
+A9901545,A9901545,1500378,Maranatha Christian Church & Academy,combined,"PK, K-12",private,,,,127 N Circle Mauka Street,Wahiawa,HI,96786,,21.507883,-158.020599,,,,soa
+A9901547,A9901547,1500380,Kamehameha Schools Kapalama Campus,combined,K-12,private,,,,2010 Princess Drive,Honolulu,HI,96817,,21.337925,-157.85614,,4,,soa
+A9901548,A9901548,1500423,Victory Christian Academy,combined,"PK, K-12",private,,,,420 N Wakea Ave,Kahului,HI,96732,,20.899599,-156.482605,,,,soa
+AA000804,AA000804,1500363,Kahili Adventist School,combined,PK-8,private,,,,PO BOX 1147,Kapaa,HI,96746,,22.116083,-159.502289,,,,soa
+AA000958,AA000958,1500366,Montessori School of Maui,combined,PK-8,private,,,,2933 Baldwin Avenue,Makawao,HI,96768,,20.868763,-156.320984,,,,soa
+BB080591,BB080591,1500665,Calvary Chapel Christian School,combined,K-7,private,,,,98-1016 Komo Mai Dr,Aiea,HI,96701,,21.399582,-157.948318,,3,,soa
+BB160947,BB160947,1500859,Accelerations Learning Center,combined,K-12,private,,,,1012 Piikoi Street,Honolulu,HI,96814,,21.300287,-157.844086,,,,soa
+BB160964,BB160964,1500862,Hawaii Baptist Academy,combined,K-12,private,,,,2429 Pali Highway,Honolulu,HI,96817,,21.32795,-157.844803,,,,soa
+BB160973,BB160973,1500868,Maryknoll School,combined,PK-12,private,,,,1526 Alexander Street,Honolulu,HI,96822,,21.300903,-157.83046,,,,soa
+BB200680,BB200680,1500875,Mauna Loa School,combined,PK-8,private,,,,172 Kapiolani Street,Hilo,HI,96720,,19.71954,-155.088638,,,,soa
+K9301861,K9301861,1500602,Montessori Hale O Keiki,combined,PK-8,private,,,,PO BOX 2348,Kihei,HI,96753,,20.713224,-156.439056,,5,,soa
+K9301865,K9301865,1500370,Trinity Lutheran School,combined,PK-8,private,,,,1611 California Avenue,Wahiawa,HI,96786,,21.501711,-158.0103,,14,,soa
+K9301874,K9301874,1500425,L Robert Allen Montessori,elementary,PK-K,private,,,,3140 Waialae Avenue,Honolulu,HI,96816,,21.290421,-157.807281,,,,soa
+K9301879,K9301879,1500426,St Philomena Early Learning Center,elementary,K,private,,,,3300 Ala Laulani Street,Honolulu,HI,96818,,21.346098,-157.914795,,11,,soa
+K9301881,K9301881,1500428,Star Of The Sea Early Learning Center,elementary,PK-K,private,,,,4470 Aliikoa Street,Honolulu,HI,96821,,21.278952,-157.781021,,3,,soa
+soa-1500390,,1500390,Ka Waihona O Ka Na`auao Charter School,elementary,K-3,private,,,,85-1429 Wai`anae Valley Road,Waianae,HI,96792,,21.464199,-158.1604,,4,,soa
+soa-1500451,,1500451,Virtual Academy Middle School,middle,7-8,private,,,,29 W. Kanamele,Wailuku,HI,96793,,20.8615,-156.502808,,,,soa
+soa-1500678,,1500678,K12 International Academy,combined,K-12,private,,,,1390 Miller Street,Honolulu,HI,96813,,21.309252,-157.855148,,,,soa
+soa-1500679,,1500679,The Keystone School,combined,6-12,private,,,,1390 Miller Street,Honolulu,HI,96813,,21.309252,-157.855148,,,,soa
+soa-1500680,,1500680,Global Technology High School,high,9-12,private,,,,"2050 Main Street, Unit 1C",Wailuku,HI,96793,,20.88781,-156.502548,,,,soa
+soa-1500849,,1500849,Asia Pacific International School,combined,K-12,private,,,,54-230 Kamehameha Highway,Hauula,HI,96717,,21.617075,-157.913879,,6,,soa
