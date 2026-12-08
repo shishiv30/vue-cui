@@ -21,13 +21,15 @@
 		display: none;
 	}
 
-	&:hover {
+	&:hover,
+	&.hover {
 		--pin-scale: 1.12;
 		--map-marker-index: var(--ui-map-marker-hover-index);
 	}
 
 	&.dot,
-	&.dot:hover {
+	&.dot:hover,
+	&.dot.hover {
 		--pin-scale: 0.5;
 	}
 
@@ -38,6 +40,54 @@
 
 	&.dot.on {
 		--pin-scale: 1;
+	}
+
+	// POI: a small dot with a white ring, the same at every zoom; with an icon it is the open home
+	&.poi {
+		--pin-scale: 1;
+
+		.pin.poi-dot {
+			box-sizing: border-box;
+			width: 14px;
+			height: 14px;
+			min-width: 14px;
+			padding: 0;
+			line-height: 1;
+			border: 3px solid var(--color-root-bg);
+			box-shadow: 0 0 0 1px var(--map-pin-color-bg);
+
+			&.has-icon {
+				width: 28px;
+				height: 28px;
+				min-width: 28px;
+				border-width: 2px;
+				font-size: var(--font-size-5);
+			}
+
+			// imageview: any image (a photo, the Street View panorama) as a circle, no padding or ring
+			&.imageview-dot {
+				width: 96px;
+				height: 96px;
+				min-width: 96px;
+				border: 0;
+				padding: 0;
+				overflow: hidden;
+				cursor: default;
+
+				img {
+					display: block;
+					width: 100%;
+					height: 100%;
+					border-radius: 50%;
+					object-fit: cover;
+				}
+			}
+		}
+
+		&:hover,
+		&.on {
+			--pin-scale: 1.15;
+		}
 	}
 
 	&.group.on,
@@ -169,8 +219,8 @@
 	position: relative;
 	// lets the panel clamp itself to the map width (cqw)
 	container-type: inline-size;
-	width: var(--map-width, 100%);
-	height: var(--map-height, 100%);
+	width: 100%;
+	height: calc(100dvh - var(--sticky-top));
 	min-height: 160px;
 
 	.map-canvas {
@@ -178,10 +228,11 @@
 		inset: 0;
 	}
 
-	.map-streetview {
+	// Street View panorama inside the imageview circle (the pin is a POI dot, never a full-map overlay).
+	.map-imageview {
 		position: absolute;
 		inset: 0;
-		z-index: 1;
+		pointer-events: none;
 	}
 
 	// Top right overlay controls (`actions` slot): above the canvas and street view, under the panel.
@@ -193,6 +244,11 @@
 		display: flex;
 		gap: var(--g1);
 		width: fit-content;
+
+		&.map-actions-start {
+			right: auto;
+			left: var(--g2);
+		}
 	}
 
 	.map-error {
@@ -231,6 +287,23 @@
 			object-fit: cover;
 		}
 
+		// an image pin: just a circle of the image, no border, no padding
+		&.pin-img {
+			box-sizing: border-box;
+			width: 40px;
+			height: 40px;
+			min-width: 40px;
+			padding: 0;
+			border: 0;
+			border-radius: 50%;
+
+			// the image clips itself, so the `on` pulse (::after) is not cut off by the pin
+			img {
+				border-radius: 50%;
+				overflow: hidden;
+			}
+		}
+
 		&.dot {
 			box-sizing: border-box;
 			width: var(--comp-size-1);
@@ -252,7 +325,8 @@
 			text-transform: uppercase;
 			border-radius: var(--radius-0);
 			box-shadow: 0 0 0 1px var(--color-root-bg);
-			line-height: var(--line-height-2);
+			line-height: var(--line-height-1);
+			height: 1rem;
 		}
 
 		// icon only: a true circle, the glyph sized to the height
@@ -362,10 +436,10 @@
 	.map-panel-list {
 		display: flex;
 		flex-direction: column;
-		gap: var(--g1);
+		gap: var(--g0);
 		max-height: min(40svh, 420px);
 		margin: 0;
-		padding: var(--g1);
+		padding: var(--g2);
 		overflow-y: auto;
 		overscroll-behavior: contain;
 		list-style: none;
@@ -410,8 +484,8 @@
 
 	.map-panel-close {
 		position: absolute;
-		top: 6px;
-		right: 6px;
+		top: var(--g0);
+		right: var(--g0);
 		z-index: 1;
 		width: 24px;
 		height: 24px;

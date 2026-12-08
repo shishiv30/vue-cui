@@ -49,13 +49,13 @@ describe('mapDetailSummary', () => {
 		assert.equal(summary.facts[2].label, 'Sqft ($3.8/Sqft)');
 	});
 
-	test('no data: N/A', () => {
+	test('no data: -', () => {
 		const summary = mapDetailSummary({ listingStatus: { name: 'ACTIVE' } });
-		assert.equal(summary.price, 'N/A');
-		assert.equal(summary.note, 'House for sale N/A');
+		assert.equal(summary.price, '-');
+		assert.equal(summary.note, 'House for sale -');
 		assert.deepEqual(
 			summary.facts.map((fact) => fact.value),
-			['N/A', 'N/A', 'N/A'],
+			['-', '-', '-'],
 		);
 		assert.equal(summary.facts[2].label, 'Sqft');
 	});

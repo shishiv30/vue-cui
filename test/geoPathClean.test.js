@@ -16,8 +16,8 @@ test('path builders use clean slugs', () => {
 	assert.equal(getNeighborhoodPath("Hell's Kitchen", 'New York', 'NY'), 'ny/new-york/hells-kitchen_neighborhood');
 });
 
-test('cleanGeoPath keeps clean paths and map position', () => {
-	assert.equal(cleanGeoPath('tx/austin/@30.2,-97.7'), 'tx/austin/@30.2,-97.7');
+test('cleanGeoPath keeps clean paths', () => {
+	assert.equal(cleanGeoPath('tx/austin'), 'tx/austin');
 	assert.equal(cleanGeoPath('mo/st.-louis_county'), 'mo/st-louis_county');
 });
 

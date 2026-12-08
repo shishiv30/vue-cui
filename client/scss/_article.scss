@@ -12,7 +12,7 @@
 	--article-animation-time: 0.4s;
 	// matches the icon mark, so the top-left badge never covers the title
 	--article-padding: var(--article-icon-size);
-	--article-color-muted: color-mix(in hsl, currentColor 70%, transparent);
+	--article-color-muted: color-mix(in hsl, var(--article-color) 70%, transparent);
 
 	display: flex;
 	flex-direction: column;
@@ -67,7 +67,7 @@
 
 	// shadow: drop shadow
 	&.shadow {
-		box-shadow: 0 var(--g0) var(--g3)
+		box-shadow: 0 var(--g0) var(--g1)
 			hsla(
 				var(--color-root-major-hue),
 				var(--color-root-saturation),
@@ -189,7 +189,7 @@
 			transition:
 				transform var(--article-animation-time),
 				height 0.5s ease-in-out;
-			transform: scale(1.25) translateY(0px);
+			transform: scale(1.05);
 		}
 
 		// Placeholder until the image has loaded. Native <img> has no data-src, so key on the loaded flag too.
@@ -227,7 +227,12 @@
 		}
 
 		> img[data-src-loaded] {
-			transform: scale(1.25) translateY(-5px);
+			transform: scale(1.05);
+		}
+
+		.slider-list > img {
+			transition: transform var(--article-animation-time);
+			transform: scale(1.05);
 		}
 
 		> img[data-src-loaded].img-load-error,
@@ -240,7 +245,7 @@
 		}
 	}
 
-	> div:not(.tags) {
+	> div:not(.attrs) {
 		font-size: var(--article-icon-font-size);
 		line-height: var(--line-height-3);
 	}
@@ -260,13 +265,13 @@
 		line-height: var(--line-height-2);
 	}
 
-	> .tags {
+	> .attrs {
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--g0);
 	}
 
-	.tags,
+	.attrs,
 	figcaption {
 		transition: opacity var(--article-animation-time);
 	}
@@ -299,7 +304,7 @@
 			background-color: var(--color-bg-l1);
 		}
 
-		> :not(.tags):not(figure):not(header):not(footer):not(.dict):not(a):not(.article-toggle) {
+		> :not(.attrs):not(figure):not(header):not(footer):not(.dict):not(a):not(address):not(.sub):not(.article-toggle):not(.article-score) {
 			display: none;
 		}
 
@@ -311,9 +316,9 @@
 				var(--article-padding) calc(var(--article-padding) * -1);
 		}
 
-		.tags {
+		.attrs {
 			position: absolute;
-			top: var(--g3);
+			top: var(--g1);
 			left: var(--g1);
 			z-index: 3;
 			// the card shows only the most important tag
@@ -328,7 +333,7 @@
 			> img,
 			> .slider img {
 				height: 100% !important;
-				filter: saturate(0.5);
+				filter: saturate(0.7);
 			}
 		}
 
@@ -377,14 +382,15 @@
 				}
 				> .slider img {
 					filter: saturate(1);
+					transform: scale(1);
 				}
 			}
 
-			.tags,
+			.attrs,
 			figcaption {
 				opacity: 0;
 			}
-
+			transform: translateY(-2px);
 		}
 	}
 
@@ -400,6 +406,8 @@
 		row-gap: var(--g0);
 		align-items: center;
 		max-width: none;
+		padding: 0;
+		border-radius: var(--radius-0);
 		@include box-shadow();
 
 		&:not(:has(img))::before {
@@ -412,12 +420,12 @@
 			align-self: stretch;
 			aspect-ratio: 4 / 3;
 			margin: 0;
-			border-radius: var(--radius-1);
+			border-radius: var(--radius-0);
 			position: static;
 		}
 		figcaption {
 			position: absolute;
-			bottom: var(--g1);
+			bottom: 0;
 			right: 0;
 			z-index: 2;
 			color: var(--color);
@@ -434,9 +442,9 @@
 			grid-row: 2;
 		}
 
-		.tags {
-			top: var(--g2);
-			left: var(--g2);
+		.attrs {
+			top: var(--g0);
+			left: var(--g0);
 			transform: scale(0.8);
 			transform-origin: top left;
 		}
@@ -481,5 +489,45 @@
 	}
 	100% {
 		background-position: -200% 0;
+	}
+}
+
+// Score circle: a no-photo card (a school) shows its rating in place of the image
+.article-score {
+	display: grid;
+	place-items: center;
+	align-self: flex-start;
+	width: var(--g5);
+	aspect-ratio: 1;
+	border-radius: 50%;
+	--article-score-color: var(--article-color);
+	color: var(--article-score-color);
+	border: 2px solid var(--article-score-color);
+	font-size: var(--font-size-6);
+	font-weight: var(--font-weight-bold);
+	line-height: 1;
+}
+
+// horizontal: the score circle takes the image's place on the left
+.article.article-card.horizontal > .article-score {
+	grid-column: 1;
+	grid-row: 1 / -1;
+	justify-self: center;
+	align-self: center;
+	width: min(80%, var(--g6));
+	font-size: var(--font-size-4);
+}
+
+// sub: a line under the title, styled like figcaption (static, not over a photo)
+.article > .sub {
+	font-size: var(--font-size-7);
+	padding: var(--g0);
+	color: var(--article-color-muted);
+}
+
+// score circle color by rating: 0 → --color-r0 … 9+ → --color-r9
+@for $i from 0 through 9 {
+	.article-score.score-r#{$i} {
+		--article-score-color: var(--color-r#{$i});
 	}
 }

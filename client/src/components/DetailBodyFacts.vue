@@ -5,7 +5,18 @@
 			<ul class="list-dict">
 				<li v-for="(attr, index) in model.items" :key="index">
 					<abbr v-if="attr.key" class="key" :title="attr.desc">{{ attr.key }}</abbr>
-					<span v-if="attr.value" class="value" :class="attr.className">{{ attr.value }}</span>
+					<template v-if="attr.value">
+						<a
+							v-if="/^http/i.test(String(attr.value))"
+							class="value link"
+							:class="attr.className"
+							:href="attr.value"
+							target="_blank"
+							rel="noindex noreferrer">
+							click here
+						</a>
+						<span v-else class="value" :class="attr.className">{{ attr.value }}</span>
+					</template>
 				</li>
 			</ul>
 		</template>

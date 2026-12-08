@@ -174,8 +174,8 @@ After `toPage`, the render model also has top-level `meta`, `seo`, `breadcrumb`,
   title,                    // display address
   path: '/property/{geoPath}/',
   id: '{propertyId}',
-  tags: [{ text, className }],
-  attrs: [{ key, value, desc, className }],
+  attrs: [{ text, className }],
+  fields: [{ key, value, desc, className }],
 }
 ```
 

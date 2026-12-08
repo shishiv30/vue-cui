@@ -12,7 +12,7 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 	--layout-panel-gap: var(--g2);
 	--layout-panel-gap-large: var(--g5);
 	--result-width: calc(var(--item-width) * 2 + var(--layout-panel-gap));
-	--sticky-top: var(--nav-height);
+	--sticky-top: calc(var(--header-height) + var(--nav-height));
 
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
@@ -31,10 +31,9 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 		}
 
 		&.result-list.view-map {
-			grid-template-areas: 'header' 'map';
+			grid-template-areas: 'header' 'nav' 'map';
 
 			.detail,
-			.nav,
 			.result,
 			.geo-info,
 			.footer {
@@ -62,13 +61,18 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 			align-self: start;
 		}
 
+		// Half map, half detail; the list is hidden.
 		&.result-detail.view-map {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 			grid-template-areas:
 				'header header'
 				'nav nav'
 				'map detail'
-				'map result'
 				'map footer';
+
+			.result {
+				display: none;
+			}
 		}
 
 		&.result-detail.view-grid {
@@ -126,9 +130,6 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 	flex-direction: column;
 	padding: var(--layout-panel-gap);
 	gap: var(--layout-panel-gap-large);
-	@media #{$case-2} {
-		padding-left: 0;
-	}
 }
 
 .result {
@@ -151,6 +152,10 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 	gap: var(--layout-panel-gap-large);
 }
 
+.geo-homes .shifter .shifter-scroller {
+	margin: calc(-1 * var(--g1));
+}
+
 .footer {
 	grid-area: footer;
 }
@@ -158,7 +163,7 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 .nav {
 	grid-area: nav;
 	position: sticky;
-	top: 0;
+	top: var(--header-height);
 }
 
 .page-property {
@@ -328,15 +333,11 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 				position: sticky;
 				top: var(--sticky-top);
 				align-self: start;
-				height: calc(100dvh - var(--sticky-top) - var(--header-height));
+				height: calc(100dvh - var(--sticky-top));
 				overflow-y: auto;
 				@include hidden-scrollbar();
 			}
 		}
-	}
-
-	.result-map {
-		--map-height: calc(100dvh - var(--sticky-top) - var(--header-height));
 	}
 }
 .property-detail-description {

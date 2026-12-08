@@ -9,7 +9,7 @@ Areas are `header`, `nav`, `detail`, `result`, `map`, `aside`, `footer`. The res
 
 Geo sections (aside: market, links, schools; detail: schools, places, market, homes) load lazily when scrolled into view (`v-inview`, 200px margin) via `GET /api/geo-section/:section`. No placeholder: the section stays empty until loaded, then grows to its height (only when on screen, `.grow`; off screen it takes its height at once so nothing below wobbles) and its content flies in from the right (CSS `section-grow` then `geo-fly-in`, off for reduced motion). See [api/geo-sections.md](api/geo-sections.md).
 
-Detail sections (title, tags, photos, description, facts, open houses, timeline) come with the listing data: SSR on a direct load; in-app, the card data renders at once and the full detail (`/api/property/detail/:id`, one call) replaces it. They render directly: no placeholder, no animation.
+Detail sections (title, attrs, photos, description, facts, open houses, timeline) come with the listing data: SSR on a direct load; in-app, the card data renders at once and the full detail (`/api/property/detail/:id`, one call) replaces it. They render directly: no placeholder, no animation.
 
 ## Sticky
 
@@ -111,3 +111,12 @@ Nav sticky at `top: 0`.
 ## Heading
 
 When the detail is showing, the listing title is the only `h1`. The result heading in `client/src/components/Result.vue` is an `h2` instead of an `h1`.
+
+## Map viewport in the URL
+
+The map view is the list URL plus `ne=lat,lng&sw=lat,lng&zoom=N` (query only). Rules:
+
+- The Map and List links switch the viewport on or off. Map uses the box of the pins.
+- On load the map starts at the URL viewport (no boundary or pin fit). Pan or zoom updates the URL after 400 ms (`router.replace`, `index` dropped); the list refetches from it. The first idle of each map is skipped.
+- Geo page with a viewport: a "Remove boundary" button in the map actions goes to `/property/search?ne=..&sw=..&zoom=..` (no geo, no boundary).
+- URLs with a viewport are `noindex`. See `docs/listing-data-pipeline.md`.

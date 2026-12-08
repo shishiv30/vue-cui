@@ -78,3 +78,38 @@ export function getSrc(img: any, cdnHost = '') {
 	if (img.path) return getImgCdnUrl(cdnHost, img.path);
 	return '';
 }
+
+export type MapPoint = { lat: number; lng: number };
+export type MapCoords = { ne: MapPoint; sw: MapPoint; zoom: number };
+
+function parseMapPoint(value: unknown): MapPoint | null {
+	const text = String(Array.isArray(value) ? value[0] : (value ?? ''));
+	const match = text.match(/^(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/);
+	if (!match) return null;
+	const lat = Number(match[1]);
+	const lng = Number(match[2]);
+	return Math.abs(lat) <= 90 && Math.abs(lng) <= 180 ? { lat, lng } : null;
+}
+
+/**
+ * Map viewport from the URL query: `ne=lat,lng&sw=lat,lng&zoom=N`. Invalid or missing → null.
+ * Coordinates live in the query only, never in the path.
+ */
+export function parseMapCoords(query: Record<string, any> = {}): MapCoords | null {
+	const ne = parseMapPoint(query?.ne);
+	const sw = parseMapPoint(query?.sw);
+	const raw = Array.isArray(query?.zoom) ? query.zoom[0] : query?.zoom;
+	const zoom = Number(raw);
+	if (!ne || !sw || raw === undefined || raw === '' || !Number.isFinite(zoom)) return null;
+	if (ne.lat <= sw.lat || zoom < 0 || zoom > 22) return null;
+	return { ne, sw, zoom };
+}
+
+/** Query params for a map viewport, 4 decimals: `{ ne: 'lat,lng', sw: 'lat,lng', zoom: 'N' }`. */
+export function mapCoordsQuery(
+	bounds: { ne: MapPoint; sw: MapPoint },
+	zoom: number,
+): Record<string, string> {
+	const point = (p: MapPoint) => `${p.lat.toFixed(4)},${p.lng.toFixed(4)}`;
+	return { ne: point(bounds.ne), sw: point(bounds.sw), zoom: String(Math.round(zoom)) };
+}

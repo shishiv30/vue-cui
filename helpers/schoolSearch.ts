@@ -83,7 +83,7 @@ export function parseSchoolQuery(text: string): SchoolQuery | null {
 	const words = t.split(/[^a-z0-9+-]+/).filter(Boolean);
 	const mode = [...new Set(words.map((w) => MODE_WORDS[w]).filter(Boolean))];
 	const rated = t.match(
-		/\b(?:rated|rating|score)\s*(?:of\s*|above\s*|over\s*|at least\s*|>=?\s*)?(\d{1,2})\s*\+?/,
+		/\b(?:rated|rating|rate|score)\s*(?:of\s*|above\s*|over\s*|at least\s*|>=?\s*)?(\d{1,2})\s*\+?/,
 	);
 	let minRating = rated ? Math.min(10, Number(rated[1])) : 0;
 	if (!minRating && WANTS_GOOD.test(t)) minRating = GOOD_RATING;

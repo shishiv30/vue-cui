@@ -6,8 +6,8 @@ export default [
 		imgAlt: '2817 Lotus Park, Schertz, TX 78154',
 		title: '2817 Lotus Park, Schertz, TX 78154',
 		href: 'schertz-tx/2817-lotus-park-schertz-tx-78154/pid_hsje69q1nh/',
-		tags: [{ className: 'major active', text: 'New 3 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 3 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$254,900', desc: '' },
 			{ key: 'Bd', value: 3, desc: 'Bedrooms' },
 			{ key: 'Ba', value: 3, desc: 'Bathrooms' },
@@ -23,8 +23,8 @@ export default [
 		imgAlt: '76 Horizon View Dr, Horizon City, TX 79928',
 		title: '76 Horizon View Dr, Horizon City, TX 79928',
 		href: 'horizon-city-tx/76-horizon-view-dr-horizon-city-tx-79928-400_935473/',
-		tags: [{ className: 'major active', text: 'New 3 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 3 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$19,950', desc: '' },
 			{ key: 'Acre', value: '0.38', desc: 'Lot Size' },
 			{ key: '$1/Acre', desc: 'Price Per Sqft' },
@@ -37,8 +37,8 @@ export default [
 		imgAlt: 'tbd Lower Vly, Tornillo, TX 79853',
 		title: 'tbd Lower Vly, Tornillo, TX 79853',
 		href: 'tornillo-tx/tbd-lower-vly-tornillo-tx-79853-400_935474/',
-		tags: [{ className: 'major active', text: 'New 3 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 3 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$39,950', desc: '' },
 			{ key: 'Acre', value: '15.50', desc: 'Lot Size' },
 			{ key: '$0/Acre', desc: 'Price Per Sqft' },
@@ -51,8 +51,8 @@ export default [
 		imgAlt: '15031 S Windmill Ave, Odessa, TX 79766',
 		title: '15031 S Windmill Ave, Odessa, TX 79766',
 		href: 'odessa-tx/15031-s-windmill-ave-odessa-tx-79766/pid_etqg4pzfr7ab/',
-		tags: [{ className: 'major active', text: 'New 5 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 5 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$125,000', desc: '' },
 			{ key: 'Acre', value: '4.41', desc: 'Lot Size' },
 			{ key: '$1/Acre', desc: 'Price Per Sqft' },
@@ -65,11 +65,11 @@ export default [
 		imgAlt: '27635 Oasis Ridge Dr, Katy, TX 77493',
 		title: '27635 Oasis Ridge Dr, Katy, TX 77493',
 		href: 'katy-tx/27635-oasis-ridge-dr-katy-tx-77493-2001_9vyt4abl5kc/',
-		tags: [
+		attrs: [
 			{ className: 'major active', text: 'New 6 Minutes' },
 			{ key: 'danger', value: 'Reduced 18.0K' },
 		],
-		attrs: [
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$371,990', desc: '' },
 			{ key: 'Bd', value: 4, desc: 'Bedrooms' },
 			{ key: 'Ba', value: 3, desc: 'Bathrooms' },
@@ -85,8 +85,8 @@ export default [
 		imgAlt: '365 Cr 2204, Tatum, TX 75691',
 		title: '365 Cr 2204, Tatum, TX 75691',
 		href: 'tatum-tx/365-county-road-2204d-tatum-tx-75691-407_20254666/',
-		tags: [{ className: 'major active', text: 'New 6 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 6 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$422,000', desc: '' },
 			{ key: 'Bd', value: 3, desc: 'Bedrooms' },
 			{ key: 'Ba', value: 2, desc: 'Bathrooms' },
@@ -102,8 +102,8 @@ export default [
 		imgAlt: '9709 Pelsey Ab St, Houston, TX 77029',
 		title: '9709 Pelsey Ab St, Houston, TX 77029',
 		href: 'houston-tx/9709-pelsey-st-houston-tx-77029-403_27751940/',
-		tags: [{ className: 'major active', text: 'New 6 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 6 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$369,900', desc: '' },
 			{ key: 'Bd', value: 3, desc: 'Bedrooms' },
 			{ key: 'Ba', value: 2, desc: 'Bathrooms' },
@@ -119,8 +119,8 @@ export default [
 		imgAlt: '10430 Tiger Shark Ave, Boerne, TX 78006',
 		title: '10430 Tiger Shark Ave, Boerne, TX 78006',
 		href: 'boerne-tx/10430-tiger-shark-ave-boerne-tx-78006-401_1929991/',
-		tags: [{ className: 'major active', text: 'New 8 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 8 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$561,990', desc: '' },
 			{ key: 'Bd', value: 4, desc: 'Bedrooms' },
 			{ key: 'Ba', value: 4, desc: 'Bathrooms' },
@@ -136,8 +136,8 @@ export default [
 		imgAlt: '1015 Fm 1566 E, Greenville, TX 75401',
 		title: '1015 Fm 1566 E, Greenville, TX 75401',
 		href: 'greenville-tx/1015-fm-1566-e-greenville-tx-75401-402_20437598/',
-		tags: [{ className: 'major active', text: 'New 11 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 11 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$1,500,000', desc: '' },
 			{ key: 'Bd', value: 4, desc: 'Bedrooms' },
 			{ key: 'Ba', value: 3, desc: 'Bathrooms' },
@@ -153,8 +153,8 @@ export default [
 		imgAlt: '4505 Quails Ln, Fort Worth, TX 76119',
 		title: '4505 Quails Ln, Fort Worth, TX 76119',
 		href: 'fort-worth-tx/4505-quails-ln-fort-worth-tx-76119-402_12018685/',
-		tags: [{ className: 'major active', text: 'New 11 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 11 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$99,900', desc: '' },
 			{ key: 'Bd', value: 3, desc: 'Bedrooms' },
 			{ key: 'Ba', value: 1, desc: 'Bathrooms' },
@@ -170,8 +170,8 @@ export default [
 		imgAlt: '1420 Glacier Dr, Plano, TX 75023',
 		title: '1420 Glacier Dr, Plano, TX 75023',
 		href: 'plano-tx/1420-glacier-dr-plano-tx-75023/pid_7oe99eg0nh/',
-		tags: [{ className: 'major active', text: 'New 11 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 11 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$410,000', desc: '' },
 			{ key: 'Bd', value: 3, desc: 'Bedrooms' },
 			{ key: 'Ba', value: 2, desc: 'Bathrooms' },
@@ -187,8 +187,8 @@ export default [
 		imgAlt: '11161 W Fm 344, Bullard, TX 75757',
 		title: '11161 W Fm 344, Bullard, TX 75757',
 		href: 'bullard-tx/11161-fm-344-w-bullard-tx-75757/pid_be6q6or4nh/',
-		tags: [{ className: 'major active', text: 'New 11 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 11 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$1,575,000', desc: '' },
 			{ key: 'Bd', value: 3, desc: 'Bedrooms' },
 			{ key: 'Ba', value: 3, desc: 'Bathrooms' },
@@ -204,8 +204,8 @@ export default [
 		imgAlt: '1529 Nacogdoches Valley Dr, League City, TX 77573',
 		title: '1529 Nacogdoches Valley Dr, League City, TX 77573',
 		href: 'league-city-tx/1529-nacogdoches-valley-dr-league-city-tx-77573-403_88820830/',
-		tags: [{ className: 'major active', text: 'New 12 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 12 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$420,000', desc: '' },
 			{ key: 'Bd', value: 3, desc: 'Bedrooms' },
 			{ key: 'Ba', value: 3, desc: 'Bathrooms' },
@@ -221,8 +221,8 @@ export default [
 		imgAlt: '21922 Corsica Vw, Hockley, TX 77447',
 		title: '21922 Corsica Vw, Hockley, TX 77447',
 		href: 'hockley-tx/21922-corsica-view-dr-hockley-tx-77447-403_79983030/',
-		tags: [{ className: 'major active', text: 'New 12 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 12 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$307,890', desc: '' },
 			{ key: 'Bd', value: 4, desc: 'Bedrooms' },
 			{ key: 'Ba', value: 2, desc: 'Bathrooms' },
@@ -238,8 +238,8 @@ export default [
 		imgAlt: '9711 Pelsey Ab St, Houston, TX 77029',
 		title: '9711 Pelsey Ab St, Houston, TX 77029',
 		href: 'houston-tx/9711-pelsey-st-houston-tx-77029-403_27751940/',
-		tags: [{ className: 'major active', text: 'New 12 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 12 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$369,900', desc: '' },
 			{ key: 'Bd', value: 3, desc: 'Bedrooms' },
 			{ key: 'Ba', value: 2, desc: 'Bathrooms' },
@@ -255,8 +255,8 @@ export default [
 		imgAlt: '707 W 5th St, Freeport, TX 77541',
 		title: '707 W 5th St, Freeport, TX 77541',
 		href: 'freeport-tx/707-w-5th-st-freeport-tx-77541/pid_4b21iavznh/',
-		tags: [{ className: 'major active', text: 'New 12 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 12 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$96,000', desc: '' },
 			{ key: 'Bd', value: 2, desc: 'Bedrooms' },
 			{ key: 'Ba', value: 1, desc: 'Bathrooms' },
@@ -272,11 +272,11 @@ export default [
 		imgAlt: '4323 Eagle Pass Dr, Rosenberg, TX 77469',
 		title: '4323 Eagle Pass Dr, Rosenberg, TX 77469',
 		href: 'rosenberg-tx/4323-eagle-pass-dr-rosenberg-tx-77469-403_43919043/',
-		tags: [
+		attrs: [
 			{ className: 'major active', text: 'New 12 Minutes' },
 			{ key: 'danger', value: 'Reduced 49.0K' },
 		],
-		attrs: [
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$305,990', desc: '' },
 			{ key: 'Bd', value: 4, desc: 'Bedrooms' },
 			{ key: 'Ba', value: 2, desc: 'Bathrooms' },
@@ -292,8 +292,8 @@ export default [
 		imgAlt: '1134 Cedar Place Ln, Missouri City, TX 77459',
 		title: '1134 Cedar Place Ln, Missouri City, TX 77459',
 		href: 'missouri-city-tx/1134-cedar-place-ln-missouri-city-tx-77459-403_92769452/',
-		tags: [{ className: 'major active', text: 'New 12 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 12 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$309,490', desc: '' },
 			{ key: 'Bd', value: 3, desc: 'Bedrooms' },
 			{ key: 'Ba', value: 3, desc: 'Bathrooms' },
@@ -309,8 +309,8 @@ export default [
 		imgAlt: '1739 Cemetery Rd, Hempstead, TX 77445',
 		title: '1739 Cemetery Rd, Hempstead, TX 77445',
 		href: 'hempstead-tx/1739-cemetary-hempstead-tx-77445-403_11422983/',
-		tags: [{ className: 'major active', text: 'New 12 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 12 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$253,900', desc: '' },
 			{ key: 'Bd', value: 3, desc: 'Bedrooms' },
 			{ key: 'Ba', value: 2, desc: 'Bathrooms' },
@@ -326,8 +326,8 @@ export default [
 		imgAlt: '146 Upper Cibolo Creek Rd, Boerne, TX 78006',
 		title: '146 Upper Cibolo Creek Rd, Boerne, TX 78006',
 		href: 'boerne-tx/146-upper-cibolo-creek-rd-boerne-tx-78006/pid_yc4ql87jb7bb/',
-		tags: [{ className: 'major active', text: 'New 13 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 13 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$1,340,000', desc: '' },
 			{ key: 'Bd', value: 4, desc: 'Bedrooms' },
 			{ key: 'Ba', value: 3, desc: 'Bathrooms' },
@@ -343,8 +343,8 @@ export default [
 		imgAlt: '1253 Cr 428, Uvalde, TX 78801',
 		title: '1253 Cr 428, Uvalde, TX 78801',
 		href: 'uvalde-tx/1253-county-road-428-uvalde-tx-78801-401_1865114/',
-		tags: [{ className: 'major active', text: 'New 15 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 15 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$299,900', desc: '' },
 			{ key: 'Bd', value: 3, desc: 'Bedrooms' },
 			{ key: 'Ba', value: 2, desc: 'Bathrooms' },
@@ -360,8 +360,8 @@ export default [
 		imgAlt: '257 Longview Dr, San Antonio, TX 78220',
 		title: '257 Longview Dr, San Antonio, TX 78220',
 		href: 'san-antonio-tx/257-longview-dr-san-antonio-tx-78220/pid_sbxg5oqznh/',
-		tags: [{ className: 'major active', text: 'New 15 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 15 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$134,900', desc: '' },
 			{ key: 'Bd', value: 3, desc: 'Bedrooms' },
 			{ key: 'Ba', value: 1, desc: 'Bathrooms' },
@@ -377,8 +377,8 @@ export default [
 		imgAlt: '8985 Oval Glass St, Conroe, TX 77304',
 		title: '8985 Oval Glass St, Conroe, TX 77304',
 		href: 'conroe-tx/8985-oval-glass-st-conroe-tx-77304/pid_qipp7silbfbb/',
-		tags: [{ className: 'major active', text: 'New 15 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 15 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$259,990', desc: '' },
 			{ key: 'Bd', value: 3, desc: 'Bedrooms' },
 			{ key: 'Ba', value: 2, desc: 'Bathrooms' },
@@ -394,8 +394,8 @@ export default [
 		imgAlt: 'Cr 200, San Saba, TX 76877',
 		title: 'Cr 200, San Saba, TX 76877',
 		href: 'san-saba-tx/cr-200-san-saba-tx-76877-414_175975/',
-		tags: [{ className: 'major active', text: 'New 17 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 17 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$180,000', desc: '' },
 			{ key: 'Sqft', value: '—', desc: 'Lot Size' },
 		],
@@ -407,8 +407,8 @@ export default [
 		imgAlt: '27307 Leeward Jetty Dr, Katy, TX 77493',
 		title: '27307 Leeward Jetty Dr, Katy, TX 77493',
 		href: 'katy-tx/27307-leward-jetty-dr-katy-tx-77493-403_88838973/',
-		tags: [{ className: 'major active', text: 'New 21 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 21 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$331,649', desc: '' },
 			{ key: 'Bd', value: 4, desc: 'Bedrooms' },
 			{ key: 'Ba', value: 3, desc: 'Bathrooms' },
@@ -424,8 +424,8 @@ export default [
 		imgAlt: '903 Elmwood Dr, Baytown, TX 77520',
 		title: '903 Elmwood Dr, Baytown, TX 77520',
 		href: 'baytown-tx/903-elmwood-dr-baytown-tx-77520-403_59262474/',
-		tags: [{ className: 'major active', text: 'New 21 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 21 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$190,500', desc: '' },
 			{ key: 'Bd', value: 3, desc: 'Bedrooms' },
 			{ key: 'Ba', value: 2, desc: 'Bathrooms' },
@@ -441,8 +441,8 @@ export default [
 		imgAlt: '18723 Sunset Horizon Dr, Hockley, TX 77447',
 		title: '18723 Sunset Horizon Dr, Hockley, TX 77447',
 		href: 'hockley-tx/18723-sunset-horizon-dr-hockley-tx-77447-403_91861127/',
-		tags: [{ className: 'major active', text: 'New 21 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 21 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$236,990', desc: '' },
 			{ key: 'Bd', value: 3, desc: 'Bedrooms' },
 			{ key: 'Ba', value: 2, desc: 'Bathrooms' },
@@ -458,8 +458,8 @@ export default [
 		imgAlt: '9015 Cattle Baron Path #APT 1002, Austin, TX 78747',
 		title: '9015 Cattle Baron Path #APT 1002, Austin, TX 78747',
 		href: 'austin-tx/9015-cattle-baron-path-apt-1002-austin-tx-78747/pid_ign12q1lh5ab/',
-		tags: [{ className: 'major active', text: 'New 21 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 21 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$280,000', desc: '' },
 			{ key: 'Bd', value: 2, desc: 'Bedrooms' },
 			{ key: 'Ba', value: 3, desc: 'Bathrooms' },
@@ -475,8 +475,8 @@ export default [
 		imgAlt: '2506 Shallow Lake Ln, Iowa Colony, TX 77583',
 		title: '2506 Shallow Lake Ln, Iowa Colony, TX 77583',
 		href: 'iowa-colony-tx/2506-shallow-lake-ln-iowa-colony-tx-77583-403_11364686/',
-		tags: [{ className: 'major active', text: 'New 21 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 21 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$464,102', desc: '' },
 			{ key: 'Bd', value: 4, desc: 'Bedrooms' },
 			{ key: 'Ba', value: 4, desc: 'Bathrooms' },
@@ -492,8 +492,8 @@ export default [
 		imgAlt: '1714 W Webster St #APT 61, Houston, TX 77019',
 		title: '1714 W Webster St #APT 61, Houston, TX 77019',
 		href: 'houston-tx/1714-w-webster-st-apt-61-houston-tx-77019-403_97845278/',
-		tags: [{ className: 'major active', text: 'New 21 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 21 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$2,750', desc: '' },
 			{ key: 'Bd', value: 2, desc: 'Bedrooms' },
 			{ key: 'Ba', value: 2, desc: 'Bathrooms' },
@@ -509,8 +509,8 @@ export default [
 		imgAlt: '3007 Oak Wood St, Granbury, TX 76048',
 		title: '3007 Oak Wood St, Granbury, TX 76048',
 		href: 'granbury-tx/3007-oak-wood-st-granbury-tx-76048/pid_ayd107krcrab/',
-		tags: [{ className: 'major active', text: 'New 23 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 23 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$29,990', desc: '' },
 			{ key: 'Bd', value: 3, desc: 'Bedrooms' },
 			{ key: 'Ba', value: 2, desc: 'Bathrooms' },
@@ -526,8 +526,8 @@ export default [
 		imgAlt: '710-712 Denver, Seadrift, TX 77983',
 		title: '710-712 Denver, Seadrift, TX 77983',
 		href: 'seadrift-tx/710-denver-ave-seadrift-tx-77983-405_600531/',
-		tags: [{ className: 'major active', text: 'New 24 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 24 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$48,900', desc: '' },
 			{ key: 'Acre', value: '0.33', desc: 'Lot Size' },
 			{ key: '$3/Acre', desc: 'Price Per Sqft' },
@@ -540,8 +540,8 @@ export default [
 		imgAlt: '6312 Neptune St, Fort Worth, TX 76179',
 		title: '6312 Neptune St, Fort Worth, TX 76179',
 		href: 'fort-worth-tx/6312-neptune-st-fort-worth-tx-76179-402_13005592/',
-		tags: [{ className: 'major active', text: 'New 26 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 26 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$390,000', desc: '' },
 			{ key: 'Bd', value: 4, desc: 'Bedrooms' },
 			{ key: 'Ba', value: 3, desc: 'Bathrooms' },
@@ -557,8 +557,8 @@ export default [
 		imgAlt: '540 Edgewood Ave, Corsicana, TX 75110',
 		title: '540 Edgewood Ave, Corsicana, TX 75110',
 		href: 'corsicana-tx/540-edgewood-ave-corsicana-tx-75110/pid_cte1cpt3nh/',
-		tags: [{ className: 'major active', text: 'New 26 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 26 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$275,000', desc: '' },
 			{ key: 'Bd', value: 3, desc: 'Bedrooms' },
 			{ key: 'Ba', value: 2, desc: 'Bathrooms' },
@@ -574,8 +574,8 @@ export default [
 		imgAlt: '15181 County Road 4058, Kemp, TX 75143',
 		title: '15181 County Road 4058, Kemp, TX 75143',
 		href: 'kemp-tx/15181-county-road-4058-kemp-tx-75143-402_12184910/',
-		tags: [{ className: 'major active', text: 'New 26 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 26 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$899,000', desc: '' },
 			{ key: 'Bd', value: 3, desc: 'Bedrooms' },
 			{ key: 'Ba', value: 3, desc: 'Bathrooms' },
@@ -591,8 +591,8 @@ export default [
 		imgAlt: '2809 N Summer Hts, San Juan, TX 78589',
 		title: '2809 N Summer Hts, San Juan, TX 78589',
 		href: 'san-juan-tx/2809-n-summer-hts-san-juan-tx-78589/pid_6rs47gkblmab/',
-		tags: [{ className: 'major active', text: 'New 27 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 27 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$575,000', desc: '' },
 			{ key: 'Bd', value: 4, desc: 'Bedrooms' },
 			{ key: 'Ba', value: 4, desc: 'Bathrooms' },
@@ -608,8 +608,8 @@ export default [
 		imgAlt: '4202 Masters Dr, League City, TX 77573',
 		title: '4202 Masters Dr, League City, TX 77573',
 		href: 'league-city-tx/4202-masters-dr-league-city-tx-77573/pid_86dye3h1nh/',
-		tags: [{ className: 'major active', text: 'New 28 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 28 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$699,900', desc: '' },
 			{ key: 'Bd', value: 5, desc: 'Bedrooms' },
 			{ key: 'Ba', value: 4, desc: 'Bathrooms' },
@@ -625,8 +625,8 @@ export default [
 		imgAlt: '3900 La Luz Ave, El Paso, TX 79938',
 		title: '3900 La Luz Ave, El Paso, TX 79938',
 		href: 'el-paso-tx/3900-la-luz-ave-el-paso-tx-79903/pid_c6w8e550nh/',
-		tags: [{ className: 'major active', text: 'New 28 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 28 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$339,500', desc: '' },
 			{ key: 'Sqft', value: '2,327', desc: 'Lot Size' },
 			{ key: '$146/Sqft', desc: 'Price Per Sqft' },
@@ -640,8 +640,8 @@ export default [
 		imgAlt: '5718 Longforest Dr, Houston, TX 77088',
 		title: '5718 Longforest Dr, Houston, TX 77088',
 		href: 'houston-tx/5718-longforest-dr-houston-tx-77088/pid_ak0aqpx1nh/',
-		tags: [{ className: 'major active', text: 'New 28 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 28 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$279,999', desc: '' },
 			{ key: 'Bd', value: 3, desc: 'Bedrooms' },
 			{ key: 'Ba', value: 2, desc: 'Bathrooms' },
@@ -657,8 +657,8 @@ export default [
 		imgAlt: '3609 Sable Falls Ln, Celina, TX 75009',
 		title: '3609 Sable Falls Ln, Celina, TX 75009',
 		href: 'celina-tx/3609-sable-falls-way-celina-tx-75009-402_14535985/',
-		tags: [{ className: 'major active', text: 'New 29 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 29 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$1,047,000', desc: '' },
 			{ key: 'Bd', value: 4, desc: 'Bedrooms' },
 			{ key: 'Ba', value: 5, desc: 'Bathrooms' },
@@ -674,8 +674,8 @@ export default [
 		imgAlt: '2215 Sun Wood, San Antonio, TX 78232',
 		title: '2215 Sun Wood, San Antonio, TX 78232',
 		href: 'san-antonio-tx/2215-sun-wood-st-san-antonio-tx-78232/pid_y96j5oqznh/',
-		tags: [{ className: 'major active', text: 'New 30 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 30 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$320,000', desc: '' },
 			{ key: 'Bd', value: 4, desc: 'Bedrooms' },
 			{ key: 'Ba', value: 3, desc: 'Bathrooms' },
@@ -691,8 +691,8 @@ export default [
 		imgAlt: '5621 Llano, Midland, TX 79707',
 		title: '5621 Llano, Midland, TX 79707',
 		href: 'midland-tx/5621-llano-ct-midland-tx-79707/pid_xlxllik3nh/',
-		tags: [{ className: 'major active', text: 'New 30 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 30 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$350,000', desc: '' },
 			{ key: 'Bd', value: 3, desc: 'Bedrooms' },
 			{ key: 'Ba', value: 2, desc: 'Bathrooms' },
@@ -708,8 +708,8 @@ export default [
 		imgAlt: '5926 Bright Keel Dr, Katy, TX 77493',
 		title: '5926 Bright Keel Dr, Katy, TX 77493',
 		href: 'katy-tx/5926-bright-keel-dr-katy-tx-77493-403_86886109/',
-		tags: [{ className: 'major active', text: 'New 31 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 31 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$334,104', desc: '' },
 			{ key: 'Bd', value: 3, desc: 'Bedrooms' },
 			{ key: 'Ba', value: 2, desc: 'Bathrooms' },
@@ -725,8 +725,8 @@ export default [
 		imgAlt: '1320 Fern Ct, Gonzales, TX 78629',
 		title: '1320 Fern Ct, Gonzales, TX 78629',
 		href: 'gonzales-tx/1320-fern-ct-gonzales-tx-78629-405_332726/',
-		tags: [{ className: 'major active', text: 'New 33 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 33 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$39,500', desc: '' },
 			{ key: 'Acre', value: '0.14', desc: 'Lot Size' },
 			{ key: '$7/Acre', desc: 'Price Per Sqft' },
@@ -739,8 +739,8 @@ export default [
 		imgAlt: '14112 Edna Maxine Walk, Del Valle, TX 78617',
 		title: '14112 Edna Maxine Walk, Del Valle, TX 78617',
 		href: 'del-valle-tx/14112-edna-maxine-walk-del-valle-tx-78617-404_8537363/',
-		tags: [{ className: 'major active', text: 'New 34 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 34 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$376,990', desc: '' },
 			{ key: 'Bd', value: 4, desc: 'Bedrooms' },
 			{ key: 'Ba', value: 3, desc: 'Bathrooms' },
@@ -756,8 +756,8 @@ export default [
 		imgAlt: '2414 Morse St, Houston, TX 77019',
 		title: '2414 Morse St, Houston, TX 77019',
 		href: 'houston-tx/2414-morse-st-houston-tx-77019-403_32393533/',
-		tags: [{ className: 'major active', text: 'New 37 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 37 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$949,000', desc: '' },
 			{ key: 'Bd', value: 1, desc: 'Bedrooms' },
 			{ key: 'Ba', value: 1, desc: 'Bathrooms' },
@@ -773,8 +773,8 @@ export default [
 		imgAlt: '29756 Brushy Gables Dr, Magnolia, TX 77354',
 		title: '29756 Brushy Gables Dr, Magnolia, TX 77354',
 		href: 'magnolia-tx/29756-brushy-gables-magnolia-tx-77354-403_5717100/',
-		tags: [{ className: 'major active', text: 'New 37 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 37 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$473,706', desc: '' },
 			{ key: 'Bd', value: 4, desc: 'Bedrooms' },
 			{ key: 'Ba', value: 4, desc: 'Bathrooms' },
@@ -790,8 +790,8 @@ export default [
 		imgAlt: '10049 Westpark Dr #APT 116, Houston, TX 77042',
 		title: '10049 Westpark Dr #APT 116, Houston, TX 77042',
 		href: 'houston-tx/10049-westpark-dr-116-houston-tx-77042-403_17135804/',
-		tags: [{ className: 'major active', text: 'New 37 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 37 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$85,000', desc: '' },
 			{ key: 'Bd', value: 1, desc: 'Bedrooms' },
 			{ key: 'Ba', value: 2, desc: 'Bathrooms' },
@@ -807,8 +807,8 @@ export default [
 		imgAlt: '8110 Singing Sonnet Ln, Houston, TX 77072',
 		title: '8110 Singing Sonnet Ln, Houston, TX 77072',
 		href: 'houston-tx/8110-singing-sonnet-ln-houston-tx-77072-403_86998356/',
-		tags: [{ className: 'major active', text: 'New 37 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 37 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$188,000', desc: '' },
 			{ key: 'Bd', value: 2, desc: 'Bedrooms' },
 			{ key: 'Ba', value: 3, desc: 'Bathrooms' },
@@ -824,8 +824,8 @@ export default [
 		imgAlt: '11258 Providence Road, Calvert, TX 77837',
 		title: '11258 Providence Road, Calvert, TX 77837',
 		href: 'calvert-tx/11258-providence-rd-calvert-tx-77837-1005_25011375/',
-		tags: [{ className: 'major active', text: 'New 37 Minutes' }],
-		attrs: [
+		attrs: [{ className: 'major active', text: 'New 37 Minutes' }],
+		fields: [
 			{ className: 'f4 text-bold', key: '', value: '$587,544', desc: '' },
 			{ key: 'Acre', value: '515.14', desc: 'Lot Size' },
 			{ key: '$0/Acre', desc: 'Price Per Sqft' },

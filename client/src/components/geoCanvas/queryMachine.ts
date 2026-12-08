@@ -4,14 +4,7 @@
  * animation never overwrites a newer query. Enter runs now; otherwise `debounceMs` after the last edit.
  */
 export type Phase =
-	| 'idle'
-	| 'typing'
-	| 'converting'
-	| 'matching'
-	| 'propagating'
-	| 'completed'
-	| 'noMatch'
-	| 'error';
+	'idle' | 'typing' | 'converting' | 'matching' | 'propagating' | 'completed' | 'noMatch' | 'error';
 
 export type RunContext = {
 	id: number;
@@ -54,9 +47,9 @@ export function createQueryMachine(opts: {
 	}
 
 	return {
-		/** The input changed: new query id, restart the debounce. */
-		input(value: string) {
-			if (value === text) return;
+		/** The input changed (or `force`: same text, new settings): new query id, restart the debounce. */
+		input(value: string, force = false) {
+			if (value === text && !force) return;
 			text = value;
 			id++;
 			clearTimeout(timer);

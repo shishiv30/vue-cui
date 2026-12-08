@@ -15,7 +15,7 @@ const PHOTO_HOST = process.env.TEST_PHOTO_HOST || 'https://photos.example.com';
 const DETAIL_COMP_KEYS = [
 	'metadata',
 	'title',
-	'tags',
+	'attrs',
 	'album',
 	'paragraph',
 	'record',

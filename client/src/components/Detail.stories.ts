@@ -5,7 +5,7 @@ import type { PropertyDetailModel } from './detailModel';
 const model: PropertyDetailModel = {
 	title: '1200 Sample St',
 	subtitle: 'Austin, TX 78745',
-	tags: { items: [{ text: 'Active' }, { text: '3 bd' }, { text: '2 ba' }] },
+	attrs: { items: [{ text: 'Active' }, { text: '3 bd' }, { text: '2 ba' }] },
 	paragraph: { text: 'Bright single-story home with a large yard and an updated kitchen.' },
 	record: {
 		heading: 'Facts',
@@ -24,7 +24,7 @@ const meta = {
 		docs: {
 			description: {
 				component:
-					'Listing body: title, tags, photos, description, facts, open houses, history, then schools, places, market and nearby homes from `model`. `closeHref` shows the close control.',
+					'Listing body: title, attrs, photos, description, facts, open houses, history, then schools, places, market and nearby homes from `model`. `closeHref` shows the close control.',
 			},
 		},
 	},

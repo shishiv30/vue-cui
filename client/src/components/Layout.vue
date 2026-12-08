@@ -29,8 +29,8 @@
 					<sub v-if="item.sub">{{ item.sub }}</sub>
 					<sup v-if="item.sup">{{ item.sup }}</sup>
 					<div v-for="(paragraph, bodyIndex) in item.body" :key="bodyIndex">{{ paragraph }}</div>
-					<div v-if="item.tags?.length" class="tags">
-						<span v-for="tag in item.tags" :key="tag" class="attr">{{ tag }}</span>
+					<div v-if="item.attrs?.length" class="attrs">
+						<span v-for="attr in item.attrs" :key="attr" class="attr">{{ attr }}</span>
 					</div>
 					<dl v-if="item.dict?.length" class="dict">
 						<template v-for="fact in item.dict" :key="fact.key">
@@ -62,8 +62,8 @@
 				<sub v-if="item.sub">{{ item.sub }}</sub>
 				<sup v-if="item.sup">{{ item.sup }}</sup>
 				<div v-for="(paragraph, bodyIndex) in item.body" :key="bodyIndex">{{ paragraph }}</div>
-				<div v-if="item.tags?.length" class="tags">
-					<span v-for="tag in item.tags" :key="tag" class="attr">{{ tag }}</span>
+				<div v-if="item.attrs?.length" class="attrs">
+					<span v-for="attr in item.attrs" :key="attr" class="attr">{{ attr }}</span>
 				</div>
 				<dl v-if="item.dict?.length" class="dict">
 					<template v-for="fact in item.dict" :key="fact.key">

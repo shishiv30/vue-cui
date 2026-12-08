@@ -269,8 +269,7 @@ export function getGeoCityByCityState(city: any, state: any) {
 
 export function getGeoByPath(_path: any) {
 	let path = _path.replace(/^\//, '').replace(/\/$/, '');
-	// A map URL ends in `@lat,lng`; that segment is a view position, not part of the geo.
-	let segments = path.split('/').filter((segment: string) => !segment.startsWith('@'));
+	let segments = path.split('/');
 	let geo: Record<string, any> = {};
 	if (isValidStateCode(segments[0])) {
 		geo.state = segments[0].toUpperCase();
@@ -339,12 +338,12 @@ export function geoSlug(name: any) {
 		.replace(/^-+|-+$/g, '');
 }
 
-/** Old geo path → clean path (`mo/st.-louis` → `mo/st-louis`). Keeps `@lat,lng` and `_address` segments. */
+/** Old geo path → clean path (`mo/st.-louis` → `mo/st-louis`). Keeps `_address` segments. */
 export function cleanGeoPath(path: string) {
 	return String(path || '')
 		.split('/')
 		.map((segment) => {
-			if (!segment || segment.startsWith('@') || segment.endsWith('_address')) return segment;
+			if (!segment || segment.endsWith('_address')) return segment;
 			let text = segment;
 			try {
 				text = decodeURIComponent(segment);

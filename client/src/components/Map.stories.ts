@@ -70,7 +70,7 @@ const meta = {
 			control: 'inline-radio',
 			options: mapStyleList.map((item) => item.value),
 			description:
-				'Look from `mapStyleList`. `streetview` is an overlay; switching away destroys and recycles it.',
+				'Look from `mapStyleList`. `streetview` is a circle POI dot with the panorama inside; switching away destroys and recycles it.',
 			table: { category: 'props' },
 		},
 		fitMarkers: {
@@ -190,7 +190,7 @@ export const Default: Story = {
 			return { args, model, onMarker, onSelect };
 		},
 		template: `
-			<Map v-if="args.apiKey" :key="args.apiKey" :model="model" :api-key="args.apiKey" style="--map-height: 80vh" @marker-click="onMarker" @group-click="args.groupClick" @select="onSelect" @map-click="args.mapClick" @streetview-error="args.streetviewError" />
+			<Map v-if="args.apiKey" :key="args.apiKey" :model="model" :api-key="args.apiKey" style="height: 80vh; min-height: 560px" @marker-click="onMarker" @group-click="args.groupClick" @select="onSelect" @map-click="args.mapClick" @streetview-error="args.streetviewError" />
 			<p v-else>Set GOOGLE_MAPS_API_KEY in <code>.env.local</code> or enter a key in the <code>apiKey</code> control.</p>`,
 	}),
 };
@@ -251,4 +251,26 @@ const statusMarkers: MapMarker[] = statusRows.map(([title, theme, icon, sub, sub
 export const ListingStatus: Story = {
 	...Default,
 	args: { markers: statusMarkers, zoom: 13 },
+};
+
+/** Image pins: a plain circle of the image (no border, no padding); `poi` ones never group. */
+const imageMarkers: MapMarker[] = [
+	{
+		id: 'img-pin',
+		position: { lat: 30.2672, lng: -97.7431 },
+		title: 'Image pin',
+		imgSrc: 'https://picsum.photos/80/80?random=31',
+	},
+	{
+		id: 'img-poi',
+		position: { lat: 30.2772, lng: -97.7331 },
+		title: 'Image POI (imageview)',
+		imgSrc: 'https://picsum.photos/200/200?random=32',
+		poi: true,
+	},
+];
+
+export const ImagePins: Story = {
+	...Default,
+	args: { markers: imageMarkers, zoom: 13 },
 };

@@ -16,6 +16,7 @@ import {
 } from '../../data/comps/geoCanvasVocab.js';
 import { GEO_ALIASES } from '../../data/comps/geoAliases.js';
 import { titleCase } from '../geo.js';
+import { parseSchoolQuery } from '../schoolSearch';
 import {
 	geoCandidates,
 	pickGeoMentions,
@@ -382,7 +383,9 @@ export function benchChips(parsed: Parsed) {
 			? !!c.geo
 			: c.kind === 'metric'
 				? !!c.metric?.field
-				: c.dimension?.type === 'intent' || Object.keys(c.dimension?.filter || {}).length > 0,
+				: c.dimension?.type === 'intent' ||
+					c.dimension?.type === 'school' ||
+					Object.keys(c.dimension?.filter || {}).length > 0,
 	);
 }
 
@@ -986,6 +989,51 @@ export function extractQuery(
 				spans: parts.map((c) => [words[c.from].start, words[c.to].end]),
 				...(m.early ? { supersededBy: 'later' } : {}),
 			});
+		}
+	}
+	// 5b. School words ("Elsa England Elementary School", "rate > 8 middle school") are one keyword.
+	// A capitalized school name is not a place: the places inside it are dropped.
+	const schoolQuery = parseSchoolQuery(raw);
+	if (schoolQuery) {
+		const named = raw.match(
+			/(?:[A-Z][\w'.-]*\s+){1,4}(?:(?:Elementary|Middle|High|Primary|Intermediate)\s+)?(?:School|Academy)\b/,
+		);
+		const hit =
+			named ||
+			raw.match(
+				/\b(?:(?:elementary|middle|high|primary|junior high|pre-?k|preschool)\s+)?schools?\b/i,
+			);
+		if (hit) {
+			const start = hit.index!;
+			const end = start + hit[0].length;
+			const overlaps = (c: Chip) => c.start < end && c.end > start;
+			// "school district" is already a metric chip; a bare "school" metric gives way to this one.
+			const metrics = chips.filter((c) => c.kind === 'metric' && overlaps(c));
+			if (named || metrics.every((c) => c.end - c.start <= hit[0].length)) {
+				const label = named
+					? hit[0]
+					: [
+							(schoolQuery.level || []).map(titleCase).join(' / '),
+							'School',
+							schoolQuery.minRating ? `· ${schoolQuery.minRating}+` : '',
+						]
+							.filter(Boolean)
+							.join(' ');
+				const kept = chips.filter(
+					(c) => !(overlaps(c) && (c.kind === 'metric' || (named && c.kind === 'place'))),
+				);
+				chips.length = 0;
+				chips.push(...kept, {
+					id: `dimension:school:${start}`,
+					kind: 'dimension',
+					label,
+					start,
+					end,
+					original: hit[0],
+					corrected: false,
+					dimension: { type: 'school', label, value: 'school' },
+				});
+			}
 		}
 	}
 	// Without the index: runs of remaining content words ("san luis obispo", "austin tx", "78701").

@@ -13,14 +13,14 @@
 					<ul class="map-panel-list">
 						<li v-for="m in panelMarkers" :key="m.id" @click="onRowClick(m)">
 							<slot v-if="!activeIds" name="popover" :marker="m">
-								<Article v-if="m.article" :model="sheetArticle(m.article)" no-slider />
+								<Article v-if="m.article" :model="sheetArticle(m.article)" />
 								<div v-else class="map-info">
 									<strong v-if="m.title">{{ m.title }}</strong>
 									<p v-if="m.desc">{{ m.desc }}</p>
 								</div>
 							</slot>
 							<template v-else>
-								<Article v-if="m.article" :model="sheetArticle(m.article)" no-slider />
+								<Article v-if="m.article" :model="sheetArticle(m.article)" />
 								<List v-else :model="sheetRow(m)" />
 							</template>
 						</li>
@@ -36,6 +36,10 @@
 		<!-- Overlay controls in the top right corner (e.g. a map ⇄ list switch). -->
 		<div v-if="$slots.actions" class="map-actions">
 			<slot name="actions"></slot>
+		</div>
+		<!-- Overlay controls in the top left corner. -->
+		<div v-if="$slots['actions-start']" class="map-actions map-actions-start">
+			<slot name="actions-start"></slot>
 		</div>
 	</div>
 </template>
@@ -59,6 +63,7 @@ import type { MapBounds, MapLatLng, MapMarker, MapUiModel } from './mapModel';
 import { buildMergeTree, groupsAt, type MapGroup, type MapMergeTree } from './mapMerge';
 import { decodePolylines } from './mapPolyline';
 import { defaultMapStyle, isDarkUi, mapStyleOverlay, mapStyleRules } from './mapStyles';
+import { off, on } from '../../js/core/event.js';
 import { emitPhase } from './emitPhase';
 import { loadGoogleMaps } from './googleMapsLoader';
 
@@ -104,6 +109,8 @@ let maskPolygon: google.maps.Polygon | null = null;
 let outlineLines: google.maps.Polyline[] = [];
 let streetView: google.maps.StreetViewPanorama | null = null;
 let streetViewEl: HTMLElement | null = null;
+let streetViewPin: HTMLElement | null = null;
+let streetViewAt: MapLatLng | null = null;
 let streetViewGen = 0;
 let themeObserver: MutationObserver | null = null;
 let themeMedia: MediaQueryList | null = null;
@@ -297,15 +304,16 @@ function recycleStreetView() {
 		streetView.setVisible(false);
 	}
 	streetView = null;
-	streetViewEl?.remove();
+	streetViewPin?.remove();
+	streetViewPin = null;
 	streetViewEl = null;
+	streetViewAt = null;
 }
 
 async function syncStreetView() {
 	const m = map.value;
-	const root = rootEl.value;
 	const name = props.model.mapStyle ?? defaultMapStyle;
-	if (!m || !root || mapStyleOverlay(name) !== 'streetview') {
+	if (!m || !pinPane || mapStyleOverlay(name) !== 'streetview') {
 		recycleStreetView();
 		return;
 	}
@@ -315,10 +323,17 @@ async function syncStreetView() {
 		recycleStreetView();
 		return;
 	}
+	// A POI dot, like the home pin: a circle with the panorama inside; it is never merged.
 	if (!streetViewEl) {
+		streetViewPin = document.createElement('div');
+		streetViewPin.className = 'map-marker poi imageview';
+		const dot = document.createElement('span');
+		dot.className = 'pin map-pin poi-dot imageview-dot';
 		streetViewEl = document.createElement('div');
-		streetViewEl.className = 'map-streetview';
-		root.append(streetViewEl);
+		streetViewEl.className = 'map-imageview';
+		dot.append(streetViewEl);
+		streetViewPin.append(dot);
+		pinPane.append(streetViewPin);
 	}
 	try {
 		const lib = (await google.maps.importLibrary('streetView')) as google.maps.StreetViewLibrary;
@@ -330,6 +345,8 @@ async function syncStreetView() {
 			return;
 		}
 		const location = result.data.location?.latLng ?? pos;
+		streetViewAt = { lat: location.lat(), lng: location.lng() };
+		positionPins();
 		if (streetView) {
 			streetView.setPosition(location);
 			streetView.setVisible(true);
@@ -338,13 +355,10 @@ async function syncStreetView() {
 		streetView = new lib.StreetViewPanorama(streetViewEl, {
 			position: location,
 			visible: true,
-			enableCloseButton: false,
-			addressControl: false,
-			fullscreenControl: false,
+			disableDefaultUI: true,
+			clickToGo: false,
+			scrollwheel: false,
 			motionTracking: false,
-			linksControl: true,
-			panControl: true,
-			zoomControl: true,
 		});
 	} catch {
 		if (gen !== streetViewGen) {
@@ -365,6 +379,11 @@ const REGROUP_DEBOUNCE_MS = 1000;
 let glideTimer = 0;
 let regroupTimer = 0;
 let fitTimer = 0;
+// Set by a real user gesture on the map; only then does idle report new bounds.
+let userMoved = false;
+function markUserMove() {
+	userMoved = true;
+}
 let fitKey = '';
 
 const popMarker = computed(() => {
@@ -420,6 +439,29 @@ function pinElement(data: MapMarker): HTMLElement {
 	const wrap = document.createElement('div');
 	const theme = pinThemeClass(data.theme);
 	wrap.className = `map-marker${data.anchor === 'bottom' ? ' anchor-bottom' : ''}`;
+	if (data.poi) {
+		// a dot (with the glyph when it has an icon); no label, image or badge
+		wrap.classList.add('poi');
+		const dot = document.createElement('span');
+		dot.className = `pin map-pin poi-dot ${theme} ${data.className ?? ''}`
+			.replace(/\s+/g, ' ')
+			.trim();
+		if (data.imgSrc) {
+			// imageview: any image as a circle, edge to edge
+			const img = document.createElement('img');
+			img.src = data.imgSrc;
+			img.alt = '';
+			dot.append(img);
+			dot.classList.add('imageview-dot');
+		} else if (data.icon) {
+			const i = document.createElement('i');
+			i.className = data.icon;
+			dot.append(i);
+			dot.classList.add('has-icon');
+		}
+		wrap.append(dot);
+		return wrap;
+	}
 	const custom = typeof data.html === 'function' ? data.html(data) : data.html;
 	if (custom) {
 		wrap.classList.add('custom');
@@ -433,6 +475,7 @@ function pinElement(data: MapMarker): HTMLElement {
 		img.src = data.imgSrc;
 		img.alt = '';
 		pin.append(img);
+		pin.classList.add('pin-img');
 	} else if (data.icon && data.label) {
 		const i = document.createElement('i');
 		i.className = data.icon;
@@ -471,7 +514,8 @@ function sameLook(a: MapMarker, b: MapMarker) {
 		a.sub === b.sub &&
 		a.subTheme === b.subTheme &&
 		a.html === b.html &&
-		a.anchor === b.anchor
+		a.anchor === b.anchor &&
+		a.poi === b.poi
 	);
 }
 
@@ -581,7 +625,21 @@ function mergeTree() {
 	const m = props.model;
 	const closeOnly = m.mergeCloseOnly ?? 16;
 	const radius = m.autoMerge === false ? 0 : closeOnly || (m.mergeRadius ?? 48);
-	return buildMergeTree(m.markers, radius, m.groupLevel ?? 13, closeOnly > 0);
+	const tree = buildMergeTree(
+		m.markers.filter((marker) => !marker.poi),
+		radius,
+		m.groupLevel ?? 13,
+		closeOnly > 0,
+	);
+	// A POI pin is always on its own, at every zoom.
+	const alone = m.markers
+		.filter((marker) => marker.poi)
+		.map((marker) => ({ id: marker.id, position: marker.position, memberIds: [marker.id] }));
+	return {
+		...tree,
+		levels: tree.levels.map((level) => [...level, ...alone]),
+		singles: [...tree.singles, ...alone],
+	};
 }
 
 function divPoint(position: MapLatLng) {
@@ -720,9 +778,12 @@ function positionPins() {
 	for (const { item, el } of shown.values()) {
 		placeAt(el, item.position);
 	}
+	if (streetViewPin && streetViewAt) {
+		placeAt(streetViewPin, streetViewAt);
+	}
 }
 
-/** `on`: holds the selected pin. `open`: the group whose list is open. */
+/** `on`: holds the selected pin. `open`: the group whose list is open. `hover`: holds the card hovered in the result list. */
 function syncSelected() {
 	const id = props.model.selectedId;
 	const active = activeGroup()?.id;
@@ -730,7 +791,15 @@ function syncSelected() {
 		const on = (!!id && item.memberIds.includes(id)) || key === active;
 		el.classList.toggle('on', on);
 		el.classList.toggle('open', key === active);
+		el.classList.toggle('hover', !!hoverId && item.memberIds.includes(hoverId));
 	}
+}
+
+/** Bus `hover.result`: the result list card under the pointer, or `null`. */
+let hoverId: string | null = null;
+function onResultHover(id: string | null) {
+	hoverId = id;
+	syncSelected();
 }
 
 /** The pin the panel hangs on: the open group, or the selected single pin. */
@@ -922,6 +991,7 @@ function watchTheme() {
 }
 
 onMounted(async () => {
+	on('hover.result', onResultHover);
 	emitPhase('init', 'map', rootEl.value);
 	emitPhase('initialed', 'map', rootEl.value);
 	emitPhase('load', 'map', rootEl.value);
@@ -937,6 +1007,7 @@ onMounted(async () => {
 		overlay.onAdd = () => {
 			pinPane = overlay?.getPanes()?.overlayMouseTarget ?? null;
 			syncMarkers();
+			void syncStreetView();
 		};
 		overlay.onRemove = () => {
 			pinPane = null;
@@ -962,6 +1033,9 @@ onMounted(async () => {
 			}
 		});
 		map.value.addListener('dragstart', closePanel);
+		for (const type of ['pointerdown', 'wheel', 'touchstart', 'keydown']) {
+			rootEl.value?.addEventListener(type, markUserMove, { passive: true });
+		}
 		map.value.addListener('idle', () => {
 			const bounds = map.value?.getBounds();
 			const group = activeGroup();
@@ -969,7 +1043,9 @@ onMounted(async () => {
 				closeSheet();
 			}
 			const b = bounds?.toJSON();
-			if (b) {
+			const byUser = userMoved;
+			userMoved = false;
+			if (b && byUser) {
 				emit('bounds-change', b, map.value?.getZoom() ?? 0);
 			}
 		});
@@ -1054,7 +1130,11 @@ watch(
 	},
 );
 watch(
-	() => [props.model.center, props.model.zoom, props.model.mapType],
+	// A string, so a recompute with the same values is no change.
+	() =>
+		[props.model.center?.lat, props.model.center?.lng, props.model.zoom, props.model.mapType].join(
+			',',
+		),
 	() => {
 		const m = map.value;
 		if (!m) {
@@ -1074,6 +1154,7 @@ watch(
 
 onBeforeUnmount(() => {
 	emitPhase('destroy', 'map', rootEl.value);
+	off('hover.result');
 	for (const { el } of shown.values()) {
 		el.remove();
 	}

@@ -91,6 +91,7 @@ test('vue ssr search map toggle and map view (DS-18)', async () => {
 		const state = {
 			kind: 'search',
 			heading: 'Homes for sale in Austin, TX',
+			geoPath: 'tx/austin',
 			articles: [article('P1', 30.2, -97.7, 450000), article('P2', 30.4, -97.9, 1200000)],
 		};
 		const mod = await vite.ssrLoadModule('/client/src/entry-server.ts');
@@ -103,30 +104,24 @@ test('vue ssr search map toggle and map view (DS-18)', async () => {
 		);
 		assert.match(
 			list.html,
-			/<a class="btn small" href="\/property\/tx\/austin\/@30\.3000,-97\.8000">\s*Map\s*<\/a>/,
+			/<a class="btn small" href="\/property\/tx\/austin\?ne=30\.4200,-97\.6800&amp;sw=30\.1800,-97\.9200&amp;zoom=12">\s*Map\s*<\/a>/,
 		);
-		const map = await mod.render('/property/tx/austin/@30.3000,-97.8000', state);
+		const map = await mod.render(
+			'/property/tx/austin?ne=30.4200,-97.6800&sw=30.1800,-97.9200&zoom=12',
+			state,
+		);
 		assert.match(map.html, /page-property result-list view-map/);
 		assert.match(map.html, /class="map result-map"/);
 		assert.match(map.html, /<a class="btn small" href="\/property\/tx\/austin">\s*List\s*<\/a>/);
 		// Open listing: Map/List swaps in place (a button, no navigation).
 		const listing = await mod.render('/property/tx/austin/detail_P1', state);
 		assert.match(listing.html, /<button class="btn small" type="button">\s*Map\s*<\/button>/);
-		assert.doesNotMatch(listing.html, /<a class="btn small" href="[^"]*@/);
-		// State search: the map URL has no slug (`/property/<state>/@lat,lng`).
-		const stateList = await mod.render('/property/tx', state);
+		assert.doesNotMatch(listing.html, /<a class="btn small" href="[^"]*ne=/);
+		// Geo page with a viewport: the boundary can be removed (search without a geo).
 		assert.match(
-			stateList.html,
-			/<a class="btn small" href="\/property\/tx\/@30\.3000,-97\.8000">\s*Map\s*<\/a>/,
+			map.html,
+			/<a class="btn small" href="\/property\/search\?ne=30\.4200,-97\.6800&amp;sw=30\.1800,-97\.9200&amp;zoom=12">Remove boundary<\/a>/,
 		);
-		const stateMap = await mod.render('/property/tx/@30.3000,-97.8000', state);
-		assert.match(stateMap.html, /page-property result-list view-map/);
-		assert.match(stateMap.html, /<a class="btn small" href="\/property\/tx">\s*List\s*<\/a>/);
-		const { getGeoByPath } = await vite.ssrLoadModule('/helpers/geo.ts');
-		assert.deepEqual(getGeoByPath('tx/@30.3,-97.8'), {
-			state: 'TX',
-			type: getGeoByPath('tx').type,
-		});
 		const { shortMoney } = await vite.ssrLoadModule('/helpers/market.ts');
 		assert.equal(shortMoney(450000), '$450K');
 		assert.equal(shortMoney(1200000), '$1.2M');

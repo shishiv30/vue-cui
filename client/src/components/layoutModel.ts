@@ -24,7 +24,7 @@ export interface LayoutArticle {
 	/** Body paragraphs. */
 	body?: string[];
 	/** Tag labels. */
-	tags?: string[];
+	attrs?: string[];
 	/** Key/value facts. */
 	dict?: LayoutFact[];
 	/** Footer line. */
@@ -43,7 +43,7 @@ export const layoutMock: LayoutArticle[] = [
 		body: [
 			'Greenfield Primary serves 600+ students across grades K–6, known for its STEM programme and bilingual curriculum.',
 		],
-		tags: ['K–6', 'STEM', 'Bilingual', 'Public'],
+		attrs: ['K–6', 'STEM', 'Bilingual', 'Public'],
 		dict: [
 			{
 				key: 'Principal',
@@ -70,7 +70,7 @@ export const layoutMock: LayoutArticle[] = [
 		body: [
 			'Greenfield Primary serves 600+ students across grades K–6, known for its STEM programme and bilingual curriculum.',
 		],
-		tags: ['K–6', 'STEM', 'Bilingual', 'Public'],
+		attrs: ['K–6', 'STEM', 'Bilingual', 'Public'],
 		dict: [
 			{
 				key: 'Principal',
@@ -97,7 +97,7 @@ export const layoutMock: LayoutArticle[] = [
 			'A cosy izakaya tucked in Midtown offering handcrafted ramen, fresh sushi, and a curated sake selection.',
 			'Weekend omakase available with 48-hr advance booking. Vegan options available on request.',
 		],
-		tags: ['Japanese', 'Fusion', 'Sake'],
+		attrs: ['Japanese', 'Fusion', 'Sake'],
 		footer: 'Updated 11 Sep 2026',
 	},
 	{
@@ -138,7 +138,7 @@ export const layoutMock: LayoutArticle[] = [
 		body: [
 			"Metro General is the city's primary trauma centre with 800 beds, cardiac ICU, and a dedicated stroke unit. Current A&E wait: 28 min.",
 		],
-		tags: ['Trauma L1', 'Cardiac', '24/7'],
+		attrs: ['Trauma L1', 'Cardiac', '24/7'],
 		dict: [
 			{
 				key: 'Beds',
@@ -190,7 +190,7 @@ export const layoutMock: LayoutArticle[] = [
 			'Maintenance will interrupt water supply from 02:00–06:00 on Saturday 14 September. Residents are advised to store sufficient water in advance.',
 			'Tanker trucks will be stationed at Maple Park and Central Square throughout the maintenance window for emergency supply.',
 		],
-		tags: ['Official', 'Zone 4', 'Zone 7', 'Zone 9', 'Water'],
+		attrs: ['Official', 'Zone 4', 'Zone 7', 'Zone 9', 'Water'],
 		footer: 'Updated 12 Sep 2026, 06:30',
 	},
 	{
@@ -202,7 +202,7 @@ export const layoutMock: LayoutArticle[] = [
 		body: [
 			'A low-pressure system brings heavy rain and wind gusts up to 80 km/h along the coast this Saturday. Inland areas can expect overcast skies with light showers.',
 		],
-		tags: ['Storm', '80 km/h', 'Weekend'],
+		attrs: ['Storm', '80 km/h', 'Weekend'],
 	},
 	{
 		className: 'major shadow corner',
@@ -238,7 +238,7 @@ export const layoutMock: LayoutArticle[] = [
 		body: [
 			'Explore a 200-hour hand-crafted universe with branching storylines, dynamic faction politics, and fully destructible environments. Multiplayer co-op up to 4 players.',
 		],
-		tags: ['RPG', 'Open world', 'Co-op', 'Award winner'],
+		attrs: ['RPG', 'Open world', 'Co-op', 'Award winner'],
 		dict: [
 			{
 				key: 'Developer',
@@ -275,7 +275,7 @@ export const layoutMock: LayoutArticle[] = [
 			'Three weeks across Swiss and Austrian Alps. Highlights: Jungfraujoch sunrise and Hallstatt village at golden hour.',
 			'Spontaneous fondue with strangers at a mountain hut above 2,400 m — the unexpected highlight of the trip.',
 		],
-		tags: ['Alps', 'Travel', 'Hiking', 'Summer'],
+		attrs: ['Alps', 'Travel', 'Hiking', 'Summer'],
 	},
 	{
 		className: 'tip shadow corner',
@@ -311,7 +311,7 @@ export const layoutMock: LayoutArticle[] = [
 			"We're looking for a frontend engineer with 5+ years in TypeScript, React, and design systems to lead our component library effort.",
 			"You'll mentor two junior engineers and collaborate closely with Product and Design to define the next generation of our UI.",
 		],
-		tags: ['TypeScript', 'React', 'Remote', 'Senior'],
+		attrs: ['TypeScript', 'React', 'Remote', 'Senior'],
 		dict: [
 			{
 				key: 'Salary',
@@ -332,7 +332,7 @@ export const layoutMock: LayoutArticle[] = [
 		body: [
 			'Silky spaghetti tossed in nutty brown butter, zesty lemon, crispy capers, and a snowfall of Parmesan. Ready in 20 minutes from pantry staples.',
 		],
-		tags: ['Pasta', 'Vegetarian', '20 min'],
+		attrs: ['Pasta', 'Vegetarian', '20 min'],
 		footer: 'Created 3 Jul 2026',
 	},
 	{
@@ -385,7 +385,7 @@ export const layoutMock: LayoutArticle[] = [
 			'A fragmented novel told through handwritten maps, letters, and footnotes, tracking three generations of a Congolese family across colonial and post-colonial history.',
 			"Amara Diallo's prose moves between languages and centuries without losing intimacy — a structural feat as impressive as its emotional one.",
 		],
-		tags: ['Literary fiction', 'History', 'Africa', 'Shortlisted'],
+		attrs: ['Literary fiction', 'History', 'Africa', 'Shortlisted'],
 		dict: [
 			{
 				key: 'Author',
@@ -409,7 +409,7 @@ export const layoutMock: LayoutArticle[] = [
 		body: [
 			'45-min high-intensity intervals followed by a 15-min progressive strength circuit. All levels welcome. Bring water and a sweat towel.',
 		],
-		tags: ['HIIT', 'Morning', '3 spots left'],
+		attrs: ['HIIT', 'Morning', '3 spots left'],
 		footer: 'Created 1 Sep 2026',
 	},
 	{
@@ -444,7 +444,7 @@ export const layoutMock: LayoutArticle[] = [
 			'A research consortium announced stable operation of a 1,000-logical-qubit processor at room temperature — a threshold many considered a decade away.',
 			'Peer review is ongoing; independent replication is expected to take 6–18 months.',
 		],
-		tags: ['Quantum', 'Hardware', 'Milestone'],
+		attrs: ['Quantum', 'Hardware', 'Milestone'],
 		footer: 'Updated 12 Sep 2026, 07:00',
 	},
 	{
@@ -469,7 +469,7 @@ export const layoutMock: LayoutArticle[] = [
 			'Home charging kit, floor mats, and two key cards included. No accidents on record.',
 			'Finance available from $389/month over 60 months with 10% deposit. Delivery available nationwide.',
 		],
-		tags: ['EV', 'Autopilot', 'AWD'],
+		attrs: ['EV', 'Autopilot', 'AWD'],
 		dict: [
 			{
 				key: 'Price',
@@ -523,7 +523,7 @@ export const layoutMock: LayoutArticle[] = [
 			'House-trained and great with children and other dogs. Loves long walks, fetch, and sleeping at your feet.',
 			'Spayed, microchipped, and up to date on all vaccinations. Adoption fee covers first vet check.',
 		],
-		tags: ['Dog', 'Golden mix', 'Kid-friendly', 'Vaccinated'],
+		attrs: ['Dog', 'Golden mix', 'Kid-friendly', 'Vaccinated'],
 		footer: 'Created 2 Sep 2026',
 	},
 	{
@@ -558,7 +558,7 @@ export const layoutMock: LayoutArticle[] = [
 		body: [
 			'AI-powered meal planning that learns your taste, dietary needs, and budget — generating weekly plans with auto-filled grocery lists. iOS and Android. First month free.',
 		],
-		tags: ['AI', 'Food-tech', 'Freemium'],
+		attrs: ['AI', 'Food-tech', 'Freemium'],
 		dict: [
 			{
 				key: 'Funding',
@@ -608,7 +608,7 @@ export const layoutMock: LayoutArticle[] = [
 		body: [
 			'If you purchased a DataPulse subscription in the specified period you may be entitled to compensation. Claim deadline: 31 Oct 2026.',
 		],
-		tags: ['Settlement', 'Class action', 'Deadline Oct'],
+		attrs: ['Settlement', 'Class action', 'Deadline Oct'],
 		dict: [
 			{
 				key: 'Case',
@@ -631,7 +631,7 @@ export const layoutMock: LayoutArticle[] = [
 		body: [
 			'Batch codes A204–A211 of "Harvest Crunch Granola Bars" may contain undeclared peanuts. Do not consume if you have a peanut allergy. Return to point of purchase for a full refund.',
 		],
-		tags: ['Recall', 'Peanuts', 'Urgent', 'Batches A204–A211'],
+		attrs: ['Recall', 'Peanuts', 'Urgent', 'Batches A204–A211'],
 	},
 	{
 		className: 'tip shadow corner',
@@ -669,7 +669,7 @@ export const layoutMock: LayoutArticle[] = [
 			'Researchers identified a novel compound — UCT-783 — that kills extensively drug-resistant tuberculosis bacteria in vitro with no detectable cytotoxicity.',
 			'Phase I human trials are scheduled to begin Q1 2027 at three sites across Sub-Saharan Africa.',
 		],
-		tags: ['Antibiotic', 'TB', 'Phase I 2027'],
+		attrs: ['Antibiotic', 'TB', 'Phase I 2027'],
 	},
 	{
 		className: 'danger shadow corner',
@@ -679,7 +679,7 @@ export const layoutMock: LayoutArticle[] = [
 			'Councillor Sandra Ortega (Progressive) wins the runoff with 52.4%, defeating incumbent Ray Huang (Conservative).',
 			'Voter turnout reached 61% — the highest in 16 years, driven by record youth participation.',
 		],
-		tags: ['Election', 'District 7', 'Official'],
+		attrs: ['Election', 'District 7', 'Official'],
 		dict: [
 			{
 				key: 'Winner',
@@ -705,7 +705,7 @@ export const layoutMock: LayoutArticle[] = [
 		body: [
 			'Float hundreds of glowing lanterns on the river at dusk while sampling street food from 30 vendors. Traditional dragon dance performance at 20:30.',
 		],
-		tags: ['Free entry', 'Family', 'Street food', 'Sat–Sun'],
+		attrs: ['Free entry', 'Family', 'Street food', 'Sat–Sun'],
 	},
 	{
 		className: 'safe shadow corner',
@@ -766,7 +766,7 @@ export const layoutMock: LayoutArticle[] = [
 			'The investigation began with a single log-file anomaly flagged by an automated SIEM rule — a reminder that the boring stuff saves companies.',
 			'Runtime: 58 minutes. Available on Spotify, Apple Podcasts, and wherever you get your podcasts.',
 		],
-		tags: ['Cybersecurity', 'True crime', 'Insider threat', '58 min'],
+		attrs: ['Cybersecurity', 'True crime', 'Insider threat', '58 min'],
 		footer: 'Created 9 Sep 2026',
 	},
 	{
@@ -802,7 +802,7 @@ export const layoutMock: LayoutArticle[] = [
 			'The inaugural VF World Championship brings together 64 regional finalists for a 3-day live event in Seoul.',
 			'Qualifying brackets close 30 September. Spectator tickets now available — floor seats already sold out.',
 		],
-		tags: ['Esports', '$500k', 'Seoul', '64 teams'],
+		attrs: ['Esports', '$500k', 'Seoul', '64 teams'],
 		dict: [
 			{
 				key: 'Dates',
@@ -852,7 +852,7 @@ export const layoutMock: LayoutArticle[] = [
 		body: [
 			"Join us for afternoon tea and games at Claire's place. Gift registry linked separately. RSVP by 21 September — limited to 20 guests.",
 		],
-		tags: ['Baby shower', 'Afternoon tea', 'RSVP needed'],
+		attrs: ['Baby shower', 'Afternoon tea', 'RSVP needed'],
 		footer: 'Updated 5 Sep 2026',
 	},
 	{
@@ -886,7 +886,7 @@ export const layoutMock: LayoutArticle[] = [
 		body: [
 			"Sony's seventh-generation flagship sets a new standard for noise cancellation. The updated driver delivers richer bass without sacrificing midrange clarity. Battery now lasts 38 hours.",
 		],
-		tags: ['Headphones', 'ANC', '38-hr battery', '★ 4.8 / 5'],
+		attrs: ['Headphones', 'ANC', '38-hr battery', '★ 4.8 / 5'],
 		dict: [
 			{
 				key: 'Price',
@@ -963,7 +963,7 @@ export const layoutMock: LayoutArticle[] = [
 			'The new East Wing doubles the display space and introduces an interactive digital layer synced to each artefact label.',
 			'Guided audio tour included with museum admission. Schools programme available on weekday mornings.',
 		],
-		tags: ['Ancient Rome', 'Pompeii', 'New wing', 'Audio tour'],
+		attrs: ['Ancient Rome', 'Pompeii', 'New wing', 'Audio tour'],
 		footer: 'Created 1 Sep 2026',
 	},
 	{
@@ -974,7 +974,7 @@ export const layoutMock: LayoutArticle[] = [
 		body: [
 			'Join Booker Prize-shortlisted author Amara Diallo for a reading and Q&A. Books available for signing. Reserve your seat — capacity 60.',
 		],
-		tags: ['Free', 'Signing', '60 seats'],
+		attrs: ['Free', 'Signing', '60 seats'],
 		dict: [
 			{
 				key: 'Date',
@@ -1000,7 +1000,7 @@ export const layoutMock: LayoutArticle[] = [
 			'Help us clear 2 km of coastline ahead of nesting season. Equipment and gloves provided. Meet at the Pier carpark at 08:00.',
 			'Coffee and breakfast rolls included. All ages welcome — the more the merrier. 8 of 20 spots filled.',
 		],
-		tags: ['Volunteer', 'Environment', 'Family OK', 'Free breakfast'],
+		attrs: ['Volunteer', 'Environment', 'Family OK', 'Free breakfast'],
 	},
 	{
 		className: 'minor shadow corner',
@@ -1035,7 +1035,7 @@ export const layoutMock: LayoutArticle[] = [
 			'Over 60 vendors selling street food, vinyl records, vintage clothing, handmade jewellery, and artisan spirits in the Warehouse District.',
 			'Live DJ set from 20:00. Dog-friendly. Cash and card accepted. Free entry every week.',
 		],
-		tags: ['Every Friday', 'Street food', 'Vintage', 'Dog-friendly', 'Free'],
+		attrs: ['Every Friday', 'Street food', 'Vintage', 'Dog-friendly', 'Free'],
 		footer: 'Created 4 Sep 2026',
 	},
 	{
@@ -1050,7 +1050,7 @@ export const layoutMock: LayoutArticle[] = [
 			"Residents in low-lying streets must proceed immediately to the nearest designated shelter. Do not drive through floodwater under any circumstances — turn around, don't drown.",
 			'Pets are welcome at the Elmwood shelter. Medication and essential documents only — leave immediately, do not delay to pack.',
 		],
-		tags: ['Flash flood', 'Zone C', 'Evacuate NOW', 'EMERGENCY'],
+		attrs: ['Flash flood', 'Zone C', 'Evacuate NOW', 'EMERGENCY'],
 		dict: [
 			{
 				key: 'Zone',
