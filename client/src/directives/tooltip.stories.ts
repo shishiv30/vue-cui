@@ -15,7 +15,7 @@ const meta = {
 					'| --- | --- |',
 					'| Value | Tip text. |',
 					'| modifier once | Show and hide one time, then stop listening. No default; omit it to keep listening. `v-tooltip.once` |',
-					'| modifier trigger | How the tip opens. Default is `hover`. `v-tooltip.hover`, `v-tooltip.click`, `v-tooltip.focus` |',
+					'| modifier trigger | How the tip opens. Default is `hover`. `v-tooltip.hover`, `v-tooltip.click`, `v-tooltip.focus`, `v-tooltip.manual` (shown while the value is non-empty) |',
 					'| modifier placement | Which side of the trigger the tip uses. Default is `top`. `v-tooltip.top`, `v-tooltip.bottom`, `v-tooltip.left`, `v-tooltip.right` |',
 					'| Markup | Put `v-tooltip` on the trigger. One shared tip node is used for every trigger. |',
 				].join('\n'),

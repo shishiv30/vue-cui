@@ -96,12 +96,14 @@
 
 	// Input language for on-device translation (Chrome/Edge built-in AI only).
 	.geo-canvas-lang {
-		position: absolute;
-		top: 20px;
-		left: max(16px, calc(50% - 450px));
+		position: fixed;
+		bottom: 16px;
+		left: 16px;
 		display: flex;
 		gap: 8px;
 		align-items: center;
+		padding: 4px;
+		background: var(--gc-bg);
 		font:
 			11px ui-monospace,
 			SFMono-Regular,
@@ -113,7 +115,7 @@
 			min-height: 28px;
 			font: inherit;
 			color: inherit;
-			background: transparent;
+			background: var(--gc-bg);
 			border: 1px solid currentColor;
 			border-radius: 4px;
 		}
@@ -245,7 +247,12 @@
 .geo-results {
 	min-height: 0;
 	overflow-y: auto;
+	scrollbar-width: none;
 	padding: 16px 16px 16px 0;
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
 	display: flex;
 	flex-direction: column;
 	gap: var(--g2);

@@ -37,6 +37,8 @@
 		<div v-if="$slots.actions" class="map-actions">
 			<slot name="actions"></slot>
 		</div>
+		<!-- Live hint while a drag takes the center out of an auto boundary. -->
+		<div v-if="leaving" class="map-hint" aria-live="polite">Drop to remove boundary</div>
 		<!-- Overlay controls in the top left corner. -->
 		<div v-if="$slots['actions-start']" class="map-actions map-actions-start">
 			<slot name="actions-start"></slot>
@@ -59,7 +61,8 @@ import Article from './Article.vue';
 import List from './List.vue';
 import type { ArticleUiModel } from './articleModel';
 import type { ListTheme, ListUiModel } from './listModel';
-import type { MapBounds, MapLatLng, MapMarker, MapUiModel } from './mapModel';
+import { boundaryBox, pointInBounds } from './mapModel';
+import type { MapBoundaryBox, MapLatLng, MapMarker, MapMoved, MapUiModel } from './mapModel';
 import { buildMergeTree, groupsAt, type MapGroup, type MapMergeTree } from './mapMerge';
 import { decodePolylines } from './mapPolyline';
 import { defaultMapStyle, isDarkUi, mapStyleOverlay, mapStyleRules } from './mapStyles';
@@ -80,8 +83,12 @@ const emit = defineEmits<{
 	'group-click': [markers: MapMarker[]];
 	/** The empty map was clicked. */
 	'map-click': [position: MapLatLng];
-	/** Pan or zoom finished. */
-	'bounds-change': [bounds: MapBounds, zoom: number];
+	/** User zoom finished (zoom level changed since the last idle). */
+	zoomed: [zoom: number];
+	/** User pan or zoom finished (viewport changed since the last idle); after `zoomed`. */
+	moved: [moved: MapMoved];
+	/** Boundary min/max lat/lng changed; `null` when there is no boundary. */
+	'boundary-box': [box: MapBoundaryBox | null];
 	/** A pin was picked, or the popover was closed (close button, Escape or a click on the map). `null` means nothing is selected. */
 	select: [id: string | null];
 	/** Street View overlay could not be opened for the current center. */
@@ -131,11 +138,16 @@ function inkColor() {
 	return (ink ||= getComputedStyle(document.body).color);
 }
 
+/** Boundary mute level: 0 = on (solid + mask), 1 = muted (light dashes, no mask). Tweened. */
+let muteLevel = props.model.boundaryMuted ? 1 : 0;
+let muteFrame = 0;
+const MUTE_MS = 300;
+
 function maskFill() {
 	return {
-		// Page font color at 0.2: light outside the boundary in both themes.
+		// Page font color at 0.2: light outside the boundary in both themes; fades out when muted.
 		fillColor: inkColor(),
-		fillOpacity: 0.2,
+		fillOpacity: 0.2 * (1 - muteLevel),
 		strokeOpacity: 0,
 		clickable: false,
 		geodesic: false,
@@ -143,12 +155,22 @@ function maskFill() {
 }
 
 function outlineSolid() {
+	const base = { strokeColor: inkColor(), strokeWeight: 1, geodesic: true, clickable: false };
+	if (!muteLevel) {
+		return { ...base, strokeOpacity: 1, icons: [] };
+	}
+	// Muted: the solid line fades out while a dashed one (repeated dash symbol) fades in.
 	return {
-		strokeColor: inkColor(),
-		strokeOpacity: 1,
-		strokeWeight: 1,
-		geodesic: true,
-		clickable: false,
+		...base,
+		strokeOpacity: 1 - muteLevel,
+		icons: [
+			{
+				// ink at 0.4: a lighter gray line in both themes
+				icon: { path: 'M 0,-1 0,1', strokeOpacity: 0.4 * muteLevel, scale: 2 },
+				offset: '0',
+				repeat: '8px',
+			},
+		],
 	};
 }
 
@@ -230,23 +252,22 @@ const VIEW_RECT: MapLatLng[] = [
 const holes = computed(() => rings.value.map((ring) => oppositeWinding(ring, VIEW_RECT)));
 
 /** Ring corners, so a fit extends two points instead of every vertex. */
+const boundaryBoxValue = computed(() => boundaryBox(rings.value));
 const ringBounds = computed(() => {
-	let [s, w, n, e] = [Infinity, Infinity, -Infinity, -Infinity];
-	for (const ring of rings.value) {
-		for (const p of ring) {
-			s = Math.min(s, p.lat);
-			n = Math.max(n, p.lat);
-			w = Math.min(w, p.lng);
-			e = Math.max(e, p.lng);
-		}
-	}
-	return n < s
-		? []
-		: [
-				{ lat: s, lng: w },
-				{ lat: n, lng: e },
-			];
+	const b = boundaryBoxValue.value;
+	return b
+		? [
+				{ lat: b.minLat, lng: b.minLng },
+				{ lat: b.maxLat, lng: b.maxLng },
+			]
+		: [];
 });
+
+watch(boundaryBoxValue, (b) => emit('boundary-box', b), { immediate: true });
+watch(
+	() => props.model.fitKey,
+	() => props.model.fitMarkers && scheduleFit(),
+);
 
 function clearBoundary() {
 	maskPolygon?.setMap(null);
@@ -379,12 +400,16 @@ const REGROUP_DEBOUNCE_MS = 1000;
 let glideTimer = 0;
 let regroupTimer = 0;
 let fitTimer = 0;
+// fitKey of the last fit that really ran.
+let doneFitKey: string | undefined;
 // Set by a real user gesture on the map; only then does idle report new bounds.
 let userMoved = false;
+let idleZoom = -1;
+let idleCenter: MapLatLng | null = null;
 function markUserMove() {
 	userMoved = true;
 }
-let fitKey = '';
+let pinKey = '';
 
 const popMarker = computed(() => {
 	const m = props.model.markers.find((item) => item.id === props.model.selectedId);
@@ -768,10 +793,10 @@ function syncMarkers() {
 	tree = mergeTree();
 	renderItems(false);
 	const key = [...pins.keys()].sort().join('|');
-	if (props.model.fitMarkers && key !== fitKey) {
-		scheduleFit(fitKey ? FIT_DEBOUNCE_MS : 0);
+	if (props.model.fitMarkers && key !== pinKey) {
+		scheduleFit(pinKey ? FIT_DEBOUNCE_MS : 0);
 	}
-	fitKey = key;
+	pinKey = key;
 }
 
 function positionPins() {
@@ -900,6 +925,10 @@ function onKeydown(e: KeyboardEvent) {
 }
 
 function scheduleFit(delay = FIT_DEBOUNCE_MS) {
+	// With a fitKey, only a new key (or the first mount) may fit.
+	if (props.model.fitKey !== undefined && props.model.fitKey === doneFitKey) {
+		return;
+	}
 	window.clearTimeout(fitTimer);
 	fitTimer = window.setTimeout(() => fitBounds(), delay);
 }
@@ -910,6 +939,7 @@ function fitBounds(padding = props.model.fitPadding ?? 48) {
 	if (!m || (!pins.size && !ringBounds.value.length)) {
 		return;
 	}
+	doneFitKey = props.model.fitKey;
 	const bounds = new google.maps.LatLngBounds();
 	const points = ringBounds.value.length
 		? ringBounds.value
@@ -975,10 +1005,53 @@ function applyMapStyles() {
 			props.model.hidePoi !== false,
 		),
 	});
+	styleBoundary();
+}
+
+function styleBoundary() {
 	maskPolygon?.setOptions(maskFill());
 	const line = outlineSolid();
 	for (const item of outlineLines) {
 		item.setOptions(line);
+	}
+}
+
+/** Map overlays are canvas, not DOM, so CSS cannot fade them: tween the opacity per frame. */
+function tweenMute(muted: boolean) {
+	cancelAnimationFrame(muteFrame);
+	const to = muted ? 1 : 0;
+	if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !maskPolygon) {
+		muteLevel = to;
+		styleBoundary();
+		return;
+	}
+	const from = muteLevel;
+	const start = performance.now();
+	const step = (now: number) => {
+		const t = Math.min(1, (now - start) / MUTE_MS);
+		muteLevel = from + (to - from) * t;
+		styleBoundary();
+		if (t < 1) {
+			muteFrame = requestAnimationFrame(step);
+		}
+	};
+	muteFrame = requestAnimationFrame(step);
+}
+
+/** Live drag state (auto boundary only): true = center out of the box. Cleared on idle. */
+const liveOut = ref<boolean | null>(null);
+const muted = computed(() => liveOut.value ?? !!props.model.boundaryMuted);
+const leaving = computed(() => !!liveOut.value && !props.model.boundaryMuted);
+watch(muted, tweenMute);
+
+/** During a user move: the box (computed once per boundary) checks the center on each change. */
+function checkLiveCenter() {
+	if (!userMoved || !props.model.boundaryAuto || !boundaryBoxValue.value) {
+		return;
+	}
+	const c = map.value?.getCenter()?.toJSON();
+	if (c) {
+		liveOut.value = !pointInBounds(c, boundaryBoxValue.value);
 	}
 }
 
@@ -1042,14 +1115,35 @@ onMounted(async () => {
 			if (group && bounds && !bounds.contains(group.position)) {
 				closeSheet();
 			}
-			const b = bounds?.toJSON();
 			const byUser = userMoved;
 			userMoved = false;
-			if (b && byUser) {
-				emit('bounds-change', b, map.value?.getZoom() ?? 0);
+			const zoom = map.value?.getZoom() ?? 0;
+			const c = map.value?.getCenter()?.toJSON();
+			const zoomChanged = zoom !== idleZoom;
+			const centerChanged =
+				!c || !idleCenter || c.lat !== idleCenter.lat || c.lng !== idleCenter.lng;
+			idleZoom = zoom;
+			idleCenter = c ?? null;
+			// the page gets the drop below (boundaryMuted); drop the live override
+			liveOut.value = null;
+			if (!byUser || !bounds || !c) {
+				return;
+			}
+			if (zoomChanged) {
+				emit('zoomed', zoom);
+			}
+			// a zoom changes the viewport too, so `moved` carries its bounds
+			if (centerChanged || zoomChanged) {
+				const b = bounds.toJSON();
+				emit('moved', {
+					center: c,
+					ne: { lat: b.north, lng: b.east },
+					sw: { lat: b.south, lng: b.west },
+				});
 			}
 		});
 		map.value.addListener('bounds_changed', syncMaskLayer);
+		map.value.addListener('center_changed', checkLiveCenter);
 		syncBoundary();
 		syncMarkers();
 		void syncStreetView();
@@ -1177,8 +1271,14 @@ onBeforeUnmount(() => {
 		google.maps.event.clearInstanceListeners(map.value);
 	}
 	map.value = null;
+	cancelAnimationFrame(muteFrame);
 	emitPhase('destroyed', 'map', rootEl.value);
 });
 
-defineExpose({ fitBounds, panTo });
+/** Live map center (a fit or pan does not emit `moved`). */
+function getCenter(): MapLatLng | null {
+	return map.value?.getCenter()?.toJSON() ?? null;
+}
+
+defineExpose({ fitBounds, panTo, getCenter });
 </script>

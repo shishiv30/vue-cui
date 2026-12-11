@@ -5,6 +5,7 @@
 			v-if="filters.length"
 			:model-value="modelValue"
 			:data="filters"
+			:tip="filterTip"
 			@update:model-value="emit('update:modelValue', $event)"
 			@change="emit('change')"
 			@input="emit('change')"
@@ -22,6 +23,7 @@ defineProps<{
 	geo: Record<string, unknown> | null;
 	filters: GroupDropdownField[];
 	modelValue: GroupDropdownValue;
+	filterTip?: string;
 }>();
 
 const emit = defineEmits<{

@@ -65,6 +65,49 @@ export interface MapBounds {
 	west: number;
 }
 
+/** Min/max lat/lng of boundary rings. */
+export interface MapBoundaryBox {
+	minLat: number;
+	maxLat: number;
+	minLng: number;
+	maxLng: number;
+}
+
+/** Payload of the Map `moved` event: center and viewport corners after a user pan. */
+export interface MapMoved {
+	center: MapLatLng;
+	ne: MapLatLng;
+	sw: MapLatLng;
+}
+
+/** Min/max lat/lng over every ring point; `null` when there are no points. */
+export function boundaryBox(rings: MapLatLng[][]): MapBoundaryBox | null {
+	let box: MapBoundaryBox | null = null;
+	for (const ring of rings) {
+		for (const { lat, lng } of ring) {
+			box = box
+				? {
+						minLat: Math.min(box.minLat, lat),
+						maxLat: Math.max(box.maxLat, lat),
+						minLng: Math.min(box.minLng, lng),
+						maxLng: Math.max(box.maxLng, lng),
+					}
+				: { minLat: lat, maxLat: lat, minLng: lng, maxLng: lng };
+		}
+	}
+	return box;
+}
+
+/** True when the point is strictly inside the box (edges are outside). */
+export function pointInBounds(point: MapLatLng, box: MapBoundaryBox): boolean {
+	return (
+		point.lat > box.minLat &&
+		point.lat < box.maxLat &&
+		point.lng > box.minLng &&
+		point.lng < box.maxLng
+	);
+}
+
 export interface MapUiModel {
 	markers: MapMarker[];
 	/** Start center. Ignored when `fitMarkers` is on and there are markers. */
@@ -79,6 +122,8 @@ export interface MapUiModel {
 	disablePoi?: boolean;
 	/** Zoom and pan to the geo boundary (when set) or else every marker, whenever pins or boundary change. Several changes in a row fit once. */
 	fitMarkers?: boolean;
+	/** Fit only when this key changes (plus the first mount), e.g. a new search id. Absent: fit on every pin or boundary change. */
+	fitKey?: string;
 	/** Space in px kept free around the pins when fitting. Default 48. */
 	fitPadding?: number;
 	/** Highest zoom a fit may reach, so pins close together are not shown at street level. Default 16. */
@@ -115,6 +160,10 @@ export interface MapUiModel {
 	boundaryEncoded?: string[];
 	/** When false (default), fill viewport minus the polygon. When true, fill the polygon only. */
 	inverseBoundary?: boolean;
+	/** Boundary shown but not applied: dashed outline, no mask. */
+	boundaryMuted?: boolean;
+	/** Auto boundary (page unlocked): mute live while a drag leaves the box, with a drop hint. */
+	boundaryAuto?: boolean;
 	/** Extra classes on the root. */
 	className?: string;
 }

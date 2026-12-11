@@ -251,6 +251,31 @@
 		}
 	}
 
+	// Live drop hint, centered over the map while a drag leaves an auto boundary.
+	.map-hint {
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		display: grid;
+		place-items: center;
+		padding: var(--g3);
+		font-size: var(--font-size-1);
+		font-weight: bold;
+		text-align: center;
+		color: var(--color);
+		text-shadow: 0 0 var(--g1) var(--color-bg);
+		pointer-events: none;
+		transition: opacity var(--animation-time) ease-out;
+
+		@starting-style {
+			opacity: 0;
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			transition: none;
+		}
+	}
+
 	.map-error {
 		position: absolute;
 		inset: 0;

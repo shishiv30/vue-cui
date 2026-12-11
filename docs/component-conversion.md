@@ -194,7 +194,7 @@ Component. Source: `client/js/plugins/_textbox.js`. Styles: `.textbox` in `clien
 
 Directive with one shared `div.tooltip` under `body`. Source: `client/js/plugins/_tooltip.js`.
 
-`v-tooltip.once.[hover|click|focus].[top|bottom|left|right]="content"`. The value is the tip content. `once` shows and hides one time, then that trigger stops listening. Omit `once` to keep listening. One trigger modifier (`hover` default). One placement modifier (`top` default). Events: `show` / `shown` and `hide` / `hidden`. The payload is the trigger element. There is no second tip node.
+`v-tooltip.once.[hover|click|focus|manual].[top|bottom|left|right]="content"`. The value is the tip content. `once` shows and hides one time, then that trigger stops listening. Omit `once` to keep listening. One trigger modifier (`hover` default; `manual` shows while the value is non-empty, hides when empty). One placement modifier (`top` default). Events: `show` / `shown` and `hide` / `hidden`. The payload is the trigger element. There is no second tip node.
 
 ## Autocomplete
 
