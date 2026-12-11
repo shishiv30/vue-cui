@@ -12,6 +12,7 @@ import {
 	RANGE_WORDS,
 	RANGE_UNITS,
 	NUMBER_CUES,
+	PRICE_CUES,
 	STOP_WORDS,
 } from '../../data/comps/geoCanvasVocab.js';
 import { GEO_ALIASES } from '../../data/comps/geoAliases.js';
@@ -155,6 +156,7 @@ const CUE = Object.fromEntries(
 	Object.entries(NUMBER_CUES).map(([k, v]) => [k, new Set(v)]),
 ) as Record<CueKey, Set<string>>;
 const ACRE_SQFT = 43560;
+const DOWN_PHRASES = PRICE_CUES.down.map((p) => p.split(' ')).sort((a, b) => b.length - a.length);
 const bound = (side: 'min' | 'max') => (side === 'max' ? '≤' : '≥');
 const RANGE_PHRASES = (['max', 'min'] as const)
 	.flatMap((side) => RANGE_WORDS[side].map((p) => ({ side, words: p.split(' ') })))
@@ -313,14 +315,27 @@ function joinNumbers(raw: string, words: Word[]): Word[] {
 			w.text = raw.slice(w.start, w.end);
 			i = j;
 		};
-		if (WORD_NUMBERS[w.norm] && next && /^b/.test(next.norm)) w.norm = WORD_NUMBERS[w.norm];
+		const numWord = WORD_NUMBERS[w.norm] || (w.norm === 'single' ? '1' : '');
+		// "two and a half baths" → "2.5"
+		const half =
+			words[i + 1]?.norm === 'and' && words[i + 2]?.norm === 'a' && words[i + 3]?.norm === 'half';
+		if ((numWord || /^\d$/.test(w.norm)) && half && /^b/.test(words[i + 4]?.norm || '')) {
+			join(i + 3, `${numWord || w.norm}.5`);
+		} else if (numWord && next && /^b/.test(next.norm)) w.norm = numWord;
 		const lo = bare(w.norm);
 		const hiAt = next && /^(to|and)$/.test(next.norm) ? i + 2 : i + 1;
 		const hi = words[hiAt] && bare(words[hiAt].norm);
 		const gap = words[hiAt] && raw.slice(w.end, words[hiAt].start).trim();
 		const milAt = /^an?$/.test(next?.norm || '') ? i + 2 : i + 1;
+		const decade = /^([1-9]\d{2})s$/.exec(w.norm);
 		if (w.norm === 'half' && /^mil/.test(words[milAt]?.norm || '')) {
 			join(milAt, '500k');
+		} else if (/^an?$/.test(w.norm) && /^(mil|million|thousand)$/.test(next?.norm || '')) {
+			// "a million" → "1m", "a thousand" → "1k".
+			join(i + 1, next.norm === 'thousand' ? '1k' : '1m');
+		} else if (decade && words[i - 1]?.norm === 'the') {
+			// "in the 300s" → "300000-399999".
+			join(i, `${decade[1]}000-${+decade[1] + 99}999`);
 		} else if (/^\d$/.test(lo) && /^\d$/.test(hi || '') && gap === '/') {
 			join(hiAt, `${lo}x${hi}`);
 		} else if (/^\d+$/.test(lo) && /^\d+[km]$/.test(hi || '') && (hiAt > i + 1 || gap === '-')) {
@@ -606,6 +621,14 @@ export function extractQuery(
 	};
 	const addFilter = (label: string, from: number, to: number, filter: Record<string, unknown>) =>
 		add('dimension', label, from, to, { dimension: { type: 'range', label, value: '', filter } });
+	// "10% down", "10 percent down": the share of the price paid down.
+	const downPct = words
+		.map((x, k) => {
+			const rest = raw.slice(x.end).trimStart().toLowerCase();
+			const n = parseAmount(x.norm);
+			return n && n <= 100 && PRICE_CUES.pct.some((p) => rest.startsWith(p)) ? n : 0;
+		})
+		.find(Boolean);
 	for (let i = 0; i < words.length; i++) {
 		if (used[i]) continue;
 		const w = words[i].norm;
@@ -678,6 +701,33 @@ export function extractQuery(
 			continue;
 		}
 		const from = before ? i - before.words.length : i;
+		// Down payment or equity ("80k down", "put down 40k", "200k equity") → max price.
+		if (amount >= 1000 && !before) {
+			let cueFrom = -1;
+			let cueTo = -1;
+			for (const p of DOWN_PHRASES) {
+				const linked = PRICE_CUES.link.includes(words[i - 1]?.norm) ? 1 : 0;
+				const back = i - linked - p.length;
+				if (back >= 0 && matchAt(words, back, p)) [cueFrom, cueTo] = [back, last];
+				for (let k = last + 1; cueFrom < 0 && k <= last + PRICE_CUES.window; k++) {
+					if (!words[k] || /\d/.test(words[k].norm)) break;
+					if (matchAt(words, k, p)) [cueFrom, cueTo] = [i, k + p.length - 1];
+				}
+				if (cueFrom >= 0) break;
+			}
+			if (cueFrom >= 0) {
+				const price = Math.round(amount / ((downPct || PRICE_CUES.defaultDownPct) / 100));
+				addFilter(`Price ≤ ${money(price)}`, cueFrom, cueTo, { maxPrice: price });
+				i = cueTo;
+				continue;
+			}
+			// "20% down on a 500k home": the price is explicit, the percent is context.
+			if (downPct && !/^\d{5}$/.test(w)) {
+				addFilter(`Price ≤ ${money(amount)}`, i, last, { maxPrice: amount });
+				i = last;
+				continue;
+			}
+		}
 		if (unit && amount < 20) {
 			// "at most 2 beds" / "under 3 baths" → max; otherwise a minimum ("3 beds" = 3+,
 			// "more than 2 baths" = 3+). The range words join the chip.
@@ -823,7 +873,17 @@ export function extractQuery(
 				? { norm: w.norm, upper: /^[A-Z]/.test(w.text), corrected: corrected.has(i) }
 				: null,
 		);
-	const cands: GeoCandidate[] = geo ? geoCandidates(geo, mentionWords(), 2) : [];
+	// A town named like a vocabulary phrase ("log cabin") is the property type, not the town.
+	const cands: GeoCandidate[] = (geo ? geoCandidates(geo, mentionWords(), 2) : []).filter(
+		(c) =>
+			c.from === c.to ||
+			!ENTRIES.some(
+				(e) =>
+					e.dimension?.type === 'propertyType' &&
+					e.words.length === c.to - c.from + 1 &&
+					matchAt(words, c.from, e.words),
+			),
+	);
 	const claim = (c: GeoCandidate, on: boolean) => {
 		for (let k = c.from; k <= c.to; k++) used[k] = on;
 	};

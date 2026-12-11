@@ -1,5 +1,16 @@
 <template>
 	<div class="filter">
+		<button
+			v-if="tip"
+			v-tooltip.bottom.manual="tip"
+			class="btn small filter-reset"
+			type="button"
+			@click="onReset"
+			@tip-click="onReset"
+		>
+			<i class="icon-refresh" aria-hidden="true"></i>
+			Reset
+		</button>
 		<GroupDropdown
 			ref="dropdown"
 			v-model="model"
@@ -14,11 +25,14 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 import { off, on } from '../../js/core/event.js';
+import vTooltip from '../directives/tooltip';
 import GroupDropdown from './GroupDropdown.vue';
 import type { GroupDropdownField, GroupDropdownValue } from './groupdropdownModel';
 
 defineProps<{
 	data: GroupDropdownField[];
+	/** Shows a Reset button first, with this clickable tip below it. Empty hides both. */
+	tip?: string;
 }>();
 
 const model = defineModel<GroupDropdownValue>({ default: () => ({}) });

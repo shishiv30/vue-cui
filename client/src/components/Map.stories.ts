@@ -31,6 +31,9 @@ type MapStoryArgs = {
 	groupClick?: (markers: MapMarker[]) => void;
 	mapClick?: (position: { lat: number; lng: number }) => void;
 	streetviewError?: () => void;
+	zoomed?: (zoom: number) => void;
+	moved?: (moved: { center: object; ne: object; sw: object }) => void;
+	boundaryBox?: (box: object | null) => void;
 };
 
 const envApiKey = typeof __GOOGLE_MAPS_API_KEY__ === 'string' ? __GOOGLE_MAPS_API_KEY__ : '';
@@ -98,7 +101,8 @@ const meta = {
 		},
 		groupLevel: {
 			control: { type: 'range', min: 0, max: 20 },
-			description: 'Zoom level up to which close pins group. Past it, only pins at the same lat/lng (one building) stay grouped. Default 13.',
+			description:
+				'Zoom level up to which close pins group. Past it, only pins at the same lat/lng (one building) stay grouped. Default 13.',
 			table: { category: 'props' },
 		},
 		disablePoi: {
@@ -130,6 +134,21 @@ const meta = {
 			description: 'The empty map was clicked.',
 			table: { category: 'events', type: { summary: 'position: { lat, lng }' } },
 		},
+		zoomed: {
+			description: 'User zoom finished. Not emitted for programmatic fit or pan.',
+			table: { category: 'events', type: { summary: 'zoom: number' } },
+		},
+		moved: {
+			description: 'User pan finished. Not emitted for programmatic fit or pan.',
+			table: { category: 'events', type: { summary: '{ center, ne, sw }: each { lat, lng }' } },
+		},
+		boundaryBox: {
+			description: 'Boundary min/max lat/lng changed; null without a boundary.',
+			table: {
+				category: 'events',
+				type: { summary: 'box: { minLat, maxLat, minLng, maxLng } | null' },
+			},
+		},
 		streetviewError: {
 			description: 'Street View overlay had no coverage at the map center.',
 			table: { category: 'events' },
@@ -154,6 +173,9 @@ const meta = {
 		groupClick: fn(),
 		mapClick: fn(),
 		streetviewError: fn(),
+		zoomed: fn(),
+		moved: fn(),
+		boundaryBox: fn(),
 	},
 } satisfies Meta<MapStoryArgs>;
 
@@ -190,7 +212,7 @@ export const Default: Story = {
 			return { args, model, onMarker, onSelect };
 		},
 		template: `
-			<Map v-if="args.apiKey" :key="args.apiKey" :model="model" :api-key="args.apiKey" style="height: 80vh; min-height: 560px" @marker-click="onMarker" @group-click="args.groupClick" @select="onSelect" @map-click="args.mapClick" @streetview-error="args.streetviewError" />
+			<Map v-if="args.apiKey" :key="args.apiKey" :model="model" :api-key="args.apiKey" style="height: 80vh; min-height: 560px" @marker-click="onMarker" @group-click="args.groupClick" @select="onSelect" @map-click="args.mapClick" @streetview-error="args.streetviewError" @zoomed="args.zoomed" @moved="args.moved" @boundary-box="args.boundaryBox" />
 			<p v-else>Set GOOGLE_MAPS_API_KEY in <code>.env.local</code> or enter a key in the <code>apiKey</code> control.</p>`,
 	}),
 };

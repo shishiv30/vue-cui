@@ -117,11 +117,8 @@ test('vue ssr search map toggle and map view (DS-18)', async () => {
 		const listing = await mod.render('/property/tx/austin/detail_P1', state);
 		assert.match(listing.html, /<button class="btn small" type="button">\s*Map\s*<\/button>/);
 		assert.doesNotMatch(listing.html, /<a class="btn small" href="[^"]*ne=/);
-		// Geo page with a viewport: the boundary can be removed (search without a geo).
-		assert.match(
-			map.html,
-			/<a class="btn small" href="\/property\/search\?ne=30\.4200,-97\.6800&amp;sw=30\.1800,-97\.9200&amp;zoom=12">Remove boundary<\/a>/,
-		);
+		// The boundary toggle needs the boundary box from the map: client only, none in SSR.
+		assert.doesNotMatch(map.html, /boundary-toggle/);
 		const { shortMoney } = await vite.ssrLoadModule('/helpers/market.ts');
 		assert.equal(shortMoney(450000), '$450K');
 		assert.equal(shortMoney(1200000), '$1.2M');

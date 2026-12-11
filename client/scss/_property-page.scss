@@ -364,6 +364,20 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 
 	overflow-x: auto;
 	@include hidden-scrollbar();
+
+	// Shown only on no results with filters on; fades in as the first control.
+	.filter-reset {
+		gap: var(--g0);
+		transition: opacity var(--animation-time) ease-out;
+
+		@starting-style {
+			opacity: 0;
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			transition: none;
+		}
+	}
 }
 
 .result-pagination {

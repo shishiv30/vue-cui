@@ -1,12 +1,21 @@
 <template>
 	<div ref="pageEl" :class="pageStatus">
 		<Header :model="header" />
-		<Nav v-model="filterValue" :geo="geo" :filters="filters" @change="onFilterChange" />
+		<Nav
+			v-model="filterValue"
+			:geo="geo"
+			:filters="filters"
+			:filter-tip="filterTip"
+			@change="onFilterChange"
+		/>
 		<MapView
+			ref="mapView"
 			v-if="showMap && (markers.length || boundary.length || mapCoords)"
 			:model="mapModel"
 			@marker-click="openMarkerDetail"
-			@bounds-change="onBoundsChange"
+			@zoomed="onZoomed"
+			@moved="onMoved"
+			@boundary-box="boundaryBox = $event"
 			@select="pickedId = $event"
 		>
 			<!-- Map → list, the same cases as the switch in Result.vue (List side only). -->
@@ -30,9 +39,17 @@
 				</a>
 			</template>
 			<template #actions-start>
-				<a v-if="removeBoundaryHref" class="btn small" :href="removeBoundaryHref"
-					>Remove boundary</a
+				<button
+					v-if="boundaryBox"
+					v-tooltip.bottom.manual="boundaryTip"
+					class="btn small boundary-toggle"
+					type="button"
+					:aria-label="boundaryLocked ? 'Unlock boundary' : 'Lock boundary'"
+					:aria-pressed="boundaryEnabled"
+					@click="onBoundaryToggle"
 				>
+					<i :class="boundaryLocked ? 'icon-lock' : 'icon-unlock'" aria-hidden="true"></i>
+				</button>
 			</template>
 		</MapView>
 		<Detail
@@ -83,7 +100,15 @@ import Nav from './Nav.vue';
 import PageFooter from './PageFooter.vue';
 import { useViewTransition, VIEW_FLIP_MS, type PropertyView } from './useViewTransition';
 import MapView from '../components/Map.vue';
-import type { MapBounds, MapMarker, MapPinTheme, MapUiModel } from '../components/mapModel';
+import {
+	pointInBounds,
+	type MapBoundaryBox,
+	type MapLatLng,
+	type MapMarker,
+	type MapMoved,
+	type MapPinTheme,
+	type MapUiModel,
+} from '../components/mapModel';
 import { shortMoney } from '../../../helpers/market';
 import Result from '../components/Result.vue';
 import type { ArticleUiModel } from '../components/articleModel';
@@ -243,6 +268,13 @@ const query = computed(() => {
 
 // Geo boundary: fetched only while the map is shown; the browser caches the response.
 const boundary = ref<string[]>([]);
+// Boundary key of the shown boundary, and the new-search key the map fits on.
+const shownKey = ref<string | null>(null);
+const fitKey = ref('');
+// Boundary box (from the map), and the toggle state. Unlocked: `enabled` follows the map center.
+const boundaryBox = ref<MapBoundaryBox | null>(null);
+const boundaryLocked = ref(false);
+const boundaryEnabled = ref(true);
 // Map shown: the search map view, or the map swapped in over the list beside a listing.
 const showMap = computed(() => view.value === 'map' || detailMap.value);
 // client only (after mount)
@@ -250,15 +282,27 @@ onMounted(() =>
 	watch(
 		() => (showMap.value ? store.boundaryKey : null),
 		async (key) => {
+			// Disabled boundary: the url has no geo, keep the boundary for the toggle.
+			if (!key && !boundaryEnabled.value && shownKey.value) {
+				return;
+			}
+			if (key === shownKey.value) {
+				return;
+			}
+			// a new search: drop the old boundary, fetch the new one (missing stays empty)
+			shownKey.value = key;
+			boundary.value = [];
+			boundaryLocked.value = false;
+			boundaryEnabled.value = true;
+			fitKey.value = `${key ?? ''}|${store.poi?.name ?? ''}`;
 			if (!key) {
-				boundary.value = [];
 				return;
 			}
 			const rings = await fetch(`/api/geo-boundary/${key}`)
 				.then((res) => (res.ok ? res.json() : []))
 				.catch(() => []);
 			// ignore a late answer for a geo the user has already left
-			if (key === store.boundaryKey && showMap.value) {
+			if (key === shownKey.value && showMap.value) {
 				boundary.value = Array.isArray(rings) ? rings : [];
 			}
 		},
@@ -365,6 +409,7 @@ const mapModel = computed<MapUiModel>(() => ({
 			: (homeMarker.value?.id ?? poiMarker.value[0]?.id),
 	// a url viewport wins over fitting the boundary or the pins
 	fitMarkers: !startView.value,
+	fitKey: fitKey.value,
 	...(startView.value && {
 		center: {
 			lat: (startView.value.ne.lat + startView.value.sw.lat) / 2,
@@ -375,6 +420,8 @@ const mapModel = computed<MapUiModel>(() => ({
 	gestureHandling: 'greedy',
 	disablePoi: true,
 	boundaryEncoded: boundary.value,
+	boundaryMuted: !boundaryEnabled.value,
+	boundaryAuto: !boundaryLocked.value,
 	markers: [
 		...poiMarker.value,
 		...(homeMarker.value ? [homeMarker.value] : []),
@@ -426,42 +473,96 @@ const viewHref = computed(() => {
 	return searchUrl(mapCoordsQuery({ ne, sw }, zoom));
 });
 
-// Geo page with a map viewport: drop the boundary, keep the viewport (`/property/search?ne=..`).
-const removeBoundaryHref = computed(() => {
-	const coords = mapCoords.value;
-	if (!coords || view.value !== 'map' || !store.geoPath) {
-		return null;
-	}
-	const params = new URLSearchParams(mapCoordsQuery(coords, coords.zoom));
-	return `/property/search?${params.toString().replace(/%2C/g, ',')}`;
-});
+// Current map viewport (url first, then the user's moves) and its center.
+const SEARCH_PATH = '/property/search';
+const current = { coords: mapCoords.value, center: null as MapLatLng | null };
+if (current.coords) {
+	current.center = {
+		lat: (current.coords.ne.lat + current.coords.sw.lat) / 2,
+		lng: (current.coords.ne.lng + current.coords.sw.lng) / 2,
+	};
+}
+// Last geo path: restored when the boundary is enabled again.
+let lastGeoPath = '';
+watch(
+	() => route.path,
+	(path) => {
+		if (path !== SEARCH_PATH && !listingIdFromPath(path)) lastGeoPath = path;
+	},
+	{ immediate: true },
+);
 
-// Map pan / zoom → url (the list refetches from it).  Only user moves emit.
-const writeViewport = debounce((bounds: MapBounds, zoom: number) => {
-	const next = mapCoordsQuery(
-		{
-			ne: { lat: bounds.north, lng: bounds.east },
-			sw: { lat: bounds.south, lng: bounds.west },
-		},
-		zoom,
-	);
-	const current = route.query;
-	if (current.ne === next.ne && current.sw === next.sw && current.zoom === next.zoom) {
+// Map pan / zoom / toggle → url (the list refetches from it). Enabled: geo path + query; disabled: search path.
+const writeViewport = debounce(() => {
+	const coords = current.coords;
+	if (!coords || view.value !== 'map' || listingIdFromPath(route.path)) {
 		return;
 	}
-	const query = { ...route.query, ...next };
+	const next = mapCoordsQuery(coords, coords.zoom);
+	const path = boundaryEnabled.value ? lastGeoPath || route.path : SEARCH_PATH;
+	const same = path === route.path;
+	if (
+		same &&
+		route.query.ne === next.ne &&
+		route.query.sw === next.sw &&
+		route.query.zoom === next.zoom
+	) {
+		return;
+	}
+	const query = boundaryEnabled.value ? { ...route.query, ...next } : next;
 	delete query.index;
-	void router.replace({ path: route.path, query });
+	void router.replace({ path, query });
 }, 400);
-function onBoundsChange(bounds: MapBounds, zoom: number) {
+
+// Unlocked: enabled while the map center is inside the boundary box.
+const mapView = ref<{ getCenter: () => MapLatLng | null } | null>(null);
+function checkBoundary() {
+	current.center = mapView.value?.getCenter() ?? current.center;
+	if (!boundaryLocked.value && boundaryBox.value && current.center) {
+		boundaryEnabled.value = pointInBounds(current.center, boundaryBox.value);
+	}
+}
+watch(boundaryBox, checkBoundary);
+
+function closePickedCard() {
 	// The school card pops only on the first load; once the user moves the map it stays closed.
 	if (pickedId.value === undefined) {
 		pickedId.value = null;
 	}
-	if (view.value === 'map' && !listingIdFromPath(route.path)) {
-		writeViewport(bounds, zoom);
-	}
 }
+// Map emits `zoomed` then `moved` (with the new bounds), so only the level is kept here.
+let zoomLevel = mapCoords.value?.zoom ?? 12;
+function onZoomed(zoom: number) {
+	zoomLevel = zoom;
+}
+function onMoved({ center, ne, sw }: MapMoved) {
+	closePickedCard();
+	current.coords = { ne, sw, zoom: zoomLevel };
+	current.center = center;
+	checkBoundary();
+	writeViewport();
+}
+// locked → unlocked (recheck now); unlocked → locked + disabled.
+function onBoundaryToggle() {
+	if (boundaryLocked.value) {
+		boundaryLocked.value = false;
+		checkBoundary();
+	} else {
+		boundaryLocked.value = true;
+		boundaryEnabled.value = false;
+	}
+	writeViewport();
+	void writeViewport.flush();
+}
+const boundaryTip = computed(() =>
+	boundaryEnabled.value && !articles.value.length && !filtersActive.value
+		? 'Disable boundary to show results in current map'
+		: '',
+);
+// No results with filters on: the tip points at the filter; a click on it resets them all.
+const filterTip = computed(() =>
+	filtersActive.value && !articles.value.length ? 'No results. Click to reset all filters' : '',
+);
 const { animating, applyView } = useViewTransition(pageEl, view);
 
 // New page (link or button): back to the top of the list. Wide screens scroll `.result` itself.

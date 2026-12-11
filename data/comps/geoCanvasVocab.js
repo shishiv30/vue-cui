@@ -158,7 +158,17 @@ export const DIMENSIONS = [
 		label: 'Sold',
 		value: 'sold',
 		filter: { searchPropertyStatus: 'INACTIVE' },
-		words: ['sold', 'recently sold', 'sold homes', 'past sales', 'sale history', 'comps'],
+		words: [
+			'sold',
+			'recently sold',
+			'sold homes',
+			'past sales',
+			'sale history',
+			'comps',
+			'off market',
+			'off-market',
+			'off the market',
+		],
 	},
 	{
 		type: 'propertyType',
@@ -179,6 +189,7 @@ export const DIMENSIONS = [
 			'co op',
 			'coop',
 			'high rise',
+			'penthouse',
 		],
 	},
 	{
@@ -194,6 +205,13 @@ export const DIMENSIONS = [
 			'row house',
 			'row houses',
 			'rowhouse',
+			'brownstone',
+			'rowhome',
+			'row home',
+			'twin home',
+			'twinhome',
+			'villa',
+			'patio home',
 		],
 	},
 	{
@@ -209,6 +227,13 @@ export const DIMENSIONS = [
 			'detached house',
 			'house',
 			'houses',
+			'zero lot line',
+			'bungalow',
+			'cottage',
+			'rambler',
+			'farmhouse',
+			'lake house',
+			'beach house',
 		],
 	},
 	{
@@ -226,6 +251,9 @@ export const DIMENSIONS = [
 			'plot',
 			'parcel',
 			'build my own',
+			'buildable lot',
+			'farm land',
+			'ranch land',
 		],
 	},
 	{
@@ -233,21 +261,45 @@ export const DIMENSIONS = [
 		label: 'Multi Family',
 		value: 'multi_family',
 		filter: { propertyTypes: ['multi_family'] },
-		words: ['multi family', 'multifamily', 'duplex', 'triplex', 'fourplex'],
+		words: [
+			'multi family',
+			'multifamily',
+			'duplex',
+			'triplex',
+			'fourplex',
+			'4-plex',
+			'quadplex',
+			'4 unit',
+			'2 unit',
+			'two family',
+		],
 	},
 	{
 		type: 'propertyType',
 		label: 'Mobile Home',
 		value: 'mobile',
 		filter: { propertyTypes: ['mobile'] },
-		words: ['mobile home', 'mobile homes', 'manufactured', 'manufactured home', 'trailer'],
+		words: [
+			'mobile home',
+			'mobile homes',
+			'mobile house',
+			'mobile houses',
+			'manufactured',
+			'manufactured home',
+			'trailer',
+			'tiny house',
+			'tiny home',
+			'modular home',
+			'double wide',
+			'single wide',
+		],
 	},
 	{
 		type: 'propertyType',
 		label: 'Other',
 		value: 'other',
 		filter: { propertyTypes: ['other'] },
-		words: ['farm', 'ranch', 'cabin', 'houseboat', 'other property'],
+		words: ['farm', 'ranch', 'cabin', 'houseboat', 'other property', 'log cabin'],
 	},
 	{
 		type: 'flag',
@@ -407,6 +459,14 @@ export const INTENTS = [
 			'foreclosed',
 			'distressed',
 			'bank owned',
+			'reo',
+			'reo properties',
+			'reo homes',
+			'auction',
+			'auction homes',
+			'foreclosure auction',
+			'pre foreclosure',
+			'preforeclosure',
 			'short sale',
 			'fixer upper',
 			'fixer',
@@ -1024,6 +1084,7 @@ export const PLACE_GUARDS = {
 export const RANGE_WORDS = {
 	max: [
 		'under',
+		'sub',
 		'below',
 		'less than',
 		'cheaper than',
@@ -1098,6 +1159,22 @@ export const NUMBER_CUES = {
 	spouse: ['wife', 'husband', 'spouse', 'partner'],
 	elders: ['parents', 'inlaws', 'grandparents'],
 	elder: ['mom', 'dad', 'grandma', 'grandpa'],
+};
+
+/**
+ * Down payment / equity cues: "80k down", "put down 40k", "200k equity" → max price.
+ * - down: phrases next to an amount, longest first.
+ * - link: words allowed between the cue and the amount ("down with 40k").
+ * - window: how many words may sit between an amount and a cue after it ("100k for a down payment").
+ * - defaultDownPct: assumed down payment share when none is given.
+ * - pct: words or symbols after a number that make it a percent ("10%", "10 percent").
+ */
+export const PRICE_CUES = {
+	down: ['down payment', 'downpayment', 'put down', 'down', 'equity'],
+	link: ['with', 'of'],
+	window: 4,
+	defaultDownPct: 20,
+	pct: ['%', 'percent', 'pct'],
 };
 
 /**

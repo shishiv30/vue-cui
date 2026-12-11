@@ -4,7 +4,8 @@ import { emit } from '../../js/core/event.js';
 const ANIMATION_MS = 200;
 const TEMPLATE = '<div class="tooltip-arrow"></div><div class="tooltip-inner"></div>';
 const PLACEMENTS = ['top', 'bottom', 'left', 'right'] as const;
-const TRIGGERS = ['hover', 'click', 'focus'] as const;
+/** `manual`: shown while the value is non-empty, hidden when it is empty. */
+const TRIGGERS = ['hover', 'click', 'focus', 'manual'] as const;
 
 type Placement = (typeof PLACEMENTS)[number];
 type Trigger = (typeof TRIGGERS)[number];
@@ -110,6 +111,8 @@ function ensureTip() {
 	el.innerHTML = TEMPLATE;
 	el.addEventListener('click', (e) => {
 		e.stopPropagation();
+		// a clickable tip: the trigger gets `tip-click` (`@tip-click` in a template)
+		owner?.dispatchEvent(new CustomEvent('tip-click'));
 	});
 	document.body.appendChild(el);
 	sharedTip = el;
@@ -260,7 +263,7 @@ function detach(el: HTMLElement) {
 }
 
 function showTip(el: HTMLElement, opts: TooltipOpts) {
-	if (!stateMap.has(el)) {
+	if (!stateMap.has(el) || !opts.content) {
 		return;
 	}
 	cancelTimers();
@@ -356,6 +359,9 @@ const tooltip: Directive<HTMLElement, string> = {
 		} else if (opts.trigger === 'focus') {
 			el.addEventListener('focusin', state.onFocusIn);
 			el.addEventListener('focusout', state.onFocusOut);
+		} else if (opts.trigger === 'manual') {
+			// after layout, so the tip is placed against the final button box
+			setTimeout(() => showTip(el, state.opts), 0);
 		} else {
 			el.addEventListener('mouseenter', state.onEnter);
 			el.addEventListener('mouseleave', state.onLeave);
@@ -364,8 +370,16 @@ const tooltip: Directive<HTMLElement, string> = {
 	},
 	updated(el, binding) {
 		const state = stateMap.get(el);
-		if (state) {
-			state.opts = parseOpts(binding);
+		if (!state) {
+			return;
+		}
+		state.opts = parseOpts(binding);
+		if (state.opts.trigger === 'manual' && binding.value !== binding.oldValue) {
+			if (state.opts.content) {
+				showTip(el, state.opts);
+			} else {
+				hideTip(el, state.opts);
+			}
 		}
 	},
 	unmounted(el) {
