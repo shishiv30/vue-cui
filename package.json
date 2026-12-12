@@ -30,7 +30,13 @@
 		"build:lib": "vite build -c vite.lib.config.ts && node scripts/build-lib-css.mjs",
 		"prepack": "npm run build:lib",
 		"sync:profile": "tsx scripts/sync-geo-profile.mjs",
-		"sync:schools": "tsx scripts/sync-schools.mjs"
+		"sync:schools": "tsx scripts/sync-schools.mjs",
+		"poi:sync": "bash poi-service/sync.sh",
+		"poi:service": "tsx poi-service/server.ts",
+		"feedback:cases": "tsx scripts/feedback-to-cases.mjs",
+		"feedback:replay": "tsx scripts/feedback-replay.mjs",
+		"feedback:review": "tsx scripts/feedback-review.mjs",
+		"feedback:promote": "tsx scripts/feedback-promote.mjs"
 	},
 	"license": "MIT",
 	"engines": {
@@ -47,6 +53,8 @@
 		"@types/express": "^4.17.21",
 		"@types/google.maps": "^3.66.9",
 		"@types/node": "^24.0.0",
+		"@types/pg": "^8.23.1",
+		"@types/ws": "^8.18.2",
 		"@vitejs/plugin-vue": "^6.0.0",
 		"@vitest/browser-playwright": "^5.0.5",
 		"@vitest/coverage-v8": "^5.0.5",
@@ -55,6 +63,7 @@
 		"eslint": "^8.57.1",
 		"eslint-config-prettier": "^10.1.8",
 		"eslint-plugin-unused-imports": "^3.2.0",
+		"mapshaper": "^0.8.22",
 		"playwright": "^1.64.1",
 		"prettier": "^3.10.1",
 		"sass": "^1.57.0",
@@ -80,13 +89,15 @@
 		"localforage": "^1.10.0",
 		"lodash": "^4.18.1",
 		"memorystore": "^1.6.8",
+		"pg": "^8.23.1",
 		"pinia": "^3.0.4",
 		"qrcode-generator": "^2.0.4",
 		"swagger-jsdoc": "^6.2.8",
 		"swagger-ui-express": "^5.0.1",
 		"vue-router": "^4.5.0",
 		"wink-eng-lite-web-model": "^1.8.1",
-		"wink-nlp": "^2.4.0"
+		"wink-nlp": "^2.4.0",
+		"ws": "^8.23.2"
 	},
 	"repository": {
 		"type": "git",
