@@ -164,9 +164,9 @@ No new route or Swagger (REQ §4); data reaches the client through the `more` ro
 
 ## Local school data (`data/schools/<st>.csv`)
 
-`npm run sync:schools -- --state TX [--year 2023] [--no-soa] [--concurrency 4]` (no `--state` = all states).
+`npm run sync:schools -- --state TX [--year 2023] [--with-soa] [--skip-download] [--concurrency 4]` (no `--state` = all states).
 
-**Since REQ-20261212-open-data-sync:** the default sync uses NCES only (`nces-download` → `nces-build` → `schools:idmap` → merge). SOA runs only with `--with-soa` (one-time rating backfill). `id` = `school_id` from `data/schools-idmap/<st>.csv`. Full steps, cadence and the id rule: [open-data-sync.md](../open-data-sync.md).
+**Since REQ-20261212-open-data-sync:** the default sync uses NCES only (`nces-download` → `nces-build` → `merge:schools --refresh` → `schools:idmap`). SOA runs only with `--with-soa` (one-time rating backfill). `--skip-download` skips the NCES download. `id` = `school_id` from `data/schools-idmap/<st>.csv`. Full steps, cadence and the id rule: [open-data-sync.md](../open-data-sync.md).
 
 - **Public schools:** NCES CCD directory via the Urban Institute Education Data API (`https://educationdata.urban.org/api/v1/schools/ccd/directory/{year}/?fips={stateFips}`). Public, no key; needs a `User-Agent` header (Cloudflare 403 otherwise). Closed schools are dropped.
 - **Rating, reviews, private schools:** this SOA API (prod), `/cities/{geo_city_id}/schools/sortable` for PUBLIC, CHARTER and PRIVATE, every city of the state with a `geo_city_id` in `data/csv/uscities.csv`; then `/zipcodes/{zip}/schools/sortable` for the zips of CCD schools the cities missed (SOA splits some cities into several ids, e.g. Austin 56860 and 61347). Needs VPN.

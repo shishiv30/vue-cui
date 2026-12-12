@@ -2,6 +2,7 @@
 
 Newest first. One or two lines each, with a link to the source. The `retro` skill marks each lesson `→ applied: <file>` or `→ kept`. More than 10 unmarked lessons: a retro is due.
 
+- 2026-12-12: SOA `school_id` = state FIPS + per-state sequence; not computable from NCES ids (`ncessch`, PSS). Keep the frozen NCES→id map and mint only new ids; never re-derive ids. Source: [docs/open-data-sync.md](../docs/open-data-sync.md) section 4, [REQ-20261212-open-data-sync](requirements/REQ-20261212-open-data-sync.md).
 - 2026-12-08: SOA `GET /listings/nearbysearch/v2` needs `size`; without it → 400 (the cause of the school-id search failure). Source: [REQ-20261208-school-search](requirements/REQ-20261208-school-search.md). → kept
 - 2026-12-08: A school's `boundaryId` is the geo-boundary key (`data.boundaryKey`). Charter and private schools have none: use a lat/lng box search instead. → kept
 - 2026-12-08: Urban Institute Education Data API answers 403 without a `User-Agent` header. Set one in `scripts/sync-schools.mjs`. → kept

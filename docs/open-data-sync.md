@@ -14,8 +14,8 @@ Goal: build the local dataset from open sources only. SOA is needed only for a o
 | School directory (private)                   | NCES PSS                       | `scripts/nces-download.mjs`, `scripts/nces-build.mjs` | none                                     |
 | School coordinates                           | NCES EDGE geocodes             | `scripts/nces-download.mjs`                           | none                                     |
 | School merge                                 | NCES + our CSV                 | `npm run diff:schools`, `npm run merge:schools`       | none                                     |
-| School sync                                  | NCES → id map → CSV            | `npm run sync:schools`              | none                                     |
-| School ratings                               | SOA (`--with-soa`)    | `npm run sync:schools -- --with-soa`                  | VPN                                      |
+| School sync                                  | NCES → id map → CSV            | `npm run sync:schools`                                | none                                     |
+| School ratings                               | SOA (`--with-soa`)             | `npm run sync:schools -- --with-soa`                  | VPN                                      |
 | POI (workplace, category)                    | Overture Maps                  | `npm run poi:sync` (`poi-service/sync.sh`)            | none                                     |
 | POI anchor packs                             | local `poi` table              | `npm run sync:poi` (`scripts/sync-poi-anchors.mjs`)   | none                                     |
 
@@ -26,10 +26,9 @@ Note: `npm run sync:nces` runs `scripts/nces-download.mjs`. `npm run build:nces`
 ```mermaid
 flowchart LR
   A[sync:nces download] --> B[build:nces]
-  B --> C[schools:idmap]
-  C --> D[diff:schools]
-  D --> E[merge:schools]
-  E --> F[sync:schools writes CSV]
+  B --> C[diff:schools review]
+  B --> D[sync:schools: merge:schools --refresh, then schools:idmap]
+  D --> E[data/schools/st.csv]
   G[poi:sync] --> H[sync:poi packs]
 ```
 
@@ -39,11 +38,13 @@ School steps:
 
 1. `npm run sync:nces`: download NCES CCD, PSS, EDGE into `data/nces-raw/`.
 2. `npm run build:nces`: build `data/schools-nces/`.
-3. `npm run schools:idmap`: mint `school_id` for new NCES ids; update `data/schools-idmap/<st>.csv`.
-4. `npm run diff:schools`: compare with current CSV → `data/schools-diff/`.
-5. `npm run merge:schools -- --refresh`: NCES wins name, address, coords; ours keeps grades, level, mode. Before-merge copy: `data/schools-snapshot/`.
-6. `npm run sync:schools -- --state <ST>`: writes `data/schools/<st>.csv`.
-7. Restart the app: packs are cached on first request (see [api/school.md](api/school.md)).
+3. `npm run diff:schools` (optional review): compare with current CSV → `data/schools-diff/`.
+4. `npm run sync:schools -- --state <ST>` (no `--state` = all states). It runs, in order:
+   - `nces-download` (skip with `--skip-download`),
+   - `nces-build`,
+   - `merge:schools --refresh`: NCES wins name, address, coords; ours keeps grades, level, mode. Writes `data/schools/<st>.csv`. Before-merge copy: `data/schools-snapshot/`.
+   - `schools:idmap`: mints `school_id` for new NCES ids; updates `data/schools-idmap/<st>.csv`.
+5. Restart the app: packs are cached on first request (see [api/school.md](api/school.md)).
 
 POI steps:
 
@@ -82,13 +83,13 @@ Example: NCES public `ncessch` for an Austin school is mapped to a 7-digit id on
 
 ## 5. Reports
 
-| Step                    | Output                                                           |
-| ----------------------- | ---------------------------------------------------------------- |
-| Geo                     | `data/geo-sync-report.json` (committed)                          |
-| Schools diff            | `data/schools-diff/`                                             |
-| Schools merge           | `data/schools-snapshot/` (before-merge copy)                     |
+| Step          | Output                                                           |
+| ------------- | ---------------------------------------------------------------- |
+| Geo           | `data/geo-sync-report.json` (committed)                          |
+| Schools diff  | `data/schools-diff/`                                             |
+| Schools merge | `data/schools-snapshot/` (before-merge copy)                     |
 | School id map | `data/schools-idmap/<st>.csv` + closed or removed list on stdout |
-| POI                     | stdout                                                           |
+| POI           | stdout                                                           |
 
 ## 6. Checks
 
