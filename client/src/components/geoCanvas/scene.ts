@@ -116,7 +116,12 @@ export function createScene(
 	const STACK_ROW = 24;
 	const STACK_W = 240;
 	const ctx = canvas.getContext('2d')!;
-	const T = reducedMotion ? 0 : 1; // animation time scale
+	// Ambient time scale (typing, comets, glide). `T` scales the query animation: each query
+	// compresses it so parse + results fit `cfg.queryBudgetMs` (search itself takes a few ms).
+	const A = reducedMotion ? 0 : 1;
+	let T = A;
+	const fit = (natural: number, share: number) =>
+		(T = A * Math.min(1, (cfg.queryBudgetMs * share) / Math.max(natural, 1)));
 	let W = 0;
 	let H = 0;
 	const color: Record<string, string> = {};
@@ -278,7 +283,7 @@ export function createScene(
 				suf++;
 			const inserted = [...value.slice(pre, value.length - suf)].map((ch, i) => ({
 				ch,
-				born: now + i * 18 * T,
+				born: now + i * 18 * A,
 			}));
 			raw = [...raw.slice(0, pre), ...inserted, ...raw.slice(raw.length - suf)];
 			rawText = value;
@@ -343,6 +348,7 @@ export function createScene(
 
 	/** Bench line: chips fly out of the raw line one by one. Returns ms until the line is solid. */
 	function setParsed(chips: Chip[], now: number) {
+		fit(Math.max(400, chips.length * MOTION.chipStep) + 450, 0.3);
 		const step = MOTION.chipStep * T;
 		scan = { t0: now, dur: Math.max(400 * T, chips.length * step) };
 		motionUntil = now + scan.dur + (MOTION.strike + MOTION.exit) * T;
@@ -386,6 +392,13 @@ export function createScene(
 		now: number,
 		links: LinkNodeInput[] = [],
 	) {
+		// Natural length of the schedule below (at T = 1), so the whole run fits the budget.
+		const hops = Math.max(1, ...list.map((r) => r.chain.length)) - 1;
+		const leg = MOTION.linkIn + MOTION.travel;
+		const chains = 380 + Math.max(0, list.length - 1) * 420 + hops * MOTION.hop + leg;
+		const filters = bench.some((c) => c.kind !== 'place' && !c.supersededBy) ? leg : 0;
+		const linked = links.length ? (links.length - 1) * 200 + leg : 0;
+		fit(chains + filters + linked + 200, 0.7);
 		const geoById = new Map(geos.map((g) => [g.id, g]));
 		const next: Node[] = [];
 		dots = [];
@@ -933,7 +946,7 @@ export function createScene(
 			? ease.inOutSine((now - scan.t0) / (scan.dur || 1)) * xAt(raw.length)
 			: -1;
 		raw.forEach((c, i) => {
-			const t = ease.outCubic((now - c.born) / dur(MOTION.charIn));
+			const t = ease.outCubic((now - c.born) / (MOTION.charIn * A || 1));
 			const owner = owners[i];
 			const reached = owner && (xAt(i) <= scanX || now >= owner.born);
 			ctx.globalAlpha = t * (owner || !bench.length ? 1 : 0.45);
