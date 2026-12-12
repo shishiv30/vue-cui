@@ -6,6 +6,8 @@ export type SchoolQuery = {
 	level?: string[];
 	mode?: string[];
 	minRating?: number;
+	/** Grades the school must teach: -1 preschool, 0 kindergarten, 1-12. */
+	grades?: number[];
 	/** Name words; every word must be in the school name. */
 	name?: string[];
 	/** [south, west, north, east] */
@@ -76,9 +78,13 @@ export function parseSchoolQuery(text: string): SchoolQuery | null {
 			}
 		}
 	}
+	const grades = new Set<number>();
+	if (LEVEL_PHRASES[0][0].test(t)) grades.add(-1);
+	if (/\b(kindergart\w*|kinder)\b/.test(t)) grades.add(0);
 	for (const m of t.matchAll(/\b(\d{1,2})(?:st|nd|rd|th)[\s-]*grade|\bgrade\s*(\d{1,2})\b/g)) {
 		const level = levelOfGrade(Number(m[1] || m[2]));
 		if (level) levels.add(level);
+		if (level) grades.add(Number(m[1] || m[2]));
 	}
 	const words = t.split(/[^a-z0-9+-]+/).filter(Boolean);
 	const mode = [...new Set(words.map((w) => MODE_WORDS[w]).filter(Boolean))];
@@ -93,10 +99,33 @@ export function parseSchoolQuery(text: string): SchoolQuery | null {
 	if (levels.size) q.level = [...levels];
 	if (mode.length) q.mode = mode;
 	if (minRating) q.minRating = minRating;
+	if (grades.size) q.grades = [...grades].sort((a, b) => a - b);
 	return q;
 }
 
 const MAX_QUERY = 300;
+
+const gradeOf = (g: string) => (/^p/i.test(g) ? -1 : /^k/i.test(g) ? 0 : Number(g));
+
+/** Lowest and highest grade of a CCD grades field ("PK-5", "PK, K-8", "K"): PK -1, K 0. */
+export function gradeRange(grades: string): [number, number] {
+	const all = (grades.match(/pk|kg?|\d{1,2}/gi) || []).map(gradeOf);
+	return all.length ? [Math.min(...all), Math.max(...all)] : [NaN, NaN];
+}
+
+/** "PK-5" → "Preschool, Kindergarten, Grade 1-5". Unknown fields stay as they are. */
+export function gradesLabel(grades: string): string {
+	const [lo, hi] = gradeRange(grades);
+	if (Number.isNaN(lo)) return grades;
+	const from = Math.max(lo, 1);
+	return [
+		lo <= -1 && 'Preschool',
+		lo <= 0 && hi >= 0 && 'Kindergarten',
+		hi >= 1 && (from === hi ? `Grade ${hi}` : `Grade ${from}-${hi}`),
+	]
+		.filter(Boolean)
+		.join(', ');
+}
 // Accents folded like geo search ("Cañon" = "canon").
 const norm = (s: string) =>
 	foldGeoText(s)
@@ -114,9 +143,14 @@ export function filterSchools(rows: SchoolRow[], q: SchoolQuery): SchoolRow[] {
 		)
 			return false;
 		if (q.mode?.length && !q.mode.includes(r.mode)) return false;
+		if (q.grades?.length) {
+			const [lo, hi] = gradeRange(r.grades);
+			if (!q.grades.some((g) => g >= lo && g <= hi)) return false;
+		}
 		if (q.minRating && !(Number(r.rating) >= q.minRating)) return false;
 		if (name?.length) {
-			const n = ` ${norm(r.name)} `;
+			// "Elsa England Elementary - Round Rock ISD": a word may name the district.
+			const n = ` ${norm(r.name)} ${norm(r.district_name || '')} `;
 			if (!name.every((w) => n.includes(` ${w}`))) return false;
 		}
 		if (q.bounds) {
@@ -133,7 +167,8 @@ export function filterSchools(rows: SchoolRow[], q: SchoolQuery): SchoolRow[] {
 export type SchoolArea = { type: string; name: string; state: string; lat: number; lng: number };
 
 // Area by radius around the geo center. A city or zip also keeps schools with its name or zip:
-// suburbs often use the big city's mailing name (Lakeway schools say "Austin").
+// suburbs often use the big city's mailing name (Lakeway schools say "Austin"). A city also
+// keeps the schools of its namesake district (Round Rock ISD schools in Austin).
 const RADIUS_KM: Record<string, number> = { city: 5, zipcode: 3, county: 30, neighborhood: 3 };
 
 export function boundsAround(
@@ -166,19 +201,23 @@ export function searchSchools(
 		: rows.filter(
 				(r) =>
 					near(r) ||
-					(area.type === 'city' && norm(r.city) === city) ||
+					(area.type === 'city' &&
+						(norm(r.city) === city || ` ${norm(r.district_name || '')} `.includes(` ${city} `))) ||
 					(area.type === 'zipcode' && r.zip === area.name),
 			);
 	// No school reaches the wished rating: recommend the best there is.
 	let hits = filterSchools(inArea, q);
 	if (!hits.length && q.minRating) hits = filterSchools(inArea, { ...q, minRating: 0 });
+	// Wished rating: best first. Otherwise nearest to the geo center first.
+	const dist = (r: SchoolRow) => (Number(r.lat) - area.lat) ** 2 + (Number(r.lng) - area.lng) ** 2;
 	return hits
 		.sort(
 			(a, b) =>
-				// School-id search first: the pick runs the home search in the school's boundary.
-				Number(searchesBySchoolId(b)) - Number(searchesBySchoolId(a)) ||
-				Number(b.rating || 0) - Number(a.rating || 0) ||
-				a.name.localeCompare(b.name),
+				(q.minRating
+					? // School-id search first: the pick runs the home search in the school's boundary.
+						Number(searchesBySchoolId(b)) - Number(searchesBySchoolId(a)) ||
+						Number(b.rating || 0) - Number(a.rating || 0)
+					: dist(a) - dist(b)) || a.name.localeCompare(b.name),
 		)
 		.slice(0, size);
 }

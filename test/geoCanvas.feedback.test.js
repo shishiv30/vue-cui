@@ -1,0 +1,123 @@
+import { test, before } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { scrubPii, validateFeedback, toFeedbackOutput } from '../helpers/geoCanvas/feedback.ts';
+import { extractQuery } from '../helpers/geoCanvas/extract.ts';
+import { initialGeoData, getGeoData } from '../data/index.js';
+import { buildGeoPacks, unpackGeoRows, buildGeoIndex } from '../helpers/geoQuery.ts';
+import { toCases } from '../scripts/feedback-to-cases.mjs';
+import { parseReply } from '../scripts/feedback-review.mjs';
+
+const output = {
+	places: [{ path: 'tx/austin', live: true, stance: null, span: [9, 15] }],
+	filters: {},
+	metrics: [],
+	dims: [],
+};
+const body = (over = {}) => ({
+	rating: 'good',
+	input: { raw: 'homes in austin', lang: 'auto', query: 'homes in austin', tagged: true },
+	output,
+	page: { ua: 'mobile' },
+	...over,
+});
+const id = () => 'id-1';
+
+let index;
+before(async () => {
+	await initialGeoData();
+	index = buildGeoIndex(
+		Object.entries(buildGeoPacks(getGeoData())).flatMap(([s, r]) => unpackGeoRows(s, r)),
+	);
+});
+
+test('scrubPii removes email, phone and street address', () => {
+	const s = scrubPii('mail me a@b.co or 415-555-1234, I live at 123 Main St in austin');
+	assert.ok(!/a@b\.co|555|123 Main/.test(s), s);
+	assert.match(s, /austin/);
+	assert.equal(scrubPii('2bed 2bath under 600k in 94107'), '2bed 2bath under 600k in 94107');
+});
+
+test('validateFeedback keeps a good record and drops unknown fields', () => {
+	const r = validateFeedback({ ...body(), userId: 'x', ip: '1.2.3.4' }, 'v1', id);
+	assert.equal(r.rating, 'good');
+	assert.equal(r.id, 'id-1');
+	assert.equal(r.engine.extract, 'v1');
+	assert.equal(r.page.ua, 'mobile');
+	assert.ok(!('userId' in r) && !('ip' in r));
+	assert.ok(r.ts);
+});
+
+test('validateFeedback scrubs raw and query', () => {
+	const r = validateFeedback(
+		body({ input: { raw: 'call 415 555 1234', query: 'call 415 555 1234', lang: 'zh' } }),
+		'v1',
+		id,
+	);
+	assert.equal(r.input.raw, 'call <pii>');
+	assert.equal(r.input.tagged, false);
+});
+
+test('validateFeedback rejects bad shapes', () => {
+	assert.equal(validateFeedback(body({ rating: 'meh' }), 'v1', id), null);
+	assert.equal(
+		validateFeedback(body({ input: { raw: 'x'.repeat(501), query: 'x' } }), 'v1', id),
+		null,
+	);
+	assert.equal(validateFeedback(body({ output: { ...output, places: 'x' } }), 'v1', id), null);
+	assert.equal(
+		validateFeedback(
+			body({ output: { ...output, places: [{ path: 'a', live: 1, stance: null, span: [0, 1] }] } }),
+			'v1',
+			id,
+		),
+		null,
+	);
+	assert.equal(validateFeedback(null, 'v1', id), null);
+});
+
+test('toFeedbackOutput is compact and round-trips through validation', () => {
+	const parsed = extractQuery('house in austin, I dont like buy house in san jose', null, index);
+	const out = toFeedbackOutput(parsed);
+	assert.deepEqual(
+		out.places.map((p) => `${p.path}:${p.live}:${p.stance}`),
+		['tx/austin:true:null', 'ca/san-jose:false:exclude'],
+	);
+	assert.ok(validateFeedback(body({ output: out }), 'v1', id));
+});
+
+test('toCases dedupes by query (latest wins) and splits good / bad', () => {
+	const rec = (rating, ts, query) => JSON.stringify({ v: 1, rating, ts, input: { query } });
+	const { good, bad } = toCases([
+		rec('bad', '2026-12-01', 'Austin'),
+		rec('good', '2026-12-02', 'austin'),
+		rec('bad', '2026-12-03', 'dallas'),
+		'not json',
+		'',
+	]);
+	assert.equal(good.length, 1);
+	assert.equal(bad.length, 1);
+	assert.equal(bad[0].input.query, 'dallas');
+});
+
+test('parseReply reads JSON from the model reply', () => {
+	const r = parseReply(
+		'Here: {"expected":{"places":[]},"reason":"r","confidence":"high","cause":"cue word"}',
+	);
+	assert.equal(r.confidence, 'high');
+	assert.throws(() => parseReply('{"reason":"x"}'));
+});
+
+// Replay: every good record must still produce the same live places.
+const GOOD = 'test/fixtures/geo-canvas-feedback.good.json';
+const good = existsSync(GOOD) ? JSON.parse(readFileSync(GOOD, 'utf8')) : [];
+for (const r of good) {
+	test(`feedback replay: ${r.input.query}`, () => {
+		const live = (o) =>
+			o.places
+				.filter((p) => p.live)
+				.map((p) => `${p.path}:${p.stance}`)
+				.sort();
+		assert.deepEqual(live(toFeedbackOutput(extractQuery(r.input.query, null, index))), live(r.output));
+	});
+}

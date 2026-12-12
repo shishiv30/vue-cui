@@ -1,0 +1,156 @@
+// Chart and Donut. Series color comes from the palette class (`major`, `minor`...) as `--color`.
+.chart,
+.donut {
+	display: block;
+	margin: 0;
+	container-type: inline-size;
+	width: 100%;
+}
+
+.chart-svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	overflow: visible;
+	font-size: 11px;
+}
+
+.chart-tick {
+	line {
+		stroke: var(--color-root-border);
+		stroke-width: 1;
+		stroke-dasharray: 3 3;
+	}
+	text {
+		fill: var(--color-root-l1);
+	}
+}
+
+.chart-xlabel {
+	fill: var(--color-root-l1);
+}
+
+.chart-line {
+	fill: none;
+	stroke: var(--color);
+	stroke-width: 2;
+	stroke-linejoin: round;
+	stroke-linecap: round;
+}
+
+.chart-dot {
+	fill: var(--color-root-bg);
+	stroke: var(--color);
+	stroke-width: 2;
+	transition: r 0.15s;
+}
+
+.chart-bar {
+	fill: var(--color);
+	opacity: 0.85;
+	transition: opacity 0.15s;
+}
+
+.chart-value {
+	fill: var(--color-root);
+	font-weight: bold;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.15s;
+}
+
+.chart-point {
+	&:hover {
+		.chart-value {
+			opacity: 1;
+		}
+		.chart-bar {
+			opacity: 1;
+		}
+		.chart-dot {
+			r: 5;
+			fill: var(--color);
+		}
+	}
+}
+
+.chart-legend,
+.donut-legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--g1) var(--g2);
+	margin-top: var(--g1);
+	color: var(--color-root-l1);
+}
+
+.chart-legend-item,
+.donut-legend-item {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--g1);
+}
+
+.chart-swatch,
+.donut-swatch {
+	display: inline-block;
+	width: 0.75em;
+	height: 0.75em;
+	border-radius: 2px;
+	background: var(--color);
+}
+
+.donut-box {
+	position: relative;
+	width: 100%;
+	max-width: 240px;
+	margin: 0 auto;
+}
+
+.donut-svg {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.donut-arc {
+	fill: var(--color);
+	stroke: var(--color-root-bg);
+	stroke-width: 0.6;
+	opacity: 0.9;
+	transition: opacity 0.15s;
+
+	&:hover {
+		opacity: 1;
+	}
+}
+
+.donut-center {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	pointer-events: none;
+	text-align: center;
+}
+
+.donut-text {
+	font-size: clamp(1rem, 12cqw, 2rem);
+	line-height: 1.1;
+}
+
+.donut-label {
+	color: var(--color-root-l1);
+	font-size: 0.75em;
+}
+
+.donut-legend-item b {
+	color: var(--color-root);
+}
+
+@container (max-width: 360px) {
+	.chart-xlabel:nth-child(even) {
+		display: none;
+	}
+}

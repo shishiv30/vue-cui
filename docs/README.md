@@ -41,7 +41,7 @@ Vite builds the Vue app from `client/src/main.ts`. There are no static HTML page
 - `client/scss/` CSS framework
 - `server/index.ts` process entry
 - `data/` content payloads
-- `docs/` guides; geo ids and sync: [geo-data.md](geo-data.md); verified SOA contracts: [api/README.md](api/README.md); local school data, sync API and school search: [api/school.md](api/school.md)
+- `docs/` guides; geo ids and sync: [geo-data.md](geo-data.md); verified SOA contracts: [api/README.md](api/README.md); local school data, sync API and school search: [api/school.md](api/school.md); geo canvas feedback and admin: [geo-canvas-feedback.md](geo-canvas-feedback.md); local POI service (Overture + PostGIS): [poi-service.md](poi-service.md)
 - `test/` tests
 
 Open work is listed in [change-list.md](change-list.md).

@@ -3,6 +3,7 @@ import {
 	FILTER_PROPERTY_TYPES,
 	FILTER_PROPERTY_STATUSES,
 	propertyTypeLabel,
+	propertyTypesOfSoa,
 } from '../../helpers/filter.js';
 
 const BED_STOPS = ['no_min', 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 'no_max'];
@@ -104,9 +105,7 @@ function rangeField(id, label, stops, minValue, maxValue, format) {
 export function filterFields(filter = {}) {
 	const source = filter && typeof filter === 'object' ? filter : {};
 	const selectedTypes = new Set(
-		Array.isArray(source.propertyTypes)
-			? source.propertyTypes.map((value) => String(value).toLowerCase())
-			: [],
+		Array.isArray(source.propertyTypes) ? propertyTypesOfSoa(source.propertyTypes) : [],
 	);
 	const status =
 		source.searchPropertyStatus === 'INACTIVE'

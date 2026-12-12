@@ -11,3 +11,7 @@ dist-lib
 # Claude Code personal settings
 .claude/settings.local.json
 .claude/worktrees/
+logs/
+
+# Generated boundary files
+data-out/

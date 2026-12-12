@@ -75,7 +75,7 @@ describe('search body: ranges, types, paging', () => {
 	test('property types', () => {
 		assert.deepEqual(body({ 'propertyType[]': ['condo', 'single_family'] }).propertyTypes, [
 			'CONDO',
-			'SINGLE_FAMILY',
+			'SINGLE_FAMILY_HOUSE',
 		]);
 	});
 

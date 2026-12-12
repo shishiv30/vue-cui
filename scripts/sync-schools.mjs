@@ -1,4 +1,9 @@
 // Builds data/schools/<st>.csv: every school of a state with location, level, mode, district, rating.
+// Steps per state:
+//   1. CCD (public NCES directory): every open public school.
+//   2. SOA school API (SCHOOL_API_DOMAIN, use prod): ratings, reviews, charter and private schools,
+//      first by city, then by zip for CCD schools the cities missed (see loadSoa).
+//   3. mergeSchools: CCD row + SOA row by NCES id; SOA-only rows (private) are kept as-is.
 // Manual run. SOA part needs VPN; skip it with --no-soa (keeps the previous ratings).
 // Usage: npm run sync:schools -- --state TX [--year 2023] [--no-soa] [--concurrency 4]
 import fs from 'node:fs';
@@ -71,10 +76,11 @@ async function loadCcd(st) {
 	return out;
 }
 
-async function citySchools(cityId, type) {
+// All schools of one type in one area. area: 'cities' | 'zipcodes'.
+async function areaSchools(area, areaId, type) {
 	const out = [];
 	for (let page = 1; ; page++) {
-		const p = `/cities/${cityId}/schools/sortable?page=${page}&size=50&type=${type}&sort=RATING&order=DESC`;
+		const p = `/${area}/${areaId}/schools/sortable?page=${page}&size=50&type=${type}&sort=RATING&order=DESC`;
 		const res = await getJson(soaDomain + p, { 'X-MData-Key': soaKey }, p);
 		const list = res?.schools || [];
 		out.push(...list);
@@ -82,11 +88,9 @@ async function citySchools(cityId, type) {
 	}
 }
 
-async function loadSoa(st) {
-	const ids = cities.rows
-		.filter((r) => cities.get(r, 'state_id') === st && cities.get(r, 'geo_city_id'))
-		.map((r) => cities.get(r, 'geo_city_id'));
-	const seen = new Map();
+// Fetches every type of school in each area and adds it to `seen` (keyed by SOA id).
+// Logs progress; a failed area is skipped and counted, not retried.
+async function fetchAreas(st, area, ids, seen) {
 	let done = 0;
 	let failed = 0;
 	const queue = [...ids];
@@ -95,18 +99,32 @@ async function loadSoa(st) {
 			const id = queue.shift();
 			try {
 				for (const type of ['PUBLIC', 'CHARTER', 'PRIVATE']) {
-					for (const s of await citySchools(id, type)) seen.set(String(s.id), s);
+					for (const s of await areaSchools(area, id, type)) seen.set(String(s.id), s);
 				}
 			} catch (err) {
 				failed++;
-				console.warn(`  soa skip city ${id}: ${err.message}`);
+				console.warn(`  soa skip ${area} ${id}: ${err.message}`);
 			}
 			if (++done % 50 === 0)
-				console.log(`  soa ${st} ${done}/${ids.length} cities, ${seen.size} schools`);
+				console.log(`  soa ${st} ${done}/${ids.length} ${area}, ${seen.size} schools`);
 		}
 	}
 	await Promise.all(Array.from({ length: concurrency }, worker));
-	console.log(`  soa ${st} ${ids.length} cities, ${seen.size} schools, ${failed} failed`);
+	console.log(`  soa ${st} ${ids.length} ${area}, ${seen.size} schools, ${failed} failed`);
+}
+
+// SOA schools of a state. Cities first (one geo_city_id per city in uscities.csv). SOA splits
+// some cities into several ids (Austin: 56860, 61347), so the zips of CCD schools still
+// unmatched by NCES id are fetched too.
+async function loadSoa(st, ccd) {
+	const ids = cities.rows
+		.filter((r) => cities.get(r, 'state_id') === st && cities.get(r, 'geo_city_id'))
+		.map((r) => cities.get(r, 'geo_city_id'));
+	const seen = new Map();
+	await fetchAreas(st, 'cities', ids, seen);
+	const found = new Set([...seen.values()].map((s) => String(s.ncesId || '')));
+	const zips = [...new Set(ccd.filter((r) => !found.has(r.id) && r.zip).map((r) => r.zip))];
+	await fetchAreas(st, 'zipcodes', zips, seen);
 	return [...seen.values()].filter((s) => s.state === st).map(fromSoa);
 }
 
@@ -126,7 +144,7 @@ for (const st of todo) {
 	const t0 = Date.now();
 	const file = path.join(outDir, `${st.toLowerCase()}.csv`);
 	const ccd = await loadCcd(st);
-	const soa = useSoa ? await loadSoa(st) : [];
+	const soa = useSoa ? await loadSoa(st, ccd) : [];
 	const rows = mergeSchools(ccd, soa, readPrevious(file));
 	fs.writeFileSync(file, schoolsToCsv(rows));
 	const rated = rows.filter((r) => r.rating).length;

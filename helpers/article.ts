@@ -2,7 +2,7 @@ import { formatNumber } from '../client/js/core/format.js';
 import { shortMoney } from './market.js';
 import { dateToString, durationText } from './datetime.js';
 import { geoDistance, getGeoDisplayText } from './geo.js';
-import { schoolHref } from './schoolSearch';
+import { gradesLabel, schoolHref } from './schoolSearch';
 import type { SchoolRow } from './schoolSync';
 import {
 	mapHistoryRowsToTimelineComp,
@@ -178,7 +178,7 @@ export function mapPropertyToFields(property: any, allFields = false) {
 
 /**
  * Listing status for the map pin and the card attrs (one source of truth).
- * `theme`: for sale and pending `major`, sold `gray`, rental `tip`.
+ * `theme`: for sale and pending `major`, sold `gray`, rental `tip` (no `active`: in our CSS `active` swaps fg / bg).
  * `icon` (for sale only): open house, else price up (`safe active`) / down (`danger active`). `sub`: New or Coming Soon.
  */
 export function getListingStatus(property: any) {
@@ -227,8 +227,8 @@ export function getListingStatus(property: any) {
 	const sub = comingSoon ? 'Soon' : isNew ? 'New' : '';
 	return {
 		...status,
-		// price up / down forces the pin to safe / danger; for sale is the outline `major`
-		pinTheme: iconTheme === 'major active' ? 'major' : iconTheme,
+		// price up / down forces the pin to safe / danger active; else the status theme
+		pinTheme: iconTheme,
 		icon,
 		iconTheme,
 		iconText,
@@ -479,9 +479,14 @@ export type SchoolLike = {
 };
 
 /** School → no-photo article card. Address is the geo; name is the desc; district is the sub. */
-export function mapSchoolToArticle(school: SchoolLike) {
+/** `filter`: a listing query ("rent" chip) the school link keeps. */
+export function mapSchoolToArticle(school: SchoolLike, filter = '') {
+	const page = school.city && school.state ? schoolHref(school as SchoolRow) : null;
 	const rating = Number(school.rating) || 0;
-	const cityLine = [school.city, school.state && school.zip ? `${school.state} ${school.zip}` : school.state]
+	const cityLine = [
+		school.city,
+		school.state && school.zip ? `${school.state} ${school.zip}` : school.state,
+	]
 		.filter(Boolean)
 		.join(', ');
 	const address = [school.street, cityLine].filter(Boolean).join(', ');
@@ -489,18 +494,16 @@ export function mapSchoolToArticle(school: SchoolLike) {
 		title: address || school.name,
 		desc: address ? school.name : undefined,
 		sub: school.district_name || undefined,
-		href: school.city && school.state ? schoolHref(school as SchoolRow) ?? undefined : undefined,
+		href: page ? (filter ? `${page}?${filter}` : page) : undefined,
 		score: rating > 0 ? `${rating}/10` : 'N/R',
 		scoreClass: rating > 0 ? `score-r${Math.min(9, Math.round(rating))}` : undefined,
-		// one field: the horizontal card shows only the last field
+		// the horizontal card shows only the last field: grades
 		fields: [
 			{
 				key: 'Level',
-				value: [school.level && `${school.level} school`, school.mode]
-					.filter(Boolean)
-					.join(' · '),
+				value: [school.level && `${school.level} school`, school.mode].filter(Boolean).join(' · '),
 			},
-		],
-		caption: school.grades || undefined,
+			{ key: 'Grades', value: school.grades ? gradesLabel(school.grades) : '' },
+		].filter((f) => f.value),
 	};
 }

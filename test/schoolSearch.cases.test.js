@@ -11,6 +11,7 @@ import {
 	searchSchools,
 	schoolHref,
 	searchesBySchoolId,
+	gradeRange,
 } from '../helpers/schoolSearch.ts';
 import cases from './fixtures/schoolSearchCases.js';
 
@@ -69,6 +70,23 @@ for (const row of cases) {
 				assert.ok(ok, `top level ${top.level} ${top.grades}`);
 			}
 			if (q.mode) assert.ok(q.mode.includes(recs[0].mode), `top mode ${recs[0].mode}`);
+			if (row.nearest) {
+				// 5 schools teaching every wished grade, nearest to the geo center first
+				assert.equal(recs.length, 5);
+				for (const r of recs) {
+					const [lo, hi] = gradeRange(r.grades);
+					assert.ok(
+						q.grades.every((g) => g >= lo && g <= hi),
+						`${r.name} ${r.grades}`,
+					);
+				}
+				const d = recs.map((r) => (r.lat - geo.lat) ** 2 + (r.lng - geo.lng) ** 2);
+				assert.deepEqual(
+					d,
+					[...d].sort((a, b) => a - b),
+					'nearest first',
+				);
+			}
 		}
 	});
 }

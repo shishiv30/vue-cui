@@ -27,6 +27,9 @@ const config = {
 	userApiDomain: (process.env.USER_API_DOMAIN || '').replace(/\/$/, ''),
 	marketstatisticsApiDomain: (process.env.MARKETSTATISTICS_API_DOMAIN || '').replace(/\/$/, ''),
 	geoBoundaryDomain: (process.env.GEO_BOUNDARY_DOMAIN || '').replace(/\/$/, ''),
+	/** Local boundary files `{dir}/{key}` (JSON string[] of encoded polylines), read before the upstream. */
+	geoBoundaryDir:
+		process.env.GEO_BOUNDARY_DIR || path.join(__dirname, '../data-out/boundaries/out'),
 	poiApiDomain: (process.env.POI_API_DOMAIN || '').replace(/\/$/, ''),
 	/** Upstream call timeout in ms; a timed-out call returns null like any other SOA error. */
 	soaTimeout: parseInt(process.env.SOA_TIMEOUT || '', 10) || 5000,

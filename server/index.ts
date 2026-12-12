@@ -13,10 +13,13 @@ const DOCUMENT_PAGES: Record<string, string> = {
 	'/document': 'Document',
 	'/geo': 'Geo Canvas',
 	'/geo/canvas': 'Geo Canvas',
+	'/geo/console': 'Geo Console',
 };
 import session from './middleware/session.js';
 import geo from './middleware/geo.js';
 import router from './routes/index.js';
+import { attachAdminSocket } from './geoCanvas/adminSocket.js';
+import { ENGINE as FEEDBACK_ENGINE } from './routes/api.geoCanvasFeedback.js';
 import swaggerSpec from './swaggerConfig.js';
 import { runWithSoaLogs } from './controllers/realestate.js';
 import {
@@ -152,7 +155,9 @@ app.use(async (req, res, next) => {
 		const attr = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 		const canonical = (pageState as { canonical?: string } | undefined)?.canonical || req.path;
 		const head = [`<link rel="canonical" href="${attr(config.appHost + canonical)}" />`];
-		const robots = (pageState as { robots?: string } | undefined)?.robots;
+		const robots =
+			(pageState as { robots?: string } | undefined)?.robots ||
+			((pagePath.startsWith('/admin') || pagePath === '/geo/console') ? 'noindex, nofollow' : '');
 		if (robots) {
 			head.push(`<meta name="robots" content="${attr(robots)}" />`);
 		}
@@ -175,10 +180,11 @@ app.use(async (req, res, next) => {
 app.use('/', router);
 
 await geo(app);
-app.listen(config.port, () => {
+const server = app.listen(config.port, () => {
 	console.log(`App listening on ${config.appHost}`);
 	console.log(`API docs at ${config.appHost}/api-docs`);
 	console.log(`Property page at ${config.appHost}/property`);
 	console.log(`Home page at ${config.appHost}/`);
 	console.log(`Document page at ${config.appHost}/document`);
 });
+attachAdminSocket(server, { engine: FEEDBACK_ENGINE });

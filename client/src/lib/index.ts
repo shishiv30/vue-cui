@@ -1,6 +1,8 @@
 import type { App, Directive } from 'vue';
 import Article from '../components/Article.vue';
+import Chart from '../components/Chart.vue';
 import Checkbox from '../components/Checkbox.vue';
+import Donut from '../components/Donut.vue';
 import DropdownCheckbox from '../components/DropdownCheckbox.vue';
 import DropdownRadio from '../components/DropdownRadio.vue';
 import GroupDropdown from '../components/GroupDropdown.vue';
@@ -30,7 +32,9 @@ import tooltip from '../directives/tooltip';
 
 export {
 	Article,
+	Chart,
 	Checkbox,
+	Donut,
 	DropdownCheckbox,
 	DropdownRadio,
 	GroupDropdown,
@@ -61,6 +65,12 @@ export {
 
 export type { FormEnumOption } from '../components/formEnumOption';
 export type { ArticleUiModel, ArticleField, ArticleAttr } from '../components/articleModel';
+export type {
+	ChartUiModel,
+	ChartSeries,
+	ChartType,
+} from '../components/chartModel';
+export type { DonutUiModel, DonutSegment } from '../components/donutModel';
 export type { PaginationUiModel, PaginationItem } from '../components/paginationModel';
 export type {
 	MapUiModel,
@@ -100,7 +110,9 @@ export type { HeaderUiModel, HeaderMenuItem, HeaderSearch } from '../components/
 
 const components = {
 	Article,
+	Chart,
 	Checkbox,
+	Donut,
 	DropdownCheckbox,
 	DropdownRadio,
 	GroupDropdown,

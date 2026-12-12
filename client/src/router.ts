@@ -10,6 +10,7 @@ import PropertyTrends from './pages/PropertyTrends.vue';
 import PropertySitemap from './pages/PropertySitemap.vue';
 import Document from './pages/Document.vue';
 const GeoCanvas = () => import('./pages/GeoCanvas.vue');
+const GeoConsole = () => import('./pages/GeoConsole.vue');
 
 export function createPropertyRouter(history: RouterHistory = createWebHistory()) {
 	return createRouter({
@@ -64,6 +65,7 @@ export function createPropertyRouter(history: RouterHistory = createWebHistory()
 				component: GeoCanvas,
 			},
 			{ path: '/geo/canvas', redirect: '/geo' },
+			{ path: '/geo/console', name: 'geo-console', component: GeoConsole },
 		],
 	});
 }

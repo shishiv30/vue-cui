@@ -20,6 +20,10 @@ export const METRICS = [
 			'home prices',
 			'house price',
 			'house prices',
+			'how much are houses',
+			'how much is a house',
+			'how much is a home',
+			'how much are homes',
 			'property value',
 			'property values',
 			'median price',
@@ -46,27 +50,37 @@ export const METRICS = [
 		key: 'growth',
 		label: 'Growth',
 		field: null,
-		words: ['population growth'],
+		words: ['population growth', 'fastest growing', 'fast growing', 'growth rate', 'booming'],
 	},
 	{
 		key: 'income',
 		label: 'Median Income',
 		unit: '$',
 		field: 'economy.medianHouseholdIncome',
-		words: ['income', 'incomes', 'median income', 'household income', 'salary', 'salaries'],
+		words: [
+			'income',
+			'incomes',
+			'median income',
+			'household income',
+			'salary',
+			'salaries',
+			'wealthy',
+			'wealthiest',
+			'affluent',
+		],
 	},
 	{
 		key: 'age',
 		label: 'Median Age',
 		field: 'demographics.medianAge',
-		words: ['median age', 'age'],
+		words: ['median age', 'age', 'lots of retirees', 'young professionals'],
 	},
 	{
 		key: 'unemployment',
 		label: 'Unemployment',
 		unit: '%',
 		field: 'economy.unemploymentPct',
-		words: ['unemployment', 'jobs', 'employment'],
+		words: ['unemployment', 'jobs', 'employment', 'jobless', 'jobless rate', 'job market'],
 	},
 	{
 		key: 'poverty',
@@ -80,20 +94,40 @@ export const METRICS = [
 		label: 'Education',
 		unit: '%',
 		field: 'education.bachelorOrHigherPct',
-		words: ['education', 'college', 'colleges', 'university', 'universities', 'degree'],
+		words: [
+			'education',
+			'college',
+			'colleges',
+			'university',
+			'universities',
+			'degree',
+			'most educated',
+			'educated',
+		],
 	},
 	{
 		key: 'schools',
 		label: 'School District',
 		field: null,
-		words: ['school district', 'school districts', 'schools', 'school', 'district', 'districts'],
+		words: [
+			'school district',
+			'school districts',
+			'schools',
+			'school',
+			'district',
+			'districts',
+			'top rated schools',
+			'best schools',
+			'good schools',
+			'great schools',
+		],
 	},
 	{
 		key: 'ownership',
 		label: 'Owner Occupied',
 		unit: '%',
 		field: 'realEstateMarket.ownerOccupiedPct',
-		words: ['homeownership', 'ownership', 'owner occupied'],
+		words: ['homeownership', 'ownership', 'owner occupied', 'renters vs owners'],
 	},
 ];
 
@@ -151,7 +185,18 @@ export const DIMENSIONS = [
 		label: 'Rental',
 		value: 'rental',
 		filter: { searchPropertyStatus: 'FOR_RENT' },
-		words: ['for rent', 'to rent', 'rent a', 'renting', 'rental', 'rentals', 'lease', 'leasing'],
+		words: [
+			'for rent',
+			'to rent',
+			'rent a',
+			'renting',
+			'rental',
+			'rentals',
+			'lease',
+			'leasing',
+			'utilities included',
+			'all bills paid',
+		],
 	},
 	{
 		type: 'status',
@@ -225,8 +270,12 @@ export const DIMENSIONS = [
 			'sfh',
 			'detached',
 			'detached house',
+			'ranch home',
+			'ranch homes',
 			'house',
 			'houses',
+			'lot house',
+			'lot houses',
 			'zero lot line',
 			'bungalow',
 			'cottage',
@@ -350,6 +399,10 @@ export const INTENTS = [
 		derive: 'belowMedian',
 		needs: 'sortColumn=price asc',
 		words: [
+			'first time buyer',
+			'first time buyers',
+			'first time home buyer',
+			'first time home buyers',
 			'low budget',
 			'tight budget',
 			'on a budget',
@@ -365,6 +418,7 @@ export const INTENTS = [
 			'lower priced',
 			'low cost',
 			'starter home',
+			'starter homes',
 			'entry level',
 			'not too expensive',
 			'too expensive',
@@ -431,7 +485,6 @@ export const INTENTS = [
 			'appreciating',
 			'hot market',
 			'emerging',
-			'booming',
 		],
 	},
 	{
@@ -442,6 +495,8 @@ export const INTENTS = [
 			'deal',
 			'deals',
 			'bargain',
+			'fixer upper house',
+			'fixer upper houses',
 			'price drop',
 			'price reduced',
 			'reduced',
@@ -457,6 +512,8 @@ export const INTENTS = [
 			'foreclosure',
 			'foreclosures',
 			'foreclosed',
+			'cash only',
+			'cash buyers only',
 			'distressed',
 			'bank owned',
 			'reo',
@@ -523,7 +580,7 @@ export const INTENTS = [
 		label: 'Family Friendly',
 		filter: { minBed: 3 },
 		needs: 'school rating',
-		words: ['family friendly', 'family', 'for my family', 'kids', 'good schools', 'great schools'],
+		words: ['family friendly', 'family', 'families', 'for my family', 'kids'],
 	},
 	{
 		value: 'multiGen',
@@ -704,7 +761,14 @@ export const INTENTS = [
 		value: 'shortTerm',
 		label: 'Short Term',
 		needs: 'lease term field',
-		words: ['short term', 'month to month', 'furnished', 'vacation rental'],
+		words: [
+			'short term',
+			'month to month',
+			'furnished',
+			'vacation rental',
+			'airbnb friendly',
+			'airbnb',
+		],
 	},
 	{
 		value: 'nearMe',
@@ -837,6 +901,130 @@ export const WANT_CUES = {
 		'meant',
 		'favorite',
 		'favourite',
+		'love',
+		'really like',
+		'top choice',
+		'first choice',
+		'number one',
+	],
+	/**
+	 * A "don't want" verb a few generic words before the place ("i dont like buy house in san jose").
+	 * Only NEG_GAP words may sit between, so "i dont want a condo in austin" still targets the condo.
+	 */
+	NEG_VERB: [
+		'not',
+		'no',
+		'never',
+		'dont like',
+		'do not like',
+		'dont want',
+		'do not want',
+		'dont wanna',
+		'wouldnt',
+		'would not',
+		'wont',
+		'will not',
+		'hate',
+		'dislike',
+		'not interested in',
+		'stay away from',
+		'cant afford',
+		'cannot afford',
+		'tired of',
+		'sick of',
+		'done with',
+		'rule out',
+		'anything but',
+		'anywhere but',
+	],
+	NEG_GAP: [
+		'to',
+		'a',
+		'an',
+		'the',
+		'any',
+		'in',
+		'at',
+		'near',
+		'around',
+		'of',
+		'there',
+		'buy',
+		'buying',
+		'live',
+		'living',
+		'move',
+		'moving',
+		'stay',
+		'staying',
+		'go',
+		'be',
+		'rent',
+		'renting',
+		'house',
+		'houses',
+		'home',
+		'homes',
+		'property',
+		'properties',
+		'place',
+		'places',
+		'a house',
+		'a home',
+	],
+	/** Break words: the clause after one means something else ("austin, however dallas"). */
+	CONTRAST: [
+		'but',
+		'though',
+		'however',
+		'while',
+		'although',
+		'whereas',
+		'anyway',
+		'anyhow',
+		'somehow',
+		'yet',
+		'still',
+		'nevertheless',
+		'nonetheless',
+		'even so',
+		'that said',
+		'having said that',
+		'on the other hand',
+		'on second thought',
+		'otherwise',
+	],
+	/**
+	 * Comparing two places: "A <word> than B". A better word picks A over B; a worse word picks B.
+	 * A plain "than" ("rather A than B", "A is cheaper than B") counts as better.
+	 */
+	COMPARE_WORSE: [
+		'worse',
+		'pricier',
+		'costlier',
+		'uglier',
+		'louder',
+		'more expensive',
+		'more dangerous',
+		'more crowded',
+		'less',
+		'not as',
+		'not so',
+	],
+	/** "A beats B", "A > B", "prefer A to B": A wins without a "than". */
+	COMPARE_BEATS: ['beats', 'over', '>', 'outranks', 'tops', 'trumps', 'is better than'],
+	/** A decision: the next place named is the pick ("decided to buy a house in austin"). */
+	DECIDE_BEFORE: [
+		'decided',
+		'decide',
+		'have decided',
+		'made up my mind',
+		'settled',
+		'final decision',
+		'going to buy',
+		'will buy',
+		'chose',
+		'picked',
 	],
 	/** A change of mind: preferences said before it are reset (later wins again). */
 	CHANGE_MIND: [
@@ -846,6 +1034,14 @@ export const WANT_CUES = {
 		'scratch that',
 		'no wait',
 		'no actually',
+		'change to',
+		'changed to',
+		'change it to',
+		'switch to',
+		'switched to',
+		'switch it to',
+		'back to',
+		'go back to',
 	],
 	PREFER_AFTER: [
 		'instead',
@@ -856,9 +1052,36 @@ export const WANT_CUES = {
 		'over',
 		'is better',
 		'is my favorite',
+		'is my top choice',
+		'is my first choice',
+		'is my number one',
+		'first',
 		'wins',
+		'is the best',
+		'is best',
+		'is great',
+		'is perfect',
+		'is ideal',
+		'would be better',
+		'would be best',
+		'is way better',
+		'is better',
 	],
 	NEG_AFTER: [
+		'is the worst',
+		'is a nightmare',
+		'is sketchy',
+		'feels sketchy',
+		'is unsafe',
+		'feels unsafe',
+		'is dangerous',
+		'is worst',
+		'is terrible',
+		'is awful',
+		'is horrible',
+		'is overpriced',
+		'is not good',
+		'is not great',
 		'too hot',
 		'too cold',
 		'too expensive',
@@ -1149,7 +1372,7 @@ export const NUMBER_CUES = {
 	year: ['built', 'after', 'since', 'before', 'newer', 'older', 'than', 'in', 'year'],
 	yearAnchor: ['built', 'newer', 'older', 'year'],
 	yearMax: ['before', 'older'],
-	hoa: ['hoa', 'hoas'],
+	hoa: ['hoa', 'hoas', 'dues'],
 	fee: ['fee', 'fees', 'dues'],
 	lot: ['lot'],
 	// Household: "3 boys 1 girl", "my wife", "her parents" size the bedroom count.
@@ -1161,6 +1384,9 @@ export const NUMBER_CUES = {
 	elder: ['mom', 'dad', 'grandma', 'grandpa'],
 };
 
+/** Fraction words before "acre": "half acre lot" = 0.5 acre. */
+export const ACRE_FRACTIONS = { half: 0.5, quarter: 0.25 };
+
 /**
  * Down payment / equity cues: "80k down", "put down 40k", "200k equity" → max price.
  * - down: phrases next to an amount, longest first.
@@ -1171,9 +1397,33 @@ export const NUMBER_CUES = {
  */
 export const PRICE_CUES = {
 	down: ['down payment', 'downpayment', 'put down', 'down', 'equity'],
-	link: ['with', 'of'],
+	link: ['with', 'of', 'for'],
 	window: 4,
+	// Pre-approval cues before an amount ("pre-approved for 450k") → max price = amount.
+	approved: ['pre approved', 'preapproved', 'pre approval', 'preapproval', 'approved'],
+	// Words after an amount that make it a monthly payment ("2500 a month", "2k/mo").
+	monthly: ['month', 'monthly', 'mo'],
+	monthlyLead: ['a', 'per'],
+	// A monthly amount is a payment only with one of these words in the query; else it is a rent.
+	buyMonthly: ['payment', 'mortgage', 'afford', 'piti'],
+	/**
+	 * Price per 1 of monthly payment: ~6.5% 30y fixed, 20% down, and about 80% of the
+	 * payment going to principal and interest. Max price = payment x this.
+	 */
+	monthlyToPrice: 160,
 	defaultDownPct: 20,
+	/** Words next to an amount that make it a yearly income ("i make 120k a year"). */
+	income: ['make', 'makes', 'earn', 'earns', 'salary', 'income', 'household income'],
+	/** Words after an income amount ("120k a year", "90k annually"). */
+	incomeTail: ['a', 'per', 'year', 'yearly', 'annually', 'annual'],
+	/** The query must also have one of these to read income as a price cap. */
+	afford: ['afford', 'affordable'],
+	/** Max price per 1 of yearly income (about 4x income). */
+	incomeToPrice: 4,
+	/** Words next to an amount that make it a loan: price = amount / (1 - down share). */
+	loan: ['mortgage', 'loan', 'loan amount'],
+	/** Rent lower bound: an amount of at least this, with a rent word in the query, is a price. */
+	rentMin: 300,
 	pct: ['%', 'percent', 'pct'],
 };
 
@@ -1189,6 +1439,36 @@ export const RANGE_UNITS = {
 
 /** English function words: never a keyword, never a place. */
 export const STOP_WORDS =
-	'a an the and or but of in on at to for with by from into about as is are was were be been being am do does did have has had i me my we our you your it its this that these those there here what which who whom where when why how show find give get want need looking look like some any all than then so very just only also please can could would should will me us them they he she his her near'.split(
+	'a an the and or but of in on at to for with by from into about as is are was were be been being am do does did have has had i me my we our you your it its this that these those there here what which who whom where when why how show find give get want need looking look like some any all than then so very just only also please can could would should will me us them they he she his her near payment payments mortgage dues salary'.split(
 		' ',
 	);
+
+/**
+ * Phrases that carry no filter: a word that is only a noun here, not a wish.
+ * "how much house can I afford", "buy a house", "I just sold my house" (the user's own sale).
+ */
+export const PLAIN_PHRASES = [
+	// Place-priority cues (WANT_CUES), not a "best" metric.
+	'top choice',
+	'first choice',
+	'number one',
+	'how much house',
+	'buy a house',
+	'buying a house',
+	'i just sold my house',
+	'i sold my house',
+];
+
+/** Number words rewritten to digits before the filter step ("three beds" → "3 beds"). */
+export const WORD_NUMBERS = {
+	one: '1',
+	two: '2',
+	three: '3',
+	four: '4',
+	five: '5',
+	six: '6',
+	seven: '7',
+	eight: '8',
+	nine: '9',
+	ten: '10',
+};

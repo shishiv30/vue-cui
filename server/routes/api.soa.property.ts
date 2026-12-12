@@ -706,7 +706,7 @@ export function getSearchHousePayload(geo, filter = { pageSize: 50, pageIndex: 1
  *               minPrice: 100000
  *               minBed: 1
  *               minBath: 2
- *               propertyTypes: ['SINGLE_FAMILY', 'CONDO']
+ *               propertyTypes: ['SINGLE_FAMILY_HOUSE', 'CONDO']
  *               hasPhoto: true
  *     responses:
  *       200:

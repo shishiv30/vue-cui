@@ -5,6 +5,14 @@ Newest first. Approval rule: team charter §9.
 Entry format:
 
 ```
+## 2026-12-11: Geo canvas feedback skills
+
+- Status: approved (requested by the user)
+- What: two skills. `geo-feedback-review` turns logged ratings into corrected records and flags false reports. `geo-vocab-evolve` runs the vocab training round loop on the corrected dataset.
+- Why: user feedback from the admin dashboard must flow into test cases and a better parser each release.
+- Files: `.claude/skills/geo-feedback-review/SKILL.md`, `.claude/skills/geo-vocab-evolve/SKILL.md`
+- Approvals: user ☑
+
 ## 2026-12-08 — Subagent model routing, no visual review, short replies (user)
 
 - Status: approved (user override, charter §9).

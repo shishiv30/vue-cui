@@ -53,3 +53,83 @@ Training log for `data/comps/geoCanvasVocab.js`. Cases: `test/geoCanvas.vocab.ca
 - extract.ts: down amount (>=1000) next to a down cue → one `maxPrice = amount / pct` chip (explicit % else default 20). "20% down on a 500k home" → explicit price wins (maxPrice 500000).
 - Open: SEO proposed ±10% around an explicit price ("10% down on 400k") — kept maxPrice only; decide with "around X" (r19/20).
 - Next: round 6 — monthly payment / pre-approval / budget.
+
+## Round 6 — monthly payment / pre-approval / budget
+
+- Cases: +12 (87 total). Baseline 78/9 → 87/0. `npm test` 629/630 (known pin theme only). Lint: known `__APP_BASE__` only. build:vite OK.
+- Vocab `PRICE_CUES`: `approved` cues, `monthly` cues + `monthlyLead` (a/per), `monthlyToPrice: 160`, `buyMonthly` (payment/mortgage/afford/piti), link += 'for'.
+- extract.ts: pre-approval cue + amount → maxPrice; monthly amount → maxPrice ×160 only with a `buyMonthly` word in the raw query. Bare "$3000/month" stays rent (fixture `geoCanvasFilters.js:88`).
+- Changed my own case: '3 bed under 2200 a month' → '3 bed with mortgage under 2200 a month' (bare monthly = rent).
+- Open: SEO suggests ×153 (7.0% rate, all-in PITI); kept 160. "payment" is spell-corrected to a place by the geo index — add common money words to PLACE_GUARDS/STOP list (r18). Loan amount ("$400k mortgage" → price ÷0.8) not done (r7).
+- Next: round 7 — income and loan types.
+
+## Rounds 7–10 — income/loan, fees, rent, size (batched; user asked to run without stops)
+
+- Cases: +35 (122 total). Baseline 109/13 → 122/0. Geo suites 323/323. `npm test`: known pin-theme fail only. build:vite OK.
+- SEO: 15 phrases per round in the phrase bank. Income multiple 4x (range 3x–4.5x, lender 28/36 rule).
+- Vocab: `PRICE_CUES` += income, incomeTail, afford, `incomeToPrice: 4`, loan, `rentMin: 300`; new `ACRE_FRACTIONS` (half, quarter); `NUMBER_CUES.hoa` += dues; intents: first time buyer → budget, cash only → distressed, utilities included → rental.
+- extract.ts: income × 4 → maxPrice (needs afford word); loan amount ÷ 0.8 → maxPrice; one trailing sqft unit covers a range; fraction acre → minLot; HOA cue absorbs "monthly"; rent word lowers price floor to rentMin. "mortgage" no longer spell-corrected to a place.
+- Open: "all bills paid" (TX = utilities included) not added; "no ccrs" no field.
+- Next: rounds 11–14.
+
+## Rounds 11–14 — features, metric synonyms, intents (batched)
+
+- Cases: +45 (167 total). Baseline 152/15 → 167/0. Geo suites 368/368. build:vite OK. `npm test`: known pin-theme fail only.
+- SEO: rounds 11–18 phrases added (12 each). Real slang: sfh, bsmt, adu, REO; "garage" and "pool" top Zillow terms.
+- Vocab words only: metric phrases (growth, homeValue, unemployment, age, education, ownership, income, schools); "booming" moved intent → growth metric; starter homes → budget; airbnb → shortTerm; "fixer upper house(s)" → deal; ranch home(s) → single_family.
+- Open: bare "fixer upper" stays distressed (older test expects it) vs deal — decide r20.
+- Next: rounds 15–18.
+
+## Rounds 15–19 — SEO long-tail, questions, typos, noise, mixed (batched)
+
+- Cases: +40 (207 total). Baseline 198/9 → 207/0.
+- Vocab: schools words (best/good/great schools) → schools metric; "families" → family; "how much is a house" → homeValue; "lot house(s)" → single_family; "all bills paid" → rental; STOP_WORDS += payment(s), mortgage, dues, salary; `WORD_NUMBERS` moved to vocab; new `PLAIN_PHRASES` (how much house, buy a house, i sold my house…) carry no filter.
+- extract.ts: imports PLAIN_PHRASES / WORD_NUMBERS; strict min for sqft ("over 2000 sqft" → 2001).
+- Changed my case: "built after 2010" keeps minYear 2010 (fixture `geoCanvasSearchPatterns.js` expects inclusive year).
+
+## Round 20 — regression sweep
+
+- Vocab cases 207/207. `npm test` 748/749 (known pin-theme only). Lint: known `__APP_BASE__` only. build:vite OK.
+- Closed: payment/mortgage spell-correction, WORD_NUMBERS in vocab, loan amount → price, "all bills paid".
+- Still open: "around 400k" ±10% rule; down-payment range; statuses with no filter field (pending, price reduced, coming soon); bare "fixer upper" distressed vs deal; ×160 vs ×153 monthly; year strict vs sqft strict inconsistency.
+
+## Round 20: last place decision wins
+
+- Change-of-mind cues extended: `change to`, `switch to`, `back to`, `go back to` (+ variants). The last cue in the query wins; the first place after it is the pick.
+- A place named twice sits at its latest mention, so "denver → boulder → back to denver" ends on Denver.
+- Cases: `test/geoCanvas.vocab.cases.test.js` round 20.
+
+## Round 21: exclude vs top priority per place
+
+- Place chips carry `stance`: `exclude` ("not X", "except X", "X is too expensive") or `prefer` ("prefer X", "X instead of Y", "X is my top choice", the place after the last change cue).
+- An excluded place is kept and struck, wherever it was said. Before, a "not X" penalty pushed it under the minimum score and it vanished (`pickGeoMentions` now checks the minimum without the context penalty).
+- New prefer cues: `love`, `really like`, `top choice`, `first choice`, `number one`. Those phrases no longer leak a "best" metric.
+- Cases: round 21 in `test/geoCanvas.vocab.cases.test.js` (asserts `stance`).
+
+## Round 22: a decision picks the next place
+
+- Trigger: `我决定在奥斯丁买房子在去看过旧金山的房价对比之后` (translated to English first) picked San Francisco.
+- `WANT_CUES.DECIDE_BEFORE` (`decided`, `settled`, `made up my mind`, `will buy`…) joins the change-of-mind cues: the first place after the last cue is the pick, even if more places follow ("… Austin after comparing San Francisco prices").
+- A place negated after the cue ("decided not to buy in dallas") is skipped.
+- Cases: round 22 in `test/geoCanvas.vocab.cases.test.js`.
+
+## Round 23: like vs don't like, clause-wide
+
+- Trigger: `house in austin, I dont like buy house in san jose` kept San Jose.
+- `WANT_CUES.NEG_VERB` (`dont like`, `dont want`, `hate`, `wouldnt`, `tired of`, `stay away from`, `cant afford`, `rule out`, `anything but`…) excludes a place up to 6 generic `NEG_GAP` words later ("buy house in", "to live in"). Any other word in between ("a condo in austin") keeps the negation on that word.
+- "anything but X" no longer splits the clause at "but"; "dallas no, …" excludes Dallas; a list after a negation stays negated ("avoid dallas and fort worth").
+- Cases: `test/geoCanvas.intent.test.js` (45 phrasings: likes, dislikes, decisions, origin → target moves, lists).
+
+## Round 24: contrast breaks and comparatives
+
+- `WANT_CUES.CONTRAST` (`but`, `however`, `anyway`, `somehow`, `yet`, `still`, `that said`, `on the other hand`, `nevertheless`…) splits clauses. A liking said before the last contrast word drops to neutral, so a later place wins ("i love austin, that said dallas is cheaper" → Dallas). Dislikes stay.
+- Comparatives between two places in one clause: "A <word> than/as B" picks A unless the word is in `COMPARE_WORSE` (`worse`, `less`, `not as`, `more expensive`…), then B. `COMPARE_BEATS` (`beats`, `over`, `>`) and "prefer A to B" pick A. The loser is excluded.
+- New `PREFER_AFTER` (`is the best`, `would be better`…) and `NEG_AFTER` (`is the worst`, `is overpriced`…). `as well as` / `nor` join a list.
+- Cases: 34 more in `test/geoCanvas.intent.test.js` (79 total).
+
+## Round 25: winkNLP sentiment fallback
+
+- The NLP worker (`tagger.ts`) scores each clause (`clauseSpans` in extract.ts) with winkNLP sentiment; every tag carries its clause `mood`.
+- `wantOf` uses it only when no cue word decides: mood ≤ −0.2 excludes the place if the clause holds no filter ("no hoa homes in austin" is safe); mood ≥ 0.3 prefers it.
+- winkNLP misses some words ("sketchy", "nightmare"): those went to `NEG_AFTER`. "dont mind X" is a yes.
+- Rules-only (no tags) behavior is unchanged. `test/geoCanvas.intent.test.js` runs every case with and without tags, plus 8 mood-only cases.
