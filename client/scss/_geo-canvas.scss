@@ -186,6 +186,22 @@
 		color: var(--gc-muted);
 	}
 
+	.geo-canvas-locate {
+		margin-left: 8px;
+		padding: 2px 8px;
+		border: 1px solid currentColor;
+		border-radius: 999px;
+		background: none;
+		color: inherit;
+		font: inherit;
+		cursor: pointer;
+
+		&:disabled {
+			opacity: 0.5;
+			cursor: progress;
+		}
+	}
+
 	.sr-only,
 	// Keyboard twins of canvas chips: invisible, but focusable (focus draws a ring on the canvas).
 	.geo-canvas-a11y {

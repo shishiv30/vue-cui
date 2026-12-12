@@ -9,22 +9,18 @@
  */
 import express from 'express';
 import pg from 'pg';
+import { POI_CATEGORIES } from '../helpers/poiCategories.js';
 
 const port = Number(process.env.POI_SERVICE_PORT || 3100);
 const databaseUrl = process.env.POI_DATABASE_URL || 'postgres://localhost/poi';
 const METERS_PER_MILE = 1609.344;
 
-/** Upstream category ids, with the Overture types each one covers. */
-const CATEGORIES: Record<number, { name: string; displayOrder: number; types: string[] }> = {
-	2: { name: 'Restaurants', displayOrder: 30, types: ['restaurant'] },
-	3: { name: 'Grocery Stores', displayOrder: 2, types: ['grocery_store'] },
-	5: { name: 'Parks', displayOrder: 5, types: ['park'] },
-	6: { name: 'Cafes', displayOrder: 20, types: ['cafe', 'coffee_shop'] },
-};
+/** Category ids, names and Overture types: helpers/poiCategories.ts. */
+const CATEGORIES = Object.fromEntries(POI_CATEGORIES.map((c) => [c.id, c]));
 
 const categoryIdByType = new Map<string, number>();
-for (const [id, cat] of Object.entries(CATEGORIES)) {
-	for (const type of cat.types) categoryIdByType.set(type, Number(id));
+for (const cat of POI_CATEGORIES) {
+	for (const type of cat.types) categoryIdByType.set(type, cat.id);
 }
 
 const upper = (value: unknown) => String(value ?? '').toUpperCase();
@@ -57,19 +53,22 @@ app.get('/latlng/:latlng/radius/:miles/categoryids/:ids/places', async (req, res
 	}
 
 	const types = ids.flatMap((id) => CATEGORIES[id].types);
+	// Local only: `?perCategory=N` keeps the N nearest of each Overture type (city packs), not the
+	// 200 nearest overall.
+	const perCategory = Math.min(200, Math.max(0, Math.floor(Number(req.query.perCategory) || 0)));
 	try {
 		// One point, one distance per row; ST_DWithin uses the GiST index.
-		const { rows } = await pool.query(
-			`WITH origin AS (SELECT ST_MakePoint($2, $1)::geography AS point)
-			 SELECT p.id, p.name, p.category, p.address, p.city, p.region, p.zipcode,
-			        p.lat, p.lng, ST_Distance(p.geom, origin.point) AS distance
-			   FROM poi p, origin
-			  WHERE ST_DWithin(p.geom, origin.point, $3)
-			    AND p.category = ANY($4)
-			  ORDER BY distance
-			  LIMIT 200`,
-			[lat, lng, miles * METERS_PER_MILE, types],
-		);
+		const near = `WITH origin AS (SELECT ST_MakePoint($2, $1)::geography AS point)
+			SELECT p.id, p.name, p.category, p.address, p.city, p.region, p.zipcode,
+			       p.lat, p.lng, ST_Distance(p.geom, origin.point) AS distance
+			  FROM poi p, origin
+			 WHERE ST_DWithin(p.geom, origin.point, $3) AND p.category = ANY($4)`;
+		const sql = perCategory
+			? `SELECT * FROM (SELECT *, ROW_NUMBER() OVER (PARTITION BY category ORDER BY distance) AS n
+			     FROM (${near}) near) ranked
+			    WHERE n <= ${perCategory} ORDER BY distance`
+			: `${near} ORDER BY distance LIMIT 200`;
+		const { rows } = await pool.query(sql, [lat, lng, miles * METERS_PER_MILE, types]);
 
 		const places = rows.map((row) => {
 			const categoryId = categoryIdByType.get(row.category) as number;

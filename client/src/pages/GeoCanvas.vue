@@ -34,7 +34,12 @@
 				</select>
 				<span v-if="translated" aria-live="polite">→ {{ translated }}</span>
 			</div>
-			<p class="geo-canvas-sync">{{ sync }}</p>
+			<p class="geo-canvas-sync">
+				{{ sync }}
+				<button type="button" class="geo-canvas-locate" :disabled="locating" @click="useMyLocation">
+					{{ userGeo ? `📍 ${geoLabel(userGeo)}` : '📍 Use my location' }}
+				</button>
+			</p>
 			<div
 				v-if="parsed && (phase === 'completed' || phase === 'noMatch')"
 				class="geo-canvas-rate"
@@ -205,6 +210,9 @@ import {
 	searchSchoolsOffline,
 } from '../utils/schoolCache';
 import { parseSchoolQuery, schoolNameWords, type SchoolQuery } from '../../../helpers/schoolSearch';
+import { syncPois, findAnchorsOffline, cityPois } from '../utils/poiCache';
+import { locateUser, storedUserCity } from '../utils/userLocation';
+import { findAnchors, poiHref, type PoiQuery } from '../../../helpers/poiSearch';
 import type { SchoolRow } from '../../../helpers/schoolSync';
 import type { GeoItem } from '../../../helpers/geoQuery';
 import { METRICS } from '../../../data/comps/geoCanvasVocab.js';
@@ -241,6 +249,31 @@ const inputEl = ref<HTMLInputElement>();
 const scene = shallowRef<Scene>();
 const phase = ref<Phase>('idle');
 const sync = ref('Loading offline geo data…');
+/** The user's city ("Use my location"): the place of a query that names none. */
+const userGeo = ref<GeoItem | null>(null);
+const locating = ref(false);
+
+/** Locate on click, then sync that state's schools and anchors so nearby search works offline. */
+async function useMyLocation() {
+	locating.value = true;
+	try {
+		const near = await locateUser(geoIndexOffline());
+		if (!near) {
+			sync.value = 'Location is outside our map';
+			return;
+		}
+		userGeo.value = near.city;
+		await Promise.allSettled([
+			syncSchools([near.state]),
+			syncPois([near.state]),
+			cityPois(near.city.path),
+		]);
+	} catch {
+		sync.value = 'Location not shared';
+	} finally {
+		locating.value = false;
+	}
+}
 /** Set after mount so SSR markup stays the same. */
 const translatable = ref(false);
 const lang = ref('auto');
@@ -271,6 +304,10 @@ const profiles = new Map<string, Promise<any>>();
 const linkHrefs = new Map<string, string>();
 /** School nodes on the canvas: an info node opens its article, not a page. */
 const schoolNodes = new Map<string, SchoolRow>();
+/** POI link nodes per place: a workplace or the nearest places of a kind. */
+const POI_NODES = 3;
+/** Category search area around a place center; each pick then links homes within its radius. */
+const POI_AREA_MILES = 5;
 /** The clicked node the detail panel floats next to (canvas px); null = docked panel. */
 const anchor = ref<{ x: number; y: number; flip: boolean } | null>(null);
 
@@ -393,7 +430,10 @@ const machine = createQueryMachine({
 			if (name.length) await loadSchools();
 			if (ctx.stale()) return;
 			const school = name.length ? filterSchoolsOffline({ ...schoolQuery, name })[0] : undefined;
-			const geo = school && findGeoOffline(`${school.city} ${school.state}`);
+			// No school either: the user's located city, when the query asks for something.
+			const geo =
+				(school && findGeoOffline(`${school.city} ${school.state}`)) ||
+				(benchChips(result).length ? userGeo.value : null);
 			if (!geo) {
 				ctx.phase('idle');
 				return;
@@ -401,7 +441,7 @@ const machine = createQueryMachine({
 			const named = result.chips.find((c) => c.dimension?.type === 'school');
 			const at = named ? { start: named.start, end: named.end } : { start: 0, end: text.length };
 			result.chips.push({
-				id: `place:school:${at.start}`,
+				id: `place:${school ? 'school' : 'user'}:${at.start}`,
 				kind: 'place',
 				label: geoLabel(geo),
 				original: text.slice(at.start, at.end),
@@ -414,8 +454,8 @@ const machine = createQueryMachine({
 		rated.value = '';
 		parsed.value = result;
 		const chips = benchChips(result);
-		if (!(await ctx.wait(scene.value!.setParsed(chips, performance.now())))) return;
-		ctx.phase('matching');
+		// The parse animation plays while the real work (match, school / POI / profile fetches) runs.
+		const parseShown = scene.value!.setParsed(chips, performance.now());
 		const list: ResultInput[] = [];
 		const geos = new Map<string, GeoNodeInput>();
 		const found: Match[] = [];
@@ -439,15 +479,20 @@ const machine = createQueryMachine({
 			});
 		}
 		result.entities.forEach((e, i) => (e.matched = list[i]?.state !== 'none'));
-		matches.value = found;
 		// In parallel: recommended schools per place (the state syncs first; only changed states
 		// download) and the profiles for filtered listing links (median for budget / luxury).
-		const [schoolsByGeo, profilesOf] = await Promise.all([
+		const poiQuery = result.chips.find((c) => c.dimension?.poi)?.dimension?.poi;
+		const work = Promise.all([
 			schoolQuery && found.length
 				? findSchools(text, schoolQuery, found)
 				: new Map<string, SchoolRow[]>(),
 			Promise.all(found.map((m) => (m.detail ? profileOf(m.geo.path) : null))),
+			poiQuery && found.length ? findPois(poiQuery, found) : new Map<string, PoiPick[]>(),
 		]);
+		if (!(await ctx.wait(parseShown))) return;
+		ctx.phase('matching');
+		matches.value = found;
+		const [schoolsByGeo, profilesOf, poisByGeo] = await work;
 		if (ctx.stale()) return;
 		linkHrefs.clear();
 		schoolNodes.clear();
@@ -474,6 +519,18 @@ const machine = createQueryMachine({
 				schoolNodes.set(id, s);
 				const label = s.rating ? `${s.name} · ${s.rating}/10` : s.name;
 				linkNodes.push({ id, geoId: rootOf.get(geoId) || geoId, label, info: true });
+			}
+		}
+		// POI picks (a workplace, or the nearest places of a kind) link to homes around each one.
+		for (const [geoId, list] of poisByGeo) {
+			for (const p of list) {
+				const id = `poi:${geoId}:${p.id}`;
+				linkHrefs.set(id, poiHref(p, p.miles));
+				linkNodes.push({
+					id,
+					geoId: rootOf.get(geoId) || geoId,
+					label: `${p.name} · ${p.miles} mi`,
+				});
 			}
 		}
 		const { total, lineDone } = scene.value!.setResults(
@@ -506,7 +563,7 @@ async function findSchools(text: string, q: SchoolQuery, found: Match[]) {
 	const name = schoolNameWords(
 		text,
 		// A place taken from a school name keeps those words for the name lookup.
-		found.filter((m) => !m.chip.id.startsWith('place:school:')).map((m) => m.chip.original),
+		found.filter((m) => !/^place:(school|user):/.test(m.chip.id)).map((m) => m.chip.original),
 	);
 	const search = (query: SchoolQuery) =>
 		new Map(found.map((m) => [m.geo.path, searchSchoolsOffline(m.geo, query, SCHOOLS_SHOWN)]));
@@ -516,6 +573,78 @@ async function findSchools(text: string, q: SchoolQuery, found: Match[]) {
 	const seen = new Map<string, SchoolRow>();
 	for (const list of byGeo.values()) for (const s of list) seen.set(s.id, s);
 	schools.value = [...seen.values()].slice(0, SCHOOLS_SHOWN);
+	return byGeo;
+}
+
+type PoiPick = { id: string; name: string; lat: number; lng: number; miles: number };
+
+/**
+ * POIs per matched place: a named anchor from the stored anchor packs (the states sync first),
+ * else the nearest places of the categories from /api/poi/nearby (5 mi around the place center).
+ */
+async function findPois(q: PoiQuery, found: Match[]) {
+	const pick = (id: string, name: string, lat: unknown, lng: unknown): PoiPick => ({
+		id,
+		name,
+		lat: Number(lat),
+		lng: Number(lng),
+		miles: q.radiusMiles,
+	});
+	const byGeo = new Map<string, PoiPick[]>();
+	if (q.kind === 'anchor') {
+		// offline: search what is stored
+		await syncPois([...new Set(found.map((m) => m.geo.state))]).catch(() => {});
+		for (const m of found) {
+			const hits = findAnchorsOffline(q.name!, m.geo.state, m.geo, POI_NODES);
+			byGeo.set(
+				m.geo.path,
+				hits.map((r) => pick(r.id, r.name, r.lat, r.lng)),
+			);
+		}
+		if ([...byGeo.values()].some((l) => l.length)) return byGeo;
+	}
+	// Offline first: the city's stored category POIs (a city geo, or the city of a zip / hood).
+	// A name that is no anchor ("Barton Springs") is looked up there too.
+	const named = (name: string) => !q.name || name.toLowerCase().includes(q.name);
+	await Promise.all(
+		found.map(async (m) => {
+			const cityPath =
+				m.geo.type === 'city' ? m.geo.path : m.parents.find((g) => g.type === 'city')?.path;
+			const rows = cityPath ? await cityPois(cityPath) : [];
+			const hits = q.categoryIds.length
+				? findAnchors(
+						rows.filter((r) => q.categoryIds.includes(r.category)),
+						q.name || '',
+						m.geo,
+						POI_NODES,
+					)
+				: findAnchors(rows, q.name!, m.geo, POI_NODES);
+			if (hits.length) {
+				byGeo.set(
+					m.geo.path,
+					hits.map((r) => pick(r.id, r.name, r.lat, r.lng)),
+				);
+				return;
+			}
+			if (!q.categoryIds.length) return;
+			const query = new URLSearchParams({
+				lat: String(m.geo.lat),
+				lng: String(m.geo.lng),
+				miles: String(POI_AREA_MILES),
+				categories: q.categoryIds.join(','),
+			});
+			const data = await fetch(`/api/poi/nearby?${query}`)
+				.then((r) => (r.ok ? r.json() : null))
+				.catch(() => null);
+			const places = (data?.places || []).filter((p: any) => p.name && named(p.name));
+			byGeo.set(
+				m.geo.path,
+				places
+					.slice(0, POI_NODES)
+					.map((p: any) => pick(String(p.id), p.name, p.latitude, p.longitude)),
+			);
+		}),
+	);
 	return byGeo;
 }
 
@@ -643,6 +772,7 @@ onMounted(async () => {
 	translatable.value = canTranslate();
 	const stored = await loadGeo();
 	if (stored) sync.value = `${stored.toLocaleString()} geos offline`;
+	userGeo.value = (storedUserCity() && findGeoOffline(storedUserCity())) || null;
 	try {
 		const total = await syncGeo((done, all) => (sync.value = `Syncing states ${done}/${all}…`));
 		sync.value = `${total.toLocaleString()} geos offline`;

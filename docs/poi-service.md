@@ -31,9 +31,11 @@ Env: `POI_SERVICE_PORT` (default 3100), `POI_DATABASE_URL` (default `postgres://
 
 To use it from the app, set `POI_API_DOMAIN=http://localhost:3100` in `.env.local`.
 
-## 4. Categories
+## 4. Categories and anchors
 
-The category ids, names and Overture types are defined once, in the `CATEGORIES` constant in [poi-service/server.ts](../poi-service/server.ts).
+The category ids, names, user words and Overture types are defined once, in [data/comps/poiCategories.js](../data/comps/poiCategories.js) (read via `helpers/poiCategories.ts`). The service accepts every id there.
+
+Anchor packs for the client (workplace search): `npm run sync:poi` writes `data/poi/<st>.csv` from the `poi` table. Restart the app to serve new packs. See [api/poi.md](api/poi.md#poi-search-our-api-req-20261212-poi-search).
 
 ## 5. Notes
 

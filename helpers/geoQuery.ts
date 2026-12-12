@@ -250,6 +250,31 @@ function nearest(index: GeoIndex, anchor: GeoItem, type: GeoType, count: number)
 	return best.map((b) => b.item);
 }
 
+/** Nearest geo of each type to a point (user location). Null when no city is within ~1°. */
+export type NearestGeo = {
+	state: string;
+	city: GeoItem;
+	county?: GeoItem;
+	zipcode?: GeoItem;
+	neighborhood?: GeoItem;
+};
+const NEAREST_MAX = 1; // degrees (~111 km): farther than this is off our map
+
+export function nearestGeo(index: GeoIndex, lat: number, lng: number): NearestGeo | null {
+	if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+	const at = { lat, lng } as GeoItem;
+	const one = (type: GeoType) => nearest(index, at, type, 1)[0];
+	const city = one('city');
+	if (!city || geoDistance(at, city) > NEAREST_MAX) return null;
+	return {
+		state: city.state,
+		city,
+		county: one('county'),
+		zipcode: one('zipcode'),
+		neighborhood: one('neighborhood'),
+	};
+}
+
 /** Fill each group to `size`: direct matches, then related to the anchor, then nearest. */
 function prefillGroups(
 	index: GeoIndex,

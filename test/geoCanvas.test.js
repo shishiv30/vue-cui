@@ -290,3 +290,20 @@ test('bench: school words are one keyword; a school name is not a place', () => 
 		'Plano High School',
 	]);
 });
+
+test('bench: POI words are one keyword; places stay', () => {
+	const bench = (q) => benchChips(extractQuery(q, null, geoIndex)).map((c) => c.label);
+	assert.deepEqual(bench('homes near Google in Mountain View CA'), [
+		'Near Google \u00b7 3 mi',
+		'California',
+	]);
+	assert.deepEqual(bench('homes near a gym in Austin TX'), ['Near Gyms \u00b7 1 mi', 'Austin, TX']);
+	assert.deepEqual(bench('walk to Whole Foods Austin TX'), [
+		'Near Whole Foods \u00b7 1 mi',
+		'Austin, TX',
+	]);
+	assert.deepEqual(bench('house near my office at Apple Park'), [
+		'Single Family',
+		'Near Apple Park \u00b7 3 mi',
+	]);
+});

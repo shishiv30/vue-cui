@@ -21,6 +21,7 @@ import {
 import { GEO_ALIASES } from '../../data/comps/geoAliases.js';
 import { titleCase } from '../geo.js';
 import { parseSchoolQuery } from '../schoolSearch';
+import { parsePoiQuery, poiLabel, type PoiQuery } from '../poiSearch';
 import {
 	geoCandidates,
 	pickGeoMentions,
@@ -49,6 +50,8 @@ export type Dimension = {
 	filter?: Record<string, unknown>;
 	/** Intent filter built per matched geo (see INTENTS in geoCanvasVocab.js). */
 	derive?: 'belowMedian' | 'aboveMedian' | 'nearCenter' | 'awayFromCenter' | 'userLocation';
+	/** Parsed POI search (type 'poi'): the canvas runs it as is. */
+	poi?: PoiQuery;
 	/** Upstream field the /property URL cannot carry yet. */
 	needs?: string;
 };
@@ -323,7 +326,8 @@ function joinNumbers(raw: string, words: Word[]): Word[] {
 			w.text = raw.slice(w.start, w.end);
 			i = j;
 		};
-		const numWord = (WORD_NUMBERS as Record<string, string>)[w.norm] || (w.norm === 'single' ? '1' : '');
+		const numWord =
+			(WORD_NUMBERS as Record<string, string>)[w.norm] || (w.norm === 'single' ? '1' : '');
 		// "two and a half baths" → "2.5"
 		const half =
 			words[i + 1]?.norm === 'and' && words[i + 2]?.norm === 'a' && words[i + 3]?.norm === 'half';
@@ -408,6 +412,7 @@ export function benchChips(parsed: Parsed) {
 				? !!c.metric?.field
 				: c.dimension?.type === 'intent' ||
 					c.dimension?.type === 'school' ||
+					c.dimension?.type === 'poi' ||
 					Object.keys(c.dimension?.filter || {}).length > 0,
 	);
 }
@@ -1274,6 +1279,36 @@ export function extractQuery(
 				});
 			}
 		}
+	}
+	// 5c. POI words ("near Google", "near a gym", "walk to Whole Foods") are one keyword.
+	// Places inside the POI words ("Apple Park", "Stanford") are not places; the rest stay.
+	const poiQuery = parsePoiQuery(
+		raw,
+		chips.filter((c) => c.kind === 'place' && c.geo).map((c) => c.original),
+	);
+	if (poiQuery) {
+		const { start } = poiQuery;
+		const nameEnd = poiQuery.end;
+		const label = poiLabel(poiQuery);
+		const kept = chips.filter(
+			(c) => !(c.start < nameEnd && c.end > start && !(c.kind === 'place' && c.geo)),
+		);
+		chips.length = 0;
+		chips.push(...kept, {
+			id: `dimension:poi:${start}`,
+			kind: 'dimension',
+			label,
+			start,
+			end: nameEnd,
+			original: raw.slice(start, nameEnd),
+			corrected: false,
+			dimension: {
+				type: 'poi',
+				label,
+				value: poiQuery.name || poiQuery.categoryIds.join(','),
+				poi: poiQuery,
+			},
+		});
 	}
 	// Without the index: runs of remaining content words ("san luis obispo", "austin tx", "78701").
 	let run: number[] = [];

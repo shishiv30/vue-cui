@@ -182,6 +182,20 @@ npm run sync:profile -- --state TX --city Austin
 
 School data (`data/schools/<st>.csv`, `npm run sync:schools`), its `/api/school/*` pack API and school search: [api/school.md](api/school.md). Same manifest/pack flow as above.
 
+## Data levels and location (REQ-20261212-geo-levels-location)
+
+| Level        | Data                                            | Size (gzip)       | Loaded                           |
+| ------------ | ----------------------------------------------- | ----------------- | -------------------------------- |
+| L1 main geo  | state, county, city, zip, neighborhood (71,690) | 1.6 MB all US     | full sync on `/geo` (`syncGeo`)  |
+| L2 school    | `data/schools/<st>.csv`                         | ~0.3 MB / state   | per state (`syncSchools`)        |
+| L2 anchors   | `data/poi/<st>.csv`                             | CA 1.9 MB         | per state (`syncPois`)           |
+| L2 city POIs | 25 categories, 60 nearest per type within 5 mi  | ~60–100 KB / city | per city (`cityPois`, 7-day TTL) |
+
+- All POIs (Overture, 17.6M rows) stay server-side in PostGIS; L2 only takes slices near the user's geo.
+- **Use my location** (`/geo` button, `client/src/utils/userLocation.ts`): Geolocation API (lat/lng only, asked on click) → `nearestGeo` on the local index, or `GET /api/geo/nearest?lat&lng` (rounded to 3 decimals) before the first sync. It then syncs that state's school + anchor packs and the city's POIs. The located city is the place of a query that names none. Only the city name is kept (sessionStorage).
+- **Prefetch:** `/property/<st>/…` pages add `<link rel="prefetch">` for that state's school and anchor packs (`packVersion` in `server/routes/api.ts`).
+- **Query animation:** a query's parse + results animation fits `SCENE_CONFIG.queryBudgetMs` (1000 ms); the real work runs during it.
+
 ## Geo page (`/geo`, canvas + results; `/geo/canvas` redirects)
 
 - Layout: landscape → canvas left, result cards right (max 460px); portrait → canvas full width, cards in a horizontal carousel on top (max 200px, hidden while empty).

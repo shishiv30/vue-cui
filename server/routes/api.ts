@@ -11,10 +11,20 @@ import {
 } from '../controllers/geoSections.js';
 import { parseMapCoords } from '../../helpers/url.js';
 import { getStatesForSitemap } from '../../helpers/geo.js';
-import { buildGeoPacks, GEO_PACK_FORMAT } from '../../helpers/geoQuery.js';
+import {
+	buildGeoPacks,
+	buildGeoIndex,
+	unpackGeoRows,
+	nearestGeo,
+	GEO_PACK_FORMAT,
+	type GeoIndex,
+} from '../../helpers/geoQuery.js';
 import { getGeoData } from '../../data/index.js';
-import { CsvTable } from '../../helpers/geoSync.js';
-import { SCHOOL_COLUMNS, SCHOOL_PACK_FORMAT, readSchoolCell } from '../../helpers/schoolSync.js';
+import { CsvTable, readCell } from '../../helpers/geoSync.js';
+import { SCHOOL_COLUMNS, SCHOOL_PACK_FORMAT } from '../../helpers/schoolSync.js';
+import { POI_COLUMNS, POI_PACK_FORMAT } from '../../helpers/poiSync.js';
+import { POI_CATEGORIES, POI_CATEGORY_BY_KEY } from '../../helpers/poiCategories.js';
+import { getNearbyPlaces } from './api.soa.poi.js';
 import { createHash } from 'crypto';
 import fs from 'fs/promises';
 import { readdirSync, readFileSync } from 'fs';
@@ -166,6 +176,30 @@ router.get('/geo/manifest', (_req, res) => {
 	res.type('json').send(cache.manifest);
 });
 
+/**
+ * Nearest geos to a point (`/api/geo/nearest?lat&lng`): `{ state, city, county, zipcode, neighborhood }`
+ * as geo items. For "use my location" before the client geo cache is synced. 404 off the map.
+ * The point is not logged.
+ */
+let geoIndex: GeoIndex | null = null;
+function getGeoIndex() {
+	const data = getGeoData();
+	if (!data) return null;
+	geoIndex ||= buildGeoIndex(
+		Object.entries(buildGeoPacks(data)).flatMap(([state, rows]) => unpackGeoRows(state, rows)),
+	);
+	return geoIndex;
+}
+
+router.get('/geo/nearest', (req, res) => {
+	const index = getGeoIndex();
+	if (!index) return res.status(503).json({ error: 'geo data not loaded' });
+	const near = nearestGeo(index, Number(req.query.lat), Number(req.query.lng));
+	if (!near) return res.status(404).json({ error: 'no geo near this point' });
+	res.set('Cache-Control', 'private, max-age=3600');
+	res.json(near);
+});
+
 router.get('/geo/pack/:state', (req, res) => {
 	const cache = getGeoPacks();
 	const state = String(req.params.state).toUpperCase();
@@ -176,62 +210,126 @@ router.get('/geo/pack/:state', (req, res) => {
 });
 
 /**
- * Client school cache (docs/api/school.md): per-state versions, then one pack per state.
- * Versions hash the raw data/schools/<st>.csv text (written by `npm run sync:schools`); a pack is
- * built on its first request. Restart to pick up a new sync.
+ * Client caches by state (docs/api/school.md, docs/api/poi.md): a manifest of per-state versions,
+ * then one pack per state. Versions hash the raw data/<dir>/<st>.csv text (written by the sync
+ * scripts); a pack is built on its first request. Restart to pick up a new sync.
  */
-const SCHOOL_DIR = path.join(process.cwd(), 'data/schools');
-let schoolManifest: { text: string; states: Record<string, string> } | null = null;
-const schoolPacks = new Map<string, string>();
-function getSchoolManifest() {
-	if (schoolManifest) return schoolManifest;
-	const states: Record<string, string> = {};
-	let files: string[] = [];
-	try {
-		files = readdirSync(SCHOOL_DIR).filter((f) => /^[a-z]{2}\.csv$/.test(f));
-	} catch {
-		// no school data synced yet
-	}
-	for (const file of files) {
-		const text = readFileSync(path.join(SCHOOL_DIR, file));
-		states[file.slice(0, 2).toUpperCase()] = createHash('md5')
-			.update(`${SCHOOL_PACK_FORMAT}:`)
-			.update(text)
-			.digest('hex')
-			.slice(0, 12);
-	}
-	schoolManifest = { text: JSON.stringify({ format: SCHOOL_PACK_FORMAT, states }), states };
-	logStep('school.manifest', { states: files.length });
-	return schoolManifest;
+const packManifests = new Map<string, () => { states: Record<string, string> }>();
+
+/** Version of a state's pack (`school`, `poi`), '' when not synced: for SSR prefetch links. */
+export function packVersion(label: string, state: string) {
+	const states = packManifests.get(label)?.().states || {};
+	return Object.hasOwn(states, state) ? states[state] : '';
 }
 
-function getSchoolPack(state: string) {
-	const version = Object.hasOwn(getSchoolManifest().states, state)
-		? getSchoolManifest().states[state]
-		: '';
-	if (!version) return null;
-	let pack = schoolPacks.get(state);
-	if (!pack) {
-		const table = new CsvTable(
-			readFileSync(path.join(SCHOOL_DIR, `${state.toLowerCase()}.csv`), 'utf8'),
-		);
-		const rows = table.rows.map((r) => SCHOOL_COLUMNS.map((c) => readSchoolCell(table.get(r, c))));
-		pack = JSON.stringify({ format: SCHOOL_PACK_FORMAT, state, version, rows });
-		schoolPacks.set(state, pack);
-	}
-	return pack;
+function csvPacks(dir: string, format: number, columns: readonly string[], label: string) {
+	const root = path.join(process.cwd(), dir);
+	let manifest: { text: string; states: Record<string, string> } | null = null;
+	const packs = new Map<string, string>();
+	const getManifest = () => {
+		if (manifest) return manifest;
+		const states: Record<string, string> = {};
+		let files: string[] = [];
+		try {
+			files = readdirSync(root).filter((f) => /^[a-z]{2}\.csv$/.test(f));
+		} catch {
+			// not synced yet
+		}
+		for (const file of files) {
+			states[file.slice(0, 2).toUpperCase()] = createHash('md5')
+				.update(`${format}:`)
+				.update(readFileSync(path.join(root, file)))
+				.digest('hex')
+				.slice(0, 12);
+		}
+		manifest = { text: JSON.stringify({ format, states }), states };
+		logStep(`${label}.manifest`, { states: files.length });
+		return manifest;
+	};
+	const getPack = (state: string) => {
+		const version = Object.hasOwn(getManifest().states, state) ? getManifest().states[state] : '';
+		if (!version) return null;
+		let pack = packs.get(state);
+		if (!pack) {
+			const table = new CsvTable(
+				readFileSync(path.join(root, `${state.toLowerCase()}.csv`), 'utf8'),
+			);
+			const rows = table.rows.map((r) => columns.map((c) => readCell(table.get(r, c))));
+			pack = JSON.stringify({ format, state, version, rows });
+			packs.set(state, pack);
+		}
+		return pack;
+	};
+	packManifests.set(label, getManifest);
+	router.get(`/${label}/manifest`, (_req, res) => {
+		res.set('Cache-Control', 'no-cache');
+		res.type('json').send(getManifest().text);
+	});
+	router.get(`/${label}/pack/:state`, (req, res) => {
+		const pack = getPack(String(req.params.state).toUpperCase());
+		if (!pack) return res.status(404).json({ error: `no ${label} data for state` });
+		res.set('Cache-Control', 'public, max-age=86400');
+		res.type('json').send(pack);
+	});
 }
 
-router.get('/school/manifest', (_req, res) => {
-	res.set('Cache-Control', 'no-cache');
-	res.type('json').send(getSchoolManifest().text);
+csvPacks('data/schools', SCHOOL_PACK_FORMAT, SCHOOL_COLUMNS, 'school');
+csvPacks('data/poi', POI_PACK_FORMAT, POI_COLUMNS, 'poi');
+
+/**
+ * Places of POI categories near a point (docs/api/poi.md):
+ * `/api/poi/nearby?lat=&lng=&miles=&categories=gym,park` (category keys, helpers/poiCategories.ts).
+ */
+/**
+ * Category POIs of one city for the client cache (`/api/poi/city/tx/austin`): the nearest
+ * POI_CITY_PER_TYPE of each Overture type within POI_CITY_MILES of the city center, as rows in
+ * POI_COLUMNS order with `category` = our category key. Needs the local poi-service.
+ */
+const POI_CITY_MILES = 5;
+const POI_CITY_PER_TYPE = 60;
+router.get('/poi/city/:state/:city', async (req, res) => {
+	const path = `${req.params.state}/${req.params.city}`.toLowerCase();
+	const city = getGeoIndex()
+		?.byType.get('city')
+		?.find((g) => g.path === path);
+	if (!city) return res.status(404).json({ error: 'unknown city' });
+	const data = await getNearbyPlaces(
+		city.lat,
+		city.lng,
+		POI_CITY_MILES,
+		POI_CATEGORIES.map((c) => c.id),
+		POI_CITY_PER_TYPE,
+	);
+	if (!data) return res.status(502).json({ error: 'poi upstream failed' });
+	const key = new Map(POI_CATEGORIES.map((c) => [c.id, c.key]));
+	const rows = (data.places || []).map((p) =>
+		[p.id, p.name, key.get(p.categoryId), p.latitude, p.longitude, p.city, p.zipcode].map((v) =>
+			String(v ?? ''),
+		),
+	);
+	logStep('poi.city', { path, count: rows.length });
+	res.set('Cache-Control', 'public, max-age=86400');
+	res.json({ format: POI_PACK_FORMAT, path, rows });
 });
 
-router.get('/school/pack/:state', (req, res) => {
-	const pack = getSchoolPack(String(req.params.state).toUpperCase());
-	if (!pack) return res.status(404).json({ error: 'no school data for state' });
-	res.set('Cache-Control', 'public, max-age=86400');
-	res.type('json').send(pack);
+const POI_NEARBY_MAX = 20;
+router.get('/poi/nearby', async (req, res) => {
+	const lat = Number(req.query.lat);
+	const lng = Number(req.query.lng);
+	const miles = Number(req.query.miles || 1);
+	const ids = String(req.query.categories || '')
+		.split(',')
+		.map((key) => POI_CATEGORY_BY_KEY.get(key.trim())?.id)
+		.filter((id): id is number => id !== undefined);
+	if (!(Math.abs(lat) <= 90 && Math.abs(lng) <= 180) || !(miles > 0) || !ids.length) {
+		return res.status(400).json({ error: 'bad lat, lng, miles or categories' });
+	}
+	const data = await getNearbyPlaces(lat, lng, miles, ids);
+	if (!data) return res.status(502).json({ error: 'poi upstream failed' });
+	logStep('poi.nearby', { miles, ids, count: data.places?.length || 0 });
+	res.set('Cache-Control', 'public, max-age=3600');
+	// Nearest first upstream; the client shows a few per place.
+	res.json({ ...data, places: (data.places || []).slice(0, POI_NEARBY_MAX) });
 });
 
 /** One geo's profile by geo path (`/api/geo/profile/tx/austin`), from data/geo-profile/<path>.json. 404 when none. */

@@ -5,6 +5,8 @@
 export const SCENE_CONFIG = {
 	/** Global animation speed: 1 = the MOTION timings, 0.5 = half speed, 2 = twice as fast. */
 	speed: 1,
+	/** A query's animation (parse + results) fits in this many ms; ambient motion is not scaled. */
+	queryBudgetMs: 1000,
 	/** Timings (ms) at speed 1. */
 	motion: {
 		charIn: 240, // a typed char fades and settles

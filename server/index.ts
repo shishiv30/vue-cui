@@ -18,6 +18,7 @@ const DOCUMENT_PAGES: Record<string, string> = {
 import session from './middleware/session.js';
 import geo from './middleware/geo.js';
 import router from './routes/index.js';
+import { packVersion } from './routes/api.js';
 import { attachAdminSocket } from './geoCanvas/adminSocket.js';
 import { ENGINE as FEEDBACK_ENGINE } from './routes/api.geoCanvasFeedback.js';
 import swaggerSpec from './swaggerConfig.js';
@@ -157,9 +158,19 @@ app.use(async (req, res, next) => {
 		const head = [`<link rel="canonical" href="${attr(config.appHost + canonical)}" />`];
 		const robots =
 			(pageState as { robots?: string } | undefined)?.robots ||
-			((pagePath.startsWith('/admin') || pagePath === '/geo/console') ? 'noindex, nofollow' : '');
+			(pagePath.startsWith('/admin') || pagePath === '/geo/console' ? 'noindex, nofollow' : '');
 		if (robots) {
 			head.push(`<meta name="robots" content="${attr(robots)}" />`);
+		}
+		// A page of a state (/property/tx/…): prefetch that state's school and anchor packs, so the
+		// geo canvas finds them in the HTTP cache (same URL the client cache fetches).
+		const state = pagePath.match(/^\/property\/([a-z]{2})(?:\/|$)/i)?.[1].toUpperCase();
+		for (const label of state ? ['school', 'poi'] : []) {
+			const version = packVersion(label, state!);
+			if (version) {
+				const href = `${config.appHost}/api/${label}/pack/${state}?v=${version}`;
+				head.push(`<link rel="prefetch" href="${attr(href)}" as="fetch" crossorigin />`);
+			}
 		}
 		const preloadImage = listingPreload(rendered.state as ListingPreloadState);
 		if (preloadImage) {
