@@ -1,4 +1,5 @@
-import { toCsv } from './geoSync';
+import { toCsv, guardCell, readCell } from './geoSync';
+import { COORD_DRIFT_METERS, meters, nameZipKey, normCity, normName, normStreet } from './schoolDiff';
 
 // Pure: no IO. scripts/sync-schools.mjs fetches the sources and writes data/schools/<st>.csv.
 // Sources: NCES CCD directory via the Urban Institute Education Data API (public schools, no key)
@@ -26,6 +27,11 @@ export const SCHOOL_COLUMNS = [
 	'review_count',
 	'enrollment',
 	'source',
+	// From the NCES merge (mergeNces). locale / teachers / student_teacher_ratio: public schools only.
+	'nces_status',
+	'locale',
+	'teachers',
+	'student_teacher_ratio',
 ] as const;
 
 export type SchoolRow = Record<(typeof SCHOOL_COLUMNS)[number], string>;
@@ -159,16 +165,8 @@ export function mergeSchools(
 	return [...out.values()].sort((a, b) => a.id.localeCompare(b.id));
 }
 
-// A text cell starting with = + - @ (or tab / CR) runs as a formula when the CSV opens in a
-// spreadsheet: it is written with a leading ' and read back without it. Numbers (-97.7) stay as-is.
-const FORMULA_START = /^[=+\-@\t\r]/;
-const guardCell = (v: string) =>
-	FORMULA_START.test(v) && !Number.isFinite(Number(v)) ? `'${v}` : v;
-
 /** A cell value as written by `schoolsToCsv`, without the formula guard. */
-export function readSchoolCell(v: string | undefined): string {
-	return v && v[0] === "'" && FORMULA_START.test(v.slice(1)) ? v.slice(1) : v || '';
-}
+export { readCell as readSchoolCell };
 
 /** CSV text of the rows, header first (same writer as the geo CSVs), formula cells guarded. */
 export function schoolsToCsv(rows: SchoolRow[]): string {
@@ -177,11 +175,145 @@ export function schoolsToCsv(rows: SchoolRow[]): string {
 }
 
 /** Client school pack (GET /api/school/pack/:state): rows are arrays in SCHOOL_COLUMNS order. */
-export const SCHOOL_PACK_FORMAT = 1;
+export const SCHOOL_PACK_FORMAT = 2;
 export type SchoolPack = { format: number; state: string; version: string; rows: string[][] };
 
 export function unpackSchoolRows(rows: string[][]): SchoolRow[] {
 	return rows.map(
 		(r) => Object.fromEntries(SCHOOL_COLUMNS.map((c, i) => [c, r[i] || ''])) as SchoolRow,
 	);
+}
+
+// ---------- NCES merge ----------
+
+/** The NCES extra fields the merge uses (data/schools-nces/extra/<st>.csv, by nces_id). */
+export type NcesExtraLite = {
+	status: string;
+	locale: string;
+	teachers_fte: string;
+	student_teacher_ratio: string;
+};
+
+export type NcesMergeStats = {
+	matched: number;
+	matchedByNameZip: number;
+	added: number;
+	skippedTerritory: number;
+	skippedNoCoord: number;
+	nameChanged: number;
+	addressChanged: number;
+	coordChanged: number;
+};
+
+const NCES_TERRITORIES = new Set(['AS', 'GU', 'MP', 'VI']);
+
+// NCES private schools (PSS) are all caps: "85 CHESTER AVE" -> "85 Chester Ave".
+const caseFix = (s: string) =>
+	s && s === s.toUpperCase() && /[A-Z]{2}/.test(s)
+		? s.toLowerCase().replace(/(^|[\s\-/(])([a-z])/g, (_m, a, b) => a + b.toUpperCase())
+		: s;
+
+/**
+ * Merge our rows (A) with the NCES rows (B, helpers/ncesMap.ts). Rules:
+ * our id always stays; nces_id comes from B; a name is replaced only when the normalized names
+ * differ; street / city / zip: NCES wins; coordinates: NCES wins when more than 200 m apart
+ * (or ours are missing); grades, level and mode / type stay ours. Rows only in B are added
+ * (not territories, not without coordinates); rows only in A are kept. A row NCES changed gets
+ * `+nces` in `source`; a new row has source `nces`.
+ */
+export function mergeNces(
+	ours: SchoolRow[],
+	nces: SchoolRow[],
+	extras: Map<string, NcesExtraLite>,
+): { rows: SchoolRow[]; stats: NcesMergeStats } {
+	const stats: NcesMergeStats = {
+		matched: 0,
+		matchedByNameZip: 0,
+		added: 0,
+		skippedTerritory: 0,
+		skippedNoCoord: 0,
+		nameChanged: 0,
+		addressChanged: 0,
+		coordChanged: 0,
+	};
+	const byId = new Map(nces.map((b) => [b.id, b]));
+	const byKey = new Map(nces.map((b) => [nameZipKey(b), b]));
+	const used = new Set<string>();
+	const out: SchoolRow[] = [];
+
+	const addExtra = (row: SchoolRow, b: SchoolRow) => {
+		const x = extras.get(b.id);
+		if (!x) return;
+		row.nces_status = x.status;
+		if (b.source === 'nces-ccd') {
+			row.locale = x.locale;
+			row.teachers = x.teachers_fte;
+			row.student_teacher_ratio = x.student_teacher_ratio;
+		}
+	};
+
+	for (const a of ours) {
+		let b = a.nces_id ? byId.get(a.nces_id) : undefined;
+		if (!b && !a.nces_id) {
+			const c = byKey.get(nameZipKey(a));
+			if (c && !used.has(c.id)) {
+				b = c;
+				stats.matchedByNameZip++;
+			}
+		}
+		const row = { ...a };
+		out.push(row);
+		if (!b) continue;
+		used.add(b.id);
+		stats.matched++;
+		row.nces_id = b.nces_id;
+		let changed = false;
+		if (b.name && normName(a.name) !== normName(b.name)) {
+			row.name = caseFix(b.name);
+			stats.nameChanged++;
+			changed = true;
+		}
+		let addr = false;
+		if (b.street && normStreet(a.street) !== normStreet(b.street))
+			((row.street = caseFix(b.street)), (addr = true));
+		if (b.city && normCity(a.city) !== normCity(b.city))
+			((row.city = caseFix(b.city)), (addr = true));
+		if (b.zip && a.zip !== b.zip) ((row.zip = b.zip), (addr = true));
+		if (addr) (stats.addressChanged++, (changed = true));
+		if (b.lat && b.lng) {
+			const m = meters(a, b);
+			if (Number.isNaN(m) || m > COORD_DRIFT_METERS) {
+				row.lat = b.lat;
+				row.lng = b.lng;
+				stats.coordChanged++;
+				changed = true;
+			}
+		}
+		addExtra(row, b);
+		if (changed && !row.source.split('+').includes('nces')) row.source += row.source ? '+nces' : 'nces';
+	}
+
+	for (const b of nces) {
+		if (used.has(b.id) || (extras.get(b.id)?.status || 'open') !== 'open') continue;
+		if (NCES_TERRITORIES.has(b.state)) {
+			stats.skippedTerritory++;
+			continue;
+		}
+		if (!b.lat || !b.lng) {
+			stats.skippedNoCoord++;
+			continue;
+		}
+		const row = {
+			...b,
+			name: caseFix(b.name),
+			street: caseFix(b.street),
+			city: caseFix(b.city),
+			source: 'nces',
+		};
+		addExtra(row, b);
+		out.push(row);
+		stats.added++;
+	}
+	out.sort((x, y) => x.id.localeCompare(y.id));
+	return { rows: out, stats };
 }
