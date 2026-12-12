@@ -12,6 +12,19 @@ Entry format:
 - Why: user feedback from the admin dashboard must flow into test cases and a better parser each release.
 - Files: `.claude/skills/geo-feedback-review/SKILL.md`, `.claude/skills/geo-vocab-evolve/SKILL.md`
 - Approvals: user ☑
+```
+
+## 2026-12-12: Retro: POI docs drift, index gaps, frontend pitfalls
+
+- Status: proposed (approvals pending: docs-maintainer + developer per change)
+- Signals: 14 unmarked lessons; POI commit 8003b96 left `docs/api/poi.md` without the city route; two REQs missing from the requirement index; browser-only and scroll-lock pitfalls repeated (11-20, 11-24).
+- Changes:
+  - P1: `.claude/skills/doc-requirement/SKILL.md` part C.3: grep `server/routes/` for every new `/api` path and check it is in `docs/api/`. Approvers: docs-maintainer + application-developer. Lessons: 11-24 "no requirement first".
+  - P2: `.claude/hooks/post-bash.mjs`: warn when a `notes/requirements/REQ-*.md` has no row in `notes/requirements/README.md`. Approvers: docs-maintainer + application-developer. Hook logic is a cheap check, no prose.
+  - P3: `.claude/agents/component-developer.md`: add 2 pitfalls: browser-only checks go in `onMounted` (no SSR markup change); lock scroll on `html`, not `body`. Approvers: docs-maintainer + component-developer. Lessons: 11-24, 11-20.
+  - P4 (code, not config): merge the 3 page-field whitelists in `server/utils/propertyPageState.ts` into one list. Owner: application-developer. Lesson 12-08. Not a rule change; no approval needed under §9.
+- Rejected or deferred: none yet.
+- Approvals: docs-maintainer ☐ · component-developer ☐ · application-developer ☐ · user ☐
 
 ## 2026-12-08 — Subagent model routing, no visual review, short replies (user)
 
@@ -29,11 +42,13 @@ Entry format:
 - `scripts/sync-geo.mjs` stays only as the record of how the ids were made.
 
 ## YYYY-MM-DD: <title>
+
 - Status: proposed / approved / rejected / superseded
 - What: …
 - Why: …
 - Files: …
-- Approvals: docs-maintainer ☐  component-developer ☐  application-developer ☐  user ☐ (optional)
+- Approvals: docs-maintainer ☐ component-developer ☐ application-developer ☐ user ☐ (optional)
+
 ```
 
 ## 2026-12-01: Team-config edit: demo-site doc sync (DS-50)
@@ -218,3 +233,4 @@ Entry format:
 - Why: one maintained source of guidance for every agent. It replaces the stale `.cursor/background.json`.
 - Files: `CLAUDE.md`, `.claude/**`, `.cursor/**`, `notes/**`
 - Approvals: user ☑
+```
