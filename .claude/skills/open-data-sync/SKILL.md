@@ -20,11 +20,10 @@ Full reference: [docs/open-data-sync.md](../../../docs/open-data-sync.md). Requi
 
 1. `npm run sync:nces`: download NCES raw into `data/nces-raw/`.
 2. `npm run build:nces`: build `data/schools-nces/`.
-3. `npm run schools:idmap -- --state <ST> --dry-run` (`scripts/schools-idmap.mjs`): check 0 existing ids change. Then run without `--dry-run`.
-4. `npm run diff:schools`: review `data/schools-diff/`.
-5. `npm run merge:schools -- --refresh`: NCES wins name, address, coords; ours keeps grades, level, mode.
-6. `npm run sync:schools -- --state <ST>`: writes `data/schools/<st>.csv`.
-7. Restart the app (packs are cached on first request).
+3. `npm run diff:schools`: review `data/schools-diff/` (optional).
+4. `npm run sync:schools -- --state <ST>` (`scripts/sync-schools.mjs`): runs `nces-download` (skip with `--skip-download`), `nces-build`, `merge:schools --refresh` (NCES wins name, address, coords; ours keeps grades, level, mode; writes `data/schools/<st>.csv`), then `schools:idmap` (mints ids for new NCES ids).
+5. Check: `npm run schools:idmap -- --state <ST> --dry-run` → `minted: 0`, `mapConflict: 0`. Existing ids must not change.
+6. Restart the app (packs are cached on first request).
 
 ### Schools (SOA ratings, one-time)
 
