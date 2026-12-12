@@ -150,6 +150,14 @@ const boundarySlug = (text: any) =>
  * Boundary lookup key for a page geo (docs/api/geo-boundary.md), or null when a part is missing.
  * City and neighborhood need `geo.county` (pass the geo from `getGeoIds`).
  */
+/** Keys the boundary route and files accept (no `/`, `.` or `..`, so safe as file names). */
+export const BOUNDARY_KEY_RE = /^[a-z0-9-]{3,160}$/;
+
+/** True for a boundary body: non-empty `string[]` of encoded polylines. */
+export function isBoundaryRings(raw: unknown): raw is string[] {
+	return Array.isArray(raw) && raw.length > 0 && raw.every((ring) => typeof ring === 'string');
+}
+
 export function getBoundaryKey(geo: any): string | null {
 	const state = boundarySlug(geo?.state);
 	if (!state) {

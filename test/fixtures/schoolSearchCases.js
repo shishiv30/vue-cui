@@ -9,6 +9,12 @@ const H = ['high'];
 const P = ['preschool'];
 export default [
 	{
+		q: 'I want to rent a house closer to Round rock with preschool support',
+		places: ['tx/round-rock'],
+		school: { level: P, grades: [-1] },
+		nearest: true,
+	},
+	{
 		q: 'I have kid 6years old I want to buy a house closer to round rock tx school is very important for me to pick a property',
 		places: ['tx/round-rock'],
 		school: { level: E, minRating: 8 },
@@ -37,7 +43,7 @@ export default [
 	{
 		q: 'kindergarten next year, which neighborhoods in Irvine CA have the best schools',
 		places: ['ca/irvine'],
-		school: { level: E, minRating: 8 },
+		school: { level: E, minRating: 8, grades: [0] },
 	},
 	{
 		q: 'my kids are 5 and 9, moving to San Jose CA, school district matters a lot',
@@ -52,7 +58,7 @@ export default [
 	{
 		q: 'toddler at home, want a preschool nearby in Seattle WA',
 		places: ['wa/seattle'],
-		school: { level: P },
+		school: { level: P, grades: [-1] },
 	},
 	{
 		q: 'private high school near Houston TX',
@@ -78,7 +84,7 @@ export default [
 	{
 		q: 'our daughter starts 6th grade in the fall, good middle school in Georgetown TX please',
 		places: ['tx/georgetown'],
-		school: { level: M, minRating: 8 },
+		school: { level: M, minRating: 8, grades: [6] },
 	},
 	{ q: 'top rated schools Pflugerville TX', places: ['tx/pflugerville'], school: { minRating: 8 } },
 	{
@@ -106,7 +112,7 @@ export default [
 	{
 		q: 'my 4 year old needs pre-k, looking in Atlanta GA',
 		places: ['ga/atlanta'],
-		school: { level: P },
+		school: { level: P, grades: [-1] },
 	},
 	{
 		q: 'high school freshman next year, moving to Scottsdale AZ',
@@ -142,7 +148,7 @@ export default [
 	{
 		q: 'my son is in 3rd grade, buying a condo in Miami FL',
 		places: ['fl/miami'],
-		school: { level: E },
+		school: { level: E, grades: [3] },
 	},
 	{
 		q: 'kids ages 6 and 13, want highly rated schools in Columbus OH',
@@ -157,7 +163,7 @@ export default [
 	{
 		q: 'starter home in Nashville TN, baby on the way, good schools later',
 		places: ['tn/nashville'],
-		school: { level: P, minRating: 8 },
+		school: { level: P, minRating: 8, grades: [-1] },
 	},
 	{ q: 'montessori school near Boulder CO', places: ['co/boulder'], school: { mode: ['private'] } },
 	{
@@ -184,7 +190,7 @@ export default [
 	{
 		q: 'kindergarten in Austin TX rated 8+',
 		places: ['tx/austin'],
-		school: { level: E, minRating: 8 },
+		school: { level: E, minRating: 8, grades: [0] },
 	},
 	{
 		q: 'my daughter is 12, Minneapolis MN, want a top ranked middle school',
@@ -209,7 +215,7 @@ export default [
 	{
 		q: 'teenager going into 10th grade, need a home in Salt Lake City UT',
 		places: ['ut/salt-lake-city'],
-		school: { level: H },
+		school: { level: H, grades: [10] },
 	},
 	{
 		q: 'best elementary in Brentwood TN',
@@ -219,7 +225,7 @@ export default [
 	{
 		q: 'kids 7 yo and 2 yo, want daycare and a good elementary in Plano TX',
 		places: ['tx/plano'],
-		school: { level: [...P, ...E], minRating: 8 },
+		school: { level: [...P, ...E], minRating: 8, grades: [-1] },
 	},
 	{ q: 'schools near 78664', places: ['tx/78664'], school: {} },
 ];

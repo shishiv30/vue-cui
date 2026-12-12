@@ -498,14 +498,12 @@ export function pickGeoMentions(
 	const top = Math.max(...pool.map((m) => m.score));
 	const kept: GeoMention[] = [];
 	for (const m of pool) {
-		if (m.score < MIN_MENTION_SCORE && m.item.type !== 'state') continue;
-		if (m.score < top - MENTION_SPREAD) {
+		// Context (−3 "not X") may still show it struck; a guard (−20 noise) never does.
+		const context = Math.max(-3, Math.min(0, boost(m.parts[0], m.item)));
+		if (m.score - context < MIN_MENTION_SCORE && m.item.type !== 'state') continue;
+		if (m.score < MIN_MENTION_SCORE || m.score < top - MENTION_SPREAD) {
 			// Only a place strong on its own (not just from a state named elsewhere): "austin", not "happy".
-			const own =
-				m.score -
-				(m.item.type !== 'state' && states.has(m.item.state) ? 3 : 0) -
-				// Context (−3 "not X") may still show it struck; a guard (−20 noise) never does.
-				Math.max(-3, Math.min(0, boost(m.parts[0], m.item)));
+			const own = m.score - (m.item.type !== 'state' && states.has(m.item.state) ? 3 : 0) - context;
 			if (dropped && own >= MIN_MENTION_SCORE && !dropped.some((d) => d.item.path === m.item.path))
 				dropped.push({ ...m, parts: [...m.parts] });
 			continue;

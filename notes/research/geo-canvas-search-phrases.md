@@ -185,3 +185,267 @@ Sources:
 - https://zillow.com/mortgage-calculator/house-affordability
 - https://www.zillow.com/learn/pros-and-cons-of-20-down-payment
 - Note: no autocomplete or People Also Ask data came back; Reddit only indirectly (Mortgage Daily summary). Forms like "100k down", "10% down with 40k", "use 150k equity" are common wording, not taken from a source above.
+
+## Round 6 — monthly payment / pre-approval / budget
+
+Rule: monthly payment → maxPrice = payment x 153 (rounded to 5k). Pre-approval / budget → maxPrice = amount. "(own)" = phrase written by us, not seen in a source.
+
+- homes with $2500 monthly payment → payment cap → maxPrice:385000 → 2500 x 153
+- what house can I afford with 3000 a month → payment cap → maxPrice:460000 → source wording (Foxes, Zillow research)
+- $3000 a month mortgage → payment cap → maxPrice:460000
+- mortgage under 2k/month (own) → payment cap → maxPrice:305000
+- homes under $2000 a month (own) → payment cap → maxPrice:305000
+- monthly payment $1500-$2500 (own) → payment range → minPrice:230000, maxPrice:385000 → Zillow filter shape (range)
+- pre-approved for 400k → approval cap → maxPrice:400000 → Reddit wording (via The Cool Down)
+- approved for 440k but want a lower payment → approval + comfort → maxPrice:400000 → approval is a ceiling, not a target; trim ~10%
+- pre-approval 350k (own) → approval cap → maxPrice:350000
+- budget 600k → budget cap → maxPrice:600000
+- max budget 500k (own) → budget cap → maxPrice:500000
+- budget 400-450k (own) → budget range → minPrice:400000, maxPrice:450000
+- under 300k budget (own) → budget cap → maxPrice:300000
+- homes I can afford (own) → affordability, no amount → no price filter; show affordability prompt
+- how much house can I afford on 100k salary → income → maxPrice:350000 → 30% of gross = 2500/mo x ~140 (DTI-limited, own math)
+- mortgage payment on a 400k house → price given → minPrice:360000, maxPrice:440000 → price wins
+- $400k mortgage → loan amount → maxPrice:500000 → loan / 0.8
+- all-in monthly cost under 3500 (own) → payment cap → maxPrice:535000 → Zillow "all-in monthly cost" label
+- buyability 450k (own) → Zillow BuyAbility number → maxPrice:450000
+- payment including taxes and insurance under 2800 (own) → payment cap (PITI) → maxPrice:430000
+
+Assumptions (payment → price):
+- Rate 7.0% 30-year fixed (Freddie Mac PMMS 7.24% late Oct 2026; round down, recheck monthly).
+- 20% down; property tax 1.1%/yr; insurance 0.35%/yr; HOA 0; no PMI.
+- P&I = ~81% of total monthly payment; taxes+insurance ~19%.
+- Total monthly ≈ 0.00653 x price → price ≈ payment x 153.
+- Zillow's monthly payment filter is "all-in" (P&I + taxes + insurance + HOA) with live rates, so treat user payments as PITI.
+- Pre-approval is a lender ceiling based on gross income; use as maxPrice as-is.
+
+Sources:
+- https://zillow.mediaroom.com/2023-04-10-Zillows-new-search-tool-helps-buyers-find-homes-they-can-afford
+- https://www.inman.com/2023/04/10/zillow-unveils-affordability-tool-that-prioritizes-buyers-monthly-budget/
+- https://www.zillow.com/learn/what-is-buyability/
+- https://freddiemac.gcs-web.com/news-releases/news-release-details/mortgage-rates-average-671
+- https://www.freddiemac.com/pmms
+- https://www.thecooldown.com/green-business/first-time-homebuyer-mortgage-approval-issues/
+- https://redfin.com/blog/income-needed-for-a-400k-mortgage
+- https://www.foxessellfaster.com/blog/how-much-house-can-you-afford-with-a-3000-monthly-mortgage-payment/
+- https://www.zillow.com/research/3k-mortgage-32106/
+- https://finance.yahoo.com/personal-finance/mortgages/article/how-much-house-can-i-afford-214549893.html
+- Note: no autocomplete / People Also Ask data returned; Reddit seen only via a news summary. December 2026 rate not found; latest is Oct 29, 2026.
+
+## Round 7 — income affordability and loan types
+
+Rule of thumb: sources quote 3x income (Fool, CNBC) up to ~4.5x (Rocket Mortgage: $100k salary buys $300k-$450k). Lender 28/36 rule is the underlying check. Pick 4x as one number.
+
+| phrase | intent | our filter/metric | source |
+| --- | --- | --- | --- |
+| how much house can I afford making 100k a year | income to max price | maxPrice = income x 4 | Google / bankrate.com, rocketmortgage.com |
+| i make 100k a year how much house can i afford | income to max price | maxPrice = income x 4 | fool.com, sofi.com |
+| how much house can i afford on a 60k salary | income to max price | maxPrice = income x 4 | Google autocomplete pattern (bankrate, chase) |
+| homes i can afford with 80k income | income to max price | maxPrice = income x 4 | (own) |
+| house for 2500 a month mortgage | monthly payment to price | maxPrice from payment | (own) |
+| fha approved condos | loan type | condo + FHA flag | Google / Realtor (own wording) |
+| homes that qualify for fha loan | loan type | FHA flag / price under FHA limit | (own) |
+| va loan homes for sale | loan type | VA flag | (own) |
+| usda eligible homes for sale | loan type, rural | USDA flag / rural geo | (own) |
+| cash only homes | buyer type | fixer / cash-only remark | Redfin keyword search (own) |
+| cash buyer fixer upper | buyer type | fixer + low price | (own) |
+| first time home buyer homes under 300k | first-time + price | maxPrice 300000 | (own) |
+| starter homes | first-time | low price, 2-3 beds | Redfin/Zillow SEO pages |
+| loan amount 400k what can i buy | loan amount to price | maxPrice = loan / 0.8 | (own) |
+| assumable mortgage homes | loan feature | assumable remark | Zillow keyword (own) |
+
+## Round 8 — fees and taxes
+
+| phrase | intent | our filter/metric | source |
+| --- | --- | --- | --- |
+| no hoa homes for sale | no HOA fee | hoa = 0 | homes.com /no-hoa, redfin.com amenity/no+hoa |
+| homes with no hoa near me | no HOA + geo | hoa = 0 | Google autocomplete pattern |
+| low hoa condos | low HOA | hoa <= low threshold | (own) |
+| hoa under 200 | HOA cap | maxHoa 200 | (own) |
+| hoa less than 300 a month | HOA cap | maxHoa 300 | (own) |
+| no mello roos | no CFD tax (CA) | remark / tax flag | homes.com Rocklin listing text |
+| no hoa no mello roos | both | hoa = 0 + remark | homes.com listing text |
+| no cfd | CA special tax | remark / tax flag | abeelengroup.com (Brea) |
+| low property tax areas | tax rate | low tax-rate metric | (own) |
+| property tax under 5000 | tax cap | maxTax 5000 | (own) |
+| no hoa townhomes | type + no HOA | townhouse + hoa = 0 | (own) |
+| no hoa with pool | no HOA + amenity | hoa = 0 + pool | (own) |
+| 55+ community low hoa | age + HOA | senior + low HOA | (own) |
+| no ccrs | no deed rules | remark | homes.com listing text |
+| no special assessment | fee risk | remark | (own) |
+
+## Round 9 — rent money talk
+
+| phrase | intent | our filter/metric | source |
+| --- | --- | --- | --- |
+| apartments under 1500 for rent | rent cap | rent max 1500 | redfin.com apartments-under-1500-for-rent |
+| apartments under 1500 | rent cap | rent max 1500 | rentcafe.com |
+| 1000 to 1500 apartments | rent range | rent 1000-1500 | apartments.com /1000-to-1500/ |
+| 2 bedroom for 1200 a month | beds + rent | beds 2, rent max 1200 | (own) |
+| rent 1800 a month | rent cap | rent max 1800 | (own) |
+| utilities included apartments | bills in rent | utilitiesIncluded | redfin listing text (Kilauea) |
+| all bills paid apartments | bills in rent (TX wording) | utilitiesIncluded | (own) |
+| water sewer trash included | partial utilities | utilitiesIncluded | redfin listing text (Hutchinson) |
+| section 8 accepted | voucher | section8 flag | evernest.appfolio.com listings |
+| section 8 apartments under 1500 | voucher + rent | section8 + rent max | apartments.com low-income page |
+| low income apartments | income-restricted | income-restricted flag | apartments.com /low-income/ |
+| room for rent | single room | propertyType room | (own) |
+| room for rent under 800 | room + cap | room + rent max 800 | (own) |
+| no deposit apartments | move-in cost | remark | (own) |
+| month to month rentals | lease term | lease flag | (own) |
+
+## Round 10 — size and lot
+
+| phrase | intent | our filter/metric | source |
+| --- | --- | --- | --- |
+| half acre lot homes for sale | lot min 0.5 ac | lotMin 21780 sqft | redfin.com amenity/half+acre+lot |
+| homes on 1 acre | lot min 1 ac | lotMin 43560 sqft | (own) |
+| homes with acreage | large lot | lotMin ~1 ac | landwatch.com |
+| 5 acres with house | lot min 5 ac | lotMin 5 ac | landwatch.com pattern |
+| big backyard | large yard | lot size high vs sqft | (own) |
+| large lot homes | large lot | lot size high | (own) |
+| under 2000 sq ft | size cap | sqftMax 2000 | (own) |
+| 3000 sq ft homes | size target | sqftMin ~3000 | (own) |
+| over 2500 square feet | size min | sqftMin 2500 | (own) |
+| small house under 1000 sqft | size cap | sqftMax 1000 | (own) |
+| oversized lot | large lot | lot size high | volusia landwatch listing text |
+| corner lot | lot position | remark | (own) |
+| room for rv parking | lot use | remark / lot size | (own) |
+| no neighbors behind | privacy lot | remark | (own) |
+| 0.25 acre lot | lot min | lotMin 10890 sqft | (own) |
+
+## Round 11 — age/features
+
+| phrase | intent | our filter/metric | source |
+|---|---|---|---|
+| homes with a pool in Las Vegas NV | feature | pool | zillow.com/learn/zillow-advanced-search |
+| house with garage | feature | garage | zillowgroup.com top 10 search terms 2023 |
+| 2 car garage | feature | garage | masterclass.com real-estate-abbreviation-guide (1C/2C) |
+| single story homes | feature | singleStory | searchapi.io/docs/zillow-api |
+| waterfront homes for sale | feature | waterfront | searchapi.io/docs/zillow-api |
+| homes with basement | feature | basement | searchapi.io/docs/zillow-api |
+| homes built after 2010 | age | yearBuilt min | serpapi.com/zillow-search-api (year built) |
+| new construction homes | age | newConstruction | (own) |
+| gated community homes | feature | gated | (own) |
+| bsmt finished | feature | basement | masterclass.com abbreviations |
+| att garage / det garage | feature | garage | masterclass.com abbreviations |
+| ranch style no stairs | feature | singleStory | (own) |
+
+## Round 12 — metric synonyms I
+
+| phrase | intent | our filter/metric | source |
+|---|---|---|---|
+| median home price in X | metric | homeValue | redfin/zillow market pages |
+| home values in X | metric | homeValue | (own) |
+| median household income X | metric | income | (own) |
+| unemployment rate / jobless rate | metric | unemployment | (own) |
+| average rent in X | metric | rent | (own) |
+| cost of living X | metric | homeValue+rent | rocketmortgage.com deciding-where-to-live |
+| population of X | metric | population | (own) |
+| fastest growing cities | metric | growth | privatecommunities.com fastest-growing 2024 |
+| median age X | metric | age | (own) |
+| poverty rate X | metric | poverty | (own) |
+| college educated area | metric | education | (own) |
+| homeownership rate | metric | ownership | (own) |
+
+## Round 13 — metric synonyms II
+
+| phrase | intent | our filter/metric | source |
+|---|---|---|---|
+| booming job market | metric | unemployment (low) / growth | aol.com best places young adults (Austin) |
+| best suburbs for young professionals | metric | age (25-34) + income | niche.com methodology; movoto.com Denver guide |
+| best suburbs for retirees | metric | age (65+) | thisoldhouse.com best-suburbs-for-retirees |
+| best cities for every stage of life | metric | age | kiplinger.com |
+| top-rated schools | metric | schools | yahoo 10 best suburbs |
+| great schools low crime | metric | schools | kiplinger.com criteria |
+| affluent / wealthy neighborhoods | metric | income (high) | (own) |
+| booming suburb | metric | growth | (own) |
+| job opportunities near X | metric | unemployment | yahoo 10 best suburbs |
+| retirement community | metric | age (65+) | (own) |
+| young area nightlife | metric | age (low) | aol.com best suburbs (Evanston) |
+| good school district | metric | schools | (own) |
+
+## Round 14 — intent/lifestyle
+
+| phrase | intent | our filter/metric | source |
+|---|---|---|---|
+| fixer upper | condition | keyword fixer | redfin.com/blog/buying-a-fixer-upper |
+| move-in ready | condition | keyword | redfin.com/blog move-in-ready vs fixer-upper |
+| mother-in-law suite | feature | inLaw | redfin.com/blog/what-is-a-mother-in-law-suite |
+| in law suite homes | feature | inLaw | homes.com/downey-ca/in-law-suite |
+| granny pod / ADU | feature | adu | redfin.com/blog granny pods |
+| investment property cash flow | investor | rent/price ratio | homelight.com ADU income |
+| starter home | budget | price (low) | (own) |
+| retire somewhere quiet | lifestyle | age (65+) | (own) |
+| pet friendly | lifestyle | (no filter, ignore) | (own) |
+| luxury homes | budget | price (high) | (own) |
+| walkable neighborhood | lifestyle | (no data) | (own) |
+| airbnb friendly | investor | (no data) | (own) |
+
+## Round 15 — SEO long-tail
+
+| phrase | intent | our filter/metric | source |
+|---|---|---|---|
+| homes for sale in X under 300k | listing | price max | homes.com/<city>/under-300k |
+| new houses for sale in Houston under $150,000 | listing | newConstruction + price | fitsmallbusiness.com real-estate-keywords-seo |
+| 3 bedroom homes for sale in Riverside CA under $600K | listing | beds + price | help.sierrainteractive.com long-tail |
+| 3 bedroom homes with pools in Mesa AZ under $700K | listing | beds + pool + price | help.sierrainteractive.com |
+| places to buy a home under $300K | listing | price max | redfin.com/blog cities under 300k |
+| best neighborhoods in X for families | area | schools + age | kiplinger.com |
+| best suburbs of Denver for young professionals | area | age + income | movoto.com guide |
+| best places to live in North Dakota | area | composite | rockethomes.com |
+| cheap houses in X | listing | price (low) | (own) |
+| condos for sale near downtown X | listing | type condo | (own) |
+| homes with land in X | listing | lot size | (own) |
+| X homes under 200k | listing | price max | (own) |
+
+## Round 16 — SEO question form
+
+| phrase | intent | our filter/metric | source |
+|---|---|---|---|
+| is Houston a good place to live | area | composite | zillow.com/learn/is-houston-a-good-place-to-live |
+| is Chicago a good place to live | area | composite | redfin.com/blog/is-chicago-a-good-place-to-live |
+| is Rochester NY a good place to live | area | composite | redfin.com/blog |
+| where should i live | area | composite | zillow.com/learn/where-should-i-live |
+| what neighborhood is the best fit for me | area | composite | smartasset.com |
+| how to choose a neighborhood | area | composite | zillow.com/learn/how-to-choose-a-neighborhood |
+| how much is a house in X | metric | homeValue | (own, PAA pattern) |
+| what is the median home price in X | metric | homeValue | (own) |
+| X vs Y cost of living | compare | homeValue+rent | (own) |
+| is X safe | area | (no crime data) | (own) |
+| are home prices dropping in X | metric | growth | (own) |
+| can i afford a house in X on 60k | budget | income vs homeValue | (own) |
+
+## Round 17 — typos and slang
+
+| phrase | intent | our filter/metric | source |
+|---|---|---|---|
+| sfh | type | singleFamily | masterclass.com; caflatfee.com MLS acronyms |
+| 3br2ba / 2br2ba | beds+baths | beds, baths | (own, common shorthand) |
+| 3bd 2ba | beds+baths | beds, baths | (own) |
+| bsmt | feature | basement | masterclass.com |
+| 2c garage | feature | garage | masterclass.com |
+| AC / central air | feature | (no filter) | masterclass.com |
+| REO / bank owned | condition | foreclosure | nbcnews.com post-recession terms |
+| adu | feature | adu | redfin.com/blog ADU |
+| condoo | type | condo | (own) |
+| townhose / town home / th | type | townhouse | (own) |
+| bedrom / bedroon | beds | beds | (own) |
+| single fam / sf home | type | singleFamily | (own; note "sfh" may mean sq ft heated, superbrokers.ca) |
+
+## Round 18 — negatives/noise
+
+| phrase | intent | our filter/metric | source |
+|---|---|---|---|
+| price is not an issue | noise | ignore price | (own) |
+| i sold my house | noise | ignore | (own) |
+| not a condo | negative | exclude condo | (own) |
+| no basement | negative | basement=false | (own) |
+| no hoa | negative | hoa=0 | (own) |
+| no fixer uppers | negative | exclude fixer | (own) |
+| not in a flood zone | negative | (no data) | (own) |
+| no stairs | negative->feature | singleStory | (own) |
+| don't need a pool | negative | pool=false | (own) |
+| we have 2 kids and a dog | noise | ignore / schools hint | (own) |
+| just browsing | noise | ignore | (own) |
+| no new construction | negative | exclude new | (own) |

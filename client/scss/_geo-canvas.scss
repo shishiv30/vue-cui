@@ -97,13 +97,56 @@
 	// Input language for on-device translation (Chrome/Edge built-in AI only).
 	.geo-canvas-lang {
 		position: fixed;
-		bottom: 16px;
-		left: 16px;
+		bottom: var(--g2);
+		right: var(--g2);
+		z-index: 2;
 		display: flex;
-		gap: 8px;
+		gap: var(--g1);
+		align-items: baseline;
+		max-width: calc(100vw - 2 * var(--g2));
+		font:
+			11px ui-monospace,
+			SFMono-Regular,
+			Menlo,
+			monospace;
+		color: var(--gc-muted);
+		pointer-events: none;
+
+		select {
+			appearance: none;
+			min-height: 24px;
+			padding: 0;
+			font: inherit;
+			color: inherit;
+			background: transparent;
+			border: 0;
+			cursor: pointer;
+			pointer-events: auto;
+
+			&:hover,
+			&:focus-visible {
+				color: var(--gc-fg, currentColor);
+				text-decoration: underline;
+				outline: none;
+			}
+		}
+
+		span {
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+	}
+
+	// Good / Bad rating of the finished interpretation (feedback loop, phase 1).
+	.geo-canvas-rate {
+		position: fixed;
+		bottom: var(--g2);
+		left: var(--g2);
+		z-index: 2;
+		display: flex;
+		gap: var(--g1);
 		align-items: center;
-		padding: 4px;
-		background: var(--gc-bg);
 		font:
 			11px ui-monospace,
 			SFMono-Regular,
@@ -111,13 +154,22 @@
 			monospace;
 		color: var(--gc-muted);
 
-		select {
-			min-height: 28px;
+		button {
+			min-width: 44px;
+			min-height: 44px;
+			padding: 0 var(--g1);
 			font: inherit;
 			color: inherit;
-			background: var(--gc-bg);
-			border: 1px solid currentColor;
-			border-radius: 4px;
+			background: transparent;
+			border: 0;
+			cursor: pointer;
+
+			&:hover,
+			&:focus-visible {
+				color: var(--gc-fg, currentColor);
+				text-decoration: underline;
+				outline: none;
+			}
 		}
 	}
 
@@ -169,6 +221,32 @@
 			pointer-events: auto;
 		}
 
+		// Floats beside the clicked node (--ax / --ay set from the node), right of it on the left
+		// half, left of it on the right half; clamped inside the canvas.
+		&.floating {
+			--gap: 24px;
+			top: clamp(16px, calc(var(--ay) - 48px), calc(40% - 16px));
+			right: auto;
+			bottom: auto;
+			left: clamp(16px, calc(var(--ax) + var(--gap)), calc(100% - min(360px, 100% - 32px) - 16px));
+			max-height: 60%;
+			transform: scale(0.96);
+			transform-origin: left top;
+
+			&.flip {
+				left: clamp(
+					16px,
+					calc(var(--ax) - var(--gap) - min(360px, 100% - 32px)),
+					calc(100% - min(360px, 100% - 32px) - 16px)
+				);
+				transform-origin: right top;
+			}
+
+			&.open {
+				transform: none;
+			}
+		}
+
 		h2 {
 			margin: 4px 0;
 		}
@@ -211,13 +289,12 @@
 		}
 	}
 
+	// .btn look; only the spot is ours
 	.geo-canvas-close {
-		float: right;
-		min-width: 44px;
-		min-height: 44px;
-		border: 0;
-		background: transparent;
-		color: var(--gc-fg);
+		position: absolute;
+		top: var(--g1);
+		right: var(--g1);
+		z-index: 1;
 	}
 
 	.geo-canvas-links {
@@ -256,12 +333,6 @@
 	display: flex;
 	flex-direction: column;
 	gap: var(--g2);
-
-	.geo-results-hint {
-		margin: auto 0;
-		text-align: center;
-		color: var(--gc-muted);
-	}
 
 	.geo-results-group {
 		display: grid;

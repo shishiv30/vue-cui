@@ -13,7 +13,10 @@ import {
 	RANGE_UNITS,
 	NUMBER_CUES,
 	PRICE_CUES,
+	ACRE_FRACTIONS,
 	STOP_WORDS,
+	PLAIN_PHRASES,
+	WORD_NUMBERS,
 } from '../../data/comps/geoCanvasVocab.js';
 import { GEO_ALIASES } from '../../data/comps/geoAliases.js';
 import { titleCase } from '../geo.js';
@@ -29,7 +32,15 @@ import {
 } from '../geoQuery';
 
 /** `neg`: winkNLP marks the token as inside a negation ("not dallas", "dont like austin"). */
-export type Tag = { start: number; end: number; pos: string; lemma: string; neg?: boolean };
+/** `mood`: winkNLP sentiment of the token's clause (−1 … 1), see `clauseSpans`. */
+export type Tag = {
+	start: number;
+	end: number;
+	pos: string;
+	lemma: string;
+	neg?: boolean;
+	mood?: number;
+};
 export type Metric = (typeof METRICS)[number];
 export type Dimension = {
 	type: string;
@@ -60,6 +71,8 @@ export type Chip = {
 	spans?: [number, number][];
 	/** A later chip replaced this one (the query streams: the latest place / filter wins). */
 	supersededBy?: string;
+	/** Place intent at its latest mention: "not X" → exclude, "prefer X" / "back to X" → prefer. */
+	stance?: 'exclude' | 'prefer';
 };
 export type Correction = { original: string; corrected: string; start: number; end: number };
 export type Parsed = {
@@ -82,6 +95,7 @@ type Word = {
 	pos: string;
 	lemma: string;
 	neg: boolean;
+	mood: number;
 };
 
 const STOP = new Set(STOP_WORDS);
@@ -140,6 +154,7 @@ const KNOWN = new Set([
 		.flatMap((p) => p.split(' ')),
 	...Object.values(RANGE_UNITS).flat(),
 	...Object.values(NUMBER_CUES).flat(),
+	...[...PRICE_CUES.loan, ...PRICE_CUES.income, ...PRICE_CUES.afford].flatMap((p) => p.split(' ')),
 	'million',
 	'mil',
 	'thousand',
@@ -157,6 +172,11 @@ const CUE = Object.fromEntries(
 ) as Record<CueKey, Set<string>>;
 const ACRE_SQFT = 43560;
 const DOWN_PHRASES = PRICE_CUES.down.map((p) => p.split(' ')).sort((a, b) => b.length - a.length);
+const APPROVED_PHRASES = PRICE_CUES.approved.map((p) => p.split(' '));
+const byLength = (list: string[]) =>
+	list.map((p) => p.split(' ')).sort((a, b) => b.length - a.length);
+const INCOME_PHRASES = byLength(PRICE_CUES.income);
+const LOAN_PHRASES = byLength(PRICE_CUES.loan);
 const bound = (side: 'min' | 'max') => (side === 'max' ? '≤' : '≥');
 const RANGE_PHRASES = (['max', 'min'] as const)
 	.flatMap((side) => RANGE_WORDS[side].map((p) => ({ side, words: p.split(' ') })))
@@ -279,23 +299,11 @@ function splitWords(raw: string, tags: Tag[] | null): Word[] {
 			pos: tag?.pos || '',
 			lemma: (tag?.lemma || '').toLowerCase(),
 			neg: !!tag?.neg,
+			mood: tag?.mood || 0,
 		});
 	}
 	return words;
 }
-
-const WORD_NUMBERS: Record<string, string> = {
-	one: '1',
-	two: '2',
-	three: '3',
-	four: '4',
-	five: '5',
-	six: '6',
-	seven: '7',
-	eight: '8',
-	nine: '9',
-	ten: '10',
-};
 
 /**
  * Rewrite number phrases into the forms the filter step reads, one word per phrase:
@@ -315,7 +323,7 @@ function joinNumbers(raw: string, words: Word[]): Word[] {
 			w.text = raw.slice(w.start, w.end);
 			i = j;
 		};
-		const numWord = WORD_NUMBERS[w.norm] || (w.norm === 'single' ? '1' : '');
+		const numWord = (WORD_NUMBERS as Record<string, string>)[w.norm] || (w.norm === 'single' ? '1' : '');
 		// "two and a half baths" → "2.5"
 		const half =
 			words[i + 1]?.norm === 'and' && words[i + 2]?.norm === 'a' && words[i + 3]?.norm === 'half';
@@ -419,8 +427,15 @@ const PREFER_BEFORE = new RegExp(`\\b(?:${alt(WANT_CUES.PREFER_BEFORE)})\\s+(?:[
 const PREFER_AFTER = new RegExp(
 	`^[\\s,]*(?:[a-z]+\\s+){0,2}?(?:${alt(WANT_CUES.PREFER_AFTER)})\\b`,
 );
+const NEG_VERB = new RegExp(
+	`\\b(?:${alt(WANT_CUES.NEG_VERB)})\\s+(?:(?:${alt(WANT_CUES.NEG_GAP)})\\s+){0,6}$`,
+);
 // A change of mind is sentence-wide: it caps every earlier preference.
-const CHANGE_MIND = new RegExp(`\\b(?:${alt(WANT_CUES.CHANGE_MIND)})\\b`, 'g');
+// A decision ("decided to buy in austin") works the same: the next place named is the pick.
+const CHANGE_MIND = new RegExp(
+	`\\b(?:${alt([...WANT_CUES.CHANGE_MIND, ...WANT_CUES.DECIDE_BEFORE])})\\b`,
+	'g',
+);
 // "not too expensive" is not a complaint.
 const NEG_AFTER = new RegExp(`(?<!\\bnot\\s)\\b(?:${alt(WANT_CUES.NEG_AFTER)})\\b`);
 const NEG_WORD = /\b(?:not|no|never|dont|doesnt|didnt|wont|cant|isnt|arent)\b(?:\s+\S+){0,3}\s*$/;
@@ -434,10 +449,39 @@ function negNear(
 	const m = NEG_WORD.exec(before);
 	return !!m && clear(offset + m.index, start);
 }
-const CLAUSE = /[,;.!?…]|\b(?:but|though|however|while|although)\b/g;
+// "anything but X" keeps its "but" (it is a negation, not a new clause).
+const CLAUSE = new RegExp(
+	`[,;.!?…]|(?<!\\b(?:anything|anywhere|all)\\s)\\b(?:${alt(WANT_CUES.CONTRAST)})\\b`,
+	'g',
+);
+const CONTRAST = new RegExp(
+	`(?<!\\b(?:anything|anywhere|all)\\s)\\b(?:${alt(WANT_CUES.CONTRAST)})\\b`,
+	'g',
+);
+// "A is nicer than B": the gap between two places compares them (see WANT_CUES.COMPARE_*).
+const COMPARE_THAN = /\b(?:than|as)\s*$/;
+const COMPARE_WORSE = new RegExp(`\\b(?:${alt(WANT_CUES.COMPARE_WORSE)})\\b`);
+const COMPARE_BEATS = new RegExp(
+	`(?:^|\\s)(?:${alt(WANT_CUES.COMPARE_BEATS).replace('>', '>(?=\\s)')})\\s*$`,
+);
+/** Clause ranges [start, end) of a query: the spans the NLP worker scores for sentiment. */
+export function clauseSpans(text: string): [number, number][] {
+	const spans: [number, number][] = [];
+	let a = 0;
+	for (const m of text.toLowerCase().matchAll(CLAUSE)) {
+		if (m.index! > a) spans.push([a, m.index!]);
+		a = m.index! + m[0].length;
+	}
+	if (text.length > a) spans.push([a, text.length]);
+	return spans;
+}
+// Sentiment fallback (winkNLP clause score) when no cue word decides: a clearly negative clause
+// with no filter in it ("dallas feels sketchy") excludes its place; a clearly positive one prefers it.
+const MOOD_NEG = -0.2;
+const MOOD_POS = 0.3;
 /** Words a list joins: both stay ("austin or dallas", "condo or townhouse", "dallas, or maybe houston"). */
 const LISTED =
-	/^[\s,]*(?:(?:or|and|vs|versus|&|\/|compared? (?:to|with)|plus)(?:\s+(?:maybe|perhaps|possibly))?(?:\s+(?:a|an|the))?\b[\s,]*)?$/;
+	/^[\s,]*(?:(?:or|and|vs|versus|&|\/|compared? (?:to|with)|plus|as well as|nor)(?:\s+(?:maybe|perhaps|possibly))?(?:\s+(?:a|an|the))?\b[\s,]*)?$/;
 
 /**
  * Want score of the text span [start, end): −1 not wanted, 2 preferred, 1 neutral.
@@ -449,6 +493,7 @@ function wantOf(
 	end: number,
 	negTag: boolean,
 	clear: (from: number, to: number) => boolean,
+	mood = 0,
 ) {
 	let a = 0;
 	let b = lower.length;
@@ -461,13 +506,21 @@ function wantOf(
 	}
 	const before = lower.slice(a, start);
 	const after = lower.slice(end, b);
+	// "i dont mind denver" / "wouldnt mind austin": a double negative is a yes.
+	if (/\b(?:dont|do not|wouldnt|would not)\s+mind\s+(?:\S+\s+){0,3}$/.test(before)) return 1;
 	if (
 		NEG_BEFORE.test(before) ||
+		NEG_VERB.test(before) ||
+		// "dallas no, houston yes": a bare "no" closing the clause.
+		/^\s*(?:no|nope|no thanks)\s*$/.test(after) ||
 		NEG_AFTER.test(after) ||
 		(negTag && negNear(before, a, start, clear))
 	)
 		return -1;
 	if (PREFER_BEFORE.test(before) || PREFER_AFTER.test(after)) return 2;
+	// "no hoa homes in austin" reads negative but the "no" is about a filter: fallback only without one.
+	if (mood <= MOOD_NEG && clear(a, b)) return -1;
+	if (mood >= MOOD_POS) return 2;
 	return 1;
 }
 
@@ -522,16 +575,23 @@ export function extractQuery(
 		.replace(/\b(\w+)n t\b/g, '$1nt ');
 	// "…no, I changed my mind…": a preference said before the change no longer counts.
 	let changeAt = -1;
+	// Start of the first place named after the last change of mind (set when places resolve).
+	let changeTo = -1;
 	for (const m of lower.matchAll(CHANGE_MIND)) changeAt = m.index!;
+	// After a contrast word ("i love austin, that said dallas is cheaper") an earlier liking no
+	// longer wins: it drops to neutral, so a later place takes over. Dislikes stay.
+	let contrastAt = -1;
+	for (const m of lower.matchAll(CONTRAST)) contrastAt = m.index!;
 	const wantAt = (start: number, end: number) =>
 		Math.min(
-			start < changeAt ? 1 : 2,
+			start < changeAt || start < contrastAt ? 1 : 2,
 			wantOf(
 				lower,
 				start,
 				end,
 				words.some((w) => w.neg && w.start >= start && w.end <= end),
 				(a, b) => !chips.some((c) => c.kind !== 'place' && c.start >= a && c.end <= b),
+				words.find((w) => w.start >= start)?.mood,
 			),
 		);
 	const corrected = new Set<number>();
@@ -629,6 +689,8 @@ export function extractQuery(
 			return n && n <= 100 && PRICE_CUES.pct.some((p) => rest.startsWith(p)) ? n : 0;
 		})
 		.find(Boolean);
+	// A rent word lets a small amount be a price ("room for rent under 900").
+	const rentQuery = words.some((x) => x.norm.startsWith('rent'));
 	for (let i = 0; i < words.length; i++) {
 		if (used[i]) continue;
 		const w = words[i].norm;
@@ -674,7 +736,22 @@ export function extractQuery(
 			continue;
 		}
 		let amount = parseAmount(w);
-		if (amount === null) continue;
+		if (amount === null) {
+			// "half acre lot", "under quarter acre": a fraction word before "acre".
+			const fraction = (ACRE_FRACTIONS as Record<string, number>)[w];
+			if (fraction && CUE.acre.has(words[i + 1]?.norm || '')) {
+				const rangeBefore = RANGE_PHRASES.find(
+					(p) => i - p.words.length >= 0 && matchAt(words, i - p.words.length, p.words),
+				);
+				const side = rangeBefore?.side === 'max' ? 'max' : 'min';
+				const start = rangeBefore ? i - rangeBefore.words.length : i;
+				addFilter(`Lot ${bound(side)} ${w} acre`, start, i + 1, {
+					[`${side}Lot`]: Math.round(fraction * ACRE_SQFT),
+				});
+				i++;
+			}
+			continue;
+		}
 		// "1.5 million", "500 thousand", "400 grand".
 		const scale = SCALE[words[i + 1]?.norm || ''];
 		let last = i;
@@ -701,6 +778,66 @@ export function extractQuery(
 			continue;
 		}
 		const from = before ? i - before.words.length : i;
+		// Monthly payment ("2500 a month", "under 2k/mo") → max price.
+		let m = last + 1;
+		if (PRICE_CUES.monthlyLead.includes(words[m]?.norm)) m++;
+		if (
+			amount >= 500 &&
+			PRICE_CUES.monthly.includes(words[m]?.norm) &&
+			lower.split(/\W+/).some((x) => PRICE_CUES.buyMonthly.includes(x))
+		) {
+			const price = amount * PRICE_CUES.monthlyToPrice;
+			addFilter(`Price ≤ ${money(price)}`, before ? from : i, m, { maxPrice: price });
+			i = m;
+			continue;
+		}
+		// Words of a cue phrase before the amount (past a link word) or right after it.
+		const cueAround = (phrases: string[][]) => {
+			const linked = PRICE_CUES.link.includes(words[i - 1]?.norm) ? 1 : 0;
+			for (const p of phrases) {
+				const back = i - linked - p.length;
+				if (back >= 0 && matchAt(words, back, p)) return [back, last];
+				if (matchAt(words, last + 1, p)) return [i, last + p.length];
+			}
+			return null;
+		};
+		const queryWords = lower.split(/\W+/);
+		// Income ("i make 120k a year", "salary 90k") with an afford word → max price = income x 4.
+		const incomeCue =
+			!before && amount >= 1000 && queryWords.some((x) => PRICE_CUES.afford.includes(x))
+				? cueAround(INCOME_PHRASES)
+				: null;
+		if (incomeCue) {
+			let end = incomeCue[1];
+			while (PRICE_CUES.incomeTail.includes(words[end + 1]?.norm)) end++;
+			const price = amount * PRICE_CUES.incomeToPrice;
+			addFilter(`Price ≤ ${money(price)}`, incomeCue[0], end, { maxPrice: price });
+			i = end;
+			continue;
+		}
+		// Loan amount ("$400k mortgage", "loan amount 320k") → price = loan / (1 - down share).
+		const loanCue =
+			!before && amount >= 1000 && !queryWords.some((x) => PRICE_CUES.monthly.includes(x))
+				? cueAround(LOAN_PHRASES)
+				: null;
+		if (loanCue) {
+			const price = Math.round(amount / (1 - PRICE_CUES.defaultDownPct / 100));
+			addFilter(`Price ≤ ${money(price)}`, loanCue[0], loanCue[1], { maxPrice: price });
+			i = loanCue[1];
+			continue;
+		}
+		// Pre-approval ("pre-approved for 450k") → max price = amount.
+		const linkedAt = PRICE_CUES.link.includes(words[i - 1]?.norm) ? 1 : 0;
+		const approved = APPROVED_PHRASES.find(
+			(p) => i - linkedAt - p.length >= 0 && matchAt(words, i - linkedAt - p.length, p),
+		);
+		if (approved && amount >= 1000) {
+			addFilter(`Price ≤ ${money(amount)}`, i - linkedAt - approved.length, last, {
+				maxPrice: amount,
+			});
+			i = last;
+			continue;
+		}
 		// Down payment or equity ("80k down", "put down 40k", "200k equity") → max price.
 		if (amount >= 1000 && !before) {
 			let cueFrom = -1;
@@ -743,6 +880,22 @@ export function extractQuery(
 			continue;
 		}
 		// House or lot size: "at least 2000 sqft", "under 1500 square feet", "lot over 1 acre".
+		// "1500 to 2000 sq ft": the unit after the second number covers both.
+		const sizeUnitAt = (k: number) =>
+			CUE.sqft.has(words[k]?.norm || '')
+				? 1
+				: CUE.sqftPair.has(words[k]?.norm || '') && CUE.sqftTail.has(words[k + 1]?.norm || '')
+					? 2
+					: 0;
+		const sizeHi = /^(to|and|or)$/.test(words[i + 1]?.norm || '')
+			? parseAmount(words[i + 2]?.norm || '')
+			: null;
+		if (!scale && sizeHi && sizeHi > amount && sizeUnitAt(i + 3)) {
+			const end = i + 2 + sizeUnitAt(i + 3);
+			addFilter(`Size ${amount}–${sizeHi} sqft`, from, end, { minSqft: amount, maxSqft: sizeHi });
+			i = end;
+			continue;
+		}
 		const sizeWord = scale ? '' : words[i + 1]?.norm || '';
 		const sqftLen = CUE.sqft.has(sizeWord)
 			? 1
@@ -754,7 +907,9 @@ export function extractQuery(
 			const lotWord = CUE.lot.has(words[from - 1]?.norm || '');
 			const lot = acre || lotWord;
 			const side = before?.side === 'max' ? 'max' : 'min';
-			const n = acre ? Math.round(amount * ACRE_SQFT) : amount;
+			const strict =
+				!lot && side === 'min' && !!before && CUE.strictMin.has(before.words.join(' '));
+			const n = (acre ? Math.round(amount * ACRE_SQFT) : amount) + (strict ? 1 : 0);
 			const end = i + (acre ? 1 : sqftLen);
 			const shown = acre ? `${amount} acre${amount === 1 ? '' : 's'}` : `${amount} sqft`;
 			addFilter(`${lot ? 'Lot' : 'Size'} ${bound(side)} ${shown}`, lotWord ? from - 1 : from, end, {
@@ -783,7 +938,9 @@ export function extractQuery(
 		);
 		if (hoaAt !== undefined && amount < 5000) {
 			const side = before?.side === 'min' ? 'min' : 'max';
-			addFilter(`HOA ${bound(side)} ${money(amount)}`, hoaAt, last, {
+			// "monthly dues": the month word is part of the cue, not a rent.
+			const hoaFrom = PRICE_CUES.monthly.includes(words[hoaAt - 1]?.norm) ? hoaAt - 1 : hoaAt;
+			addFilter(`HOA ${bound(side)} ${money(amount)}`, hoaFrom, last, {
 				[`${side}Hoa`]: amount,
 			});
 			i = last;
@@ -829,7 +986,7 @@ export function extractQuery(
 			i = last;
 			continue;
 		}
-		if (before && amount >= 1000) {
+		if (before && amount >= (rentQuery ? PRICE_CUES.rentMin : 1000)) {
 			// "between 300k and 500k": one span filter.
 			const hiAt =
 				words[last + 1]?.norm === 'and' || words[last + 1]?.norm === 'to' ? last + 2 : -1;
@@ -888,7 +1045,13 @@ export function extractQuery(
 		for (let k = c.from; k <= c.to; k++) used[k] = on;
 	};
 	cands.forEach((c) => claim(c, true));
-	// 4. Vocabulary phrases, longest first.
+	// 4. Vocabulary phrases, longest first. Plain-noun phrases ("my house") carry no filter.
+	for (const p of PLAIN_PHRASES) {
+		const pw = p.split(' ');
+		for (let i = 0; i + pw.length <= words.length; i++) {
+			if (matchAt(words, i, pw)) for (let k = 0; k < pw.length; k++) used[i + k] = true;
+		}
+	}
 	for (let i = 0; i < words.length; i++) {
 		if (used[i]) continue;
 		const entry = [
@@ -994,10 +1157,17 @@ export function extractQuery(
 			all.flatMap((c) => c.items.filter((g) => g.type === 'state').map((g) => g.state)),
 		);
 		// After a change of mind the next place named is the new pick.
-		const changeTo =
+		changeTo =
 			changeAt < 0
 				? -1
-				: Math.min(...all.map((c) => words[c.from].start).filter((s) => s > changeAt));
+				: Math.min(
+						...all
+							.map((c) => words[c.from].start)
+							// "decided not to buy in dallas, austin instead": a negated place is not the pick.
+							.filter(
+								(s) => s > changeAt && !/\b(?:not|no|never)\b/.test(lower.slice(changeAt, s)),
+							),
+					);
 		const wantOfCand = new Map<GeoCandidate, number>();
 		const boost = (c: GeoCandidate, item: GeoItem) => {
 			if (item.type !== 'state' && item.type !== 'zipcode' && !named.has(item.state)) {
@@ -1016,13 +1186,22 @@ export function extractQuery(
 			return w === 2 || (w >= 0 && words[c.from].start === changeTo) ? 3 : w < 0 ? -3 : 0;
 		};
 		const kept = pickGeoMentions(all, prior, dropped, boost);
-		const lastKept = Math.max(...kept.map((m) => m.parts[0].from));
-		// A real place said before the final one is shown too, as replaced (struck on the bench).
+		// A place named twice sits at its latest mention: the query streams, the last word wins
+		// ("denver, go to boulder, back to denver" → Denver).
+		const lastOwn = (m: GeoMention) =>
+			m.parts.filter((c) => c.items.some((g) => g.path === m.item.path)).at(-1) || m.parts[0];
+		const lastKept = Math.max(...kept.map((m) => lastOwn(m).from));
+		// A real place that lost is shown too, struck: said before the final pick, or excluded.
 		const earlier = dropped
-			.filter((m) => m.parts[0].to < lastKept)
+			.filter(
+				(m) =>
+					m.parts[0].to < lastKept ||
+					wantAt(words[lastOwn(m).from].start, words[lastOwn(m).to].end) < 0,
+			)
 			.map((m) => ({ ...m, early: true }));
 		for (const m of [...kept, ...earlier] as (GeoMention & { early?: boolean })[]) {
-			const parts = [...m.parts].sort((a, b) => (a === m.parts[0] ? -1 : b === m.parts[0] ? 1 : 0));
+			const main = lastOwn(m);
+			const parts = [...m.parts].sort((a, b) => (a === main ? -1 : b === main ? 1 : 0));
 			const [first] = parts;
 			for (const c of parts) claim(c, true);
 			// "city san mateo" / "san mateo county": a type word next to the name picks that type.
@@ -1126,8 +1305,41 @@ export function extractQuery(
 	// dallas" 2, else 1). Unwanted chips are struck. Among places, the most wanted win; between
 	// equals the query streams: a later place replaces an earlier one unless a list joins them.
 	// A later filter replaces an earlier one on the same fields; a list merges them.
-	const want = new Map(chips.map((c) => [c.id, wantAt(c.start, c.end)]));
+	// The place right after the last change of mind / decision is the pick (unless struck by "not").
+	const want = new Map(
+		chips.map((c) => {
+			const w = wantAt(c.start, c.end);
+			return [c.id, c.kind === 'place' && c.start === changeTo && w >= 0 ? 2 : w];
+		}),
+	);
 	const placeChips = chips.filter((c) => c.kind === 'place');
+	// "A is nicer than B" / "dallas is worse than austin" / "prefer A to B": one wins, one is out.
+	for (let k = 1; k < placeChips.length; k++) {
+		const [a, b] = [placeChips[k - 1], placeChips[k]];
+		const gap = lower.slice(a.end, b.start);
+		if (/[,;.!?]/.test(gap) || LISTED.test(gap)) continue;
+		const prefer =
+			/\b(?:prefer|rather)\b[^,;.!?]*$/.test(lower.slice(0, a.start)) && /^\s*to\s*$/.test(gap);
+		if (!COMPARE_THAN.test(gap) && !COMPARE_BEATS.test(gap) && !prefer) continue;
+		const aWins = prefer || COMPARE_BEATS.test(gap) || !COMPARE_WORSE.test(gap);
+		want.set((aWins ? a : b).id, 2);
+		want.set((aWins ? b : a).id, -1);
+	}
+	// A list keeps its negation: "avoid dallas and fort worth" excludes both.
+	for (let k = 1; k < placeChips.length; k++) {
+		const [a, b] = [placeChips[k - 1], placeChips[k]];
+		if (
+			want.get(a.id)! < 0 &&
+			LISTED.test(lower.slice(a.end, b.start)) &&
+			!/,/.test(lower.slice(a.end, b.start))
+		)
+			want.set(b.id, -1);
+	}
+	for (const c of placeChips) {
+		const w = want.get(c.id)!;
+		if (w < 0) c.stance = 'exclude';
+		else if (w >= 2) c.stance = 'prefer';
+	}
 	for (const c of placeChips)
 		if (c.supersededBy === 'later')
 			c.supersededBy = placeChips.find((n) => n.start > c.start && n.supersededBy !== 'later')?.id;

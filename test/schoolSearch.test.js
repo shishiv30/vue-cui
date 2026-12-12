@@ -5,6 +5,9 @@ import {
 	schoolNameWords,
 	searchSchools,
 	schoolHref,
+	filterSchools,
+	gradeRange,
+	gradesLabel,
 } from '../helpers/schoolSearch.ts';
 import { emptySchool } from '../helpers/schoolSync.ts';
 
@@ -62,10 +65,10 @@ test('parse: level, mode, rating; no school words → null', () => {
 	assert.equal(parseSchoolQuery('3 bed homes in Austin under 600k'), null);
 });
 
-test('search: city scope, filters, rating order, name', () => {
+test('search: city scope, filters, nearest or rating order, name', () => {
 	assert.deepEqual(
 		searchSchools(rows, austin, {}).map((r) => r.id),
-		['1', '2', '3'],
+		['2', '1', '3'],
 	);
 	assert.deepEqual(
 		searchSchools(rows, austin, { level: ['high'] }).map((r) => r.id),
@@ -95,4 +98,31 @@ test('href: by school id, else city', () => {
 	assert.equal(schoolHref(rows[0]), '/property/tx/austin/11_school');
 	assert.equal(schoolHref(rows[2]), '/property/tx/austin'); // no SOA id → city
 	assert.equal(schoolHref({ ...rows[2], soa_id: '33' }), '/property/tx/austin/33_school'); // private: 5 mi by id
+});
+
+test('grades: range, label, grade filter', () => {
+	assert.deepEqual(gradeRange('PK, K-8'), [-1, 8]);
+	assert.equal(gradesLabel('PK-5'), 'Preschool, Kindergarten, Grade 1-5');
+	assert.equal(gradesLabel('6-8'), 'Grade 6-8');
+	assert.equal(gradesLabel('K'), 'Kindergarten');
+	assert.deepEqual(parseSchoolQuery('kindergarten near Austin').grades, [0]);
+	assert.deepEqual(parseSchoolQuery('school for grade 3').grades, [3]);
+	const rows = [row({ id: 'a', grades: 'PK-2' }), row({ id: 'b', grades: '3-5' })];
+	assert.deepEqual(
+		filterSchools(rows, { grades: [3] }).map((r) => r.id),
+		['b'],
+	);
+	assert.deepEqual(
+		filterSchools(rows, { grades: [-1] }).map((r) => r.id),
+		['a'],
+	);
+});
+
+test('school article: grades in dict, link keeps the root filter', async () => {
+	const { mapSchoolToArticle } = await import('../helpers/article.ts');
+	const s = row({ id: 'x', soa_id: '4819534', city: 'AUSTIN', state: 'TX', grades: 'PK-5' });
+	const a = mapSchoolToArticle(s, 'type=rental');
+	assert.equal(a.fields.at(-1).value, 'Preschool, Kindergarten, Grade 1-5');
+	assert.match(a.href, /_school\?type=rental$/);
+	assert.ok(!mapSchoolToArticle(s).href.includes('?'));
 });

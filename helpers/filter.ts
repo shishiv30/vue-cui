@@ -5,17 +5,32 @@ import { parseMapCoords } from './url';
  * URL enums are lowercase. SOA enums are uppercase.
  */
 
-const PROPERTY_TYPES = [
-	'single_family',
-	'condo',
-	'townhouse',
-	'multi_family',
-	'mobile',
-	'land',
-	'other',
-];
+const PROPERTY_TYPES = ['single_family', 'condo', 'multi_family', 'mobile', 'land', 'other'];
 
 const PROPERTY_TYPE_SET = new Set(PROPERTY_TYPES);
+
+/**
+ * URL property type → SOA `propertyTypes` enum (nearbysearch/v2, checked on live Austin data).
+ * SOA has no SINGLE_FAMILY or TOWNHOUSE: either one fails the whole search. Townhouses are
+ * listed as CONDO ("Condo/Townhouse").
+ */
+const PROPERTY_TYPE_TO_SOA: Record<string, string> = {
+	single_family: 'SINGLE_FAMILY_HOUSE',
+	condo: 'CONDO',
+	townhouse: 'CONDO',
+	multi_family: 'MULTI_FAMILY',
+	mobile: 'MOBILE',
+	land: 'LAND',
+	other: 'OTHER',
+};
+const SOA_TO_PROPERTY_TYPE: Record<string, string> = {
+	SINGLE_FAMILY_HOUSE: 'single_family',
+	CONDO: 'condo',
+	MULTI_FAMILY: 'multi_family',
+	MOBILE: 'mobile',
+	LAND: 'land',
+	OTHER: 'other',
+};
 
 const STATUS_TO_SOA = {
 	sold: 'INACTIVE',
@@ -125,11 +140,12 @@ export function getFilterByQuery(query: Record<string, any> = {}) {
 		}
 	}
 
-	const propertyTypes = asList(source, 'propertyType').filter((value) =>
-		PROPERTY_TYPE_SET.has(value),
+	// "townhouse" (old links, geo canvas) is read as condo
+	const propertyTypes = asList(source, 'propertyType').filter(
+		(value) => PROPERTY_TYPE_TO_SOA[value],
 	);
 	if (propertyTypes.length) {
-		filter.propertyTypes = propertyTypes.map((value) => value.toUpperCase());
+		filter.propertyTypes = [...new Set(propertyTypes.map((value) => PROPERTY_TYPE_TO_SOA[value]))];
 	}
 
 	const status = asList(source, 'propertyStatus')[0];
@@ -218,9 +234,7 @@ export function getQueryByFilter(filter: Record<string, any> = {}) {
 	}
 
 	if (Array.isArray(source.propertyTypes) && source.propertyTypes.length) {
-		const values = source.propertyTypes
-			.map((value: any) => String(value).trim().toLowerCase())
-			.filter((value: any) => PROPERTY_TYPE_SET.has(value));
+		const values = propertyTypesOfSoa(source.propertyTypes);
 		if (values.length) {
 			query['propertyType[]'] = values;
 		}
@@ -278,8 +292,23 @@ export const FILTER_PROPERTY_STATUSES = [
 	{ value: 'rental', label: 'Rental' },
 ];
 
+/**
+ * URL property types of a filter's `propertyTypes`: the SOA enum, or URL values (geo canvas
+ * filters). `townhouse` is condo upstream.
+ */
+export function propertyTypesOfSoa(types: unknown[]): string[] {
+	const values = types
+		.map((value) => String(value).trim())
+		.map((value) => {
+			const url = SOA_TO_PROPERTY_TYPE[value] || value.toLowerCase();
+			return url === 'townhouse' ? 'condo' : url;
+		});
+	return [...new Set(values.filter((value) => PROPERTY_TYPE_SET.has(value)))];
+}
+
 /** Filter label of a property type value: `single_family` → "Single Family". */
 export function propertyTypeLabel(value: string) {
+	if (value === 'condo') return 'Condo/Townhouse';
 	return titleCase(String(value).replace(/_/g, ' '));
 }
 

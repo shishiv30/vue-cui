@@ -340,10 +340,10 @@ describe('mapSOADataListToArticles', () => {
 });
 
 describe('getListingStatus pin theme', () => {
-	test('for sale pin is major (outline); the attr theme stays solid', () => {
+	test('for sale theme and pin are major (outline, no active)', () => {
 		const status = getListingStatus({ listingStatus: { name: 'ACTIVE' } });
 		assert.equal(status.pinTheme, 'major');
-		assert.equal(status.theme, 'major active');
+		assert.equal(status.theme, 'major');
 	});
 
 	test('price change still forces solid safe / danger', () => {

@@ -1,4 +1,5 @@
 import { defineStore } from 'pinia';
+import type { AdminRecord } from '../../helpers/geoCanvas/adminStats';
 import type { ArticleUiModel } from './components/articleModel';
 import type { PropertyDetailModel } from './components/detailModel';
 import type { GroupDropdownField } from './components/groupdropdownModel';
@@ -275,6 +276,59 @@ export const usePropertyStore = defineStore('property', {
 			const ui = (await response.json()) as UiData;
 			this.applyUi(ui);
 			return ui;
+		},
+	},
+});
+
+/** Geo canvas feedback admin: records of one day, live status. Filled by REST + WebSocket. */
+export const useAdminFeedbackStore = defineStore('adminFeedback', {
+	state: () => ({
+		records: [] as AdminRecord[],
+		days: [] as string[],
+		day: '',
+		wsState: 'connecting' as 'connecting' | 'live' | 'down',
+		pending: 0,
+		lastFlush: null as string | null,
+		engine: '',
+	}),
+	actions: {
+		setRecords(records: AdminRecord[], day: string, days: string[]) {
+			this.records = records;
+			this.day = day;
+			this.days = days;
+		},
+		addRecord(record: AdminRecord) {
+			if (this.records.some((r) => r.id === record.id)) return;
+			if (this.day && !record.ts.startsWith(this.day)) return;
+			this.records = [record, ...this.records];
+		},
+		applyLabel(id: string, rating: 'good' | 'bad') {
+			this.records = this.records.map((r) =>
+				r.id === id ? { ...r, rating, labeledBy: 'admin' } : r,
+			);
+		},
+		applyStats(stats: { pending?: number; lastFlush?: string | null; engine?: string }) {
+			this.pending = stats.pending ?? this.pending;
+			this.lastFlush = stats.lastFlush ?? this.lastFlush;
+			this.engine = stats.engine ?? this.engine;
+		},
+		/** Apply one WebSocket message. */
+		onMessage(msg: { type: string; data: any }) {
+			const d = msg.data;
+			if (msg.type === 'hello') {
+				this.applyStats(d.stats);
+				if (!this.day || this.day === new Date().toISOString().slice(0, 10)) {
+					this.records = d.records;
+				}
+			} else if (msg.type === 'record') {
+				this.addRecord(d);
+				this.pending++;
+			} else if (msg.type === 'label') this.applyLabel(d.id, d.rating);
+			else if (msg.type === 'stats') this.applyStats(d);
+			else if (msg.type === 'flushed') {
+				this.pending = 0;
+				this.lastFlush = new Date().toISOString();
+			}
 		},
 	},
 });

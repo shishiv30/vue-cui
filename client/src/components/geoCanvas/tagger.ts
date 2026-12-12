@@ -1,5 +1,5 @@
 /** winkNLP doc → Tag[] (shared by the NLP worker and the tests). */
-import type { Tag } from '../../../../helpers/geoCanvas/extract';
+import { clauseSpans, type Tag } from '../../../../helpers/geoCanvas/extract';
 
 export function tagText(nlp: any, text: string): Tag[] {
 	const its = nlp.its;
@@ -21,5 +21,10 @@ export function tagText(nlp: any, text: string): Tag[] {
 				neg: !!token.out(its.negationFlag),
 			});
 		});
+	// Each token carries its clause's sentiment (winkNLP scores sentences, not words).
+	for (const [a, b] of clauseSpans(text)) {
+		const mood = nlp.readDoc(text.slice(a, b)).out(its.sentiment);
+		for (const t of tags) if (t.start >= a && t.start < b) t.mood = mood;
+	}
 	return tags;
 }

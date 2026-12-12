@@ -22,7 +22,7 @@ describe('getFilterByQuery', () => {
 			'propertyType[]': ['single_family', 'condo'],
 			'propertyStatus[]': 'sold',
 		});
-		assert.deepEqual(filter.propertyTypes, ['SINGLE_FAMILY', 'CONDO']);
+		assert.deepEqual(filter.propertyTypes, ['SINGLE_FAMILY_HOUSE', 'CONDO']);
 		assert.equal(filter.searchPropertyStatus, 'INACTIVE');
 	});
 
@@ -69,7 +69,7 @@ describe('getQueryByFilter', () => {
 			maxPrice: 3333,
 			maxBed: 3,
 			minBath: 1,
-			propertyTypes: ['SINGLE_FAMILY', 'CONDO'],
+			propertyTypes: ['SINGLE_FAMILY_HOUSE', 'CONDO'],
 			searchPropertyStatus: 'INACTIVE',
 			hasPhoto: true,
 			isNewConstruction: true,
@@ -96,4 +96,19 @@ describe('getQueryByFilter', () => {
 		assert.match(text, /propertyType(?:%5B%5D|\[\])=condo/);
 		assert.match(text, /propertyType(?:%5B%5D|\[\])=land/);
 	});
+});
+
+test('property types map to the SOA enum (no SINGLE_FAMILY / TOWNHOUSE upstream)', () => {
+	const types = (q) => getFilterByQuery({ 'propertyType[]': q }).propertyTypes;
+	assert.deepEqual(types(['single_family']), ['SINGLE_FAMILY_HOUSE']);
+	assert.deepEqual(types(['townhouse', 'condo']), ['CONDO']);
+	assert.deepEqual(types(['multi_family', 'mobile', 'land', 'other']), [
+		'MULTI_FAMILY',
+		'MOBILE',
+		'LAND',
+		'OTHER',
+	]);
+	assert.deepEqual(getQueryByFilter({ propertyTypes: ['SINGLE_FAMILY_HOUSE'] })['propertyType[]'], [
+		'single_family',
+	]);
 });

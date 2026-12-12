@@ -39,17 +39,9 @@ const CASES = {
 	'hoa max': { hoa: '_300' },
 	'hoa 0 (no HOA)': { hoa: '_0' },
 	'one type': { 'propertyType[]': ['condo'] },
-	'many types': { 'propertyType[]': ['single_family', 'condo', 'townhouse'] },
+	'many types': { 'propertyType[]': ['single_family', 'condo', 'land'] },
 	'every type': {
-		'propertyType[]': [
-			'single_family',
-			'condo',
-			'townhouse',
-			'multi_family',
-			'mobile',
-			'land',
-			'other',
-		],
+		'propertyType[]': ['single_family', 'condo', 'multi_family', 'mobile', 'land', 'other'],
 	},
 	sold: { 'propertyStatus[]': 'sold' },
 	rental: { 'propertyStatus[]': 'rental' },
@@ -167,4 +159,8 @@ describe('filter fields stay in step', () => {
 		]);
 		assert.deepEqual(getFilterByDropdown(value), {});
 	});
+});
+
+test('townhouse is condo upstream: the page shows condo', () => {
+	assert.deepEqual(roundTrip({ 'propertyType[]': ['townhouse'] }), { 'propertyType[]': ['condo'] });
 });

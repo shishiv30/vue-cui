@@ -293,7 +293,8 @@
 		width: var(--article-width);
 		overflow: hidden;
 
-		&:not(:has(img))::before {
+		// Image placeholder; a score card (school) has no image slot.
+		&:not(:has(img, > .article-score))::before {
 			content: '';
 			order: 1;
 			display: block;

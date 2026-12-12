@@ -119,8 +119,7 @@ router.get('/geo/states', (_req, res) => {
 
 /** Encoded boundary rings for a key from `getBoundaryKey`; loaded by the search map when shown. */
 router.get('/geo-boundary/:key', async (req, res) => {
-	const key = /^[a-z0-9-]{3,160}$/.test(req.params.key) ? req.params.key : null;
-	const rings = await getGeoBoundary(key);
+	const rings = await getGeoBoundary(req.params.key);
 	res.set('Cache-Control', rings ? 'public, max-age=604800' : 'no-store');
 	res.status(rings ? 200 : 404).json(rings ?? []);
 });

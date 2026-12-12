@@ -22,8 +22,11 @@ export type ResultInput = {
 	/** Chain of geo node ids: the match first, then its parents. Empty when no match. */
 	chain: string[];
 };
-/** A filtered listing link hanging under a final geo. */
-export type LinkNodeInput = { id: string; geoId: string; label: string };
+/**
+ * A node hanging under a final geo. `info` (a school, a POI) is drawn like a geo and opens its
+ * detail; otherwise it is a page link (filtered listings): an outlined square that opens a tab.
+ */
+export type LinkNodeInput = { id: string; geoId: string; label: string; info?: boolean };
 export type Hit = { type: 'result' | 'bench' | 'node'; id: string };
 
 export const STATUS: Record<Phase, string> = {
@@ -67,6 +70,10 @@ type Node = {
 	kind: ChipKind | 'word' | 'geo' | 'link';
 	/** Link nodes: the geo they hang under. */
 	parent?: string;
+	/** Link nodes that carry information (school, POI): drawn and opened like a geo. */
+	info?: boolean;
+	/** Under a link node: one row of a column, label on the right. */
+	stacked?: boolean;
 	label: string;
 	geoType?: string;
 	lat?: number;
@@ -105,6 +112,9 @@ export function createScene(
 		Object.entries(cfg.motion).map(([k, v]) => [k, v / cfg.speed]),
 	) as SceneConfig['motion'];
 	const { radius: RADIUS, halo, ring, line, comet: cometCfg } = cfg;
+	// Stacked rows under a link (nearby schools): row height, room kept for the labels.
+	const STACK_ROW = 24;
+	const STACK_W = 240;
 	const ctx = canvas.getContext('2d')!;
 	const T = reducedMotion ? 0 : 1; // animation time scale
 	let W = 0;
@@ -435,11 +445,14 @@ export function createScene(
 		// Filtered listing links grow out of their geo after the filters have landed on it.
 		const linkNodes: Node[] = [];
 		links.forEach((l, i) => {
-			const geo = nodes.get(l.geoId);
+			// The parent is a geo, or a link made just before (schools under the "rent" link).
+			const geo = linkNodes.find((n) => n.id === l.geoId) || nodes.get(l.geoId);
 			if (!geo) return;
 			const t = Math.max(...geo.arrivals, now) + i * 200 * T;
 			const node = Object.assign(makeNode(l.id, 'link', l.label, t + MOTION.linkIn * T), {
 				parent: l.geoId,
+				info: !!l.info,
+				stacked: geo.kind === 'link',
 			});
 			const arrive = t + (MOTION.linkIn + MOTION.travel) * T;
 			node.arrivals.push(arrive);
@@ -508,7 +521,9 @@ export function createScene(
 		const list = [...nodes.values()].filter((n) => n.kind === 'geo' && n.died === Infinity);
 		if (!list.length) return;
 		const linkList = [...nodes.values()].filter((n) => n.kind === 'link' && n.died === Infinity);
-		const below = linkList.length ? cfg.layout.linkGapY + 24 : 0;
+		const stackOf = (id: string) => linkList.filter((n) => n.stacked && n.parent === id);
+		const rows = Math.max(0, ...linkList.map((n) => stackOf(n.id).length));
+		const below = linkList.length ? cfg.layout.linkGapY + 24 + rows * STACK_ROW : 0;
 		const box = { x: graph.x + 60, y: graph.y + 120, w: graph.w - 120, h: graph.h - 170 - below };
 		const pts = orderLayout(list as { lat: number; lng: number }[], box, cfg.layout);
 		list.forEach((n, i) => {
@@ -517,12 +532,22 @@ export function createScene(
 		});
 		// Link nodes fan out in a row under their geo (labels staggered so they don't collide).
 		for (const geo of list) {
-			const kids = linkList.filter((n) => n.parent === geo.id);
+			const kids = linkList.filter((n) => !n.stacked && n.parent === geo.id);
 			const gap = Math.min(cfg.layout.linkGapX, (graph.w - 40) / Math.max(1, kids.length));
 			kids.forEach((n, i) => {
 				const x = geo.tx + (i - (kids.length - 1) / 2) * gap;
 				n.tx = Math.min(graph.x + graph.w - 44, Math.max(graph.x + 44, x));
 				n.ty = geo.ty + cfg.layout.linkGapY + (i % 2) * 18;
+				if (n.born > performance.now() || reducedMotion) [n.x, n.y] = [n.tx, n.ty];
+			});
+		}
+		// Nodes under a link (nearby schools) stack in a column, one per row, label on the right:
+		// long names never collide.
+		for (const parent of linkList) {
+			const x = Math.max(graph.x + 20, Math.min(parent.tx, graph.x + graph.w - STACK_W));
+			stackOf(parent.id).forEach((n, i) => {
+				n.tx = x;
+				n.ty = parent.ty + 40 + i * STACK_ROW;
 				if (n.born > performance.now() || reducedMotion) [n.x, n.y] = [n.tx, n.ty];
 			});
 		}
@@ -712,6 +737,8 @@ export function createScene(
 		const { a, s } = presence(n, now);
 		if (a <= 0.001) return;
 		const lit = (n.kind !== 'geo' && n.kind !== 'link') || n.arrivals.some((t) => t <= now);
+		// Page links: outlined square with ↗. Info nodes (geo, school, POI): filled circle.
+		const pageLink = n.kind === 'link' && !n.info;
 		const r = (RADIUS[n.kind === 'geo' ? n.geoType! : n.kind] ?? 5) * s;
 		// Nodes stay white; unlit (not reached yet) or unmatched ones are muted.
 		const c = n.kind === 'word' ? color.word : lit && !n.unmatched ? color.node : color.muted;
@@ -724,10 +751,20 @@ export function createScene(
 			ctx.arc(n.x, n.y, r + halo.gap + halo.grow * glow, 0, Math.PI * 2);
 			ctx.fill();
 		}
-		ctx.fillStyle = c;
-		ctx.beginPath();
-		ctx.arc(n.x, n.y, Math.max(0, r), 0, Math.PI * 2);
-		ctx.fill();
+		if (pageLink) {
+			const side = Math.max(0, r) * 2;
+			ctx.strokeStyle = lit ? color.dimension : color.muted;
+			ctx.lineWidth = 1.5;
+			roundRect(n.x - side / 2, n.y - side / 2, side, side, 2);
+			ctx.fillStyle = color.bg || 'transparent';
+			ctx.fill();
+			ctx.stroke();
+		} else {
+			ctx.fillStyle = c;
+			ctx.beginPath();
+			ctx.arc(n.x, n.y, Math.max(0, r), 0, Math.PI * 2);
+			ctx.fill();
+		}
 		if (n.id === selected || n.id === focused) {
 			ctx.strokeStyle = color.node;
 			ctx.lineWidth = ring.width;
@@ -736,6 +773,24 @@ export function createScene(
 			ctx.stroke();
 		}
 		const below = n.kind === 'geo' || n.kind === 'link';
+		if (n.stacked) {
+			// Row label on the right, cut to the graph edge.
+			ctx.font = font(11, false, 400);
+			ctx.fillStyle = lit ? color.fg : color.muted;
+			ctx.textAlign = 'left';
+			const x = n.x + r + 8;
+			const room = graph.x + graph.w - x - 8;
+			let text = n.label;
+			while (text.length > 4 && ctx.measureText(text).width > room) text = text.slice(0, -2);
+			if (text !== n.label) text = `${text.trimEnd()}…`;
+			ctx.fillText(text, x, n.y + 4);
+			ctx.globalAlpha = 1;
+			if (n.died === Infinity) {
+				const w = Math.min(room, ctx.measureText(text).width) + r + 22;
+				hits.push({ x: n.x - 14, y: n.y - 11, w, h: 22, type: 'node', id: n.id });
+			}
+			return;
+		}
 		ctx.font = font(
 			n.kind === 'geo' && n.geoType === 'state' ? 13 : n.kind === 'link' ? 11 : 12,
 			false,
@@ -743,7 +798,8 @@ export function createScene(
 		);
 		ctx.fillStyle = lit ? color.fg : color.muted;
 		ctx.textAlign = 'center';
-		ctx.fillText(n.label, n.x, n.y + (below ? r + 14 : -r - 9));
+		ctx.fillStyle = pageLink && lit ? color.dimension : ctx.fillStyle;
+		ctx.fillText(pageLink ? `${n.label} ↗` : n.label, n.x, n.y + (below ? r + 14 : -r - 9));
 		ctx.globalAlpha = 1;
 		if (n.died === Infinity)
 			hits.push({ x: n.x - 14, y: n.y - 14, w: 28, h: 28, type: 'node', id: n.id });
@@ -802,10 +858,21 @@ export function createScene(
 		y: number,
 		text: string,
 		c: string,
-		opts: { fill?: boolean; muted?: boolean; note?: string; underline?: boolean; a?: number } = {},
+		opts: {
+			fill?: boolean;
+			muted?: boolean;
+			note?: string;
+			underline?: boolean;
+			a?: number;
+			/** Small solid tag before the text ("not" on an excluded place). */
+			tag?: { text: string; c: string };
+		} = {},
 	) {
+		ctx.font = font(10, true);
+		const tagW = opts.tag ? ctx.measureText(opts.tag.text).width + 10 : 0;
+		const pad = tagW ? tagW + 4 : 0;
 		ctx.font = font(13);
-		const w = ctx.measureText(text).width + 18;
+		const w = ctx.measureText(text).width + 18 + pad;
 		ctx.globalAlpha = (opts.muted ? 0.55 : 1) * (opts.a ?? 1);
 		roundRect(x, y - 12, w, 24, 12);
 		ctx.fillStyle = opts.fill ? alpha(c, 0.18) : color.bg;
@@ -813,10 +880,19 @@ export function createScene(
 		ctx.strokeStyle = c;
 		ctx.lineWidth = 1;
 		ctx.stroke();
-		ctx.fillStyle = opts.muted ? color.muted : color.fg;
 		ctx.textAlign = 'left';
-		ctx.fillText(text, x + 9, y + 4.5);
-		if (opts.underline) ctx.fillRect(x + 9, y + 7, w - 18, 1);
+		if (opts.tag) {
+			roundRect(x + 5, y - 8, tagW, 16, 8);
+			ctx.fillStyle = opts.tag.c;
+			ctx.fill();
+			ctx.font = font(10, true);
+			ctx.fillStyle = color.bg;
+			ctx.fillText(opts.tag.text, x + 10, y + 3.5);
+			ctx.font = font(13);
+		}
+		ctx.fillStyle = opts.muted ? color.muted : color.fg;
+		ctx.fillText(text, x + 9 + pad, y + 4.5);
+		if (opts.underline) ctx.fillRect(x + 9 + pad, y + 7, w - 18 - pad, 1);
 		if (opts.note) {
 			ctx.font = font(10, true);
 			ctx.fillStyle = color.muted;
@@ -921,13 +997,16 @@ export function createScene(
 			const note = b.corrected ? `${b.original}→` : undefined;
 			const by = b.supersededBy && bench.find((x) => x.id === b.supersededBy);
 			const strike = by ? ease.outCubic((now - by.born) / dur(MOTION.strike)) : 0;
+			// An excluded place ("not san mateo") wears a red "not" tag instead of a strike-through.
+			const excluded = b.stance === 'exclude';
 			const w = chip(cx, cy, `${GLYPH[b.kind]} ${b.label}`, kindColor(b.kind), {
 				note: t >= 1 ? note : undefined,
 				fill: b.id === selected,
 				a: (0.3 + 0.7 * t) * (1 - 0.35 * strike),
 				muted: strike >= 1,
+				tag: excluded ? { text: 'not', c: color.miss } : undefined,
 			});
-			if (strike > 0) {
+			if (strike > 0 && !excluded) {
 				// Strike-through grows left → right: this chip was replaced by a later one.
 				ctx.strokeStyle = color.miss;
 				ctx.lineWidth = 1.5;
@@ -1048,7 +1127,14 @@ export function createScene(
 		return null;
 	}
 
+	/** Where a live node is drawn (canvas px), to anchor its detail panel. */
+	function nodeAt(id: string) {
+		const n = nodes.get(id);
+		return n && n.died === Infinity ? { x: n.x, y: n.y } : null;
+	}
+
 	return {
+		nodeAt,
 		resize,
 		setPhase,
 		setRaw,

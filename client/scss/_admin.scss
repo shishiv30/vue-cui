@@ -1,0 +1,510 @@
+@use './_var.screen.scss' as *;
+
+// Admin geo console. States are classes:
+// .admin.down, .admin-status.connecting/.live/.down, .admin-kpi.bad/.warn/.changed,
+// .admin-row.good/.bad/.flipped/.new/.loading.
+// Layout uses container queries on .admin, not viewport media.
+.admin {
+	container: admin / inline-size;
+	min-height: 100svh;
+	border-top: 0.125rem solid transparent;
+
+	&.down {
+		border-top-color: var(--color-danger);
+	}
+}
+
+.admin-body {
+	display: grid;
+	gap: var(--g3);
+	padding: var(--g3);
+	max-width: 72rem;
+	margin: 0 auto;
+}
+
+.admin-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--g1) var(--g3);
+}
+
+.admin-title {
+	margin: 0;
+}
+
+.admin-overview,
+.admin-feed {
+	display: grid;
+	gap: var(--g3);
+	align-content: start;
+	min-width: 0;
+}
+
+.admin-login {
+	display: grid;
+	gap: var(--g2);
+	max-width: 22rem;
+	margin: var(--g3) auto;
+	padding: var(--g3);
+}
+
+.admin-error {
+	color: var(--color-danger);
+}
+
+// Status line in the header bar.
+.admin-status {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--g1) var(--g3);
+	color: var(--color-l1);
+	font-variant-numeric: tabular-nums;
+
+	&::before {
+		content: '';
+		width: var(--g2);
+		height: var(--g2);
+		border-radius: 50%;
+		background: var(--color-l1);
+	}
+	.admin-state {
+		color: var(--color);
+	}
+	&.live::before {
+		background: var(--color-safe);
+	}
+	&.down::before {
+		background: var(--color-danger);
+	}
+	&.down .admin-state {
+		color: var(--color-danger);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.admin-status.connecting::before {
+		animation: admin-pulse calc(var(--animation-time) * 4) ease-in-out infinite;
+	}
+}
+
+// KPIs: 2 cols mobile, 5 across tablet, 2 cols in the desktop left column.
+.admin-kpis {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: var(--g2);
+}
+
+.admin-kpi {
+	display: grid;
+	gap: var(--g0);
+	padding: var(--g2);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-1);
+	font-variant-numeric: tabular-nums;
+
+	span {
+		color: var(--color-l1);
+		font-size: 0.75rem;
+	}
+	strong {
+		font-size: 1.5rem;
+		font-weight: 700;
+	}
+	&.bad strong {
+		color: var(--color-danger);
+	}
+	&.warn strong {
+		color: var(--color-major);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.admin-kpi.changed {
+		animation: admin-flash calc(var(--animation-time) * 2) ease-out;
+	}
+}
+
+// Charts keep their box height so data arriving does not shift layout.
+// Charts: collapsed by default (details); small so the record list stays the focus.
+.admin-charts {
+	> summary {
+		cursor: pointer;
+		font-weight: 600;
+		padding: var(--g1) 0;
+	}
+}
+
+.admin-charts-grid {
+	display: grid;
+
+	// Every chart is square (1:1).
+	svg {
+		aspect-ratio: 1;
+		width: 100%;
+		height: auto;
+	}
+	grid-template-columns: 1fr;
+	gap: var(--g2);
+	padding-top: var(--g2);
+
+	> * {
+		min-width: 0;
+		max-width: 24rem;
+	}
+}
+
+// Filters: pinned at the top of the feed.
+.admin-filters {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: end;
+	gap: var(--g2);
+	padding: var(--g2) 0;
+	background: var(--color-bg);
+	position: sticky;
+	top: 0;
+	z-index: 1;
+
+	.admin-day {
+		width: 12rem;
+	}
+	.admin-search {
+		flex: 1 1 100%;
+		max-width: 24rem;
+	}
+}
+
+.admin-notice {
+	position: sticky;
+	top: 4.5rem;
+	z-index: 1;
+	justify-self: center;
+}
+
+.admin-rows {
+	display: grid;
+	gap: var(--g2);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+// Row: one line (pill + query); open it for chips, note and Good / Bad.
+.admin-row {
+	padding: var(--g1) var(--g2);
+	border: 1px solid var(--color-border);
+	border-left: 0.25rem solid var(--color-border);
+	border-radius: var(--radius-1);
+	min-width: 0;
+
+	&.good {
+		border-left-color: var(--color-safe);
+	}
+	&.bad {
+		border-left-color: var(--color-danger);
+	}
+
+	.admin-head {
+		display: flex;
+		align-items: center;
+		gap: var(--g1);
+		min-width: 0;
+		cursor: pointer;
+		list-style: none;
+
+		&::-webkit-details-marker {
+			display: none;
+		}
+		&::after {
+			content: '';
+			flex: none;
+			width: 0.4rem;
+			height: 0.4rem;
+			border-right: 2px solid var(--color-l1);
+			border-bottom: 2px solid var(--color-l1);
+			transform: rotate(-45deg);
+			transition: transform var(--animation-time);
+		}
+	}
+	.admin-item[open] .admin-head::after {
+		transform: rotate(45deg);
+	}
+	.admin-detail {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: end;
+		gap: var(--g2);
+		padding-top: var(--g2);
+	}
+	.admin-query {
+		flex: 1 1 auto;
+		min-width: 0;
+		font-weight: 600;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.admin-pill {
+		flex: none;
+		padding: 0 var(--g1);
+		border-radius: var(--radius-1);
+		font-size: 0.75rem;
+		font-weight: 600;
+		color: var(--color-bg);
+		background: var(--color-l1);
+
+		&.good {
+			background: var(--color-safe);
+		}
+		&.bad {
+			background: var(--color-danger);
+		}
+		&.admin-tag {
+			background: var(--color-major);
+		}
+	}
+	.admin-chips {
+		flex: 1 1 100%;
+		color: var(--color-l1);
+		font-size: 0.75rem;
+		overflow-wrap: anywhere;
+	}
+	.admin-note {
+		flex: 1 1 14rem;
+		max-width: 20rem;
+	}
+	.admin-actions {
+		display: flex;
+		gap: var(--g1);
+
+		.btn.selected {
+			font-weight: 700;
+		}
+	}
+
+	// Loading skeleton row, sized like a real row.
+	&.loading {
+		min-height: 2.5rem;
+		background: var(--color-bg-l1);
+		border-left-color: var(--color-border);
+	}
+	&.new {
+		outline: 0.125rem solid var(--color-major);
+		outline-offset: -0.125rem;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.admin-row.new {
+		outline: 0;
+		animation:
+			admin-slide-in var(--animation-time) ease-out,
+			admin-highlight calc(var(--animation-time) * 6) ease-out;
+	}
+	.admin-row.loading {
+		animation: admin-pulse calc(var(--animation-time) * 4) ease-in-out infinite;
+	}
+}
+
+.admin-empty,
+.admin-failed {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: var(--g2);
+	margin: 0;
+	padding: var(--g3);
+	color: var(--color-l1);
+}
+
+.admin-failed {
+	color: var(--color-danger);
+}
+
+.admin-pager {
+	display: flex;
+	align-items: center;
+	gap: var(--g2);
+	font-variant-numeric: tabular-nums;
+}
+
+// Tablet: one column, KPIs 5 across, charts 2 cols (line full width).
+@container admin (min-width: 40rem) {
+	.admin-kpis {
+		grid-template-columns: repeat(5, 1fr);
+	}
+	.admin-charts-grid {
+		grid-template-columns: repeat(3, 1fr);
+	}
+	.admin-filters .admin-search {
+		flex: 1 1 14rem;
+	}
+}
+
+// sm / md / lg: fixed-width aside (summary + charts) on the left; the list takes the rest.
+// xs: one column.
+@container admin (min-width: #{$screen-sm-min}) {
+	.admin-body {
+		grid-template-columns: 150px 1fr;
+		align-items: start;
+		max-width: none;
+	}
+	.admin-bar {
+		grid-column: 1 / -1;
+	}
+	.admin-overview {
+		position: sticky;
+		top: var(--g3);
+		max-height: calc(100svh - 2 * var(--g3));
+		overflow-y: auto;
+		scrollbar-width: none;
+
+		&::-webkit-scrollbar {
+			display: none;
+		}
+	}
+	.admin-kpis {
+		grid-template-columns: 1fr;
+	}
+	.admin-charts-grid {
+		grid-template-columns: 1fr;
+
+		> * {
+			max-width: none;
+		}
+	}
+}
+
+// Mobile (< 40rem): records come before charts.
+@container admin (max-width: 39.999rem) {
+	.admin-body {
+		grid-template-areas:
+			'bar'
+			'kpis'
+			'feed'
+			'charts';
+	}
+	.admin-overview {
+		display: contents;
+	}
+	.admin-bar {
+		grid-area: bar;
+	}
+	.admin-kpis {
+		grid-area: kpis;
+	}
+	.admin-charts {
+		grid-area: charts;
+	}
+	.admin-feed {
+		grid-area: feed;
+	}
+}
+
+@keyframes admin-pulse {
+	50% {
+		opacity: 0.4;
+	}
+}
+
+@keyframes admin-flash {
+	from {
+		background: color-mix(in srgb, var(--color-major) 10%, transparent);
+	}
+	to {
+		background: transparent;
+	}
+}
+
+@keyframes admin-slide-in {
+	from {
+		opacity: 0;
+		transform: translateY(-0.5rem);
+	}
+}
+
+@keyframes admin-highlight {
+	from {
+		background: color-mix(in srgb, var(--color-major) 12%, transparent);
+	}
+	to {
+		background: transparent;
+	}
+}
+
+// Records as a table: header row + one summary row per record sharing the same columns.
+// xs hides the Parsed and Time columns.
+.admin-feed {
+	--admin-cols: 3.5rem 1fr 1rem;
+}
+
+.admin-thead,
+.admin-row .admin-head {
+	display: grid;
+	grid-template-columns: var(--admin-cols);
+	align-items: center;
+	gap: var(--g2);
+}
+
+.admin-thead {
+	padding: var(--g1) var(--g2);
+	padding-left: calc(var(--g2) + 0.25rem);
+	border-bottom: 1px solid var(--color-border);
+	font-size: 0.75rem;
+	font-weight: 600;
+	color: var(--color-l1);
+	text-transform: uppercase;
+}
+
+.admin-rows {
+	gap: 0;
+}
+
+.admin-row {
+	border-radius: 0;
+	border-width: 0 0 1px;
+	border-left-width: 0.25rem;
+	border-left-style: solid;
+
+	.admin-head .admin-pill:first-child {
+		justify-self: start;
+	}
+	.admin-col-out {
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		color: var(--color-l1);
+		font-size: 0.75rem;
+	}
+	.admin-col-time {
+		font-variant-numeric: tabular-nums;
+		color: var(--color-l1);
+		font-size: 0.75rem;
+	}
+	.admin-query {
+		display: flex;
+		align-items: center;
+		gap: var(--g1);
+		min-width: 0;
+	}
+}
+
+.admin-col-out,
+.admin-col-time {
+	display: none;
+}
+
+@container admin (min-width: #{$screen-sm-min}) {
+	.admin-feed {
+		--admin-cols: 3.5rem minmax(0, 2fr) minmax(0, 3fr) 3rem 1rem;
+	}
+	.admin-col-out,
+	.admin-col-time {
+		display: block;
+	}
+}

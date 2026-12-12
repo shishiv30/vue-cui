@@ -81,6 +81,20 @@ A school path `/property/{state}/{city}/{id}_school` does not use nearby search.
 
 `minPrice`, `maxPrice`, `minBed`, `maxBed`, `minBath`, `maxBath`, `propertyTypes`, `minSqft`, `maxSqft`, `minLot`, `maxLot`, `minYear`, `maxYear`, `minDom`, `maxDom`, `minHoa`, `maxHoa`, `attributesTags` (`pool` and `garage` also set their own flags), `isNewListingsOnly`, `isReducedPrice`, `isVirtualTourLinkOnly`, `hasVideo`, `isNewConstruction`, `isDistressed`, `isOpenHousesOnly`, `hasPhoto`, `sortColumn` + `sortOrder`, `searchPropertyStatus` (`FOR_RENT`, `INACTIVE` with optional `soldDateRange`, `ACTIVE`), `schoolRequest` (first school only), `pageIndex`, `maxCountPerPage`, and the viewport quartet `maxLat` / `minLat` / `maxLng` / `minLng`.
 
+`propertyTypes` enum (verified 2026-12-12 on nearbysearch/v2, Austin TX). URL `propertyType[]` → SOA, mapped in `helpers/filter.ts`:
+
+| URL | SOA | Note |
+| --- | --- | --- |
+| `single_family` | `SINGLE_FAMILY_HOUSE` | `SINGLE_FAMILY` is not an enum: the search fails |
+| `condo` | `CONDO` | |
+| `townhouse` | `CONDO` | no `TOWNHOUSE` enum (fails); read back as `condo`, label "Condo/Townhouse" |
+| `multi_family` | `MULTI_FAMILY` | |
+| `mobile` | `MOBILE` | |
+| `land` | `LAND` | |
+| `other` | `OTHER` | valid, 0 hits in Austin |
+
+`COMMERCIAL` is ignored (no filter); `FARM` fails.
+
 That is 33 payload fields. Template keys that stay at their defaults and are not read from the payload include `fixerupper` and `propertyCriteriaLuxuryHome`.
 
 ### Map search by viewport
@@ -173,6 +187,18 @@ Builds fact rows (`Est`, `Bd`, `Ba`, sqft, price/sqft, year). When `allFields ==
 Guard each include; pass `getSrc` / `getHref` from `BaseController.toPage()` model.
 
 List cards use the shared `.article` markup: `dl.dict` for `fields` (`dt` = key/`abbr`, `dd` = value/`span`), `figure`/`figcaption` for photo credit, and status chips (`attrs`) as `.attrs`.
+
+Listing status mapping (`getListingStatus`, `helpers/article.ts`, one source for the map pin and card attrs):
+
+| Status | `theme` / `pinTheme` | Text |
+| --- | --- | --- |
+| For sale (`ACTIVE`) | `major` | For Sale |
+| Pending | `major` | Pending / Active Under Contract |
+| Sold | `gray` | Sold |
+| Rental | `tip` | For Rent |
+| Price up / down (for sale) | `pinTheme` + `iconTheme`: `safe active` / `danger active` | ± amount |
+
+Status themes carry no `active`: in this CSS `.active` swaps foreground and background (`docs/css-design-system.md`), so only the price-change icon uses it.
 
 ---
 

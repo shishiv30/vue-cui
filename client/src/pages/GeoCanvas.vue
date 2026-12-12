@@ -35,6 +35,19 @@
 				<span v-if="translated" aria-live="polite">→ {{ translated }}</span>
 			</div>
 			<p class="geo-canvas-sync">{{ sync }}</p>
+			<div
+				v-if="parsed && (phase === 'completed' || phase === 'noMatch')"
+				class="geo-canvas-rate"
+				role="group"
+				aria-label="Rate this result"
+				@click.stop
+			>
+				<template v-if="!rated">
+					<button type="button" @click="rate('good')">👍 Good</button>
+					<button type="button" @click="rate('bad')">👎 Bad</button>
+				</template>
+				<span v-else aria-live="polite">Thanks</span>
+			</div>
 			<p class="sr-only" aria-live="polite">{{ STATUS[phase] }} {{ liveText }}</p>
 			<ul class="geo-canvas-a11y" aria-label="Keywords and results">
 				<li v-for="chip in bench" :key="chip.id">
@@ -60,19 +73,31 @@
 			</ul>
 			<aside
 				class="geo-canvas-panel"
-				:class="{ open: panel || schoolPanel }"
+				:class="{ open: panel || schoolPanel, floating: anchor, flip: anchor?.flip }"
+				:style="anchor ? { '--ax': `${anchor.x}px`, '--ay': `${anchor.y}px` } : undefined"
 				aria-label="Geo detail"
 				@click.stop
+				@focusout="onPanelFocusOut"
 			>
 				<template v-if="schoolPanel">
-					<button type="button" class="geo-canvas-close" aria-label="Close" @click="closePanel">
-						✕
+					<button
+						type="button"
+						class="btn small pill geo-canvas-close"
+						aria-label="Close"
+						@click="closePanel"
+					>
+						<i class="icon-close" aria-hidden="true"></i>
 					</button>
-					<Article :model="mapSchoolToArticle(schoolPanel)" />
+					<Article :model="mapSchoolToArticle(schoolPanel, schoolFilter)" />
 				</template>
 				<template v-else-if="panel">
-					<button type="button" class="geo-canvas-close" aria-label="Close" @click="closePanel">
-						✕
+					<button
+						type="button"
+						class="btn small pill geo-canvas-close"
+						aria-label="Close"
+						@click="closePanel"
+					>
+						<i class="icon-close" aria-hidden="true"></i>
 					</button>
 					<header>
 						<small>{{ panel.geo.type }} · {{ panel.geo.path }}</small>
@@ -120,9 +145,6 @@
 			:class="{ empty: !groups.length && !schools.length }"
 			aria-label="Geo results"
 		>
-			<p v-if="!groups.length && !schools.length" class="geo-results-hint">
-				Type a place and what you want; matching geos show here.
-			</p>
 			<section v-for="group in groups" :key="group.type" class="geo-results-group">
 				<h2 class="geo-results-type">{{ group.type }}</h2>
 				<article
@@ -182,12 +204,7 @@ import {
 	filterSchoolsOffline,
 	searchSchoolsOffline,
 } from '../utils/schoolCache';
-import {
-	parseSchoolQuery,
-	schoolHref,
-	schoolNameWords,
-	type SchoolQuery,
-} from '../../../helpers/schoolSearch';
+import { parseSchoolQuery, schoolNameWords, type SchoolQuery } from '../../../helpers/schoolSearch';
 import type { SchoolRow } from '../../../helpers/schoolSync';
 import type { GeoItem } from '../../../helpers/geoQuery';
 import { METRICS } from '../../../data/comps/geoCanvasVocab.js';
@@ -199,6 +216,7 @@ import {
 	type Chip,
 	type Parsed,
 } from '../../../helpers/geoCanvas/extract';
+import { toFeedbackOutput, type FeedbackRating } from '../../../helpers/geoCanvas/feedback';
 import { createQueryMachine, type Phase } from '../components/geoCanvas/queryMachine';
 import { tagQuery, warmNlp } from '../components/geoCanvas/nlpClient';
 import { TRANSLATE_LANGS, canTranslate, toEnglishQuery } from '../utils/translate';
@@ -232,17 +250,35 @@ const matches = shallowRef<Match[]>([]);
 /** Schools of the matched places (or found by name) for the school words of the query. */
 const schools = shallowRef<SchoolRow[]>([]);
 /** School rows as no-photo cards: rating circle, level, district. */
-const schoolCards = computed(() => schools.value.map(mapSchoolToArticle));
-const SCHOOLS_SHOWN = 8;
+const schoolCards = computed(() =>
+	schools.value.map((s) => mapSchoolToArticle(s, schoolFilter.value)),
+);
+/** Query of the root filter link ("rent"): school links search homes with it. */
+const schoolFilter = ref('');
+const SCHOOLS_SHOWN = 5;
 /** Schools drawn as link nodes per place on the canvas. */
-const SCHOOL_NODES = 3;
+const SCHOOL_NODES = SCHOOLS_SHOWN;
 const panel = ref<Panel | null>(null);
 /** The school picked in the list; its article shows in the side panel. */
 const schoolPanel = ref<SchoolRow | null>(null);
 const stats = ref<TokenStats | null>(null);
+/** Rating of the current interpretation; a new query resets it. */
+const rated = ref<FeedbackRating | ''>('');
+/** What the extractor saw for the current interpretation (sent with a rating). */
+let lastInput = { raw: '', query: '', tagged: false };
 const profiles = new Map<string, Promise<any>>();
 /** Link node id → listing href. */
 const linkHrefs = new Map<string, string>();
+/** School nodes on the canvas: an info node opens its article, not a page. */
+const schoolNodes = new Map<string, SchoolRow>();
+/** The clicked node the detail panel floats next to (canvas px); null = docked panel. */
+const anchor = ref<{ x: number; y: number; flip: boolean } | null>(null);
+
+function anchorTo(id: string) {
+	const at = scene.value?.nodeAt(id);
+	const width = canvasEl.value?.clientWidth || 0;
+	anchor.value = at ? { ...at, flip: at.x > width / 2 } : null;
+}
 let frame = 0;
 let observer: ResizeObserver | undefined;
 
@@ -306,12 +342,31 @@ const profileRows = computed(() => {
 		.sort((a, b) => Number(b.hit) - Number(a.hit));
 });
 
+/** Fire and forget: a failed post is silent. */
+function rate(rating: FeedbackRating) {
+	if (!parsed.value || rated.value) return;
+	rated.value = rating;
+	const body = {
+		rating,
+		input: { ...lastInput, lang: lang.value },
+		output: toFeedbackOutput(parsed.value),
+		page: { ua: matchMedia('(pointer: coarse)').matches ? 'mobile' : 'desktop' },
+	};
+	fetch('/api/geo-canvas/feedback', {
+		method: 'POST',
+		headers: { 'Content-Type': 'application/json' },
+		body: JSON.stringify(body),
+		keepalive: true,
+	}).catch(() => {});
+}
+
 const machine = createQueryMachine({
 	debounceMs: 2000,
 	onPhase(next) {
 		phase.value = next;
 		scene.value?.setPhase(next);
 		if (next === 'typing') {
+			rated.value = '';
 			schools.value = [];
 			translated.value = '';
 		}
@@ -331,18 +386,32 @@ const machine = createQueryMachine({
 		if (ctx.stale()) return;
 		const result = extractQuery(text, tags, geoIndexOffline(), geoPrior);
 		const schoolQuery = parseSchoolQuery(text);
-		// No confident place yet: stay silent (no bench, graph or bubble) until one is typed.
-		// A school name alone still searches the states already stored offline.
+		// No place typed: a school name found in the stored states gives its city as the place,
+		// so the canvas and the results show the same school. Otherwise stay silent.
 		if (!hasSignal(result)) {
-			ctx.phase('idle');
 			const name = schoolQuery ? schoolNameWords(text, []) : [];
-			if (name.length) {
-				await loadSchools();
-				if (!ctx.stale())
-					schools.value = filterSchoolsOffline({ ...schoolQuery, name }).slice(0, SCHOOLS_SHOWN);
+			if (name.length) await loadSchools();
+			if (ctx.stale()) return;
+			const school = name.length ? filterSchoolsOffline({ ...schoolQuery, name })[0] : undefined;
+			const geo = school && findGeoOffline(`${school.city} ${school.state}`);
+			if (!geo) {
+				ctx.phase('idle');
+				return;
 			}
-			return;
+			const named = result.chips.find((c) => c.dimension?.type === 'school');
+			const at = named ? { start: named.start, end: named.end } : { start: 0, end: text.length };
+			result.chips.push({
+				id: `place:school:${at.start}`,
+				kind: 'place',
+				label: geoLabel(geo),
+				original: text.slice(at.start, at.end),
+				corrected: false,
+				geo,
+				...at,
+			});
 		}
+		lastInput = { raw, query: text, tagged: !!tags?.length };
+		rated.value = '';
 		parsed.value = result;
 		const chips = benchChips(result);
 		if (!(await ctx.wait(scene.value!.setParsed(chips, performance.now())))) return;
@@ -381,7 +450,11 @@ const machine = createQueryMachine({
 		]);
 		if (ctx.stale()) return;
 		linkHrefs.clear();
+		schoolNodes.clear();
 		const linkNodes: LinkNodeInput[] = [];
+		// The first filter link of a geo ("rent", or "all filters") is the root of its nearby list.
+		const rootOf = new Map<string, string>();
+		schoolFilter.value = '';
 		found.forEach((m, i) => {
 			if (linkNodes.some((l) => l.geoId === m.geo.path)) return;
 			for (const l of buildFilterLinks(result, m.geo, profilesOf[i])) {
@@ -389,16 +462,18 @@ const machine = createQueryMachine({
 				const id = `link:${m.geo.path}:${l.id}`;
 				linkHrefs.set(id, l.href);
 				linkNodes.push({ id, geoId: m.geo.path, label: l.label.split(' · ').slice(1).join(' · ') });
+				if (rootOf.has(m.geo.path)) continue;
+				rootOf.set(m.geo.path, id);
+				if (!schoolFilter.value) schoolFilter.value = l.href.split('?')[1] || '';
 			}
 		});
-		// Same link nodes for the top schools: a pick searches homes by the school's id.
+		// Top schools hang under the root filter link as info nodes: a pick shows the school's article.
 		for (const [geoId, list] of schoolsByGeo) {
 			for (const s of list.slice(0, SCHOOL_NODES)) {
-				const href = schoolHref(s);
-				if (!href) continue;
 				const id = `school:${geoId}:${s.id}`;
-				linkHrefs.set(id, href);
-				linkNodes.push({ id, geoId, label: s.rating ? `${s.name} · ${s.rating}/10` : s.name });
+				schoolNodes.set(id, s);
+				const label = s.rating ? `${s.name} · ${s.rating}/10` : s.name;
+				linkNodes.push({ id, geoId: rootOf.get(geoId) || geoId, label, info: true });
 			}
 		}
 		const { total, lineDone } = scene.value!.setResults(
@@ -430,7 +505,8 @@ async function findSchools(text: string, q: SchoolQuery, found: Match[]) {
 	}
 	const name = schoolNameWords(
 		text,
-		found.map((m) => m.chip.original),
+		// A place taken from a school name keeps those words for the name lookup.
+		found.filter((m) => !m.chip.id.startsWith('place:school:')).map((m) => m.chip.original),
 	);
 	const search = (query: SchoolQuery) =>
 		new Map(found.map((m) => [m.geo.path, searchSchoolsOffline(m.geo, query, SCHOOLS_SHOWN)]));
@@ -462,6 +538,7 @@ function profileOf(path: string) {
 async function openPanel(geo: GeoItem, chip?: Chip, focus?: string) {
 	schoolPanel.value = null;
 	const withProfile = hasGeoProfile(geo.path);
+	anchorTo(geo.path);
 	panel.value = { geo, chip, loading: withProfile, focus };
 	if (!withProfile) return;
 	const profile = await profileOf(geo.path);
@@ -485,12 +562,21 @@ function openBench(chipId: string) {
 }
 
 /** A school in the list: its school article in the side panel, not a page link. */
-function openSchool(school: SchoolRow) {
+function openSchool(school: SchoolRow, nodeId = '') {
+	if (nodeId) anchorTo(nodeId);
+	else anchor.value = null;
 	panel.value = null;
 	schoolPanel.value = school;
 }
 
+/** Focus leaving the panel for another element closes it. */
+function onPanelFocusOut(e: FocusEvent) {
+	const to = e.relatedTarget as Node | null;
+	if (to && !(e.currentTarget as HTMLElement).contains(to)) closePanel();
+}
+
 function closePanel() {
+	anchor.value = null;
 	panel.value = null;
 	schoolPanel.value = null;
 	scene.value?.select('');
@@ -506,6 +592,10 @@ function onClick(e: MouseEvent) {
 	const hit = point(e);
 	if (hit?.type === 'result') return openResult(hit.id);
 	if (hit?.type === 'bench') return openBench(hit.id);
+	if (hit?.type === 'node' && schoolNodes.has(hit.id)) {
+		scene.value?.select(hit.id);
+		return openSchool(schoolNodes.get(hit.id)!, hit.id);
+	}
 	if (hit?.type === 'node' && linkHrefs.has(hit.id)) {
 		window.open(linkHrefs.get(hit.id), '_blank', 'noopener');
 		return;
@@ -517,6 +607,8 @@ function onClick(e: MouseEvent) {
 		if (geo) return openPanel(geo, m?.chip);
 		return;
 	}
+	// A click on empty canvas closes the open panel.
+	if (anchor.value || panel.value || schoolPanel.value) return closePanel();
 	if (!(e.target as HTMLElement).closest('input, select')) inputEl.value?.focus();
 }
 

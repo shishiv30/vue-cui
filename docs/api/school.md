@@ -167,7 +167,7 @@ No new route or Swagger (REQ §4); data reaches the client through the `more` ro
 `npm run sync:schools -- --state TX [--year 2023] [--no-soa] [--concurrency 4]` (no `--state` = all states).
 
 - **Public schools:** NCES CCD directory via the Urban Institute Education Data API (`https://educationdata.urban.org/api/v1/schools/ccd/directory/{year}/?fips={stateFips}`). Public, no key; needs a `User-Agent` header (Cloudflare 403 otherwise). Closed schools are dropped.
-- **Rating, reviews, private schools:** this SOA API, `/cities/{geo_city_id}/schools/sortable` for PUBLIC and PRIVATE, every city of the state with a `geo_city_id` in `data/csv/uscities.csv`. Needs VPN.
+- **Rating, reviews, private schools:** this SOA API (prod), `/cities/{geo_city_id}/schools/sortable` for PUBLIC, CHARTER and PRIVATE, every city of the state with a `geo_city_id` in `data/csv/uscities.csv`; then `/zipcodes/{zip}/schools/sortable` for the zips of CCD schools the cities missed (SOA splits some cities into several ids, e.g. Austin 56860 and 61347). Needs VPN.
 - **Join:** CCD `ncessch` = SOA `ncesId`. CCD wins for name, location, district; SOA adds `rating`, `review_count`, `soa_id`. `--no-soa` keeps ratings from the previous CSV.
 - **Columns:** `id, nces_id, soa_id, name, level (elementary|middle|high|combined|preschool|other), grades, mode (public|charter|magnet|private), type (regular|special|vocational|alternative), district_id, district_name, street, city, state, zip, county_fips, lat, lng, rating (1–10, empty = unrated), review_count, enrollment, source (ccd|soa|ccd+soa)`.
 - Code: `scripts/sync-schools.mjs` (IO), `helpers/schoolSync.ts` (pure mapping and merge).

@@ -1,0 +1,69 @@
+// @ts-nocheck
+import { appendFile, mkdir, readdir, readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { FEEDBACK_DIR, feedbackBuffer } from './feedbackBuffer.js';
+import { applyLabels } from '../../helpers/geoCanvas/feedback.js';
+
+const LABELS = 'labels.jsonl';
+
+function parseLines(text: string) {
+	const out = [];
+	for (const line of text.split('\n')) {
+		if (!line.trim()) continue;
+		try {
+			out.push(JSON.parse(line));
+		} catch {
+			// skip a torn line
+		}
+	}
+	return out;
+}
+
+async function readJsonl(file: string) {
+	try {
+		return parseLines(await readFile(file, 'utf8'));
+	} catch {
+		return [];
+	}
+}
+
+export async function listDays(dir = FEEDBACK_DIR) {
+	try {
+		return (await readdir(dir))
+			.filter((f) => /^\d{4}-\d{2}-\d{2}\.jsonl$/.test(f))
+			.map((f) => f.slice(0, 10))
+			.sort()
+			.reverse();
+	} catch {
+		return [];
+	}
+}
+
+export const readLabels = (dir = FEEDBACK_DIR) => readJsonl(path.join(dir, LABELS));
+
+export async function appendLabel(label, dir = FEEDBACK_DIR) {
+	await mkdir(dir, { recursive: true });
+	await appendFile(path.join(dir, LABELS), JSON.stringify(label) + '\n');
+}
+
+/** Day file + unflushed buffer (that day), with admin labels applied. Newest first. */
+export async function readRecords(day: string, dir = FEEDBACK_DIR, buffer = feedbackBuffer) {
+	const saved = await readJsonl(path.join(dir, `${day}.jsonl`));
+	const seen = new Set(saved.map((r) => r.id));
+	const queued = buffer.queue.filter((r) => String(r.ts).startsWith(day) && !seen.has(r.id));
+	const all = [...saved, ...queued].sort((a, b) => b.ts.localeCompare(a.ts));
+	return applyLabels(all, await readLabels(dir));
+}
+
+export function summarize(records, buffer = feedbackBuffer) {
+	const good = records.filter((r) => r.rating === 'good').length;
+	const flipped = records.filter((r) => r.labeledBy === 'admin').length;
+	return {
+		total: records.length,
+		good,
+		bad: records.length - good,
+		flipped,
+		pending: buffer.pending,
+		lastFlush: buffer.lastFlush,
+	};
+}
