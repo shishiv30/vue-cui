@@ -15,3 +15,9 @@ logs/
 
 # Generated boundary files
 data-out/
+
+# NCES school files (npm run sync:nces) and the school diff output
+data/nces-raw/
+data/schools-nces/
+data/schools-diff/
+data/schools-snapshot/

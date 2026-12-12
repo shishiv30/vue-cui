@@ -145,7 +145,14 @@ for (const st of todo) {
 	const file = path.join(outDir, `${st.toLowerCase()}.csv`);
 	const ccd = await loadCcd(st);
 	const soa = useSoa ? await loadSoa(st, ccd) : [];
-	const rows = mergeSchools(ccd, soa, readPrevious(file));
+	const previous = readPrevious(file);
+	const rows = mergeSchools(ccd, soa, previous);
+	// NCES merge columns (npm run merge:schools) survive a re-sync.
+	const prev = new Map(previous.map((p) => [p.id, p]));
+	for (const r of rows) {
+		const p = prev.get(r.id);
+		if (p) for (const c of ['nces_status', 'locale', 'teachers', 'student_teacher_ratio']) r[c] = p[c];
+	}
 	fs.writeFileSync(file, schoolsToCsv(rows));
 	const rated = rows.filter((r) => r.rating).length;
 	const priv = rows.filter((r) => r.mode === 'private').length;
@@ -153,3 +160,4 @@ for (const st of todo) {
 		`${st}: ${rows.length} schools (ccd ${ccd.length}, soa ${soa.length}, rated ${rated}, private ${priv}) ${((Date.now() - t0) / 1000).toFixed(0)}s → ${path.relative(root, file)}`,
 	);
 }
+console.log('Next: npm run merge:schools -- --refresh (re-applies the NCES merge).');
