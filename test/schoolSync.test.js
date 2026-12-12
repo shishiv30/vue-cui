@@ -58,6 +58,9 @@ test('merge: SOA adds rating by NCES id; private kept; previous rating kept with
 	const again = mergeSchools([fromCcd(ccd)], [], rows);
 	assert.equal(again.length, 2);
 	assert.equal(again.find((r) => r.id === '440000300121').rating, '8');
+	// A SOA-only row is kept even when SOA returns data this run.
+	const frozen = rows.map((r) => (r.id === 'soa-7' ? { ...r, source: 'soa-frozen' } : r));
+	assert.ok(mergeSchools([fromCcd(ccd)], [pub], frozen).some((r) => r.id === 'soa-7'));
 });
 
 test('pack round trip and filter', () => {

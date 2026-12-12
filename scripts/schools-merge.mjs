@@ -46,7 +46,7 @@ const loadExtra = (st) => {
 };
 
 fs.mkdirSync(outDir, { recursive: true });
-const total = { rows: 0, idDiffers: 0, noNcesId: 0 };
+const total = { rows: 0, noNcesId: 0 };
 const sum = {};
 for (const f of fs.readdirSync(snapDir).filter((f) => /^[a-z]{2}\.csv$/.test(f))) {
 	const st = f.slice(0, 2);
@@ -55,7 +55,6 @@ for (const f of fs.readdirSync(snapDir).filter((f) => /^[a-z]{2}\.csv$/.test(f))
 	fs.writeFileSync(path.join(outDir, f), schoolsToCsv(rows));
 	for (const [k, v] of Object.entries(stats)) sum[k] = (sum[k] || 0) + v;
 	total.rows += rows.length;
-	total.idDiffers += rows.filter((r) => r.nces_id && r.id !== r.nces_id).length;
 	total.noNcesId += rows.filter((r) => !r.nces_id).length;
 	console.log(`${st}: ${rows.length} rows, +${stats.added} new, ${stats.matched} matched`);
 }

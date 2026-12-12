@@ -1,7 +1,10 @@
 // @ts-nocheck
 import express from 'express';
 import config from '../config.js';
+import { readFileSync } from 'fs';
+import path from 'path';
 import { fetchFromSoa } from '../controllers/realestate.js';
+import { CsvTable } from '../../helpers/geoSync.js';
 
 const router = express.Router();
 router.use(express.json());
@@ -49,6 +52,43 @@ export async function getSchoolBaseInfo(schoolId, query = {}) {
 	return fetchFromSoa(domain, 'GET', '/baseInfo', {
 		query: { ...query, id },
 	});
+}
+
+// Local school rows (data/schools/<st>.csv) by id, per state, cached.
+const localSchools = new Map<string, Map<string, Record<string, string>>>();
+
+/** One school from our open-data CSV, in the `/baseInfo` shape (no boundaryId). */
+export function getLocalSchool(schoolId, state) {
+	const st = String(state || '').toLowerCase();
+	if (!/^[a-z]{2}$/.test(st)) return null;
+	let byId = localSchools.get(st);
+	if (!byId) {
+		byId = new Map();
+		try {
+			const t = new CsvTable(
+				readFileSync(path.join(process.cwd(), 'data/schools', `${st}.csv`), 'utf8'),
+			);
+			for (const r of t.rows) {
+				const row = Object.fromEntries(t.header.map((c) => [c, t.get(r, c)]));
+				byId.set(row.id, row);
+			}
+		} catch {
+			// state not synced
+		}
+		localSchools.set(st, byId);
+	}
+	const r = byId.get(String(schoolId));
+	if (!r) return null;
+	return {
+		id: r.id,
+		name: r.name,
+		state: r.state,
+		level: r.level,
+		type: r.mode,
+		districtName: r.district_name,
+		rating: Number(r.rating) || 0,
+		location: { lat: Number(r.lat), lon: Number(r.lng) },
+	};
 }
 
 export async function getNearbySchoolsByLocation(latLng, query = {}) {

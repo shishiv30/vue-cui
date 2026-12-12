@@ -4,6 +4,10 @@ Each non-trivial change gets a trackable requirement file here before work start
 
 To start one, copy [_template.md](_template.md) to `REQ-YYYYMMDD-<slug>.md`.
 
+| ID                                                            | Title                                                          | Owner                                   | Status | Release |
+| ------------------------------------------------------------- | -------------------------------------------------------------- | --------------------------------------- | ------ | ------- |
+| [REQ-20261212-open-data-sync](REQ-20261212-open-data-sync.md) | Open-data sync for geo, school and POI (no SOA in the dataset) | application-developer + docs-maintainer | ready  | —       |
+
 | ID                                                                            | Title                                                                                 | Owner                                       | Status                                         | Release                             |
 | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------- | ---------------------------------------------- | ----------------------------------- |
 | [REQ-20261201-demo-site](REQ-20261201-demo-site.md)                           | Real-estate demo site on vue-cui (P1 pages, P2 trends, P3 auth / account / homeowner) | application-developer + component-developer | ready                                          | —                                   |

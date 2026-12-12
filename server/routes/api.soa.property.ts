@@ -2,7 +2,7 @@
 import express from 'express';
 import config from '../config.js';
 import { fetchFromSoa, logStep } from '../controllers/realestate.js';
-import { getSchoolBaseInfo } from './api.soa.school.js';
+import { getLocalSchool, getSchoolBaseInfo } from './api.soa.school.js';
 import { boundsAround } from '../../helpers/schoolSearch.js';
 import { geoSlug } from '../../helpers/geo.js';
 import { getNearestCityByLatLng } from '../../helpers/ip.js';
@@ -734,7 +734,12 @@ export async function searchHouse(geo, filter = null, query = {}) {
 		if (!/^\d+$/.test(String(geo.schoolId))) {
 			return { listings: [], totalCount: 0 };
 		}
-		const school = await getSchoolBaseInfo(geo.schoolId);
+		// SOA first (boundary); minted open-data ids are unknown there → local CSV (nearby box).
+		let school = await getSchoolBaseInfo(geo.schoolId).catch(() => null);
+		if (!school?.id) {
+			school = getLocalSchool(geo.schoolId, geo.state);
+			if (school) logStep('school.local', { schoolId: school.id });
+		}
 		if (!school?.id) {
 			return { listings: [], totalCount: 0 };
 		}
