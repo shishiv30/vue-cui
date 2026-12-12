@@ -2,11 +2,11 @@
 
 | Field        | Value                                                                             |
 | ------------ | --------------------------------------------------------------------------------- |
-| Status       | done (human check pending)                                                        |
+| Status       | docs-updated (human check pending, R7 partial)                                    |
 | Owner (dev)  | application-developer + component-developer                                       |
 | Requested by | user                                                                              |
 | Branch / PR  | `master`                                                                          |
-| Release      | none                                                                              |
+| Release      | commit 8003b96, no tag                                                            |
 | Related docs | `docs/api/poi.md`, `docs/poi-service.md`, `docs/README.md`, `docs/change-list.md` |
 
 ## Why
@@ -34,3 +34,11 @@ Users search homes near their workplace ("near Google Mountain View") or near a 
 ## Human checks
 
 - `/geo`: "homes near Google Mountain View", "near a gym in Austin".
+
+## Changelog
+
+- 2026-12-12: created (docs-maintainer)
+- 2026-12-12: shipped in commit 8003b96 on `master`, no release (docs-maintainer)
+- 2026-12-12: docs reviewed; `docs/api/poi.md` (city route, nearby cap 20), `docs/api/README.md` updated (docs-maintainer)
+- Deviation: R7 (POI pins + radius circle on the search map) not built; gap kept in `docs/change-list.md`
+- Pending: human check above

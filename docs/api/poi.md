@@ -177,10 +177,11 @@ Workplace and category search on the geo canvas (`/geo`). Same flow as school se
 | ------ | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | GET    | `/api/poi/manifest`                                 | `{ format, states: { TX: "<version>" } }`, `no-cache`                                                                                          |
 | GET    | `/api/poi/pack/:state`                              | `{ format, state, version, rows }` anchor rows in `POI_COLUMNS` order (`id,name,category,lat,lng,city,zip`). 404 when the state is not synced. |
-| GET    | `/api/poi/nearby?lat&lng&miles&categories=gym,park` | the places response above. Category **keys** from `helpers/poiCategories.ts`; 400 on bad input, 502 when the upstream fails.                   |
+| GET    | `/api/poi/nearby?lat&lng&miles&categories=gym,park` | the places response above, max 20 places. Category **keys** from `helpers/poiCategories.ts`; 400 on bad input, 502 when the upstream fails.    |
 
 - Categories (~25: key, upstream id, words, Overture types, default radius): `data/comps/poiCategories.js`, read via `helpers/poiCategories.ts`. Ids 2/3/5/6 match upstream; ids ≥ 101 exist on the local poi-service only.
 - Anchors: named employers, campuses, hospitals, airports, malls (`POI_ANCHOR_TYPES`). `npm run sync:poi [-- --state TX]` writes `data/poi/<st>.csv` from the local poi-service table (~284k rows, 52 states).
+- City POIs: `GET /api/poi/city/:state/:city` (e.g. `/api/poi/city/tx/austin`) returns the nearest 60 per type within 5 mi, rows in `POI_COLUMNS` order. 404 unknown city, 502 upstream fails. Client `cityPois(path)` keeps them in IndexedDB `vue-cui` / `poiCity` for 7 days.
 - Client: `client/src/utils/poiCache.ts` → IndexedDB `vue-cui` / `poi` (shared code with schools: `statePackCache.ts`). Server packs: `csvPacks` in `server/routes/api.ts`.
 - Parse: `parsePoiQuery(text, places)` in `helpers/poiSearch.ts` → `{ kind: 'anchor' | 'category', name?, categoryIds, radiusMiles }`. Radius: "within N miles" > walking (1) > workplace (3) > category default. Cases: `test/fixtures/poiSearchCases.js`.
 - Homes near a POI: `poiHref(poi, miles)` → `/property/search?ne&sw&zoom` box search.

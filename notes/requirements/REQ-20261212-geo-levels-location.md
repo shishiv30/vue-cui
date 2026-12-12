@@ -2,11 +2,11 @@
 
 | Field        | Value                                                                          |
 | ------------ | ------------------------------------------------------------------------------ |
-| Status       | done (human check pending)                                                     |
+| Status       | docs-updated (human check pending)                                             |
 | Owner (dev)  | application-developer + component-developer                                    |
 | Requested by | user                                                                           |
 | Branch / PR  | `master`                                                                       |
-| Release      | none                                                                           |
+| Release      | commit 8003b96, no tag                                                         |
 | Related docs | `docs/geo-data.md`, `docs/api/poi.md`, `docs/README.md`, `docs/change-list.md` |
 
 ## Why
@@ -32,3 +32,10 @@ Search is fast (extract < 2 ms), but the canvas waits on a scripted animation (~
 ## Human checks
 
 - `/geo`: "Use my location" → city chip; "near Google" with no place; "near a cafe" after the city pack is stored; animation ≈ 1 s after the debounce.
+
+## Changelog
+
+- 2026-12-12: created (docs-maintainer)
+- 2026-12-12: shipped in commit 8003b96 on `master`, no release (docs-maintainer)
+- 2026-12-12: docs reviewed; `docs/api/poi.md` city route and `poiCity` cache added (docs-maintainer)
+- Pending: human check above
