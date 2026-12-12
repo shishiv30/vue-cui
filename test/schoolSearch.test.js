@@ -21,24 +21,22 @@ const row = (o) => ({
 });
 const rows = [
 	row({
-		id: '1',
-		soa_id: '11',
+		id: '11',
 		name: 'Laurel Mountain Elementary School',
 		level: 'elementary',
 		mode: 'public',
 		rating: '10',
 	}),
 	row({
-		id: '2',
-		soa_id: '22',
+		id: '22',
 		name: 'Austin High School',
 		level: 'high',
 		mode: 'public',
 		rating: '7',
 	}),
-	row({ id: '3', name: 'St Mary Academy', level: 'combined', mode: 'private' }),
+	row({ id: '33', name: 'St Mary Academy', level: 'combined', mode: 'private' }),
 	row({
-		id: '4',
+		id: '44',
 		name: 'Round Rock High',
 		level: 'high',
 		mode: 'public',
@@ -68,21 +66,21 @@ test('parse: level, mode, rating; no school words → null', () => {
 test('search: city scope, filters, nearest or rating order, name', () => {
 	assert.deepEqual(
 		searchSchools(rows, austin, {}).map((r) => r.id),
-		['2', '1', '3'],
+		['22', '11', '33'],
 	);
 	assert.deepEqual(
 		searchSchools(rows, austin, { level: ['high'] }).map((r) => r.id),
-		['2', '3'],
+		['22', '33'],
 	);
 	assert.deepEqual(
 		searchSchools(rows, austin, { minRating: 8 }).map((r) => r.id),
-		['1'],
+		['11'],
 	);
 	const name = schoolNameWords('laurel mountain elementary austin', ['Austin']);
 	assert.deepEqual(name, ['laurel', 'mountain']);
 	assert.deepEqual(
 		searchSchools(rows, austin, { name }).map((r) => r.id),
-		['1'],
+		['11'],
 	);
 	assert.deepEqual(
 		searchSchools(
@@ -90,14 +88,15 @@ test('search: city scope, filters, nearest or rating order, name', () => {
 			{ type: 'zipcode', name: '78664', state: 'TX', lat: 30.51, lng: -97.68 },
 			{},
 		).map((r) => r.id),
-		['4'],
+		['44'],
 	);
 });
 
 test('href: by school id, else city', () => {
 	assert.equal(schoolHref(rows[0]), '/property/tx/austin/11_school');
-	assert.equal(schoolHref(rows[2]), '/property/tx/austin'); // no SOA id → city
-	assert.equal(schoolHref({ ...rows[2], soa_id: '33' }), '/property/tx/austin/33_school'); // private: 5 mi by id
+	assert.equal(schoolHref(rows[2]), '/property/tx/austin/33_school'); // private: 5 mi by id
+	assert.equal(schoolHref({ ...rows[2], id: 'x' }), '/property/tx/austin'); // not a numeric id → city
+	assert.equal(schoolHref({ ...rows[2], city: '' }), null);
 });
 
 test('grades: range, label, grade filter', () => {
@@ -120,7 +119,7 @@ test('grades: range, label, grade filter', () => {
 
 test('school article: grades in dict, link keeps the root filter', async () => {
 	const { mapSchoolToArticle } = await import('../helpers/article.ts');
-	const s = row({ id: 'x', soa_id: '4819534', city: 'AUSTIN', state: 'TX', grades: 'PK-5' });
+	const s = row({ id: '4819534', city: 'AUSTIN', state: 'TX', grades: 'PK-5' });
 	const a = mapSchoolToArticle(s, 'type=rental');
 	assert.equal(a.fields.at(-1).value, 'Preschool, Kindergarten, Grade 1-5');
 	assert.match(a.href, /_school\?type=rental$/);

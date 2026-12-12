@@ -223,19 +223,19 @@ export function searchSchools(
 }
 
 /**
- * Listing page for a recommended school, searched by its SOA id (`/property/<st>/<city>/<soaId>_school`).
+ * Listing page for a recommended school, searched by its school id (`/property/<st>/<city>/<id>_school`).
  * The server picks the search: a public school's attendance boundary, or homes within 5 mi of a
- * school without one (charter, private). No SOA id yet: homes in the school's city.
+ * school without one (charter, private). No numeric id: homes in the school's city.
  */
 export function schoolHref(r: SchoolRow): string | null {
 	if (!r.city || !r.state) return null;
-	if (searchesBySchoolId(r)) return `/property/${getSchoolPath(r.soa_id, r.city, r.state)}`;
+	if (searchesBySchoolId(r)) return `/property/${getSchoolPath(r.id, r.city, r.state)}`;
 	return `/property/${r.state.toLowerCase()}/${geoSlug(r.city.replace(/\s+city$/i, '').trim())}`;
 }
 
-/** True when the school's link searches homes by its SOA id (numeric only: it goes in the URL). */
+/** True when the school's link searches homes by its school id (numeric only: it goes in the URL). */
 export function searchesBySchoolId(r: SchoolRow): boolean {
-	return /^\d+$/.test(r.soa_id) && !!r.city && !!r.state;
+	return /^\d+$/.test(r.id) && !!r.city && !!r.state;
 }
 
 // Query words that are never part of a school name lookup.

@@ -6,6 +6,9 @@ Entry format: `- [ ] YYYY-MM-DD, to <who>, from <who>: <question>? A (recommende
 
 ## Open
 
+- [ ] 2026-12-12, to user, from docs-maintainer: rating and review count after SOA is removed from the default school sync? Keep last SOA values frozen, refresh only with `--with-soa` (recommended) / drop ratings / name another source. Context: [REQ-20261212-open-data-sync](requirements/REQ-20261212-open-data-sync.md), [docs/open-data-sync.md](../docs/open-data-sync.md)
+- [ ] 2026-12-12, to user, from docs-maintainer: sync cadence for schools and POI? Manual per upstream release (recommended) / scheduled job. Context: [docs/open-data-sync.md](../docs/open-data-sync.md) section 3
+
 - [ ] 2026-12-08, to component-developer, from docs-maintainer: share one pack cache (IndexedDB manifest/pack/sync) between `geoCache.ts` and `schoolCache.ts`? Yes, extract when a third pack appears (recommended) / now. Context: duplication, [REQ-20261208-school-search](requirements/REQ-20261208-school-search.md)
 - [ ] 2026-12-08, to application-developer, from docs-maintainer: replace the 3 field whitelists in `propertyPageState.ts` with one list? Yes (recommended) / No. Context: lessons 2026-12-08
 - [ ] 2026-12-08, to user, from docs-maintainer: source for magnet schools (CCD has none)? Skip, leave `magnet` unused (recommended) / name a source. Context: docs/api/school.md
@@ -23,6 +26,7 @@ Entry format: `- [ ] YYYY-MM-DD, to <who>, from <who>: <question>? A (recommende
 - [ ] 2026-11-20, to component-developer, from docs-maintainer: keep the new bus events `show` / `hide` / `select.autocomplete`, which the legacy plugin never fired? Yes, add an exception line to `docs/component-conversion.md` (recommended) / No, remove them and keep only the DOM event `autocomplete-select`. Context: [REQ-20261120-autocomplete-directive](requirements/REQ-20261120-autocomplete-directive.md)
 
 - [ ] 2026-12-03, to user, from main: card tag MLS compliance (`hideNew`, `showPendingBackupOffer` from consumer-web `_propertyMapper.js`) — deferred by user. Needs a source for MLS compliance rules; SOA `listingCompliance` has only `showListPrice` / `showOnMarketTime` / `showSoldPrice`. Context: `helpers/article.ts` `getPriorityTag`
+
 ## Answered
 
 - [x] 2026-12-01, to application-developer, from api-specialist: fix `getCityPath` ` city` suffix strip (`Culver City` → `culver`, upstream `culver-city-ca`)? Context: docs/geo-data.md 8 **Answer: fixed. `getCityPath` no longer strips ` City`.**

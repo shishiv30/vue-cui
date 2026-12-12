@@ -2,6 +2,8 @@
 
 Free US places from Overture Maps (open data), served from PostgreSQL + PostGIS. Same path and response shape as the upstream POI SOA, see [api/poi.md](api/poi.md). Difference: `id` is the unique Overture id, not the category id.
 
+Sync order and cadence with the other open sources: [open-data-sync.md](open-data-sync.md).
+
 ## 1. Setup (once)
 
 ```bash

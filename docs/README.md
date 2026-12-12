@@ -23,7 +23,7 @@ Local URLs:
 - `npm run dev:client` and `npm run dev:server` run one side.
 - `npm run build:dev`, `npm run build:stage`, and `npm run build:prod` load `.env`, `.env.stage`, and `.env.production`.
 - `npm run sync:geo` writes upstream ids into the local geo CSVs (one-time, offline; needs `GEOAREA_API_DOMAIN` and `SOA_API_KEY`). See [geo-data.md](geo-data.md).
-- `npm run sync:schools` writes `data/schools/<st>.csv` (NCES CCD + SOA ratings; SOA part needs VPN). See [api/school.md](api/school.md).
+- `npm run sync:schools` writes `data/schools/<st>.csv` (NCES CCD + SOA ratings; SOA part needs VPN). Planned: NCES by default, SOA only with `--with-soa`. See [open-data-sync.md](open-data-sync.md) and [api/school.md](api/school.md).
 - NCES check: `npm run sync:nces` (download) → `npm run build:nces` → `npm run diff:schools` → `npm run merge:schools` (rules in `mergeNces`, `helpers/schoolSync.ts`). Ours keeps its `id`; NCES id in `nces_id`.
 - `npm test` runs the suite in `test/`.
 
@@ -42,7 +42,7 @@ Vite builds the Vue app from `client/src/main.ts`. There are no static HTML page
 - `client/scss/` CSS framework
 - `server/index.ts` process entry
 - `data/` content payloads
-- `docs/` guides; geo ids and sync: [geo-data.md](geo-data.md); verified SOA contracts: [api/README.md](api/README.md); local school data, sync API and school search: [api/school.md](api/school.md); geo canvas feedback and admin: [geo-canvas-feedback.md](geo-canvas-feedback.md); local POI service (Overture + PostGIS): [poi-service.md](poi-service.md)
+- `docs/` guides; geo ids and sync: [geo-data.md](geo-data.md); verified SOA contracts: [api/README.md](api/README.md); local school data, sync API and school search: [api/school.md](api/school.md); geo canvas feedback and admin: [geo-canvas-feedback.md](geo-canvas-feedback.md); local POI service (Overture + PostGIS): [poi-service.md](poi-service.md); open-data sync for geo, school and POI (school id rule): [open-data-sync.md](open-data-sync.md)
 - `test/` tests
 
 Open work is listed in [change-list.md](change-list.md).

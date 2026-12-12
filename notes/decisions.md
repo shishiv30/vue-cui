@@ -2,6 +2,16 @@
 
 Newest first. Approval rule: team charter §9.
 
+## 2026-12-12: Open-data sync skill, school id map, SOA off the default sync
+
+- Status: proposed (user approved the plan; developer approval pending)
+- What: new skill `open-data-sync` for geo, school and POI sync. School sync default = NCES. SOA only with `--with-soa` (rating backfill). Id map `data/schools-idmap/<st>.csv` freezes `school_id`. New `scripts/schools-idmap.mjs` (`npm run schools:idmap`). CLAUDE.md gets a pointer line.
+- Why: school sync needs VPN; no skill covers sync; NCES ids are not computable into the SOA 7-digit id.
+- Files: `.claude/skills/open-data-sync/SKILL.md` (new), `CLAUDE.md` (pointer), `docs/open-data-sync.md` (new, product doc, not config), `scripts/schools-idmap.mjs` (planned, code).
+- Approvals: docs-maintainer ☑ · user ☑ (plan) · application-developer ☐ · component-developer n/a
+
+## YYYY-MM-DD: <title>
+
 Entry format:
 
 ```

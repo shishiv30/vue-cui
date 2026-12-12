@@ -35,6 +35,7 @@
 		"build:nces": "tsx scripts/nces-build.mjs",
 		"diff:schools": "tsx scripts/schools-diff.mjs",
 		"merge:schools": "tsx scripts/schools-merge.mjs",
+		"schools:idmap": "tsx scripts/schools-idmap.mjs",
 		"poi:sync": "bash poi-service/sync.sh",
 		"poi:service": "tsx poi-service/server.ts",
 		"sync:poi": "tsx scripts/sync-poi-anchors.mjs",

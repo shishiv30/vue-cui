@@ -423,6 +423,14 @@ const machine = createQueryMachine({
 		if (ctx.stale()) return;
 		const result = extractQuery(text, tags, geoIndexOffline(), geoPrior);
 		const schoolQuery = parseSchoolQuery(text);
+		// "near me" / "my current location" (not negated): search around the user's own location.
+		const nearMe = result.chips.some(
+			(c) => c.dimension?.derive === 'userLocation' && !c.supersededBy,
+		);
+		if (nearMe && !hasSignal(result) && !userGeo.value) {
+			await useMyLocation();
+			if (ctx.stale()) return;
+		}
 		// No place typed: a school name found in the stored states gives its city as the place,
 		// so the canvas and the results show the same school. Otherwise stay silent.
 		if (!hasSignal(result)) {
@@ -432,7 +440,7 @@ const machine = createQueryMachine({
 			const school = name.length ? filterSchoolsOffline({ ...schoolQuery, name })[0] : undefined;
 			// No school either: the user's located city, when the query asks for something.
 			const geo =
-				(school && findGeoOffline(`${school.city} ${school.state}`)) ||
+				(!nearMe && school && findGeoOffline(`${school.city} ${school.state}`)) ||
 				(benchChips(result).length ? userGeo.value : null);
 			if (!geo) {
 				ctx.phase('idle');

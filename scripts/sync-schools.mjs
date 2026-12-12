@@ -1,13 +1,15 @@
-// Builds data/schools/<st>.csv: every school of a state with location, level, mode, district, rating.
-// Steps per state:
-//   1. CCD (public NCES directory): every open public school.
-//   2. SOA school API (SCHOOL_API_DOMAIN, use prod): ratings, reviews, charter and private schools,
-//      first by city, then by zip for CCD schools the cities missed (see loadSoa).
-//   3. mergeSchools: CCD row + SOA row by NCES id; SOA-only rows (private) are kept as-is.
-// Manual run. SOA part needs VPN; skip it with --no-soa (keeps the previous ratings).
-// Usage: npm run sync:schools -- --state TX [--year 2023] [--no-soa] [--concurrency 4]
+// Syncs data/schools/<st>.csv. Default path: open data only, no SOA, no VPN:
+//   1. nces-download  (npm run sync:nces)    NCES CCD + PSS + EDGE bulk files
+//   2. nces-build     (npm run build:nces)   -> data/schools-nces/
+//   3. merge:schools --refresh               NCES merged into our rows (ratings and SOA-only rows stay)
+//   4. schools:idmap                         school ids for new schools, `id` column (helpers/schoolId.ts)
+// --with-soa (one-time rating backfill, needs VPN): before step 3, fetch CCD (Urban API) + SOA
+//   (SCHOOL_API_DOMAIN) for ratings, reviews and soa_id, merged by mergeSchools.
+// SOA-only rows (private schools SOA had and NCES did not match) are kept, source 'soa-frozen'.
+// Usage: npm run sync:schools -- [--state TX] [--with-soa] [--year 2023] [--concurrency 4] [--skip-download]
 import fs from 'node:fs';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import dotenv from 'dotenv';
 import { CsvTable } from '../helpers/geoSync.ts';
 import {
@@ -24,7 +26,7 @@ const args = process.argv.slice(2);
 const arg = (name, def = '') => (args.includes(name) ? args[args.indexOf(name) + 1] : def);
 const stateArg = arg('--state').toUpperCase();
 const year = arg('--year', '2023');
-const noSoa = args.includes('--no-soa');
+const withSoa = args.includes('--with-soa');
 const concurrency = Number(arg('--concurrency', '4'));
 const outDir = path.join(root, 'data/schools');
 const CCD = 'https://educationdata.urban.org/api/v1/schools/ccd/directory';
@@ -131,33 +133,55 @@ async function loadSoa(st, ccd) {
 function readPrevious(file) {
 	if (!fs.existsSync(file)) return [];
 	const t = new CsvTable(fs.readFileSync(file, 'utf8'));
-	return t.rows.map((r) =>
-		Object.fromEntries(SCHOOL_COLUMNS.map((c) => [c, readSchoolCell(t.get(r, c))])),
-	);
+	return t.rows.map((r) => {
+		const row = Object.fromEntries(SCHOOL_COLUMNS.map((c) => [c, readSchoolCell(t.get(r, c))]));
+		// `id` is the school id now; the sources below key rows by NCES id, or 'soa-<n>' without one.
+		row.id = row.nces_id || `soa-${row.soa_id || row.id.replace(/^soa-/, '')}`;
+		return row;
+	});
 }
 
-const useSoa = !noSoa && soaDomain && soaKey;
-if (!noSoa && !useSoa) console.warn('No SCHOOL_API_DOMAIN / SOA_API_KEY: CCD only.');
-fs.mkdirSync(outDir, { recursive: true });
+function runStep(label, cmd, cmdArgs) {
+	console.log(`== ${label}`);
+	const res = spawnSync(cmd, cmdArgs, { stdio: 'inherit', cwd: root });
+	if (res.status !== 0) throw new Error(`${label} failed (exit ${res.status})`);
+}
+const stateArgs = stateArg ? ['--state', stateArg] : [];
+const tsx = (script, extra = []) => ['npx', ['tsx', `scripts/${script}`, ...extra]];
 
-for (const st of todo) {
-	const t0 = Date.now();
-	const file = path.join(outDir, `${st.toLowerCase()}.csv`);
-	const ccd = await loadCcd(st);
-	const soa = useSoa ? await loadSoa(st, ccd) : [];
-	const previous = readPrevious(file);
-	const rows = mergeSchools(ccd, soa, previous);
-	// NCES merge columns (npm run merge:schools) survive a re-sync.
-	const prev = new Map(previous.map((p) => [p.id, p]));
-	for (const r of rows) {
-		const p = prev.get(r.id);
-		if (p) for (const c of ['nces_status', 'locale', 'teachers', 'student_teacher_ratio']) r[c] = p[c];
+async function fetchSoaStage() {
+	if (!soaDomain || !soaKey)
+		throw new Error('--with-soa needs SCHOOL_API_DOMAIN and SOA_API_KEY in .env.local');
+	fs.mkdirSync(outDir, { recursive: true });
+	for (const st of todo) {
+		const t0 = Date.now();
+		const file = path.join(outDir, `${st.toLowerCase()}.csv`);
+		const ccd = await loadCcd(st);
+		const soa = await loadSoa(st, ccd);
+		const previous = readPrevious(file);
+		const rows = mergeSchools(ccd, soa, previous);
+		// NCES merge columns (merge:schools) survive a re-sync.
+		const prev = new Map(previous.map((p) => [p.id, p]));
+		for (const r of rows) {
+			const p = prev.get(r.id);
+			if (p)
+				for (const c of ['nces_status', 'locale', 'teachers', 'student_teacher_ratio']) r[c] = p[c];
+		}
+		fs.writeFileSync(file, schoolsToCsv(rows));
+		const rated = rows.filter((r) => r.rating).length;
+		const priv = rows.filter((r) => r.mode === 'private').length;
+		console.log(
+			`${st}: ${rows.length} schools (ccd ${ccd.length}, soa ${soa.length}, rated ${rated}, private ${priv}) ${((Date.now() - t0) / 1000).toFixed(0)}s → ${path.relative(root, file)}`,
+		);
 	}
-	fs.writeFileSync(file, schoolsToCsv(rows));
-	const rated = rows.filter((r) => r.rating).length;
-	const priv = rows.filter((r) => r.mode === 'private').length;
-	console.log(
-		`${st}: ${rows.length} schools (ccd ${ccd.length}, soa ${soa.length}, rated ${rated}, private ${priv}) ${((Date.now() - t0) / 1000).toFixed(0)}s → ${path.relative(root, file)}`,
-	);
 }
-console.log('Next: npm run merge:schools -- --refresh (re-applies the NCES merge).');
+
+if (withSoa) {
+	await fetchSoaStage();
+	console.log('SOA stage done (ids are NCES ids until the id map step below).');
+}
+if (!args.includes('--skip-download'))
+	runStep('nces download', 'node', ['scripts/nces-download.mjs']);
+runStep('nces build', ...tsx('nces-build.mjs', stateArgs));
+runStep('merge', ...tsx('schools-merge.mjs', ['--refresh', ...stateArgs]));
+runStep('id map', ...tsx('schools-idmap.mjs', stateArgs));

@@ -156,7 +156,8 @@ export function diffPair(a: SchoolRow, b: SchoolRow, status: string): SchoolDiff
 			...extra,
 		});
 
-	if (a.id !== b.id) add('id_mismatch', ['id', 'nces_id', 'soa_id']);
+	// Our id is the school id (helpers/schoolId.ts), not the NCES id: compare the NCES ids.
+	if (a.nces_id !== b.nces_id) add('id_mismatch', ['id', 'nces_id', 'soa_id']);
 	if (status === 'closed' || status === 'inactive')
 		out.push({
 			type: 'closed_in_nces',

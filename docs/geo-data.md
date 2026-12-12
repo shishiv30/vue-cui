@@ -9,6 +9,7 @@ DS-60 design. Verified live 2026-12-01 on the stage geoarea (TX, CA). Goal: add 
 - Output = new id columns in the existing CSVs, committed, reviewed as a diff.
 - Config: env `GEOAREA_API_DOMAIN` (includes service path prefix, needs VPN), `SOA_API_KEY` (header `X-MData-Key`). Script only. No host or key in repo.
 - Contract notes for the three single-lookup endpoints: [api/geoarea-ids.md](api/geoarea-ids.md).
+- All open-data sync steps (geo, school, POI) and order: [open-data-sync.md](open-data-sync.md).
 
 ## 2. Endpoints (bulk, GET only)
 

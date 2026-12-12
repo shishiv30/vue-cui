@@ -1,5 +1,12 @@
 import { toCsv, guardCell, readCell } from './geoSync';
-import { COORD_DRIFT_METERS, meters, nameZipKey, normCity, normName, normStreet } from './schoolDiff';
+import {
+	COORD_DRIFT_METERS,
+	meters,
+	nameZipKey,
+	normCity,
+	normName,
+	normStreet,
+} from './schoolDiff';
 
 // Pure: no IO. scripts/sync-schools.mjs fetches the sources and writes data/schools/<st>.csv.
 // Sources: NCES CCD directory via the Urban Institute Education Data API (public schools, no key)
@@ -126,7 +133,8 @@ export function fromSoa(s: any): SchoolRow {
 
 /**
  * Merge rows by id. CCD wins for identity, location and district; SOA adds rating, reviews and
- * the SOA id. A row only in `previous` keeps its rating when SOA was skipped this run.
+ * the SOA id. A row in `previous` keeps its rating when SOA was skipped this run; a SOA-only row
+ * in `previous` is always kept.
  */
 export function mergeSchools(
 	ccd: SchoolRow[],
@@ -148,19 +156,19 @@ export function mergeSchools(
 		if (s.mode === 'charter') c.mode = 'charter';
 		c.source = 'ccd+soa';
 	}
-	if (!soa.length) {
-		for (const p of previous) {
-			const c = out.get(p.id);
-			if (c && p.soa_id)
-				Object.assign(c, {
-					name: p.name,
-					soa_id: p.soa_id,
-					rating: p.rating,
-					review_count: p.review_count,
-					source: 'ccd+soa',
-				});
-			else if (!c && p.source === 'soa') out.set(p.id, p);
-		}
+	for (const p of previous) {
+		const c = out.get(p.id);
+		if (!soa.length && c && p.soa_id)
+			Object.assign(c, {
+				name: p.name,
+				soa_id: p.soa_id,
+				rating: p.rating,
+				review_count: p.review_count,
+				source: 'ccd+soa',
+			});
+		// SOA-only rows (no NCES id) are frozen: SOA is no longer the source, so they are kept as they are.
+		else if (!c && !p.nces_id && (p.source === 'soa' || p.source === 'soa-frozen'))
+			out.set(p.id, p);
 	}
 	return [...out.values()].sort((a, b) => a.id.localeCompare(b.id));
 }
@@ -290,7 +298,8 @@ export function mergeNces(
 			}
 		}
 		addExtra(row, b);
-		if (changed && !row.source.split('+').includes('nces')) row.source += row.source ? '+nces' : 'nces';
+		if (changed && !row.source.split('+').includes('nces'))
+			row.source += row.source ? '+nces' : 'nces';
 	}
 
 	for (const b of nces) {
