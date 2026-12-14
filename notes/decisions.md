@@ -250,3 +250,11 @@ Entry format:
 - What: geo canvas moved from `pages/GeoCanvas.vue` to `components/GeoCanvas.vue`; it emits `geoHit` / `geoChange` / `nodeClick` and never navigates.
 - Why: reuse in `Property.vue` with route changes from events (next step).
 - Exception to folder rule: the component calls `client/src/utils/*Cache` and `/api/geo|poi` itself (user request). Approved by the user.
+
+## 2026-12-14 geo-vocab-evolve skill names the alias and travel config
+
+- Status: approved (by the user)
+- What: step 4 of `.claude/skills/geo-vocab-evolve/SKILL.md` lists `TRAVEL_CUES` and the place config in `data/comps/geoAliases.js` (`GEO_ALIASES`, `WORD_CODES`, `NAME_SHORT_FORMS`).
+- Why: commit 0c48b8d moved these lists from TS into data; the skill must point fixes there.
+- Files: `.claude/skills/geo-vocab-evolve/SKILL.md`
+- Approvals: user ☑
