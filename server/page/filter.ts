@@ -122,7 +122,7 @@ export function filterFields(filter = {}) {
 		rangeField('sqft', 'Sqft', SQFT_STOPS, source.minSqft, source.maxSqft, 'sqft'),
 		rangeField('lot', 'Lot', LOT_STOPS, source.minLot, source.maxLot, 'sqft'),
 		rangeField('year', 'Year built', YEAR_STOPS, source.minYear, source.maxYear, 'year'),
-		rangeField('hoa', 'HOA / mo', HOA_STOPS, source.minHoa, source.maxHoa, 'price'),
+		rangeField('hoa', 'HOA', HOA_STOPS, source.minHoa, source.maxHoa, 'price'),
 		{
 			id: 'propertyType',
 			type: 'multi',

@@ -184,8 +184,7 @@ export function buildGeoIndex(items: GeoItem[]): GeoIndex {
 	for (const item of sorted) {
 		const name = nameWords(item.name).join(' ');
 		pushTo(index.byName, name, item);
-		if (item.type === 'county' && name.endsWith(' county'))
-			pushTo(index.byName, name.slice(0, -7), item);
+		// A county answers only to "<name> county" ("coffee shop" is no Coffee County).
 		if (item.type === 'state') pushTo(index.byName, item.state.toLowerCase(), item);
 		// "new york city", "kansas city" already ends so; others also answer to "<name> city".
 		if (item.type === 'city' && !name.endsWith(' city')) pushTo(index.byName, `${name} city`, item);
@@ -519,7 +518,13 @@ export function pickGeoMentions(
 		return { item, score: top, parts: [c] };
 	});
 	const places = best.filter((m) => m.item.type !== 'state');
-	const pool = places.length ? places : best;
+	// A state the user switches to or prefers ("austin. no, change to new york") is a place of its
+	// own, unless a place in it is named too.
+	const picked = (m: (typeof best)[number]) =>
+		m.item.type === 'state' &&
+		boost(m.parts[0], m.item) > 0 &&
+		!places.some((p) => p.item.state === m.item.state);
+	const pool = places.length ? [...places, ...best.filter(picked)] : best;
 	const top = Math.max(...pool.map((m) => m.score));
 	const kept: GeoMention[] = [];
 	for (const m of pool) {
@@ -541,7 +546,7 @@ export function pickGeoMentions(
 	// houston"), the state stays a place of its own.
 	if (places.length) {
 		for (const m of best) {
-			if (m.item.type !== 'state') continue;
+			if (m.item.type !== 'state' || picked(m)) continue;
 			const inState = kept.filter((k) => k.item.state === m.item.state);
 			const host = inState.find((k) => boost(k.parts[0], k.item) > -3);
 			if (host) host.parts.push(...m.parts);

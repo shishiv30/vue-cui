@@ -20,7 +20,6 @@ const options = {
 		'./server/routes/api.ts',
 		'./server/routes/api.soa.ts',
 		'./server/routes/api.soa.property.ts',
-		'./server/routes/api.soa.school.ts',
 	], // Path from root
 };
 

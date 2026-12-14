@@ -548,32 +548,32 @@ const CASES = [
 		round: 21,
 		q: 'homes in san jose not san mateo',
 		places: ['ca/san-jose'],
-		stances: { 'ca/san-mateo_county': 'exclude' },
+		stances: { 'ca/san-mateo': 'exclude' },
 	},
 	{
 		round: 21,
 		q: 'san jose instead of san mateo',
 		places: ['ca/san-jose'],
-		stances: { 'ca/san-jose': 'prefer', 'ca/san-mateo_county': 'exclude' },
+		stances: { 'ca/san-jose': 'prefer', 'ca/san-mateo': 'exclude' },
 	},
 	{
 		round: 21,
 		q: 'san mateo rather than san jose',
-		places: ['ca/san-mateo_county'],
-		stances: { 'ca/san-mateo_county': 'prefer', 'ca/san-jose': 'exclude' },
+		places: ['ca/san-mateo'],
+		stances: { 'ca/san-mateo': 'prefer', 'ca/san-jose': 'exclude' },
 	},
 	{
 		round: 21,
 		q: 'san mateo is my top choice, san jose second',
-		places: ['ca/san-mateo_county'],
+		places: ['ca/san-mateo'],
 		filter: {},
-		stances: { 'ca/san-mateo_county': 'prefer' },
+		stances: { 'ca/san-mateo': 'prefer' },
 	},
 	{
 		round: 21,
 		q: 'san jose, definitely not san mateo, back to san mateo',
-		places: ['ca/san-mateo_county'],
-		stances: { 'ca/san-mateo_county': 'prefer' },
+		places: ['ca/san-mateo'],
+		stances: { 'ca/san-mateo': 'prefer' },
 	},
 	{
 		round: 21,
@@ -600,6 +600,18 @@ const CASES = [
 		places: ['tx/austin'],
 	},
 	{ round: 22, q: 'decided not to buy in dallas, austin instead', places: ['tx/austin'] },
+	// "no, change to X" switches (a state too); "no change to X" keeps the first place
+	{ round: 23, q: 'should me some house in austin. no, change to new york', places: ['ny'] },
+	{ round: 23, q: 'should me some house in austin,no change to new york', places: ['tx/austin'] },
+	{ round: 23, q: 'homes in austin. actually, new york', places: ['ny'] },
+	{ round: 23, q: 'homes in austin. no wait, new york', places: ['ny'] },
+	{ round: 23, q: 'homes in austin. let s do new york', places: ['ny'] },
+	{ round: 23, q: 'homes in austin. how about new york', places: ['ny'] },
+	{ round: 23, q: 'homes in austin. what about florida', places: ['fl'] },
+	{ round: 23, q: 'homes in austin. never mind, new york', places: ['ny'] },
+	{ round: 23, q: 'homes in austin, never switch to florida', places: ['tx/austin'] },
+	{ round: 23, q: 'i like austin, what about the price', places: ['tx/austin'] },
+	{ round: 23, q: 'homes in austin. no, switch to dallas', places: ['tx/dallas'] },
 ];
 
 let index;
@@ -619,7 +631,11 @@ for (const c of CASES) {
 			.map((x) => `${x.kind}:${x.metric?.key || x.dimension?.value || x.geo?.path}`)
 			.join(' | ');
 		if (c.filter) {
-			const filter = Object.assign({}, ...live.map((x) => x.dimension?.filter || {}));
+			// sort rides on some intents; test/geoCanvas.sort.test.js covers it
+			const { sortColumn, sortOrder, ...filter } = Object.assign(
+				{},
+				...live.map((x) => x.dimension?.filter || {}),
+			);
 			assert.deepEqual(filter, c.filter, got);
 		}
 		for (const key of c.metrics || []) {

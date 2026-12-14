@@ -1,4 +1,5 @@
 "id","name","category","lat","lng","city","zip"
+"curated:snowflake:1","Snowflake - Snowflake HQ","corporate_or_business_office","45.67802","-111.0348","Bozeman","59715"
 "006984d4-041d-4b7a-b153-ef5b353a0744","Sports, Inc.","corporate_or_business_office","47.06742","-109.42668","Lewistown","59457"
 "0096c6d2-33e5-4c3d-b482-0c0db6eb2c55","UMT Golden Key","college_university","46.86135","-113.98128","Missoula","59812"
 "009f7ae3-19bf-4ae1-ab38-bbbedeaed05b","Gaize","information_technology_company","46.86679","-113.99305","Missoula","59804"
@@ -376,6 +377,7 @@
 "7665c72e-fbb2-4cc1-a77d-8a08faddc436","Advanced Imaging","hospital","46.52393","-114.11293","Stevensville","59870"
 "7679130d-4119-4a73-9185-a7f9a6e09a85","Linfield Hall","college_university","45.66858","-111.05171","Bozeman","59715"
 "76c717ef-3c50-43b3-92cc-619711bbbe1f","Petroleum Consultants","corporate_or_business_office","45.7818","-108.50574","Billings","59101"
+"76ea87fd-5ef8-4a0f-adcd-4ebc350e7035","Starbucks","health_care","46.85907","-114.0386","Missoula","59801"
 "76f862a9-da27-47e8-970d-f03905ebe9ab","Montana Western Bulldog Life","college_university","45.20811","-112.63643","Dillon","59725"
 "776cad43-4f36-4d2b-a2cf-628b0b7b2576","Backcountry Research, Llp","corporate_or_business_office","45.67434","-111.19491","Bozeman","59718"
 "77829be5-c3c0-45a6-a2bd-7235560181fe","W.A. Franke College of Forestry and Conservation","college_university","46.85884","-113.98385","Missoula","59812"

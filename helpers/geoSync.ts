@@ -1,4 +1,4 @@
-// Pure match logic for scripts/sync-geo.mjs (rules: docs/geo-data.md).
+// Pure match logic of the retired scripts/sync-geo.mjs (kept: CsvTable / parseCsv are shared) (rules: docs/geo-data.md).
 // No IO here: the script injects `getJson` and reads / writes the CSV text.
 
 export const NBHD_TYPES = ['M_NEIGHBORHOOD', 'N_NEIGHBORHOOD', 'S_NEIGHBORHOOD', 'R_NEIGHBORHOOD'];

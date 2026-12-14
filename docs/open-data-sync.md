@@ -6,18 +6,17 @@ Goal: build the local dataset from open sources only. SOA is needed only for a o
 
 ## 1. Sources
 
-| Data                                         | Source                         | Script / command                                      | Key or VPN                               |
-| -------------------------------------------- | ------------------------------ | ----------------------------------------------------- | ---------------------------------------- |
-| Geo (state, county, city, zip, neighborhood) | Geoarea (SOA ids)              | `npm run sync:geo`                                    | VPN, `GEOAREA_API_DOMAIN`, `SOA_API_KEY` |
-| Geo profile                                  | Geoarea profile                | `npm run sync:profile`                                | VPN                                      |
-| School directory (public)                    | NCES CCD (`npm run sync:nces`) | `scripts/nces-download.mjs`, `scripts/nces-build.mjs` | none                                     |
-| School directory (private)                   | NCES PSS                       | `scripts/nces-download.mjs`, `scripts/nces-build.mjs` | none                                     |
-| School coordinates                           | NCES EDGE geocodes             | `scripts/nces-download.mjs`                           | none                                     |
-| School merge                                 | NCES + our CSV                 | `npm run diff:schools`, `npm run merge:schools`       | none                                     |
-| School sync                                  | NCES → id map → CSV            | `npm run sync:schools`                                | none                                     |
-| School ratings                               | SOA (`--with-soa`)             | `npm run sync:schools -- --with-soa`                  | VPN                                      |
-| POI (workplace, category)                    | Overture Maps                  | `npm run poi:sync` (`poi-service/sync.sh`)            | none                                     |
-| POI anchor packs                             | local `poi` table              | `npm run sync:poi` (`scripts/sync-poi-anchors.mjs`)   | none                                     |
+| Data                                         | Source                                 | Script / command                                      | Key or VPN |
+| -------------------------------------------- | -------------------------------------- | ----------------------------------------------------- | ---------- |
+| Geo (state, county, city, zip, neighborhood) | `data/csv/*.csv` (ids frozen)          | none (`sync:geo` removed 2026-12-14)                  | none       |
+| Geo profile                                  | Geoarea profile                        | `npm run sync:profile`                                | VPN        |
+| School directory (public)                    | NCES CCD (`npm run sync:nces`)         | `scripts/nces-download.mjs`, `scripts/nces-build.mjs` | none       |
+| School directory (private)                   | NCES PSS                               | `scripts/nces-download.mjs`, `scripts/nces-build.mjs` | none       |
+| School coordinates                           | NCES EDGE geocodes                     | `scripts/nces-download.mjs`                           | none       |
+| School merge                                 | NCES + our CSV                         | `npm run diff:schools`, `npm run merge:schools`       | none       |
+| School sync                                  | NCES → id map → CSV                    | `npm run sync:schools`                                | none       |
+| POI (workplace, category)                    | Overture Maps                          | `npm run poi:sync` (`poi-service/sync.sh`)            | none       |
+| POI anchor packs                             | local `poi` table + `data/poi-curated` | `npm run sync:poi` (`scripts/sync-poi-anchors.mjs`)   | none       |
 
 Note: `npm run sync:nces` runs `scripts/nces-download.mjs`. `npm run build:nces` runs `scripts/nces-build.mjs`.
 
@@ -32,7 +31,7 @@ flowchart LR
   G[poi:sync] --> H[sync:poi packs]
 ```
 
-Geo is one-time: `sync:geo` ids are frozen (decision 2026-12-01). Re-run only with a user decision.
+Geo ids are frozen (decision 2026-12-01); `sync:geo` was removed 2026-12-14 with `GEOAREA_API_DOMAIN`. School ratings are frozen too (`--with-soa` removed).
 
 School steps:
 
@@ -49,8 +48,9 @@ School steps:
 POI steps:
 
 1. `npm run poi:sync [-- <release>]`: Overture → Postgres `poi` table. Default release is set in `poi-service/sync.sh`.
-2. `npm run sync:poi`: write `data/poi/<st>.csv`.
-3. Restart the app. See [poi-service.md](poi-service.md).
+2. If `data/poi-curated/employers.csv` changed (researched employer offices): `npx tsx scripts/poi-curated-check.mjs` must report 0 bad.
+3. `npm run sync:poi`: write `data/poi/<st>.csv` (curated rows first, same-site Overture rows dropped).
+4. Restart the app. See [poi-service.md](poi-service.md).
 
 ## 3. Cadence
 
@@ -106,4 +106,4 @@ Example: NCES public `ncessch` for an Austin school is mapped to a 7-digit id on
 
 ## School page fallback
 
-`searchHouse` (`server/routes/api.soa.property.ts`) asks SOA `/baseInfo` first; unknown id (minted) → `getLocalSchool` (`server/routes/api.soa.school.ts`) reads `data/schools/<st>.csv`. No boundary → homes within 5 mi. Log step `school.local`.
+`searchHouse` (`server/routes/api.soa.property.ts`) reads the school with `getLocalSchool` (`server/utils/schoolRows.ts`) from `data/schools/<st>.csv`; the boundary key is guessed from the name.

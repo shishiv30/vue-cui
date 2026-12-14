@@ -9,15 +9,30 @@ let index;
 before(async () => {
 	await initialGeoData();
 	const packs = buildGeoPacks(getGeoData());
-	index = buildGeoIndex(Object.entries(packs).flatMap(([state, rows]) => unpackGeoRows(state, rows)));
+	index = buildGeoIndex(
+		Object.entries(packs).flatMap(([state, rows]) => unpackGeoRows(state, rows)),
+	);
 });
 
 for (const row of patterns) {
 	test(`search pattern: ${row.q}`, () => {
 		const live = extractQuery(row.q, null, index).chips.filter((c) => !c.supersededBy);
-		const places = live.filter((c) => c.kind === 'place').map((c) => c.geo.path).sort();
-		const filter = Object.assign({}, ...live.filter((c) => c.dimension?.filter).map((c) => c.dimension.filter));
-		const intents = live.filter((c) => c.dimension?.type === 'intent').map((c) => c.dimension.value).sort();
-		assert.deepEqual({ places, filter, intents }, { places: row.places, filter: row.filter, intents: row.intents });
+		const places = live
+			.filter((c) => c.kind === 'place')
+			.map((c) => c.geo.path)
+			.sort();
+		// sort rides on some intents; test/geoCanvas.sort.test.js covers it
+		const { sortColumn, sortOrder, ...filter } = Object.assign(
+			{},
+			...live.filter((c) => c.dimension?.filter).map((c) => c.dimension.filter),
+		);
+		const intents = live
+			.filter((c) => c.dimension?.type === 'intent')
+			.map((c) => c.dimension.value)
+			.sort();
+		assert.deepEqual(
+			{ places, filter, intents },
+			{ places: row.places, filter: row.filter, intents: row.intents },
+		);
 	});
 }

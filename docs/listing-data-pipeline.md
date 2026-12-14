@@ -79,19 +79,19 @@ A school path `/property/{state}/{city}/{id}_school` does not use nearby search.
 
 `searchHouse(geo, filter)` copies the filter object onto the nearby-search body (`input` and `searchType` stay). Property pages pass the SOA field set from `helpers/filter.js`. `getFilterByPayloadFilter` still maps this wider payload field list into the older internal filter shape (pagination and sort included):
 
-`minPrice`, `maxPrice`, `minBed`, `maxBed`, `minBath`, `maxBath`, `propertyTypes`, `minSqft`, `maxSqft`, `minLot`, `maxLot`, `minYear`, `maxYear`, `minDom`, `maxDom`, `minHoa`, `maxHoa`, `attributesTags` (`pool` and `garage` also set their own flags), `isNewListingsOnly`, `isReducedPrice`, `isVirtualTourLinkOnly`, `hasVideo`, `isNewConstruction`, `isDistressed`, `isOpenHousesOnly`, `hasPhoto`, `sortColumn` + `sortOrder`, `searchPropertyStatus` (`FOR_RENT`, `INACTIVE` with optional `soldDateRange`, `ACTIVE`), `schoolRequest` (first school only), `pageIndex`, `maxCountPerPage`, and the viewport quartet `maxLat` / `minLat` / `maxLng` / `minLng`.
+`minPrice`, `maxPrice`, `minBed`, `maxBed`, `minBath`, `maxBath`, `propertyTypes`, `minSqft`, `maxSqft`, `minLot`, `maxLot`, `minYear`, `maxYear`, `minDom`, `maxDom`, `minHoa`, `maxHoa`, `attributesTags` (`pool` and `garage` also set their own flags), `isNewListingsOnly`, `isReducedPrice`, `isVirtualTourLinkOnly`, `hasVideo`, `isNewConstruction`, `isDistressed`, `isOpenHousesOnly`, `hasPhoto`, `sortColumn` + `sortOrder` (URL `?sort=price|ppsf|sqft|year|new&order=desc|asc` → `listPrice` / `pricePerSqft` / `sqftSize` / `yearBuilt` / `onMarketDate`, `helpers/filter.ts`; enum from the property service `/v3/api-docs`. As of 2026-12-12 `nearbysearch/v2` accepts it but returns the same order: sorting is not live upstream), `searchPropertyStatus` (`FOR_RENT`, `INACTIVE` with optional `soldDateRange`, `ACTIVE`), `schoolRequest` (first school only), `pageIndex`, `maxCountPerPage`, and the viewport quartet `maxLat` / `minLat` / `maxLng` / `minLng`.
 
 `propertyTypes` enum (verified 2026-12-12 on nearbysearch/v2, Austin TX). URL `propertyType[]` → SOA, mapped in `helpers/filter.ts`:
 
-| URL | SOA | Note |
-| --- | --- | --- |
-| `single_family` | `SINGLE_FAMILY_HOUSE` | `SINGLE_FAMILY` is not an enum: the search fails |
-| `condo` | `CONDO` | |
-| `townhouse` | `CONDO` | no `TOWNHOUSE` enum (fails); read back as `condo`, label "Condo/Townhouse" |
-| `multi_family` | `MULTI_FAMILY` | |
-| `mobile` | `MOBILE` | |
-| `land` | `LAND` | |
-| `other` | `OTHER` | valid, 0 hits in Austin |
+| URL             | SOA                   | Note                                                                       |
+| --------------- | --------------------- | -------------------------------------------------------------------------- |
+| `single_family` | `SINGLE_FAMILY_HOUSE` | `SINGLE_FAMILY` is not an enum: the search fails                           |
+| `condo`         | `CONDO`               |                                                                            |
+| `townhouse`     | `CONDO`               | no `TOWNHOUSE` enum (fails); read back as `condo`, label "Condo/Townhouse" |
+| `multi_family`  | `MULTI_FAMILY`        |                                                                            |
+| `mobile`        | `MOBILE`              |                                                                            |
+| `land`          | `LAND`                |                                                                            |
+| `other`         | `OTHER`               | valid, 0 hits in Austin                                                    |
 
 `COMMERCIAL` is ignored (no filter); `FARM` fails.
 
@@ -101,10 +101,10 @@ That is 33 payload fields. Template keys that stay at their defaults and are not
 
 The map viewport is in the query only, never in the path: `ne=lat,lng&sw=lat,lng&zoom=N` (4 decimals; `parseMapCoords` / `mapCoordsQuery` in `helpers/url.ts`). The old `/@lat,lng` path is gone (no redirect).
 
-| URL | Search | SOA payload |
-| --- | --- | --- |
-| `/property/<geoPath>?ne=..&sw=..&zoom=..` | geo boundary plus bounds | `maxLat/maxLng/minLat/minLng`, `isHomeRoam: false` |
-| `/property/search?ne=..&sw=..&zoom=..` | no geo, no boundary, bounds only | same bounds, `isHomeRoam: true` |
+| URL                                       | Search                           | SOA payload                                        |
+| ----------------------------------------- | -------------------------------- | -------------------------------------------------- |
+| `/property/<geoPath>?ne=..&sw=..&zoom=..` | geo boundary plus bounds         | `maxLat/maxLng/minLat/minLng`, `isHomeRoam: false` |
+| `/property/search?ne=..&sw=..&zoom=..`    | no geo, no boundary, bounds only | same bounds, `isHomeRoam: true`                    |
 
 `getFilterByQuery` maps the query to the bounds; `getSearchHousePayload` sets `isHomeRoam` (true when there is no search input). A URL with a viewport is `noindex`: the controller returns `robots: 'noindex'`, the page state carries it, and `server/index.ts` writes `<meta name="robots">` into `<!--app-head-->`. More cases can reuse the same `robots` field.
 
@@ -190,13 +190,13 @@ List cards use the shared `.article` markup: `dl.dict` for `fields` (`dt` = key/
 
 Listing status mapping (`getListingStatus`, `helpers/article.ts`, one source for the map pin and card attrs):
 
-| Status | `theme` / `pinTheme` | Text |
-| --- | --- | --- |
-| For sale (`ACTIVE`) | `major` | For Sale |
-| Pending | `major` | Pending / Active Under Contract |
-| Sold | `gray` | Sold |
-| Rental | `tip` | For Rent |
-| Price up / down (for sale) | `pinTheme` + `iconTheme`: `safe active` / `danger active` | ± amount |
+| Status                     | `theme` / `pinTheme`                                      | Text                            |
+| -------------------------- | --------------------------------------------------------- | ------------------------------- |
+| For sale (`ACTIVE`)        | `major`                                                   | For Sale                        |
+| Pending                    | `major`                                                   | Pending / Active Under Contract |
+| Sold                       | `gray`                                                    | Sold                            |
+| Rental                     | `tip`                                                     | For Rent                        |
+| Price up / down (for sale) | `pinTheme` + `iconTheme`: `safe active` / `danger active` | ± amount                        |
 
 Status themes carry no `active`: in this CSS `.active` swaps foreground and background (`docs/css-design-system.md`), so only the price-change icon uses it.
 

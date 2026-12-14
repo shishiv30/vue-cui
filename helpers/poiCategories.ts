@@ -8,6 +8,8 @@ import {
 	POI_CATEGORIES as CATEGORIES,
 	POI_ANCHOR_TYPES,
 	POI_BRANDS as BRANDS,
+	POI_ANCHOR_ALIASES as ALIASES,
+	POI_EMPLOYERS as EMPLOYERS,
 } from '../data/comps/poiCategories.js';
 
 export type PoiCategory = {
@@ -22,7 +24,11 @@ export type PoiCategory = {
 
 export const POI_CATEGORIES: PoiCategory[] = CATEGORIES;
 export { POI_ANCHOR_TYPES };
+/** Popular employer → HQ "City ST". */
+export const POI_EMPLOYERS: Record<string, string> = EMPLOYERS;
 export const POI_BRANDS: Record<string, string> = BRANDS;
+/** Nickname → name words of a popular anchor ("msft" → "microsoft"). */
+export const POI_ANCHOR_ALIASES: Record<string, string> = ALIASES;
 
 export const POI_CATEGORY_BY_KEY = new Map(POI_CATEGORIES.map((c) => [c.key, c]));
 export const POI_CATEGORY_BY_ID = new Map(POI_CATEGORIES.map((c) => [c.id, c]));

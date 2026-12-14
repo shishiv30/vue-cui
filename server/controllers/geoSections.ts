@@ -10,19 +10,15 @@ import { logStep } from './realestate.js';
 import { findGeoByPath, geoType, MARKET_GEO_TYPES } from '../../helpers/geo.js';
 import { mapMarket } from '../../helpers/market.js';
 import { mapSOADataListToCards } from '../../helpers/article.js';
-import { mapAssignedSchools, mapCitySchools, mapPlaces } from '../../helpers/property.js';
+import { mapAssignedSchools, mapCitySchools } from '../../helpers/property.js';
 import { getGeoData } from '../../data/index.js';
 import {
 	getNearbyForSaleHouseByLocation,
 	getNearbySoldHouseByLocation,
 } from '../routes/api.soa.property.js';
-import { getNearbyPlaces } from '../routes/api.soa.poi.js';
 import { getMarketData } from '../routes/api.soa.market.js';
-import {
-	getCitySchools,
-	getGeoSchools,
-	getNearbySchoolsByLocation,
-} from '../routes/api.soa.school.js';
+import { searchSchools } from '../../helpers/schoolSearch.js';
+import { allSchoolRows, schoolsOfState } from '../utils/schoolRows.js';
 
 export type GeoSectionQuery = { path?: string; lat?: string; lng?: string; exclude?: string };
 
@@ -36,18 +32,76 @@ function resolve(query: GeoSectionQuery) {
 	return { geo: null, point: lat && lng ? { lat, lng } : null };
 }
 
-/** Path: city / zipcode / neighborhood top-rated schools (native). Point: its assigned schools. */
+/** Top-rated public schools of an area (local packs), in the `mapCitySchools` input shape. */
+function topSchools(geo: any) {
+	const name = geo.type === geoType.zipcode ? geo.zipcode : geo.city || geo.neighborhood || '';
+	const area = {
+		type: geo.type,
+		name,
+		state: geo.state,
+		lat: Number(geo.lat),
+		lng: Number(geo.lng),
+	};
+	const rows = searchSchools(schoolsOfState(geo.state), area, { mode: ['public'], minRating: 1 });
+	return {
+		schools: rows.map((r) => ({
+			name: r.name,
+			level: r.level,
+			districtName: r.district_name,
+			rating: Number(r.rating) || 0,
+		})),
+	};
+}
+
+const ASSIGNED_LEVELS = ['elementary', 'middle', 'high'];
+const ASSIGNED_MAX_MILES = 10;
+const KM_PER_MILE = 1.609344;
+
+/**
+ * Nearest public school per level around a point (local packs), in the `mapAssignedSchools`
+ * input shape. No attendance boundaries locally: the nearest stands in for the assigned one.
+ */
+function nearestSchools(lat: number, lng: number) {
+	const rad = Math.PI / 180;
+	const miles = (r: any) => {
+		const h =
+			Math.sin(((Number(r.lat) - lat) * rad) / 2) ** 2 +
+			Math.cos(lat * rad) *
+				Math.cos(Number(r.lat) * rad) *
+				Math.sin(((Number(r.lng) - lng) * rad) / 2) ** 2;
+		return (2 * 6371 * Math.asin(Math.min(1, Math.sqrt(h)))) / KM_PER_MILE;
+	};
+	const near = allSchoolRows().filter(
+		(r) =>
+			r.mode === 'public' &&
+			Math.abs(Number(r.lat) - lat) < 0.2 &&
+			Math.abs(Number(r.lng) - lng) < 0.25,
+	);
+	const assignedSchools = ASSIGNED_LEVELS.flatMap((level) => {
+		const best = near
+			.filter((r) => r.level === level)
+			.map((r) => ({ r, d: miles(r) }))
+			.filter((x) => x.d <= ASSIGNED_MAX_MILES)
+			.sort((a, b) => a.d - b.d)[0];
+		return best
+			? [{ schoolName: best.r.name, level, distance: best.d, rating: Number(best.r.rating) || 0 }]
+			: [];
+	});
+	return { assignedSchools };
+}
+
+/** Path: city / zipcode / neighborhood top-rated schools. Point: nearest school per level. */
 export async function getSchoolsSection(query: GeoSectionQuery) {
 	const { geo, point } = resolve(query);
 	let schools = null;
-	if (geo?.type === geoType.city && geo.cityId) {
-		schools = mapCitySchools(await getCitySchools(geo.cityId));
-	} else if (geo?.type === geoType.zipcode && geo.zipcode) {
-		schools = mapCitySchools(await getGeoSchools('zipcodes', geo.zipcode));
-	} else if (geo?.type === geoType.neighborhood && geo.nbhdId) {
-		schools = mapCitySchools(await getGeoSchools('neighborhoods', geo.nbhdId));
+	if (
+		geo &&
+		[geoType.city, geoType.zipcode, geoType.neighborhood].includes(geo.type) &&
+		geo.state
+	) {
+		schools = mapCitySchools(topSchools(geo));
 	} else if (point) {
-		schools = mapAssignedSchools(await getNearbySchoolsByLocation(`${point.lat},${point.lng}`));
+		schools = mapAssignedSchools(nearestSchools(point.lat, point.lng));
 	}
 	logStep('geoSection.schools', {
 		path: query.path ?? null,
@@ -55,14 +109,6 @@ export async function getSchoolsSection(query: GeoSectionQuery) {
 		found: !!schools,
 	});
 	return schools;
-}
-
-/** Places (POI) around the point: the upstream takes lat / lng only. */
-export async function getPlacesSection(query: GeoSectionQuery) {
-	const { point } = resolve(query);
-	const places = point ? mapPlaces(await getNearbyPlaces(point.lat, point.lng)) : null;
-	logStep('geoSection.places', { path: query.path ?? null, found: !!places });
-	return places;
 }
 
 /** Homes for sale or sold around the point, without the `exclude` listing; none → null. */

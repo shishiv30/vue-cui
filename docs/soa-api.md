@@ -15,11 +15,11 @@ Short reference for the SOA APIs (Geoarea, Property, School, User, POI). Full sp
 
 | Var                           | Service                                                                                |
 | ----------------------------- | -------------------------------------------------------------------------------------- |
-| `GEOAREA_API_DOMAIN`          | Geoarea (read only by `npm run sync:geo`, not by the server)                           |
+| `GEOAREA_API_DOMAIN`          | Retired 2026-12-14 (no reader)                                                         |
 | `PROPERTY_API_DOMAIN`         | Property                                                                               |
-| `SCHOOL_API_DOMAIN`           | School                                                                                 |
+| `SCHOOL_API_DOMAIN`           | Retired 2026-12-14 (schools are local)                                                 |
 | `USER_API_DOMAIN`             | User                                                                                   |
-| `POI_API_DOMAIN`              | POI                                                                                    |
+| `POI_API_DOMAIN`              | POI (runtime removed; `sync:poi` only)                                                 |
 | `MARKETSTATISTICS_API_DOMAIN` | Market statistics ([docs/api/marketstatistics.md](api/marketstatistics.md))            |
 | `SOA_TIMEOUT`                 | Upstream timeout in ms (default 5000). A slow call returns `null`, like any SOA error. |
 
@@ -531,9 +531,8 @@ Optional: `id`, `zipcode`, `path`. See mapper for field names from the API.
 
 ## App proxy
 
-| App endpoint                                                     | Upstream          | Notes                                                                                                     |
-| ---------------------------------------------------------------- | ----------------- | --------------------------------------------------------------------------------------------------------- |
-| `/api/soa/property/<named>`                                      | Property          | Needs `PROPERTY_API_DOMAIN`. Named routes only, e.g. `GET /api/soa/property/getNearbySoldHouseByLocation` |
-| `GET /api/soa/school/property/locations/:latLng/assignedSchools` | School            | Needs `SCHOOL_API_DOMAIN`                                                                                 |
+| App endpoint                | Upstream | Notes                                                                                                     |
+| --------------------------- | -------- | --------------------------------------------------------------------------------------------------------- |
+| `/api/soa/property/<named>` | Property | Needs `PROPERTY_API_DOMAIN`. Named routes only, e.g. `GET /api/soa/property/getNearbySoldHouseByLocation` |
 
 There is no catch-all `/api/soa/*` proxy. It would forward any path and method with the server's `SOA_API_KEY`. Add a named route for each upstream call you need.

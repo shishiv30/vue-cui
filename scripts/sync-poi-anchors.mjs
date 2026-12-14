@@ -6,12 +6,47 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import pg from 'pg';
-import { POI_ANCHOR_TYPES } from '../helpers/poiCategories.ts';
+import { CsvTable, readCell } from '../helpers/geoSync.ts';
+import { POI_ANCHOR_TYPES, POI_ANCHOR_ALIASES, POI_EMPLOYERS } from '../helpers/poiCategories.ts';
 import { poisToCsv } from '../helpers/poiSync.ts';
 
 const OUT = path.join(process.cwd(), 'data/poi');
 const arg = process.argv.indexOf('--state');
 const only = arg > 0 ? String(process.argv[arg + 1]).toUpperCase() : '';
+// Popular anchors outside the anchor types ("Jet Propulsion Laboratory" is a museum row).
+const ALIAS_PREFIXES = [...new Set(Object.values(POI_ANCHOR_ALIASES))]
+	.filter((t) => t.includes(' ') || t === 'googleplex')
+	.map((t) => `${t.replace(/[%_]/g, '')}%`);
+// Campus-like types only: a bank brand must not pull in every branch and ATM.
+const ALIAS_TYPES = [
+	'government_office',
+	'community_and_government',
+	'campus_building',
+	'museum',
+	'park',
+	'research_institute',
+	'health_care',
+	'landmark_and_historical_building',
+];
+// Employer offices Overture files elsewhere; the name must be the employer (+ inc / hq / " - site").
+const EMPLOYER_TYPES = [
+	...ALIAS_TYPES,
+	'software_development',
+	'manufacturer',
+	'electronic_equipment_supplier',
+	'laboratory_testing',
+	'professional_service',
+	'arts_and_entertainment',
+	'media_news_company',
+	'financial_service',
+	'telecommunications_company',
+	'automotive_manufacturer',
+	'aerospace_company',
+	'engineering_services',
+	'business_management_services',
+];
+const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const EMPLOYER_NAME = `^(?:${Object.keys(POI_EMPLOYERS).map(esc).join('|')})(?:,? (?:inc|corp|corporation|hq|headquarters|campus)\\.?)?(?: [-–|].*)?$`;
 const round = (v) => String(Math.round(Number(v) * 1e5) / 1e5);
 
 const client = new pg.Client({
@@ -22,10 +57,13 @@ const { rows } = await client.query(
 	`SELECT id, name, category, lat, lng, city, left(zipcode, 5) AS zip,
 	        substr(region, 4) AS state
 	   FROM poi
-	  WHERE category = ANY($1) AND name IS NOT NULL AND length(trim(name)) > 1
+	  WHERE (category = ANY($1) OR (category = ANY($4) AND lower(name) LIKE ANY($3))
+	         OR (category = ANY($5) AND lower(name) ~ $6))
+	    AND name IS NOT NULL AND length(trim(name)) > 1
+	    AND name ~ '[A-Za-z]'
 	    AND region ~ '^US-[A-Z]{2}$' AND ($2 = '' OR region = 'US-' || $2)
 	  ORDER BY region, id`,
-	[POI_ANCHOR_TYPES, only],
+	[POI_ANCHOR_TYPES, only, ALIAS_PREFIXES, ALIAS_TYPES, EMPLOYER_TYPES, EMPLOYER_NAME],
 );
 await client.end();
 
@@ -41,6 +79,25 @@ for (const r of rows) {
 		city: r.city || '',
 		zip: r.zip || '',
 	});
+}
+// Researched offices (data/poi-curated/employers.csv, checked by poi-curated-check.mjs) go first;
+// an Overture row of the same employer name within ~300 m is the same site and is dropped.
+const curated = new CsvTable(fs.readFileSync('data/poi-curated/employers.csv', 'utf8'));
+const lower = (s) => s.toLowerCase();
+for (const r of curated.rows) {
+	const get = (c) => String(readCell(curated.get(r, c)) ?? '');
+	const state = get('state');
+	if (only && state !== only) continue;
+	const row = Object.fromEntries(
+		['id', 'name', 'category', 'lat', 'lng', 'city', 'zip'].map((c) => [c, get(c)]),
+	);
+	const employer = lower(get('employer'));
+	const list = byState.get(state) || [];
+	const dup = (o) =>
+		lower(o.name).startsWith(employer) &&
+		Math.abs(o.lat - row.lat) < 0.003 &&
+		Math.abs(o.lng - row.lng) < 0.004;
+	byState.set(state, [row, ...list.filter((o) => !dup(o))]);
 }
 fs.mkdirSync(OUT, { recursive: true });
 for (const [state, list] of byState) {

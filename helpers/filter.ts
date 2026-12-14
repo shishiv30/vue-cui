@@ -121,6 +121,24 @@ function isOffMarket(status: any) {
  * @param {Record<string, unknown>} [query]
  * @returns {Record<string, unknown>}
  */
+/**
+ * URL sort key (`?sort=ppsf&order=asc`) → SOA `sortColumn` (enum in the property service OpenAPI,
+ * `/v3/api-docs`, ListingSearchForm). The SOA enum (PRICE, DOM…) is set in
+ * server/routes/api.soa.property.ts toSoaSort; nearbysearch ignores these camelCase names.
+ */
+const SORT_COLUMNS: Record<string, string> = {
+	price: 'listPrice',
+	ppsf: 'pricePerSqft',
+	sqft: 'sqftSize',
+	year: 'yearBuilt',
+	new: 'onMarketDate',
+	lot: 'lotSize',
+	beds: 'bedroom',
+	baths: 'bathroom',
+	updated: 'updatedAt',
+};
+const SORT_KEYS = Object.fromEntries(Object.entries(SORT_COLUMNS).map(([k, c]) => [c, k]));
+
 export function getFilterByQuery(query: Record<string, any> = {}) {
 	const filter: Record<string, any> = {};
 	const source: Record<string, any> = query && typeof query === 'object' ? query : {};
@@ -163,6 +181,13 @@ export function getFilterByQuery(query: Record<string, any> = {}) {
 	if (isOffMarket(filter.searchPropertyStatus)) {
 		delete filter.isNewConstruction;
 		delete filter.isOpenHousesOnly;
+	}
+
+	// `sort=price&order=desc` → SOA sortColumn / sortOrder (desc unless `order=asc`).
+	const sort = Array.isArray(source.sort) ? source.sort[0] : source.sort;
+	if (SORT_COLUMNS[sort]) {
+		filter.sortColumn = SORT_COLUMNS[sort];
+		filter.sortOrder = source.order === 'asc' ? 'asc' : 'desc';
 	}
 
 	const pageSize = parseNumber(source.size);
@@ -252,6 +277,11 @@ export function getQueryByFilter(filter: Record<string, any> = {}) {
 		if (source[field.soa] === true) {
 			query[field.key] = 'true';
 		}
+	}
+
+	if (SORT_KEYS[source.sortColumn]) {
+		query.sort = SORT_KEYS[source.sortColumn];
+		query.order = source.sortOrder === 'asc' ? 'asc' : 'desc';
 	}
 
 	if (

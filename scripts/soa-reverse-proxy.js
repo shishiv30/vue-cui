@@ -3,10 +3,7 @@
  *
  * NAS env (replace HOST with this machine's LAN IP, printed at startup):
  *   PROPERTY_API_DOMAIN=http://HOST:8787/property
- *   GEOAREA_API_DOMAIN=http://HOST:8787/geoarea
- *   SCHOOL_API_DOMAIN=http://HOST:8787/school
  *   USER_API_DOMAIN=http://HOST:8787/user
- *   POI_API_DOMAIN=http://HOST:8787/poi
  *
  * Upstream hosts come from .env.local (PROPERTY_API_DOMAIN and the other SOA domains).
  * Property listing calls use PROPERTY_API_DOMAIN.
@@ -30,10 +27,7 @@ const ENV_LOCAL = path.join(path.dirname(SCRIPT_PATH), '../.env.local');
 
 const UPSTREAM_KEYS = [
 	['/property', 'PROPERTY_API_DOMAIN'],
-	['/geoarea', 'GEOAREA_API_DOMAIN'],
-	['/school', 'SCHOOL_API_DOMAIN'],
 	['/user', 'USER_API_DOMAIN'],
-	['/poi', 'POI_API_DOMAIN'],
 ];
 
 function readEnvLocal() {

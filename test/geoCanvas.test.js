@@ -227,7 +227,11 @@ test('filters: keyword → filter cases (fixture table)', async () => {
 		const dims = benchChips(extractQuery(c.q, null, geoIndex))
 			.filter((x) => x.kind === 'dimension' && !x.supersededBy)
 			.map((x) => x.dimension);
-		const filter = Object.assign({}, ...dims.map((d) => d.filter || {}));
+		// sort rides on some intents; test/geoCanvas.sort.test.js covers it
+		const { sortColumn, sortOrder, ...filter } = Object.assign(
+			{},
+			...dims.map((d) => d.filter || {}),
+		);
 		const intents = dims.filter((d) => d.type === 'intent').map((d) => d.value);
 		try {
 			assert.deepEqual(filter, c.filter);
@@ -247,7 +251,7 @@ test('filter links: intents derive price from the profile median', () => {
 		geo,
 		profile,
 	);
-	assert.ok(links.some((l) => l.href === '/property/tx/austin?price=_555300'));
+	assert.ok(links.some((l) => l.href === '/property/tx/austin?price=_555300&sort=price&order=asc'));
 	assert.ok(
 		links.some(
 			(l) => l.label.includes('Near Center') && l.href === null && l.note.includes('needs'),

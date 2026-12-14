@@ -1,5 +1,7 @@
 # School API
 
+> **Runtime removed (2026-12-14):** the app no longer calls the school service and `SCHOOL_API_DOMAIN` is gone. Schools come from `data/schools/<st>.csv` (`server/utils/schoolRows.ts`): the schools section shows top-rated public schools of a city / zip / neighborhood (`searchSchools`) or the nearest public school per level around a point; school search uses `getLocalSchool`. Ratings are frozen in the CSVs. This doc is historical.
+
 Verified 2026-12-01 on the school **stage** host (DS-02). Sample: Austin TX cityId `56860`; point `30.1506,-97.7291`.
 
 ## 1. Summary

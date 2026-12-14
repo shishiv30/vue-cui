@@ -137,7 +137,7 @@ export default [
 	},
 	{
 		q: 'I have a 16yo, need a strong high school in Fairfax VA',
-		places: ['va/fairfax_county'],
+		places: ['va/fairfax'],
 		school: { level: H, minRating: 8 },
 	},
 	{
