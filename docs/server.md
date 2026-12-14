@@ -44,7 +44,6 @@ Router composition in `server/routes/index.ts`:
 SOA prefixes currently mounted in `server/routes/api.soa.ts`:
 
 - `/api/soa/property/<named>`
-- `/api/soa/school/<named>`
 
 No catch-all proxy (it would expose `SOA_API_KEY` to any caller).
 
@@ -90,10 +89,10 @@ Listing SOA → metadata → comp models: [`docs/listing-data-pipeline.md`](docs
 ### SOA API (`/api/soa`)
 
 - Route adapters are split by domain (`property`, `school`).
-- `api.soa.market.ts` (market statistics) and `api.soa.poi.ts` (nearby places) export fetch functions only: no router, no HTTP route. Page configs import them.
+- `api.soa.market.ts` (market statistics) exports fetch functions only: no router, no HTTP route. Page configs import them.
 - Page configs: `home` (`/`, zero upstream calls), `property`, `trends` (`/property/trends/:state/:place`), sitemap configs.
 - Upstream calls are centralized through fetch helpers in `server/controllers/realestate.ts`.
-- No geoarea route or fetch helper in the server; `GEOAREA_API_DOMAIN` is read only by `scripts/sync-geo.mjs`.
+- No geoarea route or fetch helper in the server; no school or POI upstream either: schools and POIs read `data/schools/` and `data/poi/` (`server/utils/schoolRows.ts`, `poiRows.ts`).
 
 ## Data Source Strategy
 

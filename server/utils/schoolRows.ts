@@ -1,0 +1,60 @@
+import { readdirSync, readFileSync } from 'fs';
+import path from 'path';
+import { CsvTable, readCell } from '../../helpers/geoSync.js';
+import { SCHOOL_COLUMNS, type SchoolRow } from '../../helpers/schoolSync.js';
+import { logStep } from '../controllers/realestate.js';
+
+const ROOT = path.join(process.cwd(), 'data/schools');
+const byState = new Map<string, SchoolRow[]>();
+let byId: Map<string, SchoolRow> | null = null;
+
+/** Rows of one state pack (`data/schools/<st>.csv`), loaded once; unknown state → []. */
+export function schoolsOfState(state: string): SchoolRow[] {
+	const st = String(state || '').toLowerCase();
+	if (!/^[a-z]{2}$/.test(st)) return [];
+	let rows = byState.get(st);
+	if (!rows) {
+		try {
+			const table = new CsvTable(readFileSync(path.join(ROOT, `${st}.csv`), 'utf8'));
+			rows = table.rows.map(
+				(r) =>
+					Object.fromEntries(
+						SCHOOL_COLUMNS.map((c) => [c, readCell(table.get(r, c))]),
+					) as SchoolRow,
+			);
+		} catch {
+			rows = []; // state not synced
+		}
+		byState.set(st, rows);
+		logStep('school.rows.load', { state: st, rows: rows.length });
+	}
+	return rows;
+}
+
+/** Every state pack, loaded once (a point search does not know its state). */
+export function allSchoolRows(): SchoolRow[] {
+	return readdirSync(ROOT)
+		.filter((f) => /^[a-z]{2}\.csv$/.test(f))
+		.flatMap((f) => schoolsOfState(f.slice(0, 2)));
+}
+
+/** One school by id, in the old `/baseInfo` shape (no boundaryId), or null. */
+export function getLocalSchool(schoolId: unknown, state?: string) {
+	const id = String(schoolId ?? '');
+	let r = state ? schoolsOfState(state).find((s) => s.id === id) : undefined;
+	if (!r) {
+		if (!byId) byId = new Map(allSchoolRows().map((s) => [s.id, s]));
+		r = byId.get(id);
+	}
+	if (!r) return null;
+	return {
+		id: r.id,
+		name: r.name,
+		state: r.state,
+		level: r.level,
+		type: r.mode,
+		districtName: r.district_name,
+		rating: Number(r.rating) || 0,
+		location: { lat: Number(r.lat), lon: Number(r.lng) },
+	};
+}

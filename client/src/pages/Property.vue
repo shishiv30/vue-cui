@@ -75,6 +75,7 @@
 			:page-size="pageSize"
 			:total-count="articleTotalCount"
 			:href-template="hrefTemplate"
+			:sort-options="sortOptions"
 			@toggle-detail-map="detailMap = !detailMap"
 			@page="onPage"
 		/>
@@ -192,7 +193,8 @@ const detailGeoUrls = computed<GeoUrls>(() => {
 	const zipPath = point?.zipcode && point?.state ? getZipcodePath(point.zipcode, point.state) : '';
 	return {
 		schools: at && geoSectionUrl('schools', at),
-		places: at && geoSectionUrl('places', at),
+		// No POI upstream: the places section stays hidden.
+		places: null,
 		market: zipPath ? geoSectionUrl('market', { path: zipPath }) : null,
 		forSale: at && geoSectionUrl('forSale', { ...at, exclude: id }),
 		sold: at && geoSectionUrl('sold', { ...at, exclude: id }),
@@ -357,17 +359,21 @@ const poiMarker = computed<MapMarker[]>(() => {
 			id: 'poi',
 			position: { lat: poi.lat, lng: poi.lng },
 			title: poi.name,
-			icon: 'icon-mortar-board',
+			icon: poi.type === 'poi' ? 'icon-map-marker' : 'icon-mortar-board',
 			theme: 'major active',
 			poi: true,
-			// the school article: a float card on click, rating circle in place of the photo
-			article: mapSchoolToArticle({
-				name: poi.name,
-				level: poi.level,
-				mode: poi.type,
-				district_name: poi.districtName,
-				rating: poi.rating,
-			}),
+			// a school: its article as a float card (rating circle in place of the photo); a POI
+			// (workplace) pin only shows its name
+			article:
+				poi.type === 'poi'
+					? undefined
+					: mapSchoolToArticle({
+							name: poi.name,
+							level: poi.level,
+							mode: poi.type,
+							district_name: poi.districtName,
+							rating: poi.rating,
+						}),
 		},
 	];
 });
@@ -438,17 +444,47 @@ function openMarkerDetail(marker: MapMarker) {
 	}
 }
 
-// Search url with the current query, minus `index` and the map viewport, plus `extra`.
+// Search url with the current query, minus `index` and the map viewport, plus `extra` ('' drops a key).
 function searchUrl(extra: Record<string, string> = {}) {
 	const params = new URLSearchParams();
 	for (const [key, value] of Object.entries(search.value.query)) {
 		if (['index', 'ne', 'sw', 'zoom'].includes(key)) continue;
 		[value].flat().forEach((item) => item && params.append(key, item));
 	}
-	Object.entries(extra).forEach(([key, value]) => params.set(key, value));
+	Object.entries(extra).forEach(([key, value]) =>
+		value ? params.set(key, value) : params.delete(key),
+	);
 	const text = params.toString().replace(/%2C/g, ',');
 	return `${search.value.path}${text ? `?${text}` : ''}`;
 }
+
+// Sort links in the result title (`?sort=&order=`, see helpers/filter.ts SORT_COLUMNS).
+const SORTS = [
+	{ text: 'Recommended', sort: '', order: '' },
+	{ text: 'Newest', sort: 'new', order: 'desc' },
+	{ text: 'Price: high to low', sort: 'price', order: 'desc' },
+	{ text: 'Price: low to high', sort: 'price', order: 'asc' },
+	{ text: 'Square feet', sort: 'sqft', order: 'desc' },
+	{ text: 'Price / sqft', sort: 'ppsf', order: 'asc' },
+	{ text: 'Lot size', sort: 'lot', order: 'desc' },
+	{ text: 'Beds', sort: 'beds', order: 'desc' },
+	{ text: 'Baths', sort: 'baths', order: 'desc' },
+	{ text: 'Recently updated', sort: 'updated', order: 'desc' },
+];
+const sortOptions = computed(() => {
+	if (inDetail.value) {
+		return [];
+	}
+	const { sort = '', order = '', ne = '', sw = '', zoom = '' } = search.value.query;
+	// The map view stays open: keep its viewport.
+	const viewport = { ne, sw, zoom } as Record<string, string>;
+	const current = sort ? `${sort}-${order === 'asc' ? 'asc' : 'desc'}` : '';
+	return SORTS.map((item) => ({
+		text: item.text,
+		href: searchUrl({ ...viewport, sort: item.sort, order: item.order }),
+		active: (item.sort ? `${item.sort}-${item.order}` : '') === current,
+	}));
+});
 
 // Map ⇄ list on the same geo. The map url adds `ne` / `sw` / `zoom` (the pins' box) to the list url.
 const viewHref = computed(() => {

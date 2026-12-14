@@ -7,11 +7,10 @@ import { afterEach, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createPinia, setActivePinia } from 'pinia';
 import config from '../server/config.js';
-import { mapAssignedSchools, mapCitySchools, mapPlaces } from '../helpers/property.js';
+import { mapAssignedSchools, mapCitySchools } from '../helpers/property.js';
 import {
 	getHomesSection,
 	getMarketSection,
-	getPlacesSection,
 	getSchoolsSection,
 } from '../server/controllers/geoSections.js';
 import apiRouter from '../server/routes/api.js';
@@ -41,44 +40,6 @@ describe('detail mappers', () => {
 			desc: 'Oak Elementary',
 		});
 		assert.equal(mapAssignedSchools({ assignedSchools: [] }), null);
-	});
-
-	test('mapPlaces: tabs by displayOrder, closest per name, meters → mi, title case', () => {
-		const place = (name, categoryId, distance) => ({
-			name,
-			categoryId,
-			distance,
-			poiTypeName: 'EATING PLACES',
-		});
-		const tabs = mapPlaces(
-			{
-				availableCategories: [
-					{ categoryId: 2, categoryName: 'Restaurants', displayOrder: 30 },
-					{ categoryId: 3, categoryName: 'Grocery Stores', displayOrder: 2 },
-					{ categoryId: 5, categoryName: 'Parks', displayOrder: 5 },
-				],
-				places: [
-					place("BETO'S BAR", 2, 1609.344),
-					place("BETO'S BAR", 2, 400),
-					place('SAMPLE MARKET', 3, 800),
-				],
-			},
-			5,
-		);
-		assert.deepEqual(
-			tabs.map((tab) => tab.title),
-			['Grocery Stores', 'Restaurants'],
-		);
-		assert.deepEqual(tabs[1].list.items, [
-			{
-				sub: '0.2 mi',
-				title: 'Eating Places',
-				desc: "Beto's Bar",
-				icon: 'icon-glass',
-				theme: 'major',
-			},
-		]);
-		assert.equal(mapPlaces({ availableCategories: [], places: [] }), null);
 	});
 });
 
@@ -129,8 +90,6 @@ const card = (id) => ({
 function stub(calls) {
 	Object.assign(config, {
 		propertyApiDomain: 'https://property.example.com',
-		schoolApiDomain: 'https://school.example.com',
-		poiApiDomain: 'https://poi.example.com',
 		marketstatisticsApiDomain: 'https://market.example.com',
 	});
 	global.fetch = async (url) => {
@@ -139,51 +98,42 @@ function stub(calls) {
 		const json = (body) => new Response(JSON.stringify(body));
 		if (u.pathname.includes('nearbysearch')) return json({ listings: [card('P1'), card('P2')] });
 		if (u.pathname.includes('nearbysoldsearch')) return json([card('P3')]);
-		if (u.pathname.includes('assignedSchools')) return json({ assignedSchools: [] });
-		if (u.pathname.includes('/schools/sortable'))
-			return json({ schools: [{ name: 'Oak', rating: 8 }] });
-		if (u.host.startsWith('poi')) return json({ availableCategories: [], places: [] });
 		return json({});
 	};
 }
 
 describe('geo sections', () => {
-	test('schools: city path → city top schools (native)', async () => {
+	test('schools: city path → top-rated public schools from the local pack, no upstream', async () => {
 		const calls = [];
 		stub(calls);
 		const schools = await getSchoolsSection({ path: 'tx/pflugerville' });
-		const cityId = getGeoData().city.find((c) => c.path === 'tx/pflugerville').cityId;
-		assert.equal(schools.items[0].desc, 'Oak');
-		assert.ok(
-			calls.some((c) => c.startsWith(`/cities/${cityId}/schools/sortable`)),
-			calls.join(', '),
-		);
+		assert.ok(schools.items.length > 0);
+		assert.ok(schools.items.every((i) => i.title.startsWith('Rating')));
+		assert.equal(calls.length, 0);
 	});
 
 	test('path without native support → null, the geo point is never used', async () => {
 		const calls = [];
 		stub(calls);
 		assert.equal(await getSchoolsSection({ path: 'tx' }), null);
-		assert.equal(await getPlacesSection({ path: 'tx/pflugerville' }), null);
 		assert.equal(await getHomesSection({ path: 'tx/pflugerville' }, 'sale'), null);
 		assert.equal(calls.length, 0);
 	});
 
-	test('point → assigned schools of the point', async () => {
+	test('point → nearest public school per level from the local packs, no upstream', async () => {
 		const calls = [];
 		stub(calls);
-		await getSchoolsSection({ lat: '30.2', lng: '-97.8' });
-		assert.ok(
-			calls.some((c) => c.includes('/locations/30.2%2C-97.8/assignedSchools')),
-			calls.join(', '),
+		const schools = await getSchoolsSection({ lat: '30.2', lng: '-97.8' });
+		assert.deepEqual(
+			schools.items.map((i) => i.sub.split(' · ')[0]),
+			['elementary', 'middle', 'high'],
 		);
+		assert.equal(calls.length, 0);
 	});
 
-	test('point: places by lat/lng; homes drop the excluded listing; no metadata', async () => {
+	test('point: homes drop the excluded listing; no metadata', async () => {
 		const calls = [];
 		stub(calls);
-		await getPlacesSection({ lat: '30.2', lng: '-97.8' });
-		assert.ok(calls.some((c) => c.includes('/latlng/30.2,-97.8/radius/1/categoryids/2,3,5,6')));
 		const forSale = await getHomesSection({ lat: '30.2', lng: '-97.8', exclude: 'P1' }, 'sale');
 		assert.deepEqual(
 			forSale.map((item) => item.id),
@@ -198,7 +148,6 @@ describe('geo sections', () => {
 		const calls = [];
 		stub(calls);
 		assert.equal(await getSchoolsSection({ path: 'tx/nowhere-more' }), null);
-		assert.equal(await getPlacesSection({}), null);
 		assert.equal(await getHomesSection({}, 'sold'), null);
 		assert.equal(await getMarketSection({ path: 'tx' }), null, 'state has no market');
 		assert.equal(calls.length, 0);

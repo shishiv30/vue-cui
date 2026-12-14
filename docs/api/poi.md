@@ -1,5 +1,7 @@
 # POI (places) API
 
+> **Runtime removed (2026-12-14):** the app no longer calls the POI service. No `/api/poi/nearby`, `/api/poi/city`, places geo section or `POI_API_DOMAIN`. Only `npm run sync:poi` reads the poi-service Postgres table to build `data/poi/<st>.csv`. The rest of this doc is the historical contract.
+
 Verified 2026-12-01 on the poi **stage** host (DS-02). Sample point `30.1506,-97.7291` (suburban) and `30.2672,-97.7431` (downtown).
 
 ## 1. Summary
@@ -173,15 +175,22 @@ export function mapPlaces(raw: any, perTab = 5) {
 
 Workplace and category search on the geo canvas (`/geo`). Same flow as school search, no boundary.
 
-| Method | Path                                                | Returns                                                                                                                                        |
-| ------ | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| GET    | `/api/poi/manifest`                                 | `{ format, states: { TX: "<version>" } }`, `no-cache`                                                                                          |
-| GET    | `/api/poi/pack/:state`                              | `{ format, state, version, rows }` anchor rows in `POI_COLUMNS` order (`id,name,category,lat,lng,city,zip`). 404 when the state is not synced. |
-| GET    | `/api/poi/nearby?lat&lng&miles&categories=gym,park` | the places response above, max 20 places. Category **keys** from `helpers/poiCategories.ts`; 400 on bad input, 502 when the upstream fails.    |
+| Method | Path                                                | Returns                                                                                                                                                                                                     |
+| ------ | --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GET    | `/api/poi/manifest`                                 | `{ format, states: { TX: "<version>" } }`, `no-cache`                                                                                                                                                       |
+| GET    | `/api/poi/pack/:state`                              | `{ format, state, version, rows }` anchor rows in `POI_COLUMNS` order (`id,name,category,lat,lng,city,zip`). 404 when the state is not synced.                                                              |
+| GET    | `/api/poi/anchor?name=apple[&lat&lng]`              | `{ rows }` top 5 anchors across all states; with the user's `lat`/`lng` the employer site nearest the user comes first (`POI_COLUMNS` + `state`), for a query that names no place. 400 when name < 2 chars. |
 
 - Categories (~25: key, upstream id, words, Overture types, default radius): `data/comps/poiCategories.js`, read via `helpers/poiCategories.ts`. Ids 2/3/5/6 match upstream; ids ≥ 101 exist on the local poi-service only.
 - Anchors: named employers, campuses, hospitals, airports, malls (`POI_ANCHOR_TYPES`). `npm run sync:poi [-- --state TX]` writes `data/poi/<st>.csv` from the local poi-service table (~284k rows, 52 states).
-- City POIs: `GET /api/poi/city/:state/:city` (e.g. `/api/poi/city/tx/austin`) returns the nearest 60 per type within 5 mi, rows in `POI_COLUMNS` order. 404 unknown city, 502 upstream fails. Client `cityPois(path)` keeps them in IndexedDB `vue-cui` / `poiCity` for 7 days.
+- Category POIs (cafes, gyms, parks): no local source, so category queries return no POIs.
 - Client: `client/src/utils/poiCache.ts` → IndexedDB `vue-cui` / `poi` (shared code with schools: `statePackCache.ts`). Server packs: `csvPacks` in `server/routes/api.ts`.
+- Search page `?poi[]=<id>` (a pack row id, e.g. `curated:nvidia:3`): `server/utils/poiRows.ts` `poiById` → `geo.poi` (type `poi`) → map pin (`icon-map-marker`, name only) and heading "Homes for sale nearby <name>". Same path as a school search, minus the boundary: the geo search and its boundary stay. The geo canvas adds it to its links for a named anchor ("I work at NVIDIA").
 - Parse: `parsePoiQuery(text, places)` in `helpers/poiSearch.ts` → `{ kind: 'anchor' | 'category', name?, categoryIds, radiusMiles }`. Radius: "within N miles" > walking (1) > workplace (3) > category default. Cases: `test/fixtures/poiSearchCases.js`.
+- Employer phrases: "I work at/in/for X", "my wife works for X", "my office is at X" → workplace anchor. A named workplace beats "near me" / "closer to my work".
+- Anchor ranking (`findAnchors`): exact name > brand itself ("Apple - Tantau 14", "Apple Inc", "Apple Park") > starts with > contains. No place typed: popular employers' HQ city / state first (`POI_EMPLOYERS`), then the biggest same-name cluster (~15 km).
+- Nicknames: `POI_ANCHOR_ALIASES` ("msft", "mit", "lax"); used only when no row has that exact name.
+- Sync extras: rows outside `POI_ANCHOR_TYPES` are kept for multi-word alias targets (campus-like types) and `POI_EMPLOYERS` names (office-like types); non-Latin names are dropped. Known HQ gaps (Overture has stores only): see `HQ_GAPS` in `test/poiAnchorHits.test.js`.
+- Curated offices: `data/poi-curated/employers.csv` (HQ + major US sites of `POI_EMPLOYERS`, researched from company sites / filings / Wikipedia, geocoded with OSM Nominatim or the US Census geocoder; `source` column per row). Check: `npx tsx scripts/poi-curated-check.mjs` (known employer, unique `curated:` id, source URL, point in its state). `npm run sync:poi` puts them first in `data/poi/<st>.csv` and drops Overture rows of the same employer within ~300 m. `findAnchors` ranks a `curated:` row above other rows of the same place, so the client IndexedDB packs and `/api/poi/anchor` both prefer them.
+- Coverage test: `test/poiAnchorHits.test.js` (first 1000 anchors per state hit top 1 by name; every alias hits; employers land in the HQ state).
 - Homes near a POI: `poiHref(poi, miles)` → `/property/search?ne&sw&zoom` box search.

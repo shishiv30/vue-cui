@@ -305,6 +305,65 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 			flex: none;
 			margin-left: auto;
 		}
+
+		> .result-sort + .btn {
+			margin-left: 0;
+		}
+	}
+
+	// Sort: plain text + caret; open shows the sort links.
+	.result-sort {
+		position: relative;
+		flex: none;
+		margin-left: auto;
+
+		> summary {
+			cursor: pointer;
+			list-style: none;
+			white-space: nowrap;
+
+			&::-webkit-details-marker {
+				display: none;
+			}
+
+			&::after {
+				content: '';
+				display: inline-block;
+				margin-left: var(--g1);
+				border: 0.3em solid transparent;
+				border-top-color: currentColor;
+				border-bottom-width: 0;
+				vertical-align: middle;
+				transition: transform 0.2s;
+			}
+		}
+
+		&[open] > summary::after {
+			transform: rotate(180deg);
+		}
+
+		> ul {
+			position: absolute;
+			right: 0;
+			z-index: 10;
+			min-width: 12em;
+			margin: var(--g1) 0 0;
+			padding: var(--g1) 0;
+			list-style: none;
+			background: var(--color-bg);
+			border-radius: var(--radius-1);
+			box-shadow: 0 2px 8px rgb(0 0 0 / 15%);
+		}
+
+		a {
+			display: block;
+			padding: var(--g1) var(--g2);
+			white-space: nowrap;
+
+			&.active {
+				font-weight: bold;
+			}
+		}
 	}
 
 	.result-empty {

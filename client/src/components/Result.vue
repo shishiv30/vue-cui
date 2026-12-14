@@ -5,6 +5,14 @@
 			<component :is="asHeading ? 'h1' : 'h2'" v-if="heading" class="f4 text-bold">
 				{{ heading }}
 			</component>
+			<details v-if="sortOptions.length" class="result-sort">
+				<summary>{{ sortText }}</summary>
+				<ul>
+					<li v-for="option in sortOptions" :key="option.href">
+						<a :href="option.href" :class="{ active: option.active }">{{ option.text }}</a>
+					</li>
+				</ul>
+			</details>
 			<button
 				v-if="inDetail && markerCount"
 				class="btn small"
@@ -69,6 +77,8 @@ const props = withDefaults(
 		/** Link template passed to Pagination. `{0}` is the page number. */
 		hrefTemplate?: string;
 		maxLinks?: number;
+		/** Sort links (plain text + caret, opens a list). Empty hides the sort. */
+		sortOptions?: { text: string; href: string; active?: boolean }[];
 	}>(),
 	{
 		heading: '',
@@ -84,6 +94,7 @@ const props = withDefaults(
 		totalCount: 0,
 		hrefTemplate: '',
 		maxLinks: undefined,
+		sortOptions: () => [],
 	},
 );
 
@@ -99,6 +110,10 @@ const pagination = computed<PaginationUiModel>(() => ({
 	hrefTemplate: props.hrefTemplate || undefined,
 	maxLinks: props.maxLinks,
 }));
+
+const sortText = computed(
+	() => props.sortOptions.find((option) => option.active)?.text || props.sortOptions[0]?.text || '',
+);
 
 function resetFilters() {
 	emitPhase('reset.filter');

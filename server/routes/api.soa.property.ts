@@ -2,7 +2,7 @@
 import express from 'express';
 import config from '../config.js';
 import { fetchFromSoa, logStep } from '../controllers/realestate.js';
-import { getLocalSchool, getSchoolBaseInfo } from './api.soa.school.js';
+import { getLocalSchool } from '../utils/schoolRows.js';
 import { boundsAround } from '../../helpers/schoolSearch.js';
 import { geoSlug } from '../../helpers/geo.js';
 import { getNearestCityByLatLng } from '../../helpers/ip.js';
@@ -636,6 +636,32 @@ const NEARBY_NUMERIC_FLAGS = [
 	'isVirtualTourLinkOnly',
 ];
 
+// Our sortColumn (helpers/filter.ts SORT_COLUMNS) → the SOA enum nearbysearch honors (verified:
+// PRICE, DOM, SQFT, PRICEPERSQFT…, order ASC / DESC). onMarketDate desc = fewest days on market.
+// yearBuilt has no SOA enum, so it is dropped.
+const SOA_SORT: Record<string, [string, boolean?]> = {
+	listPrice: ['PRICE'],
+	pricePerSqft: ['PRICEPERSQFT'],
+	sqftSize: ['SQFT'],
+	onMarketDate: ['DOM', true],
+	lotSize: ['LOT_SIZE'],
+	bedroom: ['BEDS'],
+	bathroom: ['BATHS'],
+	updatedAt: ['UPDATED'],
+};
+
+function toSoaSort(body) {
+	const [column, flip] = SOA_SORT[body.sortColumn] || [];
+	if (!column) {
+		delete body.sortColumn;
+		delete body.sortOrder;
+		return;
+	}
+	const asc = (body.sortOrder === 'asc') !== Boolean(flip);
+	body.sortColumn = column;
+	body.sortOrder = asc ? 'ASC' : 'DESC';
+}
+
 export function getSearchHousePayload(geo, filter = { pageSize: 50, pageIndex: 1 }) {
 	let body = {
 		input: getSearchInputByGeo(geo),
@@ -643,6 +669,7 @@ export function getSearchHousePayload(geo, filter = { pageSize: 50, pageIndex: 1
 	};
 	if (filter && typeof filter === 'object') {
 		Object.assign(body, filter);
+		toSoaSort(body);
 		// Rentals need the flag as well as the status, or the upstream returns nothing.
 		if (body.searchPropertyStatus === 'FOR_RENT') {
 			body.isRental = 1;
@@ -730,16 +757,13 @@ const KM_PER_MILE = 1.609344;
 
 export async function searchHouse(geo, filter = null, query = {}) {
 	if (geo?.type === 'school' && geo.schoolId) {
-		// SOA school ids are numeric; anything else never reaches the upstream.
+		// Our school ids are 7 digits (helpers/schoolId.ts); anything else matches no school.
 		if (!/^\d+$/.test(String(geo.schoolId))) {
 			return { listings: [], totalCount: 0 };
 		}
-		// SOA first (boundary); minted open-data ids are unknown there → local CSV (nearby box).
-		let school = await getSchoolBaseInfo(geo.schoolId).catch(() => null);
-		if (!school?.id) {
-			school = getLocalSchool(geo.schoolId, geo.state);
-			if (school) logStep('school.local', { schoolId: school.id });
-		}
+		// Local school packs only (data/schools/<st>.csv); the boundary key is guessed below.
+		const school = getLocalSchool(geo.schoolId, geo.state);
+		if (school) logStep('school.local', { schoolId: school.id });
 		if (!school?.id) {
 			return { listings: [], totalCount: 0 };
 		}

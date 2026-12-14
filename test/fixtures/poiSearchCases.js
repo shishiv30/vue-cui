@@ -12,6 +12,12 @@ export default [
 	},
 	{ q: 'close to my work at UCSF', poi: { kind: 'anchor', name: 'ucsf', radiusMiles: 3 } },
 	{
+		q: 'I want to buy a house closer to my work place,I work in apple',
+		poi: { kind: 'anchor', name: 'apple', radiusMiles: 3 },
+	},
+	{ q: 'i work at google', poi: { kind: 'anchor', name: 'google', radiusMiles: 3 } },
+	{ q: 'my wife works for Dell in austin', poi: { kind: 'anchor', name: 'dell', radiusMiles: 3 } },
+	{
 		q: 'house near my office at Apple Park in Cupertino',
 		poi: { kind: 'anchor', name: 'apple park', radiusMiles: 3 },
 	},

@@ -1,4 +1,5 @@
 // @ts-nocheck
+import { poiById } from '../utils/poiRows.js';
 import { logStep } from './realestate.js';
 import {
 	getGeoPlaceName,
@@ -119,6 +120,8 @@ export default {
 			prId,
 			filter: getFilterByQuery(req.query),
 			status: split.status || String(req.query['propertyStatus[]'] || ''),
+			// `?poi[]=<id>`: a POI pack row (a workplace) pinned on the map and named in the heading.
+			poiId: String([req.query['poi[]'] ?? req.query.poi ?? ''].flat()[0] || ''),
 			// `/property/detail_<id>` page: the list beside it is the listing's zip (or city) + status.
 			listingCity: !geo && !!prId && req.query.listingCity === 'true',
 		};
@@ -164,6 +167,12 @@ export default {
 		const geoIds = getGeoIds(geo, getGeoData());
 		const sections = getGeoSections(geo, geoIds);
 		const fetchListing = prId && !listingRaw;
+		// `?poi[]=`: a POI has no boundary (a school has one), so the geo or map search stays and
+		// the POI is a pin + heading. A school search sets geo.poi itself.
+		const poiRow = geo?.type !== 'school' && payload.poiId ? poiById(payload.poiId) : null;
+		const poiPin = poiRow
+			? { name: poiRow.name, lat: Number(poiRow.lat), lng: Number(poiRow.lng), type: 'poi' }
+			: null;
 		let nearbyRaw;
 		[nearbyRaw, listingRaw, historiesRaw] = await Promise.all([
 			geo || roam ? searchHouse(geo, filter) : Promise.resolve(null),
@@ -210,14 +219,14 @@ export default {
 				filters: filterFields,
 				heading: searchHeading({
 					place,
-					poi: geo?.poi?.name,
+					poi: (geo?.poi ?? poiPin)?.name,
 					propertyTypes: filter?.propertyTypes,
 					status,
 				}),
 				// the map fetches the boundary itself (GET /api/geo-boundary/:key), only when shown
 				// a point-of-interest search (a school) has its own boundary, or none
 				boundaryKey: geo?.poiBoundaryKey || getBoundaryKey(geoIds?.geo ?? geo),
-				poi: geo?.poi ?? null,
+				poi: geo?.poi ?? poiPin,
 				nearby: sections.nearby,
 				geoPath: sections.geoPath,
 				// list status (`sold` / `rental` / ''): with geoPath, the search url a listing closes to

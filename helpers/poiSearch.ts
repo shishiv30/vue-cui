@@ -1,4 +1,10 @@
-import { POI_BRANDS, POI_CATEGORIES, POI_CATEGORY_BY_KEY } from './poiCategories';
+import {
+	POI_ANCHOR_ALIASES,
+	POI_BRANDS,
+	POI_CATEGORIES,
+	POI_CATEGORY_BY_KEY,
+	POI_EMPLOYERS,
+} from './poiCategories';
 import { boundsAround } from './schoolSearch';
 import type { PoiRow } from './poiSync';
 import { mapCoordsQuery } from './url';
@@ -30,10 +36,10 @@ const NEAR =
 	/\b(?:near(?:by)?|close(?:r)? to|next to|walk(?:ing)?(?: distance)?(?: to| from)?|walkable to|commute to|minutes (?:from|to))\s+/i;
 const WALK = /\bwalk(?:ing|able)?\b/i;
 const WORK =
-	/^(?:(?:my|our)\s+)?(?:work|office|job|workplace|employer|company)\s+(?:at|is|in)?\s*/i;
+	/^(?:(?:my|our)\s+)?(?:work\s*place|work|office|job|employer|company)\b\s*(?:at|is|in)?\s*/i;
 const ARTICLE = /^(?:the|a|an|some|good|great|nice|lots of|many)\s+/i;
 const STOP =
-	/\s+(?:in|within|around|at|for|with|under|over|and|or|that|which|so)\b|,|;|\.|\s+\d|$/i;
+	/\s+(?:in|within|around|at|for|with|under|over|and|or|that|which|so|but|i|we|my|our|want|wants|wanna|need|needs|looking|hoping|planning|would|will|sort|sorted)\b|,|;|\.|\s+\d|$/i;
 const WITHIN = /\bwithin\s+(\d+(?:\.\d+)?)\s*(?:mi|mile|miles)\b/i;
 const SCHOOL = /\b(?:schools?|elementary|middle|high school|preschool|pre-?k|kindergarten)\b/i;
 // Words after "near" that are not a named place.
@@ -77,16 +83,32 @@ function trailingCategory(name: string): string | undefined {
 	return WORDS.find(({ w }) => name.endsWith(` ${w}`))?.key;
 }
 
+// "I work at Apple", "my wife works for Google", "my office is in Dell": the employer is the anchor.
+const EMPLOYER =
+	/\b(?:(?:i|we|he|she|they|(?:my|our)\s+[a-z]+)(?:'m| am| are| is)?\s+(?:work(?:s|ing)?|employed)|(?:my|our)\s+(?:work|office|job|workplace|work place|employer|company)\s+is)\s+(?:at|in|for|with|by)\s+/i;
+
 export function parsePoiQuery(text: string, places: string[] = []): PoiQuery | null {
 	const near = text.match(NEAR);
-	if (!near || near.index === undefined) return null;
+	const parsed = near && parseFrom(text, near, false, places);
+	if (parsed) return parsed;
+	const employer = text.match(EMPLOYER);
+	return employer ? parseFrom(text, employer, true, places) : null;
+}
+
+function parseFrom(
+	text: string,
+	near: RegExpMatchArray,
+	employer: boolean,
+	places: string[],
+): PoiQuery | null {
+	if (near.index === undefined) return null;
 	const start = near.index;
 	const from = near.index + near[0].length;
 	const rawTail = text.slice(from);
 	// Category chips end where the POI words end: " in <place>", "within", a comma or a number.
 	const cut = rawTail.search(/\s+(?:in|within)\b|,|;|\.\s|\s+\d/i);
 	const end = from + (cut < 0 ? rawTail.length : cut);
-	const workplace = WORK.test(rawTail);
+	const workplace = employer || WORK.test(rawTail);
 	const tail = rawTail.replace(WORK, '').replace(ARTICLE, '');
 	const lead = from + rawTail.length - tail.length;
 
@@ -158,11 +180,51 @@ export function parsePoiQuery(text: string, places: string[] = []): PoiQuery | n
 	};
 }
 
+/** Normalized anchor name, nicknames expanded ("msft" → "microsoft"). */
+export function anchorName(name: string): string {
+	const want = norm(name);
+	return POI_ANCHOR_ALIASES[want] || want;
+}
+
+// The brand itself: "Apple - Tantau 14", "Apple Inc.", "Apple Park" (not "Apple Valley Airport").
+const BRAND_TAIL =
+	/^\s*(?:[-–—|,:(]|inc\b|corp|co\b|company\b|llc\b|ltd\b|hq\b|headquarters\b|campus\b|park\b|technolog|systems\b|labs?\b|group\b|global\b|computer|motors\b|$)/i;
+
+/** 0 exact name, 1 the brand itself, 2 starts with the name, 3 contains it. */
+function nameRank(raw: string, key: string, want: string): number {
+	if (key === want) return 0;
+	if (!key.startsWith(`${want} `)) return 3;
+	const at = foldGeoText(raw).toLowerCase().indexOf(want.split(' ').pop()!);
+	const tail = at < 0 ? '' : raw.slice(at + want.split(' ').pop()!.length);
+	return BRAND_TAIL.test(tail) ? 1 : 2;
+}
+
+/**
+ * The employer's site nearest the user (`near`): among the brand's own rows (researched offices
+ * first, else rows named like the best hit), the closest one; without `near`, the best hit (HQ).
+ */
+export function nearestAnchorSite<T extends PoiRow>(
+	rows: T[],
+	name: string,
+	near?: { lat: number; lng: number },
+): T | undefined {
+	const top = findAnchors(rows, name, undefined, 300) as T[];
+	if (!near || !top.length) return top[0];
+	const want = anchorName(name);
+	const curated = top.filter((r) => r.id.startsWith('curated:'));
+	const own = curated.length
+		? curated
+		: top.filter((r) => norm(r.name) === want || norm(r.name).startsWith(`${want} `));
+	return (own.length ? own : top).reduce((a, b) =>
+		geoDistance(near, b) < geoDistance(near, a) ? b : a,
+	);
+}
+
 /**
  * Anchors whose name matches (every query word is a name word; exact name first), nearest to
  * `center` first when given. Rows come from the client anchor cache (one state).
  */
-const nameKeys = new WeakMap<PoiRow[], string[]>();
+const nameKeys = new WeakMap<PoiRow[], { list: string[]; set: Set<string> }>();
 
 export function findAnchors(
 	rows: PoiRow[],
@@ -171,9 +233,16 @@ export function findAnchors(
 	size = 5,
 ): PoiRow[] {
 	// Normalized names once per pack (cached on the rows array), not per query.
-	let keys = nameKeys.get(rows);
-	if (!keys) nameKeys.set(rows, (keys = rows.map((r) => norm(r.name))));
-	const want = norm(name);
+	let cached = nameKeys.get(rows);
+	if (!cached) {
+		const list = rows.map((r) => norm(r.name));
+		nameKeys.set(rows, (cached = { list, set: new Set(list) }));
+	}
+	const keys = cached.list;
+	// A nickname expands only when no row is named exactly that ("U of M" in MN stays itself).
+	const typed = norm(name);
+	const want =
+		POI_ANCHOR_ALIASES[typed] && !cached.set.has(typed) ? POI_ANCHOR_ALIASES[typed] : typed;
 	const words = want ? want.split(' ').map((w) => ` ${w} `) : []; // no name: nearest first
 	const box = center ? boundsAround(center.lat, center.lng, center.km || 40) : null;
 	const hits: { r: PoiRow; key: string; d: number }[] = [];
@@ -183,30 +252,75 @@ export function findAnchors(
 			const lng = Number(r.lng);
 			if (lat < box[0] || lat > box[2] || lng < box[1] || lng > box[3]) return;
 		}
-		const have = ` ${keys![i]} `;
+		const have = ` ${keys[i]} `;
 		if (words.every((w) => have.includes(w))) {
-			hits.push({ r, key: keys![i], d: center ? geoDistance(center, r) : 0 });
+			hits.push({ r, key: keys[i], d: center ? geoDistance(center, r) : 0 });
 		}
 	});
+	const rank = new Map(hits.map((h) => [h, want ? nameRank(h.r.name, h.key, want) : 0]));
+	// No center: among equal-rank names the brand's main site wins, the one with most of its rows
+	// within ~15 km ("Google" → Mountain View, not a sales office).
+	const crowd = new Map<(typeof hits)[number], number>();
+	if (want && !center) {
+		const best = Math.min(...rank.values());
+		const top = hits.filter((h) => rank.get(h) === best).slice(0, 800);
+		for (const h of top) {
+			const lat = Number(h.r.lat);
+			const lng = Number(h.r.lng);
+			crowd.set(
+				h,
+				top.filter(
+					(o) => Math.abs(Number(o.r.lat) - lat) < 0.15 && Math.abs(Number(o.r.lng) - lng) < 0.18,
+				).length,
+			);
+		}
+	}
+	// A popular employer with no place typed: its HQ city, then its state (rows with a `state`).
+	const hqAt = !center && POI_EMPLOYERS[want]?.toLowerCase();
+	const hq = (r: PoiRow & { state?: string }) =>
+		!hqAt || !r.state
+			? 0
+			: `${r.city} ${r.state}`.toLowerCase() === hqAt
+				? 2
+				: hqAt.endsWith(` ${r.state.toLowerCase()}`)
+					? 1
+					: 0;
+	// Order of a hit (lower first). HQ city beats the exact name elsewhere ("Walmart
+	// Transportation" in Bentonville wins), a researched office (`curated:` id,
+	// data/poi-curated) beats any other row of the same place, and a name that only contains the
+	// employer never wins.
+	const order = (h: (typeof hits)[number]) => {
+		const r = rank.get(h)!;
+		const curated = h.r.id.startsWith('curated:');
+		if (r === 3) return 13;
+		const at = hq(h.r);
+		if (!at && r === 2 && !curated) return 12;
+		return (at ? (2 - at) * 2 : 4) + (curated ? 0 : 1) + (r ? 0.5 : 0);
+	};
 	return hits
 		.sort(
 			(a, b) =>
-				(want
-					? Number(b.key === want) - Number(a.key === want) || a.key.length - b.key.length
-					: 0) || a.d - b.d,
+				order(a) - order(b) ||
+				(crowd.get(b) || 0) - (crowd.get(a) || 0) ||
+				(want ? a.key.length - b.key.length : 0) ||
+				a.d - b.d,
 		)
 		.slice(0, size)
 		.map((h) => h.r);
 }
 
 /** Home search around a POI: the box of `miles` around it (`/property/search?ne&sw&zoom`). */
-export function poiHref(p: { lat: string | number; lng: string | number }, miles: number): string {
+export function poiHref(
+	p: { id?: string; lat: string | number; lng: string | number },
+	miles: number,
+): string {
 	const lat = Number(p.lat);
 	const lng = Number(p.lng);
 	const [south, west, north, east] = boundsAround(lat, lng, miles * KM_PER_MILE);
 	const zoom = Math.max(10, Math.min(16, Math.round(15 - Math.log2(Math.max(miles, 0.5)))));
 	const q = mapCoordsQuery({ ne: { lat: north, lng: east }, sw: { lat: south, lng: west } }, zoom);
-	return `/property/search?${new URLSearchParams(q)}`;
+	// `poi[]`: the search page pins the POI and names it in the heading
+	return `/property/search?${new URLSearchParams({ ...q, ...(p.id && { 'poi[]': p.id }) })}`;
 }
 
 /** Chip label: "Near Google · 3 mi", "Near Gyms / Parks · 1 mi". */

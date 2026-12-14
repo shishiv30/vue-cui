@@ -582,7 +582,8 @@ export function extractQuery(
 	let changeAt = -1;
 	// Start of the first place named after the last change of mind (set when places resolve).
 	let changeTo = -1;
-	for (const m of lower.matchAll(CHANGE_MIND)) changeAt = m.index!;
+	// the end of the cue: its own words ("no wait") do not negate the place after it
+	for (const m of lower.matchAll(CHANGE_MIND)) changeAt = m.index! + m[0].length;
 	// After a contrast word ("i love austin, that said dallas is cheaper") an earlier liking no
 	// longer wins: it drops to neutral, so a later place takes over. Dislikes stay.
 	let contrastAt = -1;

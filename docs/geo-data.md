@@ -5,9 +5,8 @@ DS-60 design. Verified live 2026-12-01 on the stage geoarea (TX, CA). Goal: add 
 ## 1. Summary
 
 - Local geo = `data/csv/*.csv`, loaded by `data/index.js` (`getGeoData()`).
-- Sync = manual script (`npm run sync:geo`), never at server start or per request.
+- Upstream ids are frozen in `data/csv/*.csv`; `npm run sync:geo` was removed 2026-12-14 (no `GEOAREA_API_DOMAIN`).
 - Output = new id columns in the existing CSVs, committed, reviewed as a diff.
-- Config: env `GEOAREA_API_DOMAIN` (includes service path prefix, needs VPN), `SOA_API_KEY` (header `X-MData-Key`). Script only. No host or key in repo.
 - Contract notes for the three single-lookup endpoints: [api/geoarea-ids.md](api/geoarea-ids.md).
 - All open-data sync steps (geo, school, POI) and order: [open-data-sync.md](open-data-sync.md).
 
@@ -114,7 +113,7 @@ New columns appended to the existing CSVs. Existing columns, including local `id
 - Stable row order, same quoting as today, so a rerun with no upstream change gives no diff.
 - `data/index.js` copies the columns into the records (`cityId`, `countyId`, `nbhdId`). Regenerate the JSON cache in `data/` when CSVs change (loader already regenerates when JSON is missing).
 
-## 6. Script `npm run sync:geo`
+## 6. Script `npm run sync:geo` (removed 2026-12-14, historical)
 
 - Files: `scripts/sync-geo.mjs` (IO, throttle, retry), `helpers/geoSync.ts` (pure match rules, tested in `test/geoSync.test.js`).
 - Run (VPN, `GEOAREA_API_DOMAIN` and `SOA_API_KEY` in `.env.local`):
@@ -185,15 +184,14 @@ School data (`data/schools/<st>.csv`, `npm run sync:schools`), its `/api/school/
 
 ## Data levels and location (REQ-20261212-geo-levels-location)
 
-| Level        | Data                                            | Size (gzip)       | Loaded                           |
-| ------------ | ----------------------------------------------- | ----------------- | -------------------------------- |
-| L1 main geo  | state, county, city, zip, neighborhood (71,690) | 1.6 MB all US     | full sync on `/geo` (`syncGeo`)  |
-| L2 school    | `data/schools/<st>.csv`                         | ~0.3 MB / state   | per state (`syncSchools`)        |
-| L2 anchors   | `data/poi/<st>.csv`                             | CA 1.9 MB         | per state (`syncPois`)           |
-| L2 city POIs | 25 categories, 60 nearest per type within 5 mi  | ~60–100 KB / city | per city (`cityPois`, 7-day TTL) |
+| Level       | Data                                            | Size (gzip)     | Loaded                          |
+| ----------- | ----------------------------------------------- | --------------- | ------------------------------- |
+| L1 main geo | state, county, city, zip, neighborhood (71,690) | 1.6 MB all US   | full sync on `/geo` (`syncGeo`) |
+| L2 school   | `data/schools/<st>.csv`                         | ~0.3 MB / state | per state (`syncSchools`)       |
+| L2 anchors  | `data/poi/<st>.csv`                             | CA 1.9 MB       | per state (`syncPois`)          |
 
 - All POIs (Overture, 17.6M rows) stay server-side in PostGIS; L2 only takes slices near the user's geo.
-- **Use my location** (`/geo` button, `client/src/utils/userLocation.ts`): Geolocation API (lat/lng only, asked on click) → `nearestGeo` on the local index, or `GET /api/geo/nearest?lat&lng` (rounded to 3 decimals) before the first sync. It then syncs that state's school + anchor packs and the city's POIs. The located city is the place of a query that names none. Only the city name is kept (sessionStorage).
+- **Use my location** (`/geo` button, `client/src/utils/userLocation.ts`): Geolocation API (lat/lng only, asked on click) → `nearestGeo` on the local index, or `GET /api/geo/nearest?lat&lng` (rounded to 3 decimals) before the first sync. It then syncs that state's school + anchor packs. The located city is the place of a query that names none. Only the city name is kept (sessionStorage).
 - **Prefetch:** `/property/<st>/…` pages add `<link rel="prefetch">` for that state's school and anchor packs (`packVersion` in `server/routes/api.ts`).
 - **Query animation:** a query's parse + results animation fits `SCENE_CONFIG.queryBudgetMs` (1000 ms); the real work runs during it.
 
@@ -296,3 +294,15 @@ A full-screen canvas report for one free-text query (REQ-20261207-geo-canvas). T
 - An exact 5-digit zip decides the state and beats a typed state ("78717 ca" → Texas); the typed state code is then ignored. County FIPS codes are not searchable.
 - Prefilled items carry `suggested: true` (card class `.geo-results-item.suggested` on `/geo`).
 - `buildGeoIndex` sorts all geos by population once; every derived list (`byType`, `byStateType`, `children`) keeps that order, so prefill never sorts. ~40 ms to build for 71,690 geos; search + prefill ≤ 15 ms.
+
+## GeoCanvas component
+
+`client/src/components/GeoCanvas.vue` (model and event types in `geoCanvasModel.ts`) is the whole geo canvas. It loads and keeps its own data in IndexedDB (`utils/geoCache`, `schoolCache`, `poiCache`, `userLocation`). It never navigates; the host listens:
+
+| Event       | Payload                                                                                                     | When                                       |
+| ----------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| `geoHit`    | `{ query, phase, matches, schools }`                                                                        | A query finished (`completed` / `noMatch`) |
+| `geoChange` | `{ geo, chip? }`                                                                                            | The detail panel moved to a geo            |
+| `nodeClick` | `type`: `link` (`href`, `geo`, `filterId`, `label`), `poi` (`href`, `geo`, `poi`), `school`, `geo`, `bench` | A node or panel link was picked            |
+
+Props: `query` (run on mount), `autofocus` (default `true`), `showResults` (default `true`). The `/geo` page (`pages/GeoCanvas.vue`) opens `link` / `poi` hrefs in a new tab.

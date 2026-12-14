@@ -118,7 +118,7 @@ export type PropertyState = {
 	/** Google encoded polylines, one per ring, of the current geo. */
 	/** Geo boundary key; the map loads the shape from /api/geo-boundary/:key. */
 	boundaryKey: string | null;
-	/** Point-of-interest search (a school): its name and position, pinned on the map. */
+	/** Point-of-interest search (a school, or `?poi[]=` a POI row: type 'poi'): pinned on the map. */
 	poi: {
 		name: string;
 		lat: number;

@@ -6,7 +6,6 @@ import propertyConfig from '../controllers/property.js';
 import {
 	getHomesSection,
 	getMarketSection,
-	getPlacesSection,
 	getSchoolsSection,
 } from '../controllers/geoSections.js';
 import { parseMapCoords } from '../../helpers/url.js';
@@ -21,10 +20,10 @@ import {
 } from '../../helpers/geoQuery.js';
 import { getGeoData } from '../../data/index.js';
 import { CsvTable, readCell } from '../../helpers/geoSync.js';
+import { allPoiRows } from '../utils/poiRows.js';
 import { SCHOOL_COLUMNS, SCHOOL_PACK_FORMAT } from '../../helpers/schoolSync.js';
 import { POI_COLUMNS, POI_PACK_FORMAT } from '../../helpers/poiSync.js';
-import { POI_CATEGORIES, POI_CATEGORY_BY_KEY } from '../../helpers/poiCategories.js';
-import { getNearbyPlaces } from './api.soa.poi.js';
+import { findAnchors, nearestAnchorSite } from '../../helpers/poiSearch.js';
 import { createHash } from 'crypto';
 import fs from 'fs/promises';
 import { readdirSync, readFileSync } from 'fs';
@@ -277,59 +276,31 @@ csvPacks('data/schools', SCHOOL_PACK_FORMAT, SCHOOL_COLUMNS, 'school');
 csvPacks('data/poi', POI_PACK_FORMAT, POI_COLUMNS, 'poi');
 
 /**
- * Places of POI categories near a point (docs/api/poi.md):
- * `/api/poi/nearby?lat=&lng=&miles=&categories=gym,park` (category keys, helpers/poiCategories.ts).
+ * A named anchor with no place typed (`/api/poi/anchor?name=apple`): the best row across every
+ * state pack (brand's main site first), so "I work at Apple" finds Cupertino. Rows: POI_COLUMNS
+ * plus `state`.
  */
-/**
- * Category POIs of one city for the client cache (`/api/poi/city/tx/austin`): the nearest
- * POI_CITY_PER_TYPE of each Overture type within POI_CITY_MILES of the city center, as rows in
- * POI_COLUMNS order with `category` = our category key. Needs the local poi-service.
- */
-const POI_CITY_MILES = 5;
-const POI_CITY_PER_TYPE = 60;
-router.get('/poi/city/:state/:city', async (req, res) => {
-	const path = `${req.params.state}/${req.params.city}`.toLowerCase();
-	const city = getGeoIndex()
-		?.byType.get('city')
-		?.find((g) => g.path === path);
-	if (!city) return res.status(404).json({ error: 'unknown city' });
-	const data = await getNearbyPlaces(
-		city.lat,
-		city.lng,
-		POI_CITY_MILES,
-		POI_CATEGORIES.map((c) => c.id),
-		POI_CITY_PER_TYPE,
-	);
-	if (!data) return res.status(502).json({ error: 'poi upstream failed' });
-	const key = new Map(POI_CATEGORIES.map((c) => [c.id, c.key]));
-	const rows = (data.places || []).map((p) =>
-		[p.id, p.name, key.get(p.categoryId), p.latitude, p.longitude, p.city, p.zipcode].map((v) =>
-			String(v ?? ''),
-		),
-	);
-	logStep('poi.city', { path, count: rows.length });
-	res.set('Cache-Control', 'public, max-age=86400');
-	res.json({ format: POI_PACK_FORMAT, path, rows });
-});
-
-const POI_NEARBY_MAX = 20;
-router.get('/poi/nearby', async (req, res) => {
+router.get('/poi/anchor', (req, res) => {
+	const name = String(req.query.name || '').slice(0, 80);
+	if (name.trim().length < 2) return res.status(400).json({ error: 'bad name' });
+	const allAnchors = allPoiRows();
+	// `lat` / `lng` (the user's location): the employer's site nearest the user, not the HQ.
 	const lat = Number(req.query.lat);
 	const lng = Number(req.query.lng);
-	const miles = Number(req.query.miles || 1);
-	const ids = String(req.query.categories || '')
-		.split(',')
-		.map((key) => POI_CATEGORY_BY_KEY.get(key.trim())?.id)
-		.filter((id): id is number => id !== undefined);
-	if (!(Math.abs(lat) <= 90 && Math.abs(lng) <= 180) || !(miles > 0) || !ids.length) {
-		return res.status(400).json({ error: 'bad lat, lng, miles or categories' });
-	}
-	const data = await getNearbyPlaces(lat, lng, miles, ids);
-	if (!data) return res.status(502).json({ error: 'poi upstream failed' });
-	logStep('poi.nearby', { miles, ids, count: data.places?.length || 0 });
-	res.set('Cache-Control', 'public, max-age=3600');
-	// Nearest first upstream; the client shows a few per place.
-	res.json({ ...data, places: (data.places || []).slice(0, POI_NEARBY_MAX) });
+	const near =
+		req.query.lat && Math.abs(lat) <= 90 && Math.abs(lng) <= 180 ? { lat, lng } : undefined;
+	const best = nearestAnchorSite(allAnchors, name, near);
+	const rows = best
+		? [
+				best,
+				...findAnchors(allAnchors, name, undefined, 5)
+					.filter((r) => r !== best)
+					.slice(0, 4),
+			]
+		: [];
+	logStep('poi.anchor', { count: rows.length });
+	res.set('Cache-Control', 'public, max-age=86400');
+	res.json({ rows });
 });
 
 /** One geo's profile by geo path (`/api/geo/profile/tx/austin`), from data/geo-profile/<path>.json. 404 when none. */
@@ -594,7 +565,6 @@ router.get(/^\/property\/trends\/.+$/, async (req, res) => {
  */
 const GEO_SECTIONS = {
 	schools: getSchoolsSection,
-	places: getPlacesSection,
 	market: getMarketSection,
 	forSale: (query) => getHomesSection(query, 'sale'),
 	sold: (query) => getHomesSection(query, 'sold'),

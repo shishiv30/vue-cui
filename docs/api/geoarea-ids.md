@@ -1,5 +1,7 @@
 # Geoarea id lookups
 
+> **Retired (2026-12-14):** `scripts/sync-geo.mjs` and `npm run sync:geo` are removed; `GEOAREA_API_DOMAIN` is no longer used. The upstream ids in `data/csv/*.csv` are frozen. This doc is historical.
+
 > **Runtime status (DS-62):** the server no longer calls these endpoints. `getGeoIds(geo, getGeoData())` in `helpers/geo.ts` reads the ids from local data (`cityId`, `countyId`, `nbhdId` filled by `npm run sync:geo`, see [../geo-data.md](../geo-data.md)). Same return shape; missing id → 0; no cache needed. Sections 2 to 7 are the upstream reference used by the sync only.
 
 Verified 2026-12-01 on the geoarea **stage** host (DS-02). Sample: Austin TX, zip `78744`, nbhd "Southeast Austin".

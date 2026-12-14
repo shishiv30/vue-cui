@@ -244,3 +244,9 @@ Entry format:
 - Files: `CLAUDE.md`, `.claude/**`, `.cursor/**`, `notes/**`
 - Approvals: user ☑
 ```
+
+## 2026-12-13 GeoCanvas is a component that self-loads data
+
+- What: geo canvas moved from `pages/GeoCanvas.vue` to `components/GeoCanvas.vue`; it emits `geoHit` / `geoChange` / `nodeClick` and never navigates.
+- Why: reuse in `Property.vue` with route changes from events (next step).
+- Exception to folder rule: the component calls `client/src/utils/*Cache` and `/api/geo|poi` itself (user request). Approved by the user.

@@ -31,7 +31,7 @@ curl "http://localhost:3100/latlng/30.2672,-97.7431/radius/1/categoryids/2,3,5,6
 
 Env: `POI_SERVICE_PORT` (default 3100), `POI_DATABASE_URL` (default `postgres://localhost/poi`).
 
-To use it from the app, set `POI_API_DOMAIN=http://localhost:3100` in `.env.local`.
+The app does not call it at runtime. Only `npm run sync:poi` reads its table to build `data/poi/<st>.csv`.
 
 ## 4. Categories and anchors
 

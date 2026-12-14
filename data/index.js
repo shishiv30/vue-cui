@@ -22,7 +22,7 @@ function trimValue(value) {
 	return value.replace(/^[\s"]+|[\s"]+$/g, '');
 }
 
-// Optional upstream id columns (added by `npm run sync:geo`): number, or omitted when empty.
+// Optional upstream id columns (added by the retired sync:geo, frozen): number, or omitted when empty.
 function geoIds(e) {
 	const ids = {};
 	const put = (key, value) => {

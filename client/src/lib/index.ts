@@ -6,6 +6,7 @@ import Donut from '../components/Donut.vue';
 import DropdownCheckbox from '../components/DropdownCheckbox.vue';
 import DropdownRadio from '../components/DropdownRadio.vue';
 import GroupDropdown from '../components/GroupDropdown.vue';
+import GeoCanvas from '../components/GeoCanvas.vue';
 import Header from '../components/Header.vue';
 import Layout from '../components/Layout.vue';
 import Map from '../components/Map.vue';
@@ -37,6 +38,7 @@ export {
 	Donut,
 	DropdownCheckbox,
 	DropdownRadio,
+	GeoCanvas,
 	GroupDropdown,
 	Header,
 	Layout,
@@ -65,11 +67,14 @@ export {
 
 export type { FormEnumOption } from '../components/formEnumOption';
 export type { ArticleUiModel, ArticleField, ArticleAttr } from '../components/articleModel';
+export type { ChartUiModel, ChartSeries, ChartType } from '../components/chartModel';
 export type {
-	ChartUiModel,
-	ChartSeries,
-	ChartType,
-} from '../components/chartModel';
+	GeoCanvasModel,
+	GeoHitEvent,
+	GeoChangeEvent,
+	GeoNodeClickEvent,
+	GeoCanvasPoi,
+} from '../components/geoCanvasModel';
 export type { DonutUiModel, DonutSegment } from '../components/donutModel';
 export type { PaginationUiModel, PaginationItem } from '../components/paginationModel';
 export type {
