@@ -12,13 +12,14 @@ import {
 	RANGE_WORDS,
 	RANGE_UNITS,
 	NUMBER_CUES,
+	TRAVEL_CUES,
 	PRICE_CUES,
 	ACRE_FRACTIONS,
 	STOP_WORDS,
 	PLAIN_PHRASES,
 	WORD_NUMBERS,
 } from '../../data/comps/geoCanvasVocab.js';
-import { GEO_ALIASES } from '../../data/comps/geoAliases.js';
+import { GEO_ALIASES, NAME_SHORT_FORMS } from '../../data/comps/geoAliases.js';
 import { titleCase } from '../geo.js';
 import { parseSchoolQuery } from '../schoolSearch';
 import { parsePoiQuery, poiLabel, travelMatch, type PoiQuery } from '../poiSearch';
@@ -388,7 +389,15 @@ export function parseAmount(text: string): number | null {
 const PLEX_NAME = new RegExp(`^(?:${NUMBER_CUES.plexPrefix.join('|')})plex(?:es)?$`);
 const PLEX_WORDS = new Set(NUMBER_CUES.plexUnit);
 const MULTI_FAMILY = ENTRIES.find((e) => e.dimension?.value === 'multi_family')!.dimension!;
-const MIDPOINT = /\b(?:half ?way|midway|in the middle|in between)\b(?:\s+(?:of|between))?/i;
+const alternation = (list: string[]) =>
+	[...list]
+		.sort((a, b) => b.length - a.length)
+		.map((p) => p.replace(/ /g, '\\s+'))
+		.join('|');
+const MIDPOINT = new RegExp(
+	`\\b(?:${alternation(TRAVEL_CUES.midpoint)})\\b(?:\\s+(?:of|between))?`,
+	'i',
+);
 const BARE_FILLER = new Set(NUMBER_CUES.bareFiller);
 const BARE_NOT_PRICE = new Set(NUMBER_CUES.bareNotPrice);
 const CEILING = new Set(NUMBER_CUES.ceiling);
@@ -552,7 +561,7 @@ function wantOf(
  * name map, once per index. The alias target goes first, so it wins over a same-named town.
  */
 const ALIASED = new WeakSet<GeoIndex>();
-const SHORT: Record<string, string> = { saint: 'st', fort: 'ft', mount: 'mt' };
+const SHORT: Record<string, string> = NAME_SHORT_FORMS;
 function withAliases(index: GeoIndex) {
 	if (ALIASED.has(index)) return index;
 	ALIASED.add(index);
@@ -569,6 +578,8 @@ function withAliases(index: GeoIndex) {
 		if (!item) continue;
 		const list = index.byName.get(alias) || [];
 		index.byName.set(alias, [item, ...list.filter((g) => g !== item)]);
+		// Alias words are place words: never spell-corrected ("cincy", "sactown").
+		for (const w of alias.split(' ')) if (!index.vocab.has(w)) index.vocab.set(w, item.population);
 	}
 	return index;
 }
@@ -644,6 +655,14 @@ export function extractQuery(
 			const pair = [words[i], words[i + 1]];
 			if (pair.some((w) => !/^[a-z]{3,}$/.test(w.norm) || STOP.has(w.norm))) continue;
 			if (geo.byName.has(`${pair[0].norm} ${pair[1].norm}`)) continue;
+			// Part of a longer name ("texas hill country") is not a typo of a two-word one.
+			const before = words[i - 1]?.norm;
+			const after = words[i + 2]?.norm;
+			if (
+				(before && geo.byName.has(`${before} ${pair[0].norm} ${pair[1].norm}`)) ||
+				(after && geo.byName.has(`${pair[0].norm} ${pair[1].norm} ${after}`))
+			)
+				continue;
 			for (const [side, w] of pair.entries()) {
 				const other = pair[1 - side].norm;
 				const fixed = [...geoWords!.keys()].find(
@@ -1095,11 +1114,15 @@ export function extractQuery(
 		// A word of a place name counts whatever its tag ("springs" is tagged a verb).
 		(!SKIP_POS.has(w.pos) || !!geoWords?.has(w.norm)) &&
 		(!/\d/.test(w.norm) || /^\d{5}$/.test(w.norm));
+	// Stop words stay, marked, so a name with one inside matches ("valley of the sun",
+	// "the woodlands"); geoCandidates never takes one on its own.
 	const mentionWords = (): MentionWord[] =>
 		words.map((w, i) =>
 			isContent(w, i)
 				? { norm: w.norm, upper: /^[A-Z]/.test(w.text), corrected: corrected.has(i) }
-				: null,
+				: !used[i] && STOP.has(w.norm)
+					? { norm: w.norm, upper: false, corrected: false, stop: true }
+					: null,
 		);
 	// A town named like a vocabulary phrase ("log cabin") is the property type, not the town.
 	const cands: GeoCandidate[] = (geo ? geoCandidates(geo, mentionWords(), 2) : []).filter(

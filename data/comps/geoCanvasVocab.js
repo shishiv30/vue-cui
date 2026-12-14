@@ -1808,6 +1808,9 @@ export const PLAIN_PHRASES = [
 	'corner lot',
 	'lots of natural light',
 	'99 ranch',
+	// Areas too broad for one place: never a place, never spell-corrected ("norcal" ≠ Normal, IL).
+	'norcal',
+	'socal',
 	'must',
 	'compare',
 	'pet rent',
@@ -1837,4 +1840,24 @@ export const WORD_NUMBERS = {
 	eight: '8',
 	nine: '9',
 	ten: '10',
+};
+
+/**
+ * Travel and area cues (helpers/poiSearch.ts travelMatch, extract.ts midpoint chip).
+ * - units: time words; hours are any unit starting with "h".
+ * - modes: mode words after the time → miles per minute (first match wins; default drive).
+ * - maxMiles: cap of a travel radius. midpoint: words for "the middle of two places".
+ */
+export const TRAVEL_CUES = {
+	lead: ['within', 'under', 'less than'],
+	units: ['minute', 'minutes', 'min', 'mins', 'hour', 'hours', 'hr', 'hrs'],
+	modes: [
+		{ words: ['walk', 'walking', 'by foot', 'on foot'], milesPerMinute: 0.05 },
+		{ words: ['bike', 'biking', 'by bike'], milesPerMinute: 0.2 },
+		{ words: ['by transit', 'by train', 'by bus', 'transit'], milesPerMinute: 0.3 },
+		{ words: ['drive', 'driving', 'by car'], milesPerMinute: 0.5 },
+	],
+	defaultMilesPerMinute: 0.5,
+	maxMiles: 150,
+	midpoint: ['halfway', 'half way', 'midway', 'in the middle', 'in between'],
 };

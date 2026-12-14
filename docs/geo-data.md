@@ -258,6 +258,9 @@ A full-screen canvas report for one free-text query (REQ-20261207-geo-canvas). T
   - Nicknames (nyc, sf, philly, vegas, dc, "washington dc"…) and St / Ft / Mt short forms resolve to their geo.
   - City codes: "la" or "ny" alone is Los Angeles or New York; after a city of that state it is the state ("new orleans la" → Louisiana).
   - Regions ("bay area", "east bay", "peninsula"…) resolve to their main city until regions are a geo type. Full list: `data/comps/geoAliases.js`.
+  - **Config, no code change:** `data/comps/geoAliases.js` holds `GEO_ALIASES` (nicknames and regions → geo path; 130+ entries), `WORD_CODES` (lowercase state codes that are also words) and `NAME_SHORT_FORMS` (saint → st). Travel and midpoint words are `TRAVEL_CUES` in `geoCanvasVocab.js`. Every alias is checked by `test/geoCanvas.useCases.test.js`; a target must be a city or county (a neighborhood scores too low to win).
+  - Names with a stop word inside match ("valley of the sun", "the woodlands"); a stop word alone is never a place.
+  - Too-broad areas ("norcal", "socal") are no place (`PLAIN_PHRASES`).
   - Cases: `GUARDS` in `test/geoCanvas.sentences.test.js`.
 - **Plain-language rules and gaps** (200 use cases): parser rules, travel time → radius, midpoint, POI priority and unsolved cases are in [How people search for property in plain language 200 use cases.md](How%20people%20search%20for%20property%20in%20plain%20language%20200%20use%20cases.md#parser-support). Cases: `test/geoCanvas.useCases.test.js`.
 - **Noise gate and learning** (`client/src/components/geoCanvas/learn.ts`, offline, geo only; `hasSignal` is in `helpers/geoCanvas/extract.ts`):

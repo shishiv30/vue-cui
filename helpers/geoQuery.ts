@@ -1,3 +1,4 @@
+import { WORD_CODES as GEO_WORD_CODES } from '../data/comps/geoAliases.js';
 /**
  * Geo pack + offline search, shared by the server (builds packs) and the client (searches them).
  * A pack is one state's geos as compact rows; the client keeps every pack in IndexedDB.
@@ -434,10 +435,16 @@ export type GeoCandidate = {
 	corrected: boolean;
 };
 export type GeoMention = { item: GeoItem; score: number; parts: GeoCandidate[] };
-export type MentionWord = { norm: string; upper: boolean; corrected: boolean } | null;
+export type MentionWord = {
+	norm: string;
+	upper: boolean;
+	corrected: boolean;
+	/** A stop word: may sit inside a name ("valley of the sun"), never a name alone. */
+	stop?: boolean;
+} | null;
 
 // Two-letter state codes that are also everyday words: a state only when typed in capitals.
-const WORD_CODES = new Set('al co de hi id in la ma me mo ne oh ok or pa'.split(' '));
+const WORD_CODES = new Set(GEO_WORD_CODES);
 /** A mention must score at least this (≈ a 10k town, or a small town in a named state). */
 const MIN_MENTION_SCORE = 4;
 /** Mentions this far below the best one are side noise ("happy" in "so happy … austin tx"). */
@@ -452,13 +459,14 @@ export function geoCandidates(index: GeoIndex, words: MentionWord[], minWords = 
 	for (let i = 0; i < words.length; i++) {
 		for (let n = Math.min(4, words.length - i); n >= minWords; n--) {
 			const run = words.slice(i, i + n);
-			if (run.some((w) => !w)) continue;
+			if (run.some((w) => !w) || run.every((w) => w!.stop)) continue;
 			const text = run.map((w) => w!.norm).join(' ');
 			const zip = n === 1 && /^\d{5}$/.test(text) ? index.byZip.get(text) : undefined;
 			const items = zip ? [zip] : index.byName.get(text);
 			if (!items) continue;
 			const code = n === 1 && run[0]!.norm.length === 2;
-			if (code && WORD_CODES.has(run[0]!.norm) && !run[0]!.upper) {
+			// An alias city listed first ("la" → Los Angeles) is a name, not just a word code.
+			if (code && WORD_CODES.has(run[0]!.norm) && !run[0]!.upper && items[0].type === 'state') {
 				// Lowercase "mo" / "or" counts only right after a place of that state ("springfield mo").
 				const prev = found[found.length - 1];
 				const st = run[0]!.norm.toUpperCase();
