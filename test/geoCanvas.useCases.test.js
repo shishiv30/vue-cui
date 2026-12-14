@@ -51,3 +51,20 @@ test('a room count is not a unit count', () => {
 	const live = extractQuery('3 bed 2 bath in austin', null, index).chips;
 	assert.ok(!live.some((c) => c.dimension?.value === 'multi_family'));
 });
+
+// Every nickname and region in data/comps/geoAliases.js resolves to its own target.
+test('every geo alias resolves to its target', async () => {
+	const { GEO_ALIASES } = await import('../data/comps/geoAliases.js');
+	const wrong = Object.entries(GEO_ALIASES).filter(([alias, path]) => {
+		const places = extractQuery(`homes in ${alias}`, null, index).chips.filter(
+			(c) => c.kind === 'place' && !c.supersededBy,
+		);
+		return places.length !== 1 || places[0].geo.path !== path;
+	});
+	assert.deepEqual(wrong, []);
+});
+
+test('broad areas are no place ("norcal" is not Normal, IL)', () => {
+	for (const q of ['homes in norcal', 'homes in socal'])
+		assert.ok(!extractQuery(q, null, index).chips.some((c) => c.kind === 'place'), q);
+});

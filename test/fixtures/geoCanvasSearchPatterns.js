@@ -70,7 +70,7 @@ export default [
 	{"q": "retirement communities in north carolina", "places": ["nc"], "filter": {}, "intents": ["senior"]},
 	{"q": "assisted living near me", "places": [], "filter": {}, "intents": ["nearMe", "senior"]},
 	{"q": "independent living for seniors in dallas", "places": ["tx/dallas"], "filter": {}, "intents": ["senior"]},
-	{"q": "active adult communities in the villages fl", "places": ["fl"], "filter": {}, "intents": ["senior"]},
+	{"q": "active adult communities in the villages fl", "places": ["fl/the-villages"], "filter": {}, "intents": ["senior"]},
 	{"q": "senior apartments under 1000 in san antonio", "places": ["tx/san-antonio"], "filter": {"maxPrice": 1000}, "intents": ["senior"]},
 	{"q": "one story homes for seniors in sun city az", "places": ["az/sun-city"], "filter": {}, "intents": ["senior", "singleStory"]},
 	{"q": "affordable housing for seniors in los angeles", "places": ["ca/los-angeles"], "filter": {}, "intents": ["senior", "subsidized"]},

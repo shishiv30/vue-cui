@@ -10,7 +10,7 @@ import { meters } from './schoolDiff';
 import type { PoiRow } from './poiSync';
 import { mapCoordsQuery } from './url';
 import { foldGeoText, geoDistance, titleCase } from './geo';
-import { WORD_NUMBERS } from '../data/comps/geoCanvasVocab.js';
+import { WORD_NUMBERS, TRAVEL_CUES } from '../data/comps/geoCanvasVocab.js';
 
 /**
  * POI intent in a search phrase: a named place ("near Google", workplace) or a kind of place
@@ -45,20 +45,17 @@ const STOP =
 	/\s+(?:in|within|around|at|for|with|under|over|and|or|that|which|so|but|like|from|on|to|i|we|my|our|want|wants|wanna|need|needs|looking|hoping|planning|would|will|sort|sorted)\b|,|;|\.|\s+\d|$/i;
 const WITHIN = /\bwithin\s+(\d+(?:\.\d+)?)\s*(?:mi|mile|miles)\b/i;
 // "within 15 minutes", "under 45 minutes by transit", "an hour of", "a 30 minute drive".
-const COUNT_WORDS = Object.keys(WORD_NUMBERS).join('|');
+const either = (list: string[]) =>
+	[...list]
+		.sort((a, b) => b.length - a.length)
+		.map((p) => p.replace(/ /g, '\\s+'))
+		.join('|');
+const TRAVEL_MODES = TRAVEL_CUES.modes.flatMap((m) => m.words);
 const TRAVEL = new RegExp(
-	`\\b(?:(?:within|under|less than)\\s+)?(?:(?:a|an)\\s+)?(\\d+(?:\\.\\d+)?|an?|${COUNT_WORDS})\\s*[- ]?(minutes?|mins?|hours?|hrs?)\\b(?:\\s+(drive|driving|walk|walking|bike|biking|by (?:car|transit|train|bus|bike|foot)))?`,
+	`\\b(?:(?:${either(TRAVEL_CUES.lead)})\\s+)?(?:(?:a|an)\\s+)?(\\d+(?:\\.\\d+)?|an?|${either(Object.keys(WORD_NUMBERS))})\\s*[- ]?(${either(TRAVEL_CUES.units)})\\b(?:\\s+(${either(TRAVEL_MODES)}))?`,
 	'i',
 );
-// Miles per minute by the mode word: walking ~3 mph, bike ~12, transit ~18, else driving ~30.
-const SPEED: [RegExp, number][] = [
-	[/walk|foot/, 0.05],
-	[/bike/, 0.2],
-	[/transit|train|bus/, 0.3],
-	[/^/, 0.5],
-];
-/** Upper bound for a travel-time radius ("3 hours of LA"). */
-const TRAVEL_MAX_MILES = 150;
+const TRAVEL_MAX_MILES = TRAVEL_CUES.maxMiles;
 export type Travel = { miles: number; start: number; end: number };
 /** A travel time in the text as miles and its span ("30 minute drive" → 15), or null. */
 export function travelMatch(text: string): Travel | null {
@@ -67,7 +64,10 @@ export function travelMatch(text: string): Travel | null {
 	const word = m[1].toLowerCase();
 	const n = /^an?$/.test(word) ? 1 : Number((WORD_NUMBERS as Record<string, string>)[word] ?? word);
 	const minutes = /^h/i.test(m[2]) ? n * 60 : n;
-	const speed = SPEED.find(([re]) => re.test((m[3] || '').toLowerCase()))![1];
+	const mode = (m[3] || '').toLowerCase().replace(/\s+/g, ' ');
+	const speed =
+		TRAVEL_CUES.modes.find((t) => t.words.includes(mode))?.milesPerMinute ??
+		TRAVEL_CUES.defaultMilesPerMinute;
 	const miles = Math.min(TRAVEL_MAX_MILES, Math.max(1, Math.round(minutes * speed)));
 	return { miles, start: m.index, end: m.index + m[0].length };
 }
