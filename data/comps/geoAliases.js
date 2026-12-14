@@ -1,7 +1,8 @@
 /**
  * City nicknames and short forms → geo path (geo canvas place resolution, extract.ts).
  * Keys are lowercase, words separated by one space ("st." is already "st").
- * Not here on purpose: "la" (Louisiana's code), "sd" / "sc" (state codes), "frisco" (Frisco, TX).
+ * Regions ("bay area") map to their main city until regions are a geo type.
+ * Not here on purpose: "sd" / "sc" (state codes), "frisco" (Frisco, TX).
  * Saint / Fort / Mount short forms ("st louis", "ft worth", "mt vernon") are added from the data.
  */
 export const GEO_ALIASES = {
@@ -46,4 +47,15 @@ export const GEO_ALIASES = {
 	'emerald city': 'wa/seattle',
 	'sin city': 'nv/las-vegas',
 	'magic city': 'fl/miami',
+	// Two-letter state codes that, alone, mean the city; after a city name they stay the state.
+	la: 'ca/los-angeles',
+	ny: 'ny/new-york',
+	// Regions with no geo of their own → their main city.
+	'bay area': 'ca/san-francisco',
+	'sf bay area': 'ca/san-francisco',
+	'south bay': 'ca/san-jose',
+	'east bay': 'ca/oakland',
+	peninsula: 'ca/san-mateo',
+	'willow glen': 'ca/san-jose',
+	'mission san jose': 'ca/fremont',
 };

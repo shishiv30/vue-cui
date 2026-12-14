@@ -103,6 +103,9 @@ export const POI_CATEGORIES = [
 			'light rail',
 			'transit',
 			'bart',
+			'caltrain',
+			'caltrain station',
+			'station',
 		],
 		types: ['train_station', 'metro_station', 'public_transit_facility_or_service'],
 	},
@@ -121,7 +124,7 @@ export const POI_CATEGORIES = [
 		name: 'Shopping',
 		displayOrder: 17,
 		radiusMiles: 3,
-		words: ['mall', 'malls', 'shopping mall', 'shopping center', 'shopping'],
+		words: ['mall', 'malls', 'shopping mall', 'shopping center', 'shopping', 'shops', 'stores'],
 		types: ['shopping_mall'],
 	},
 	{

@@ -380,7 +380,7 @@ const CASES = [
 	{ round: 13, q: 'cost of rent in seattle', metrics: ['rent'] },
 	// Round 14: intent and lifestyle
 	{ round: 14, q: 'starter homes in columbus', dims: ['budget'] },
-	{ round: 14, q: 'fixer upper houses in baltimore', dims: ['deal'] },
+	{ round: 14, q: 'fixer upper houses in baltimore', dims: ['fixer'] },
 	{ round: 14, q: 'investment property in memphis', dims: ['invest'] },
 	{ round: 14, q: 'cash flow rentals in cleveland', dims: ['invest'] },
 	{ round: 14, q: 'best places to retire in florida', dims: ['senior'] },

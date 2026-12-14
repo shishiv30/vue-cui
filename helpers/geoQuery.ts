@@ -485,6 +485,9 @@ export function geoCandidates(index: GeoIndex, words: MentionWord[], minWords = 
  * state named only to place a kept geo joins that geo ("tx … austin … texas" → Austin, TX).
  */
 /** `prior` adds a learned score per geo (e.g. how often the user picked it). */
+/** Boost a place guard gives a candidate that is no place ("my friend Jackson", "a lake"). */
+export const NOISE_BOOST = -20;
+
 export function pickGeoMentions(
 	cands: GeoCandidate[],
 	prior: (item: GeoItem) => number = () => 0,
@@ -505,9 +508,19 @@ export function pickGeoMentions(
 		(c.corrected ? 1 : 0) +
 		prior(item) +
 		boost(c, item);
+	// How many candidates name a place in each state (an alias city yields to a named state).
+	const statesNamed = new Map<string, number>();
+	for (const c of cands)
+		for (const st of new Set(c.items.map((i) => i.state)))
+			statesNamed.set(st, (statesNamed.get(st) || 0) + 1);
 	const best = cands.map((c) => {
 		// A word that names a state means the state ("utah", not Utah County).
 		const state = c.items.find((i) => i.type === 'state');
+		// An alias city first ("la" → Los Angeles) wins, unless a place in that state is named
+		// too ("new orleans la" → the state code).
+		const aliasFirst =
+			state && c.items[0].type !== 'state' && (statesNamed.get(state.state) || 0) < 2;
+		if (aliasFirst) return { item: c.items[0], score: score(c.items[0], c), parts: [c] };
 		if (state) return { item: state, score: score(state, c), parts: [c] };
 		let item = c.items[0];
 		let top = -Infinity;
@@ -517,7 +530,10 @@ export function pickGeoMentions(
 		}
 		return { item, score: top, parts: [c] };
 	});
-	const places = best.filter((m) => m.item.type !== 'state');
+	// A guarded noise word ("a lake in michigan") is no place, so it never hides the state.
+	const places = best.filter(
+		(m) => m.item.type !== 'state' && boost(m.parts[0], m.item) > NOISE_BOOST,
+	);
 	// A state the user switches to or prefers ("austin. no, change to new york") is a place of its
 	// own, unless a place in it is named too.
 	const picked = (m: (typeof best)[number]) =>

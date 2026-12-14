@@ -213,9 +213,9 @@ import {
 	searchSchoolsOffline,
 } from '../utils/schoolCache';
 import { parseSchoolQuery, schoolNameWords, type SchoolQuery } from '../../../helpers/schoolSearch';
-import { syncPois, findAnchorsOffline } from '../utils/poiCache';
+import { syncPois, findAnchorsOffline, findByCategoryOffline } from '../utils/poiCache';
 import { locateUser, storedUserCity } from '../utils/userLocation';
-import { poiHref, type PoiQuery } from '../../../helpers/poiSearch';
+import { poiHref, midpointOf, type PoiQuery } from '../../../helpers/poiSearch';
 import type { SchoolRow } from '../../../helpers/schoolSync';
 import type { GeoItem } from '../../../helpers/geoQuery';
 import { METRICS } from '../../../data/comps/geoCanvasVocab.js';
@@ -287,10 +287,7 @@ async function useMyLocation() {
 			return;
 		}
 		userGeo.value = near.city;
-		await Promise.allSettled([
-			syncSchools([near.state]),
-			syncPois([near.state]),
-		]);
+		await Promise.allSettled([syncSchools([near.state]), syncPois([near.state])]);
 	} catch {
 		sync.value = 'Location not shared';
 	} finally {
@@ -330,6 +327,7 @@ const schoolNodes = new Map<string, SchoolRow>();
 /** POI link nodes per place: a workplace or the nearest places of a kind. */
 const POI_NODES = 3;
 /** Category search area around a place center; each pick then links homes within its radius. */
+const CATEGORY_MILES = 10;
 /** The clicked node the detail panel floats next to (canvas px); null = docked panel. */
 const anchor = ref<{ x: number; y: number; flip: boolean } | null>(null);
 
@@ -600,6 +598,27 @@ const machine = createQueryMachine({
 				});
 			}
 		}
+		// Search-area links ("within an hour of Austin", "halfway between …") hang under the root.
+		const addLink = (id: string, geo: GeoItem, filterId: string, label: string, href: string) => {
+			nodeEvents.set(id, { type: 'link', href, geo, filterId, label });
+			linkNodes.push({ id, geoId: rootOf.get(geo.path) || geo.path, label });
+		};
+		const radius = result.chips.find((c) => c.dimension?.type === 'radius' && !c.supersededBy);
+		const miles = radius?.dimension?.miles;
+		if (miles) {
+			for (const m of found) {
+				const href = poiHref({ lat: m.geo.lat, lng: m.geo.lng }, miles);
+				addLink(`radius:${m.geo.path}`, m.geo, 'radius', radius!.label, href);
+			}
+		}
+		const midway = result.chips.some((c) => c.dimension?.type === 'midpoint' && !c.supersededBy);
+		if (midway && found.length >= 2) {
+			const [a, b] = found;
+			const mid = midpointOf(a.geo, b.geo);
+			const r = miles ?? mid.miles;
+			const id = `midpoint:${a.geo.path}:${b.geo.path}`;
+			addLink(id, a.geo, 'midpoint', `Midpoint · ${r} mi`, poiHref(mid, r));
+		}
 		const { total, lineDone } = scene.value!.setResults(
 			list,
 			[...geos.values()],
@@ -670,8 +689,9 @@ async function anchorPlace(name: string, near: GeoItem | null): Promise<GeoItem 
 type PoiPick = { id: string; name: string; lat: number; lng: number; miles: number };
 
 /**
- * POIs per matched place: a named anchor from the stored anchor packs (the states sync first).
- * Category POIs (cafes, gyms, parks) have no local source: none.
+ * POIs per matched place from the stored packs (the states sync first): a named anchor (else a
+ * school of that name: "like Harker"), or the places of a kind around the place center. Kinds
+ * the pack does not carry (cafes, parks) give none.
  */
 async function findPois(q: PoiQuery, found: Match[]) {
 	const pick = (id: string, name: string, lat: unknown, lng: unknown): PoiPick => ({
@@ -682,16 +702,26 @@ async function findPois(q: PoiQuery, found: Match[]) {
 		miles: q.radiusMiles,
 	});
 	const byGeo = new Map<string, PoiPick[]>();
-	if (q.kind === 'anchor') {
-		// offline: search what is stored
-		await syncPois([...new Set(found.map((m) => m.geo.state))]).catch(() => {});
-		for (const m of found) {
-			const hits = findAnchorsOffline(q.name!, m.geo.state, m.geo, POI_NODES);
-			byGeo.set(
-				m.geo.path,
-				hits.map((r) => pick(r.id, r.name, r.lat, r.lng)),
-			);
+	if (q.kind === 'category' && q.name) return byGeo;
+	const states = [...new Set(found.map((m) => m.geo.state))];
+	// offline: search what is stored. Schools sync alongside, for a name no POI has ("Harker").
+	const schools = q.kind === 'anchor' ? syncSchools(states).catch(() => {}) : null;
+	await syncPois(states).catch(() => {});
+	for (const m of found) {
+		let rows: { id: string; name: string; lat: string; lng: string }[] =
+			q.kind === 'anchor'
+				? findAnchorsOffline(q.name!, m.geo.state, m.geo, POI_NODES)
+				: findByCategoryOffline(q.categoryIds, m.geo.state, m.geo, CATEGORY_MILES, POI_NODES);
+		if (!rows.length && schools) {
+			await schools;
+			rows = filterSchoolsOffline({ name: q.name!.split(' ') }, m.geo.state)
+				.slice(0, POI_NODES)
+				.map((r) => ({ ...r, id: `school:${r.id}` }));
 		}
+		byGeo.set(
+			m.geo.path,
+			rows.map((r) => pick(r.id, r.name, r.lat, r.lng)),
+		);
 	}
 	return byGeo;
 }
