@@ -18,7 +18,7 @@ The parser learns by rules, not weights: every fix is a vocab word, a cue table 
 1. **SEO** (opus, WebSearch): ~12 real phrases for the round theme → phrase bank. No personal data.
 2. **Cases** (opus): add ~10 cases to `test/geoCanvas.vocab.cases.test.js` with `round: N`; failing feedback cases count too. Use only filter fields from `helpers/filter.ts`; else assert `dims` / `metrics`.
 3. **Baseline**: `npx tsx --test test/geoCanvas.vocab.cases.test.js test/geoCanvas.feedback.cases.test.js`.
-4. **Fix** (sonnet): vocab words → cue tables (`PRICE_CUES`, `NUMBER_CUES`, `RANGE_WORDS`, `STOP_WORDS`, `PLACE_GUARDS`, `PLAIN_PHRASES`) → smallest extract.ts change. Conversion rules are config. Never edit an expectation to pass; report impossible ones and let opus decide.
+4. **Fix** (sonnet): vocab words → cue tables (`PRICE_CUES`, `NUMBER_CUES`, `RANGE_WORDS`, `STOP_WORDS`, `PLACE_GUARDS`, `PLAIN_PHRASES`, `TRAVEL_CUES`; place nicknames and regions → `GEO_ALIASES`, `WORD_CODES`, `NAME_SHORT_FORMS` in `data/comps/geoAliases.js`, target a city or county) → smallest extract.ts change. Conversion rules are config. Never edit an expectation to pass; report impossible ones and let opus decide.
 5. **Verify** (haiku): all `test/geoCanvas*.test.js`, `npm test`, `npm run lint`, `npm run build:vite`.
 6. **Log**: round entry in the round log (cases, before/after, changes, open issues, next theme).
 
