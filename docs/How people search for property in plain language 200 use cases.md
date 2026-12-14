@@ -151,9 +151,9 @@ These 200 queries are written the way people actually type or say them, grouped 
 97. mountain cabin near Lake Tahoe
 98. close to Costco and Trader Joe's
 99. near Asian grocery stores like 99 Ranch
-100.  homes near a dog park
-101.  homes in areas with low crime rates
-102.  house with a view of the city lights
+100. homes near a dog park
+101. homes in areas with low crime rates
+102. house with a view of the city lights
 
 ### Interior features (103–120)
 

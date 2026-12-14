@@ -255,8 +255,11 @@ A full-screen canvas report for one free-text query (REQ-20261207-geo-canvas). T
   - A person cue ("my friend Jackson", "Madison likes…") needs the state named. Guards read the raw typed words, not spelling-corrected ones.
   - A lowercase state code counts right after a city of that state ("springfield mo").
   - A type hint ("city san mateo") stays in the same state; "area" is not a type hint.
-  - Nicknames (nyc, sf, philly, vegas, dc, "washington dc"…) and St / Ft / Mt short forms resolve to their geo; "la" stays Louisiana's code.
+  - Nicknames (nyc, sf, philly, vegas, dc, "washington dc"…) and St / Ft / Mt short forms resolve to their geo.
+  - City codes: "la" or "ny" alone is Los Angeles or New York; after a city of that state it is the state ("new orleans la" → Louisiana).
+  - Regions ("bay area", "east bay", "peninsula"…) resolve to their main city until regions are a geo type. Full list: `data/comps/geoAliases.js`.
   - Cases: `GUARDS` in `test/geoCanvas.sentences.test.js`.
+- **Plain-language rules and gaps** (200 use cases): parser rules, travel time → radius, midpoint, POI priority and unsolved cases are in [How people search for property in plain language 200 use cases.md](How%20people%20search%20for%20property%20in%20plain%20language%20200%20use%20cases.md#parser-support). Cases: `test/geoCanvas.useCases.test.js`.
 - **Noise gate and learning** (`client/src/components/geoCanvas/learn.ts`, offline, geo only; `hasSignal` is in `helpers/geoCanvas/extract.ts`):
   - The whitelist is the geo index itself, refreshed by every data sync. There is no hand-kept blacklist.
   - `hasSignal`: a run with no resolved place chip stays silent (status LISTENING, no bench, graph or bubble).
