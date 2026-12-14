@@ -233,7 +233,7 @@ A full-screen canvas report for one free-text query (REQ-20261207-geo-canvas). T
   - Tokens: numbers stay whole ("$400,000", "300k-500k", "3bd2ba"); words split on `- . / _` ("single-family", "austin.tx").
   - Number phrases (`joinNumbers`): "three beds" → 3, "3/2" → 3 bed 2 bath, "2 to 3 bedrooms", "300-400k" / "300 to 400k" / "$300k to $500k" → a range, "half a million" → 500k, "around 500k" → ±10%, "500k or less" → max.
   - Rent: a price with "/month", "a month" or "rent" nearby adds the Rental status.
-  - Typos: unit and range words fix with one edit from 4 letters ("bedrms", "undr", "rnet"); a two-word name fixes one short word when the pair then names a place ("sna francisco", "las vegs").
+  - Typos: unit and range words fix with one edit from 4 letters ("bedrms", "undr", "rnet"); a two-word name fixes one short word when the pair then names a place ("sna francisco", "las vegs"), not when the pair is part of a longer name ("texas hill country"). Alias and name words are never corrected ("cincy", "sactown").
   - Cases live in `test/fixtures/geoCanvasFilters.js` (one row per keyword → filter).
   - Token stats count filters by their raw words.
 - **Later wins (streaming):**
