@@ -27,7 +27,7 @@ export default [
 	{"q": "homes with garage for sale in chicago", "places": ["il/chicago"], "filter": {}, "intents": ["garage"]},
 	{"q": "houses with basement in minneapolis", "places": ["mn/minneapolis"], "filter": {"propertyTypes": ["single_family"]}, "intents": ["basement"]},
 	{"q": "luxury homes for sale in beverly hills", "places": ["ca/beverly-hills"], "filter": {}, "intents": ["luxury"]},
-	{"q": "fixer upper homes for sale in detroit", "places": ["mi/detroit"], "filter": {}, "intents": ["distressed"]},
+	{"q": "fixer upper homes for sale in detroit", "places": ["mi/detroit"], "filter": {}, "intents": ["fixer"]},
 	{"q": "duplex for sale in sacramento", "places": ["ca/sacramento"], "filter": {"propertyTypes": ["multi_family"]}, "intents": []},
 	{"q": "investment property for sale in memphis", "places": ["tn/memphis"], "filter": {"propertyTypes": ["multi_family"]}, "intents": ["invest"]},
 	{"q": "homes for sale in good school district seattle", "places": ["wa/seattle"], "filter": {}, "intents": []},

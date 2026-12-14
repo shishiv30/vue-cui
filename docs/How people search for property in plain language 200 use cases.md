@@ -6,16 +6,16 @@ Dec 14, 2026 · @Conjee Zou
 
 In 2026, describing a home in plain words has replaced filters as the main way people search. Every major US portal now has a conversational search, and most buyers also ask general AI tools.
 
-| Signal | What it shows |
-| --- | --- |
-| [Bankrate, Dec 2026](https://bankrate.com/mortgages/ai-homebuying-survey/) | 59% of people who shopped for a home or mortgage in the last 12 months used AI tools |
-| [Inman / Pearl survey, Nov 2026](https://www.inman.com/2026/11/30/your-buyers-are-asking-ai-questions-why-arent-they-asking-you/) | 91% of 833 buyers used or would use ChatGPT-style tools to evaluate homes; Zillow says 80%+ of buyers used AI |
-| [Realtor.com survey](https://www.parealtors.org/blog/82-of-americans-use-ai-for-housing-market-information-says-realtor-com/) | 82% use AI for housing info; ChatGPT (67%) and Gemini (54%) lead |
-| [Redfin conversational search](https://www.redfin.com/news/redfin-debuts-conversational-search/) | Back-and-forth chat that refines results, in any language (launched Nov 2025) |
-| [Zillow natural language search](https://zillow.mediaroom.com/2024-09-04-Zillows-AI-powered-home-search-gets-smarter-with-new-natural-language-features) | Search by commute, affordability, schools and points of interest; also an app inside ChatGPT |
-| [Realtor.com RealAssist AI](https://www.inman.com/2026/06/02/realtor-com-gives-buyers-a-hand-with-realassist-ai-feature/) | Gemini-based assistant; reads listing photos (e.g. "ranch style" = one story) |
-| [Homes.com Homes AI](https://www.inman.com/2026/02/17/homes-com-moves-toward-filterless-search-with-ai-assistant/) | Filterless search over listing, school and neighborhood data (Feb 2026) |
-| [Apartments.com Ai report](https://www.inman.com/2026/10/21/what-ai-search-conversations-reveal-about-renters/) | 5.2M sessions (Jun–Oct 2026): 45% spoken by voice, 4% in non-English languages |
+| Signal                                                                                                                                                   | What it shows                                                                                                 |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| [Bankrate, Dec 2026](https://bankrate.com/mortgages/ai-homebuying-survey/)                                                                               | 59% of people who shopped for a home or mortgage in the last 12 months used AI tools                          |
+| [Inman / Pearl survey, Nov 2026](https://www.inman.com/2026/11/30/your-buyers-are-asking-ai-questions-why-arent-they-asking-you/)                        | 91% of 833 buyers used or would use ChatGPT-style tools to evaluate homes; Zillow says 80%+ of buyers used AI |
+| [Realtor.com survey](https://www.parealtors.org/blog/82-of-americans-use-ai-for-housing-market-information-says-realtor-com/)                            | 82% use AI for housing info; ChatGPT (67%) and Gemini (54%) lead                                              |
+| [Redfin conversational search](https://www.redfin.com/news/redfin-debuts-conversational-search/)                                                         | Back-and-forth chat that refines results, in any language (launched Nov 2025)                                 |
+| [Zillow natural language search](https://zillow.mediaroom.com/2024-09-04-Zillows-AI-powered-home-search-gets-smarter-with-new-natural-language-features) | Search by commute, affordability, schools and points of interest; also an app inside ChatGPT                  |
+| [Realtor.com RealAssist AI](https://www.inman.com/2026/06/02/realtor-com-gives-buyers-a-hand-with-realassist-ai-feature/)                                | Gemini-based assistant; reads listing photos (e.g. "ranch style" = one story)                                 |
+| [Homes.com Homes AI](https://www.inman.com/2026/02/17/homes-com-moves-toward-filterless-search-with-ai-assistant/)                                       | Filterless search over listing, school and neighborhood data (Feb 2026)                                       |
+| [Apartments.com Ai report](https://www.inman.com/2026/10/21/what-ai-search-conversations-reveal-about-renters/)                                          | 5.2M sessions (Jun–Oct 2026): 45% spoken by voice, 4% in non-English languages                                |
 
 ## How queries are phrased
 
@@ -151,9 +151,9 @@ These 200 queries are written the way people actually type or say them, grouped 
 97. mountain cabin near Lake Tahoe
 98. close to Costco and Trader Joe's
 99. near Asian grocery stores like 99 Ranch
-100. homes near a dog park
-101. homes in areas with low crime rates
-102. house with a view of the city lights
+100.  homes near a dog park
+101.  homes in areas with low crime rates
+102.  house with a view of the city lights
 
 ### Interior features (103–120)
 
@@ -298,3 +298,56 @@ These 200 queries are written the way people actually type or say them, grouped 
 - [Realtor.com AI survey via PA Realtors](https://www.parealtors.org/blog/82-of-americans-use-ai-for-housing-market-information-says-realtor-com/)
 - [Inman: Realtor.com RealAssist AI](https://www.inman.com/2026/06/02/realtor-com-gives-buyers-a-hand-with-realassist-ai-feature/)
 - [Inman: Homes.com Homes AI](https://www.inman.com/2026/02/17/homes-com-moves-toward-filterless-search-with-ai-assistant/)
+
+## Parser support
+
+All 200 run in `test/geoCanvas.useCases.test.js` (fixture `test/fixtures/useCases200.js`, the reviewed chips per query). Rules added for these cases:
+
+- **City codes**: "LA" or "NY" alone is the city (Los Angeles, New York); after a city it is the state ("New Orleans LA").
+- **Regions** (Bay Area, East Bay, South Bay, Peninsula, Willow Glen, Mission San Jose) map to their main city in `data/comps/geoAliases.js` until regions are a geo type.
+- **Several POIs** in one query: one is used. The workplace first, then a named place, then the category with the lowest `displayOrder` (`data/comps/poiCategories.js`).
+- **Multi family by pattern**: any unit count ("4-plex", "6 unit", "8unit", "12 units") or count word + plex ("duplex", "sixplex") is Multi Family; no fixed word list.
+- **Typed beats implied**: a typed number or property type ("4 bed", "multi-family") is never replaced by a word's implied default ("kids" → 3+ beds, "cash flow" → Investment).
+- **Type or type**: an "or" between two property types keeps both ("house with an ADU, or a lot" → Single Family + Land).
+- **Travel time → radius**: "within 15 minutes", "45 minutes by transit", "within an hour of Austin" become miles (drive 0.5, transit 0.3, bike 0.2, walk 0.05 mi per minute; max 150). With a POI it is the POI radius; without one it is a "Within N mi" link around each place center (`/property/search?ne&sw&zoom`).
+- **Midpoint**: "halfway / midway / in between" with two places links homes around their midpoint, radius a quarter of the distance (≥ 3 mi) or the travel radius.
+- **Kinds without "near"**: "with coffee shops and restaurants" is a category POI; the canvas lists that kind around each place center from the offline pack (none when the pack lacks the kind, or no place is named).
+- **"<kind> like <name>"**: "private schools like Harker" is an anchor search for the name; when no POI matches, a school of that name is used.
+- **Job at**: "relocating for a job at Amazon in Seattle" lists that employer's sites in the place.
+- **Part of a city**: "east San Jose" is the whole city; a real city keeps its name ("South San Francisco").
+- **Bare budget**: a decimal with no unit after a range cue is a price in millions ("go over like 1.6" → ≤ $1.6M, "under 1.2" → ≤ $1.2M); not in rental queries or before miles, hours or similar units.
+
+## Not solved
+
+### Ignored: no listing data field
+
+These give no chip for the wish (and no wrong chip). They need an upstream field first.
+
+| Need                                                                                               | Cases                                |
+| -------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| Financing (FHA, assumable, seller credits, assistance, Mello-Roos)                                 | 27, 29, 30, 33, 35                   |
+| Interior features (kitchen, floors, ceilings, suites, closets, solar, AC, smart home, heat pump)   | 103–113, 114, 116–119                |
+| Layout and style (floors, split level, victorian, Eichler, modern, cul-de-sac, bonus room, office) | 9, 15, 18, 79, 81, 85, 105, 120, 175 |
+| Main-floor bedroom, separate entrance                                                              | 136, 141                             |
+| Outdoor details (corner lot, covered patio, backs onto open space, garden, horses)                 | 125, 126, 129, 131, 132              |
+| Garage count, garage conversion                                                                    | 123, 161                             |
+| Condition (move-in ready, cosmetic, new roof, recent remodel, inspection)                          | 167, 171, 172, 174, 176              |
+| Rental terms (broker fee, move-in date, lease length, pet size or breed)                           | 40, 44, 51, 149, 151, 152            |
+| Investment numbers (cap rate, tenants in place, house hack)                                        | 158, 159, 160                        |
+| Market fields (days on market, coming soon, virtual tour, under asking)                            | 179, 180, 184, 188                   |
+| Area facts (flood zone, ocean or city view, crime, state income tax)                               | 14, 37, 101, 102, 195                |
+
+### Not supported by design
+
+| Need                             | Cases        |
+| -------------------------------- | ------------ |
+| Street names and addresses       | 71, 181, 182 |
+| Multi-state regions (Midwest)    | 166          |
+| "Like this listing", comparables | 183, 197     |
+
+### Open
+
+| Gap                                                                              | Cases      | Now                                              |
+| -------------------------------------------------------------------------------- | ---------- | ------------------------------------------------ |
+| Second POI dropped (by design: one POI, by priority)                             | 142, 194   | first by priority                                |
+| Kinds the offline POI pack does not carry (cafes, parks, restaurants, groceries) | 76, 87, 99 | chip shows, no POI list until the data is synced |

@@ -21,10 +21,11 @@ import {
 import { GEO_ALIASES } from '../../data/comps/geoAliases.js';
 import { titleCase } from '../geo.js';
 import { parseSchoolQuery } from '../schoolSearch';
-import { parsePoiQuery, poiLabel, type PoiQuery } from '../poiSearch';
+import { parsePoiQuery, poiLabel, travelMatch, type PoiQuery } from '../poiSearch';
 import {
 	geoCandidates,
 	pickGeoMentions,
+	NOISE_BOOST,
 	type GeoCandidate,
 	type GeoIndex,
 	type GeoItem,
@@ -52,6 +53,8 @@ export type Dimension = {
 	derive?: 'belowMedian' | 'aboveMedian' | 'nearCenter' | 'awayFromCenter' | 'userLocation';
 	/** Parsed POI search (type 'poi'): the canvas runs it as is. */
 	poi?: PoiQuery;
+	/** Search radius in miles around the place center (type 'radius': "within an hour of Austin"). */
+	miles?: number;
 	/** Upstream field the /property URL cannot carry yet. */
 	needs?: string;
 };
@@ -109,7 +112,7 @@ const PERSON_AFTER = new Set(PLACE_GUARDS.PERSON_AFTER);
 /** A one-word lowercase town smaller than this needs a cue too ("sausalito" alone is too vague). */
 const SMALL_TOWN = 50_000;
 /** Score that removes a candidate outright (not shown, not struck). */
-const NOISE = -20;
+const NOISE = NOISE_BOOST;
 // Part-of-speech tags that are never a keyword or a place (winkNLP universal tags).
 const SKIP_POS = new Set([
 	'VERB',
@@ -152,6 +155,7 @@ for (const e of ENTRIES) {
 // Range and unit words are known words too: never "corrected" ("under" must not become "owner").
 const KNOWN = new Set([
 	...VOCAB,
+	...PLAIN_PHRASES.flatMap((p) => p.split(' ')),
 	...Object.values(RANGE_WORDS)
 		.flat()
 		.flatMap((p) => p.split(' ')),
@@ -286,9 +290,9 @@ function closestWord(word: string, geoWords?: Map<string, number>): string | nul
 
 function splitWords(raw: string, tags: Tag[] | null): Word[] {
 	const words: Word[] = [];
-	// Numbers stay whole ("$400,000", "1.5m", "300k-500k"); words split on - . / _ ("bed2", "single-family").
+	// Letters include accents ("José"). Numbers stay whole ("$400,000", "1.5m", "300k-500k"); words split on - . / _ ("bed2", "single-family").
 	for (const m of raw.matchAll(
-		/\$?\d[\d,]*(?:\.\d+)?[a-z0-9]*(?:-\$?\d[\d,]*(?:\.\d+)?[a-z]*)?|[a-z]+\d+[a-z]+|[a-z]+(?:['’][a-z]+)*/gi,
+		/\$?\d[\d,]*(?:\.\d+)?[a-z0-9]*(?:-\$?\d[\d,]*(?:\.\d+)?[a-z]*)?|[a-z]+\d+[a-z]+|\p{L}+(?:['’]\p{L}+)*/giu,
 	)) {
 		const text = m[0].replace(/,+$/, '');
 		const start = m.index!;
@@ -296,7 +300,11 @@ function splitWords(raw: string, tags: Tag[] | null): Word[] {
 		const tag = tags?.find((t) => t.start >= start && t.start < end);
 		words.push({
 			text,
-			norm: text.toLowerCase().replace(/['’]/g, ''),
+			// Accents fold ("recámaras" → "recamaras", "José" → "jose").
+			norm: text
+				.toLowerCase()
+				.normalize('NFD')
+				.replace(/\p{M}|['’]/gu, ''),
 			start,
 			end,
 			pos: tag?.pos || '',
@@ -377,6 +385,14 @@ export function parseAmount(text: string): number | null {
 	return Number.isFinite(n) ? n * mult : null;
 }
 
+const PLEX_NAME = new RegExp(`^(?:${NUMBER_CUES.plexPrefix.join('|')})plex(?:es)?$`);
+const PLEX_WORDS = new Set(NUMBER_CUES.plexUnit);
+const MULTI_FAMILY = ENTRIES.find((e) => e.dimension?.value === 'multi_family')!.dimension!;
+const MIDPOINT = /\b(?:half ?way|midway|in the middle|in between)\b(?:\s+(?:of|between))?/i;
+const BARE_FILLER = new Set(NUMBER_CUES.bareFiller);
+const BARE_NOT_PRICE = new Set(NUMBER_CUES.bareNotPrice);
+const CEILING = new Set(NUMBER_CUES.ceiling);
+const BUY_MONTHLY = new Set(PRICE_CUES.buyMonthly);
 const POSTFIX_MAX = new Set(['budget', 'max', 'maximum', 'tops', 'cap']);
 const OR_LESS = new Set(['less', 'under', 'below', 'lower', 'cheaper']);
 const MONTH = new Set(['month', 'monthly', 'mo', 'mon']);
@@ -413,6 +429,8 @@ export function benchChips(parsed: Parsed) {
 				: c.dimension?.type === 'intent' ||
 					c.dimension?.type === 'school' ||
 					c.dimension?.type === 'poi' ||
+					c.dimension?.type === 'radius' ||
+					c.dimension?.type === 'midpoint' ||
 					Object.keys(c.dimension?.filter || {}).length > 0,
 	);
 }
@@ -605,7 +623,7 @@ export function extractQuery(
 	// 1. Spelling: unknown content words take the closest vocabulary or geo word.
 	for (const w of words) {
 		if (/\d/.test(w.norm) || STOP.has(w.norm) || KNOWN.has(w.norm) || KNOWN.has(w.lemma)) continue;
-		if (SKIP_POS.has(w.pos) || geoWords?.has(w.norm)) continue;
+		if (SKIP_POS.has(w.pos) || geoWords?.has(w.norm) || PLEX_NAME.test(w.norm)) continue;
 		const fixed = unitWord(w.norm) || correctWord(w.norm, geoWords);
 		if (fixed && fixed !== w.norm) {
 			// An inflection ("closer" → "close") matches the word without counting as a typo.
@@ -697,6 +715,8 @@ export function extractQuery(
 		.find(Boolean);
 	// A rent word lets a small amount be a price ("room for rent under 900").
 	const rentQuery = words.some((x) => x.norm.startsWith('rent'));
+	// A payment word makes a monthly amount a mortgage payment, not a rent.
+	const buyMonthly = words.some((x) => BUY_MONTHLY.has(x.norm));
 	for (let i = 0; i < words.length; i++) {
 		if (used[i]) continue;
 		const w = words[i].norm;
@@ -732,6 +752,19 @@ export function extractQuery(
 				continue;
 			}
 		}
+		// "4-plex", "6 unit", "8unit", "12 units": a unit count makes a multi-family building.
+		if (PLEX_NAME.test(w)) {
+			add('dimension', MULTI_FAMILY.label, i, i, { dimension: MULTI_FAMILY });
+			continue;
+		}
+		const unitCount = /^(\d{1,3})(?:-?(?:plex|unit|units))?$/.exec(w);
+		const unitWord = PLEX_WORDS.has(words[i + 1]?.norm || '');
+		if (unitCount && +unitCount[1] >= 2 && (w !== unitCount[1] || unitWord)) {
+			const to = w !== unitCount[1] ? i : i + 1;
+			add('dimension', MULTI_FAMILY.label, i, to, { dimension: MULTI_FAMILY });
+			i = to;
+			continue;
+		}
 		const roomSpan = /^(\d)-(\d)$/.exec(w);
 		const spanUnit = roomSpan && unitOf(words[i + 1]?.norm);
 		if (roomSpan && spanUnit && spanUnit !== 'either') {
@@ -745,16 +778,18 @@ export function extractQuery(
 		if (amount === null) {
 			// "half acre lot", "under quarter acre": a fraction word before "acre".
 			const fraction = (ACRE_FRACTIONS as Record<string, number>)[w];
-			if (fraction && CUE.acre.has(words[i + 1]?.norm || '')) {
+			// "half an acre": skip the article.
+			const gap = words[i + 1]?.norm === 'an' || words[i + 1]?.norm === 'a' ? 1 : 0;
+			if (fraction && CUE.acre.has(words[i + 1 + gap]?.norm || '')) {
 				const rangeBefore = RANGE_PHRASES.find(
 					(p) => i - p.words.length >= 0 && matchAt(words, i - p.words.length, p.words),
 				);
 				const side = rangeBefore?.side === 'max' ? 'max' : 'min';
 				const start = rangeBefore ? i - rangeBefore.words.length : i;
-				addFilter(`Lot ${bound(side)} ${w} acre`, start, i + 1, {
+				addFilter(`Lot ${bound(side)} ${w} acre`, start, i + 1 + gap, {
 					[`${side}Lot`]: Math.round(fraction * ACRE_SQFT),
 				});
-				i++;
+				i += 1 + gap;
 			}
 			continue;
 		}
@@ -787,14 +822,17 @@ export function extractQuery(
 		// Monthly payment ("2500 a month", "under 2k/mo") → max price.
 		let m = last + 1;
 		if (PRICE_CUES.monthlyLead.includes(words[m]?.norm)) m++;
+		// The month word may lead too: "monthly payment stays under 3500".
+		const monthBefore = () => words.slice(Math.max(0, i - 5), i).some((x) => MONTH.has(x.norm));
 		if (
 			amount >= 500 &&
-			PRICE_CUES.monthly.includes(words[m]?.norm) &&
-			lower.split(/\W+/).some((x) => PRICE_CUES.buyMonthly.includes(x))
+			buyMonthly &&
+			(PRICE_CUES.monthly.includes(words[m]?.norm) || monthBefore())
 		) {
 			const price = amount * PRICE_CUES.monthlyToPrice;
-			addFilter(`Price ≤ ${money(price)}`, before ? from : i, m, { maxPrice: price });
-			i = m;
+			const end = PRICE_CUES.monthly.includes(words[m]?.norm) ? m : last;
+			addFilter(`Price ≤ ${money(price)}`, before ? from : i, end, { maxPrice: price });
+			i = end;
 			continue;
 		}
 		// Words of a cue phrase before the amount (past a link word) or right after it.
@@ -992,6 +1030,32 @@ export function extractQuery(
 			i = last;
 			continue;
 		}
+		// A bare decimal after a range cue is a price in millions ("go over like 1.6", "under 1.2").
+		// Filler words may sit between ("like", "about").
+		const bare =
+			/^\d{1,2}\.\d+$/.test(w) &&
+			amount < 20 &&
+			!scale &&
+			!unit &&
+			!rentQuery &&
+			!BARE_NOT_PRICE.has(words[last + 1]?.norm || '');
+		let cueAt = i;
+		while (bare && cueAt > 0 && BARE_FILLER.has(words[cueAt - 1].norm)) cueAt--;
+		const bareCue =
+			bare &&
+			RANGE_PHRASES.find(
+				(p) => cueAt - p.words.length >= 0 && matchAt(words, cueAt - p.words.length, p.words),
+			);
+		if (bareCue) {
+			const price = Math.round(amount * 1e6);
+			const side = bareCue.side;
+			addFilter(`Price ${bound(side)} ${money(price)}`, cueAt - bareCue.words.length, last, {
+				[`${side}Price`]: price,
+			});
+			if (CEILING.has(bareCue.words.join(' '))) replaces.add(chips.at(-1)!.id);
+			i = last;
+			continue;
+		}
 		if (before && amount >= (rentQuery ? PRICE_CUES.rentMin : 1000)) {
 			// "between 300k and 500k": one span filter.
 			const hiAt =
@@ -1019,6 +1083,7 @@ export function extractQuery(
 	if (
 		rentAt < 0 &&
 		rentWord >= 0 &&
+		!buyMonthly &&
 		chips.some((c) => /Price/.test(Object.keys(c.dimension?.filter || {}).join()))
 	)
 		rentAt = rentWord;
@@ -1311,6 +1376,24 @@ export function extractQuery(
 			},
 		});
 	}
+	// 5d/5e. Search-area chips by character span: a travel time with no POI is a radius around
+	// the place ("within an hour of Austin"); "halfway between A and B" is their midpoint.
+	const areaChip = (type: string, label: string, start: number, end: number, miles?: number) =>
+		chips.push({
+			id: `dimension:${type}:${start}`,
+			kind: 'dimension',
+			label,
+			start,
+			end,
+			original: raw.slice(start, end),
+			corrected: false,
+			dimension: { type, label, value: type, miles },
+		});
+	const travel = poiQuery ? null : travelMatch(raw);
+	if (travel)
+		areaChip('radius', `Within ${travel.miles} mi`, travel.start, travel.end, travel.miles);
+	const mid = MIDPOINT.exec(raw);
+	if (mid) areaChip('midpoint', 'Midpoint', mid.index, mid.index + mid[0].length);
 	// Without the index: runs of remaining content words ("san luis obispo", "austin tx", "78701").
 	let run: number[] = [];
 	const flush = () => {
@@ -1395,6 +1478,8 @@ export function extractQuery(
 		if (c.dimension && !Object.keys(c.dimension.filter || {}).length && want.get(c.id)! < 0)
 			c.supersededBy = c.id;
 	const field = (key: string) => key.replace(/^(min|max)/, '');
+	const explicit = (c: Chip) =>
+		c.dimension!.type === 'range' || c.dimension!.type === 'propertyType';
 	const filterChips = chips.filter((c) => Object.keys(c.dimension?.filter || {}).length);
 	for (const [k, c] of filterChips.entries()) {
 		if (want.get(c.id)! < 0 && !replaces.has(c.id)) {
@@ -1404,6 +1489,9 @@ export function extractQuery(
 		const keys = Object.keys(c.dimension!.filter!);
 		const later = filterChips.slice(k + 1).find((n) => {
 			if (want.get(n.id)! < 0) return false;
+			// A typed number or type ("4 bed", "multi-family") beats a word's implied default
+			// ("kids" → 3+ beds, "cash flow" → multi family + sort).
+			if (explicit(c) && !explicit(n)) return false;
 			// Min and max of one field are one filter: "300k-500k, actually up to 450k" → 450k.
 			const all = Object.keys(n.dimension!.filter!);
 			// A range is replaced by a later bound of its field ("300k-500k, actually up to 450k").
@@ -1414,7 +1502,8 @@ export function extractQuery(
 		});
 		if (!later) continue;
 		const types = c.dimension!.filter!.propertyTypes as string[] | undefined;
-		if (types && listed(c, later)) {
+		// "house with an ADU, or a lot": an "or" between two types keeps both.
+		if (types && (listed(c, later) || /\bor\b/.test(lower.slice(c.end, later.start)))) {
 			// "condo or townhouse": one filter with both types.
 			const merged = [
 				...new Set([...types, ...(later.dimension!.filter!.propertyTypes as string[])]),
