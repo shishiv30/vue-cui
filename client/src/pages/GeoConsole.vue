@@ -19,8 +19,50 @@
 					<span>next flush {{ countdown }}</span>
 					<span v-if="store.engine">engine {{ store.engine }}</span>
 				</div>
+				<Radio
+					v-model="tab"
+					class="admin-tabs"
+					:data="TABS"
+					group-class="group-btn default small"
+				/>
 			</header>
-			<aside class="admin-overview" aria-label="Summary and charts">
+			<section v-if="tab === 'tests'" class="admin-tests" aria-label="Test results">
+				<p v-if="!tests.runAt" class="admin-empty">
+					No test round yet. Run <code>npm run test:geo-report</code>.
+				</p>
+				<template v-else>
+					<p class="admin-tests-sum" :class="{ bad: tests.failed }">
+						Last round {{ tests.runAt.slice(0, 16).replace('T', ' ') }}:
+						{{ tests.total - tests.failed }}/{{ tests.total }} passed
+					</p>
+					<div class="admin-thead admin-tests-head" aria-hidden="true">
+						<span>Result</span>
+						<span>Test</span>
+						<span class="admin-col-time">Created</span>
+					</div>
+					<ul class="admin-rows">
+						<li
+							v-for="t in testRows"
+							:key="t.key"
+							class="admin-row admin-test"
+							:class="t.passed ? 'good' : 'bad'"
+						>
+							<details class="admin-item">
+								<summary class="admin-head">
+									<span class="admin-pill" :class="t.passed ? 'good' : 'bad'">{{
+										t.passed ? 'pass' : 'fail'
+									}}</span>
+									<span class="admin-query" :title="t.name">{{ t.name }}</span>
+									<span class="admin-col-time">{{ t.createdAt.slice(0, 10) }}</span>
+								</summary>
+								<pre class="admin-out"
+									>{{ t.file }} · {{ t.ms }}ms{{ t.error ? `\n${t.error}` : '' }}</pre>
+							</details>
+						</li>
+					</ul>
+				</template>
+			</section>
+			<aside v-show="tab === 'feedback'" class="admin-overview" aria-label="Summary and charts">
 				<div class="admin-kpis">
 					<div class="admin-kpi" :class="{ changed: changed.total }">
 						<span>Total</span><strong>{{ loading ? '-' : stats.total }}</strong>
@@ -49,7 +91,7 @@
 					</div>
 				</details>
 			</aside>
-			<section class="admin-feed" aria-label="Records">
+			<section v-show="tab === 'feedback'" class="admin-feed" aria-label="Records">
 				<div class="admin-filters">
 					<Select v-model="dayModel" class="admin-day" :data="dayOptions" label="Day" />
 					<Radio v-model="rating" :data="RATINGS" label="Rating" group-class="group-btn default" />
@@ -74,8 +116,7 @@
 				<template v-else>
 					<div class="admin-thead" aria-hidden="true">
 						<span>Rating</span>
-						<span>Query</span>
-						<span class="admin-col-out">Parsed</span>
+						<span>Input</span>
 						<span class="admin-col-time">Time</span>
 						<span></span>
 					</div>
@@ -84,32 +125,49 @@
 							v-for="r in visible"
 							:key="r.id"
 							class="admin-row"
-							:class="[r.rating, { flipped: r.labeledBy === 'admin', new: fresh.has(r.id) }]"
+							:class="[
+								r.rating,
+								{ flipped: r.labeledBy === 'admin', resolved: r.resolved, new: fresh.has(r.id) },
+							]"
 						>
 							<details class="admin-item">
 								<summary class="admin-head">
 									<span class="admin-pill" :class="r.rating">{{ r.rating }}</span>
-									<span class="admin-query">
-										<span v-if="r.labeledBy === 'admin'" class="admin-pill admin-tag">admin</span>
-										{{ r.input.query }}
+									<span class="admin-query" :title="inputText(r)">
+										<span v-if="r.resolved" class="admin-pill admin-tag">resolved</span>
+										<span v-else-if="r.labeledBy === 'admin'" class="admin-pill admin-tag"
+											>admin</span
+										>
+										<span class="admin-input">{{ inputText(r) }}</span>
+										<button
+											v-if="r.rating === 'bad'"
+											type="button"
+											class="btn small admin-copy"
+											:class="{ selected: copied === r.id }"
+											:aria-label="copied === r.id ? 'Copied' : 'Copy input'"
+											:title="copied === r.id ? 'Copied' : 'Copy input'"
+											@click.prevent.stop="copyInput(r)"
+										>
+											<i :class="copied === r.id ? 'icon-check' : 'icon-copy'"></i>
+										</button>
 									</span>
-									<span class="admin-col-out">{{ chipsSummary(r) }}</span>
 									<span class="admin-col-time">{{ r.ts.slice(11, 16) }}</span>
 								</summary>
 								<div class="admin-detail">
-									<span class="admin-chips">{{ chipsSummary(r) }}</span>
+									<span class="admin-chips">{{
+										r.output ? chipsSummary(r) || 'empty' : 'no search'
+									}}</span>
+									<pre class="admin-out">{{ JSON.stringify(r.output, null, 2) }}</pre>
 									<Textbox v-model="notes[r.id]" class="admin-note" label="Note" />
 									<div class="admin-actions">
+										<button type="button" class="btn small" @click="saveNote(r)">Save note</button>
 										<button
-											v-for="opt in LABELS"
-											:key="opt"
 											type="button"
-											class="btn small"
-											:class="{ selected: r.rating === opt }"
-											:disabled="r.rating === opt"
-											@click="label(r, opt)"
+											class="btn small major"
+											:disabled="r.resolved || fixing === r.id"
+											@click="fix(r)"
 										>
-											{{ opt === 'good' ? 'Good' : 'Bad' }}
+											{{ r.resolved ? 'Resolved' : 'Mark fixed' }}
 										</button>
 									</div>
 								</div>
@@ -164,7 +222,19 @@ const FALSE_WARN_PERCENT = 20;
 const NEAR_TOP = 80;
 const NEW_MS = 3000;
 const FLASH_MS = 800;
-const LABELS = ['good', 'bad'] as const;
+const TABS = [
+	{ value: 'feedback', text: 'Feedback' },
+	{ value: 'tests', text: 'Tests' },
+];
+type TestRow = {
+	key: string;
+	file: string;
+	name: string;
+	passed: boolean;
+	ms: number;
+	error?: string;
+	createdAt: string;
+};
 const RATINGS = [
 	{ value: '', text: 'All' },
 	{ value: 'good', text: 'Good' },
@@ -176,6 +246,18 @@ const authed = ref(false);
 const token = ref('');
 const error = ref('');
 const rating = ref('');
+const tab = ref('feedback');
+const tests = ref<{ runAt: string | null; total: number; failed: number; tests: TestRow[] }>({
+	runAt: null,
+	total: 0,
+	failed: 0,
+	tests: [],
+});
+// Failed first, then the run order.
+const testRows = computed(() => [
+	...tests.value.tests.filter((t) => !t.passed),
+	...tests.value.tests.filter((t) => t.passed),
+]);
 const search = ref('');
 const offset = ref(0);
 const notes = reactive<Record<string, string>>({});
@@ -194,7 +276,7 @@ const filtered = computed(() => {
 	return store.records.filter(
 		(r) =>
 			(!rating.value || r.rating === rating.value) &&
-			(!q || r.input.query.toLowerCase().includes(q)),
+			(!q || inputText(r).toLowerCase().includes(q)),
 	);
 });
 const visible = computed(() => filtered.value.slice(offset.value, offset.value + MAX));
@@ -237,6 +319,17 @@ const donutModel = computed<DonutUiModel>(() => ({
 }));
 
 watch([rating, search], () => (offset.value = 0));
+watch(tab, (t) => t === 'tests' && void loadTests());
+
+/** Row text: the searched query, else the raw text that never ran. */
+function inputText(r: AdminRecord) {
+	return r.input.query || r.input.raw || '';
+}
+
+async function loadTests() {
+	const res = await fetch('/api/admin/geo-canvas/tests').catch(() => null);
+	if (res?.ok) tests.value = await res.json();
+}
 
 // New live records: highlight at top, else count them in the "N new" pill.
 watch(
@@ -335,14 +428,43 @@ async function login() {
 	else error.value = res.status === 404 ? 'Admin is off' : 'Invalid token';
 }
 
-async function label(r: AdminRecord, next: 'good' | 'bad') {
+const fixing = ref('');
+const copied = ref('');
+
+/** Copy the row input; the icon shows a check for a moment. */
+function copyInput(r: AdminRecord) {
+	navigator.clipboard
+		?.writeText(inputText(r))
+		.then(() => {
+			copied.value = r.id;
+			setTimeout(() => copied.value === r.id && (copied.value = ''), FLASH_MS * 2);
+		})
+		.catch(() => {});
+}
+
+async function saveNote(r: AdminRecord) {
+	const note = notes[r.id]?.trim();
+	if (!note) return;
 	const res = await fetch('/api/admin/geo-canvas/label', {
 		method: 'POST',
 		headers: { 'Content-Type': 'application/json' },
-		body: JSON.stringify({ id: r.id, rating: next, note: notes[r.id] || undefined }),
+		body: JSON.stringify({ id: r.id, note }),
 	});
-	if (res.ok) {
-		store.applyLabel(r.id, next);
+	if (res.ok) store.applyLabel(r.id, { note });
+}
+
+/** Fixed: the server adds a test case from the current parser output, then marks it resolved. */
+async function fix(r: AdminRecord) {
+	fixing.value = r.id;
+	const note = notes[r.id]?.trim() || undefined;
+	const res = await fetch('/api/admin/geo-canvas/fix', {
+		method: 'POST',
+		headers: { 'Content-Type': 'application/json' },
+		body: JSON.stringify({ id: r.id, day: r.ts.slice(0, 10), note }),
+	}).catch(() => null);
+	fixing.value = '';
+	if (res?.ok) {
+		store.applyLabel(r.id, { resolved: true, note });
 		emitPhase('labeled', 'adminGeoCanvas', null);
 	}
 }

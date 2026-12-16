@@ -22,6 +22,9 @@ import {
 import { GEO_ALIASES, NAME_SHORT_FORMS } from '../../data/comps/geoAliases.js';
 import { titleCase } from '../geo.js';
 import { parseSchoolQuery } from '../schoolSearch';
+import { proximityHits } from './proximity';
+import { alt } from './regex';
+import { CLAUSE } from './spans';
 import { parsePoiQuery, poiLabel, travelMatch, type PoiQuery } from '../poiSearch';
 import {
 	geoCandidates,
@@ -389,15 +392,7 @@ export function parseAmount(text: string): number | null {
 const PLEX_NAME = new RegExp(`^(?:${NUMBER_CUES.plexPrefix.join('|')})plex(?:es)?$`);
 const PLEX_WORDS = new Set(NUMBER_CUES.plexUnit);
 const MULTI_FAMILY = ENTRIES.find((e) => e.dimension?.value === 'multi_family')!.dimension!;
-const alternation = (list: string[]) =>
-	[...list]
-		.sort((a, b) => b.length - a.length)
-		.map((p) => p.replace(/ /g, '\\s+'))
-		.join('|');
-const MIDPOINT = new RegExp(
-	`\\b(?:${alternation(TRAVEL_CUES.midpoint)})\\b(?:\\s+(?:of|between))?`,
-	'i',
-);
+const MIDPOINT = new RegExp(`\\b(?:${alt(TRAVEL_CUES.midpoint)})\\b(?:\\s+(?:of|between))?`, 'i');
 const BARE_FILLER = new Set(NUMBER_CUES.bareFiller);
 const BARE_NOT_PRICE = new Set(NUMBER_CUES.bareNotPrice);
 const CEILING = new Set(NUMBER_CUES.ceiling);
@@ -446,11 +441,6 @@ export function benchChips(parsed: Parsed) {
 
 // ---------- want score: how much the user wants a place / filter (clause-local cues) ----------
 
-const alt = (list: string[]) =>
-	[...list]
-		.sort((a, b) => b.length - a.length)
-		.map((p) => p.replace(/ /g, '\\s+'))
-		.join('|');
 // A "don't want" cue directly before the chip (one non-number filler word at most: "not in austin").
 const NEG_BEFORE = new RegExp(
 	`\\b(?:${alt(WANT_CUES.NEG_BEFORE)})\\s+(?:(?:in|near|the|a|an|to|around|by)\\s+)?$`,
@@ -481,11 +471,6 @@ function negNear(
 	const m = NEG_WORD.exec(before);
 	return !!m && clear(offset + m.index, start);
 }
-// "anything but X" keeps its "but" (it is a negation, not a new clause).
-const CLAUSE = new RegExp(
-	`[,;.!?…]|(?<!\\b(?:anything|anywhere|all)\\s)\\b(?:${alt(WANT_CUES.CONTRAST)})\\b`,
-	'g',
-);
 const CONTRAST = new RegExp(
 	`(?<!\\b(?:anything|anywhere|all)\\s)\\b(?:${alt(WANT_CUES.CONTRAST)})\\b`,
 	'g',
@@ -496,17 +481,6 @@ const COMPARE_WORSE = new RegExp(`\\b(?:${alt(WANT_CUES.COMPARE_WORSE)})\\b`);
 const COMPARE_BEATS = new RegExp(
 	`(?:^|\\s)(?:${alt(WANT_CUES.COMPARE_BEATS).replace('>', '>(?=\\s)')})\\s*$`,
 );
-/** Clause ranges [start, end) of a query: the spans the NLP worker scores for sentiment. */
-export function clauseSpans(text: string): [number, number][] {
-	const spans: [number, number][] = [];
-	let a = 0;
-	for (const m of text.toLowerCase().matchAll(CLAUSE)) {
-		if (m.index! > a) spans.push([a, m.index!]);
-		a = m.index! + m[0].length;
-	}
-	if (text.length > a) spans.push([a, text.length]);
-	return spans;
-}
 // Sentiment fallback (winkNLP clause score) when no cue word decides: a clearly negative clause
 // with no filter in it ("dallas feels sketchy") excludes its place; a clearly positive one prefers it.
 const MOOD_NEG = -0.2;
@@ -1107,6 +1081,14 @@ export function extractQuery(
 	)
 		rentAt = rentWord;
 	if (rentAt >= 0) addFilter('Rental', rentAt, rentAt, { searchPropertyStatus: 'FOR_RENT' });
+	// 2b. "Near" phrases: a school claims its words, so no place chip comes from them ("Austin"
+	// in "near austin high school"). Near Me stays with the vocabulary (§4); an employer's
+	// place words stay (§5c drops them only when they are the anchor's name).
+	const hits = proximityHits(raw, lower, wantAt);
+	for (const h of hits.filter((n) => n.kind === 'school'))
+		words.forEach((w, k) => {
+			if (w.start >= h.target[0] && w.end <= h.target[1]) used[k] = true;
+		});
 	// 3. Multi-word geo names claim their words before the vocabulary ("salt lake city").
 	const isContent = (w: Word, i: number) =>
 		!used[i] &&
@@ -1327,28 +1309,43 @@ export function extractQuery(
 	// 5b. School words ("Elsa England Elementary School", "rate > 8 middle school") are one keyword.
 	// A capitalized school name is not a place: the places inside it are dropped.
 	const schoolQuery = parseSchoolQuery(raw);
-	if (schoolQuery) {
-		const named = raw.match(
-			/(?:[A-Z][\w'.-]*\s+){1,4}(?:(?:Elementary|Middle|High|Primary|Intermediate)\s+)?(?:School|Academy)\b/,
-		);
+	const schoolHit = hits.find((h) => h.kind === 'school');
+	if (schoolQuery || schoolHit) {
+		// The cue's school; else a capitalized name ("Elsa England Elementary School").
+		const span = (m: RegExpMatchArray | null) =>
+			m && { start: m.index!, end: m.index! + m[0].length, text: m[0] };
+		const named = schoolHit
+			? {
+					start: schoolHit.target[0],
+					end: schoolHit.target[1],
+					text: raw.slice(...schoolHit.target),
+				}
+			: span(
+					raw.match(
+						// "… School" / "… Academy", or a level word alone ("Elsa England Elementary", "Westlake High").
+						/(?:[A-Z][\w'.-]*\s+){1,4}(?:(?:Elementary|Middle|High|Primary|Intermediate)(?:\s+(?:School|Academy))?|School|Academy)\b/,
+					),
+				);
 		const hit =
 			named ||
-			raw.match(
-				/\b(?:(?:elementary|middle|high|primary|junior high|pre-?k|preschool)\s+)?schools?\b/i,
-			);
+			(schoolQuery &&
+				span(
+					raw.match(
+						/\b(?:(?:elementary|middle|high|primary|junior high|pre-?k|preschool)\s+)?schools?\b/i,
+					),
+				));
 		if (hit) {
-			const start = hit.index!;
-			const end = start + hit[0].length;
+			const { start, end } = hit;
 			const overlaps = (c: Chip) => c.start < end && c.end > start;
 			// "school district" is already a metric chip; a bare "school" metric gives way to this one.
 			const metrics = chips.filter((c) => c.kind === 'metric' && overlaps(c));
-			if (named || metrics.every((c) => c.end - c.start <= hit[0].length)) {
+			if (named || metrics.every((c) => c.end - c.start <= end - start)) {
 				const label = named
-					? hit[0]
+					? hit.text
 					: [
-							(schoolQuery.level || []).map(titleCase).join(' / '),
+							(schoolQuery?.level || []).map(titleCase).join(' / '),
 							'School',
-							schoolQuery.minRating ? `· ${schoolQuery.minRating}+` : '',
+							schoolQuery?.minRating ? `· ${schoolQuery.minRating}+` : '',
 						]
 							.filter(Boolean)
 							.join(' ');
@@ -1362,7 +1359,7 @@ export function extractQuery(
 					label,
 					start,
 					end,
-					original: hit[0],
+					original: hit.text,
 					corrected: false,
 					dimension: { type: 'school', label, value: 'school' },
 				});
@@ -1374,6 +1371,7 @@ export function extractQuery(
 	const poiQuery = parsePoiQuery(
 		raw,
 		chips.filter((c) => c.kind === 'place' && c.geo).map((c) => c.original),
+		hits,
 	);
 	if (poiQuery) {
 		const { start } = poiQuery;

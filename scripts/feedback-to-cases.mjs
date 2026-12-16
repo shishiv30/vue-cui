@@ -29,7 +29,10 @@ export function parseLines(lines) {
 
 export function toCases(lines, labelLines = []) {
 	const byQuery = new Map();
-	const records = parseLines(lines).filter((r) => r?.v === 1 && r.input?.query);
+	// A vote on typed text that never ran (`searched: false`) has no query: replay its raw text.
+	const records = parseLines(lines)
+		.filter((r) => r?.v === 1 && (r.input?.query || r.input?.raw))
+		.map((r) => (r.input.query ? r : { ...r, input: { ...r.input, query: r.input.raw } }));
 	const original = new Map(records.map((r) => [r.id, r.rating]));
 	const labeled = applyLabels(records, parseLines(labelLines));
 	const votes = new Map();

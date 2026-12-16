@@ -191,9 +191,9 @@ School data (`data/schools/<st>.csv`, `npm run sync:schools`), its `/api/school/
 | L2 anchors  | `data/poi/<st>.csv`                             | CA 1.9 MB       | per state (`syncPois`)          |
 
 - All POIs (Overture, 17.6M rows) stay server-side in PostGIS; L2 only takes slices near the user's geo.
-- **Use my location** (`/geo` button, `client/src/utils/userLocation.ts`): Geolocation API (lat/lng only, asked on click) → `nearestGeo` on the local index, or `GET /api/geo/nearest?lat&lng` (rounded to 3 decimals) before the first sync. It then syncs that state's school + anchor packs. The located city is the place of a query that names none. Only the city name is kept (sessionStorage).
+- **User location** (no button; asked when a query needs the user's place, `client/src/utils/userLocation.ts`): Geolocation API (lat/lng only) → `nearestGeo` on the local index, or `GET /api/geo/nearest?lat&lng` (rounded to 3 decimals) before the first sync. It then syncs that state's school + anchor packs. The located city is the place of a query that names none. Only the city name is kept (sessionStorage); the point stays in memory for the page (`userPoint()`). A "near me" query adds a "Near you · N mi" link (homes within 2 mi of the point, or the typed radius). Denied / unavailable: a notice asks to allow location.
 - **Prefetch:** `/property/<st>/…` pages add `<link rel="prefetch">` for that state's school and anchor packs (`packVersion` in `server/routes/api.ts`).
-- **Query animation:** a query's parse + results animation fits `SCENE_CONFIG.queryBudgetMs` (1000 ms); the real work runs during it.
+- **Query animation:** a query's parse + results animation fits `SCENE_CONFIG.queryBudgetMs` (2000 ms); the real work runs during it.
 
 ## Geo page (`/geo`, canvas + results; `/geo/canvas` redirects)
 
@@ -265,7 +265,7 @@ A full-screen canvas report for one free-text query (REQ-20261207-geo-canvas). T
 - **Plain-language rules and gaps** (200 use cases): parser rules, travel time → radius, midpoint, POI priority and unsolved cases are in [How people search for property in plain language 200 use cases.md](How%20people%20search%20for%20property%20in%20plain%20language%20200%20use%20cases.md#parser-support). Cases: `test/geoCanvas.useCases.test.js`.
 - **Noise gate and learning** (`client/src/components/geoCanvas/learn.ts`, offline, geo only; `hasSignal` is in `helpers/geoCanvas/extract.ts`):
   - The whitelist is the geo index itself, refreshed by every data sync. There is no hand-kept blacklist.
-  - `hasSignal`: a run with no resolved place chip stays silent (status LISTENING, no bench, graph or bubble).
+  - `hasSignal`: a run with no resolved place chip stays silent (no bench, graph or bubble).
   - `rememberPick`: a click on a result counts a pick per geo path in localStorage (`geo-canvas:picks`, top 500).
   - `geoPrior` turns picks into a capped boost, min(2, 0.6·log2(1+picks)), added to the mention score in `pickGeoMentions`.
 - **Search patterns** (fixture `test/fixtures/geoCanvasSearchPatterns.js`, ~120 common buy / rent / sell / senior queries):
@@ -275,6 +275,10 @@ A full-screen canvas report for one free-text query (REQ-20261207-geo-canvas). T
   - Wishes with no SOA filter yet (`INTENTS[].needs`): Senior / 55+, Single Story, Accessible, Low Maintenance, Sell / Home Value, Find an Agent, Rent to Own, Income Based, Short Term, Near Me, and features (pool, garage, basement, waterfront, gated, golf, pet friendly, laundry, yard). Room for Rent sets the rental status.
   - Negation: "without", "neither … nor" strike; an unwanted wish ("not downtown", "without pool") is struck too. A state stays a place when its only city is unwanted ("texas except houston").
   - Near Me has no location yet (`derive: 'userLocation'`).
+  - **"Near" phrases (one matcher):** `PROXIMITY_CUES` in `data/comps/geoCanvasVocab.js` (near / weak / scoped / self / work / employer) is the only cue list. The Near Me words are built from it; `helpers/geoCanvas/proximity.ts` (`proximityHits`) reads every cue once, inside its clause, after the filters (§2) and before places (§3). Kind of target, first match wins: school (`schoolTargetAt`, any case, "high" needs "school") > employer (anchor with `poi.workplace`, the location is asked) > self / work place without employer ("me", "my office": Near Me, location asked) > POI (category, brand or named anchor, no location). A place name stays a place ("near Round Rock").
+  - A school hit claims its words, so no place comes from them ("Austin" in "near austin high school"). Negation reuses the want score (`wantOf`), no list of its own: a negated hit is struck or absent and asks for nothing (no POI, no school or location lookup in `runtimePlace.ts`).
+  - Guards: `in` / `on` / `at` are cues only before a school, "me" or a work place ("homes on Main St" is not a POI); `around` / `by` take a kind of place, never a bare name or a number ("by price", "around 700k"); "by" plus a travel mode is travel; "close to me and a gym" gives the gym the same cue. Travel phrases keep the `TRAVEL` path. The "Near" dimension chip keeps its four words (`near`, `nearby`, `around`, `close to`).
+  - Runtime place (`runtimePlace.ts`): the user's location is asked only for a live Near Me chip or a live employer anchor; a named place ("near Harker") needs none. A school search always has a geo: the typed place or state ("… in TX", "… in Austin"), else the user's city (asked), else the school's own city (`/api/school/find`).
 - **Filter links:** `/property/<geo path>?<query>` from `getQueryStringByFilter` (`helpers/filter.ts`). A combined link drops a min price above the typed max.
 - **Accessibility:** focusable buttons mirror the chips, the status line is `aria-live`, and `prefers-reduced-motion` turns the animation off.
 

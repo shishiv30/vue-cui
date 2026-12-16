@@ -53,8 +53,8 @@
 			font-weight: var(--group-btn-font-weight);
 			font-size: var(--group-btn-font-size);
 			height: var(--group-btn-size);
-			padding: var(--group-btn-gap) var(--g2);
-			line-height: var(--group-btn-line-height);
+			padding: 0 var(--g2);
+			line-height: var(--group-btn-size);
 
 			&::before {
 				display: none;
@@ -71,5 +71,33 @@
 
 	input {
 		display: none;
+	}
+}
+
+// Ranger: one button per number, a picked range stays highlighted (see Ranger.vue).
+.group-btn.ranger {
+	> button {
+		flex: 1 0 auto;
+		min-width: var(--group-btn-size);
+		height: var(--group-btn-size);
+		padding: 0 var(--g2);
+		overflow: hidden;
+		color: var(--group-btn-color);
+		font-size: var(--group-btn-font-size);
+		font-weight: var(--group-btn-font-weight);
+		line-height: var(--group-btn-size);
+		white-space: nowrap;
+		background-color: var(--group-btn-color-bg);
+		border: 0;
+		cursor: pointer;
+
+		+ button {
+			border-left: 0.5px solid var(--group-btn-color-border);
+		}
+
+		&.active {
+			color: var(--group-btn-color-bg);
+			background-color: var(--group-btn-color);
+		}
 	}
 }

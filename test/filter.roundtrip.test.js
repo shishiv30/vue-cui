@@ -146,16 +146,16 @@ describe('filter fields stay in step', () => {
 		const value = Object.fromEntries(ids.map((id) => [id, id === 'propertyStatus' ? '' : []]));
 		// An unknown id would be dropped silently; known ids map back through getFilterByDropdown.
 		assert.deepEqual(ids, [
-			'price',
+			'propertyStatus',
+			'propertyType',
 			'bed',
 			'bath',
+			'price',
+			'tags',
 			'sqft',
 			'lot',
 			'year',
 			'hoa',
-			'propertyType',
-			'propertyStatus',
-			'tags',
 		]);
 		assert.deepEqual(getFilterByDropdown(value), {});
 	});

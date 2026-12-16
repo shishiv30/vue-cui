@@ -11,6 +11,9 @@ import type { PoiRow } from './poiSync';
 import { mapCoordsQuery } from './url';
 import { foldGeoText, geoDistance, titleCase } from './geo';
 import { WORD_NUMBERS, TRAVEL_CUES } from '../data/comps/geoCanvasVocab.js';
+import { proximityHits, type ProxHit } from './geoCanvas/proximity';
+import { alt } from './geoCanvas/regex';
+import { STOP } from './geoCanvas/spans';
 
 /**
  * POI intent in a search phrase: a named place ("near Google", workplace) or a kind of place
@@ -24,6 +27,8 @@ export type PoiQuery = {
 	/** Category keys (helpers/poiCategories.ts). */
 	categoryIds: string[];
 	radiusMiles: number;
+	/** An employer ("I work at Apple"): the search is near the user's closest site. */
+	workplace?: boolean;
 	/** Span of "near …" in the text, for the chip. */
 	start: number;
 	end: number;
@@ -34,25 +39,13 @@ const WALK_MILES = 1;
 const MAX_MILES = 10;
 const KM_PER_MILE = 1.609344;
 
-const NEAR =
-	/\b(?:near(?:by)?|close(?:r)? to|next to|walk(?:ing)?(?: distance)?(?: to| from| of)?|walkable to|commute to|(?:minutes?|mins?|hours?|drive|ride) (?:from|to|of))\s+/i;
-const NEAR_ALL = new RegExp(NEAR.source, 'gi');
 const WALK = /\bwalk(?:ing|able)?\b/i;
-const WORK =
-	/^(?:(?:my|our)\s+)?(?:work\s*place|work|office|job|employer|company)\b\s*(?:at|is|in)?\s*/i;
 const ARTICLE = /^(?:the|a|an|some|good|great|nice|lots of|many)\s+/i;
-const STOP =
-	/\s+(?:in|within|around|at|for|with|under|over|and|or|that|which|so|but|like|from|on|to|i|we|my|our|want|wants|wanna|need|needs|looking|hoping|planning|would|will|sort|sorted)\b|,|;|\.|\s+\d|$/i;
 const WITHIN = /\bwithin\s+(\d+(?:\.\d+)?)\s*(?:mi|mile|miles)\b/i;
-// "within 15 minutes", "under 45 minutes by transit", "an hour of", "a 30 minute drive".
-const either = (list: string[]) =>
-	[...list]
-		.sort((a, b) => b.length - a.length)
-		.map((p) => p.replace(/ /g, '\\s+'))
-		.join('|');
 const TRAVEL_MODES = TRAVEL_CUES.modes.flatMap((m) => m.words);
+// "within 15 minutes", "under 45 minutes by transit", "an hour of", "a 30 minute drive".
 const TRAVEL = new RegExp(
-	`\\b(?:(?:${either(TRAVEL_CUES.lead)})\\s+)?(?:(?:a|an)\\s+)?(\\d+(?:\\.\\d+)?|an?|${either(Object.keys(WORD_NUMBERS))})\\s*[- ]?(${either(TRAVEL_CUES.units)})\\b(?:\\s+(${either(TRAVEL_MODES)}))?`,
+	`\\b(?:(?:${alt(TRAVEL_CUES.lead)})\\s+)?(?:(?:a|an)\\s+)?(\\d+(?:\\.\\d+)?|an?|${alt(Object.keys(WORD_NUMBERS))})\\s*[- ]?(${alt(TRAVEL_CUES.units)})\\b(?:\\s+(${alt(TRAVEL_MODES)}))?`,
 	'i',
 );
 const TRAVEL_MAX_MILES = TRAVEL_CUES.maxMiles;
@@ -74,7 +67,7 @@ export function travelMatch(text: string): Travel | null {
 const SCHOOL = /\b(?:schools?|elementary|middle|high school|preschool|pre-?k|kindergarten)\b/i;
 // Words after "near" that are not a named place.
 const NOT_ANCHOR =
-	/^(?:in|at|of|to|from|me|my|here|there|it|this|that|downtown|uptown|midtown|city|center|centre|town|family|friends|home|work|office|job|the city|where|by|good|great|nice|best|top|cheap|new|\$)\b/i;
+	/^(?:of|my|our|there|it|this|that|downtown|uptown|midtown|city|center|centre|town|family|friends|home|work|office|job|the city|where|good|great|nice|best|top|cheap|new|\$)\b/i;
 
 const norm = (s: string) =>
 	foldGeoText(s)
@@ -113,13 +106,6 @@ function trailingCategory(name: string): string | undefined {
 	return WORDS.find(({ w }) => name.endsWith(` ${w}`))?.key;
 }
 
-// "I work at Apple", "my wife works for Google", "my office is in Dell": the employer is the anchor.
-const EMPLOYER =
-	/\b(?:(?:i|we|he|she|they|(?:my|our)\s+[a-z]+)(?:'m| am| are| is)?\s+(?:work(?:s|ing)?|employed)|(?:my|our)\s+(?:work|office|job|workplace|work place|employer|company)\s+is)\s+(?:at|in|for|with|by)\s+/i;
-
-// "I'm a nurse at Stanford hospital": a job title, then where.
-// "relocating for a job at Amazon": a job, then where.
-const JOB_AT = /\b(?:(?:i'm|i am|we're|we are)\s+an?\s+[a-z]+|job)\s+(?:at|with)\s+/i;
 // "with coffee shops and restaurants": kinds of places the user wants around, no "near" word.
 const WITH = /\bwith\s+/gi;
 
@@ -127,14 +113,27 @@ const WITH = /\bwith\s+/gi;
  * The one POI the user cares most about when several are named ("near Google and a gym"):
  * the workplace, then a named place, then a kind of place by its displayOrder.
  */
-export function parsePoiQuery(text: string, places: string[] = []): PoiQuery | null {
-	const employer = text.match(EMPLOYER) || text.match(JOB_AT);
+export function parsePoiQuery(
+	text: string,
+	places: string[] = [],
+	hits: ProxHit[] = proximityHits(text, text.toLowerCase().replace(/['’]/g, ' '), () => 1),
+): PoiQuery | null {
 	const travel = travelMatch(text)?.miles ?? null;
-	const work = employer && parseFrom(text, employer, true, places, travel);
+	// A negated cue ("not near a bar") asks for nothing.
+	const live = hits.filter((h) => !h.neg);
+	const parse = (h: ProxHit) =>
+		parseFrom(text, h.cue[0], h.target[0], h.kind === 'work', places, travel);
+	// "around" and "by" take a kind of place ("by the beach"), never a bare name ("by price").
+	const work = live
+		.filter((h) => h.kind === 'work')
+		.map(parse)
+		.find((q) => q);
 	if (work) return work;
-	const found = [...text.matchAll(NEAR_ALL)]
-		.map((near) => parseFrom(text, near, false, places, travel))
-		.filter((q): q is PoiQuery => !!q);
+	const found = live
+		.filter((h) => h.kind === 'poi')
+		.map((h) => [h, parse(h)] as const)
+		.filter((x): x is [ProxHit, PoiQuery] => !!x[1] && !(x[0].weak && x[1].kind === 'anchor'))
+		.map(([, q]) => q);
 	const rank = (q: PoiQuery) =>
 		q.kind === 'anchor'
 			? 0
@@ -144,31 +143,29 @@ export function parsePoiQuery(text: string, places: string[] = []): PoiQuery | n
 	// No "near": only spelled-out kinds count ("with coffee shops"), never a name ("with a pool").
 	return (
 		[...text.matchAll(WITH)]
-			.map((w) => parseFrom(text, w, false, places, travel))
+			.map((w) => parseFrom(text, w.index!, w.index! + w[0].length, false, places, travel))
 			.find((q) => q?.kind === 'category' && !q.name) || null
 	);
 }
 
 function parseFrom(
 	text: string,
-	near: RegExpMatchArray,
+	start: number,
+	from: number,
 	employer: boolean,
 	places: string[],
 	travel: number | null,
 ): PoiQuery | null {
-	if (near.index === undefined) return null;
-	const start = near.index;
-	const from = near.index + near[0].length;
 	const rawTail = text.slice(from);
 	// Category chips end where the POI words end: " in <place>", "within", a comma or a number.
 	const cut = rawTail.search(/\s+(?:in|within)\b|,|;|\.\s|\s+\d/i);
 	const end = from + (cut < 0 ? rawTail.length : cut);
-	const workplace = employer || WORK.test(rawTail);
-	const tail = rawTail.replace(WORK, '').replace(ARTICLE, '');
+	const workplace = employer;
+	const tail = rawTail.replace(ARTICLE, '');
 	const lead = from + rawTail.length - tail.length;
 
 	const within = text.match(WITHIN);
-	const walk = WALK.test(near[0]) || WALK.test(text);
+	const walk = WALK.test(text.slice(start, from)) || WALK.test(text);
 	// A travel time wins; else "within 2 miles", walking, a workplace, or the kind's own radius.
 	const pick = (fallback: number) =>
 		travel ??
@@ -250,6 +247,7 @@ function parseFrom(
 		name,
 		categoryIds: key ? [key] : [],
 		radiusMiles: pick(key && !workplace ? POI_CATEGORY_BY_KEY.get(key)!.radiusMiles : ANCHOR_MILES),
+		...(workplace ? { workplace } : {}),
 		start,
 		end: lead + region.length,
 	};

@@ -57,8 +57,14 @@
 					:hidden="sheetOpen ? false : shownId !== field.id"
 				>
 					<div class="group-dropdown-title">{{ field.label }}</div>
+					<Ranger
+						v-if="field.type === 'range' && field.ranger"
+						:max="field.ranger"
+						:model-value="rangeEnds(field)"
+						@update:model-value="onRange(field, $event)"
+					/>
 					<RangeSlider
-						v-if="field.type === 'range'"
+						v-else-if="field.type === 'range'"
 						:data="stopOptions(field)"
 						:format="field.format"
 						:model-value="sliderPair(field)"
@@ -94,6 +100,7 @@ import { emit } from '../../js/core/event.js';
 import { emitPhase } from './emitPhase';
 import type { FormEnumOption } from './formEnumOption';
 import RangeSlider from './RangeSlider.vue';
+import Ranger from './Ranger.vue';
 import { formatStop } from './sliderScale';
 import type {
 	GroupDropdownChoiceField,

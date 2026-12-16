@@ -8,6 +8,17 @@
 			@mousemove="onMove"
 		>
 			<canvas ref="canvasEl" class="geo-canvas-stage" aria-hidden="true"></canvas>
+			<button
+				v-if="speechSupported"
+				type="button"
+				class="geo-canvas-mic"
+				:class="{ active: listening }"
+				:aria-label="listening ? 'Stop voice input' : 'Voice input'"
+				:aria-pressed="listening"
+				@click.stop="toggleSpeech"
+			>
+				<i v-if="!listening" class="icon-microphone" aria-hidden="true"></i>
+			</button>
 			<label class="geo-canvas-input">
 				<span class="sr-only">Geo query: type a place and what you want to know, Enter to run</span>
 				<input
@@ -34,14 +45,8 @@
 				</select>
 				<span v-if="translated" aria-live="polite">→ {{ translated }}</span>
 			</div>
-			<p class="geo-canvas-sync">
-				{{ sync }}
-				<button type="button" class="geo-canvas-locate" :disabled="locating" @click="useMyLocation">
-					{{ userGeo ? `📍 ${geoLabel(userGeo)}` : '📍 Use my location' }}
-				</button>
-			</p>
 			<div
-				v-if="parsed && (phase === 'completed' || phase === 'noMatch')"
+				v-if="rated || rawText.trim() || (parsed && searchDone)"
 				class="geo-canvas-rate"
 				role="group"
 				aria-label="Rate this result"
@@ -105,12 +110,14 @@
 						<i class="icon-close" aria-hidden="true"></i>
 					</button>
 					<header>
-						<small>{{ panel.geo.type }} · {{ panel.geo.path }}</small>
+						<span class="attr">{{ panel.geo.type }}</span>
+						<p class="f7">{{ panel.geo.path }}</p>
 						<h2 class="f4">{{ geoLabel(panel.geo) }}</h2>
 						<p>
 							{{ panel.geo.lat.toFixed(4) }}, {{ panel.geo.lng.toFixed(4) }}
-							<span v-if="panel.geo.population">
-								· pop {{ panel.geo.population.toLocaleString() }}</span
+							<span v-if="panel.geo.population" :title="panel.geo.population.toLocaleString()">
+								· <i class="icon-group" aria-hidden="true"></i>
+								{{ formatShortNumber(panel.geo.population) }}</span
 							>
 						</p>
 					</header>
@@ -140,7 +147,7 @@
 									link.label
 								}}</a>
 								<span v-else>{{ link.label }}</span>
-								<small v-if="link.note"> {{ link.note }}</small>
+								<small v-if="link.note">{{ link.note }}</small>
 							</li>
 						</ul>
 					</section>
@@ -196,6 +203,7 @@
 <script setup lang="ts">
 import { ref, computed, shallowRef, onMounted, onBeforeUnmount } from 'vue';
 import Article from './Article.vue';
+import { formatShortNumber } from '../../js/core/format.js';
 import { mapSchoolToArticle } from '../../../helpers/article';
 import {
 	loadGeo,
@@ -214,7 +222,8 @@ import {
 } from '../utils/schoolCache';
 import { parseSchoolQuery, schoolNameWords, type SchoolQuery } from '../../../helpers/schoolSearch';
 import { syncPois, findAnchorsOffline, findByCategoryOffline } from '../utils/poiCache';
-import { locateUser, storedUserCity } from '../utils/userLocation';
+import { locateUser, storedUserCity, userPoint } from '../utils/userLocation';
+import { showToast } from './toastModel';
 import { poiHref, midpointOf, type PoiQuery } from '../../../helpers/poiSearch';
 import type { SchoolRow } from '../../../helpers/schoolSync';
 import type { GeoItem } from '../../../helpers/geoQuery';
@@ -223,11 +232,11 @@ import {
 	benchChips,
 	extractQuery,
 	geoLabel,
-	hasSignal,
 	type Chip,
 	type Parsed,
 } from '../../../helpers/geoCanvas/extract';
 import { toFeedbackOutput, type FeedbackRating } from '../../../helpers/geoCanvas/feedback';
+import { addRuntimePlace, type PlaceLookups } from '../../../helpers/geoCanvas/runtimePlace';
 import { createQueryMachine, type Phase } from './geoCanvas/queryMachine';
 import { tagQuery, warmNlp } from './geoCanvas/nlpClient';
 import { TRANSLATE_LANGS, canTranslate, toEnglishQuery } from '../utils/translate';
@@ -272,26 +281,26 @@ const canvasEl = ref<HTMLCanvasElement>();
 const inputEl = ref<HTMLInputElement>();
 const scene = shallowRef<Scene>();
 const phase = ref<Phase>('idle');
-const sync = ref('Loading offline geo data…');
-/** The user's city ("Use my location"): the place of a query that names none. */
+/** The user's city (located on demand): the place of a query that names none. */
 const userGeo = ref<GeoItem | null>(null);
-const locating = ref(false);
 
-/** Locate on click, then sync that state's schools and anchors so nearby search works offline. */
+/** Locate (a query needs the user's place), then sync that state's schools and anchors so nearby search works offline. */
 async function useMyLocation() {
-	locating.value = true;
 	try {
 		const near = await locateUser(geoIndexOffline());
-		if (!near) {
-			sync.value = 'Location is outside our map';
-			return;
-		}
+		if (!near) return;
 		userGeo.value = near.city;
 		await Promise.allSettled([syncSchools([near.state]), syncPois([near.state])]);
-	} catch {
-		sync.value = 'Location not shared';
-	} finally {
-		locating.value = false;
+	} catch (err) {
+		// The browser asks only once per site: after a "Block" it fails at once with no pop-up.
+		const code = (err as GeolocationPositionError | null)?.code;
+		showToast(
+			code === 1
+				? 'Location is blocked for this site. Allow it in the browser (lock icon in the address bar) and try again'
+				: code === 3
+					? 'Finding your location took too long. Try again'
+					: 'Your location is not available. Check that location services are on for this browser',
+		);
 	}
 }
 /** Set after mount so SSR markup stays the same. */
@@ -328,6 +337,8 @@ const schoolNodes = new Map<string, SchoolRow>();
 const POI_NODES = 3;
 /** Category search area around a place center; each pick then links homes within its radius. */
 const CATEGORY_MILES = 10;
+/** "near me" with no radius typed: homes within this many miles of the user's point. */
+const NEAR_ME_MILES = 2;
 /** The clicked node the detail panel floats next to (canvas px); null = docked panel. */
 const anchor = ref<{ x: number; y: number; flip: boolean } | null>(null);
 
@@ -407,14 +418,30 @@ const profileRows = computed(() => {
 		.sort((a, b) => Number(b.hit) - Number(a.hit));
 });
 
-/** Fire and forget: a failed post is silent. */
+/** Text in the input now (the canvas raw line). Only a vote clears it. */
+const rawText = ref('');
+const searchDone = computed(() => phase.value === 'completed' || phase.value === 'noMatch');
+
+function clearInput() {
+	inputEl.value!.value = '';
+	rawText.value = '';
+}
+
+/**
+ * Vote on the last search, or on typed text that never ran (stuck before a search).
+ * Fire and forget: a failed post is silent. Then the raw text is cleared.
+ */
 function rate(rating: FeedbackRating) {
-	if (!parsed.value || rated.value) return;
+	if (rated.value) return;
+	const searched = !!parsed.value && searchDone.value;
+	if (!searched && !rawText.value.trim()) return;
 	rated.value = rating;
 	const body = {
 		rating,
-		input: { ...lastInput, lang: lang.value },
-		output: toFeedbackOutput(parsed.value),
+		input: searched
+			? { ...lastInput, lang: lang.value, searched: true }
+			: { raw: rawText.value.trim(), query: '', tagged: false, lang: lang.value, searched: false },
+		output: searched ? toFeedbackOutput(parsed.value!) : null,
 		page: { ua: matchMedia('(pointer: coarse)').matches ? 'mobile' : 'desktop' },
 	};
 	fetch('/api/geo-canvas/feedback', {
@@ -423,6 +450,9 @@ function rate(rating: FeedbackRating) {
 		body: JSON.stringify(body),
 		keepalive: true,
 	}).catch(() => {});
+	clearInput();
+	// Text that never ran: drop its pending auto search too.
+	if (!searched) machine.input('');
 }
 
 const machine = createQueryMachine({
@@ -430,6 +460,8 @@ const machine = createQueryMachine({
 	onPhase(next) {
 		phase.value = next;
 		scene.value?.setPhase(next);
+		// A search started (auto or Enter): voice input stops.
+		if (next === 'converting') speech?.stop();
 		if (next === 'typing') {
 			rated.value = '';
 			schools.value = [];
@@ -451,52 +483,20 @@ const machine = createQueryMachine({
 		if (ctx.stale()) return;
 		const result = extractQuery(text, tags, geoIndexOffline(), geoPrior);
 		const schoolQuery = parseSchoolQuery(text);
-		// A named anchor ("I work at Apple") with no place typed: its best site nationwide.
-		const anchor = result.chips.find((c) => c.dimension?.poi?.kind === 'anchor' && !c.supersededBy);
-		// The employer's site nearest the user: locate first (once per tab); denied → its HQ.
-		if (anchor && !hasSignal(result) && !userGeo.value) await useMyLocation();
-		if (ctx.stale()) return;
-		const anchorGeo =
-			anchor && !hasSignal(result)
-				? await anchorPlace(anchor.dimension!.poi!.name!, userGeo.value)
-				: null;
-		if (ctx.stale()) return;
-		// "near me" / "my current location" (not negated): search around the user's own location.
-		// A named workplace wins ("closer to my work place, I work at Apple").
-		const nearMe =
-			!anchorGeo &&
-			result.chips.some((c) => c.dimension?.derive === 'userLocation' && !c.supersededBy);
-		if (nearMe && !hasSignal(result) && !userGeo.value) {
+		// No place typed: anchor, school name or the user's city (shared with the feedback replay).
+		const source = await addRuntimePlace(result, text, userGeo.value, placeLookups, ctx.stale);
+		if (source === 'stale') return;
+		// "near me": the point, not only the city (a city from an earlier page has no point yet).
+		const nearMe = result.chips.some(
+			(c) => c.dimension?.derive === 'userLocation' && !c.supersededBy,
+		);
+		if (nearMe && !userPoint()) {
 			await useMyLocation();
 			if (ctx.stale()) return;
 		}
-		// No place typed: a school name found in the stored states gives its city as the place,
-		// so the canvas and the results show the same school. Otherwise stay silent.
-		if (!hasSignal(result)) {
-			const name = schoolQuery ? schoolNameWords(text, []) : [];
-			if (name.length) await loadSchools();
-			if (ctx.stale()) return;
-			const school = name.length ? filterSchoolsOffline({ ...schoolQuery, name })[0] : undefined;
-			// No school either: the user's located city, when the query asks for something.
-			const geo =
-				anchorGeo ||
-				(!nearMe && school && findGeoOffline(`${school.city} ${school.state}`)) ||
-				(benchChips(result).length ? userGeo.value : null);
-			if (!geo) {
-				ctx.phase('idle');
-				return;
-			}
-			const named = anchorGeo ? anchor : result.chips.find((c) => c.dimension?.type === 'school');
-			const at = named ? { start: named.start, end: named.end } : { start: 0, end: text.length };
-			result.chips.push({
-				id: `place:${anchorGeo ? 'anchor' : school ? 'school' : 'user'}:${at.start}`,
-				kind: 'place',
-				label: geoLabel(geo),
-				original: text.slice(at.start, at.end),
-				corrected: false,
-				geo,
-				...at,
-			});
+		if (source === 'none') {
+			ctx.phase('idle');
+			return;
 		}
 		lastInput = { raw, query: text, tagged: !!tags?.length };
 		rated.value = '';
@@ -611,6 +611,13 @@ const machine = createQueryMachine({
 				addLink(`radius:${m.geo.path}`, m.geo, 'radius', radius!.label, href);
 			}
 		}
+		// "find a house close to me": homes around the user's own point.
+		const point = nearMe ? userPoint() : null;
+		const home = point && (found.find((m) => m.geo.path === userGeo.value?.path) || found[0]);
+		if (point && home) {
+			const r = miles ?? NEAR_ME_MILES;
+			addLink('nearMe', home.geo, 'nearMe', `Near you · ${r} mi`, poiHref(point, r));
+		}
 		const midway = result.chips.some((c) => c.dimension?.type === 'midpoint' && !c.supersededBy);
 		if (midway && found.length >= 2) {
 			const [a, b] = found;
@@ -661,7 +668,7 @@ async function findSchools(text: string, q: SchoolQuery, found: Match[]) {
 	const search = (query: SchoolQuery) =>
 		new Map(found.map((m) => [m.geo.path, searchSchoolsOffline(m.geo, query, SCHOOLS_SHOWN)]));
 	// Leftover words may be a school name; drop them when nothing matches.
-	let byGeo = name.length ? search({ ...q, name }) : new Map<string, SchoolRow[]>();
+	let byGeo = name.length ? search({ ...q, name, fuzzy: true }) : new Map<string, SchoolRow[]>();
 	if (![...byGeo.values()].some((list) => list.length)) byGeo = search(q);
 	const seen = new Map<string, SchoolRow>();
 	for (const list of byGeo.values()) for (const s of list) seen.set(s.id, s);
@@ -673,6 +680,30 @@ async function findSchools(text: string, q: SchoolQuery, found: Match[]) {
  * City of a named anchor's site (`/api/poi/anchor`) for a query that names no place: the site
  * nearest the user's city when located ("I work at NVIDIA" in Texas → its Austin office), else HQ.
  */
+const placeLookups: PlaceLookups = {
+	findGeo: findGeoOffline,
+	async findSchool(q) {
+		await loadSchools();
+		const stored = filterSchoolsOffline({ ...q, fuzzy: true })[0];
+		if (stored || !q.name?.length) return stored;
+		// No stored state has it: ask the server (all states), then store that state.
+		const query = new URLSearchParams({ name: q.name.join(' ') });
+		if (q.level?.length) query.set('level', q.level.join(','));
+		const found = await fetch(`/api/school/find?${query}`)
+			.then((r) => (r.ok ? r.json() : null))
+			.catch(() => null);
+		const row: SchoolRow | undefined = found?.rows?.[0];
+		if (!row) return undefined;
+		await syncSchools([row.state]).catch(() => {});
+		return row;
+	},
+	anchorPlace,
+	async locate() {
+		await useMyLocation();
+		return userGeo.value;
+	},
+};
+
 async function anchorPlace(name: string, near: GeoItem | null): Promise<GeoItem | null> {
 	const query = new URLSearchParams({ name });
 	if (near) {
@@ -726,7 +757,54 @@ async function findPois(q: PoiQuery, found: Match[]) {
 	return byGeo;
 }
 
+// Voice input (Web Speech API, Chrome / Edge / Safari): speech → text in the input, the auto search or Enter runs it.
+type SpeechCtor = new () => {
+	lang: string;
+	interimResults: boolean;
+	onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
+	onend: (() => void) | null;
+	start(): void;
+	stop(): void;
+};
+/** Set after mount so SSR markup stays the same. */
+const speechSupported = ref(false);
+const listening = ref(false);
+let speech: InstanceType<SpeechCtor> | null = null;
+
+function speechCtor(): SpeechCtor | undefined {
+	const w = window as unknown as {
+		SpeechRecognition?: SpeechCtor;
+		webkitSpeechRecognition?: SpeechCtor;
+	};
+	return w.SpeechRecognition || w.webkitSpeechRecognition;
+}
+
+function toggleSpeech() {
+	if (listening.value) return speech?.stop();
+	const Ctor = speechCtor();
+	if (!Ctor) return;
+	speech = new Ctor();
+	speech.lang = navigator.language || 'en-US';
+	speech.interimResults = true;
+	speech.onresult = (e) => {
+		const results = Array.from(e.results);
+		const text = results.map((r) => r[0].transcript).join('');
+		inputEl.value!.value = text;
+		rawText.value = text;
+		machine.input(text);
+	};
+	speech.onend = () => {
+		listening.value = false;
+		scene.value?.setListening(false);
+	};
+	listening.value = true;
+	scene.value?.setListening(true);
+	inputEl.value!.focus();
+	speech.start();
+}
+
 function onInput() {
+	rawText.value = inputEl.value!.value;
 	machine.input(inputEl.value!.value);
 }
 
@@ -871,16 +949,13 @@ onMounted(async () => {
 	frame = requestAnimationFrame(loop);
 	if (props.autofocus) inputEl.value!.focus();
 	translatable.value = canTranslate();
-	const stored = await loadGeo();
-	if (stored) sync.value = `${stored.toLocaleString()} geos offline`;
+	speechSupported.value = !!speechCtor();
+	await loadGeo();
 	userGeo.value = (storedUserCity() && findGeoOffline(storedUserCity())) || null;
 	try {
-		const total = await syncGeo((done, all) => (sync.value = `Syncing states ${done}/${all}…`));
-		sync.value = `${total.toLocaleString()} geos offline`;
+		await syncGeo();
 	} catch {
-		sync.value = stored
-			? `${stored.toLocaleString()} geos offline (sync failed)`
-			: 'Offline data unavailable';
+		// keep the stored geos
 	}
 	// Run the starting query once the geos are in.
 	if (props.query) {
@@ -890,6 +965,7 @@ onMounted(async () => {
 });
 
 onBeforeUnmount(() => {
+	speech?.stop();
 	cancelAnimationFrame(frame);
 	observer?.disconnect();
 	machine.stop();

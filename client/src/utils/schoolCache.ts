@@ -1,6 +1,6 @@
 import { SCHOOL_PACK_FORMAT, unpackSchoolRows, type SchoolRow } from '../../../helpers/schoolSync';
 import {
-	filterSchools,
+	matchSchoolName,
 	searchSchools,
 	type SchoolArea,
 	type SchoolQuery,
@@ -13,9 +13,9 @@ const cache = statePackCache<SchoolRow>('school', SCHOOL_PACK_FORMAT, unpackScho
 export const loadSchools = cache.load;
 export const syncSchools = cache.sync;
 
-/** Schools of the stored states (or of `state` only) matching the query. */
+/** Schools of the stored states (or of `state` only) matching the query; a name may match in part. */
 export function filterSchoolsOffline(q: SchoolQuery = {}, state?: string): SchoolRow[] {
-	return filterSchools(cache.rowsOf(state), q);
+	return matchSchoolName(cache.rowsOf(state), q);
 }
 
 /** Best schools of a geo (state, city, zip, county, neighborhood). Its state must be synced. */

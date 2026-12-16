@@ -31,7 +31,7 @@
 		}
 
 		&.small {
-			--#{$name}-gap: var(--gxs);
+			--#{$name}-gap: var(--g1);
 			--#{$name}-font-size: var(--font-size-5);
 			--#{$name}-line-height: var(--line-height-3);
 			--#{$name}-size: var(--comp-size-2);

@@ -131,6 +131,77 @@ export const METRICS = [
 	},
 ];
 
+/**
+ * One set of "near" words for the geo canvas parser (helpers/geoCanvas/proximity.ts), school and
+ * POI search. The Near Me words and the "near" dimension words below are built from it.
+ */
+export const PROXIMITY_CUES = {
+	near: [
+		'near',
+		'nearby',
+		'near by',
+		'close to',
+		'closer to',
+		'closest to',
+		'close by',
+		'next to',
+		'around',
+		'by',
+		'walking distance to',
+		'walking distance from',
+		'walking distance of',
+		'walk to',
+		'walk from',
+		'walkable to',
+		'commute to',
+	],
+	// Cues that need a kind of place after them: no bare name ("by price"), no number ("around 700k").
+	weak: ['around', 'by'],
+	// A cue only before a school, "me" or a work target ("in my area", "at my office").
+	scoped: ['in', 'on', 'at'],
+	self: [
+		'me',
+		'here',
+		'my location',
+		'current location',
+		'my current location',
+		'where i am',
+		'where i live',
+		'my area',
+		'this area',
+		'my neighborhood',
+	],
+	work: [
+		'my work',
+		'my workplace',
+		'work place',
+		'my office',
+		'my job',
+		'my company',
+		'my employer',
+	],
+	// "i work at Apple", "my wife works for Dell", "job at Amazon": the employer follows.
+	employer: ['i work', 'we work', 'works', 'working', 'employed', 'job at', 'job with'],
+};
+const NEAR_ME_WORDS = [
+	...new Set([
+		...[...PROXIMITY_CUES.near, ...PROXIMITY_CUES.scoped].flatMap((cue) =>
+			[...PROXIMITY_CUES.self, ...PROXIMITY_CUES.work]
+				// "in me", "on me", "at me" are not places.
+				.filter((t) => !(PROXIMITY_CUES.scoped.includes(cue) && t === 'me'))
+				.map((t) => `${cue} ${t}`),
+		),
+		...PROXIMITY_CUES.self.filter((t) => t !== 'me' && t !== 'here'),
+		// The few phrases the cue words do not build.
+		'nearer to me',
+		'nearest to me',
+		'right here',
+		'im here',
+		'at work',
+		'near work',
+	]),
+];
+
 export const DIMENSIONS = [
 	{
 		type: 'ranking',
@@ -985,41 +1056,7 @@ export const INTENTS = [
 		derive: 'userLocation',
 		needs: 'browser location',
 		// Common "search where I am" phrases; a negated one ("not near me") is struck by the parser.
-		words: [
-			'near me',
-			'nearby me',
-			'around me',
-			'close to me',
-			'closest to me',
-			'closer to me',
-			'nearer to me',
-			'nearest to me',
-			'close by me',
-			'my area',
-			'my location',
-			'my current location',
-			'current location',
-			'near my location',
-			'where i am',
-			'where i live',
-			'around here',
-			'near here',
-			'my neighborhood',
-			// "I'm at work / in my office now": the user is at the place they mean.
-			'in my office',
-			'at my office',
-			'at work',
-			'at my work',
-			'right here',
-			'im here',
-			'near my work',
-			'close to my work',
-			'closer to my work',
-			'near my office',
-			'close to my office',
-			'closer to my office',
-			'near work',
-		],
+		words: NEAR_ME_WORDS,
 	},
 	{
 		value: 'pool',
@@ -1184,6 +1221,7 @@ export const WANT_CUES = {
 	 * Only NEG_GAP words may sit between, so "i dont want a condo in austin" still targets the condo.
 	 */
 	NEG_VERB: [
+		'avoid',
 		'not',
 		'no',
 		'never',
@@ -1231,6 +1269,7 @@ export const WANT_CUES = {
 		'staying',
 		'go',
 		'be',
+		'being',
 		'rent',
 		'renting',
 		'house',

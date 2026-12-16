@@ -3,7 +3,7 @@
  * Text lives in data/comps/market.js. Contract: docs/api/marketstatistics.md.
  */
 import marketText from '../data/comps/market.js';
-import { formatNumber, formatPrice } from '../client/js/core/format.js';
+import { formatNumber, formatShortNumber } from '../client/js/core/format.js';
 import { getPathByGeo } from './geo.js';
 
 /** Most local geo first: the section describes the first geo that has data. */
@@ -22,7 +22,7 @@ function money(value: number) {
 
 /** `$450K`, `$1.2M`: market tiles and map pin labels. */
 export function shortMoney(value: number) {
-	return `$${String(formatPrice(value)).replace('.0', '')}`;
+	return `$${formatShortNumber(value)}`;
 }
 
 /** "2026/11" → "Nov 2026" */
