@@ -19,6 +19,8 @@ export interface GroupDropdownRangeField {
 	label: string;
 	format: SliderFormat;
 	stops: string;
+	/** Shows a Ranger (`Any 1 2 … n+`) instead of the slider; the number is its last button. */
+	ranger?: number;
 	/** Selected `[min, max]` (`''` is unbounded). Missing means unbounded. */
 	value?: [string, string];
 }
@@ -107,6 +109,7 @@ export const groupdropdownMock: GroupDropdownField[] = [
 		label: 'Bed',
 		format: 'number',
 		stops: BED_STOPS,
+		ranger: 5,
 	},
 	{
 		id: 'bath',
@@ -114,6 +117,7 @@ export const groupdropdownMock: GroupDropdownField[] = [
 		label: 'Bath',
 		format: 'number',
 		stops: BED_STOPS,
+		ranger: 5,
 	},
 	{
 		id: 'propertyType',

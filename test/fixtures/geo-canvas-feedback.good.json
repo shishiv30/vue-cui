@@ -1,0 +1,302 @@
+[
+	{
+		"v": 1,
+		"id": "6dfeb8e5-872c-41e6-9fc8-a9ece289a0c5",
+		"ts": "2026-12-12T01:50:02.266Z",
+		"rating": "good",
+		"input": {
+			"raw": "I want to buy house in austin",
+			"lang": "auto",
+			"query": "I want to buy house in austin",
+			"tagged": true
+		},
+		"output": {
+			"places": [
+				{
+					"path": "tx/austin",
+					"live": true,
+					"stance": null,
+					"span": [
+						23,
+						29
+					]
+				}
+			],
+			"filters": {
+				"propertyTypes": [
+					"single_family"
+				]
+			},
+			"metrics": [],
+			"dims": [
+				"status",
+				"propertyType"
+			]
+		},
+		"engine": {
+			"extract": "v0.1.0",
+			"model": null
+		},
+		"page": {
+			"path": "/geo-canvas",
+			"ua": "desktop"
+		},
+		"userRating": "good",
+		"goodVotes": 1,
+		"badVotes": 0
+	},
+	{
+		"v": 1,
+		"id": "b1a604c6-e46b-49d9-ba5c-32f56ac7fa1e",
+		"ts": "2026-12-12T09:48:19.950Z",
+		"rating": "good",
+		"input": {
+			"raw": "Elsa England Elementary School",
+			"lang": "auto",
+			"query": "Elsa England Elementary School",
+			"tagged": true
+		},
+		"output": {
+			"places": [
+				{
+					"path": "tx/austin",
+					"live": true,
+					"stance": null,
+					"span": [
+						0,
+						30
+					]
+				}
+			],
+			"filters": {},
+			"metrics": [],
+			"dims": [
+				"school"
+			]
+		},
+		"engine": {
+			"extract": "v0.1.0",
+			"model": null
+		},
+		"page": {
+			"path": "/geo-canvas",
+			"ua": "desktop"
+		},
+		"userRating": "good",
+		"goodVotes": 1,
+		"badVotes": 1
+	},
+	{
+		"v": 1,
+		"id": "f5e0bd5a-52d4-428a-bae8-532bdea73ef3",
+		"ts": "2026-12-12T11:03:27.620Z",
+		"rating": "good",
+		"input": {
+			"raw": "I want to rent a house closer to Round rock with preschool support",
+			"lang": "auto",
+			"query": "I want to rent a house closer to Round rock with preschool support",
+			"tagged": true
+		},
+		"output": {
+			"places": [
+				{
+					"path": "tx/round-rock",
+					"live": true,
+					"stance": "prefer",
+					"span": [
+						33,
+						43
+					]
+				}
+			],
+			"filters": {
+				"searchPropertyStatus": "FOR_RENT",
+				"propertyTypes": [
+					"single_family"
+				]
+			},
+			"metrics": [],
+			"dims": [
+				"status",
+				"propertyType"
+			]
+		},
+		"engine": {
+			"extract": "v0.1.0",
+			"model": null
+		},
+		"page": {
+			"path": "/geo-canvas",
+			"ua": "desktop"
+		},
+		"userRating": "good",
+		"goodVotes": 1,
+		"badVotes": 0
+	},
+	{
+		"v": 1,
+		"id": "0c05e55f-75ad-4aa3-a56a-e0e5e0b07664",
+		"ts": "2026-12-13T00:15:58.824Z",
+		"rating": "good",
+		"input": {
+			"raw": "I work for movoto I want to buy a house closer to my workplace",
+			"lang": "auto",
+			"query": "I work for movoto I want to buy a house closer to my workplace",
+			"tagged": true
+		},
+		"output": {
+			"places": [
+				{
+					"path": "tx/austin",
+					"live": true,
+					"stance": null,
+					"span": [
+						0,
+						17
+					]
+				}
+			],
+			"filters": {},
+			"metrics": [],
+			"dims": [
+				"poi"
+			]
+		},
+		"engine": {
+			"extract": "v0.1.0",
+			"model": null
+		},
+		"page": {
+			"path": "/geo-canvas",
+			"ua": "desktop"
+		},
+		"userRating": "good",
+		"goodVotes": 1,
+		"badVotes": 0
+	},
+	{
+		"v": 1,
+		"id": "e9e9cbc3-3d26-4be8-9f20-dbdbf1923377",
+		"ts": "2026-12-13T04:15:25.984Z",
+		"rating": "good",
+		"input": {
+			"raw": "I work for movoto want to buy a house closer to movoto",
+			"lang": "auto",
+			"query": "I work for movoto want to buy a house closer to movoto",
+			"tagged": true
+		},
+		"output": {
+			"places": [
+				{
+					"path": "tx/austin",
+					"live": true,
+					"stance": null,
+					"span": [
+						38,
+						54
+					]
+				}
+			],
+			"filters": {},
+			"metrics": [],
+			"dims": [
+				"poi"
+			]
+		},
+		"engine": {
+			"extract": "v0.1.0",
+			"model": null
+		},
+		"page": {
+			"path": "/geo-canvas",
+			"ua": "desktop"
+		},
+		"userRating": "good",
+		"goodVotes": 1,
+		"badVotes": 0
+	},
+	{
+		"v": 1,
+		"id": "82d59bb5-8477-4798-820d-9e3c3be127bd",
+		"ts": "2026-12-16T05:00:51.740Z",
+		"rating": "good",
+		"input": {
+			"raw": "I want to buy a house close to Austin",
+			"lang": "auto",
+			"query": "I want to buy a house close to Austin",
+			"tagged": true
+		},
+		"output": {
+			"places": [
+				{
+					"path": "tx/austin",
+					"live": true,
+					"stance": null,
+					"span": [
+						31,
+						37
+					]
+				}
+			],
+			"filters": {},
+			"metrics": [],
+			"dims": [
+				"proximity"
+			]
+		},
+		"engine": {
+			"extract": "v0.1.0",
+			"model": null
+		},
+		"page": {
+			"path": "/geo-canvas",
+			"ua": "desktop"
+		},
+		"userRating": "good",
+		"goodVotes": 1,
+		"badVotes": 0
+	},
+	{
+		"v": 1,
+		"id": "a91c22bb-8b8c-4fea-83fc-e2b0e9cd2c19",
+		"ts": "2026-12-16T05:24:37.382Z",
+		"rating": "good",
+		"input": {
+			"raw": "San Francisco two bedroom",
+			"lang": "auto",
+			"query": "San Francisco two bedroom",
+			"tagged": true
+		},
+		"output": {
+			"places": [
+				{
+					"path": "ca/san-francisco",
+					"live": true,
+					"stance": null,
+					"span": [
+						0,
+						13
+					]
+				}
+			],
+			"filters": {
+				"minBed": 2
+			},
+			"metrics": [],
+			"dims": [
+				"range"
+			]
+		},
+		"engine": {
+			"extract": "v0.1.0",
+			"model": null
+		},
+		"page": {
+			"path": "/geo-canvas",
+			"ua": "desktop"
+		},
+		"userRating": "good",
+		"goodVotes": 1,
+		"badVotes": 0
+	}
+]

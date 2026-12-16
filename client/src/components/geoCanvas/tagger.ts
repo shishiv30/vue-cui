@@ -1,5 +1,6 @@
 /** winkNLP doc → Tag[] (shared by the NLP worker and the tests). */
-import { clauseSpans, type Tag } from '../../../../helpers/geoCanvas/extract';
+import type { Tag } from '../../../../helpers/geoCanvas/extract';
+import { clauseSpans } from '../../../../helpers/geoCanvas/spans';
 
 export function tagText(nlp: any, text: string): Tag[] {
 	const its = nlp.its;

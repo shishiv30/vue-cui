@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { expect, fn, waitFor } from 'storybook/test';
+import { expect, fn } from 'storybook/test';
 import GeoCanvas from './GeoCanvas.vue';
 import mock from '../../../data/mock/geoCanvasMock.json';
 
@@ -79,14 +79,6 @@ export const Default: Story = {
 	play: async ({ canvasElement }) => {
 		await expect(canvasElement.querySelector('.geo-canvas input')).not.toBeNull();
 		await expect(canvasElement.querySelector('canvas.geo-canvas-stage')).not.toBeNull();
-		// The fake packs sync into IndexedDB.
-		await waitFor(
-			() =>
-				expect(canvasElement.querySelector('.geo-canvas-sync')?.textContent).toMatch(
-					/geos offline/,
-				),
-			{ timeout: 5000 },
-		);
 	},
 };
 

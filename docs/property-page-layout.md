@@ -3,7 +3,7 @@
 Page classes come from `pageStatus` in `client/src/pages/Property.vue`. The page always has one class from each pair:
 
 - `result-list` or `result-detail`
-- `view-grid` or `view-map`
+- `view-grid`, `view-map` or `view-chat` (the Ask button; client state only, X shows the view under it again)
 
 Areas are `header`, `nav`, `detail`, `result`, `map`, `aside`, `footer`. The result heading stays inside `result`. `aside` is the geo info block.
 
@@ -107,6 +107,15 @@ footer footer
 ```
 
 Nav sticky at `top: 0`.
+
+## Chat (`view-chat`)
+
+The Ask button in `.result-title` opens GeoCanvas (`.result-chat`). Not in the URL.
+
+- Case 1: chat full screen.
+- Case 2, `.result-list.view-chat`: chat left, list right.
+- Case 2, `.result-detail.view-chat`: chat left, detail right.
+- X closes the chat; the previous `view-grid` / `view-map` comes back. Chat links and POIs navigate; the chat stays open.
 
 ## Heading
 

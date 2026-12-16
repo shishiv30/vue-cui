@@ -11,7 +11,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 
 const dir = path.resolve('test/fixtures');
-const OUT = path.join(dir, 'geo-canvas-feedback.cases.json');
+export const OUT = path.join(dir, 'geo-canvas-feedback.cases.json');
 
 /** A case in the assertion shape of the vocab cases test, from an expected output. */
 export function toCase(query, expected, source, id) {
@@ -47,7 +47,7 @@ export function promote(existing, reviewed, good) {
 	for (const r of reviewed) {
 		if (r.expected && isApproved(r)) add(toCase(r.query, r.expected, 'parser-bug', r.id));
 	}
-	for (const r of good) add(toCase(r.input.query, r.output, 'good', r.id));
+	for (const r of good) if (r.output) add(toCase(r.input.query, r.output, 'good', r.id));
 	return { cases: [...byQuery.values()], added };
 }
 

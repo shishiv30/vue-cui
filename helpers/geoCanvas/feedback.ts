@@ -25,8 +25,10 @@ export type FeedbackRecord = {
 	id: string;
 	ts: string;
 	rating: FeedbackRating;
-	input: { raw: string; lang: string; query: string; tagged: boolean };
-	output: FeedbackOutput;
+	/** `searched` false: voted on typed text that never ran (the user got stuck before a search). */
+	input: { raw: string; lang: string; query: string; tagged: boolean; searched: boolean };
+	/** null when no search ran (`input.searched` false). */
+	output: FeedbackOutput | null;
 	engine: { extract: string; model: string | null };
 	page: { path: string; ua: 'mobile' | 'desktop' };
 };
@@ -77,6 +79,24 @@ export function validateFeedback(
 	if (rating !== 'good' && rating !== 'bad') return null;
 	if (!input || !isStr(input.raw) || !input.raw.trim() || !isStr(input.query, RAW_MAX * 2))
 		return null;
+	const searched = input.searched !== false;
+	const base = {
+		v: FEEDBACK_VERSION,
+		id: makeId(),
+		ts: new Date().toISOString(),
+		rating,
+		input: {
+			raw: scrubPii(input.raw),
+			lang: isStr(input.lang, 10) ? input.lang : 'auto',
+			query: scrubPii(input.query),
+			tagged: input.tagged === true,
+			searched,
+		},
+		engine: { extract: engine, model: null },
+		page: { path: '/geo-canvas', ua: page?.ua === 'mobile' ? 'mobile' : 'desktop' },
+	} as const;
+	// No search ran: nothing was parsed, so the output is null.
+	if (!searched && output == null) return { ...base, output: null };
 	if (!output || !Array.isArray(output.places) || output.places.length > 20) return null;
 	if (!isStrList(output.metrics) || !isStrList(output.dims)) return null;
 	if (!output.filters || typeof output.filters !== 'object' || Array.isArray(output.filters))
@@ -91,47 +111,48 @@ export function validateFeedback(
 		places.push({ path: p.path, live: p.live, stance: p.stance, span: [p.span[0], p.span[1]] });
 	}
 	return {
-		v: FEEDBACK_VERSION,
-		id: makeId(),
-		ts: new Date().toISOString(),
-		rating,
-		input: {
-			raw: scrubPii(input.raw),
-			lang: isStr(input.lang, 10) ? input.lang : 'auto',
-			query: scrubPii(input.query),
-			tagged: input.tagged === true,
-		},
-		output: {
-			places,
-			filters: output.filters,
-			metrics: output.metrics,
-			dims: output.dims,
-		},
-		engine: { extract: engine, model: null },
-		page: { path: '/geo-canvas', ua: page?.ua === 'mobile' ? 'mobile' : 'desktop' },
+		...base,
+		output: { places, filters: output.filters, metrics: output.metrics, dims: output.dims },
 	};
 }
 
+/** One admin action. Any mix of: a rating override, a note, `resolved` (fixed and turned into a test case). */
 export type FeedbackLabel = {
 	id: string;
-	rating: FeedbackRating;
+	rating?: FeedbackRating;
 	note?: string;
+	resolved?: boolean;
 	ts: string;
 	by: 'admin';
 };
-export type LabeledRecord = FeedbackRecord & { labeledBy?: 'admin'; labelNote?: string };
+export type LabeledRecord = FeedbackRecord & {
+	labeledBy?: 'admin';
+	labelNote?: string;
+	resolved?: boolean;
+};
 
-/** Admin labels override the user rating. The latest label per id wins; originals are untouched. */
+/**
+ * Admin labels on top of the user rating, oldest first: the latest rating and the latest note win,
+ * `resolved` sticks. Originals are untouched.
+ */
 export function applyLabels(records: FeedbackRecord[], labels: FeedbackLabel[]): LabeledRecord[] {
-	const latest = new Map<string, FeedbackLabel>();
-	for (const l of labels) {
-		if (!l?.id || (l.rating !== 'good' && l.rating !== 'bad')) continue;
-		const prev = latest.get(l.id);
-		if (!prev || prev.ts <= l.ts) latest.set(l.id, l);
+	const byId = new Map<string, { rating?: FeedbackRating; note?: string; resolved?: boolean }>();
+	for (const l of [...labels].sort((a, b) => String(a?.ts).localeCompare(String(b?.ts)))) {
+		if (!l?.id) continue;
+		const m = byId.get(l.id) || {};
+		if (l.rating === 'good' || l.rating === 'bad') m.rating = l.rating;
+		if (l.note) m.note = l.note;
+		if (l.resolved === true) m.resolved = true;
+		byId.set(l.id, m);
 	}
 	return records.map((r) => {
-		const l = latest.get(r.id);
-		if (!l) return r;
-		return { ...r, rating: l.rating, labeledBy: 'admin', ...(l.note ? { labelNote: l.note } : {}) };
+		const m = byId.get(r.id);
+		if (!m) return r;
+		return {
+			...r,
+			...(m.rating ? { rating: m.rating, labeledBy: 'admin' as const } : {}),
+			...(m.note ? { labelNote: m.note } : {}),
+			...(m.resolved ? { resolved: true } : {}),
+		};
 	});
 }

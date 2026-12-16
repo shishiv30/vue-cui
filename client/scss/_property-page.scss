@@ -41,6 +41,18 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 			}
 		}
 
+		// Chat full screen; its X shows the view under it again.
+		&.view-chat {
+			grid-template-areas: 'header' 'nav' 'chat';
+
+			.detail,
+			.result,
+			.geo-info,
+			.footer {
+				display: none;
+			}
+		}
+
 		&.result-list.view-grid {
 			grid-template-areas: 'header' 'nav' 'result' 'aside' 'footer';
 
@@ -55,7 +67,8 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 	@media #{$case-2} {
 		grid-template-columns: minmax(0, 1fr) var(--result-width);
 
-		.result-map {
+		.result-map,
+		.result-chat {
 			position: sticky;
 			top: var(--sticky-top);
 			align-self: start;
@@ -69,6 +82,32 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 				'nav nav'
 				'map detail'
 				'map footer';
+
+			.result {
+				display: none;
+			}
+		}
+
+		// Chat left, list or detail right.
+		&.view-chat {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		&.result-list.view-chat {
+			grid-template-areas:
+				'header header'
+				'nav nav'
+				'chat result'
+				'chat aside'
+				'chat footer';
+		}
+
+		&.result-detail.view-chat {
+			grid-template-areas:
+				'header header'
+				'nav nav'
+				'chat detail'
+				'chat footer';
 
 			.result {
 				display: none;
@@ -142,6 +181,44 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 
 .result-map {
 	grid-area: map;
+}
+
+// Chat panel (GeoCanvas): fills the viewport under the nav, like the map; X top right.
+.result-chat {
+	grid-area: chat;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	height: calc(100dvh - var(--sticky-top));
+	min-height: 160px;
+
+	// Like `.map`: fill the panel, not the screen (/geo is fixed full screen with a results column).
+	> .geo-merge {
+		position: relative;
+		inset: auto;
+		flex: 1 1 auto;
+		width: 100%;
+		min-height: 0;
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: minmax(0, 1fr);
+		container-type: inline-size;
+
+		.geo-canvas {
+			grid-row: 1;
+		}
+
+		.geo-canvas-lang,
+		.geo-canvas-rate {
+			position: absolute;
+		}
+	}
+
+	> .result-chat-close {
+		position: absolute;
+		top: var(--g2);
+		right: var(--g2);
+		z-index: 3;
+	}
 }
 
 .geo-info {
@@ -304,9 +381,14 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 		> .btn {
 			flex: none;
 			margin-left: auto;
+
+			> i {
+				margin-right: var(--g1);
+			}
 		}
 
-		> .result-sort + .btn {
+		> .result-sort + .btn,
+		> .btn + .btn {
 			margin-left: 0;
 		}
 	}

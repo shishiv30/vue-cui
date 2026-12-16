@@ -5,8 +5,9 @@ export type AdminRecord = {
 	rating: 'good' | 'bad';
 	labeledBy?: string;
 	labelNote?: string;
-	input: { query: string };
-	output: {
+	resolved?: boolean;
+	input: { query: string; raw?: string; searched?: boolean };
+	output: null | {
 		places: { path: string; live: boolean }[];
 		filters: Record<string, unknown>;
 		metrics: string[];
@@ -65,6 +66,7 @@ export function kpis(records: AdminRecord[]) {
 /** One-line chip summary of a record's parsed output. */
 export function chipsSummary(r: AdminRecord) {
 	const o = r.output;
+	if (!o) return '';
 	return [
 		...o.places.filter((p) => p.live).map((p) => p.path),
 		...Object.keys(o.filters),

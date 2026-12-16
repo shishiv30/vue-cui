@@ -10,7 +10,7 @@
 		/>
 		<MapView
 			ref="mapView"
-			v-if="showMap && (markers.length || boundary.length || mapCoords)"
+			v-if="!chatOpen && showMap && (markers.length || boundary.length || mapCoords)"
 			:model="mapModel"
 			@marker-click="openMarkerDetail"
 			@zoomed="onZoomed"
@@ -52,6 +52,17 @@
 				</button>
 			</template>
 		</MapView>
+		<section v-if="chatOpen" class="result-chat">
+			<button
+				class="btn result-chat-close"
+				type="button"
+				aria-label="Close chat"
+				@click="closeChat"
+			>
+				<i class="icon-close" aria-hidden="true"></i>
+			</button>
+			<GeoCanvas :show-results="false" autofocus @node-click="onChatNode" />
+		</section>
 		<Detail
 			v-if="hasDetail"
 			:key="propertyId"
@@ -76,7 +87,9 @@
 			:total-count="articleTotalCount"
 			:href-template="hrefTemplate"
 			:sort-options="sortOptions"
+			:chat="chatOpen"
 			@toggle-detail-map="detailMap = !detailMap"
+			@chat="chatOpen = true"
 			@page="onPage"
 		/>
 		<Aside
@@ -101,6 +114,8 @@ import Nav from './Nav.vue';
 import PageFooter from './PageFooter.vue';
 import { useViewTransition, VIEW_FLIP_MS, type PropertyView } from './useViewTransition';
 import MapView from '../components/Map.vue';
+import GeoCanvas from '../components/GeoCanvas.vue';
+import type { GeoNodeClickEvent } from '../components/geoCanvasModel';
 import {
 	pointInBounds,
 	type MapBoundaryBox,
@@ -262,6 +277,21 @@ watch(
 );
 
 const detailMap = ref(false);
+// Chat panel (GeoCanvas) over the current view; closing it shows that view again. Not in the url.
+const chatOpen = ref(false);
+// Close the chat: back to the view under it; with no prev view (opened direct on the map), the grid.
+function closeChat() {
+	chatOpen.value = false;
+	if (view.value === 'map' && !window.history.state?.back && viewHref.value) {
+		void router.push(viewHref.value);
+	}
+}
+// Chat link or POI: run that search; the chat stays open. Geo / school clicks stay in the canvas panel.
+function onChatNode(event: GeoNodeClickEvent) {
+	if ((event.type === 'link' || event.type === 'poi') && event.href) {
+		void router.push(event.href);
+	}
+}
 // Query part of the current search ("?..." or ""), kept across view links.
 const query = computed(() => {
 	const at = searchHref.value.indexOf('?');
@@ -618,8 +648,9 @@ const pageStatus = computed(() => ({
 	'page-property': true,
 	'result-list': !hasDetail.value,
 	'result-detail': hasDetail.value,
-	'view-map': showMap.value,
-	'view-grid': !showMap.value,
+	'view-chat': chatOpen.value,
+	'view-map': !chatOpen.value && showMap.value,
+	'view-grid': !chatOpen.value && !showMap.value,
 	'view-animating': animating.value,
 }));
 

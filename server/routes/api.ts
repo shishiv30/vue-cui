@@ -21,6 +21,8 @@ import {
 import { getGeoData } from '../../data/index.js';
 import { CsvTable, readCell } from '../../helpers/geoSync.js';
 import { allPoiRows } from '../utils/poiRows.js';
+import { allSchoolRows } from '../utils/schoolRows.js';
+import { matchSchoolName } from '../../helpers/schoolSearch.js';
 import { SCHOOL_COLUMNS, SCHOOL_PACK_FORMAT } from '../../helpers/schoolSync.js';
 import { POI_COLUMNS, POI_PACK_FORMAT } from '../../helpers/poiSync.js';
 import { findAnchors, nearestAnchorSite } from '../../helpers/poiSearch.js';
@@ -181,7 +183,7 @@ router.get('/geo/manifest', (_req, res) => {
  * The point is not logged.
  */
 let geoIndex: GeoIndex | null = null;
-function getGeoIndex() {
+export function getGeoIndex() {
 	const data = getGeoData();
 	if (!data) return null;
 	geoIndex ||= buildGeoIndex(
@@ -299,6 +301,32 @@ router.get('/poi/anchor', (req, res) => {
 			]
 		: [];
 	logStep('poi.anchor', { count: rows.length });
+	res.set('Cache-Control', 'public, max-age=86400');
+	res.json({ rows });
+});
+
+/**
+ * A school by name with no state known (`/api/school/find?name=elsa+england&level=elementary`):
+ * the best matches across every state, so "near Elsa England Elementary" works before any state
+ * is stored in the browser. Rows are SchoolRow objects.
+ */
+router.get('/school/find', (req, res) => {
+	const name = String(req.query.name || '')
+		.slice(0, 80)
+		.split(/\s+/)
+		.filter(Boolean);
+	if (!name.length) return res.status(400).json({ error: 'bad name' });
+	const level = String(req.query.level || '')
+		.split(',')
+		.filter(Boolean);
+	const rows = matchSchoolName(allSchoolRows(), {
+		name,
+		fuzzy: true,
+		level: level.length ? level : undefined,
+	})
+		.sort((a, b) => Number(b.rating || 0) - Number(a.rating || 0))
+		.slice(0, 5);
+	logStep('school.find', { count: rows.length });
 	res.set('Cache-Control', 'public, max-age=86400');
 	res.json({ rows });
 });

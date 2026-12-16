@@ -1,0 +1,89 @@
+[
+	{
+		"v": 1,
+		"id": "633d8308-7a5c-44ee-81ed-9266cd3a8b6d",
+		"ts": "2026-12-16T05:28:56.121Z",
+		"rating": "bad",
+		"input": {
+			"raw": "find the property close to the Elsa England Elementary School",
+			"lang": "auto",
+			"query": "find the property close to the Elsa England Elementary School",
+			"tagged": false
+		},
+		"output": {
+			"places": [],
+			"filters": {},
+			"metrics": [],
+			"dims": []
+		},
+		"engine": {
+			"extract": "v0.1.0",
+			"model": null
+		},
+		"page": {
+			"path": "/geo-canvas",
+			"ua": "desktop"
+		},
+		"userRating": "bad",
+		"goodVotes": 0,
+		"badVotes": 1
+	},
+	{
+		"v": 1,
+		"id": "a9eb35b6-b6e3-48d2-b9ce-27165b41b5c1",
+		"ts": "2026-12-16T05:30:28.496Z",
+		"rating": "bad",
+		"input": {
+			"raw": "I want to buy a house nearby Elsa England Elementary School",
+			"lang": "auto",
+			"query": "I want to buy a house nearby Elsa England Elementary School",
+			"tagged": false
+		},
+		"output": {
+			"places": [],
+			"filters": {},
+			"metrics": [],
+			"dims": []
+		},
+		"engine": {
+			"extract": "v0.1.0",
+			"model": null
+		},
+		"page": {
+			"path": "/geo-canvas",
+			"ua": "desktop"
+		},
+		"userRating": "bad",
+		"goodVotes": 0,
+		"badVotes": 1
+	},
+	{
+		"v": 1,
+		"id": "0618547e-7baa-4418-b96c-0dd1b6a5f640",
+		"ts": "2026-12-16T05:34:02.310Z",
+		"rating": "bad",
+		"input": {
+			"raw": "find a house close to here",
+			"lang": "auto",
+			"query": "find a house close to here",
+			"tagged": false
+		},
+		"output": {
+			"places": [],
+			"filters": {},
+			"metrics": [],
+			"dims": []
+		},
+		"engine": {
+			"extract": "v0.1.0",
+			"model": null
+		},
+		"page": {
+			"path": "/geo-canvas",
+			"ua": "desktop"
+		},
+		"userRating": "bad",
+		"goodVotes": 0,
+		"badVotes": 1
+	}
+]

@@ -91,6 +91,20 @@ test('applyLabels: latest admin label wins, originals untouched', () => {
 	assert.equal(records[1].rating, 'bad');
 });
 
+test('applyLabels: note-only keeps rating, resolved sticks', () => {
+	const [out] = applyLabels(
+		[rec('a', undefined, 'bad')],
+		[
+			{ id: 'a', resolved: true, ts: '2', by: 'admin' },
+			{ id: 'a', note: 'parser fixed', ts: '3', by: 'admin' },
+		],
+	);
+	assert.equal(out.rating, 'bad');
+	assert.equal(out.labeledBy, undefined);
+	assert.equal(out.resolved, true);
+	assert.equal(out.labelNote, 'parser fixed');
+});
+
 async function listen() {
 	const app = express();
 	app.use('/api/admin', adminRouter);
@@ -172,7 +186,7 @@ test('toCases applies labels and counts votes', () => {
 	assert.equal(good[0].badVotes, 1);
 });
 
-test('replay marks same / changed; promote builds cases; review heuristics', () => {
+test('replay marks same / changed; promote builds cases; review heuristics', async () => {
 	const out = (path) => ({
 		places: [{ path, live: true, stance: null, span: [0, 1] }],
 		filters: {},
@@ -181,9 +195,18 @@ test('replay marks same / changed; promote builds cases; review heuristics', () 
 	});
 	// Fake index-free replay: extractQuery without geo still yields a result to compare.
 	const r1 = { ...rec('1', undefined, 'bad', 'homes'), output: out('x/y') };
-	const [row] = replayRecords([r1], undefined);
+	const none = {
+		findGeo: () => null,
+		findSchool: async () => undefined,
+		anchorPlace: async () => null,
+		locate: async () => null,
+	};
+	const [row] = await replayRecords([r1], undefined, none);
 	assert.equal(row.status, 'changed');
-	assert.equal(replayRecords([{ ...r1, output: row.now }], undefined)[0].status, 'same');
+	assert.equal(
+		(await replayRecords([{ ...r1, output: row.now }], undefined, none))[0].status,
+		'same',
+	);
 
 	const expected = { ...out('tx/austin'), filters: { maxPrice: 300000 }, metrics: ['price'] };
 	const reviewed = [

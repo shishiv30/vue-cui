@@ -1,0 +1,69 @@
+// Toast: info that flies in from the top, stays `--toast-ms` (5s), then fades out.
+// States: enter (fly in), `.copied` (after a click), leave (fade). JS only adds and removes items.
+.toast-list {
+	position: fixed;
+	top: var(--g2);
+	left: 50%;
+	z-index: var(--ui-toast-index);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--g1);
+	width: min(480px, calc(100vw - 2 * var(--g2)));
+	transform: translateX(-50%);
+	pointer-events: none;
+}
+
+.toast {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	width: 100%;
+	padding: var(--g2) var(--g3);
+	border: 1px solid var(--color-border);
+	border-radius: var(--g2);
+	background: var(--color-bg);
+	color: var(--color-9);
+	box-shadow: 0 6px 24px hsl(0 0% 0% / 0.18);
+	text-align: left;
+	cursor: copy;
+	pointer-events: auto;
+
+	.toast-hint {
+		color: var(--color-5);
+		font-size: 0.75rem;
+	}
+
+	&.copied .toast-hint {
+		color: var(--color-safe);
+	}
+}
+
+.toast-enter-active {
+	animation: toastIn 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+.toast-leave-active {
+	transition: opacity 0.4s ease;
+}
+
+.toast-leave-to {
+	opacity: 0;
+}
+
+.toast-move {
+	transition: transform 0.3s ease;
+}
+
+@keyframes toastIn {
+	from {
+		opacity: 0;
+		transform: translateY(-120%);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.toast-enter-active {
+		animation: none;
+	}
+}

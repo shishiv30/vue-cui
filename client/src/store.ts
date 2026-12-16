@@ -302,9 +302,17 @@ export const useAdminFeedbackStore = defineStore('adminFeedback', {
 			if (this.day && !record.ts.startsWith(this.day)) return;
 			this.records = [record, ...this.records];
 		},
-		applyLabel(id: string, rating: 'good' | 'bad') {
+		/** Apply an admin label: any mix of rating, note and resolved. */
+		applyLabel(id: string, l: { rating?: 'good' | 'bad'; note?: string; resolved?: boolean }) {
 			this.records = this.records.map((r) =>
-				r.id === id ? { ...r, rating, labeledBy: 'admin' } : r,
+				r.id !== id
+					? r
+					: {
+							...r,
+							...(l.rating ? { rating: l.rating, labeledBy: 'admin' } : {}),
+							...(l.note ? { labelNote: l.note } : {}),
+							...(l.resolved ? { resolved: true } : {}),
+						},
 			);
 		},
 		applyStats(stats: { pending?: number; lastFlush?: string | null; engine?: string }) {
@@ -323,7 +331,7 @@ export const useAdminFeedbackStore = defineStore('adminFeedback', {
 			} else if (msg.type === 'record') {
 				this.addRecord(d);
 				this.pending++;
-			} else if (msg.type === 'label') this.applyLabel(d.id, d.rating);
+			} else if (msg.type === 'label') this.applyLabel(d.id, d);
 			else if (msg.type === 'stats') this.applyStats(d);
 			else if (msg.type === 'flushed') {
 				this.pending = 0;

@@ -14,11 +14,13 @@ import Pagination from '../components/Pagination.vue';
 import Player from '../components/Player.vue';
 import Radio from '../components/Radio.vue';
 import RangeSlider from '../components/RangeSlider.vue';
+import Ranger from '../components/Ranger.vue';
 import Select from '../components/Select.vue';
 import Sharelink from '../components/Sharelink.vue';
 import Shifter from '../components/Shifter.vue';
 import Slider from '../components/Slider.vue';
 import Textbox from '../components/Textbox.vue';
+import Toast from '../components/Toast.vue';
 import ValueSlider from '../components/ValueSlider.vue';
 import Welcome from '../components/Welcome.vue';
 import autocomplete from '../directives/autocomplete';
@@ -47,11 +49,13 @@ export {
 	Player,
 	Radio,
 	RangeSlider,
+	Ranger,
 	Select,
 	Sharelink,
 	Shifter,
 	Slider,
 	Textbox,
+	Toast,
 	ValueSlider,
 	Welcome,
 	autocomplete,
@@ -65,6 +69,8 @@ export {
 	tooltip,
 };
 
+export { showToast, closeToast, toasts, TOAST_MS } from '../components/toastModel';
+export type { ToastItem } from '../components/toastModel';
 export type { FormEnumOption } from '../components/formEnumOption';
 export type { ArticleUiModel, ArticleField, ArticleAttr } from '../components/articleModel';
 export type { ChartUiModel, ChartSeries, ChartType } from '../components/chartModel';
@@ -127,6 +133,7 @@ const components = {
 	Player,
 	Radio,
 	RangeSlider,
+	Ranger,
 	Select,
 	Sharelink,
 	Shifter,

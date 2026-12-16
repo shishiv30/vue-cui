@@ -2,7 +2,7 @@
 
 // Admin geo console. States are classes:
 // .admin.down, .admin-status.connecting/.live/.down, .admin-kpi.bad/.warn/.changed,
-// .admin-row.good/.bad/.flipped/.new/.loading.
+// .admin-row.good/.bad/.flipped/.resolved/.new/.loading.
 // Layout uses container queries on .admin, not viewport media.
 .admin {
 	container: admin / inline-size;
@@ -205,6 +205,11 @@
 	}
 	&.bad {
 		border-left-color: var(--color-danger);
+	}
+	// Fixed and covered by a test case: done, so it steps back.
+	&.resolved {
+		border-left-color: var(--color-border);
+		opacity: 0.6;
 	}
 
 	.admin-head {
@@ -437,8 +442,10 @@
 }
 
 // Records as a table: header row + one summary row per record sharing the same columns.
-// xs hides the Parsed and Time columns.
-.admin-feed {
+// Input is one truncated line (full text on hover); the output shows when the row opens.
+// xs hides the Time column.
+.admin-feed,
+.admin-tests {
 	--admin-cols: 3.5rem 1fr 1rem;
 }
 
@@ -492,6 +499,48 @@
 		gap: var(--g1);
 		min-width: 0;
 	}
+	.admin-copy {
+		flex: none;
+		margin-left: auto;
+		min-height: 0;
+		padding: 0.125rem 0.25rem;
+		font-size: 0.75rem;
+		line-height: 1;
+	}
+	.admin-input {
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.admin-out {
+		flex: 1 1 100%;
+		margin: 0;
+		padding: var(--g1) var(--g2);
+		max-height: 20rem;
+		overflow: auto;
+		font-size: 0.75rem;
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+		color: var(--color-l1);
+	}
+}
+
+// Bar row 2: the view tabs on their own line.
+.admin-bar .admin-tabs {
+	flex: 1 1 100%;
+}
+
+// Tests tab: full width under the bar (no aside).
+.admin-tests {
+	grid-column: 1 / -1;
+}
+
+.admin-tests-sum {
+	font-weight: 600;
+	&.bad {
+		color: var(--color-danger);
+	}
 }
 
 .admin-col-out,
@@ -501,7 +550,10 @@
 
 @container admin (min-width: #{$screen-sm-min}) {
 	.admin-feed {
-		--admin-cols: 3.5rem minmax(0, 2fr) minmax(0, 3fr) 3rem 1rem;
+		--admin-cols: 3.5rem minmax(0, 1fr) 3rem 1rem;
+	}
+	.admin-tests {
+		--admin-cols: 3.5rem minmax(0, 1fr) 5.5rem 1rem;
 	}
 	.admin-col-out,
 	.admin-col-time {

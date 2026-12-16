@@ -1,7 +1,7 @@
 <template>
 	<section class="result">
 		<!-- One h1 per page: the open listing's title wins, so the heading steps down to text. -->
-		<div v-if="heading || viewHref || inDetail" class="result-title">
+		<div class="result-title">
 			<component :is="asHeading ? 'h1' : 'h2'" v-if="heading" class="f4 text-bold">
 				{{ heading }}
 			</component>
@@ -19,11 +19,17 @@
 				type="button"
 				@click="emit('toggleDetailMap')"
 			>
+				<i :class="detailMap ? 'icon-list' : 'icon-map'" aria-hidden="true"></i>
 				{{ detailMap ? 'List' : 'Map' }}
 			</button>
 			<a v-else-if="!inDetail && viewHref" class="btn small" :href="viewHref">
+				<i :class="view === 'map' ? 'icon-list' : 'icon-map'" aria-hidden="true"></i>
 				{{ view === 'map' ? 'List' : 'Map' }}
 			</a>
+			<button v-if="!chat" class="btn small" type="button" @click="emit('chat')">
+				<i class="icon-comment" aria-hidden="true"></i>
+				Ask
+			</button>
 		</div>
 		<div v-show="showList" class="result-list">
 			<p v-if="!articles.length" class="result-empty">
@@ -71,6 +77,8 @@ const props = withDefaults(
 		viewHref?: string | null;
 		view?: 'grid' | 'detail' | 'map';
 		showList?: boolean;
+		/** Chat panel open: hides the Ask button. */
+		chat?: boolean;
 		pageIndex?: number;
 		pageSize?: number;
 		totalCount?: number;
@@ -89,6 +97,7 @@ const props = withDefaults(
 		viewHref: null,
 		view: 'grid',
 		showList: true,
+		chat: false,
 		pageIndex: 1,
 		pageSize: 50,
 		totalCount: 0,
@@ -100,6 +109,7 @@ const props = withDefaults(
 
 const emit = defineEmits<{
 	toggleDetailMap: [];
+	chat: [];
 	page: [pageIndex: number];
 }>();
 

@@ -116,25 +116,6 @@ export function filterFields(filter = {}) {
 	const offMarket = status === 'sold' || status === 'rental';
 
 	return [
-		rangeField('price', 'Price', PRICE_STOPS, source.minPrice, source.maxPrice, 'price'),
-		rangeField('bed', 'Bed', BED_STOPS, source.minBed, source.maxBed, 'count'),
-		rangeField('bath', 'Bath', BED_STOPS, source.minBath, source.maxBath, 'count'),
-		rangeField('sqft', 'Sqft', SQFT_STOPS, source.minSqft, source.maxSqft, 'sqft'),
-		rangeField('lot', 'Lot', LOT_STOPS, source.minLot, source.maxLot, 'sqft'),
-		rangeField('year', 'Year built', YEAR_STOPS, source.minYear, source.maxYear, 'year'),
-		rangeField('hoa', 'HOA', HOA_STOPS, source.minHoa, source.maxHoa, 'price'),
-		{
-			id: 'propertyType',
-			type: 'multi',
-			label: 'Type',
-			cols: 2,
-			options: FILTER_PROPERTY_TYPES.map((value) => ({
-				name: 'propertyType[]',
-				value,
-				label: propertyTypeLabel(value),
-				checked: selectedTypes.has(value),
-			})),
-		},
 		{
 			id: 'propertyStatus',
 			type: 'single',
@@ -147,6 +128,24 @@ export function filterFields(filter = {}) {
 				checked: option.value === status,
 			})),
 		},
+		{
+			id: 'propertyType',
+			type: 'multi',
+			label: 'Type',
+			cols: 2,
+			options: FILTER_PROPERTY_TYPES.map((value) => ({
+				name: 'propertyType[]',
+				value,
+				label: propertyTypeLabel(value),
+				checked: selectedTypes.has(value),
+			})),
+		},
+		{ ...rangeField('bed', 'Bed', BED_STOPS, source.minBed, source.maxBed, 'count'), ranger: 5 },
+		{
+			...rangeField('bath', 'Bath', BED_STOPS, source.minBath, source.maxBath, 'count'),
+			ranger: 5,
+		},
+		rangeField('price', 'Price', PRICE_STOPS, source.minPrice, source.maxPrice, 'price'),
 		{
 			id: 'tags',
 			type: 'tags',
@@ -175,5 +174,9 @@ export function filterFields(filter = {}) {
 				},
 			],
 		},
+		rangeField('sqft', 'Sqft', SQFT_STOPS, source.minSqft, source.maxSqft, 'sqft'),
+		rangeField('lot', 'Lot', LOT_STOPS, source.minLot, source.maxLot, 'sqft'),
+		rangeField('year', 'Year built', YEAR_STOPS, source.minYear, source.maxYear, 'year'),
+		rangeField('hoa', 'HOA', HOA_STOPS, source.minHoa, source.maxHoa, 'price'),
 	];
 }

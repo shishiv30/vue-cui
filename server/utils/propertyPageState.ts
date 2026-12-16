@@ -125,6 +125,7 @@ export function toDropdownFields(
 				label: field.label,
 				format: field.format === 'count' ? 'number' : field.format,
 				stops: field.stops,
+				ranger: field.ranger,
 				value: [stopValue(field.minIndex), stopValue(field.maxIndex)],
 			};
 		}

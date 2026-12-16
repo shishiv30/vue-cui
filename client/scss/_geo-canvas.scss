@@ -6,17 +6,18 @@
 // Landscape: canvas left, results column right (max 460px).
 // Portrait: results are a horizontal carousel on top (max 200px), the canvas takes the rest.
 .geo-merge {
-	--gc-bg: hsl(var(--color-root-r7-hue), 35%, 7%);
-	--gc-fg: hsl(var(--color-root-r7-hue), 20%, 92%);
-	--gc-muted: hsl(var(--color-root-r7-hue), 12%, 58%);
-	--gc-line: hsl(var(--color-root-r7-hue), 25%, 22%);
-	--gc-word: hsl(var(--color-root-r7-hue), 15%, 70%);
-	--gc-place: hsl(var(--color-root-r6-hue), 90%, 62%);
-	--gc-metric: hsl(var(--color-root-tip-hue), 92%, 62%);
-	--gc-dimension: hsl(var(--color-root-minor-hue), 80%, 74%);
-	--gc-geo: hsl(var(--color-root-r5-hue), 70%, 60%);
-	--gc-match: hsl(var(--color-root-safe-hue), 75%, 62%);
-	--gc-miss: hsl(var(--color-root-danger-hue), 85%, 66%);
+	// System theme colors (light and dark themes switch them).
+	--gc-bg: var(--color-bg);
+	--gc-fg: var(--color-9);
+	--gc-muted: var(--color-5);
+	--gc-line: var(--color-border);
+	--gc-word: var(--color-6);
+	--gc-place: var(--color-r6);
+	--gc-metric: var(--color-tip);
+	--gc-dimension: var(--color-minor);
+	--gc-geo: var(--color-r5);
+	--gc-match: var(--color-safe);
+	--gc-miss: var(--color-danger);
 	// Graph parts (numbers live in components/geoCanvas/config.ts).
 	--gc-node: var(--gc-fg);
 	--gc-link: var(--gc-line);
@@ -94,6 +95,25 @@
 		}
 	}
 
+	// Voice input: at the start of the input row (the row gutter), above the invisible input.
+	.geo-canvas-mic {
+		position: absolute;
+		top: calc(95% - 22px);
+		left: max(16px, 50% - 450px);
+		z-index: 2;
+		display: grid;
+		place-items: center;
+		width: var(--gc-label);
+		height: 32px;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: var(--gc-muted);
+		cursor: pointer;
+
+		// Listening: the canvas draws the typing wave here; the button stays as the stop target.
+	}
+
 	// Input language for on-device translation (Chrome/Edge built-in AI only).
 	.geo-canvas-lang {
 		position: fixed;
@@ -140,7 +160,7 @@
 
 	// Good / Bad rating of the finished interpretation (feedback loop, phase 1).
 	.geo-canvas-rate {
-		position: fixed;
+		position: absolute;
 		bottom: var(--g2);
 		left: var(--g2);
 		z-index: 2;
@@ -173,35 +193,6 @@
 		}
 	}
 
-	.geo-canvas-sync {
-		position: absolute;
-		top: 24px;
-		right: max(28px, calc(50% - 438px));
-		margin: 0;
-		font:
-			11px ui-monospace,
-			SFMono-Regular,
-			Menlo,
-			monospace;
-		color: var(--gc-muted);
-	}
-
-	.geo-canvas-locate {
-		margin-left: 8px;
-		padding: 2px 8px;
-		border: 1px solid currentColor;
-		border-radius: 999px;
-		background: none;
-		color: inherit;
-		font: inherit;
-		cursor: pointer;
-
-		&:disabled {
-			opacity: 0.5;
-			cursor: progress;
-		}
-	}
-
 	.sr-only,
 	// Keyboard twins of canvas chips: invisible, but focusable (focus draws a ring on the canvas).
 	.geo-canvas-a11y {
@@ -220,6 +211,9 @@
 		width: min(360px, calc(100% - 32px));
 		overflow: auto;
 		padding: var(--g3);
+		display: grid;
+		align-content: start;
+		gap: var(--g2);
 		border: 1px solid var(--gc-line);
 		border-radius: 12px;
 		background: color-mix(in srgb, var(--gc-bg) 88%, transparent);
@@ -263,12 +257,21 @@
 			}
 		}
 
-		h2 {
-			margin: 4px 0;
+		// Header and sections are grids too: one gap rhythm, no margins.
+		header,
+		section {
+			display: grid;
+			gap: var(--g1);
+			justify-items: start;
+		}
+
+		h2,
+		h3,
+		p {
+			margin: 0;
 		}
 
 		h3 {
-			margin: 16px 0 6px;
 			font-size: 0.7rem;
 			letter-spacing: 0.08em;
 			text-transform: uppercase;
@@ -284,6 +287,7 @@
 			display: grid;
 			grid-template-columns: 1fr auto;
 			gap: var(--g0) var(--g2);
+			width: 100%;
 			margin: 0;
 		}
 
@@ -314,12 +318,19 @@
 	}
 
 	.geo-canvas-links {
+		display: grid;
+		width: 100%;
 		margin: 0;
 		padding: 0;
 		list-style: none;
 
 		li {
-			padding: 6px 0;
+			display: flex;
+			flex-wrap: wrap;
+			align-items: baseline;
+			justify-content: space-between;
+			gap: var(--g0) var(--g2);
+			padding: var(--g1) 0;
 			border-bottom: 1px solid var(--gc-line);
 		}
 

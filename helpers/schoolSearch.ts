@@ -1,6 +1,7 @@
 // Pure: no IO. School search over local rows (data/schools/<st>.csv via client/src/utils/schoolCache.ts).
 import { foldGeoText, geoSlug, getSchoolPath } from './geo';
 import type { SchoolRow } from './schoolSync';
+import { PROXIMITY_CUES } from '../data/comps/geoCanvasVocab.js';
 
 export type SchoolQuery = {
 	level?: string[];
@@ -10,6 +11,8 @@ export type SchoolQuery = {
 	grades?: number[];
 	/** Name words; every word must be in the school name. */
 	name?: string[];
+	/** Also match names one typo away ("elza" → Elsa). Set only when the query hit a school pattern. */
+	fuzzy?: boolean;
 	/** [south, west, north, east] */
 	bounds?: [number, number, number, number];
 };
@@ -132,6 +135,17 @@ const norm = (s: string) =>
 		.replace(/[^a-z0-9]+/g, ' ')
 		.trim();
 
+// "Elsa England Elementary - Round Rock ISD": a word may name the district. Normalized once per row.
+const HAYSTACK = new WeakMap<SchoolRow, string>();
+const haystack = (r: SchoolRow) => {
+	let n = HAYSTACK.get(r);
+	if (n === undefined) {
+		n = ` ${norm(r.name)} ${norm(r.district_name || '')} `;
+		HAYSTACK.set(r, n);
+	}
+	return n;
+};
+
 export function filterSchools(rows: SchoolRow[], q: SchoolQuery): SchoolRow[] {
 	const name = q.name?.map(norm).filter(Boolean);
 	return rows.filter((r) => {
@@ -148,11 +162,7 @@ export function filterSchools(rows: SchoolRow[], q: SchoolQuery): SchoolRow[] {
 			if (!q.grades.some((g) => g >= lo && g <= hi)) return false;
 		}
 		if (q.minRating && !(Number(r.rating) >= q.minRating)) return false;
-		if (name?.length) {
-			// "Elsa England Elementary - Round Rock ISD": a word may name the district.
-			const n = ` ${norm(r.name)} ${norm(r.district_name || '')} `;
-			if (!name.every((w) => n.includes(` ${w}`))) return false;
-		}
+		if (name?.length && !name.every((w) => haystack(r).includes(` ${w}`))) return false;
 		if (q.bounds) {
 			const [s, w, n, e] = q.bounds;
 			const lat = Number(r.lat);
@@ -206,8 +216,8 @@ export function searchSchools(
 					(area.type === 'zipcode' && r.zip === area.name),
 			);
 	// No school reaches the wished rating: recommend the best there is.
-	let hits = filterSchools(inArea, q);
-	if (!hits.length && q.minRating) hits = filterSchools(inArea, { ...q, minRating: 0 });
+	let hits = matchSchoolName(inArea, q);
+	if (!hits.length && q.minRating) hits = matchSchoolName(inArea, { ...q, minRating: 0 });
 	// Wished rating: best first. Otherwise nearest to the geo center first.
 	const dist = (r: SchoolRow) => (Number(r.lat) - area.lat) ** 2 + (Number(r.lng) - area.lng) ** 2;
 	return hits
@@ -245,16 +255,156 @@ const NOT_NAME = new Set([
 		'preschool pre-k daycare elementary elem primary middle high junior secondary kindergarten ' +
 		'kid kids child children son daughter twins teen teenager toddler baby family year years old yo ' +
 		'grade grader magnet ' +
-		'school schools district education in near close closer to the a an of for with and or my me we ' +
+		'school schools district education the a an of for with and or my me we ' +
 		'i is are have has want need looking buy house home homes houses rated rating score top best ' +
-		'good great excellent strong quality highly important very priority matters'
+		'good great excellent strong quality highly important very priority matters ' +
+		'find show search see get property properties listing listings apartment apartments condo ' +
+		'condos townhouse rent renting sale buying'
 	).split(' '),
+	// The cue words ("near", "close to", "next to", "by"…) are shared with the proximity matcher.
+	...[...PROXIMITY_CUES.near, ...PROXIMITY_CUES.scoped].flatMap((c) => c.split(' ')),
 ]);
 
-/** Words of the query that may name a school: not school vocabulary, not a number, not a place. */
+// Words that end a school name: "Elsa England Elementary", "Westlake High School", "Round Rock ISD".
+const NAME_ANCHORS = new Set([
+	'elementary',
+	'elem',
+	'primary',
+	'intermediate',
+	'middle',
+	'junior',
+	'high',
+	'secondary',
+	'school',
+	'academy',
+	'isd',
+	'prep',
+	'preparatory',
+]);
+const NAME_MAX_WORDS = 5;
+
+/**
+ * The name words right before the school word at `i`: `raw` is where the run of name words starts
+ * (at most `max` words), `from` is after the leading mode words ("public elementary": a filter,
+ * not a name). Null when the school word is "high" as in "high crime".
+ */
+function nameRunBefore(
+	words: string[],
+	i: number,
+	max: number,
+): { raw: number; from: number } | null {
+	// "high" is a school word only as "high school" or at the end ("Westlake High").
+	if (words[i] === 'high' && i + 1 < words.length && words[i + 1] !== 'school') return null;
+	let raw = i;
+	while (raw > 0 && i - raw < max) {
+		const w = words[raw - 1];
+		if (/^\d/.test(w) || w.length < 2 || (NOT_NAME.has(w) && !MODE_WORDS[w])) break;
+		raw--;
+	}
+	let from = raw;
+	while (from < i && MODE_WORDS[words[from]]) from++;
+	return { raw, from };
+}
+
+/**
+ * Words of the query that may name a school.
+ * 1. Anchored: the run of words right before a school word ("…house nearby Elsa England Elementary
+ *    School" → elsa england). It stops at search words ("near", "the", "buy"…) and keeps place
+ *    words, since a school may carry a city name ("Round Rock High School").
+ * 2. No anchored name: every word that is not school vocabulary, a number or a place.
+ */
 export function schoolNameWords(text: string, places: string[]): string[] {
+	const words = norm(text.slice(0, MAX_QUERY)).split(' ').filter(Boolean);
+	for (let i = 0; i < words.length; i++) {
+		if (!NAME_ANCHORS.has(words[i])) continue;
+		const run = nameRunBefore(words, i, NAME_MAX_WORDS);
+		if (run && run.from < i) return words.slice(run.from, i);
+	}
 	const placeWords = new Set(places.flatMap((p) => norm(p).split(' ')));
-	return norm(text.slice(0, MAX_QUERY))
-		.split(' ')
-		.filter((w) => w.length > 1 && !/^\d/.test(w) && !NOT_NAME.has(w) && !placeWords.has(w));
+	return words.filter(
+		(w) => w.length > 1 && !/^\d/.test(w) && !NOT_NAME.has(w) && !placeWords.has(w),
+	);
+}
+
+/**
+ * The school named right after a cue: `from` is where the target starts in `lower` (any case).
+ * The name is 1-5 name words, then a school word ("Elsa England Elementary", "austin high school",
+ * "Round Rock ISD"). Returns the span [start, end) and the name words, or null.
+ */
+export function schoolTargetAt(
+	lower: string,
+	from: number,
+): { start: number; end: number; name: string[] } | null {
+	const re = /[a-z0-9][a-z0-9'.-]*/g;
+	re.lastIndex = from;
+	const words: { w: string; start: number; end: number }[] = [];
+	for (let m = re.exec(lower); m && words.length < NAME_MAX_WORDS + 2; m = re.exec(lower)) {
+		// Words must follow each other: only blanks between them.
+		const prev = words[words.length - 1];
+		if (prev && lower.slice(prev.end, m.index).trim()) break;
+		if (!prev && lower.slice(from, m.index).trim()) break;
+		words.push({ w: norm(m[0]), start: m.index, end: m.index + m[0].length });
+	}
+	// The first school word ends the name; a bare "school" ends none ("round rock tx school":
+	// that is a place and a level). Every word before it must be a name word.
+	const w = words.map((x) => x.w);
+	const i = w.findIndex((x) => NAME_ANCHORS.has(x) && x !== 'school');
+	if (i < 0) return null;
+	const run = nameRunBefore(w, i, w.length);
+	if (!run || run.raw !== 0 || run.from === i) return null;
+	const last = words[i + 1] && /^(?:school|academy)$/.test(w[i + 1]) ? i + 1 : i;
+	return {
+		start: words[run.from].start,
+		end: words[last].end,
+		name: w.slice(run.from, i),
+	};
+}
+
+/** One edit (insert, delete, replace) apart. */
+function oneEdit(a: string, b: string): boolean {
+	if (Math.abs(a.length - b.length) > 1) return false;
+	let i = 0;
+	while (i < a.length && i < b.length && a[i] === b[i]) i++;
+	if (a.length === b.length) return a.slice(i + 1) === b.slice(i + 1);
+	return a.length > b.length ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
+}
+
+/** Every name word is a word of the school (or its start) within one typo; words under 4 letters stay exact. */
+function fuzzyName(r: SchoolRow, name: string[]): boolean {
+	const words = haystack(r).trim().split(' ');
+	return name.every((w) =>
+		w.length < 4
+			? haystack(r).includes(` ${w}`)
+			: words.some((x) => x.startsWith(w) || oneEdit(w, x) || oneEdit(w, x.slice(0, w.length))),
+	);
+}
+
+/**
+ * filterSchools, but a name that matches no school whole falls back to the schools matching the
+ * most name words (at least one): a stray word ("affordable", "quiet") no longer hides the school.
+ */
+export function matchSchoolName(rows: SchoolRow[], q: SchoolQuery): SchoolRow[] {
+	const name = q.name?.map(norm).filter(Boolean) || [];
+	const base = filterSchools(rows, { ...q, name: undefined });
+	let hits = name.length
+		? base.filter((r) => name.every((w) => haystack(r).includes(` ${w}`)))
+		: base;
+	if (q.fuzzy && name.length) {
+		// Exact first, then the names one typo away.
+		const exact = new Set(hits);
+		hits = [...hits, ...base.filter((r) => !exact.has(r) && fuzzyName(r, name))];
+	}
+	if (hits.length || name.length < 2) return hits;
+	let best = 0;
+	const scored: [SchoolRow, number][] = [];
+	for (const r of base) {
+		const score = name.filter((w) => haystack(r).includes(` ${w} `)).length;
+		if (!score || score < best) continue;
+		if (score > best) {
+			best = score;
+			scored.length = 0;
+		}
+		scored.push([r, score]);
+	}
+	return scored.map(([r]) => r);
 }

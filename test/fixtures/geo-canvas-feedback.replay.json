@@ -1,0 +1,262 @@
+[
+	{
+		"id": "6dfeb8e5-872c-41e6-9fc8-a9ece289a0c5",
+		"query": "I want to buy house in austin",
+		"rating": "good",
+		"status": "same",
+		"source": "typed",
+		"now": {
+			"places": [
+				{
+					"path": "tx/austin",
+					"live": true,
+					"stance": null,
+					"span": [
+						23,
+						29
+					]
+				}
+			],
+			"filters": {
+				"propertyTypes": [
+					"single_family"
+				]
+			},
+			"metrics": [],
+			"dims": [
+				"status",
+				"propertyType"
+			]
+		}
+	},
+	{
+		"id": "b1a604c6-e46b-49d9-ba5c-32f56ac7fa1e",
+		"query": "Elsa England Elementary School",
+		"rating": "good",
+		"status": "same",
+		"source": "school",
+		"now": {
+			"places": [
+				{
+					"path": "tx/austin",
+					"live": true,
+					"stance": null,
+					"span": [
+						0,
+						30
+					]
+				}
+			],
+			"filters": {},
+			"metrics": [],
+			"dims": [
+				"school"
+			]
+		}
+	},
+	{
+		"id": "f5e0bd5a-52d4-428a-bae8-532bdea73ef3",
+		"query": "I want to rent a house closer to Round rock with preschool support",
+		"rating": "good",
+		"status": "changed",
+		"source": "typed",
+		"now": {
+			"places": [
+				{
+					"path": "tx/round-rock",
+					"live": true,
+					"stance": null,
+					"span": [
+						33,
+						43
+					]
+				}
+			],
+			"filters": {
+				"searchPropertyStatus": "FOR_RENT",
+				"propertyTypes": [
+					"single_family"
+				]
+			},
+			"metrics": [],
+			"dims": [
+				"status",
+				"propertyType"
+			]
+		}
+	},
+	{
+		"id": "0c05e55f-75ad-4aa3-a56a-e0e5e0b07664",
+		"query": "I work for movoto I want to buy a house closer to my workplace",
+		"rating": "good",
+		"status": "changed",
+		"source": "anchor",
+		"now": {
+			"places": [
+				{
+					"path": "ca/san-mateo",
+					"live": true,
+					"stance": null,
+					"span": [
+						0,
+						17
+					]
+				}
+			],
+			"filters": {},
+			"metrics": [],
+			"dims": [
+				"poi"
+			]
+		}
+	},
+	{
+		"id": "e9e9cbc3-3d26-4be8-9f20-dbdbf1923377",
+		"query": "I work for movoto want to buy a house closer to movoto",
+		"rating": "good",
+		"status": "changed",
+		"source": "anchor",
+		"now": {
+			"places": [
+				{
+					"path": "ca/san-mateo",
+					"live": true,
+					"stance": null,
+					"span": [
+						0,
+						17
+					]
+				}
+			],
+			"filters": {},
+			"metrics": [],
+			"dims": [
+				"poi"
+			]
+		}
+	},
+	{
+		"id": "82d59bb5-8477-4798-820d-9e3c3be127bd",
+		"query": "I want to buy a house close to Austin",
+		"rating": "good",
+		"status": "same",
+		"source": "typed",
+		"now": {
+			"places": [
+				{
+					"path": "tx/austin",
+					"live": true,
+					"stance": null,
+					"span": [
+						31,
+						37
+					]
+				}
+			],
+			"filters": {},
+			"metrics": [],
+			"dims": [
+				"proximity"
+			]
+		}
+	},
+	{
+		"id": "a91c22bb-8b8c-4fea-83fc-e2b0e9cd2c19",
+		"query": "San Francisco two bedroom",
+		"rating": "good",
+		"status": "same",
+		"source": "typed",
+		"now": {
+			"places": [
+				{
+					"path": "ca/san-francisco",
+					"live": true,
+					"stance": null,
+					"span": [
+						0,
+						13
+					]
+				}
+			],
+			"filters": {
+				"minBed": 2
+			},
+			"metrics": [],
+			"dims": [
+				"range"
+			]
+		}
+	},
+	{
+		"id": "633d8308-7a5c-44ee-81ed-9266cd3a8b6d",
+		"query": "find the property close to the Elsa England Elementary School",
+		"rating": "bad",
+		"status": "changed",
+		"source": "school",
+		"now": {
+			"places": [
+				{
+					"path": "tx/austin",
+					"live": true,
+					"stance": null,
+					"span": [
+						31,
+						61
+					]
+				}
+			],
+			"filters": {},
+			"metrics": [],
+			"dims": [
+				"proximity",
+				"school"
+			]
+		}
+	},
+	{
+		"id": "a9eb35b6-b6e3-48d2-b9ce-27165b41b5c1",
+		"query": "I want to buy a house nearby Elsa England Elementary School",
+		"rating": "bad",
+		"status": "changed",
+		"source": "school",
+		"now": {
+			"places": [
+				{
+					"path": "tx/austin",
+					"live": true,
+					"stance": null,
+					"span": [
+						29,
+						59
+					]
+				}
+			],
+			"filters": {},
+			"metrics": [],
+			"dims": [
+				"proximity",
+				"school"
+			]
+		}
+	},
+	{
+		"id": "0618547e-7baa-4418-b96c-0dd1b6a5f640",
+		"query": "find a house close to here",
+		"rating": "bad",
+		"status": "changed",
+		"source": "none",
+		"now": {
+			"places": [],
+			"filters": {
+				"propertyTypes": [
+					"single_family"
+				]
+			},
+			"metrics": [],
+			"dims": [
+				"propertyType",
+				"intent"
+			]
+		}
+	}
+]

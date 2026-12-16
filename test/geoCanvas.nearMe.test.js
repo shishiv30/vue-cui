@@ -21,6 +21,9 @@ for (const q of [
 	"I want to buy a house closer to my work place, I'm in my office now",
 	'homes near my office',
 	'buy the best value house closer to me',
+	// feedback (bad, 2026-12-16): "here" phrasing
+	'find a house close to here',
+	'condo in this area',
 ]) {
 	test(`near me hit: ${q}`, () => {
 		const chip = nearMe(q);

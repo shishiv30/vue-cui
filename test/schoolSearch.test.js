@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
 	parseSchoolQuery,
 	schoolNameWords,
+	matchSchoolName,
 	searchSchools,
 	schoolHref,
 	filterSchools,
@@ -124,4 +125,82 @@ test('school article: grades in dict, link keeps the root filter', async () => {
 	assert.equal(a.fields.at(-1).value, 'Preschool, Kindergarten, Grade 1-5');
 	assert.match(a.href, /_school\?type=rental$/);
 	assert.ok(!mapSchoolToArticle(s).href.includes('?'));
+});
+
+test('schoolNameWords drops search filler (feedback: "find the property close to …")', () => {
+	assert.deepEqual(
+		schoolNameWords('find the property close to the Elsa England Elementary School', []),
+		['elsa', 'england'],
+	);
+	assert.deepEqual(
+		schoolNameWords('I want to buy a house nearby Elsa England Elementary School', []),
+		['elsa', 'england'],
+	);
+});
+
+test('schoolNameWords: the run before a school word, whatever the filler', () => {
+	const cases = [
+		['affordable home near Elsa England Elementary', ['elsa', 'england']],
+		['quiet townhome by Laurel Mountain Elementary School in Austin', ['laurel', 'mountain']],
+		['Round Rock High School', ['round', 'rock']],
+		['homes zoned for Westlake High', ['westlake']],
+		['Austin Montessori School', ['austin', 'montessori']],
+		['public elementary near Harker', ['harker']],
+		['high crime area near Harker', ['crime', 'area', 'harker']],
+	];
+	for (const [q, want] of cases) assert.deepEqual(schoolNameWords(q, []), want, q);
+});
+
+test('matchSchoolName: a stray word falls back to the best partial match', () => {
+	const rows = [
+		{
+			id: '1',
+			name: 'Elsa England Elementary',
+			district_name: 'Round Rock ISD',
+			level: 'elementary',
+			grades: 'K-5',
+			mode: 'public',
+		},
+		{
+			id: '2',
+			name: 'England Middle',
+			district_name: '',
+			level: 'middle',
+			grades: '6-8',
+			mode: 'public',
+		},
+	];
+	assert.deepEqual(
+		matchSchoolName(rows, { name: ['elsa', 'england'] }).map((r) => r.id),
+		['1'],
+	);
+	assert.deepEqual(
+		matchSchoolName(rows, { name: ['quiet', 'elsa', 'england'] }).map((r) => r.id),
+		['1'],
+	);
+	assert.deepEqual(matchSchoolName(rows, { name: ['quiet', 'nothing'] }), []);
+});
+
+test('matchSchoolName: fuzzy only when asked, exact first', () => {
+	const mk = (id, name) => ({
+		id,
+		name,
+		district_name: '',
+		level: 'elementary',
+		grades: 'K-5',
+		mode: 'public',
+	});
+	const rows = [
+		mk('1', 'Elza Elementary'),
+		mk('2', 'Elsa England Elementary'),
+		mk('3', 'Elk Elementary'),
+	];
+	assert.deepEqual(
+		matchSchoolName(rows, { name: ['elsa'] }).map((r) => r.id),
+		['2'],
+	);
+	assert.deepEqual(
+		matchSchoolName(rows, { name: ['elsa'], fuzzy: true }).map((r) => r.id),
+		['2', '1'],
+	);
 });

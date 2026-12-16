@@ -7,6 +7,7 @@ import { initialGeoData, getGeoData } from '../data/index.js';
 import { buildGeoPacks, unpackGeoRows, buildGeoIndex } from '../helpers/geoQuery.ts';
 import { toCases } from '../scripts/feedback-to-cases.mjs';
 import { parseReply } from '../scripts/feedback-review.mjs';
+import { loadLookups, replayQuery } from '../scripts/feedback-replay.mjs';
 
 const output = {
 	places: [{ path: 'tx/austin', live: true, stance: null, span: [9, 15] }],
@@ -56,6 +57,25 @@ test('validateFeedback scrubs raw and query', () => {
 	);
 	assert.equal(r.input.raw, 'call <pii>');
 	assert.equal(r.input.tagged, false);
+});
+
+test('validateFeedback keeps searched: old records true, stuck input false', () => {
+	assert.equal(validateFeedback(body(), 'v1', id).input.searched, true);
+	const stuck = validateFeedback(
+		body({
+			input: { raw: 'homes near', query: '', lang: 'auto', tagged: false, searched: false },
+			output: { places: [], filters: {}, metrics: [], dims: [] },
+		}),
+		'v1',
+		id,
+	);
+	assert.equal(stuck.input.searched, false);
+});
+
+test('validateFeedback: no search ran → output null; a search needs an output', () => {
+	const input = { raw: 'homes near', query: '', lang: 'auto', tagged: false, searched: false };
+	assert.equal(validateFeedback(body({ input, output: null }), 'v1', id).output, null);
+	assert.equal(validateFeedback(body({ output: null }), 'v1', id), null);
 });
 
 test('validateFeedback rejects bad shapes', () => {
@@ -108,16 +128,40 @@ test('parseReply reads JSON from the model reply', () => {
 	assert.throws(() => parseReply('{"reason":"x"}'));
 });
 
-// Replay: every good record must still produce the same live places.
+// Replay: every good record must still produce the same live places, with the canvas lookups.
+// `anchor` / `user` places depend on the user's location, which records do not keep: skipped.
+// Tagged records got their stance from the browser NLP mood (not run here): paths only.
 const GOOD = 'test/fixtures/geo-canvas-feedback.good.json';
 const good = existsSync(GOOD) ? JSON.parse(readFileSync(GOOD, 'utf8')) : [];
+let lookups;
 for (const r of good) {
-	test(`feedback replay: ${r.input.query}`, () => {
+	test(`feedback replay: ${r.input.query}`, async (t) => {
+		lookups ??= loadLookups(index);
 		const live = (o) =>
 			o.places
 				.filter((p) => p.live)
-				.map((p) => `${p.path}:${p.stance}`)
+				.map((p) => (r.input.tagged ? p.path : `${p.path}:${p.stance}`))
 				.sort();
-		assert.deepEqual(live(toFeedbackOutput(extractQuery(r.input.query, null, index))), live(r.output));
+		const { now, source } = await replayQuery(r.input.query, index, lookups);
+		if (source === 'anchor' || source === 'user') return t.skip('needs the user location');
+		assert.deepEqual(live(now), live(r.output));
+	});
+}
+
+// Fixed bad feedback: the school name gives the place (canvas lookups on local data).
+for (const [query, path] of [
+	['find the property close to the Elsa England Elementary School', 'tx/austin'],
+	['I want to buy a house nearby Elsa England Elementary School', 'tx/austin'],
+	// No "School": the name is still a school, not the towns Elsa, TX and England, AR.
+	['affordable home near Elsa England Elementary', 'tx/austin'],
+]) {
+	test(`feedback fixed: ${query}`, async () => {
+		lookups ??= loadLookups(index);
+		const { now, source } = await replayQuery(query, index, lookups);
+		assert.equal(source, 'school');
+		assert.deepEqual(
+			now.places.filter((p) => p.live).map((p) => p.path),
+			[path],
+		);
 	});
 }

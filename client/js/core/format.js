@@ -38,14 +38,21 @@ const formatSqft = function (value) {
 		return (value / 43560).toFixed(1) + ' acres';
 	}
 };
-const formatPrice = function (value) {
-	if (value < 1000) {
-		return value;
-	} else if (value < 1000000) {
-		return (value / 1000).toFixed(1) + 'K';
-	} else {
-		return (value / 1000000).toFixed(1) + 'M';
+// Short number, 3 significant digits: 999, 1.23K, 12.3K, 123K, 1.5M, 2B, 3T.
+const formatShortNumber = function (value) {
+	const num = Number(value);
+	if (!Number.isFinite(num)) return value;
+	const abs = Math.abs(num);
+	if (abs < 1000) return String(Math.round(num));
+	const units = ['K', 'M', 'B', 'T'];
+	let i = Math.min(units.length, Math.floor(Math.log10(abs) / 3));
+	let scaled = num / 1000 ** i;
+	// 999.9K rounds up to 1000K: step to the next unit
+	if (Math.abs(Number(scaled.toPrecision(3))) >= 1000 && i < units.length) {
+		i += 1;
+		scaled = num / 1000 ** i;
 	}
+	return Number(scaled.toPrecision(3)) + units[i - 1];
 };
 const formatTrim = function (value) {
 	if (!value) return value;
@@ -72,6 +79,6 @@ export {
 	formatDateTime,
 	formatTime,
 	formatSqft,
-	formatPrice,
+	formatShortNumber,
 	formatClassToStatus,
 };

@@ -268,6 +268,12 @@ export function createScene(
 		phase = next;
 	}
 
+	// Voice input on: the input row shows the typing wave until it stops.
+	let listening = false;
+	function setListening(on: boolean) {
+		listening = on;
+	}
+
 	/** Mirror the input: keep birth times of unchanged chars so only new ones animate in. */
 	function setRaw(value: string, start: number, end: number, now: number) {
 		const old = rawText;
@@ -680,10 +686,6 @@ export function createScene(
 	function drawGraph(now: number) {
 		ctx.strokeStyle = color.line;
 		ctx.lineWidth = 1;
-		ctx.font = font(11, true);
-		ctx.fillStyle = color.muted;
-		ctx.textAlign = 'left';
-		ctx.fillText(STATUS[phase], graph.x + 14, graph.y + 20);
 
 		for (const n of nodes.values()) {
 			const k = reducedMotion ? 1 : glideStep(MOTION.glide);
@@ -853,14 +855,14 @@ export function createScene(
 			for (let d = 0; d < 3; d++) {
 				const h = reducedMotion ? 6 : 3 + 6 * (0.5 + 0.5 * Math.sin(now / 140 - d * 0.9));
 				ctx.fillStyle = color.place;
-				ctx.fillRect(ix + d * 4 - 4, y - 8 - h / 2, 2, h);
+				ctx.fillRect(ix + d * 4 - 4, y - 1 - h / 2, 2, h);
 			}
 		} else if (busy === 'spin') {
 			const a = reducedMotion ? 0 : now / 220;
 			ctx.strokeStyle = color.metric;
 			ctx.lineWidth = 1.5;
 			ctx.beginPath();
-			ctx.arc(ix, y - 8, 5, a, a + Math.PI * 1.3);
+			ctx.arc(ix, y - 1, 5, a, a + Math.PI * 1.3);
 			ctx.stroke();
 			ctx.lineWidth = 1;
 		}
@@ -1112,7 +1114,7 @@ export function createScene(
 		const recent = now - typedAt < 700;
 		drawRowBusy(0, phase === 'matching' || phase === 'propagating' ? 'spin' : null, now);
 		drawRowBusy(1, phase === 'converting' ? 'spin' : null, now);
-		drawRowBusy(2, phase === 'typing' && recent ? 'wave' : null, now);
+		drawRowBusy(2, listening || (phase === 'typing' && recent) ? 'wave' : null, now);
 		drawRaw(now);
 		drawBench(now);
 		drawActive(now);
@@ -1150,6 +1152,7 @@ export function createScene(
 		nodeAt,
 		resize,
 		setPhase,
+		setListening,
 		setRaw,
 		setParsed,
 		setResults,
