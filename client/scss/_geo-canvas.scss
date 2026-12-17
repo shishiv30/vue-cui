@@ -114,50 +114,6 @@
 		// Listening: the canvas draws the typing wave here; the button stays as the stop target.
 	}
 
-	// Input language for on-device translation (Chrome/Edge built-in AI only).
-	.geo-canvas-lang {
-		position: fixed;
-		bottom: var(--g2);
-		right: var(--g2);
-		z-index: 2;
-		display: flex;
-		gap: var(--g1);
-		align-items: baseline;
-		max-width: calc(100vw - 2 * var(--g2));
-		font:
-			11px ui-monospace,
-			SFMono-Regular,
-			Menlo,
-			monospace;
-		color: var(--gc-muted);
-		pointer-events: none;
-
-		select {
-			appearance: none;
-			min-height: 24px;
-			padding: 0;
-			font: inherit;
-			color: inherit;
-			background: transparent;
-			border: 0;
-			cursor: pointer;
-			pointer-events: auto;
-
-			&:hover,
-			&:focus-visible {
-				color: var(--gc-fg, currentColor);
-				text-decoration: underline;
-				outline: none;
-			}
-		}
-
-		span {
-			overflow: hidden;
-			text-overflow: ellipsis;
-			white-space: nowrap;
-		}
-	}
-
 	// Good / Bad rating of the finished interpretation (feedback loop, phase 1).
 	.geo-canvas-rate {
 		position: absolute;

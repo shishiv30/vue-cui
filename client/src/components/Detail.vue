@@ -4,7 +4,9 @@
 			<a v-if="closeHref" class="detail-close btn" :href="closeHref" aria-label="Close">
 				<i class="icon-close" aria-hidden="true"></i>
 			</a>
-			<DetailTitle :title="model?.title" :subtitle="model?.subtitle" :summary="model?.summary" />
+			<DetailTitle :title="model?.title" :subtitle="model?.subtitle" :summary="model?.summary">
+				<template #actions><slot name="actions" /></template>
+			</DetailTitle>
 			<DetailBodyAttrs :model="model?.attrs" />
 			<DetailBodySlider :model="model?.album" />
 			<DetailBodyDescription :model="model?.paragraph" />

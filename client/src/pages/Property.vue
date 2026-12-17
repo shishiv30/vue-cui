@@ -70,15 +70,25 @@
 			:close-href="closeHref"
 			:geo="detailGeo"
 			@section="(section) => loadSection(detailGeoUrls, section)"
-		/>
+		>
+			<template #actions>
+				<PropertySwitch
+					:view="chatOpen ? 'chat' : detailMap ? 'map' : 'grid'"
+					:has-map="markers.length > 0"
+					@map="
+						detailMap = true;
+						chatOpen = false;
+					"
+					@chat="chatOpen = true"
+				/>
+			</template>
+		</Detail>
 		<Result
 			:articles="articles"
 			:show-reset="filtersActive"
 			:heading="heading"
 			:as-heading="!detail"
 			:in-detail="inDetail"
-			:detail-map="detailMap"
-			:marker-count="markers.length"
 			:view-href="viewHref"
 			:view="view"
 			:show-list="!detailMap"
@@ -88,8 +98,8 @@
 			:href-template="hrefTemplate"
 			:sort-options="sortOptions"
 			:chat="chatOpen"
-			@toggle-detail-map="detailMap = !detailMap"
 			@chat="chatOpen = true"
+			@view-switch="chatOpen = false"
 			@page="onPage"
 		/>
 		<Aside
@@ -127,6 +137,7 @@ import {
 } from '../components/mapModel';
 import { shortMoney } from '../../../helpers/market';
 import Result from '../components/Result.vue';
+import PropertySwitch from '../components/PropertySwitch.vue';
 import type { ArticleUiModel } from '../components/articleModel';
 import type { PropertyDetailModel } from '../components/detailModel';
 import {
