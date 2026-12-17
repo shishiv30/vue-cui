@@ -17,9 +17,9 @@
 			<i :class="toggleIcon"></i>
 		</button>
 		<a v-if="href" :href="href">
-			<address class="f6 text-gray text-bold">{{ model.title }}</address>
+			<address class="f7 text-gray">{{ model.title }}</address>
 		</a>
-		<address v-else class="f6 text-gray text-bold">{{ model.title }}</address>
+		<address v-else class="f7 text-gray">{{ model.title }}</address>
 		<div v-if="model.sub" class="sub f7">{{ model.sub }}</div>
 		<dl v-if="fields.length" class="dict">
 			<template v-for="(field, index) in fields" :key="index">

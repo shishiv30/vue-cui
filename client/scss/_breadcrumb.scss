@@ -31,19 +31,19 @@
 				content: '>';
 				vertical-align: middle;
 				font-size: var(--font-size-7);
+				margin-right: var(--g1);
+				margin-left: var(--g1);
 			}
 		}
 	}
 	ul span,
 	ul a {
-		padding: var(--g1) var(--g2);
+		padding-top: var(--g1);
+		padding-bottom: var(--g1);
 		font-size: var(--font-size-5);
 		color: var(--breadcrumb-color);
-		background-color: var(--breadcrumb-color-bg);
 		opacity: 0.8;
 		display: inline-block;
-		height: var(--comp-height);
-		line-height: var(--comp-line-height);
 	}
 	ul a {
 		@include hover() {

@@ -1,2 +1,5 @@
 @forward './_theme.default.scss';
+@forward './property/property-animation.scss';
 @forward './base.scss';
+@forward '../src/pages/Property.scss';
+@forward '../src/pages/GeoCanvas.scss';

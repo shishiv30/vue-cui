@@ -227,7 +227,8 @@ function place() {
 		return;
 	}
 	el.style.transition = 'none';
-	el.style.transform = neighbors.value ? `translateX(${-el.clientWidth}px)` : '';
+	// Percent, not px: the settled strip follows a window resize. Only a drag uses px.
+	el.style.transform = neighbors.value ? 'translateX(-100%)' : '';
 }
 
 /** Render the prev/next images, then position the strip on the current one. */
@@ -302,7 +303,7 @@ async function slide(step: 1 | -1, duration = baseDuration()) {
 	}
 	void el.offsetWidth;
 	el.style.transition = `transform ${duration}s ease-in-out`;
-	el.style.transform = `translateX(${-el.clientWidth * (1 + step)}px)`;
+	el.style.transform = `translateX(${-100 * (1 + step)}%)`;
 	sliding = true;
 	snapTimer = window.setTimeout(() => {
 		sliding = false;
@@ -399,7 +400,7 @@ function onMove(event: PointerEvent) {
 	event.preventDefault();
 	delta = event.clientX - startX;
 	el.style.transition = 'none';
-	el.style.transform = `translateX(${-el.clientWidth + delta}px)`;
+	el.style.transform = `translateX(calc(-100% + ${delta}px))`;
 }
 
 function onUp(event: PointerEvent) {
@@ -416,7 +417,7 @@ function onUp(event: PointerEvent) {
 		slide(1);
 	} else {
 		el.style.transition = `transform ${baseDuration()}s`;
-		el.style.transform = `translateX(${-el.clientWidth}px)`;
+		el.style.transform = 'translateX(-100%)';
 	}
 	delta = 0;
 }

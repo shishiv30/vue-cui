@@ -1,17 +1,17 @@
-@use './_var.screen.scss' as *;
-@use './_mixins.scss' as *;
+@use '../../scss/_var.screen.scss' as *;
+@use '../../scss/_mixins.scss' as *;
 
 // Layout: docs/property-page-layout.md.
 // Case 1 (one column): portrait up to $screen-sm-max. Case 2 (two columns): everything else.
-$case-1: 'screen and (max-width: #{$screen-sm-max}) and (orientation: portrait)';
-$case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: landscape)';
+$case-1: 'screen and (max-width: #{$screen-xs-max}) and (orientation: portrait)';
+$case-2: 'screen and (min-width: #{$screen-sm-min}), screen and (orientation: landscape)';
 
 .page-property {
 	--header-height: 56px;
 	--nav-height: var(--comp-size-3);
 	--layout-panel-gap: var(--g2);
 	--layout-panel-gap-large: var(--g5);
-	--result-width: calc(var(--list-item-width) * 2 + var(--layout-panel-gap));
+	--result-width: min(50%, calc(var(--list-item-width) * 2 + var(--layout-panel-gap)));
 	--sticky-top: calc(var(--header-height) + var(--nav-height));
 
 	display: grid;
@@ -24,8 +24,23 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 		&.result-detail {
 			grid-template-areas: 'header' 'nav' 'detail' 'result' 'footer';
 
-			.result-map,
-			.nav .filter {
+			.result-map {
+				display: none;
+			}
+		}
+
+		// Detail + Map: the map full screen, like the list map; its X goes back to the detail.
+		&.result-detail.view-map {
+			grid-template-areas: 'header' 'nav' 'map';
+
+			.result-map {
+				display: block;
+			}
+
+			.detail,
+			.result,
+			.geo-info,
+			.footer {
 				display: none;
 			}
 		}
@@ -122,8 +137,7 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 				'result detail'
 				'result footer';
 
-			.result-map,
-			.nav .filter {
+			.result-map {
 				display: none;
 			}
 		}
@@ -241,13 +255,12 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 	grid-area: nav;
 	position: sticky;
 	top: var(--header-height);
+	padding: 0 var(--g2);
 }
 
 .page-property {
 	// Card width of the list; --result-width follows it, so every view has the same column.
 	--list-item-width: 260px;
-	--item-width: var(--list-item-width);
-	--detail-max-width: 60%;
 
 	@media screen and (max-width: $screen-xs-max) {
 		--list-item-width: 260px;
@@ -263,24 +276,6 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 
 	@media screen and (min-width: $screen-lg-min) {
 		--list-item-width: 380px;
-	}
-
-	@media screen and (orientation: portrait) {
-		--detail-max-width: 56%;
-	}
-
-	@media screen and (orientation: landscape) {
-		--detail-max-width: 40%;
-	}
-
-	&.result-detail {
-		@media screen and (max-width: $screen-md-max) {
-			--item-width: 260px;
-		}
-
-		@media (min-width: $screen-lg-min) {
-			--item-width: 330px;
-		}
 	}
 
 	@include hidden-scrollbar();
@@ -500,7 +495,7 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 				@include scroll-x();
 
 				article {
-					--article-width: var(--item-width);
+					--article-width: var(--list-item-width);
 				}
 			}
 		}
@@ -566,7 +561,7 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 .result-list {
 	> ul {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(calc(var(--item-width) - var(--g2) * 2), 1fr));
+		grid-template-columns: repeat(auto-fill, minmax(calc(var(--list-item-width) - var(--g2) * 2), 1fr));
 		position: relative;
 		z-index: 2;
 		@include hidden-scrollbar();

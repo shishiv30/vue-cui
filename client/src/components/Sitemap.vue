@@ -6,6 +6,7 @@
 			<ul v-if="group.links.length" class="sitemap-links">
 				<li v-for="(link, linkIndex) in group.links" :key="linkIndex">
 					<a class="link" :href="link.href">{{ link.text }}</a>
+					<a v-if="link.extra" class="link" :href="link.extra.href">{{ link.extra.text }}</a>
 				</li>
 			</ul>
 		</template>

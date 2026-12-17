@@ -128,7 +128,7 @@ height: var(--btn-size);
 **This is the responsive idea most worth keeping.** Media queries never write `width` / `font-size`. They only reassign tokens, so each declaration stays unique:
 
 ```scss
-// client/scss/_property-page.scss (--item-width, around line 165)
+// client/src/pages/Property.scss (--item-width, around line 165)
 .page-property {
 	--item-width: 260px;
 
@@ -469,7 +469,7 @@ Single source: the block after `//z-index` in `client/scss/_reset.scss` (on `htm
 
 ## 4. Conclusion
 
-**What the system already has:** a well-disciplined three-layer value chain; HSL channels that cut re-theming to a few numbers; `comp-color()` / `comp-size()` that keep the component contract uniform; and the responsive pattern **"media queries change variables, never declarations"**, used in `_grid.scss`, `_property-page.scss` and `_layout.scss`.
+**What the system already has:** a well-disciplined three-layer value chain; HSL channels that cut re-theming to a few numbers; `comp-color()` / `comp-size()` that keep the component contract uniform; and the responsive pattern **"media queries change variables, never declarations"**, used in `_grid.scss`, `client/src/pages/Property.scss` and `_layout.scss`.
 
 **What is not connected yet:** the chain is broken on one axis, "size changes continuously with the viewport". Font size, spacing and root font size are all breakpoint-independent constants. Responsiveness shows up only in grid column counts and a few widths. To look good on every device, the missing pieces are:
 

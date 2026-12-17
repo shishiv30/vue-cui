@@ -9,11 +9,12 @@ import Property from './pages/Property.vue';
 import PropertyTrends from './pages/PropertyTrends.vue';
 import PropertySitemap from './pages/PropertySitemap.vue';
 import Document from './pages/Document.vue';
+import { listingIdFromPath, propertyListingHref } from '../../helpers/routes/propertySpaRoutes.js';
 const GeoCanvas = () => import('./pages/GeoCanvas.vue');
 const GeoConsole = () => import('./pages/GeoConsole.vue');
 
 export function createPropertyRouter(history: RouterHistory = createWebHistory()) {
-	return createRouter({
+	const router = createRouter({
 		history,
 		routes: [
 			{
@@ -68,6 +69,26 @@ export function createPropertyRouter(history: RouterHistory = createWebHistory()
 			{ path: '/geo/console', name: 'geo-console', component: GeoConsole },
 		],
 	});
+	// Open a listing from a list or map: the url keeps the search (/search, status) and the query (map viewport).
+	router.beforeEach((to, from) => {
+		if (!/\/detail_/.test(to.path) || /\/detail_/.test(from.path)) return true;
+		const roam = /^\/property\/search(\/|$)/.test(from.path);
+		const status = /\/sold(\/|$)/.test(from.path)
+			? 'sold'
+			: /\/rentals(\/|$)/.test(from.path)
+				? 'rental'
+				: '';
+		const id = listingIdFromPath(to.path);
+		const viewport = ['ne', 'sw', 'zoom'];
+		const query = { ...to.query };
+		if (!viewport.some((key) => query[key]) && viewport.every((key) => from.query[key])) {
+			viewport.forEach((key) => (query[key] = from.query[key]));
+		}
+		const path = propertyListingHref(id, { roam, status });
+		const changed = path !== to.path || Object.keys(query).length !== Object.keys(to.query).length;
+		return changed ? { path, query, hash: to.hash } : true;
+	});
+	return router;
 }
 
 export { createMemoryHistory };

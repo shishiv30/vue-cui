@@ -5,6 +5,9 @@ import {
 	matchPropertySpaRoute,
 	matchPropertySpaServerRoute,
 	PROPERTY_SPA_ROUTE_ORDER,
+	listingSearchFromPath,
+	geoPathFromPath,
+	propertyListingHref,
 } from '../helpers/routes/propertySpaRoutes.js';
 
 describe('matchPropertySpaRoute', () => {
@@ -75,9 +78,7 @@ describe('createPropertySpaRegExp parity', () => {
 	});
 
 	test('first matching rule in order for ambiguous checks', () => {
-		const vectors = [
-			['/property/tx/austin', 'geo'],
-		];
+		const vectors = [['/property/tx/austin', 'geo']];
 		for (const [path, expected] of vectors) {
 			assert.equal(matchPropertySpaRoute(path)?.id, expected, path);
 		}
@@ -88,5 +89,46 @@ describe('server geo catch-all charset', () => {
 	test('path coordinates do not match the geo regex', () => {
 		const geo = createPropertySpaRegExp('geo');
 		assert.ok(!geo.test('/property/tx/austin/@30.5,-97.5'));
+	});
+});
+
+describe('listing search tail', () => {
+	test('parses id, /search and status', () => {
+		assert.deepEqual(listingSearchFromPath('/property/detail_X'), {
+			id: 'X',
+			roam: false,
+			status: '',
+		});
+		assert.deepEqual(listingSearchFromPath('/property/detail_X/sold'), {
+			id: 'X',
+			roam: false,
+			status: 'sold',
+		});
+		assert.deepEqual(listingSearchFromPath('/property/detail_X/search/rentals'), {
+			id: 'X',
+			roam: true,
+			status: 'rental',
+		});
+		assert.equal(listingSearchFromPath('/property/tx/austin'), null);
+	});
+
+	test('builds the listing url back', () => {
+		assert.equal(propertyListingHref('X'), '/property/detail_X');
+		assert.equal(propertyListingHref('X', { status: 'rental' }), '/property/detail_X/rentals');
+		assert.equal(
+			propertyListingHref('X', { roam: true, status: 'sold' }),
+			'/property/detail_X/search/sold',
+		);
+	});
+});
+
+describe('geoPathFromPath', () => {
+	test('a bare listing url has no geo path (the list falls back to its zip)', () => {
+		assert.equal(geoPathFromPath('/property/detail_abc'), '');
+		assert.equal(geoPathFromPath('/property/detail_abc/search/sold'), '');
+	});
+	test('a listing under a geo keeps the geo', () => {
+		assert.equal(geoPathFromPath('/property/ca/sf/detail_abc'), 'ca/sf');
+		assert.equal(geoPathFromPath('/property/ca/sf/detail_abc/sold'), 'ca/sf');
 	});
 });

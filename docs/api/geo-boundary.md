@@ -38,3 +38,17 @@ Rebuild (about 71k files, 280 MB):
 Code: `server/routes/api.soa.boundary.ts` (local then upstream; in-memory LRU, 500 keys, concurrent requests share one fetch; failures are not cached).
 
 Lazy load: page state carries only `boundaryKey`. When the search map is shown, the page calls our `GET /api/geo-boundary/:key` (key must match `^[a-z0-9-]{3,160}$`): `200` + `string[]` with `Cache-Control: public, max-age=604800`, or `404` + `[]` (`no-store`). The boundary never blocks SSR.
+
+## State boundaries cache (client)
+
+`GET /api/geo/state-boundaries` returns every state in one body (about 250 KB): `{ states: [{ state, name, path, lat, lng, population, rings }] }`, `rings` = the encoded polylines of `state-xx`. `public, max-age=604800`; states without a boundary file are left out.
+
+`client/src/utils/stateBoundary.ts` keeps it in IndexedDB (`storage.ts`, key `geo:state-boundaries:1`, 7 days):
+
+| Function                     | Use                                                                              |
+| ---------------------------- | -------------------------------------------------------------------------------- |
+| `loadStateBoundaries()`      | local copy first, download only when missing or stale; returns the state count   |
+| `syncStateBoundaries()`      | always download and store                                                        |
+| `getStateByLatLng(lat, lng)` | sync `StateInfo` (`state`, `name`, `path`, `lat`, `lng`, `population`) or `null` |
+
+`getStateByLatLng` returns `null` until a load has finished and outside every state (boundaries are simplified, so a point right on the coast can miss). Tests: `test/stateBoundary.test.js`.

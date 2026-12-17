@@ -128,6 +128,35 @@ router.get('/geo/states', (_req, res) => {
 	res.json({ states: getStatesForSitemap('/property') });
 });
 
+/** All state boundaries in one body (state info + encoded rings); cached by the client in IndexedDB. */
+let stateBoundaries: Promise<string> | null = null;
+router.get('/geo/state-boundaries', async (_req, res) => {
+	stateBoundaries ||= Promise.all(
+		(getGeoData()?.state || []).map(async (s: any) => {
+			const rings = await getGeoBoundary(`state-${String(s.state).toLowerCase()}`);
+			return rings
+				? {
+						state: s.state,
+						name: s.name,
+						path: s.path,
+						lat: s.lat,
+						lng: s.lng,
+						population: s.population,
+						rings,
+					}
+				: null;
+		}),
+	).then((rows) => JSON.stringify({ states: rows.filter(Boolean) }));
+	const body = await stateBoundaries;
+	if (!JSON.parse(body).states.length) {
+		stateBoundaries = null; // nothing yet (no boundary files): retry on the next request
+		res.set('Cache-Control', 'no-store');
+	} else {
+		res.set('Cache-Control', 'public, max-age=604800');
+	}
+	res.type('json').send(body);
+});
+
 /** Encoded boundary rings for a key from `getBoundaryKey`; loaded by the search map when shown. */
 router.get('/geo-boundary/:key', async (req, res) => {
 	const rings = await getGeoBoundary(req.params.key);

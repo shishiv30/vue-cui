@@ -448,12 +448,37 @@ export function getStatesForSitemap(basePath: any) {
  * @param {Array} countiesData - Array of county data from geo cache
  * @returns {{ href: string, text: string }[]}
  */
-export function getCountiesForSitemap(stateCode: any, basePath: any, countiesData: any) {
+// Sitemap link row: the name goes to the search; `extra` is "(N cities)" / "(N zips)" to the sitemap.
+export type SitemapLink = { href: string; text: string; extra?: { href: string; text: string } };
+
+const countyKeyOf = (county: any) =>
+	String(county || '')
+		.replace(/\s+County$/i, '')
+		.trim()
+		.toLowerCase();
+
+export function getCountiesForSitemap(
+	stateCode: any,
+	basePath: any,
+	countiesData: any,
+	citiesData?: any,
+	searchBase = '/property',
+): SitemapLink[] {
 	if (!stateCode || !countiesData || !Array.isArray(countiesData)) {
 		return [];
 	}
 	const path = (basePath || '').replace(/\/$/, '');
 	const stateUpper = stateCode.toUpperCase();
+	const search = searchBase.replace(/\/$/, '');
+	// Cities per county, to show "(N cities)"; no cities, no extra link.
+	const cityCount = new Map<string, Set<string>>();
+	(Array.isArray(citiesData) ? citiesData : []).forEach((c: any) => {
+		if (c.state !== stateUpper || !c.city) {
+			return;
+		}
+		const key = countyKeyOf(c.county);
+		cityCount.set(key, (cityCount.get(key) || new Set()).add(String(c.city).toLowerCase()));
+	});
 	const counties = new Map();
 	countiesData
 		.filter((c) => c.state === stateUpper)
@@ -465,11 +490,15 @@ export function getCountiesForSitemap(stateCode: any, basePath: any, countiesDat
 			if (!countyName) {
 				return;
 			}
-			const href = `${path}/${getCountyPath(countyCode, stateUpper)}`;
-			if (!counties.has(href)) {
-				counties.set(href, {
-					href,
+			const sitemapHref = `${path}/${getCountyPath(countyCode, stateUpper)}`;
+			if (!counties.has(sitemapHref)) {
+				const total = cityCount.get(countyKeyOf(countyCode))?.size || 0;
+				counties.set(sitemapHref, {
+					href: `${search}/${getCountyPath(countyCode, stateUpper)}`,
 					text: countyName,
+					...(total
+						? { extra: { href: sitemapHref, text: `(${total} ${total === 1 ? 'city' : 'cities'})` } }
+						: {}),
 				});
 			}
 		});
@@ -489,7 +518,9 @@ export function getCitiesForSitemap(
 	stateCode: any,
 	basePath: any,
 	citiesData: any,
-) {
+	zipcodesData?: any,
+	searchBase = '/property',
+): SitemapLink[] {
 	if (!countyName || !stateCode || !citiesData || !Array.isArray(citiesData)) {
 		return [];
 	}
@@ -501,6 +532,16 @@ export function getCitiesForSitemap(
 		?.replace(/\s+County$/i, '')
 		.trim();
 	const countyMatch = RegExp(`^${countyKey}`, 'i');
+	const search = searchBase.replace(/\/$/, '');
+	// Zipcodes per city, to show "(N zips)"; no zips, no extra link.
+	const zipCount = new Map<string, Set<string>>();
+	(Array.isArray(zipcodesData) ? zipcodesData : []).forEach((z: any) => {
+		if (z.state !== stateUpper || !z.city || !z.zipcode) {
+			return;
+		}
+		const key = String(z.city).toLowerCase();
+		zipCount.set(key, (zipCount.get(key) || new Set()).add(String(z.zipcode)));
+	});
 
 	const cities = new Map();
 	citiesData
@@ -511,11 +552,15 @@ export function getCitiesForSitemap(
 			if (!c.city) {
 				return;
 			}
-			const href = `${path}/${getCityPath(c.city, stateUpper)}`;
-			if (!cities.has(href)) {
-				cities.set(href, {
-					href,
+			const sitemapHref = `${path}/${getCityPath(c.city, stateUpper)}`;
+			if (!cities.has(sitemapHref)) {
+				const total = zipCount.get(String(c.city).toLowerCase())?.size || 0;
+				cities.set(sitemapHref, {
+					href: `${search}/${getCityPath(c.city, stateUpper)}`,
 					text: c.city,
+					...(total
+						? { extra: { href: sitemapHref, text: `(${total} ${total === 1 ? 'zip' : 'zips'})` } }
+						: {}),
 				});
 			}
 		});

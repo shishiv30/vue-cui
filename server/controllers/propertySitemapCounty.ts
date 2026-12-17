@@ -53,7 +53,13 @@ export default {
 		const geo = getGeoByPath(`${stateCode.toLowerCase()}`);
 		const stateName = geo?.state || stateCode;
 
-		const cityLinks = getCitiesForSitemap(countyName, stateCode, SITEMAP_BASE, geoData.city);
+		const cityLinks = getCitiesForSitemap(
+			countyName,
+			stateCode,
+			SITEMAP_BASE,
+			geoData.city,
+			geoData.zipcode,
+		);
 
 		// Build breadcrumb: Home > Sitemap > State > County
 		const countyGeo = { state: stateCode, county: countyName, type: 'county' };

@@ -9,17 +9,16 @@ const APP_HOST = config.appHost || '';
  */
 export function linksData(links) {
 	const linksArray = Array.isArray(links) ? links : [];
+	const withHost = (href) =>
+		href && !/^(http|javascript|#)/.test(href) ? `${APP_HOST}${href}` : href;
 	const processedLinks = linksArray.map((link) => {
 		if (!link || !link.href) {
 			return link;
 		}
-		const href = link.href;
-		// If href is already absolute (http/https), javascript:, or #, keep it as is
-		if (href.startsWith('http') || href.startsWith('javascript') || href === '#' || href === '') {
-			return link;
+		link.href = withHost(link.href);
+		if (link.extra?.href) {
+			link.extra.href = withHost(link.extra.href);
 		}
-		// Prepend app host to relative paths
-		link.href = `${APP_HOST}${href}`;
 		return link;
 	});
 

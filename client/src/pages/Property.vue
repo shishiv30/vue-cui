@@ -10,7 +10,7 @@
 		/>
 		<MapView
 			ref="mapView"
-			v-if="!chatOpen && showMap && (markers.length || boundary.length || mapCoords)"
+			v-if="!chatOpen && showMap && (mapModel.markers.length || boundary.length || mapCoords)"
 			:model="mapModel"
 			@marker-click="openMarkerDetail"
 			@zoomed="onZoomed"
@@ -74,7 +74,7 @@
 			<template #actions>
 				<PropertySwitch
 					:view="chatOpen ? 'chat' : detailMap ? 'map' : 'grid'"
-					:has-map="markers.length > 0"
+					:has-map="markers.length > 0 || typeof detail?.metadata?.geo?.lat === 'number'"
 					@map="
 						detailMap = true;
 						chatOpen = false;
@@ -151,26 +151,55 @@ import { mapSchoolToArticle } from '../../../helpers/article';
 import {
 	geoPathFromPath,
 	listingIdFromPath,
+	listingSearchFromPath,
 	matchPropertySpaRoute,
+	propertyListingHref,
 	searchCanonicalPath,
 	splitStatusFromGeoPath,
+	STATUS_PATH,
 } from '../../../helpers/routes/propertySpaRoutes.js';
 import { headerMock } from '../components/headerModel';
 const store = usePropertyStore();
 const route = useRoute();
 const router = useRouter();
 // The current search (`{geoPath}?{filter}`, list or map): what the list shows and where a listing closes to.
-// A listing opened directly (`/property/detail_<id>`) starts from its zip (or city) + status search.
-const searchHref = ref(
-	listingIdFromPath(route.path)
-		? store.geoPath
-			? searchCanonicalPath(store.geoPath, store.status)
-			: '/property'
-		: route.fullPath,
-);
+// A listing url (`/property/detail_<id>[/search][/sold|/rentals]?query`) carries its search:
+// the listing's zip (or city) + status, or the map box only (`/search`), plus the url query.
+function listingSearchHref() {
+	const listing = listingSearchFromPath(route.path);
+	if (!listing) {
+		return route.fullPath;
+	}
+	const at = route.fullPath.indexOf('?');
+	const queryPart = at < 0 ? '' : route.fullPath.slice(at);
+	const status = listing.status || store.status || '';
+	const path = listing.roam
+		? `/property/search${STATUS_PATH[status] || ''}`
+		: store.geoPath
+			? searchCanonicalPath(store.geoPath, status)
+			: '/property';
+	return `${path}${queryPart}`;
+}
+const searchHref = ref(listingSearchHref());
 // Every search url (pager, filters, map ⇄ list) builds from the current search, never from a listing url.
 const search = computed(() => router.resolve(searchHref.value));
-const closeHref = computed(() => searchHref.value);
+// A listing opened from the map drops the viewport from its url: keep it, so close returns to the map.
+function viewportTail(query: Record<string, any>) {
+	const params = new URLSearchParams();
+	['ne', 'sw', 'zoom'].forEach((key) => query[key] && params.set(key, String(query[key])));
+	return params.toString().replace(/%2C/g, ',');
+}
+const mapTail = ref(parseMapCoords(route.query) ? viewportTail(route.query) : '');
+watch(
+	() => route.query,
+	(query) => {
+		if (parseMapCoords(query)) mapTail.value = viewportTail(query);
+	},
+);
+const closeHref = computed(() => {
+	if (!detailMap.value || !mapTail.value) return searchHref.value;
+	return `${searchHref.value.split('?')[0]}?${mapTail.value}`;
+});
 const detail = computed(() => store.detail);
 // The header stays put here: the list and map scroll under it.
 const header = { ...headerMock, autoHide: false };
@@ -287,7 +316,8 @@ watch(
 	{ immediate: true },
 );
 
-const detailMap = ref(false);
+// A listing url with a map box (`?ne&sw&zoom`) opens with the map beside it.
+const detailMap = ref(!!listingIdFromPath(route.path) && !!mapCoords.value);
 // Chat panel (GeoCanvas) over the current view; closing it shows that view again. Not in the url.
 const chatOpen = ref(false);
 // Close the chat: back to the view under it; with no prev view (opened direct on the map), the grid.
@@ -535,14 +565,22 @@ const viewHref = computed(() => {
 	if (view.value !== 'grid') {
 		return null;
 	}
-	const pins = markers.value;
-	if (!pins.length) {
+	// No pins: fall back to the search area's center (POI, else geo), so grid always has Map.
+	const center = store.poi ?? { lat: Number(store.geo?.lat), lng: Number(store.geo?.lng) };
+	const points = markers.value.length
+		? markers.value.map((pin) => pin.position)
+		: Number.isFinite(center.lat) && Number.isFinite(center.lng) && (center.lat || center.lng)
+			? [center]
+			: [];
+	if (!points.length) {
 		return null;
 	}
-	const lats = pins.map((pin) => pin.position.lat);
-	const lngs = pins.map((pin) => pin.position.lng);
-	const padLat = (Math.max(...lats) - Math.min(...lats)) * 0.1 || 0.01;
-	const padLng = (Math.max(...lngs) - Math.min(...lngs)) * 0.1 || 0.01;
+	const lats = points.map((point) => point.lat);
+	const lngs = points.map((point) => point.lng);
+	// one pin: street level; area center: city level
+	const minPad = markers.value.length ? 0.01 : 0.1;
+	const padLat = (Math.max(...lats) - Math.min(...lats)) * 0.1 || minPad;
+	const padLng = (Math.max(...lngs) - Math.min(...lngs)) * 0.1 || minPad;
 	const ne = { lat: Math.max(...lats) + padLat, lng: Math.max(...lngs) + padLng };
 	const sw = { lat: Math.min(...lats) - padLat, lng: Math.min(...lngs) - padLng };
 	// ~800px wide map: 256px = 360° at zoom 0
@@ -572,11 +610,21 @@ watch(
 // Map pan / zoom / toggle → url (the list refetches from it). Enabled: geo path + query; disabled: search path.
 const writeViewport = debounce(() => {
 	const coords = current.coords;
-	if (!coords || view.value !== 'map' || listingIdFromPath(route.path)) {
+	const listing = listingSearchFromPath(route.path);
+	if (!coords || !(listing ? detailMap.value : view.value === 'map')) {
 		return;
 	}
 	const next = mapCoordsQuery(coords, coords.zoom);
-	const path = boundaryEnabled.value ? lastGeoPath || route.path : SEARCH_PATH;
+	// A listing keeps its url: boundary on `detail_<id>[/status]`, off `detail_<id>/search[/status]`.
+	const path = listing
+		? propertyListingHref(listing.id, {
+				// a `/search` listing has no boundary to turn back on: it stays a map-box search
+				roam: !boundaryEnabled.value || (listing.roam && !store.boundaryKey),
+				status: listing.status,
+			})
+		: boundaryEnabled.value
+			? lastGeoPath || route.path
+			: SEARCH_PATH;
 	const same = path === route.path;
 	if (
 		same &&
@@ -586,7 +634,8 @@ const writeViewport = debounce(() => {
 	) {
 		return;
 	}
-	const query = boundaryEnabled.value ? { ...route.query, ...next } : next;
+	// A listing keeps its filters either way (its url is the whole search).
+	const query = listing || boundaryEnabled.value ? { ...route.query, ...next } : next;
 	delete query.index;
 	void router.replace({ path, query });
 }, 400);
@@ -665,7 +714,7 @@ const pageStatus = computed(() => ({
 	'view-animating': animating.value,
 }));
 
-// Same as `$case-2` in `_property-page.scss`.
+// Same as `$case-2` in `client/src/pages/Property.scss`.
 const WIDE_QUERY = '(min-width: 960px), (orientation: landscape)';
 let detailRequest = 0;
 
@@ -732,10 +781,14 @@ async function loadDetail(prId: string, animate: boolean) {
 
 watch(
 	() => `${route.path}${mapCoords.value ? '?map' : ''}`,
-	() => {
+	(_key, previous) => {
 		const path = route.path;
 		const next = viewFromRoute(path);
 		const id = listingIdFromPath(path);
+		// Same listing, new search tail (`/sold`, `/search`, map box): only the list reloads.
+		if (id && id === listingIdFromPath(String(previous ?? '').replace(/\?map$/, ''))) {
+			return;
+		}
 		if (next !== 'detail') {
 			void applyView(next).then(() => {
 				window.setTimeout(() => {
@@ -800,33 +853,47 @@ function onFilterChange() {
 				query[key] = kept;
 			}
 		});
+		// On a listing url the listing stays: its url carries the search (`/search`, status, query).
+		const listing = listingSearchFromPath(route.path);
+		if (listing) {
+			void router.replace({
+				path: propertyListingHref(listing.id, { roam: listing.roam, status }),
+				query,
+			});
+			return;
+		}
 		const { geoPath } = splitStatusFromGeoPath(search.value.path.replace(/^\/property\/?/, ''));
-		const path = searchCanonicalPath(geoPath, status);
-		// On a listing url, push: the listing stays in history.
-		const go = listingIdFromPath(route.path) ? router.push : router.replace;
-		void go({ path, query });
+		void router.replace({ path: searchCanonicalPath(geoPath, status), query });
 	}, 200);
 }
 
 async function loadSearch() {
-	const pagePath = route.path.replace(/\/+$/, '') || '/';
-	const isIpSearch = pagePath === '/property/search';
-	if (!isIpSearch && matchPropertySpaRoute(route.path)?.id !== 'geo') {
+	const href = listingSearchHref();
+	const path = href.split('?')[0].replace(/\/+$/, '') || '/';
+	if (path === '/property' || matchPropertySpaRoute(path)?.id !== 'geo') {
 		return;
 	}
-	searchHref.value = route.fullPath;
-	const geo = isIpSearch ? '' : geoPathFromPath(route.path);
-	await store.loadPage(`/api/property/search${geo ? `/${geo}` : ''}${query.value}`);
+	searchHref.value = href;
+	// `/property/search[/sold]`: the map box only, status as a query; else the geo path (status in it).
+	const roam = path.match(/^\/property\/search(?:\/(sold|rentals))?$/);
+	if (roam) {
+		const params = new URLSearchParams(query.value);
+		if (roam[1]) params.set('propertyStatus[]', roam[1] === 'sold' ? 'sold' : 'rental');
+		await store.loadPage(`/api/property/search?${params}`);
+		return;
+	}
+	await store.loadPage(`/api/property/search/${geoPathFromPath(path)}${query.value}`);
 }
 
-// A listing url never reloads the list; closing back to the current search does not either.
+// Reload the list when its search changes (a listing url carries it too); closing back to the
+// current search does not.
 watch(
 	() => route.fullPath,
 	(fullPath, previous) => {
 		if (fullPath === previous || previous === undefined) {
 			return;
 		}
-		if (listingIdFromPath(route.path) || fullPath === searchHref.value) {
+		if (listingSearchHref() === searchHref.value) {
 			return;
 		}
 		void loadSearch();

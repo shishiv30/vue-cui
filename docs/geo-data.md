@@ -203,7 +203,7 @@ School data (`data/schools/<st>.csv`, `npm run sync:schools`), its `/api/school/
 
 A full-screen canvas report for one free-text query (REQ-20261207-geo-canvas). The old `/geo` page is unchanged.
 
-- **Page:** `client/src/pages/GeoCanvas.vue`. Pure query logic (no DOM, no storage) is in `helpers/geoCanvas/`: `extract.ts` (text → chips, `hasSignal`) and `filterLinks.ts` (chips → listing links); tests call them directly. UI pieces (scene, query machine, NLP worker, learning in localStorage) are in `client/src/components/geoCanvas/`. Styles in `client/scss/_geo-canvas.scss`, and the vocabulary in `data/comps/geoCanvasVocab.js`.
+- **Page:** `client/src/pages/GeoCanvas.vue`. Pure query logic (no DOM, no storage) is in `helpers/geoCanvas/`: `extract.ts` (text → chips, `hasSignal`) and `filterLinks.ts` (chips → listing links); tests call them directly. UI pieces (scene, query machine, NLP worker, learning in localStorage) are in `client/src/components/geoCanvas/`. Styles in `client/src/pages/GeoCanvas.scss`, and the vocabulary in `data/comps/geoCanvasVocab.js`.
 - **Input:** a real `<input>` sits invisibly over line 03 (raw). The canvas mirrors its value and selection every frame.
 - **Pipeline** (`queryMachine.ts`):
   1. Enter, or 2 s with no typing, starts the run.
@@ -218,7 +218,7 @@ A full-screen canvas report for one free-text query (REQ-20261207-geo-canvas). T
   - The graph footer shows the raw count live, then the sent and saved counts.
   - Each time the active line refreshes, a "−N tokens" bubble rises from line 03 and fades out.
 - **Motion:**
-  - All numbers are in `SCENE_CONFIG` (`geoCanvas/config.ts`): `speed`, `motion` timings, node `radius`, `halo`, `ring`, `line` widths, `comet` and `layout` gaps. Colors are the `--gc-*` tokens in `_geo-canvas.scss` (`--gc-node`, `--gc-link`, `--gc-link-hot`, `--gc-comet`). Motion follows the mage_thesaurus word-graph style.
+  - All numbers are in `SCENE_CONFIG` (`geoCanvas/config.ts`): `speed`, `motion` timings, node `radius`, `halo`, `ring`, `line` widths, `comet` and `layout` gaps. Colors are the `--gc-*` tokens in `client/src/pages/GeoCanvas.scss` (`--gc-node`, `--gc-link`, `--gc-link-hot`, `--gc-comet`). Motion follows the mage_thesaurus word-graph style.
   - Links grow out and retract, and nodes pop in as particles gather into them.
   - Soft halos flare when the light arrives, and slow comets travel the links. Nodes are white; only matched nodes glow.
   - Rendering is throttled: 30 fps while busy, 12 fps when idle; glides are time-based.

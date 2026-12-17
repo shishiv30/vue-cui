@@ -88,16 +88,28 @@ export function matchPropertySpaServerRoute(pathname: any, flags = DEFAULT_FLAGS
 	return null;
 }
 
+/** Listing tail: `/detail_<id>[/search][/sold|/rentals]` (the search the list beside it shows). */
+const LISTING_TAIL = /\/detail_([^/]+)(\/search)?(\/sold|\/rentals)?\/?$/i;
+
+/** `/property/detail_1/search/sold` → `{ id: '1', roam: true, status: 'sold' }`. No listing → null. */
+export function listingSearchFromPath(pathname: string) {
+	const match = String(pathname || '').match(LISTING_TAIL);
+	if (!match) {
+		return null;
+	}
+	const status = match[3]?.toLowerCase() === '/sold' ? 'sold' : match[3] ? 'rental' : '';
+	return { id: decodeURIComponent(match[1]), roam: !!match[2], status };
+}
+
 export function listingIdFromPath(pathname: string) {
-	const match = String(pathname || '').match(/\/detail_([^/]+)\/?$/i);
-	return match ? decodeURIComponent(match[1]) : '';
+	return listingSearchFromPath(pathname)?.id ?? '';
 }
 
 /** Geo part of a property path: `/property/ca/sf/detail_1` → `ca/sf`. */
 export function geoPathFromPath(pathname: string) {
 	return String(pathname || '')
-		.replace(/^\/property\//, '')
-		.replace(/\/detail_[^/]+\/?$/, '');
+		.replace(LISTING_TAIL, '')
+		.replace(/^\/property\/?/, '');
 }
 
 /** Listing status in the path: for sale `''`, sold `/sold`, rental `/rentals`. Keys match `propertyStatus[]`. */
@@ -138,8 +150,13 @@ export function canonicalPropertyUrl(url: string) {
 	const queryId = /^\/property(\/|$)/i.test(path) ? params.get('id') : null;
 	const id = listingId || queryId;
 	if (id && /^\/property(\/|$)/i.test(path)) {
-		const target = propertyListingHref(id);
-		return target === path ? url : target;
+		// keep the search tail (`/search`, `/sold`) and query of a listing url
+		const tail = !legacy && listingSearchFromPath(path);
+		const target = tail ? propertyListingHref(id, tail) : propertyListingHref(id);
+		if (target === path.replace(/\/$/, '')) return url;
+		if (queryId) params.delete('id');
+		const rest = queryId || tail ? params.toString() : '';
+		return `${target}${rest ? `?${rest}` : ''}`;
 	}
 	const status = params.get('propertyStatus[]') || params.get('propertyStatus') || '';
 	if (STATUS_PATH[status] && /^\/property\/[a-z]{2}(\/|$)/i.test(path)) {
@@ -159,7 +176,13 @@ export function canonicalPropertyUrl(url: string) {
 	return url;
 }
 
-/** A listing: `/property/detail_<propertyId>`, whatever search it was opened from. */
-export function propertyListingHref(propertyId: string) {
-	return `/property/detail_${encodeURIComponent(propertyId)}`;
+/**
+ * A listing: `/property/detail_<propertyId>`. With a search, its tail: `/search` (map box only,
+ * no boundary) and the status (`/sold`, `/rentals`). Canonical is the bare url.
+ */
+export function propertyListingHref(
+	propertyId: string,
+	search: { roam?: boolean; status?: string } = {},
+) {
+	return `/property/detail_${encodeURIComponent(propertyId)}${search.roam ? '/search' : ''}${STATUS_PATH[search.status || ''] || ''}`;
 }

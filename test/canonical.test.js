@@ -32,7 +32,9 @@ describe('canonical url', () => {
 			'/property/az/oro-valley/rentals?bed=2',
 		);
 		assert.equal(
-			canonicalPropertyUrl('/property/az/oro-valley?ne=1,2&sw=0,1&zoom=9&propertyStatus%5B%5D=sold'),
+			canonicalPropertyUrl(
+				'/property/az/oro-valley?ne=1,2&sw=0,1&zoom=9&propertyStatus%5B%5D=sold',
+			),
 			'/property/az/oro-valley/sold?ne=1%2C2&sw=0%2C1&zoom=9',
 		);
 		assert.equal(
@@ -51,6 +53,15 @@ describe('canonical url', () => {
 		assert.equal(canonicalPropertyUrl('/property/detail/X'), '/property/detail_X');
 		assert.equal(canonicalPropertyUrl('/property/az/oro-valley?id=X'), '/property/detail_X');
 		assert.equal(canonicalPropertyUrl('/property/detail_X'), '/property/detail_X');
+	});
+
+	test('listing search tails and query stay', () => {
+		const urls = [
+			'/property/detail_X/sold?bed=2',
+			'/property/detail_X/rentals?ne=1,2&sw=0,1&zoom=12',
+			'/property/detail_X/search/sold?ne=1,2&sw=0,1&zoom=12',
+		];
+		urls.forEach((url) => assert.equal(canonicalPropertyUrl(url), url));
 	});
 
 	test('path coordinates no longer match', () => {
