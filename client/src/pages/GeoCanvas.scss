@@ -1,5 +1,5 @@
-@use './_var.screen.scss' as *;
-@use './_mixins.scss' as *;
+@use '../../scss/_var.screen.scss' as *;
+@use '../../scss/_mixins.scss' as *;
 
 // /geo: canvas report (left / full screen) + geo result cards (right / top carousel) (client/src/components/geoCanvas/scene.ts draws it).
 // The scene reads its colors from the --gc-* tokens below; hues come from the theme root.

@@ -7,7 +7,11 @@ import propertySitemap from '../controllers/propertySitemap.js';
 import propertySitemapState from '../controllers/propertySitemapState.js';
 import propertySitemapCounty from '../controllers/propertySitemapCounty.js';
 import propertySitemapCity from '../controllers/propertySitemapCity.js';
-import { matchPropertySpaRoute } from '../../helpers/routes/propertySpaRoutes.js';
+import {
+	geoPathFromPath,
+	listingSearchFromPath,
+	matchPropertySpaRoute,
+} from '../../helpers/routes/propertySpaRoutes.js';
 
 type PageConfig = {
 	beforeGet?: (req: Request, payload: Request['query']) => Request['query'];
@@ -148,13 +152,20 @@ export function toDropdownFields(
 }
 
 function toPageState(classified: ClassifiedPage, data: Record<string, unknown> | undefined) {
-	const groups: { title: string; links: { href: string; text: string }[] }[] = [];
+	const groups: {
+		title: string;
+		links: { href: string; text: string; extra?: { href: string; text: string } }[];
+	}[] = [];
 	const zipcodes = data?.zipcodesComponent as
 		{ data?: { href?: string; text?: string }[] } | undefined;
 	const neighborhoods = data?.neighborhoodsComponent as
 		{ data?: { href?: string; text?: string }[] } | undefined;
 	const links = data?.linksComponent as { data?: { href?: string; text?: string }[] } | undefined;
-	const uiLinks = (data?.data as { links?: { href?: string; text?: string }[] } | undefined)?.links;
+	const uiLinks = (
+		data?.data as
+			| { links?: { href?: string; text?: string; extra?: { href: string; text: string } }[] }
+			| undefined
+	)?.links;
 	if (zipcodes) {
 		groups.push({ title: 'Zipcodes', links: linkRows(zipcodes) });
 	}
@@ -167,6 +178,7 @@ function toPageState(classified: ClassifiedPage, data: Record<string, unknown> |
 			links: uiLinks.map((link) => ({
 				href: link?.href || '',
 				text: link?.text || '',
+				...(link?.extra ? { extra: link.extra } : {}),
 			})),
 		});
 	} else if (links) {
@@ -308,11 +320,16 @@ async function loadClassified(req: Request, classified: ClassifiedPage) {
 	if (classified.action === 'search') {
 		if (classified.spa.id === 'geo') {
 			const tail = String(classified.spa.params.tail || '');
-			const listing = tail.match(/^(.*)\/detail_([^/]+)\/?$/i);
+			// `/detail_<id>[/search][/sold|/rentals]`: the listing plus the search beside it.
+			const listing = listingSearchFromPath(tail);
 			if (listing) {
-				req.query.geoPath = listing[1];
-				req.query.prId = decodeURIComponent(listing[2]);
-				if (!listing[1]) {
+				const geoPath = geoPathFromPath(`/property${tail}`).replace(/^\/+/, '');
+				req.query.prId = listing.id;
+				req.query.geoPath = listing.roam ? 'search' : geoPath;
+				if (listing.status) {
+					req.query['propertyStatus[]'] = listing.status;
+				}
+				if (!geoPath && !listing.roam) {
 					req.query.listingCity = 'true';
 				}
 			} else {

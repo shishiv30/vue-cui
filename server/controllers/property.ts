@@ -153,12 +153,14 @@ export default {
 					: '';
 			if (listGeoPath) {
 				geo = getGeoByPath(listGeoPath);
-				status = listingStatusOf(meta);
-				filter = getFilterByQuery({ 'propertyStatus[]': status });
+				// path status (`/sold`) wins; else the listing's own status. URL filters stay.
+				status = status || listingStatusOf(meta);
+				filter = { ...filter, ...getFilterByQuery({ 'propertyStatus[]': status }) };
 			}
 		}
 		// `/property/search?ne=..&sw=..&zoom=..`: no geo, the map viewport is the search.
-		const roam = !geo && !prId && filter?.maxLat !== undefined;
+		// A listing's `/search` tail is the same viewport search.
+		const roam = !geo && filter?.maxLat !== undefined;
 		const context = pageContext(geo ?? null);
 		const welcomeImage = getImgCdnUrl(context.metadata.cdnHost, '/welcome.webp');
 

@@ -104,7 +104,7 @@ test('vue ssr search map toggle and map view (DS-18)', async () => {
 		);
 		assert.match(
 			list.html,
-			/<a class="btn small" href="\/property\/tx\/austin\?ne=30\.4200,-97\.6800&amp;sw=30\.1800,-97\.9200&amp;zoom=12"><i class="icon-map" aria-hidden="true"><\/i>\s*Map\s*<\/a>/,
+			/<a class="btn small property-switch" href="\/property\/tx\/austin\?ne=30\.4200,-97\.6800&amp;sw=30\.1800,-97\.9200&amp;zoom=12"><i class="icon-map" aria-hidden="true"><\/i>\s*Map\s*<\/a>/,
 		);
 		const map = await mod.render(
 			'/property/tx/austin?ne=30.4200,-97.6800&sw=30.1800,-97.9200&zoom=12',
@@ -112,17 +112,18 @@ test('vue ssr search map toggle and map view (DS-18)', async () => {
 		);
 		assert.match(map.html, /page-property result-list view-map/);
 		assert.match(map.html, /class="map result-map"/);
-		assert.match(
-			map.html,
-			/<a class="btn small" href="\/property\/tx\/austin"><i class="icon-list" aria-hidden="true"><\/i>\s*List\s*<\/a>/,
-		);
-		// Open listing: Map/List swaps in place (a button, no navigation).
+		// Map view: no List button (the X closes the map), Ask only.
+		assert.doesNotMatch(map.html, /property-switch[^>]*>\s*<i class="icon-list"/);
+		assert.match(map.html, /property-switch[^>]*><i class="icon-comment"/);
+		// Open listing: Map + Ask move into the detail title; the result title has no switch.
 		const listing = await mod.render('/property/tx/austin/detail_P1', state);
-		assert.match(
-			listing.html,
-			/<button class="btn small" type="button"><i class="icon-map" aria-hidden="true"><\/i>\s*Map\s*<\/button>/,
+		assert.doesNotMatch(listing.html, /<a class="btn small property-switch" href="[^"]*ne=/);
+		// A listing url with a map box opens with the map beside it.
+		const listingMap = await mod.render(
+			'/property/detail_P1/sold?ne=30.4200,-97.6800&sw=30.1800,-97.9200&zoom=12',
+			state,
 		);
-		assert.doesNotMatch(listing.html, /<a class="btn small" href="[^"]*ne=/);
+		assert.match(listingMap.html, /view-map/);
 		// The boundary toggle needs the boundary box from the map: client only, none in SSR.
 		assert.doesNotMatch(map.html, /boundary-toggle/);
 		const { shortMoney } = await vite.ssrLoadModule('/helpers/market.ts');

@@ -33,7 +33,12 @@ export default {
 
 		const stateCode = payload.stateCode;
 		const stateName = getStateFullName(stateCode) || stateCode;
-		const countyLinks = getCountiesForSitemap(stateCode, SITEMAP_BASE, geoData.county);
+		const countyLinks = getCountiesForSitemap(
+			stateCode,
+			SITEMAP_BASE,
+			geoData.county,
+			geoData.city,
+		);
 
 		// Build breadcrumb: Home > Sitemap > State
 		const geo = { state: stateCode, type: 'state' };

@@ -951,6 +951,7 @@ function fitBounds(padding = props.model.fitPadding ?? 48) {
 	if (bounds.getNorthEast().equals(bounds.getSouthWest())) {
 		m.panTo(bounds.getCenter());
 		m.setZoom(props.model.zoom ?? 14);
+		google.maps.event.addListenerOnce(m, 'idle', emitMoved);
 		return;
 	}
 	m.fitBounds(bounds, padding);
@@ -960,7 +961,26 @@ function fitBounds(padding = props.model.fitPadding ?? 48) {
 		const zoom = m.getZoom() ?? min;
 		if (zoom > max || zoom < min) {
 			m.setZoom(Math.min(max, Math.max(min, zoom)));
+			// Wait for the clamped zoom, so `moved` carries the final bounds.
+			google.maps.event.addListenerOnce(m, 'idle', emitMoved);
+			return;
 		}
+		emitMoved();
+	});
+}
+
+// A fit is a viewport change too: emit `moved` so the page can write it to the url.
+function emitMoved() {
+	const m = map.value;
+	const c = m?.getCenter()?.toJSON();
+	const b = m?.getBounds()?.toJSON();
+	if (!c || !b) {
+		return;
+	}
+	emit('moved', {
+		center: c,
+		ne: { lat: b.north, lng: b.east },
+		sw: { lat: b.south, lng: b.west },
 	});
 }
 

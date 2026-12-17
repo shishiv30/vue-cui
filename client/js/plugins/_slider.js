@@ -181,7 +181,7 @@ export default {
 				nextImg.src = opt.images[opt.nextIndex];
 				opt.preload = true;
 			}
-			$list.style.transform = `translateX(${width * -1}px)`;
+			$list.style.transform = 'translateX(-100%)';
 			deltaX = 0;
 			updateProcess();
 		}
@@ -351,7 +351,7 @@ export default {
 						deltaX = touch.clientX - touchStart;
 						//base on deltaX, to get a percentage of the animation
 						let percentage = (deltaX / width) * 100;
-						$list.style.transform = `translateX(${width * -1 + deltaX}px)`;
+						$list.style.transform = `translateX(calc(-100% + ${deltaX}px))`;
 					});
 				}
 			: (e) => {
@@ -365,7 +365,7 @@ export default {
 					cancelAnimationFrame(timer);
 					timer = requestAnimationFrame(() => {
 						deltaX = e.clientX - touchStart;
-						$list.style.transform = `translateX(${width * -1 + deltaX}px)`;
+						$list.style.transform = `translateX(calc(-100% + ${deltaX}px))`;
 					});
 				};
 		let onEnd = isOnlyTouchScreen
@@ -383,12 +383,12 @@ export default {
 
 					if (deltaX > 0 && deltaX > opt.throttle) {
 						//snap to left with animation next
-						$list.style.transform = 'translateX(0px)';
+						$list.style.transform = 'translateX(0)';
 					} else if (deltaX < 0 && deltaX < opt.throttle * -1) {
 						//snap to right with animation prev
-						$list.style.transform = `translateX(${width * -2}px)`;
+						$list.style.transform = 'translateX(-200%)';
 					} else {
-						$list.style.transform = `translateX(${width * -1}px)`;
+						$list.style.transform = 'translateX(-100%)';
 					}
 					timer = setTimeout(() => {
 						reset();
@@ -405,12 +405,12 @@ export default {
 
 					if (deltaX > 0 && deltaX > opt.throttle) {
 						//snap to left with animation next
-						$list.style.transform = 'translateX(0px)';
+						$list.style.transform = 'translateX(0)';
 					} else if (deltaX < 0 && deltaX < opt.throttle * -1) {
 						//snap to right with animation prev
-						$list.style.transform = `translateX(${width * -2}px)`;
+						$list.style.transform = 'translateX(-200%)';
 					} else {
-						$list.style.transform = `translateX(${width * -1}px)`;
+						$list.style.transform = 'translateX(-100%)';
 					}
 					timer = setTimeout(() => {
 						reset();

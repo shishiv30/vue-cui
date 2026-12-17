@@ -9,6 +9,8 @@ import type { ListUiModel } from './components/listModel';
 export type PageLink = {
 	href: string;
 	text: string;
+	/** Second link after the text, e.g. "(3 cities)". */
+	extra?: { href: string; text: string };
 };
 
 export type LinkGroup = {

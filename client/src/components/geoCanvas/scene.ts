@@ -1,7 +1,7 @@
 /**
  * Canvas presentation of the geo canvas page: the propagation graph (top, 70% height, max 900px)
  * and the three timelines (01 active, 02 bench, 03 raw). The scene only draws: the page owns the
- * data and calls set*(), then draw(now) every frame. Colors come from CSS vars (_geo-canvas.scss).
+ * data and calls set*(), then draw(now) every frame. Colors come from CSS vars (client/src/pages/GeoCanvas.scss).
  *
  * Motion follows the word-graph style: links grow out and retract, a node pops in (small overshoot)
  * as particles gather into it, a soft halo flares when light arrives, and a comet with a fading tail

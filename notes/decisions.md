@@ -134,7 +134,7 @@ Entry format:
 - Status: approved (user; all 5 recommended options)
 - What: (1) G2 `.flex.scroll-x` in `_flex.scss`. (2) S1 shared `.skeleton` replaces unused `_skeleton.scss`. (3) B1 + B2 grid fixes now (`.wrap-lg`, `.grid-xl-*`). (4) "More" loads after mount. (5) Trend chart = CSS bars, no `Chart` component.
 - Why: reuse first, no new entity (charter §10).
-- Files: `client/scss/_flex.scss`, `_skeleton.scss`, `_grid.scss`, `_property-page.scss`, `base.scss`
+- Files: `client/scss/_flex.scss`, `_skeleton.scss`, `_grid.scss`, `client/src/pages/Property.scss`, `base.scss`
 - Approvals: user ☑
 
 ## 2026-12-01: Demo site epic design (REQ-20261201-demo-site)

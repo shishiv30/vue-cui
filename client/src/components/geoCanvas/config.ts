@@ -1,6 +1,6 @@
 /**
  * Geo canvas look and motion: one place to tune the scene.
- * Colors stay CSS tokens (`--gc-*` in client/scss/_geo-canvas.scss); everything numeric lives here.
+ * Colors stay CSS tokens (`--gc-*` in client/src/pages/GeoCanvas.scss); everything numeric lives here.
  */
 export const SCENE_CONFIG = {
 	/** Global animation speed: 1 = the MOTION timings, 0.5 = half speed, 2 = twice as fast. */

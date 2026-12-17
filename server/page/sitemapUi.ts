@@ -3,7 +3,7 @@ import { headerData } from './header.js';
 import { linksData } from './links.js';
 import { pageContext } from './pageContext.js';
 
-type LinkRow = { href?: string; text?: string };
+type LinkRow = { href?: string; text?: string; extra?: { href: string; text: string } };
 
 export function sitemapUiData(input: {
 	title: string;
