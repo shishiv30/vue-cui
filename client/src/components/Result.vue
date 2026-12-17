@@ -13,23 +13,14 @@
 					</li>
 				</ul>
 			</details>
-			<button
-				v-if="inDetail && markerCount"
-				class="btn small"
-				type="button"
-				@click="emit('toggleDetailMap')"
-			>
-				<i :class="detailMap ? 'icon-list' : 'icon-map'" aria-hidden="true"></i>
-				{{ detailMap ? 'List' : 'Map' }}
-			</button>
-			<a v-else-if="!inDetail && viewHref" class="btn small" :href="viewHref">
-				<i :class="view === 'map' ? 'icon-list' : 'icon-map'" aria-hidden="true"></i>
-				{{ view === 'map' ? 'List' : 'Map' }}
-			</a>
-			<button v-if="!chat" class="btn small" type="button" @click="emit('chat')">
-				<i class="icon-comment" aria-hidden="true"></i>
-				Ask
-			</button>
+			<PropertySwitch
+				v-if="!inDetail"
+				:view="chat ? 'chat' : view === 'map' ? 'map' : 'grid'"
+				:has-map="view === 'map' || !!viewHref"
+				:map-href="view !== 'map' ? viewHref : null"
+				@map="emit('viewSwitch')"
+				@chat="emit('chat')"
+			/>
 		</div>
 		<div v-show="showList" class="result-list">
 			<p v-if="!articles.length" class="result-empty">
@@ -63,6 +54,7 @@ import { emit as emitPhase } from '../../js/core/event.js';
 import Article from './Article.vue';
 import type { ArticleUiModel } from './articleModel';
 import Pagination from './Pagination.vue';
+import PropertySwitch from './PropertySwitch.vue';
 import type { PaginationUiModel } from './paginationModel';
 
 const props = withDefaults(
@@ -72,8 +64,6 @@ const props = withDefaults(
 		heading?: string;
 		asHeading?: boolean;
 		inDetail?: boolean;
-		detailMap?: boolean;
-		markerCount?: number;
 		viewHref?: string | null;
 		view?: 'grid' | 'detail' | 'map';
 		showList?: boolean;
@@ -92,8 +82,6 @@ const props = withDefaults(
 		heading: '',
 		asHeading: true,
 		inDetail: false,
-		detailMap: false,
-		markerCount: 0,
 		viewHref: null,
 		view: 'grid',
 		showList: true,
@@ -108,7 +96,7 @@ const props = withDefaults(
 );
 
 const emit = defineEmits<{
-	toggleDetailMap: [];
+	viewSwitch: [];
 	chat: [];
 	page: [pageIndex: number];
 }>();

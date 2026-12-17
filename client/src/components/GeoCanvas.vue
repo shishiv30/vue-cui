@@ -33,18 +33,6 @@
 					@focus="warmNlp"
 				/>
 			</label>
-			<div v-if="translatable" class="geo-canvas-lang">
-				<select
-					v-model="lang"
-					aria-label="Input language"
-					@change="machine.input(inputEl!.value, true)"
-				>
-					<option v-for="l in TRANSLATE_LANGS" :key="l.value" :value="l.value">
-						{{ l.label }}
-					</option>
-				</select>
-				<span v-if="translated" aria-live="polite">→ {{ translated }}</span>
-			</div>
 			<div
 				v-if="rated || rawText.trim() || (parsed && searchDone)"
 				class="geo-canvas-rate"
@@ -239,7 +227,7 @@ import { toFeedbackOutput, type FeedbackRating } from '../../../helpers/geoCanva
 import { addRuntimePlace, type PlaceLookups } from '../../../helpers/geoCanvas/runtimePlace';
 import { createQueryMachine, type Phase } from './geoCanvas/queryMachine';
 import { tagQuery, warmNlp } from './geoCanvas/nlpClient';
-import { TRANSLATE_LANGS, canTranslate, toEnglishQuery } from '../utils/translate';
+import { canTranslate, toEnglishQuery } from '../utils/translate';
 import {
 	buildFilterLinks,
 	readField,
@@ -305,8 +293,8 @@ async function useMyLocation() {
 }
 /** Set after mount so SSR markup stays the same. */
 const translatable = ref(false);
-const lang = ref('auto');
-const translated = ref('');
+// Input language: always auto (the picker is hidden).
+const lang = 'auto';
 const parsed = shallowRef<Parsed | null>(null);
 const matches = shallowRef<Match[]>([]);
 /** Schools of the matched places (or found by name) for the school words of the query. */
@@ -349,6 +337,7 @@ function anchorTo(id: string) {
 }
 let frame = 0;
 let observer: ResizeObserver | undefined;
+let themeObserver: MutationObserver | undefined;
 
 const bench = computed(() => (parsed.value ? benchChips(parsed.value) : []));
 /** Geo search results (the old /geo cards) for the places the canvas resolved. */
@@ -439,8 +428,8 @@ function rate(rating: FeedbackRating) {
 	const body = {
 		rating,
 		input: searched
-			? { ...lastInput, lang: lang.value, searched: true }
-			: { raw: rawText.value.trim(), query: '', tagged: false, lang: lang.value, searched: false },
+			? { ...lastInput, lang, searched: true }
+			: { raw: rawText.value.trim(), query: '', tagged: false, lang, searched: false },
 		output: searched ? toFeedbackOutput(parsed.value!) : null,
 		page: { ua: matchMedia('(pointer: coarse)').matches ? 'mobile' : 'desktop' },
 	};
@@ -465,7 +454,6 @@ const machine = createQueryMachine({
 		if (next === 'typing') {
 			rated.value = '';
 			schools.value = [];
-			translated.value = '';
 		}
 		if (next === 'typing' || next === 'idle') {
 			parsed.value = null;
@@ -476,9 +464,8 @@ const machine = createQueryMachine({
 	},
 	async run(raw, ctx) {
 		ctx.phase('converting');
-		const text = translatable.value ? await toEnglishQuery(raw, lang.value) : raw;
+		const text = translatable.value ? await toEnglishQuery(raw, lang) : raw;
 		if (ctx.stale()) return;
-		if (text !== raw) translated.value = text;
 		const tags = await tagQuery(text);
 		if (ctx.stale()) return;
 		const result = extractQuery(text, tags, geoIndexOffline(), geoPrior);
@@ -946,6 +933,11 @@ onMounted(async () => {
 	fit();
 	observer = new ResizeObserver(fit);
 	observer.observe(rootEl.value!);
+	// The scene reads its colors on resize only: redraw when the theme class flips.
+	themeObserver = new MutationObserver(fit);
+	for (const el of [document.documentElement, document.body]) {
+		themeObserver.observe(el, { attributes: true, attributeFilter: ['class'] });
+	}
 	frame = requestAnimationFrame(loop);
 	if (props.autofocus) inputEl.value!.focus();
 	translatable.value = canTranslate();
@@ -968,6 +960,7 @@ onBeforeUnmount(() => {
 	speech?.stop();
 	cancelAnimationFrame(frame);
 	observer?.disconnect();
+	themeObserver?.disconnect();
 	machine.stop();
 });
 </script>

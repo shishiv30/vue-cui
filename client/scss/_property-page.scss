@@ -11,7 +11,7 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 	--nav-height: var(--comp-size-3);
 	--layout-panel-gap: var(--g2);
 	--layout-panel-gap-large: var(--g5);
-	--result-width: calc(var(--item-width) * 2 + var(--layout-panel-gap));
+	--result-width: calc(var(--list-item-width) * 2 + var(--layout-panel-gap));
 	--sticky-top: calc(var(--header-height) + var(--nav-height));
 
 	display: grid;
@@ -76,7 +76,7 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 
 		// Half map, half detail; the list is hidden.
 		&.result-detail.view-map {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-columns: minmax(0, 1fr) var(--result-width);
 			grid-template-areas:
 				'header header'
 				'nav nav'
@@ -90,7 +90,7 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 
 		// Chat left, list or detail right.
 		&.view-chat {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-columns: minmax(0, 1fr) var(--result-width);
 		}
 
 		&.result-list.view-chat {
@@ -103,6 +103,7 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 		}
 
 		&.result-detail.view-chat {
+			grid-template-columns: minmax(0, 1fr) var(--result-width);
 			grid-template-areas:
 				'header header'
 				'nav nav'
@@ -207,7 +208,6 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 			grid-row: 1;
 		}
 
-		.geo-canvas-lang,
 		.geo-canvas-rate {
 			position: absolute;
 		}
@@ -244,23 +244,25 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 }
 
 .page-property {
-	--item-width: 260px;
+	// Card width of the list; --result-width follows it, so every view has the same column.
+	--list-item-width: 260px;
+	--item-width: var(--list-item-width);
 	--detail-max-width: 60%;
 
 	@media screen and (max-width: $screen-xs-max) {
-		--item-width: 260px;
+		--list-item-width: 260px;
 	}
 
 	@media (min-width: $screen-sm-min) and (max-width: $screen-sm-max) {
-		--item-width: 280px;
+		--list-item-width: 280px;
 	}
 
 	@media (min-width: $screen-md-min) and (max-width: $screen-md-max) {
-		--item-width: 330px;
+		--list-item-width: 330px;
 	}
 
 	@media screen and (min-width: $screen-lg-min) {
-		--item-width: 380px;
+		--list-item-width: 380px;
 	}
 
 	@media screen and (orientation: portrait) {
@@ -346,15 +348,38 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 	// Listing heading: street address, then "City, ST 12345".
 	.detail-title {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: center;
+		column-gap: var(--g2);
+
 		> h1 {
+			grid-column: 1;
 			margin: 0;
 		}
 
+		// Map / Ask: right of the heading, spanning heading + sub line.
+		> .detail-actions {
+			grid-column: 2;
+			grid-row: 1 / span 2;
+			display: flex;
+			gap: var(--g1);
+			justify-content: flex-end;
+
+			> .btn > i {
+				margin-right: var(--g1);
+			}
+		}
+
 		> sup {
+			grid-column: 1;
 			font-size: var(--font-size-6);
 			line-height: var(--line-height-2);
 			color: color-mix(in hsl, currentColor 70%, transparent);
 		}
+	}
+
+	.detail-close ~ .detail-title > .detail-actions {
+		margin-right: 3.5rem;
 	}
 
 	// Price headline: big price (+ `/Mo`) and status line, then Bed / Bath / Sqft. Wraps when narrow.
@@ -390,6 +415,17 @@ $case-2: 'screen and (min-width: #{$screen-md-min}), screen and (orientation: la
 		> .result-sort + .btn,
 		> .btn + .btn {
 			margin-left: 0;
+		}
+
+		// Mobile: heading on its own line, sort and buttons on the next.
+		@media screen and (max-width: $screen-xs-max) {
+			flex-wrap: wrap;
+
+			> h1,
+			> h2,
+			> p {
+				flex: 0 0 100%;
+			}
 		}
 	}
 

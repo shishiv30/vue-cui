@@ -2,6 +2,7 @@
 	<div v-if="title" class="detail-title">
 		<h1 v-if="title" class="h4">{{ title }}</h1>
 		<sup v-if="subtitle">{{ subtitle }}</sup>
+		<div v-if="$slots.actions" class="detail-actions"><slot name="actions" /></div>
 	</div>
 	<div v-if="summary" class="detail-summary">
 			<div>
