@@ -1,4 +1,3 @@
-import localforage from 'localforage';
 import {
 	GEO_PACK_FORMAT,
 	buildGeoIndex,
@@ -10,94 +9,40 @@ import {
 	type GeoItem,
 	type GeoRow,
 } from '../../../helpers/geoQuery';
+import { statePackCache } from './statePackCache';
 
 /**
- * Offline geo cache: every state pack from /api/geo/pack/:state lives in IndexedDB (localforage).
+ * Offline geo cache (IndexedDB store `geo`) on the shared state-pack cache.
  * Search always reads the local copy; `syncGeo` only refreshes states whose version changed.
  */
-type Pack = { format: number; version: string; rows: GeoRow[] };
+/** Rebuild the index (~40 ms) at most this often while packs arrive. */
+const REBUILD_THROTTLE_MS = 250;
 
-const hasWindow = typeof window !== 'undefined';
-const db = hasWindow ? localforage.createInstance({ name: 'vue-cui', storeName: 'geo' }) : null;
-const byState = new Map<string, GeoItem[]>();
-// Version of each stored pack, recorded while loading so a sync needs no second read.
-const versions = new Map<string, string>();
 let index: GeoIndex = buildGeoIndex([]);
-let loading: Promise<number> | null = null;
 // Geo paths with a detail record, from the manifest.
 let profiles = new Set<string>();
-
 let builtAt = 0;
-let dirty = false;
 
-/** Rebuild the search index (~40 ms) if states changed, at most once per `throttleMs`. */
-function rebuild(throttleMs = 0) {
-	if (!dirty || Date.now() - builtAt < throttleMs) return;
-	builtAt = Date.now();
-	dirty = false;
-	index = buildGeoIndex([...byState.values()].flat());
-}
+const cache = statePackCache<GeoItem, GeoRow[]>('geo', {
+	format: GEO_PACK_FORMAT,
+	unpack: (rows, state) => unpackGeoRows(state, rows),
+	concurrency: 4,
+	manifestTtl: 0,
+	prune: true,
+	onManifest: (manifest) => (profiles = new Set(manifest.profiles || [])),
+	onChange: (done) => {
+		if (!done && Date.now() - builtAt < REBUILD_THROTTLE_MS) return;
+		builtAt = Date.now();
+		index = buildGeoIndex(cache.rowsOf());
+	},
+});
 
 /** Read every stored pack into memory. Returns the geo count. */
-export function loadGeo(): Promise<number> {
-	if (!db) return Promise.resolve(0);
-	loading ||= (async () => {
-		try {
-			await db.iterate<Pack, void>((pack, state) => {
-				if (pack?.format !== GEO_PACK_FORMAT) return;
-				byState.set(state, unpackGeoRows(state, pack.rows));
-				versions.set(state, pack.version);
-				dirty = true;
-			});
-		} catch {
-			// storage blocked: memory only
-		}
-		rebuild();
-		return index.items.length;
-	})();
-	return loading;
-}
+export const loadGeo = () => cache.load().then(() => index.items.length);
 
-/** Fetch the manifest, download changed states (4 at a time), store them. Returns the geo count. */
-export async function syncGeo(onProgress?: (done: number, total: number) => void): Promise<number> {
-	if (!db) return 0;
-	await loadGeo();
-	const manifest = await fetch('/api/geo/manifest').then((r) => r.json());
-	if (manifest.format !== GEO_PACK_FORMAT) return index.items.length;
-	profiles = new Set(manifest.profiles || []);
-	const latest: Record<string, string> = manifest.states;
-	const removed = [...byState.keys()].filter((state) => !latest[state]);
-	removed.forEach((state) => {
-		byState.delete(state);
-		versions.delete(state);
-		dirty = true;
-	});
-	const writes: Promise<unknown>[] = removed.map((state) => db.removeItem(state));
-	const todo = Object.keys(latest).filter((state) => versions.get(state) !== latest[state]);
-	let done = 0;
-	const worker = async () => {
-		for (let state = todo.shift(); state; state = todo.shift()) {
-			const pack: Pack = await fetch(`/api/geo/pack/${state}?v=${latest[state]}`).then((r) =>
-				r.json(),
-			);
-			byState.set(state, unpackGeoRows(state, pack.rows));
-			versions.set(state, pack.version);
-			dirty = true;
-			rebuild(250); // search sees new states while syncing
-			writes.push(db.setItem(state, pack));
-			onProgress?.(++done, done + todo.length);
-		}
-	};
-	await Promise.all([worker(), worker(), worker(), worker()]);
-	rebuild();
-	// quota or private mode: the memory copy still works
-	await Promise.allSettled(writes);
-	return index.items.length;
-}
-
-export function geoCount() {
-	return index.items.length;
-}
+/** Download changed states, store them. Returns the geo count. */
+export const syncGeo = (onProgress?: (done: number, total: number) => void) =>
+	cache.sync(undefined, onProgress).then(() => index.items.length);
 
 export function searchGeoOffline(text: string, size = 5) {
 	return searchGeoItems(index, text, size);

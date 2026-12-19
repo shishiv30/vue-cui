@@ -33,7 +33,7 @@ Look in all of these before deciding:
 
 - **Vue components:** `client/src/components/*.vue` and their `<name>Model.ts` files. Public ones are exported from `client/src/lib/index.ts`.
 - **Directives:** `client/src/directives/` (tab, collapse, tooltip, lazyload, form, validation).
-- **Legacy plugins not yet converted:** `client/src/components/pluginCatalog.ts`, entries with `status: 'plugin'`. If one matches the design, convert it with the `convert-ejs-to-vue` skill instead of building it from scratch.
+- **Not built yet:** date, time and datetime pickers (`notes/requirements/REQ-20261219-datetime-pickers.md`). Build them as new Vue components.
 - **CSS:** `client/scss/_<name>.scss` partials, the utilities (`_flex`, `_gap`, `_grid`, `_utilities`), tokens (`_theme.default.scss`) and mixins (`_mixins.scss`).
 - **Storybook:** run `npm run storybook` and browse it to see what each component already does.
 

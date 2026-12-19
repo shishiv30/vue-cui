@@ -9,7 +9,7 @@ description: Add Google Analytics (GA4) event tracking at the component-library 
 
 ## Principle
 
-Components never call `gtag` or `dataLayer`. They describe *what happened* on the one bus (`client/js/core/event.js`). A single adapter, shipped by the library, turns those bus events into GA4 events. Apps opt in once. This keeps components SSR-safe, testable in Storybook, and free of any analytics vendor.
+Components never call `gtag` or `dataLayer`. They describe *what happened* on the one bus (`client/src/utils/event.ts`). A single adapter, shipped by the library, turns those bus events into GA4 events. Apps opt in once. This keeps components SSR-safe, testable in Storybook, and free of any analytics vendor.
 
 ## 1. The adapter (one time)
 

@@ -28,7 +28,7 @@ import collapse from '../directives/collapse';
 import dialog from '../directives/dialog';
 import lazyload from '../directives/lazyload';
 import modal from '../directives/modal';
-import scrollto from '../directives/scrollto';
+import scrollTo from '../directives/scrollTo';
 import tab from '../directives/tab';
 import theme from '../directives/theme';
 import tooltip from '../directives/tooltip';
@@ -63,7 +63,7 @@ export {
 	dialog,
 	lazyload,
 	modal,
-	scrollto,
+	scrollTo,
 	tab,
 	theme,
 	tooltip,
@@ -110,7 +110,7 @@ export type {
 	AutocompleteOptions,
 	AutocompleteValue,
 } from '../directives/autocomplete';
-export type { ScrollToOptions, ScrollToValue } from '../directives/scrollto';
+export type { ScrollToOptions, ScrollToValue } from '../directives/scrollTo';
 export type { SharelinkUiModel, SharelinkPlatformId } from '../components/sharelinkModel';
 export {
 	SHARELINK_PLATFORM_IDS,
@@ -149,7 +149,7 @@ const directives: Record<string, Directive> = {
 	dialog,
 	lazyload,
 	modal,
-	scrollto,
+	scrollTo,
 	tab,
 	theme,
 	tooltip,

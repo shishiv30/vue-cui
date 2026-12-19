@@ -1,4 +1,4 @@
-import { formatNumber, formatSqft } from '../../js/core/format.js';
+import { formatNumber, formatSqft } from '../../../helpers/format';
 import type { FormEnumOption } from './formEnumOption';
 
 export type SliderFormat = 'number' | 'price' | 'sqft' | 'year';
@@ -60,4 +60,12 @@ export function formatStop(stop: string, format: SliderFormat) {
 		return formatSqft(number);
 	}
 	return formatNumber(number);
+}
+
+/** Stop index under the pointer on a horizontal track (0..last). */
+export function indexFromPointer(track: HTMLElement | null, clientX: number, last: number) {
+	if (!track) return 0;
+	const rect = track.getBoundingClientRect();
+	const ratio = rect.width ? (clientX - rect.left) / rect.width : 0;
+	return Math.round(Math.min(1, Math.max(0, ratio)) * last);
 }

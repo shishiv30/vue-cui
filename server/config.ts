@@ -16,51 +16,46 @@ if (NODE_ENV === 'production') {
 	dotenv.config({ path: path.join(__dirname, '../.env.local'), override: true });
 }
 
+const port = parseInt(process.env.PORT || '', 10) || 3000;
+const devServerHost = process.env.DEV_SERVER_HOST || 'localhost';
+const devServerPort = parseInt(process.env.DEV_SERVER_PORT || '', 10) || 3001;
+const defaultOrigin = `http://${process.env.DOMAIN || 'localhost'}:${port}`;
+const appHost = process.env.APP_HOST || defaultOrigin;
+/** Env URL without a trailing slash. */
+const envUrl = (name: string) => (process.env[name] || '').replace(/\/$/, '');
+
 const config = {
 	sessionSecret: process.env.SESSION_SECRET || '',
-	port: parseInt(process.env.PORT || '', 10) || 3000,
+	port,
 	domain: process.env.DOMAIN,
 	mode: NODE_ENV,
-	soaAPIKey: process.env.SOA_API_KEY || '',
-	propertyApiDomain: (process.env.PROPERTY_API_DOMAIN || '').replace(/\/$/, ''),
-	userApiDomain: (process.env.USER_API_DOMAIN || '').replace(/\/$/, ''),
-	marketstatisticsApiDomain: (process.env.MARKETSTATISTICS_API_DOMAIN || '').replace(/\/$/, ''),
-	geoBoundaryDomain: (process.env.GEO_BOUNDARY_DOMAIN || '').replace(/\/$/, ''),
+	soaApiKey: process.env.SOA_API_KEY || '',
+	propertyApiDomain: envUrl('PROPERTY_API_DOMAIN'),
+	userApiDomain: envUrl('USER_API_DOMAIN'),
+	marketStatisticsApiDomain: envUrl('MARKETSTATISTICS_API_DOMAIN'),
+	geoBoundaryDomain: envUrl('GEO_BOUNDARY_DOMAIN'),
 	/** Local boundary files `{dir}/{key}` (JSON string[] of encoded polylines), read before the upstream. */
 	geoBoundaryDir:
 		process.env.GEO_BOUNDARY_DIR || path.join(__dirname, '../data-out/boundaries/out'),
 	/** Upstream call timeout in ms; a timed-out call returns null like any other SOA error. */
 	soaTimeout: parseInt(process.env.SOA_TIMEOUT || '', 10) || 5000,
-	webpackMode: process.env.WEBPACK_MODE || NODE_ENV,
-	webpackDevtool:
-		process.env.WEBPACK_DEVTOOL || (NODE_ENV === 'development' ? 'source-map' : undefined),
-	webpackStats:
-		process.env.WEBPACK_STATS || (NODE_ENV === 'development' ? 'minimal' : 'errors-only'),
 	appName: process.env.APP_NAME || 'Pure',
-	appHost:
-		process.env.APP_HOST ||
-		`http://${process.env.DOMAIN || 'localhost'}:${process.env.PORT || 3000}`,
-	cdnHost:
-		process.env.CDN_HOST ||
-		process.env.APP_HOST ||
-		`http://${process.env.DOMAIN || 'localhost'}:${process.env.PORT || 3000}`,
-	webpackDevServerUrl: `http://${process.env.WEBPACK_DEV_SERVER_HOST}:${process.env.WEBPACK_DEV_SERVER_PORT}`,
-	webpackDevServerPort: parseInt(process.env.WEBPACK_DEV_SERVER_PORT || '', 10) || 3001,
-	webpackDevServerHost: process.env.WEBPACK_DEV_SERVER_HOST || 'localhost',
-	webpackHotReload: process.env.WEBPACK_HOT_RELOAD === 'true' || NODE_ENV === 'development',
+	appHost,
+	/** CDN differs from appHost in prod; do not derive it from appHost. */
+	cdnHost: process.env.CDN_HOST || process.env.APP_HOST || defaultOrigin,
+	/** Vite dev server (`npm run dev`). */
+	devServerUrl: `http://${devServerHost}:${devServerPort}`,
+	devServerPort,
+	devServerHost,
 	dockerPort: process.env.CDN_HOST
 		? parseInt(process.env.DOCKER_PORT || '', 10) || 3002
 		: undefined,
-	webpackMinimize:
-		process.env.WEBPACK_MINIMIZE === 'true' || NODE_ENV === 'production' || NODE_ENV === 'stage',
-	webpackOptimize:
-		process.env.WEBPACK_OPTIMIZE === 'true' || NODE_ENV === 'production' || NODE_ENV === 'stage',
 	corsOrigins: [] as string[],
 };
 
 config.corsOrigins = [
 	config.appHost,
-	config.webpackDevServerUrl,
+	config.devServerUrl,
 	...(config.dockerPort ? [`http://${config.domain || 'localhost'}:${config.dockerPort}`] : []),
 ];
 

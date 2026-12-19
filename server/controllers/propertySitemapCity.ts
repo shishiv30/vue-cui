@@ -1,14 +1,7 @@
 // @ts-nocheck
-import {
-	getZipcodesForSitemap,
-	getGeoByPath,
-	getBreadcrumbByGeo,
-	getPathByGeo,
-} from '../../helpers/geo.js';
+import { getZipcodesForSitemap, getGeoByPath, toPageGeo } from '../../helpers/geo.js';
 import { getGeoData } from '../../data/index.js';
-import { sitemapUiData } from '../page/sitemapUi.js';
-
-const SITEMAP_BASE = '/property/sitemap';
+import { SITEMAP_BASE, sitemapBreadcrumb, sitemapUiData } from '../page/sitemapUi.js';
 
 export default {
 	name: 'property-sitemap-city',
@@ -50,26 +43,16 @@ export default {
 
 		const zipcodeLinks = getZipcodesForSitemap(cityName, stateCode, '/property', geoData.zipcode);
 
-		// Build breadcrumb: Home > Sitemap > State > City
-		const cityGeo = { state: stateCode, city: cityName, type: 'city' };
-		const breadcrumb = getBreadcrumbByGeo(cityGeo, SITEMAP_BASE);
-		if (breadcrumb && breadcrumb.links) {
-			// Replace first link to point to /property/sitemap
-			breadcrumb.links[0] = { text: 'Home', href: '/property' };
-			breadcrumb.links.splice(1, 0, { text: 'Sitemap', href: '/property/sitemap' });
-			// Last item is current (no href)
-			const lastLink = breadcrumb.links[breadcrumb.links.length - 1];
-			if (lastLink) {
-				lastLink.href = '';
-			}
-		}
+		// Breadcrumb: Home > Sitemap > geo parts
+		const cityGeo = toPageGeo({ state: stateCode, city: cityName, type: 'city' });
+		const breadcrumb = sitemapBreadcrumb(cityGeo);
 
 		return sitemapUiData({
 			title: `${cityName} Zipcodes`,
 			description: `Browse all zipcodes in ${cityName}, ${stateName}.`,
 			breadcrumb,
 			links: zipcodeLinks,
-			geo: { ...cityGeo, path: getPathByGeo(cityGeo) },
+			geo: cityGeo,
 		});
 	},
 };

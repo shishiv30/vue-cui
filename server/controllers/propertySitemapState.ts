@@ -1,14 +1,7 @@
 // @ts-nocheck
-import {
-	getBreadcrumbByGeo,
-	getCountiesForSitemap,
-	getStateFullName,
-	getPathByGeo,
-} from '../../helpers/geo.js';
+import { toPageGeo, getCountiesForSitemap, getStateFullName } from '../../helpers/geo.js';
 import { getGeoData } from '../../data/index.js';
-import { sitemapUiData } from '../page/sitemapUi.js';
-
-const SITEMAP_BASE = '/property/sitemap';
+import { SITEMAP_BASE, sitemapBreadcrumb, sitemapUiData } from '../page/sitemapUi.js';
 
 export default {
 	name: 'property-sitemap-state',
@@ -40,26 +33,16 @@ export default {
 			geoData.city,
 		);
 
-		// Build breadcrumb: Home > Sitemap > State
-		const geo = { state: stateCode, type: 'state' };
-		const breadcrumb = getBreadcrumbByGeo(geo, SITEMAP_BASE);
-		if (breadcrumb && breadcrumb.links) {
-			// Replace first link to point to /property/sitemap
-			breadcrumb.links[0] = { text: 'Home', href: '/property' };
-			breadcrumb.links.splice(1, 0, { text: 'Sitemap', href: '/property/sitemap' });
-			// Last item is current (no href)
-			const lastLink = breadcrumb.links[breadcrumb.links.length - 1];
-			if (lastLink) {
-				lastLink.href = '';
-			}
-		}
+		// Breadcrumb: Home > Sitemap > geo parts
+		const geo = toPageGeo({ state: stateCode, type: 'state' });
+		const breadcrumb = sitemapBreadcrumb(geo);
 
 		return sitemapUiData({
 			title: `${stateName} Counties`,
 			description: `Browse all counties in ${stateName}.`,
 			breadcrumb,
 			links: countyLinks,
-			geo: { ...geo, path: getPathByGeo(geo) },
+			geo: geo,
 		});
 	},
 };

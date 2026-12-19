@@ -66,7 +66,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import type { SliderUiModel } from './sliderModel';
-import { emit } from '../../js/core/event.js';
+import { emit } from '../utils/event';
 import { emitPhase } from './emitPhase';
 
 const props = defineProps<{

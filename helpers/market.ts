@@ -3,7 +3,7 @@
  * Text lives in data/comps/market.js. Contract: docs/api/marketstatistics.md.
  */
 import marketText from '../data/comps/market.js';
-import { formatNumber, formatShortNumber } from '../client/js/core/format.js';
+import { formatNumber, formatShortNumber } from './format';
 import { getPathByGeo } from './geo.js';
 
 /** Most local geo first: the section describes the first geo that has data. */

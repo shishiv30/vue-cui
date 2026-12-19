@@ -1,4 +1,4 @@
-import { formatNumber, formatSqft } from '../client/js/core/format.js';
+import { formatNumber, formatSqft } from './format';
 import { mapAddressToGeo, titleCase } from './geo.js';
 import { stringToDate } from './datetime.js';
 

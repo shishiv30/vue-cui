@@ -70,7 +70,7 @@ The client-side system is built on an extensible HTML-based architecture where c
 
 ### Key Components
 
-- **Entry Point**: `client/js/index.js`
+- **Entry Point**: `client/src/main.ts` (the `client/js/` runtime was removed)
 - **Core Systems**:
   - Plugin System (`client/js/core/plugin.js`)
   - Event System (`client/js/core/event.js`)

@@ -1,3 +1,4 @@
+import type { Geo } from './types/geo.js';
 export const stateDict = {
 	AL: 'Alabama',
 	AK: 'Alaska',
@@ -68,28 +69,8 @@ export function getStateFullName(stateCode: any) {
 	return (stateDict as Record<string, string>)[stateCode.toUpperCase()];
 }
 
-export function getStateCode(fullName: any) {
-	if (!fullName || typeof fullName !== 'string') {
-		return null;
-	}
-
-	const normalizedName = fullName.toLowerCase().trim();
-
-	for (const [code, name] of Object.entries(stateDict)) {
-		if (name.toLowerCase() === normalizedName) {
-			return code;
-		}
-	}
-
-	return null;
-}
-
 export function getAllStateCodes() {
 	return Object.keys(stateDict);
-}
-
-export function getAllStateFullNames() {
-	return Object.values(stateDict);
 }
 
 export const geoType = {
@@ -184,6 +165,26 @@ export function getBoundaryKey(geo: any): string | null {
 }
 
 /** Approximate distance in degrees between two `{ lat, lng }` (equirectangular; fine for "nearby"). */
+export const KM_PER_MILE = 1.609344;
+const EARTH_RADIUS_M = 6371000;
+
+type LatLng = { lat: number | string; lng: number | string };
+
+/** Meters between two points (haversine); NaN when a coordinate is missing. */
+export function metersBetween(a: LatLng, b: LatLng): number {
+	const [la1, lo1, la2, lo2] = [a.lat, a.lng, b.lat, b.lng].map((v) =>
+		v === '' ? NaN : Number(v),
+	);
+	const rad = Math.PI / 180;
+	const h =
+		Math.sin(((la2 - la1) * rad) / 2) ** 2 +
+		Math.cos(la1 * rad) * Math.cos(la2 * rad) * Math.sin(((lo2 - lo1) * rad) / 2) ** 2;
+	return 2 * EARTH_RADIUS_M * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+
+export const milesBetween = (a: LatLng, b: LatLng) => metersBetween(a, b) / 1000 / KM_PER_MILE;
+
+/** Rough planar distance in degrees (sorting only). */
 export function geoDistance(a: any, b: any) {
 	const dLat = Number(a.lat) - Number(b.lat);
 	const dLng = (Number(a.lng) - Number(b.lng)) * Math.cos((Number(a.lat) * Math.PI) / 180);
@@ -389,7 +390,7 @@ export function getZipcodePath(zipcode: any, state: any) {
 	return `${stateCode}/${zipcode}`;
 }
 
-export function getAddressPath(address: any, city: any, state: any) {
+function getAddressPath(address: any, city: any, state: any) {
 	let stateCode = state.toLowerCase();
 	// Remove "City" suffix if present for city
 	let cityName = city.replace(/\s+city$/i, '').trim();
@@ -698,6 +699,40 @@ export function getPropertyBreadcrumb(geo: any, data: any, lastText?: string) {
 		delete items[items.length - 1].href;
 	}
 	return { links: items };
+}
+
+/**
+ * The one page geo (`Geo`, helpers/types/geo.ts) from a raw geo: `getGeoByPath`, a local record
+ * (`findGeoByPath`), a listing geo (`mapAddressToGeo`) or `getGeoIds().geo`. With local `data`,
+ * city / zip / neighborhood pages get their upstream display names. Null without a state.
+ */
+export function toPageGeo(raw: any, data?: any): Geo | null {
+	if (!raw?.state) {
+		return null;
+	}
+	const named = (data && getGeoIds(raw, data)?.geo) || raw;
+	const geo: Record<string, any> = { type: named.type, state: String(named.state).toUpperCase() };
+	for (const key of [
+		'county',
+		'city',
+		'zipcode',
+		'neighborhood',
+		'address',
+		'schoolId',
+		'schoolName',
+		'name',
+	]) {
+		if (named[key]) {
+			geo[key] = named[key];
+		}
+	}
+	for (const key of ['lat', 'lng']) {
+		if (typeof named[key] === 'number') {
+			geo[key] = named[key];
+		}
+	}
+	geo.path = getPathByGeo(geo) || '';
+	return geo as Geo;
 }
 
 /** "SOUTHEAST austin" → "Southeast Austin". */

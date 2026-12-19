@@ -6,9 +6,10 @@
 import { createWriteStream, existsSync, mkdirSync, renameSync } from 'node:fs';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
+import { CENSUS_FILES } from '../lib/endpoints.mjs';
 
 const RAW_DIR = 'data-out/boundaries/raw';
-const BASE = 'https://www2.census.gov/geo/tiger';
+const BASE = `${CENSUS_FILES}/geo/tiger`;
 
 // ZCTA is published for 2020 only (zcta520); the others come from 2024. Folder = GENZ{year}.
 const FILES = [

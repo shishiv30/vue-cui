@@ -1,3 +1,4 @@
+import { metersBetween } from './geo';
 import type { SchoolRow } from './schoolSync';
 
 // Pure: no IO. scripts/schools-diff.mjs reads both datasets and writes data/schools-diff/.
@@ -126,33 +127,22 @@ export function normLevel(level: string, source: string): string {
 /** Magnet is not in the 2025-26 CCD directory: it counts as public. */
 const normMode = (m: string) => (m === 'magnet' ? 'public' : m);
 
-/** Meters between two points (haversine); NaN when a coordinate is missing. */
-export function meters(a: SchoolRow, b: SchoolRow): number {
-	const [la1, lo1, la2, lo2] = [a.lat, a.lng, b.lat, b.lng].map((v) =>
-		v === '' ? NaN : Number(v),
-	);
-	const rad = Math.PI / 180;
-	const h =
-		Math.sin(((la2 - la1) * rad) / 2) ** 2 +
-		Math.cos(la1 * rad) * Math.cos(la2 * rad) * Math.sin(((lo2 - lo1) * rad) / 2) ** 2;
-	return 2 * 6371000 * Math.asin(Math.min(1, Math.sqrt(h)));
-}
 
-const pick = (r: SchoolRow, keys: (keyof SchoolRow)[]) =>
+const pickFields = (r: SchoolRow, keys: (keyof SchoolRow)[]) =>
 	Object.fromEntries(keys.map((k) => [k, r[k]]));
 
 /** Differences of one matched pair (A ours, B NCES). `status` is the NCES status (open, closed, ...). */
 export function diffPair(a: SchoolRow, b: SchoolRow, status: string): SchoolDiff[] {
 	const out: SchoolDiff[] = [];
-	const nces_id = b.nces_id;
+	const ncesId = b.nces_id;
 	const add = (type: DiffType, keys: (keyof SchoolRow)[], extra: Partial<SchoolDiff> = {}) =>
 		out.push({
 			type,
-			nces_id,
+			nces_id: ncesId,
 			a_id: a.id,
 			b_id: b.id,
-			a: pick(a, keys),
-			b: pick(b, keys),
+			a: pickFields(a, keys),
+			b: pickFields(b, keys),
 			...extra,
 		});
 
@@ -161,7 +151,7 @@ export function diffPair(a: SchoolRow, b: SchoolRow, status: string): SchoolDiff
 	if (status === 'closed' || status === 'inactive')
 		out.push({
 			type: 'closed_in_nces',
-			nces_id,
+			nces_id: ncesId,
 			a_id: a.id,
 			b_id: b.id,
 			a: { name: a.name, city: a.city, source: a.source },
@@ -180,7 +170,7 @@ export function diffPair(a: SchoolRow, b: SchoolRow, status: string): SchoolDiff
 		add('level', ['level']);
 	if (normMode(a.mode) !== normMode(b.mode) || (a.type && b.type && a.type !== b.type))
 		add('mode_type', ['mode', 'type']);
-	const m = meters(a, b);
+	const m = metersBetween(a, b);
 	if (m > COORD_DRIFT_METERS) add('coord_drift', ['lat', 'lng'], { meters: Math.round(m) });
 	return out;
 }

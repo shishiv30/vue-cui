@@ -96,7 +96,7 @@
 
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId } from 'vue';
-import { emit } from '../../js/core/event.js';
+import { emit } from '../utils/event';
 import { emitPhase } from './emitPhase';
 import type { FormEnumOption } from './formEnumOption';
 import RangeSlider from './RangeSlider.vue';
@@ -107,7 +107,7 @@ import type {
 	GroupDropdownField,
 	GroupDropdownRangeField,
 	GroupDropdownValue,
-} from './groupdropdownModel';
+} from './groupDropdownModel';
 
 const NAME = 'groupdropdown';
 const HIDE_MS = 220;

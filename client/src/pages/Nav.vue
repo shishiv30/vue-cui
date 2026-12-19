@@ -17,7 +17,7 @@
 <script setup lang="ts">
 import Breadcrumb from '../components/Breadcrumb.vue';
 import Filter from '../components/Filter.vue';
-import type { GroupDropdownField, GroupDropdownValue } from '../components/groupdropdownModel';
+import type { GroupDropdownField, GroupDropdownValue } from '../components/groupDropdownModel';
 
 /** Search bar: breadcrumb and the filter controls. */
 defineProps<{

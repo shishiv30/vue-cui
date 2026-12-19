@@ -17,8 +17,8 @@ Verified 2026-12-01 (DS-02). Sample: Austin TX, cityId `56860`, countyId `56859`
 | ------ | ----------------------------------------------------------------------------------- |
 | Header | `X-MData-Key: <SOA_API_KEY>` (no key → `401 APP_KEY_INVALID`)                       |
 | Env    | `MARKETSTATISTICS_API_DOMAIN`, `SOA_API_KEY`                                        |
-| Config | `config.marketstatisticsApiDomain` (planned, DS-03)                                 |
-| Fetch  | `fetchFromSoa(config.marketstatisticsApiDomain, 'GET', path)` → `null` on any error |
+| Config | `config.marketStatisticsApiDomain` (planned, DS-03)                                 |
+| Fetch  | `fetchFromSoa(config.marketStatisticsApiDomain, 'GET', path)` → `null` on any error |
 
 ## 3. Endpoints
 
@@ -187,7 +187,7 @@ export function getMarketData(
 	countyId: number,
 ) {
 	const path = `/dpp-data3/${cityId || 0}/${zipcode || 0}/${nbhdId || 0}/${countyId || 0}/6`;
-	return fetchFromSoa(config.marketstatisticsApiDomain, 'GET', path);
+	return fetchFromSoa(config.marketStatisticsApiDomain, 'GET', path);
 }
 
 export function getMarketTrend(
@@ -198,7 +198,7 @@ export function getMarketTrend(
 	period = 'L1Y',
 ) {
 	const path = `/${geo}-statistics-monthly-data-v2/metric/${metric}/listingtype/${listingType}/${encodeURIComponent(id)}/${period}`;
-	return fetchFromSoa(config.marketstatisticsApiDomain, 'GET', path);
+	return fetchFromSoa(config.marketStatisticsApiDomain, 'GET', path);
 }
 ```
 

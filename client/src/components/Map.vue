@@ -64,9 +64,9 @@ import type { ListTheme, ListUiModel } from './listModel';
 import { boundaryBox, pointInBounds } from './mapModel';
 import type { MapBoundaryBox, MapLatLng, MapMarker, MapMoved, MapUiModel } from './mapModel';
 import { buildMergeTree, groupsAt, type MapGroup, type MapMergeTree } from './mapMerge';
-import { decodePolylines } from './mapPolyline';
+import { decodePolylines } from '../../../helpers/polyline';
 import { defaultMapStyle, isDarkUi, mapStyleOverlay, mapStyleRules } from './mapStyles';
-import { off, on } from '../../js/core/event.js';
+import { off, on } from '../utils/event';
 import { emitPhase } from './emitPhase';
 import { loadGoogleMaps } from './googleMapsLoader';
 

@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | in progress (step 3 done on `chore/remove-ejs`; steps 1, 2 and 4–7 wait until every plugin in `pluginCatalog.ts` is `vue`) |
+| Status | docs-updated (closed 2026-12-19) |
 | Owner (dev) | component-developer + application-developer |
 | Requested by | the user |
 | Related docs | `CLAUDE.md`, `docs/folder-ownership.md`, `docs/component-conversion.md`, `docs/change-list.md` |
@@ -26,7 +26,7 @@ Run this only when the migration is finished. Do it as one change on a `chore/re
 3. **Remove EJS from the server:** ✅ done 2026-11-19 (`chore/remove-ejs`). The model builders moved to `server/page/`; the HTML shell is `client/src/index.html`.
    - the `server/ejs/comp_*.ejs` and `comp_*.ts` files
    - `helpers/ejs-client-loader.ts` and `helpers/ejsRenderContext.ts`
-   - the EJS paths in `server/controllers/` (`configbase.ts`, `index.ts`, `page.ts`, the `sitemap*` controllers) and `server/page/sitemapUi.ts`
+   - the EJS paths in `server/controllers/` (`configBase.ts`, `index.ts`, `page.ts`, the `sitemap*` controllers) and `server/page/sitemapUi.ts`
    - the `ejs` dependency in `package.json`
    - Also decide whether the HTML shell (`html_above.ejs` / `html_below.ejs`) moves into the Vue SSR template.
 4. **Remove the tests for deleted code:** `test/ejsClientRender.test.js`, `test/ejsRenderContext.test.js`, `test/test-dialog-plugin.js`, the EJS cases in `basecontroller.config.test.js`, and the matching parts of `npm test`.
@@ -43,3 +43,4 @@ Run this only when the migration is finished. Do it as one change on a `chore/re
 - 2026-11-19: created; moved here from `docs/change-list.md` (docs-maintainer)
 - 2026-11-19: step 3 done. `server/ejs/`, `toPage`, `staticHtml.ts`, the `seo` hooks, the unused inline theme and the `ejs` dependency removed (application-developer)
 - 2026-11-21: step 6 done; legacy HTML pages removed (application-developer)
+- 2026-12-19: closed. `client/js/` (core, plugins, index, convert) deleted; the event bus moved to `client/src/utils/event.ts`, log to `client/src/utils/log.ts`, format and validate to `helpers/`. `pluginCatalog.ts` + story, `test/test-dialog-plugin.js` and the `convert-ejs-to-vue` skill (`.claude` and `.cursor`) deleted. `docs/component-conversion.md` kept, marked Historical, because `storybook-docs` still uses its Storybook conventions. The date and time picker plugin gap is tracked in [REQ-20261219-datetime-pickers](REQ-20261219-datetime-pickers.md). (docs-maintainer, user-approved)

@@ -34,9 +34,11 @@ import {
 	loadHomePageState,
 	loadPropertySitemapPageState,
 	loadPropertyTrendsPageState,
+	toDropdownFields,
 } from '../utils/propertyPageState.js';
 import { logStep } from '../controllers/realestate.js';
 import { getGeoBoundary } from './api.soa.boundary.js';
+import { CACHE_CONTROL } from '../utils/cacheControl.js';
 
 /**
  * @swagger
@@ -150,9 +152,9 @@ router.get('/geo/state-boundaries', async (_req, res) => {
 	const body = await stateBoundaries;
 	if (!JSON.parse(body).states.length) {
 		stateBoundaries = null; // nothing yet (no boundary files): retry on the next request
-		res.set('Cache-Control', 'no-store');
+		res.set('Cache-Control', CACHE_CONTROL.NO_STORE);
 	} else {
-		res.set('Cache-Control', 'public, max-age=604800');
+		res.set('Cache-Control', CACHE_CONTROL.WEEK);
 	}
 	res.type('json').send(body);
 });
@@ -160,7 +162,7 @@ router.get('/geo/state-boundaries', async (_req, res) => {
 /** Encoded boundary rings for a key from `getBoundaryKey`; loaded by the search map when shown. */
 router.get('/geo-boundary/:key', async (req, res) => {
 	const rings = await getGeoBoundary(req.params.key);
-	res.set('Cache-Control', rings ? 'public, max-age=604800' : 'no-store');
+	res.set('Cache-Control', rings ? CACHE_CONTROL.WEEK : CACHE_CONTROL.NO_STORE);
 	res.status(rings ? 200 : 404).json(rings ?? []);
 });
 
@@ -202,7 +204,7 @@ function listGeoProfiles(): string[] {
 router.get('/geo/manifest', (_req, res) => {
 	const cache = getGeoPacks();
 	if (!cache) return res.status(503).json({ error: 'geo data not loaded' });
-	res.set('Cache-Control', 'no-cache');
+	res.set('Cache-Control', CACHE_CONTROL.REVALIDATE);
 	res.type('json').send(cache.manifest);
 });
 
@@ -226,7 +228,7 @@ router.get('/geo/nearest', (req, res) => {
 	if (!index) return res.status(503).json({ error: 'geo data not loaded' });
 	const near = nearestGeo(index, Number(req.query.lat), Number(req.query.lng));
 	if (!near) return res.status(404).json({ error: 'no geo near this point' });
-	res.set('Cache-Control', 'private, max-age=3600');
+	res.set('Cache-Control', CACHE_CONTROL.PRIVATE_HOUR);
 	res.json(near);
 });
 
@@ -235,7 +237,7 @@ router.get('/geo/pack/:state', (req, res) => {
 	const state = String(req.params.state).toUpperCase();
 	const pack = cache?.packs[state];
 	if (!pack) return res.status(404).json({ error: 'unknown state' });
-	res.set('Cache-Control', 'public, max-age=86400');
+	res.set('Cache-Control', CACHE_CONTROL.DAY);
 	res.type('json').send(pack);
 });
 
@@ -292,13 +294,13 @@ function csvPacks(dir: string, format: number, columns: readonly string[], label
 	};
 	packManifests.set(label, getManifest);
 	router.get(`/${label}/manifest`, (_req, res) => {
-		res.set('Cache-Control', 'no-cache');
+		res.set('Cache-Control', CACHE_CONTROL.REVALIDATE);
 		res.type('json').send(getManifest().text);
 	});
 	router.get(`/${label}/pack/:state`, (req, res) => {
 		const pack = getPack(String(req.params.state).toUpperCase());
 		if (!pack) return res.status(404).json({ error: `no ${label} data for state` });
-		res.set('Cache-Control', 'public, max-age=86400');
+		res.set('Cache-Control', CACHE_CONTROL.DAY);
 		res.type('json').send(pack);
 	});
 }
@@ -330,7 +332,7 @@ router.get('/poi/anchor', (req, res) => {
 			]
 		: [];
 	logStep('poi.anchor', { count: rows.length });
-	res.set('Cache-Control', 'public, max-age=86400');
+	res.set('Cache-Control', CACHE_CONTROL.DAY);
 	res.json({ rows });
 });
 
@@ -356,7 +358,7 @@ router.get('/school/find', (req, res) => {
 		.sort((a, b) => Number(b.rating || 0) - Number(a.rating || 0))
 		.slice(0, 5);
 	logStep('school.find', { count: rows.length });
-	res.set('Cache-Control', 'public, max-age=86400');
+	res.set('Cache-Control', CACHE_CONTROL.DAY);
 	res.json({ rows });
 });
 
@@ -371,7 +373,7 @@ router.get(/^\/geo\/profile\/(.+)$/, async (req, res) => {
 		.readFile(path.join(GEO_PROFILE_DIR, `${geoPath}.json`), 'utf8')
 		.catch(() => null);
 	if (!text) return res.status(404).json({ error: 'no profile' });
-	res.set('Cache-Control', 'public, max-age=86400');
+	res.set('Cache-Control', CACHE_CONTROL.DAY);
 	res.type('json').send(text);
 });
 
@@ -557,7 +559,11 @@ export async function propertySearchUi(req) {
 	if (!payload?.geo && !payload?.prId && !parseMapCoords(req.query)) {
 		return { status: 400, body: { error: 'Invalid geo path' } };
 	}
-	return { status: 200, body: await propertyConfig.get(payload) };
+	const body = await propertyConfig.get(payload);
+	// Same filter shape as SSR, so the filter bar follows a new search.
+	if (body?.data?.filters)
+		body.data.filters = toDropdownFields({ data: { fields: body.data.filters } });
+	return { status: 200, body };
 }
 
 async function sendPropertySearch(req, res) {
@@ -634,7 +640,7 @@ router.get('/geo-section/:section', async (req, res) => {
 	}
 	try {
 		const data = await GEO_SECTIONS[req.params.section](req.query);
-		res.set('Cache-Control', data ? 'public, max-age=300' : 'no-store');
+		res.set('Cache-Control', data ? CACHE_CONTROL.SHORT : CACHE_CONTROL.NO_STORE);
 		res.json(data);
 	} catch (error) {
 		logStep('geoSection.error', { section: req.params.section, error: String(error) });

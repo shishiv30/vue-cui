@@ -60,8 +60,8 @@ When changing property listings, detail sections, or SOA-backed article cards:
 1. Read [`listing-data-pipeline.md`](listing-data-pipeline.md).
 2. New SOA field → `mapSOADataToMetadata` in `helpers/property.js`.
 3. Presentation → `mapXToComp` in `helpers/article.js`; wire in `mapPropertyDetailToArticle` or `mapPropertyToArticle`.
-4. Template → `server/ejs/comp_*.ejs`; detail sections via `comp_article_detail.ejs`.
-5. Interactive UI → plugin + matching `data-role` in EJS (and SPA if applicable).
+4. Template → a Vue component in `client/src/components/`, used by the page in `client/src/pages/`.
+5. Interactive UI → a Vue component or directive (`client/src/directives/`).
 6. Extend `helpers/__tests__/property.test.js`; run `npm run test`.
 
 Property controller: `server/controllers/property.ts`. Do not use raw SOA listing in templates after mapping.

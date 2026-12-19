@@ -21,6 +21,13 @@ import {
 	validateProfile,
 	weatherFields,
 } from '../helpers/geoProfile.ts';
+import {
+	CENSUS_FILES,
+	CENSUS_GEOCODER,
+	NOAA_NCEI,
+	acs5Url,
+	wikidataUrl,
+} from './lib/endpoints.mjs';
 
 const root = process.cwd();
 const args = process.argv.slice(2);
@@ -92,7 +99,7 @@ for (const f of ['name', 'state', 'county', 'countyFips', 'lat', 'lng', 'timezon
 // 2. Census Gazetteer place file for the state: area and the GNIS code (ANSICODE).
 const report = { missing: [] };
 const fips = cities.get(row, 'county_fips').slice(0, 2);
-const gazUrl = `https://www2.census.gov/geo/docs/maps-data/data/gazetteer/${GAZ_YEAR}_Gazetteer/${GAZ_YEAR}_gaz_place_${fips}.txt`;
+const gazUrl = `${CENSUS_FILES}/geo/docs/maps-data/data/gazetteer/${GAZ_YEAR}_Gazetteer/${GAZ_YEAR}_gaz_place_${fips}.txt`;
 const gaz = (await getText(gazUrl, `gaz_place_${GAZ_YEAR}_${fips}.txt`))
 	.split('\n')
 	.map((l) => l.split('\t').map((v) => v.trim()));
@@ -134,7 +141,7 @@ WHERE {
   OPTIONAL { ?item wdt:P1376 ?cap. BIND(EXISTS { ?cap wdt:P31/wdt:P279* wd:Q35657 } AS ?isState)
              BIND(EXISTS { ?cap wdt:P31/wdt:P279* wd:Q47168 } AS ?isCounty) }
 } GROUP BY ?item ?desc ?elev LIMIT 1`;
-	const url = `https://query.wikidata.org/sparql?query=${encodeURIComponent(query)}`;
+	const url = wikidataUrl(query);
 	const hit = JSON.parse(
 		await getText(url, `wikidata_gnis_${gnis}.json`, {
 			headers: { Accept: 'application/sparql-results+json' },
@@ -171,7 +178,7 @@ WHERE {
 }`;
 		const factRows = JSON.parse(
 			await getText(
-				`https://query.wikidata.org/sparql?query=${encodeURIComponent(factsQuery)}`,
+				wikidataUrl(factsQuery),
 				`wikidata_facts_${item}.json`,
 				{ headers: { Accept: 'application/sparql-results+json' } },
 			),
@@ -201,7 +208,7 @@ WHERE {
 } ORDER BY DESC(?links) LIMIT 10`;
 		const landmarks = JSON.parse(
 			await getText(
-				`https://query.wikidata.org/sparql?query=${encodeURIComponent(landmarkQuery)}`,
+				wikidataUrl(landmarkQuery),
 				`wikidata_landmarks_${item}.json`,
 				{ headers: { Accept: 'application/sparql-results+json' } },
 			),
@@ -214,10 +221,10 @@ WHERE {
 	} else report.missing.push('wikidata');
 }
 // 3a. Metro area (CBSA) from the Census geocoder at the city point, no key.
-const geoUrl = `https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=${lng}&y=${lat}&benchmark=Public_AR_Current&vintage=Current_Current&layers=all&format=json`;
+const geoUrl = `${CENSUS_GEOCODER}/geographies/coordinates?x=${lng}&y=${lat}&benchmark=Public_AR_Current&vintage=Current_Current&layers=all&format=json`;
 const cbsa = JSON.parse(await getText(geoUrl, `census_geocoder_${profile.id.replace(':', '-')}.json`)).result
 	?.geographies?.['Metropolitan Statistical Areas']?.[0];
-const geocoderSrc = { name: 'Census Geocoder (current vintage)', url: 'https://geocoding.geo.census.gov/geocoder/' };
+const geocoderSrc = { name: 'Census Geocoder (current vintage)', url: `${CENSUS_GEOCODER}/` };
 if (cbsa) {
 	profile.basicInfo.metroArea = cbsa.NAME;
 	profile.basicInfo.metroCbsa = cbsa.GEOID;
@@ -229,7 +236,7 @@ if (cbsa) {
 async function acsRow(year, vars) {
 	const query = `get=${vars.join(',')}&for=place:${col(place, 'GEOID').slice(2)}&in=state:${fips}`;
 	const text = await getText(
-		`https://api.census.gov/data/${year}/acs/acs5?${query}&key=${censusKey}`,
+		`${acs5Url(year)}?${query}&key=${censusKey}`,
 		`acs5_${year}_${col(place, 'GEOID')}_${vars.length}.json`,
 	);
 	const [names, values] = JSON.parse(text);
@@ -240,7 +247,7 @@ if (place && censusKey) {
 	const past = await acsRow(ACS_YEAR - 5, ['B01003_001E']);
 	const acsSrc = {
 		name: `Census ACS 5-year ${ACS_YEAR}`,
-		url: `https://api.census.gov/data/${ACS_YEAR}/acs/acs5`,
+		url: acs5Url(ACS_YEAR),
 		year: ACS_YEAR,
 	};
 	for (const [section, fields] of Object.entries(acsSections(row, Number(past.B01003_001E)))) {
@@ -253,7 +260,7 @@ if (place && censusKey) {
 	facts.population = profile.demographics.population;
 	if (cbsa) {
 		const metroText = await getText(
-			`https://api.census.gov/data/${ACS_YEAR}/acs/acs5?get=B01003_001E&for=metropolitan%20statistical%20area/micropolitan%20statistical%20area:${cbsa.GEOID}&key=${censusKey}`,
+			`${acs5Url(ACS_YEAR)}?get=B01003_001E&for=metropolitan%20statistical%20area/micropolitan%20statistical%20area:${cbsa.GEOID}&key=${censusKey}`,
 			`acs5_${ACS_YEAR}_cbsa_${cbsa.GEOID}.json`,
 		);
 		profile.basicInfo.metroPopulation = Number(JSON.parse(metroText)[1][0]);
@@ -267,7 +274,7 @@ const NORMALS = 'normals-annualseasonal-1991-2020';
 const box = [lat + 0.3, lng - 0.3, lat - 0.3, lng + 0.3].map((n) => n.toFixed(4)).join(',');
 const search = JSON.parse(
 	await getText(
-		`https://www.ncei.noaa.gov/access/services/search/v1/data?dataset=${NORMALS}&bbox=${box}&limit=50`,
+		`${NOAA_NCEI}/search/v1/data?dataset=${NORMALS}&bbox=${box}&limit=50`,
 		`normals_search_${profile.id.replace(':', '-')}.json`,
 	),
 );
@@ -281,7 +288,7 @@ const station = search.results
 	.filter((s) => s.types.has('ANN-TMAX-AVGNDS-GRTH090') && s.types.has('ANN-PRCP-NORMAL'))
 	.sort((a, b) => Math.hypot(a.lat - lat, a.lng - lng) - Math.hypot(b.lat - lat, b.lng - lng))[0];
 if (station) {
-	const url = `https://www.ncei.noaa.gov/access/services/data/v1?dataset=${NORMALS}&stations=${station.id}&dataTypes=${NORMALS_VARS.join(',')}&format=json`;
+	const url = `${NOAA_NCEI}/data/v1?dataset=${NORMALS}&stations=${station.id}&dataTypes=${NORMALS_VARS.join(',')}&format=json`;
 	const [normals] = JSON.parse(await getText(url, `normals_${station.id}.json`));
 	const weatherSrc = { name: `NOAA Climate Normals 1991-2020, station ${station.id} (${station.name})`, url, year: 2020 };
 	const fields = { ...weatherFields(normals || {}), weatherStation: station.name };

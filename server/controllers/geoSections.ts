@@ -7,7 +7,7 @@
  * Contract: docs/api/geo-sections.md.
  */
 import { logStep } from './realestate.js';
-import { findGeoByPath, geoType, MARKET_GEO_TYPES } from '../../helpers/geo.js';
+import { findGeoByPath, geoType, MARKET_GEO_TYPES, milesBetween } from '../../helpers/geo.js';
 import { mapMarket } from '../../helpers/market.js';
 import { mapSOADataListToCards } from '../../helpers/article.js';
 import { mapAssignedSchools, mapCitySchools } from '../../helpers/property.js';
@@ -18,7 +18,8 @@ import {
 } from '../routes/api.soa.property.js';
 import { getMarketData } from '../routes/api.soa.market.js';
 import { searchSchools } from '../../helpers/schoolSearch.js';
-import { allSchoolRows, schoolsOfState } from '../utils/schoolRows.js';
+import { schoolsNear, schoolsOfState } from '../utils/schoolRows.js';
+import type { SchoolRow } from '../../helpers/schoolSync.js';
 
 export type GeoSectionQuery = { path?: string; lat?: string; lng?: string; exclude?: string };
 
@@ -55,23 +56,14 @@ function topSchools(geo: any) {
 
 const ASSIGNED_LEVELS = ['elementary', 'middle', 'high'];
 const ASSIGNED_MAX_MILES = 10;
-const KM_PER_MILE = 1.609344;
 
 /**
  * Nearest public school per level around a point (local packs), in the `mapAssignedSchools`
  * input shape. No attendance boundaries locally: the nearest stands in for the assigned one.
  */
 function nearestSchools(lat: number, lng: number) {
-	const rad = Math.PI / 180;
-	const miles = (r: any) => {
-		const h =
-			Math.sin(((Number(r.lat) - lat) * rad) / 2) ** 2 +
-			Math.cos(lat * rad) *
-				Math.cos(Number(r.lat) * rad) *
-				Math.sin(((Number(r.lng) - lng) * rad) / 2) ** 2;
-		return (2 * 6371 * Math.asin(Math.min(1, Math.sqrt(h)))) / KM_PER_MILE;
-	};
-	const near = allSchoolRows().filter(
+	const miles = (r: SchoolRow) => milesBetween(r, { lat, lng });
+	const near = schoolsNear(lat, lng).filter(
 		(r) =>
 			r.mode === 'public' &&
 			Math.abs(Number(r.lat) - lat) < 0.2 &&

@@ -1,5 +1,5 @@
 // @ts-nocheck
-// Full BaseController config contract: see ./configbase.js
+// Full BaseController config contract: see ./configBase.ts
 import useragent from 'express-useragent';
 import serverConfig from '../config.js';
 import geo from './geo.js';

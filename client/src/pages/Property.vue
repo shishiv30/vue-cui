@@ -145,7 +145,7 @@ import type { PropertyDetailModel } from '../components/detailModel';
 import {
 	groupDropdownValueFromFields,
 	type GroupDropdownValue,
-} from '../components/groupdropdownModel';
+} from '../components/groupDropdownModel';
 import { getFilterByDropdown, getQueryByFilter } from '../../../helpers/filter.js';
 import { getHref, mapCoordsQuery, parseMapCoords } from '../../../helpers/url.js';
 import { getZipcodePath, MARKET_GEO_TYPES, SCHOOLS_GEO_TYPES } from '../../../helpers/geo';
@@ -161,6 +161,7 @@ import {
 	STATUS_PATH,
 } from '../../../helpers/routes/propertySpaRoutes.js';
 import { headerMock } from '../components/headerModel';
+import { getJson } from '../utils/fetchJson';
 const store = usePropertyStore();
 const route = useRoute();
 const router = useRouter();
@@ -340,26 +341,11 @@ function closeChat() {
 	}
 }
 // Chat link or POI: run that search; the chat stays open. Geo / school clicks stay in the canvas panel.
+// On a listing (result-detail) it leaves the listing for the result list.
 function onChatNode(event: GeoNodeClickEvent) {
 	if ((event.type === 'link' || event.type === 'poi') && event.href) {
-		void openSearch(event.href);
+		void router.push(event.href);
 	}
-}
-// Run a search. On a listing: the list and filter change, the listing and its view stay.
-async function openSearch(href: string) {
-	const listing = listingSearchFromPath(route.path);
-	if (!listing) {
-		void router.push(href);
-		return;
-	}
-	const [path, queryPart = ''] = href.split('?');
-	await loadSearch(href);
-	const { status } = splitStatusFromGeoPath(path.replace(/^\/property\/?/, ''));
-	const query = Object.fromEntries(new URLSearchParams(queryPart));
-	void router.replace({
-		path: propertyListingHref(listing.id, { roam: false, status }),
-		query,
-	});
 }
 // Query part of the current search ("?..." or ""), kept across view links.
 const query = computed(() => {
@@ -399,9 +385,7 @@ onMounted(() =>
 			if (!key) {
 				return;
 			}
-			const rings = await fetch(`/api/geo-boundary/${key}`)
-				.then((res) => (res.ok ? res.json() : []))
-				.catch(() => []);
+			const rings = (await getJson<string[]>(`/api/geo-boundary/${key}`)) ?? [];
 			// ignore a late answer for a geo the user has already left
 			if (key === shownKey.value && showMap.value) {
 				boundary.value = Array.isArray(rings) ? rings : [];
@@ -771,13 +755,8 @@ function detailFromArticle(article: ArticleUiModel): PropertyDetailModel {
 
 /** Full detail (all photos, description, open houses, timeline); the card has one photo only. */
 async function fetchDetail(prId: string): Promise<PropertyDetailModel | null> {
-	try {
-		const response = await fetch(`/api/property/detail/${encodeURIComponent(prId)}`);
-		const json = response.ok ? await response.json() : null;
-		return json?.data?.data?.detail ?? null;
-	} catch {
-		return null;
-	}
+	const json = await getJson<any>(`/api/property/detail/${encodeURIComponent(prId)}`);
+	return json?.data?.data?.detail ?? null;
 }
 
 async function loadDetail(prId: string, animate: boolean) {

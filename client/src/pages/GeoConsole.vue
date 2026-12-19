@@ -212,11 +212,11 @@ import {
 	chipsSummary,
 	kpis,
 	type AdminRecord,
+	FEEDBACK_FLUSH_MS,
 } from '../../../helpers/geoCanvas/adminStats';
 import { useAdminFeedbackStore } from '../store';
 import { connectAdminSocket } from '../utils/adminSocket';
 
-const FLUSH_MS = 10 * 60_000;
 const MAX = 50;
 const FALSE_WARN_PERCENT = 20;
 const NEAR_TOP = 80;
@@ -289,7 +289,7 @@ const dayModel = computed({
 
 const countdown = computed(() => {
 	const last = store.lastFlush ? Date.parse(store.lastFlush) : 0;
-	const left = Math.max(0, (last || now.value) + FLUSH_MS - now.value);
+	const left = Math.max(0, (last || now.value) + FEEDBACK_FLUSH_MS - now.value);
 	return `${Math.floor(left / 60000)}:${String(Math.floor((left % 60000) / 1000)).padStart(2, '0')}`;
 });
 

@@ -31,11 +31,32 @@ export function schoolsOfState(state: string): SchoolRow[] {
 	return rows;
 }
 
-/** Every state pack, loaded once (a point search does not know its state). */
+let all: SchoolRow[] | null = null;
+/** 1° grid cells → rows, so a point lookup scans a few cells, not the country. */
+let grid: Map<string, SchoolRow[]> | null = null;
+const cellKey = (lat: number, lng: number) => `${Math.floor(lat)},${Math.floor(lng)}`;
+
+/** Every state pack, loaded once on first use (a point search does not know its state). */
 export function allSchoolRows(): SchoolRow[] {
-	return readdirSync(ROOT)
+	all ||= readdirSync(ROOT)
 		.filter((f) => /^[a-z]{2}\.csv$/.test(f))
 		.flatMap((f) => schoolsOfState(f.slice(0, 2)));
+	return all;
+}
+
+/** Rows in the 3×3 one-degree cells around a point (covers any box under ~0.5°). */
+export function schoolsNear(lat: number, lng: number): SchoolRow[] {
+	if (!grid) {
+		grid = new Map();
+		for (const r of allSchoolRows()) {
+			const key = cellKey(Number(r.lat), Number(r.lng));
+			(grid.get(key) || grid.set(key, []).get(key)!).push(r);
+		}
+	}
+	const out: SchoolRow[] = [];
+	for (const dLat of [-1, 0, 1])
+		for (const dLng of [-1, 0, 1]) out.push(...(grid.get(cellKey(lat + dLat, lng + dLng)) || []));
+	return out;
 }
 
 /** One school by id, in the old `/baseInfo` shape (no boundaryId), or null. */

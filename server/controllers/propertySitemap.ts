@@ -1,8 +1,6 @@
 // @ts-nocheck
 import { getStatesForSitemap } from '../../helpers/geo.js';
-import { sitemapUiData } from '../page/sitemapUi.js';
-
-const SITEMAP_BASE = '/property/sitemap';
+import { SITEMAP_BASE, sitemapUiData } from '../page/sitemapUi.js';
 
 export default {
 	name: 'property-sitemap',

@@ -5,7 +5,7 @@
  * Shape: opener (what we understood) + reason (why) + next step, at most 3 sentences; offline note last.
  */
 import { REPLY_TEMPLATES, REPLY_SLOTS } from '../../data/comps/geoReplyTemplates.js';
-import { formatShortNumber } from '../../client/js/core/format.js';
+import { formatShortNumber } from '../format';
 import { WHY, geoLabel, type Chip, type Parsed } from './extract';
 
 export type ReplyTone = 'info' | 'warn' | 'error';

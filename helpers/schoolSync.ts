@@ -1,7 +1,7 @@
 import { toCsv, guardCell, readCell } from './geoSync';
+import { metersBetween } from './geo';
 import {
 	COORD_DRIFT_METERS,
-	meters,
 	nameZipKey,
 	normCity,
 	normName,
@@ -289,7 +289,7 @@ export function mergeNces(
 		if (b.zip && a.zip !== b.zip) ((row.zip = b.zip), (addr = true));
 		if (addr) (stats.addressChanged++, (changed = true));
 		if (b.lat && b.lng) {
-			const m = meters(a, b);
+			const m = metersBetween(a, b);
 			if (Number.isNaN(m) || m > COORD_DRIFT_METERS) {
 				row.lat = b.lat;
 				row.lng = b.lng;

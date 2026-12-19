@@ -3,9 +3,8 @@ import { findAnchors, findByCategory } from '../../../helpers/poiSearch';
 import { statePackCache } from './statePackCache';
 
 /** Offline anchor POI cache (IndexedDB store `poi`): employers, campuses, hospitals, airports, malls. */
-const cache = statePackCache<PoiRow>('poi', POI_PACK_FORMAT, unpackPoiRows);
+const cache = statePackCache<PoiRow>('poi', { format: POI_PACK_FORMAT, unpack: unpackPoiRows });
 
-export const loadPois = cache.load;
 export const syncPois = cache.sync;
 
 /** Anchors named `name` in `state`, nearest to `center` first. The state must be synced. */

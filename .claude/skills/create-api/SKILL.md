@@ -16,7 +16,7 @@ Start from `docs/api/<name>.md`, written by `api-specialist` with the `api-inves
 In `server/config.ts` add:
 
 - Base URL (e.g. `schoolApiDomain` from `SCHOOL_API_DOMAIN`)
-- API key (e.g. `soaAPIKey` from `SOA_API_KEY`)
+- API key (e.g. `soaApiKey` from `SOA_API_KEY`)
 
 Add env vars to `.env.local` and comment them under the API section.
 

@@ -1,6 +1,6 @@
 # Event Handling System Documentation
 
-> **Legacy / superseded.** Prefer [`client.md`](client.md) and [`docs/client-js-lifecycle.md`](docs/client-js-lifecycle.md) for current event bus, Plugin lifecycle, and `dom.load` behavior. Map catalog: [`docs/index.md`](docs/index.md).
+> **Legacy / superseded.** The bus is now `client/src/utils/event.ts` (`on`/`off`/`emit`, used through `emitPhase`); see [`client.md`](client.md). Map catalog: [`docs/index.md`](docs/index.md).
 
 ## Overview
 

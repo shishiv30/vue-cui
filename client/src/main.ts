@@ -14,3 +14,10 @@ router.isReady().then(async () => {
 	app.mount('#app');
 	syncToStorage(store);
 });
+
+// Offline caching (dist/sw.js, built from /sw.js). Dev serves a stub that unregisters it.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+	window.addEventListener('load', () => {
+		navigator.serviceWorker.register('/sw.js').catch(() => {});
+	});
+}

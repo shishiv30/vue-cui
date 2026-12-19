@@ -7,7 +7,7 @@ import collapse from '../client/src/directives/collapse';
 import dialog from '../client/src/directives/dialog';
 import lazyload from '../client/src/directives/lazyload';
 import modal from '../client/src/directives/modal';
-import scrollto from '../client/src/directives/scrollto';
+import scrollTo from '../client/src/directives/scrollTo';
 import tab from '../client/src/directives/tab';
 import theme from '../client/src/directives/theme';
 import tooltip from '../client/src/directives/tooltip';
@@ -19,7 +19,7 @@ setup((app) => {
 	app.directive('dialog', dialog);
 	app.directive('lazyload', lazyload);
 	app.directive('modal', modal);
-	app.directive('scrollto', scrollto);
+	app.directive('scroll-to', scrollTo);
 	app.directive('tab', tab);
 	app.directive('theme', theme);
 	app.directive('tooltip', tooltip);

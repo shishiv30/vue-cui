@@ -6,10 +6,9 @@ import {
 	POI_EMPLOYERS,
 } from './poiCategories';
 import { boundsAround } from './schoolSearch';
-import { meters } from './schoolDiff';
 import type { PoiRow } from './poiSync';
 import { mapCoordsQuery } from './url';
-import { foldGeoText, geoDistance, titleCase } from './geo';
+import { KM_PER_MILE, foldGeoText, geoDistance, milesBetween, titleCase } from './geo';
 import { WORD_NUMBERS, TRAVEL_CUES } from '../data/comps/geoCanvasVocab.js';
 import { proximityHits, type ProxHit } from './geoCanvas/proximity';
 import { alt } from './geoCanvas/regex';
@@ -37,7 +36,6 @@ export type PoiQuery = {
 const ANCHOR_MILES = 3;
 const WALK_MILES = 1;
 const MAX_MILES = 10;
-const KM_PER_MILE = 1.609344;
 
 const WALK = /\bwalk(?:ing|able)?\b/i;
 const ARTICLE = /^(?:the|a|an|some|good|great|nice|lots of|many)\s+/i;
@@ -169,7 +167,7 @@ function parseFrom(
 	const within = text.match(WITHIN);
 	const walk = WALK.test(text.slice(start, from)) || WALK.test(text);
 	// A travel time wins; else "within 2 miles", walking, a workplace, or the kind's own radius.
-	const pick = (fallback: number) =>
+	const radiusMiles = (fallback: number) =>
 		travel ??
 		Math.min(
 			MAX_MILES,
@@ -188,7 +186,7 @@ function parseFrom(
 				kind: 'anchor',
 				name,
 				categoryIds: kinds,
-				radiusMiles: pick(ANCHOR_MILES),
+				radiusMiles: radiusMiles(ANCHOR_MILES),
 				start,
 				end: lead + like.index + like[0].length + raw.length,
 			};
@@ -203,7 +201,7 @@ function parseFrom(
 		return {
 			kind: 'category',
 			categoryIds: keys,
-			radiusMiles: pick(miles),
+			radiusMiles: radiusMiles(miles),
 			start,
 			end: at < 0 ? end : lead + at + last.length,
 		};
@@ -220,7 +218,7 @@ function parseFrom(
 			kind: 'category',
 			name: brand,
 			categoryIds: [key],
-			radiusMiles: pick(POI_CATEGORY_BY_KEY.get(key)!.radiusMiles),
+			radiusMiles: radiusMiles(POI_CATEGORY_BY_KEY.get(key)!.radiusMiles),
 			start,
 			end: lead + tail.toLowerCase().indexOf(word) + word.length,
 		};
@@ -250,7 +248,7 @@ function parseFrom(
 		kind: 'anchor',
 		name,
 		categoryIds: key ? [key] : [],
-		radiusMiles: pick(key && !workplace ? POI_CATEGORY_BY_KEY.get(key)!.radiusMiles : ANCHOR_MILES),
+		radiusMiles: radiusMiles(key && !workplace ? POI_CATEGORY_BY_KEY.get(key)!.radiusMiles : ANCHOR_MILES),
 		...(workplace ? { workplace } : {}),
 		start,
 		end: lead + region.length,
@@ -454,7 +452,7 @@ export function findByCategory(
 
 /** Midpoint of two places and a radius that reaches about a quarter of the way to each (≥ 3 mi). */
 export function midpointOf(a: { lat: number; lng: number }, b: { lat: number; lng: number }) {
-	const miles = meters(a as any, b as any) / 1000 / KM_PER_MILE;
+	const miles = milesBetween(a, b);
 	return {
 		lat: (Number(a.lat) + Number(b.lat)) / 2,
 		lng: (Number(a.lng) + Number(b.lng)) / 2,

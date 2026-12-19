@@ -1,5 +1,5 @@
 import type { Directive, DirectiveBinding } from 'vue';
-import { emit } from '../../js/core/event.js';
+import { emit } from '../utils/event';
 
 const ANIMATION_MS = 200;
 const TEMPLATE = '<div class="tooltip-arrow"></div><div class="tooltip-inner"></div>';

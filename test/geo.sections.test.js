@@ -90,7 +90,7 @@ const card = (id) => ({
 function stub(calls) {
 	Object.assign(config, {
 		propertyApiDomain: 'https://property.example.com',
-		marketstatisticsApiDomain: 'https://market.example.com',
+		marketStatisticsApiDomain: 'https://market.example.com',
 	});
 	global.fetch = async (url) => {
 		const u = new URL(String(url));

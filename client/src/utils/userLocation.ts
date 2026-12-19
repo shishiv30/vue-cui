@@ -1,4 +1,5 @@
 import { nearestGeo, type GeoIndex, type NearestGeo } from '../../../helpers/geoQuery';
+import { getJson } from './fetchJson';
 
 /**
  * "Use my location": the browser Geolocation API (lat / lng only, asked on a user action), then
@@ -27,9 +28,7 @@ export async function locateUser(index: GeoIndex): Promise<NearestGeo | null> {
 	point = { lat, lng };
 	const near =
 		(index.items.length ? nearestGeo(index, lat, lng) : null) ||
-		(await fetch(`/api/geo/nearest?lat=${lat.toFixed(3)}&lng=${lng.toFixed(3)}`)
-			.then((r) => (r.ok ? r.json() : null))
-			.catch(() => null));
+		(await getJson<NearestGeo>(`/api/geo/nearest?lat=${lat.toFixed(3)}&lng=${lng.toFixed(3)}`));
 	if (near) sessionStorage.setItem(KEY, `${near.city.name} ${near.state}`);
 	return near;
 }

@@ -6,6 +6,7 @@ import path from 'node:path';
 import { logStep } from '../controllers/realestate.js';
 import { validateFeedback } from '../../helpers/geoCanvas/feedback.js';
 import { feedbackBuffer, startFeedbackBuffer } from '../geoCanvas/feedbackBuffer.js';
+import { MINUTE_MS } from '../../helpers/time.js';
 
 /** POST /api/geo-canvas/feedback: one scrubbed record per rating (no user id, IP or cookie), buffered. */
 const router = express.Router();
@@ -13,7 +14,7 @@ export const ENGINE =
 	process.env.GIT_SHA ||
 	`v${JSON.parse(readFileSync(path.resolve(process.cwd(), 'package.json'), 'utf8')).version}`;
 const LIMIT = 30;
-const WINDOW_MS = 60_000;
+const WINDOW_MS = MINUTE_MS;
 // In memory only: IP → hits in the current window. Never written anywhere.
 const hits = new Map<string, { n: number; at: number }>();
 startFeedbackBuffer();

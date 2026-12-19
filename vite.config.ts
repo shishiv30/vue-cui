@@ -4,11 +4,13 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { defineConfig, loadEnv } from 'vite';
 import vue from '@vitejs/plugin-vue';
+import { build as esbuild } from 'esbuild';
+import { injectManifest } from 'workbox-build';
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 import { playwright } from '@vitest/browser-playwright';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
-/** Dev only: sw.js imports workbox (not installed), so serve a stub that clears any stale registration. */
+/** Dev only: no SW in dev (stale caches hide edits); serve a stub that clears any old registration. */
 function devSwStub() {
 	return {
 		name: 'dev-sw-stub',
@@ -83,10 +85,32 @@ function devImages() {
 		},
 	};
 }
+/** Bundle sw.js (workbox imports) to dist/sw.js and inject the precache list of built assets. */
+async function buildServiceWorker(dist: string) {
+	const swDest = path.join(dist, 'sw.js');
+	await esbuild({
+		entryPoints: [path.resolve(root, 'sw.js')],
+		bundle: true,
+		minify: true,
+		format: 'iife',
+		outfile: swDest,
+		define: { 'process.env.NODE_ENV': '"production"' },
+	});
+	const { count, warnings } = await injectManifest({
+		swSrc: swDest,
+		swDest,
+		globDirectory: dist,
+		globPatterns: ['*.min.js', '*.min.css', 'font.*', 'manifest.webmanifest'],
+		// GeoConsole: admin only, not worth every visitor's bytes.
+		globIgnores: ['sw.js', 'server/**', 'storybook/**', 'GeoConsole.min.js'],
+	});
+	warnings.forEach((w) => console.warn('[sw]', w));
+	console.log(`[sw] precache ${count} files`);
+}
 function copyStatic() {
 	return {
 		name: 'copy-static',
-		closeBundle() {
+		async closeBundle(this: { environment?: { name: string } }) {
 			const dist = path.resolve(root, 'dist');
 			fs.mkdirSync(dist, {
 				recursive: true,
@@ -97,10 +121,6 @@ function copyStatic() {
 				fs.cpSync(imagesFrom, path.join(dist, 'images'), {
 					recursive: true,
 				});
-			}
-			const sw = path.resolve(root, 'sw.js');
-			if (fs.existsSync(sw)) {
-				fs.copyFileSync(sw, path.join(dist, 'sw.js'));
 			}
 			fs.writeFileSync(
 				path.join(dist, 'manifest.webmanifest'),
@@ -119,11 +139,19 @@ function copyStatic() {
 					2,
 				),
 			);
+			// The SSR build (`--ssr`) shares this hook; the SW belongs to the client build only.
+			if (this.environment?.name === 'client') {
+				await buildServiceWorker(dist);
+			}
 		},
 	};
 }
 /** Browser Maps key from .env.local (app and local Storybook). Absent in the lib build. */
 const googleMapsApiKey = loadEnv('development', root, 'GOOGLE_').GOOGLE_MAPS_API_KEY ?? '';
+/** Same env and defaults as server/config.ts (`port`, `devServerHost`, `devServerPort`). */
+const devEnv = loadEnv('development', root, ['PORT', 'DEV_SERVER_']);
+const appPort = Number(devEnv.PORT) || 3000;
+const appOrigin = `http://localhost:${appPort}`;
 export default defineConfig({
 	define: {
 		__APP_BASE__: JSON.stringify(''),
@@ -172,14 +200,11 @@ export default defineConfig({
 		},
 	},
 	server: {
-		port: 3001,
-		host: 'localhost',
-		proxy: {
-			'/api': 'http://localhost:3000',
-			'/property': 'http://localhost:3000',
-			'/document': 'http://localhost:3000',
-			'/llms.txt': 'http://localhost:3000',
-		},
+		port: Number(devEnv.DEV_SERVER_PORT) || 3001,
+		host: devEnv.DEV_SERVER_HOST || 'localhost',
+		proxy: Object.fromEntries(
+			['/api', '/property', '/document', '/llms.txt'].map((route) => [route, appOrigin]),
+		),
 	},
 	test: {
 		projects: [

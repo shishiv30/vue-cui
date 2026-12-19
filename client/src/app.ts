@@ -9,7 +9,7 @@ import collapse from './directives/collapse';
 import dialog from './directives/dialog';
 import lazyload from './directives/lazyload';
 import modal from './directives/modal';
-import scrollto from './directives/scrollto';
+import scrollTo from './directives/scrollTo';
 import form from './directives/form';
 import tab from './directives/tab';
 import theme from './directives/theme';
@@ -28,7 +28,7 @@ export function createApp(history: RouterHistory) {
 	app.directive('dialog', dialog);
 	app.directive('lazyload', lazyload);
 	app.directive('modal', modal);
-	app.directive('scrollto', scrollto);
+	app.directive('scroll-to', scrollTo);
 	app.directive('form', form);
 	app.directive('tab', tab);
 	app.directive('theme', theme);

@@ -1,5 +1,7 @@
 # Component conversion
 
+> **Historical (conversion steps).** The EJS and plugin runtime is gone; the conversion steps are done. The Storybook, Show code, exposed-method and event conventions below still apply (used by the `storybook-docs` skill).
+
 Turn one EJS + plugin pair into a Vue component, one component at a time. Pages keep rendering the EJS and the old plugin until a later swap.
 
 ## Steps
@@ -304,9 +306,9 @@ Directive. Source: `client/js/plugins/_dialog.js`. Code: `client/src/directives/
 
 ## ScrollTo
 
-Directive. Source: `client/js/plugins/_scrollTo.js`. Code: `client/src/directives/scrollto.ts`.
+Directive. Code: `client/src/directives/scrollTo.ts`.
 
-`v-scrollto="'#id'"` or `v-scrollto="{ target, offsetTop, container }"`. Empty value: the trigger `href`. Smooth scroll unless `prefers-reduced-motion: reduce`. Events: none.
+`v-scroll-to="'#id'"` or `v-scroll-to="{ target, offsetTop, container }"`. Empty value: the trigger `href`. Smooth scroll unless `prefers-reduced-motion: reduce`. Events: none.
 
 ## Theme
 

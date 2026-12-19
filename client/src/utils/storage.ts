@@ -1,10 +1,11 @@
 import localforage from 'localforage';
+import { WEEK_MS } from '../../../helpers/time';
 
 /**
  * Client-side persistent storage (IndexedDB, falls back to localStorage) via localForage.
  * Safe on the server and when storage is blocked: reads return null, writes do nothing.
  */
-const MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
+const MAX_AGE_MS = WEEK_MS;
 
 type Entry<T> = { value: T; savedAt: number };
 

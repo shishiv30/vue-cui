@@ -3,6 +3,10 @@ import session from 'express-session';
 import createMemoryStore from 'memorystore';
 import crypto from 'crypto';
 import config from '../config.js';
+import { DAY_MS, HOUR_MS } from '../../helpers/time.js';
+
+/** Memory store cap; oldest sessions drop first. */
+const MAX_SESSIONS = 10000;
 
 export default function (app) {
 	let secret = config.sessionSecret;
@@ -15,13 +19,13 @@ export default function (app) {
 	}
 	// Bounded store: expired sessions are pruned and the count is capped (default store never evicts).
 	const MemoryStore = createMemoryStore(session);
-	const SESSION_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+	const SESSION_MAX_AGE_MS = DAY_MS;
 	const sess = {
 		cookie: { maxAge: SESSION_MAX_AGE_MS },
 		secret,
 		resave: false,
 		saveUninitialized: true,
-		store: new MemoryStore({ checkPeriod: 60 * 60 * 1000, max: 10000, ttl: SESSION_MAX_AGE_MS }),
+		store: new MemoryStore({ checkPeriod: HOUR_MS, max: MAX_SESSIONS, ttl: SESSION_MAX_AGE_MS }),
 	};
 	if (app.get('env') === 'production') {
 		app.set('trust proxy', 1); // trust first proxy

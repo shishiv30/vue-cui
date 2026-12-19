@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { getFilterByDropdown, getFilterByQuery, getQueryByFilter } from '../helpers/filter.ts';
 import { filterFields } from '../server/page/filter.ts';
 import { toDropdownFields } from '../server/utils/propertyPageState.ts';
-import { groupDropdownValueFromFields } from '../client/src/components/groupdropdownModel.ts';
+import { groupDropdownValueFromFields } from '../client/src/components/groupDropdownModel.ts';
 
 /** What the page shows for a URL query: the dropdown value after hydration. */
 function dropdownValueOf(query) {

@@ -1,6 +1,6 @@
 import type { Directive, DirectiveBinding } from 'vue';
-import { emit } from '../../js/core/event.js';
-import { logError } from '../../js/core/log.js';
+import { emit } from '../utils/event';
+import { logError } from '../utils/log';
 
 /**
  * v-autocomplete: suggestion list for any text input.

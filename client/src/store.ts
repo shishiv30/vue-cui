@@ -2,9 +2,10 @@ import { defineStore } from 'pinia';
 import type { AdminRecord } from '../../helpers/geoCanvas/adminStats';
 import type { ArticleUiModel } from './components/articleModel';
 import type { PropertyDetailModel } from './components/detailModel';
-import type { GroupDropdownField } from './components/groupdropdownModel';
+import type { GroupDropdownField } from './components/groupDropdownModel';
 import type { HeaderUiModel } from './components/headerModel';
 import type { ListUiModel } from './components/listModel';
+import { getJson } from './utils/fetchJson';
 
 export type PageLink = {
 	href: string;
@@ -201,6 +202,10 @@ export const usePropertyStore = defineStore('property', {
 			if ('articleTotalCount' in data) {
 				this.articleTotalCount = data.articleTotalCount ?? 0;
 			}
+			// New search (e.g. a chat link with filters): the filter bar follows it.
+			if (Array.isArray(data.filters)) {
+				this.filters = data.filters;
+			}
 			if (Array.isArray(data.groups)) {
 				this.groups = data.groups;
 			}
@@ -271,11 +276,10 @@ export const usePropertyStore = defineStore('property', {
 			}
 		},
 		async loadPage(url: string) {
-			const response = await fetch(url);
-			if (!response.ok) {
+			const ui = await getJson<UiData>(url);
+			if (!ui) {
 				return null;
 			}
-			const ui = (await response.json()) as UiData;
 			this.applyUi(ui);
 			return ui;
 		},

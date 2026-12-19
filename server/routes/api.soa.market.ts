@@ -12,5 +12,5 @@ import { fetchFromSoa } from '../controllers/realestate.js';
  */
 export function getMarketData({ cityId, zipcode, nbhdId, countyId }: any) {
 	const path = `/dpp-data3/${cityId || 0}/${zipcode || 0}/${nbhdId || 0}/${countyId || 0}/6`;
-	return fetchFromSoa(config.marketstatisticsApiDomain, 'GET', path);
+	return fetchFromSoa(config.marketStatisticsApiDomain, 'GET', path);
 }

@@ -1,4 +1,4 @@
-> Historical. This guide describes the previous EJS property or AWS deploy flow. Current behavior is in README.md and change-list.md.
+> Historical (`client/js/*` links below are removed files). This guide describes the previous EJS property or AWS deploy flow. Current behavior is in README.md and change-list.md.
 
 # Property `/property/tx` lifecycle
 
@@ -78,7 +78,7 @@ Ordered path (no `beforeRequest` / `afterResponse` hooks):
 
 ### Controller hooks that exist (property config)
 
-Contract: [`server/controllers/configbase.ts`](../server/controllers/configbase.ts). Property implements:
+Contract: [`server/controllers/configBase.ts`](../server/controllers/configBase.ts). Property implements:
 
 | Hook        | Role on `/property/tx`                                                    |
 | ----------- | ------------------------------------------------------------------------- |

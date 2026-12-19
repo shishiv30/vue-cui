@@ -4,7 +4,7 @@ import config from '../config.js';
 import { fetchFromSoa, logStep } from '../controllers/realestate.js';
 import { getLocalSchool } from '../utils/schoolRows.js';
 import { boundsAround } from '../../helpers/schoolSearch.js';
-import { geoSlug } from '../../helpers/geo.js';
+import { KM_PER_MILE, geoSlug } from '../../helpers/geo.js';
 import { getNearestCityByLatLng } from '../../helpers/ip.js';
 
 const router = express.Router();
@@ -753,7 +753,6 @@ export function getSearchHousePayload(geo, filter = { pageSize: 50, pageIndex: 1
  *       - SOA Property
  */
 const SCHOOL_NEARBY_MILES = 5;
-const KM_PER_MILE = 1.609344;
 
 export async function searchHouse(geo, filter = null, query = {}) {
 	if (geo?.type === 'school' && geo.schoolId) {

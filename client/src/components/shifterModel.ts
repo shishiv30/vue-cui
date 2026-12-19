@@ -1,4 +1,4 @@
-/** Markup from `client/src/pages/Document.vue`, options from `client/js/plugins/_shifter.js`. */
+/** Markup from `client/src/pages/Document.vue`. */
 export interface ShifterUiModel {
 	/**
 	 * Scroller children. Strings render as text; any other item renders through the default

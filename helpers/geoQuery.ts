@@ -562,8 +562,8 @@ export function pickGeoMentions(
 		for (const x of close.sort((a, b) => b.v - a.v))
 			if (!opts.some((o) => o.state === x.i.state)) opts.push(x.i);
 		if (opts.length < 2) return { item, score: top, parts: [c] };
-		const pick = resolve?.(c, opts);
-		if (pick) return { item: pick, score: scored.find((x) => x.i === pick)!.v, parts: [c] };
+		const chosen = resolve?.(c, opts);
+		if (chosen) return { item: chosen, score: scored.find((x) => x.i === chosen)!.v, parts: [c] };
 		return { item, score: top, parts: [c], choices: opts };
 	});
 	// A guarded noise word ("a lake in michigan") is no place, so it never hides the state.

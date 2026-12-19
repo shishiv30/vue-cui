@@ -25,10 +25,10 @@
 
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue';
-import { off, on } from '../../js/core/event.js';
+import { off, on } from '../utils/event';
 import vTooltip from '../directives/tooltip';
 import GroupDropdown from './GroupDropdown.vue';
-import type { GroupDropdownField, GroupDropdownValue } from './groupdropdownModel';
+import type { GroupDropdownField, GroupDropdownValue } from './groupDropdownModel';
 
 defineProps<{
 	data: GroupDropdownField[];

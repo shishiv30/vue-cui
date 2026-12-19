@@ -7,9 +7,9 @@ import {
 	findGeoByPath,
 	findLocalGeo,
 	getGeoIds,
+	toPageGeo,
 	getNearbyCityLinks,
 	getCityPath,
-	getPathByGeo,
 	getZipcodePath,
 	getPropertyBreadcrumb,
 	getStatesForSitemap,
@@ -62,12 +62,12 @@ function getNearbyGroups(geo) {
  */
 function getGeoSections(geo, geoIds) {
 	const nearby = geo && geo.type !== 'state' && geo.type !== 'county' ? getNearbyGroups(geo) : [];
-	const named = geoIds?.geo ?? geo;
+	// The page geo, with upstream display names ("Round Rock", "Travis County").
+	const named = toPageGeo(geo, getGeoData());
 	return {
-		// Page geo with upstream display names ("Round Rock", "Travis County").
 		geo: named,
 		nearby,
-		geoPath: named ? getPathByGeo(named) || null : null,
+		geoPath: named?.path || null,
 	};
 }
 
