@@ -2,10 +2,10 @@
 import {
 	findLocalGeo,
 	getGeoIds,
-	getBreadcrumbByGeo,
+	getPropertyBreadcrumb,
+	toPageGeo,
 	getGeoByPath,
 	getNearbyCityLinks,
-	getPathByGeo,
 } from '../../helpers/geo.js';
 import { mapMarket, mapTrends } from '../../helpers/market.js';
 import { getGeoData } from '../../data/index.js';
@@ -38,8 +38,8 @@ export default {
 		const geo = getGeoByPath(String(payload.geoPath || ''));
 		const geoIds = geo ? getGeoIds(geo, getGeoData()) : null;
 		const raw = geoIds ? await getMarketData(geoIds) : null;
-		const pageGeo = geoIds?.geo ?? geo;
-		const geoPath = geo ? getPathByGeo(geo) : '';
+		const pageGeo = toPageGeo(geo, getGeoData());
+		const geoPath = pageGeo?.path ?? '';
 		const market = raw ? mapMarket(raw, pageGeo, `/property/${geoPath}`) : null;
 		const trends = raw ? mapTrends(raw, pageGeo) : null;
 		logStep('trends.map', { geoPath, market: !!market, trends: trends?.length ?? 0 });
@@ -60,7 +60,7 @@ export default {
 				...context.data,
 				header: headerData(),
 				footer: footerData(),
-				breadcrumb: geo ? getBreadcrumbByGeo(geo, '/property') : null,
+				breadcrumb: pageGeo ? getPropertyBreadcrumb(pageGeo, getGeoData()) : null,
 				market,
 				trends,
 				nearby: geo && geo.type !== 'state' && geo.type !== 'county' ? nearbyGroups(geo) : [],

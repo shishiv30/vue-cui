@@ -48,7 +48,7 @@ Prefer the **smallest change that fixes the real cause**, not the most general f
 
 ## Reuse
 
-Follow charter §10. The utilities to check first live in `client/js/core/` (format, validate, query, log, load, def, scroll…) and `helpers/` (geo, path, url, property, article, filter, fuse…). When you add a new utility, document it.
+Follow charter §10. The utilities to check first live in `client/src/utils/` (event, log, caches, fetchJson, stateBoundary) and `helpers/` (geo, time, format, validate, polyline, stateBoundary, path, url, property, article, filter, fuse…). When you add a new utility, document it.
 
 ## Docs alignment
 

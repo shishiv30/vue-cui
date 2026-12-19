@@ -1,14 +1,7 @@
 // @ts-nocheck
-import {
-	getCitiesForSitemap,
-	getGeoByPath,
-	getBreadcrumbByGeo,
-	getPathByGeo,
-} from '../../helpers/geo.js';
+import { getCitiesForSitemap, getGeoByPath, toPageGeo } from '../../helpers/geo.js';
 import { getGeoData } from '../../data/index.js';
-import { sitemapUiData } from '../page/sitemapUi.js';
-
-const SITEMAP_BASE = '/property/sitemap';
+import { SITEMAP_BASE, sitemapBreadcrumb, sitemapUiData } from '../page/sitemapUi.js';
 
 export default {
 	name: 'property-sitemap-county',
@@ -61,26 +54,16 @@ export default {
 			geoData.zipcode,
 		);
 
-		// Build breadcrumb: Home > Sitemap > State > County
-		const countyGeo = { state: stateCode, county: countyName, type: 'county' };
-		const breadcrumb = getBreadcrumbByGeo(countyGeo, SITEMAP_BASE);
-		if (breadcrumb && breadcrumb.links) {
-			// Replace first link to point to /property/sitemap
-			breadcrumb.links[0] = { text: 'Home', href: '/property' };
-			breadcrumb.links.splice(1, 0, { text: 'Sitemap', href: '/property/sitemap' });
-			// Last item is current (no href)
-			const lastLink = breadcrumb.links[breadcrumb.links.length - 1];
-			if (lastLink) {
-				lastLink.href = '';
-			}
-		}
+		// Breadcrumb: Home > Sitemap > geo parts
+		const countyGeo = toPageGeo({ state: stateCode, county: countyName, type: 'county' });
+		const breadcrumb = sitemapBreadcrumb(countyGeo);
 
 		return sitemapUiData({
 			title: `${countyName} Cities`,
 			description: `Browse all cities in ${countyName}, ${stateName}.`,
 			breadcrumb,
 			links: cityLinks,
-			geo: { ...countyGeo, path: getPathByGeo(countyGeo) },
+			geo: countyGeo,
 		});
 	},
 };

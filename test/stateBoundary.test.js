@@ -1,6 +1,6 @@
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildStateIndex, findStateInIndex } from '../client/src/utils/stateBoundary.ts';
+import { buildStateIndex, findStateInIndex } from '../helpers/stateBoundary.ts';
 
 // Google polyline encoder (precision 5), enough to build fixtures.
 function encode(points) {

@@ -1,6 +1,6 @@
 import type { Directive } from 'vue';
-import { formatTrim } from '../../js/core/format.js';
-import { isEmail, isPhoneNumber, isPrice, isZipcode } from '../../js/core/validate.js';
+import { formatTrim } from '../../../helpers/format';
+import { isEmail, isPhoneNumber, isPrice, isZipcode } from '../../../helpers/validate';
 
 type Field = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
 

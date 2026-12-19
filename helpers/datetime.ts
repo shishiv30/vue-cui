@@ -1,3 +1,4 @@
+import { DAY_MS, HOUR_MS, MINUTE_MS } from './time';
 /**
  * Parse a date string into a Date, or null when invalid.
  * @param {string} dateString
@@ -109,9 +110,6 @@ export function timeToString(date: any, formatString: any) {
 	]);
 }
 
-const MINUTE_MS = 60 * 1000;
-const HOUR_MS = 60 * MINUTE_MS;
-const DAY_MS = 24 * HOUR_MS;
 
 function calendarMonthGap(earlier: any, later: any) {
 	let months =

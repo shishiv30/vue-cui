@@ -10,7 +10,7 @@ Run what applies to the change. Report each command's real result: if something 
 | Changed | Run |
 | --- | --- |
 | Anything | `npm test` |
-| `client/js/core/router.js`, `client/js/index.js` (the files ESLint covers) | `npm run lint` |
+| `scripts/` (`npm run lint` is `eslint scripts`) | `npm run lint` |
 | Anything under `client/`, `server/`, `helpers/`, `vite.config.ts` | `npm run build:vite` |
 | `client/src/components`, `directives`, `lib`, `vite.lib.config.ts` | `npm run build:lib` |
 | Components, directives, stories, `.storybook/` | `npm run test:storybook` (needs Playwright browsers) |

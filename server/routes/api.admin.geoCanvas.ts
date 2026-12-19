@@ -10,6 +10,7 @@ import { toFeedbackOutput } from '../../helpers/geoCanvas/feedback.js';
 import { OUT as CASES_FILE, toCase } from '../../scripts/feedback-promote.mjs';
 import { getGeoIndex } from './api.js';
 import { appendLabel, listDays, readRecords, summarize } from '../geoCanvas/feedbackStore.js';
+import { HOUR_MS } from '../../helpers/time.js';
 
 /** Admin routes for geo canvas feedback. No ADMIN_TOKEN env → 404 (feature off). */
 const router = express.Router();
@@ -26,7 +27,7 @@ router.post('/login', express.json({ limit: '1kb' }), (req, res) => {
 		httpOnly: true,
 		sameSite: 'strict',
 		secure: process.env.NODE_ENV === 'production',
-		maxAge: 12 * 3600_000,
+		maxAge: 12 * HOUR_MS,
 		path: '/',
 	});
 	logStep('geoCanvasAdmin.loggedIn');

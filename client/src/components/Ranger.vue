@@ -7,7 +7,7 @@
 			type="button"
 			:class="{ active: rangerActive(modelValue, n, maxNumber) }"
 			:aria-pressed="rangerActive(modelValue, n, maxNumber)"
-			@click="pick(n)"
+			@click="selectNumber(n)"
 		>
 			{{ n === maxNumber ? `${n}+` : n }}
 		</button>
@@ -33,7 +33,7 @@ watch(any, (empty) => {
 	if (empty) last.value = null;
 });
 
-function pick(n: number) {
+function selectNumber(n: number) {
 	const next = pickRanger(last.value, n, maxNumber.value);
 	last.value = next.last;
 	modelValue.value = next.pair;

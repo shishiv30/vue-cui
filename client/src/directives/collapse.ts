@@ -1,5 +1,5 @@
 import type { Directive } from 'vue';
-import { emit } from '../../js/core/event.js';
+import { emit } from '../utils/event';
 
 type CollapseState = {
 	toggle: () => void;

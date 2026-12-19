@@ -7,7 +7,7 @@ import {
 	groupdropdownMockValue,
 	type GroupDropdownField,
 	type GroupDropdownValue,
-} from './groupdropdownModel';
+} from './groupDropdownModel';
 
 type GroupDropdownExposed = {
 	open: (id: string) => void;

@@ -1,4 +1,4 @@
-/** Options from `client/js/plugins/_sharelink.js` (`data-url`, `data-text`, `data-subject`, `data-platforms`). */
+/** Options (`data-url`, `data-text`, `data-subject`, `data-platforms`). */
 
 /** Top 20 social platforms, most popular first. */
 export const SHARELINK_PLATFORM_IDS = [

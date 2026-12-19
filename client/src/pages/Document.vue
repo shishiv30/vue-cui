@@ -380,7 +380,7 @@
 			<div class="panel fixed fixed-max-xs grid grid-xs-1">
 				<h2 class="f3">ScrollTo</h2>
 				<p>Scroll down the page, then click the button to scroll back to the first section.</p>
-				<button type="button" class="btn default small" v-scrollto="'#welcome'">
+				<button type="button" class="btn default small" v-scroll-to="'#welcome'">
 					Scroll to first section
 				</button>
 			</div>

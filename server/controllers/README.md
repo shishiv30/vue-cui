@@ -2,7 +2,7 @@
 
 **Purpose:** Config-driven page/API data via BaseController hooks (`beforeGet`, `get`, `seo`, `preload`).
 
-**Put here:** Route config modules (`property.js`, `page.js`, …) and `configbase.js` contract.
+**Put here:** Route config modules (`property.js`, `page.js`, …) and `configBase.js` contract.
 
 **Do not put here:** Raw SOA field parsing (use `helpers/property.js` / `helpers/article.js`), Express `app.get` registration (`server/routes/`).
 

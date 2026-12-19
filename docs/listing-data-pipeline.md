@@ -1,4 +1,4 @@
-> Historical. This guide describes the previous EJS property or AWS deploy flow. Current behavior is in README.md and change-list.md.
+> Historical (`client/js/*` and EJS links below are removed). This guide describes the previous EJS property or AWS deploy flow. Current behavior is in README.md and change-list.md.
 
 # Listing Data Pipeline (Property Reference)
 
@@ -215,7 +215,7 @@ Status themes carry no `active`: in this CSS `.active` swaps foreground and back
 
 Both call the same `config.get()` — property SSR and SPA share one data builder.
 
-Contract: [`server/controllers/configbase.ts`](../server/controllers/configbase.ts).
+Contract: [`server/controllers/configBase.ts`](../server/controllers/configBase.ts).
 
 ---
 

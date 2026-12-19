@@ -3,8 +3,9 @@ import { EventEmitter } from 'node:events';
 import { appendFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { logStep } from '../controllers/realestate.js';
+import { FEEDBACK_FLUSH_MS } from '../../helpers/geoCanvas/adminStats.js';
 
-export const FLUSH_MS = 10 * 60_000;
+export const FLUSH_MS = FEEDBACK_FLUSH_MS;
 export const FLUSH_MAX = 100;
 export const FEEDBACK_DIR = path.resolve(process.cwd(), 'logs/geo-canvas-feedback');
 

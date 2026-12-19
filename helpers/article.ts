@@ -1,4 +1,4 @@
-import { formatNumber } from '../client/js/core/format.js';
+import { formatNumber } from './format';
 import { shortMoney } from './market.js';
 import { dateToString, durationText } from './datetime.js';
 import { geoDistance, getGeoDisplayText } from './geo.js';
@@ -454,14 +454,6 @@ export function buildDetailSeo(detail: any) {
 		desc: description,
 		keywords: `${title}${statusLabel ? `, ${statusLabel}` : ''}, property`,
 	};
-}
-
-/**
- * @param {object[]} properties
- * @returns {object[]}
- */
-export function mapPropertiesToArticles(properties: any) {
-	return properties.map((property: any) => mapPropertyToArticle(property));
 }
 
 /** School fields the card reads. A map POI has fewer of them (no street or city). */

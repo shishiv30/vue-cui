@@ -22,18 +22,17 @@
 
 ## Architecture in one screen
 
-- **Server** (`server/`, TypeScript, Express): `index.ts` is the entry. The request goes through middleware (`middleware/`), then routes (`routes/`), then config-driven controllers (`controllers/`, `BaseController` + `configbase.ts`: `beforeGet` / `get` / `preload`), then page models (`page/`: header, footer, filter and links models). Vue SSR (`client/src/entry-server.ts`) renders into the HTML shell `client/src/index.html`. SOA upstreams are proxied in `routes/api.soa.*.ts`.
+- **Server** (`server/`, TypeScript, Express): `index.ts` is the entry. The request goes through middleware (`middleware/`), then routes (`routes/`), then config-driven controllers (`controllers/`, `BaseController` + `configBase.ts`: `beforeGet` / `get` / `preload`), then page models (`page/`: header, footer, filter and links models). Vue SSR (`client/src/entry-server.ts`) renders into the HTML shell `client/src/index.html`. SOA upstreams are proxied in `routes/api.soa.*.ts`.
 - **Mapping** (`helpers/`): pure transforms from upstream data to UI models. Seed and mock payloads live in `data/`.
 - **Vue app and library** (`client/src/`): `components/` (`<Name>.vue`, `<name>Model.ts`, `<Name>.stories.ts`), `directives/`, `pages/`, `router.ts`, `store.ts` (Pinia), and `lib/index.ts` (the public exports).
-- **Legacy runtime** (`client/js/`): the `data-role` plugin system. It is being converted to Vue, and `client/src/components/pluginCatalog.ts` tracks progress. This is temporary; see `notes/requirements/REQ-migration-end-cleanup.md`.
+- **Client utilities** (`client/src/utils/`): the event bus (`event.ts`), dev log (`log.ts`), browser caches and `fetchJson.ts`. The old `data-role` runtime (`client/js/`) is gone; date and time pickers will be Vue components (`notes/requirements/REQ-20261219-datetime-pickers.md`).
 - **CSS** (`client/scss/`): one global stylesheet, `index.scss`.
 
 ## Folder ownership
 
 | Folder                                          | Owns                                                             | Must not contain                |
 | ----------------------------------------------- | ---------------------------------------------------------------- | ------------------------------- |
-| `client/js/core/`                               | Runtime primitives (event, plugin, page, router, request, def)   | Page-specific business logic    |
-| `client/js/plugins/`                            | One legacy widget per `_name.js`                                 | Shared SOA mapping              |
+| `client/src/utils/`                             | Browser-only utilities: event bus, log, caches, fetch            | Page or API logic               |
 | `client/src/components/`, `directives/`, `lib/` | Library components, their models and stories                     | Page or API logic               |
 | `client/src/pages/`, `router.ts`, `store.ts`    | App pages built from components                                  | New one-off UI widgets          |
 | `helpers/`                                      | Pure transforms and shared contracts                             | Express handlers, seed payloads |
@@ -49,7 +48,7 @@
 Everything lives in `.claude/rules/`. The path-scoped ones load when you touch matching files.
 
 - **No CSS in `.vue` files** (`global-css.md`; a hook enforces it).
-- **One event bus:** `client/js/core/event.js`, used through `emitPhase` / `emit`.
+- **One event bus:** `client/src/utils/event.ts`, used through `emitPhase` / `emit`.
 - **Components never call `gtag` or Split.** Use the `add-ga-event` and `add-feature-flag` skills.
 
 ## Overrides of the global `~/.claude/CLAUDE.md`

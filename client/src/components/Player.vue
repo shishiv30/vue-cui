@@ -41,7 +41,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import type { PlayerUiModel } from './playerModel';
-import { emit } from '../../js/core/event.js';
+import { emit } from '../utils/event';
 import { emitPhase } from './emitPhase';
 
 const props = defineProps<{

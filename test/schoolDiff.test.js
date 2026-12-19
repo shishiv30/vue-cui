@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { normName, normStreet, normGrades, meters, diffPair } from '../helpers/schoolDiff.ts';
+import { normName, normStreet, normGrades, diffPair } from '../helpers/schoolDiff.ts';
+import { metersBetween as meters } from '../helpers/geo.ts';
 import { emptySchool } from '../helpers/schoolSync.ts';
 
 const row = (o) => ({ ...emptySchool(), ...o });

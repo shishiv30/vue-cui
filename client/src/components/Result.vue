@@ -32,8 +32,8 @@
 					v-for="(article, index) in articles"
 					:key="article.id || index"
 					class="item"
-					@mouseenter="emitPhase('hover.result', [article.id ?? null])"
-					@mouseleave="emitPhase('hover.result', [null])"
+					@mouseenter="emit('hover.result', [article.id ?? null])"
+					@mouseleave="emit('hover.result', [null])"
 				>
 					<Article :model="{ fallbackImg: '/images/n_a.svg', ...article }" slider />
 				</li>
@@ -50,7 +50,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue';
-import { emit as emitPhase } from '../../js/core/event.js';
+import { emit } from '../utils/event';
 import Article from './Article.vue';
 import type { ArticleUiModel } from './articleModel';
 import Pagination from './Pagination.vue';
@@ -114,6 +114,6 @@ const sortText = computed(
 );
 
 function resetFilters() {
-	emitPhase('reset.filter');
+	emit('reset.filter');
 }
 </script>

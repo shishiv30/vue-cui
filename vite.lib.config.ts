@@ -25,7 +25,7 @@ export default defineConfig({
 				'client/src/components/DropdownRadio.vue',
 				'client/src/components/formEnumOption.ts',
 				'client/src/components/GroupDropdown.vue',
-				'client/src/components/groupdropdownModel.ts',
+				'client/src/components/groupDropdownModel.ts',
 				'client/src/components/PageHeader.vue',
 				'client/src/components/headerModel.ts',
 				'client/src/components/Layout.vue',

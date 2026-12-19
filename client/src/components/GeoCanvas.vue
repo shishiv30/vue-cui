@@ -245,7 +245,7 @@ import debounce from 'lodash/debounce.js';
 import { ref, computed, shallowRef, watch, onMounted, onBeforeUnmount } from 'vue';
 import Article from './Article.vue';
 import Radio from './Radio.vue';
-import { formatShortNumber } from '../../js/core/format.js';
+import { formatShortNumber } from '../../../helpers/format';
 import { mapSchoolToArticle } from '../../../helpers/article';
 import {
 	loadGeo,
@@ -380,12 +380,16 @@ const choiceChip = computed(() =>
 function pickChoice(geo: GeoItem) {
 	previousPlaces = [geo];
 	machine.input(rawText.value, true);
+	submitted.value = true;
 	machine.submit();
 }
 const matches = shallowRef<Match[]>([]);
+/** The user pressed Enter for this text. An auto search (debounce) with no match stays silent. */
+const submitted = ref(false);
 const reply = computed(() => {
 	const r = replyInput.value;
 	if (!r) return null;
+	if (phase.value === 'noMatch' && !submitted.value) return null;
 	const done = phase.value === 'completed' || phase.value === 'noMatch';
 	return buildReply(r.parsed, r.raw, {
 		online: browserOnline.value && !fetchFailed.value,
@@ -484,6 +488,7 @@ const replyLinks = shallowRef<ReplyLinkCtx | null>(null);
 
 /** Enter: an empty box gets a friendly nudge, text runs now. */
 function submit() {
+	submitted.value = true;
 	if (inputEl.value!.value.trim()) return machine.submit();
 	replyError.value = null;
 	replyInput.value = { parsed: null, raw: '' };
@@ -645,6 +650,7 @@ const machine = createQueryMachine({
 			replyLinks.value = null;
 		}
 		if (next === 'typing') {
+			submitted.value = false;
 			rated.value = '';
 			schools.value = [];
 		}
@@ -949,7 +955,7 @@ type PoiPick = { id: string; name: string; lat: number; lng: number; miles: numb
  * the pack does not carry (cafes, parks) give none.
  */
 async function findPois(q: PoiQuery, found: Match[]) {
-	const pick = (id: string, name: string, lat: unknown, lng: unknown): PoiPick => ({
+	const toPoiPick = (id: string, name: string, lat: unknown, lng: unknown): PoiPick => ({
 		id,
 		name,
 		lat: Number(lat),
@@ -979,7 +985,7 @@ async function findPois(q: PoiQuery, found: Match[]) {
 		}
 		byGeo.set(
 			m.geo.path,
-			rows.map((r) => pick(r.id, r.name, r.lat, r.lng)),
+			rows.map((r) => toPoiPick(r.id, r.name, r.lat, r.lng)),
 		);
 	}
 	return byGeo;

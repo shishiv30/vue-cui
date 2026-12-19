@@ -1,3 +1,4 @@
+import { MINUTE_MS } from '../time';
 /** Admin dashboard math for geo canvas feedback records (pure, shared by the page and tests). */
 export type AdminRecord = {
 	id: string;
@@ -15,7 +16,9 @@ export type AdminRecord = {
 	};
 };
 
-export const BUCKET_MS = 10 * 60_000;
+/** Server flushes feedback to disk this often; the console counts down to it. */
+export const FEEDBACK_FLUSH_MS = 10 * MINUTE_MS;
+export const BUCKET_MS = 10 * MINUTE_MS;
 export const BUCKETS = 12;
 
 /** Ratings per 10 minutes, oldest first, ending at the bucket that holds `now`. */

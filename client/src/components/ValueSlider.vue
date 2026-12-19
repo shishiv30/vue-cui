@@ -21,10 +21,10 @@
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import { emit } from '../../js/core/event.js';
+import { emit } from '../utils/event';
 import { emitPhase } from './emitPhase';
 import type { FormEnumOption } from './formEnumOption';
-import { formatStop, scaleStops, type SliderFormat } from './sliderScale';
+import { formatStop, indexFromPointer, scaleStops, type SliderFormat } from './sliderScale';
 
 const NAME = 'valueslider';
 
@@ -108,14 +108,7 @@ function place() {
 }
 
 function indexFromEvent(event: PointerEvent) {
-	const track = trackEl.value;
-	if (!track) {
-		return 0;
-	}
-	const rect = track.getBoundingClientRect();
-	const ratio = rect.width ? (event.clientX - rect.left) / rect.width : 0;
-	const clamped = Math.min(1, Math.max(0, ratio));
-	return Math.round(clamped * last.value);
+	return indexFromPointer(trackEl.value, event.clientX, last.value);
 }
 
 function move(nextIndex: number) {

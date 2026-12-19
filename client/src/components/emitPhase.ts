@@ -1,4 +1,4 @@
-import { emit } from '../../js/core/event.js';
+import { emit } from '../utils/event';
 
 /** Same names as `Plugin.emitPhase`: `init.header`, `rendered.slider`, and so on. */
 export function emitPhase(phase: string, name: string, el: HTMLElement | null) {

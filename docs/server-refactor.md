@@ -53,7 +53,7 @@ Current Vue pages still read the flat property state (`title`, `articles`, `deta
 
 ## Controller configuration
 
-Keep the current config object (`name`, `beforeGet`, `get`, `seo`, `preload`, `onError`) from `server/controllers/configbase.ts`. `BaseController` in `server/controllers/index.ts` looks the config up by `name`.
+Keep the current config object (`name`, `beforeGet`, `get`, `seo`, `preload`, `onError`) from `server/controllers/configBase.ts`. `BaseController` in `server/controllers/index.ts` looks the config up by `name`.
 
 Changes from that contract:
 

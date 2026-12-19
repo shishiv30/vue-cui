@@ -2,6 +2,14 @@
 
 Newest first. Approval rule: team charter §9.
 
+## 2026-12-19: Remove legacy `client/js/`, rename for consistency, update config
+
+- Status: approved (user approved the cleanup in chat; code changes by application-developer and component-developer)
+- What: legacy runtime and `pluginCatalog.ts` gone. Event bus now `client/src/utils/event.ts`, log `client/src/utils/log.ts`. Skill `convert-ejs-to-vue` deleted (`.claude` and `.cursor`): the migration is finished. `client/src/utils/` replaces the `client/js/*` rows in folder ownership. Env `DEV_SERVER_HOST` / `DEV_SERVER_PORT` replace `WEBPACK_DEV_SERVER_*`. Lib export `scrollto` becomes `scrollTo` (breaking, noted in change-list).
+- Why: dead code, mixed naming, stale rules. User: fix naming early.
+- Files: `CLAUDE.md`, `.claude/rules/{dev-logging,global-css,project-standards,team-charter}.md`, `.claude/skills/{verify,design-to-component,add-ga-event,create-api,local-dev}/SKILL.md`, `.claude/skills/convert-ejs-to-vue/` (deleted), `.cursor/skills/convert-ejs-to-vue/` (deleted), `.claude/agents/{component-developer,api-specialist}.md`.
+- Approvals: docs-maintainer ☑ · user ☑ · application-developer n/a (code author) · component-developer n/a (code author)
+
 ## 2026-12-12: Open-data sync skill, school id map, SOA off the default sync
 
 - Status: approved (user approved the plan; application-developer work merged in aef3502)

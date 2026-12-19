@@ -6,7 +6,7 @@
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import dotenv from 'dotenv';
-import { decodePolyline } from '../../client/src/components/mapPolyline.ts';
+import { decodePolyline } from '../../helpers/polyline.ts';
 import { isBoundaryRings } from '../../helpers/geo.ts';
 
 dotenv.config({ path: '.env.local' });

@@ -22,14 +22,13 @@ Rebuild a demo's behavior with our own markup, classes and tokens. Never copy it
 - The CSS framework: `client/scss/` (tokens, themes, mixins, utilities)
 - Component-level docs: component design, CSS, performance and PWA, analytics
 - Platform patterns that apps reuse: the SSR entry and hydration, `sw.js`, the manifest (`vite.config.ts`), preload and prefetch
-- For now, the legacy runtime (`client/js/`, `pluginCatalog.ts`) and its conversion
 
 ## Rules for every component
 
 - **Follow the charter, especially:**
   - §2: states as CSS classes (details in `global-css.md`).
   - §10: reuse first.
-  - §11: dev logs, through `client/js/core/log.js` on the client and `logStep` on the server.
+  - §11: dev logs, through `client/src/utils/log.ts` on the client and `logStep` on the server.
 - **API:** a single `model` prop, `<name>Model.ts` with every field commented, and a `<name>Mock`. Methods go in `defineExpose`. Lifecycle goes through `emitPhase`. Behavior events are `change`/`changed` pairs on the one bus.
 - **Compatibility:** never break existing model fields, events or root classes without a major version bump and the user's OK. Deprecate first.
 - **Story and export:** every component gets a story (`storybook-docs` skill). Public components are also exported from `client/src/lib/index.ts` and listed in `dts.include` in `vite.lib.config.ts`.
@@ -38,11 +37,7 @@ Rebuild a demo's behavior with our own markup, classes and tokens. Never copy it
 - **Performance claims need numbers** from the `perf-audit` skill.
 - **Done means:** the `verify` skill passes, including `npm run build:lib`, and you list the visual checks under **For human verification**.
 
-Load other skills when the task needs them: `release-lib`, `perf-audit`, `add-ga-event`, `storybook-docs`, `convert-ejs-to-vue`.
-
-## Temporary: EJS → Vue conversion
-
-If a design matches a plugin that hasn't been converted yet (`pluginCatalog.ts`, status `plugin`), convert it with `convert-ejs-to-vue` instead of building from scratch. Convert one at a time. When the last plugin turns `vue`, tell the user it's time for the migration-end cleanup requirement in `notes/requirements/`.
+Load other skills when the task needs them: `release-lib`, `perf-audit`, `add-ga-event`, `storybook-docs`.
 
 ## Team duties
 

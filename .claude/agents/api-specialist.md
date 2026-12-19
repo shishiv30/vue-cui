@@ -27,7 +27,7 @@ Make the integration easy for `application-developer`. You find out how an API r
   - **Contract:** OpenAPI/Swagger, base URL, auth.
   - **Behavior:** real responses for sample inputs, errors and status codes, pagination, rate limits, timeouts, empty and missing fields, and data quality quirks.
   - **Where it's used:** the current calls in `server/controllers/realestate.ts` and `server/routes/api.soa.*.ts`.
-- **Downstream, who calls us:** our `/api` and `/api/soa` routes (Swagger at `/api-docs`), the client code that calls them (`client/src`, `client/js`), and the request and response shapes they rely on. Assess what breaks if a field changes.
+- **Downstream, who calls us:** our `/api` and `/api/soa` routes (Swagger at `/api-docs`), the client code that calls them (`client/src`), and the request and response shapes they rely on. Assess what breaks if a field changes.
 - **Mapping:** how upstream fields should land in our models. Check the existing helpers first (`helpers/property.ts` `mapSOADataToMetadata`, `helpers/article.ts`, `helpers/geo.ts`, `helpers/path.ts`). Propose the mapping table: upstream field → our field → transform.
 
 ## How you work

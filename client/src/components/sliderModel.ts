@@ -6,7 +6,7 @@ export interface SliderImageMeta {
 	description: string;
 }
 
-/** Markup from the old EJS album, options from `client/js/plugins/_slider.js`. */
+/** Markup from the old EJS album. */
 export interface SliderUiModel {
 	/** Image URLs. The mock list matches `data-images` in `client/src/pages/Document.vue`. */
 	images: string[];

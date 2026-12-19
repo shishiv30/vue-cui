@@ -3,7 +3,7 @@ import config from '../config.js';
 import footerTable from '../../data/comps/footer.js';
 
 const APP_HOST = config.appHost || '';
-const APP_NAME = process.env.APP_NAME || 'Pure';
+const APP_NAME = config.appName;
 
 function toHref(path) {
 	if (!path || path.startsWith('http') || path.startsWith('#')) return path || '#';

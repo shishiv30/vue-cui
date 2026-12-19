@@ -91,8 +91,8 @@ export async function fetchFromSoa(baseUrl, method, path, options = {}) {
 			if (q) urlStr += `?${q}`;
 		}
 		const headers = { 'Content-Type': 'application/json' };
-		if (config.soaAPIKey) {
-			headers['X-MData-Key'] = config.soaAPIKey;
+		if (config.soaApiKey) {
+			headers['X-MData-Key'] = config.soaApiKey;
 		}
 		const init = {
 			method: method.toUpperCase(),

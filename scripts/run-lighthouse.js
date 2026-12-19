@@ -47,7 +47,9 @@ function getPort() {
 					return port;
 				}
 			}
-		} catch (_) {}
+		} catch (_) {
+			// not ready yet
+		}
 	}
 	return port;
 }
@@ -62,7 +64,9 @@ async function waitForUrl(url) {
 		try {
 			const res = await fetch(url, { method: 'GET', redirect: 'follow' });
 			if (res.ok) return true;
-		} catch (_) {}
+		} catch (_) {
+			// server not up yet: poll again
+		}
 		await new Promise((r) => setTimeout(r, POLL_MS));
 	}
 	return false;

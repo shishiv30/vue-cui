@@ -1,6 +1,6 @@
 import { assetUrl } from './assetUrl';
 
-/** Markup from `client/src/pages/Document.vue`, options from `client/js/plugins/_player.js`. */
+/** Markup from `client/src/pages/Document.vue`. */
 export interface PlayerUiModel {
 	/** Image URLs. The mock list matches `data-images` in `client/src/pages/Document.vue`. */
 	images: string[];

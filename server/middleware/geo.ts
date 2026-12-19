@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { initialGeoData } from '../../data/index.js';
-import { initialFuseGeo } from '../../helpers/fuse.js';
+import { buildFuseGeo } from '../../helpers/fuse.js';
 import { geoType } from '../../helpers/geo.js';
 
 export default async function (app) {
@@ -23,7 +23,7 @@ export default async function (app) {
 			console.error('Error initializing geo data');
 			return;
 		}
-		initialFuseGeo({
+		buildFuseGeo({
 			state: data.state,
 			city: data.city,
 			county: data.county,

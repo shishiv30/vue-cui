@@ -72,7 +72,7 @@ Other modules in `server/controllers/*` (route configs, e.g. `property.ts`) comm
 - `get(payload)` (required; page SEO is part of the returned model)
 - `preload(payload)` (optional)
 
-`server/controllers/configbase.ts` contains the contract reference used by this architecture.
+`server/controllers/configBase.ts` contains the contract reference used by this architecture.
 
 ### `toData`
 

@@ -66,7 +66,7 @@ Success is shared, never individual. Unblock teammates first. Keep scope to what
 Before you build anything, ask these four questions in order:
 
 1. **What exactly needs to be done?** Confirm the goal and scope. If it's unclear, ask a closed question (§6).
-2. **Does something already do this, or most of it?** Search the components, directives, SCSS partials and mixins, `client/js/core/` utilities, `helpers/` mappers, controller configs, skills and `notes/lessons.md`.
+2. **Does something already do this, or most of it?** Search the components, directives, SCSS partials and mixins, `client/src/utils/` utilities, `helpers/` mappers, controller configs, skills and `notes/lessons.md`.
 3. **Can we extend or scale it?** Add a variant, an optional field or a modifier class, and keep it backward compatible.
 4. **Is there a similar pattern to follow?** Copy the shape of the closest existing solution: the same file layout, naming, model, mapper and route style.
 

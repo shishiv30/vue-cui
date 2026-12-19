@@ -8,7 +8,10 @@ import {
 import { statePackCache } from './statePackCache';
 
 /** Offline school cache (IndexedDB store `school`). A state pack is big, e.g. TX ~10k rows. */
-const cache = statePackCache<SchoolRow>('school', SCHOOL_PACK_FORMAT, unpackSchoolRows);
+const cache = statePackCache<SchoolRow>('school', {
+	format: SCHOOL_PACK_FORMAT,
+	unpack: unpackSchoolRows,
+});
 
 export const loadSchools = cache.load;
 export const syncSchools = cache.sync;
