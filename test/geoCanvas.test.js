@@ -50,7 +50,7 @@ test('extract: keywords, metrics, dimensions, corrections; raw kept', () => {
 	);
 	const place = p.chips.find((c) => c.kind === 'place');
 	assert.equal(raw.slice(place.start, place.end), 'austn');
-	assert.ok(place.corrected);
+	assert.equal(place.level, 'fuzzy');
 });
 
 test('extract: ranges, property types and multi-word places', () => {

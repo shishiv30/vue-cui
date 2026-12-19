@@ -7,7 +7,7 @@ import DropdownCheckbox from '../components/DropdownCheckbox.vue';
 import DropdownRadio from '../components/DropdownRadio.vue';
 import GroupDropdown from '../components/GroupDropdown.vue';
 import GeoCanvas from '../components/GeoCanvas.vue';
-import Header from '../components/Header.vue';
+import PageHeader from '../components/PageHeader.vue';
 import Layout from '../components/Layout.vue';
 import Map from '../components/Map.vue';
 import Pagination from '../components/Pagination.vue';
@@ -42,7 +42,7 @@ export {
 	DropdownRadio,
 	GeoCanvas,
 	GroupDropdown,
-	Header,
+	PageHeader,
 	Layout,
 	Map,
 	Pagination,
@@ -127,7 +127,7 @@ const components = {
 	DropdownCheckbox,
 	DropdownRadio,
 	GroupDropdown,
-	Header,
+	PageHeader,
 	Layout,
 	Map,
 	Player,

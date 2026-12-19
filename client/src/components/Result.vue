@@ -63,10 +63,10 @@ const props = withDefaults(
 		showReset?: boolean;
 		heading?: string;
 		asHeading?: boolean;
-		inDetail?: boolean;
 		viewHref?: string | null;
 		view?: 'grid' | 'detail' | 'map';
 		showList?: boolean;
+		inDetail?: boolean;
 		/** Chat panel open: hides the Ask button. */
 		chat?: boolean;
 		pageIndex?: number;
@@ -81,10 +81,10 @@ const props = withDefaults(
 	{
 		heading: '',
 		asHeading: true,
-		inDetail: false,
 		viewHref: null,
 		view: 'grid',
 		showList: true,
+		inDetail: false,
 		chat: false,
 		pageIndex: 1,
 		pageSize: 50,

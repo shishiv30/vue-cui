@@ -11,7 +11,9 @@ import type { Chip, ChipKind } from '../../../../helpers/geoCanvas/extract';
 import type { Phase } from './queryMachine';
 import { tokenStats, type TokenStats } from './tokens';
 import { orderLayout, type Box } from './projection';
-import { SCENE_CONFIG, type SceneConfig } from './config';
+import { SCENE_CONFIG, AMBIENT_CONFIG, type SceneConfig } from './config';
+import { createAmbient } from './ambient';
+import { clamp01, ease } from './ease';
 
 export type ResultState = 'searching' | 'matched' | 'detail' | 'none';
 export type GeoNodeInput = { id: string; label: string; geoType: string; lat: number; lng: number };
@@ -29,19 +31,7 @@ export type ResultInput = {
 export type LinkNodeInput = { id: string; geoId: string; label: string; info?: boolean };
 export type Hit = { type: 'result' | 'bench' | 'node'; id: string };
 
-export const STATUS: Record<Phase, string> = {
-	idle: 'LISTENING',
-	typing: 'INPUT DETECTED',
-	converting: 'EXTRACTING KEYWORDS',
-	matching: 'RESOLVING GEO ENTITIES',
-	propagating: 'PROPAGATING RESULTS',
-	completed: 'COMPLETED',
-	noMatch: 'NO MATCHES',
-	error: 'PROCESSING ERROR',
-};
-
 const GLYPH: Record<ChipKind, string> = { place: '◉', metric: '▲', dimension: '◆' };
-const clamp01 = (t: number) => (t < 0 ? 0 : t > 1 ? 1 : t);
 
 let probe: CanvasRenderingContext2D | null = null;
 /** Any CSS color (hex, oklch, color-mix…) → "rgb(r,g,b)", read once from a 1×1 canvas. */
@@ -54,16 +44,6 @@ function toRgb(css: string): string {
 	const [r, g, b] = probe.getImageData(0, 0, 1, 1).data;
 	return `rgb(${r},${g},${b})`;
 }
-const ease = {
-	outCubic: (t: number) => 1 - (1 - clamp01(t)) ** 3,
-	inCubic: (t: number) => clamp01(t) ** 3,
-	inOutSine: (t: number) => -(Math.cos(Math.PI * clamp01(t)) - 1) / 2,
-	outBack: (t: number) => {
-		const c = 1.70158;
-		const x = clamp01(t) - 1;
-		return 1 + (c + 1) * x ** 3 + c * x ** 2;
-	},
-};
 
 type Node = {
 	id: string;
@@ -116,6 +96,7 @@ export function createScene(
 	const STACK_ROW = 24;
 	const STACK_W = 240;
 	const ctx = canvas.getContext('2d')!;
+	const ambient = createAmbient(ctx, reducedMotion);
 	// Ambient time scale (typing, comets, glide). `T` scales the query animation: each query
 	// compresses it so parse + results fit `cfg.queryBudgetMs` (search itself takes a few ms).
 	const A = reducedMotion ? 0 : 1;
@@ -125,9 +106,10 @@ export function createScene(
 	let W = 0;
 	let H = 0;
 	const color: Record<string, string> = {};
+	let starColors = { star: '', accent: '', hot: '' };
 	let graph: Box = { x: 0, y: 0, w: 0, h: 0 };
-	// `label`: the left gutter of the three rows, room for the busy spinner (keep in sync: --gc-label)
-	let col = { x: 0, w: 0, label: 28 };
+	// `label`: the left gutter of the three rows, room for the busy spinner (read from --geo-canvas-label)
+	let col = { x: 0, w: 0, label: 28, inset: 12 };
 	let rows: number[] = [];
 
 	let phase: Phase = 'idle';
@@ -195,16 +177,36 @@ export function createScene(
 			'link',
 			'link-hot',
 			'comet',
+			'star',
+			'star-accent',
+			'star-hot',
 		]) {
 			color[k] = toRgb(style.getPropertyValue(`--gc-${k}`).trim() || '#888');
 		}
 		mixes.clear();
-		const w = Math.min(900, W - 32);
-		const top = Math.round(H * 0.7);
-		graph = { x: (W - w) / 2, y: 16, w, h: top - 24 };
-		col = { x: graph.x, w, label: 28 };
-		const rowH = (H - top - 8) / 3;
-		rows = [0, 1, 2].map((i) => top + rowH * i + rowH / 2);
+		starColors = { star: color.star, accent: color['star-accent'], hot: color['star-hot'] };
+		// Layout sizes come from the same CSS vars the overlay uses (GeoCanvas.scss --geo-canvas-*).
+		const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+		const size = (name: string, fallback: number) => {
+			const v = style.getPropertyValue(`--geo-canvas-${name}`).trim();
+			const n = parseFloat(v);
+			return Number.isFinite(n) ? (v.endsWith('rem') ? n * rem : n) : fallback;
+		};
+		const inset = size('row-inset', 12);
+		const w = Math.min(size('max', 900), W - 2 * inset);
+		// Rows: one row height (--geo-canvas-control-input) plus a --geo-canvas-gap-md gap apart.
+		// The raw row sits on the native input's center (GeoCanvas.scss .geo-canvas-input:
+		// top = 95% - --geo-canvas-control-input - --geo-canvas-gap-md), the others stack above it.
+		const gap = size('gap-md', 12);
+		const rowH = size('control-input', 28);
+		const rawY = H * 0.95 - gap - rowH / 2;
+		rows = [2, 1, 0].map((k) => rawY - (rowH + gap) * k);
+		// The graph fills the space above the rows.
+		const graphY = inset;
+		const graphBottom = rows[0] - rowH / 2 - gap;
+		graph = { x: (W - w) / 2, y: graphY, w, h: Math.max(0, graphBottom - graphY) };
+		col = { x: graph.x, w, label: size('label', 28), inset };
+		ambient.resize(W, H);
 		ctx.font = font(15, true);
 		glyphW.clear();
 		layoutRaw();
@@ -300,7 +302,13 @@ export function createScene(
 			// Typing: words stream in at the end. Nothing already on the canvas moves or re-enters:
 			// word i keeps its slot and only its label updates; a new word takes the next slot
 			// and links from the previous one; deleted trailing words fade out.
-			if (phase === 'typing' || phase === 'idle') streamWords(value, now);
+			if (phase === 'typing' || phase === 'idle') {
+				streamWords(value, now);
+				if (inserted.length) {
+					const tail = nodes.get(`w:${(value.match(/\S+/g)?.length ?? 0) - 1}`);
+					if (tail) ambient.keystroke({ id: tail.id, x: tail.tx, y: tail.ty }, now);
+				}
+			}
 		}
 		sel = [start, end];
 		const x = xAt(end);
@@ -824,8 +832,8 @@ export function createScene(
 	function drawStats() {
 		const s = stats && phase !== 'typing' && phase !== 'idle' ? stats : liveStats;
 		if (!s || !s.rawChars) return;
-		const y = graph.y + graph.h - 14;
-		let x = graph.x + 14;
+		const y = graph.y + graph.h - col.inset;
+		let x = col.x;
 		ctx.textAlign = 'left';
 		const part = (label: string, value: string, c: string) => {
 			ctx.font = font(10, true);
@@ -849,7 +857,9 @@ export function createScene(
 	/** Busy mark in the row's gutter (the rows have no label text or rule). */
 	function drawRowBusy(i: number, busy: 'wave' | 'spin' | null, now: number) {
 		const y = rows[i];
-		const ix = col.x + col.label - 20;
+		// Raw (input) row: busy mark in the mic gutter on the left, where the input starts after it.
+		// Other rows: at the right end, so their text starts flush at the inset.
+		const ix = i === 2 ? col.x + col.label - 20 : col.x + col.w - col.label + 8;
 		if (busy === 'wave') {
 			// Three bars breathing in sequence: an audio-level look while keys arrive.
 			for (let d = 0; d < 3; d++) {
@@ -1001,7 +1011,7 @@ export function createScene(
 
 	function drawBench(now: number) {
 		const y = rows[1];
-		let x = col.x + col.label;
+		let x = col.x;
 		for (const b of bench) {
 			const flight = 700 * T;
 			if (now < b.born - flight) continue;
@@ -1009,7 +1019,7 @@ export function createScene(
 			const fromX = col.x + col.label + b.fromX - rawScroll;
 			const cx = fromX + (x - fromX) * t;
 			const cy = rows[2] + (y - rows[2]) * t;
-			const note = b.corrected ? `${b.original}→` : undefined;
+			const note = b.level === 'fuzzy' ? `${b.original}→` : undefined;
 			const by = b.supersededBy && bench.find((x) => x.id === b.supersededBy);
 			const strike = by ? ease.outCubic((now - by.born) / dur(MOTION.strike)) : 0;
 			// An excluded place ("not san mateo") wears a red "not" tag instead of a strike-through.
@@ -1039,7 +1049,7 @@ export function createScene(
 
 	function drawActive(now: number) {
 		const y = rows[0];
-		let x = col.x + col.label;
+		let x = col.x;
 		for (const r of results) {
 			if (now < r.born) continue;
 			const state: ResultState = now >= r.resolveAt ? r.final : 'searching';
@@ -1102,23 +1112,48 @@ export function createScene(
 		}
 	}
 
+	/** `rows`: draw the 02 bench and 03 raw rows (debug view); `reply`: leave them to the reply message. */
+	let showRows = true;
+	function setMode(mode: 'reply' | 'rows') {
+		showRows = mode === 'rows';
+	}
+
 	function draw(now: number) {
 		frameDt = Math.min(250, now - lastDraw);
 		lastDraw = now;
 		hits.length = 0;
+		// Transparent stage: the page background shows through (theme-aware).
 		ctx.clearRect(0, 0, W, H);
-		ctx.fillStyle = color.bg;
-		ctx.fillRect(0, 0, W, H);
+		const calm = phase === 'idle' || phase === 'typing';
+		ambient.draw(
+			now,
+			frameDt,
+			starColors,
+			alpha,
+			calm ? wordAnchors() : [],
+			calm ? 1 : AMBIENT_CONFIG.dimLevel,
+		);
 		drawGraph(now);
-		drawStats();
 		const recent = now - typedAt < 700;
-		drawRowBusy(0, phase === 'matching' || phase === 'propagating' ? 'spin' : null, now);
-		drawRowBusy(1, phase === 'converting' ? 'spin' : null, now);
-		drawRowBusy(2, listening || (phase === 'typing' && recent) ? 'wave' : null, now);
-		drawRaw(now);
-		drawBench(now);
-		drawActive(now);
-		drawBubbles(now);
+		// Chat mode: only the node tree; the reply message stands in for the keyword, bench and raw rows.
+		if (showRows) {
+			drawStats();
+			drawRowBusy(0, phase === 'matching' || phase === 'propagating' ? 'spin' : null, now);
+			drawRowBusy(1, phase === 'converting' ? 'spin' : null, now);
+			drawRowBusy(2, listening || (phase === 'typing' && recent) ? 'wave' : null, now);
+			drawRaw(now);
+			drawBench(now);
+			drawActive(now);
+			drawBubbles(now);
+		}
+	}
+
+	/** Live word nodes the ambient swarm flows into, in word order. */
+	function wordAnchors() {
+		const out: { id: string; x: number; y: number }[] = [];
+		for (const n of nodes.values())
+			if (n.kind === 'word' && n.died === Infinity) out.push({ id: n.id, x: n.tx, y: n.ty });
+		return out.sort((a, b) => Number(a.id.slice(2)) - Number(b.id.slice(2)));
 	}
 
 	/** True while something moves fast enough to need a full frame rate (typing, a run, a bubble). */
@@ -1153,6 +1188,7 @@ export function createScene(
 		resize,
 		setPhase,
 		setListening,
+		setMode,
 		setRaw,
 		setParsed,
 		setResults,
@@ -1162,6 +1198,8 @@ export function createScene(
 		draw,
 		hit,
 		busy,
+		/** The ambient field moves: draw at least at the ambient frame rate. */
+		ambientActive: ambient.active,
 	};
 }
 

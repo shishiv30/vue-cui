@@ -1,5 +1,5 @@
 <template>
-	<Header :model="header" />
+	<PageHeader :model="header" />
 	<main id="main" role="main" data-document-marker="vue-document">
 		<section class="section large" id="welcome">
 			<div class="fixed fixed-max-xs panel inline corner-1 grid grid-xs-1 large">
@@ -537,7 +537,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import Header from '../components/Header.vue';
+import PageHeader from '../components/PageHeader.vue';
 import Player from '../components/Player.vue';
 import Slider from '../components/Slider.vue';
 import Sharelink from '../components/Sharelink.vue';

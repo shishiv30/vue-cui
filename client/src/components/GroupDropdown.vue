@@ -13,7 +13,7 @@
 					:class="{ selected: barChanged, opened: sheetOpen }"
 					@click.stop="onFilter"
 				>
-					Filter
+					{{ filterText }}
 				</button>
 				<button
 					type="button"
@@ -120,8 +120,10 @@ const props = withDefaults(
 		data: GroupDropdownField[];
 		/** Desktop list anchor: `left` follows the button, `right` is offset from the right edge. */
 		align?: 'left' | 'right';
+		/** Field id (e.g. `propertyStatus`). When it has a value, its option label names the Filter button. */
+		mainFilter?: string;
 	}>(),
-	{ align: 'left' },
+	{ align: 'left', mainFilter: '' },
 );
 
 const modelValue = defineModel<GroupDropdownValue>({ default: () => ({}) });
@@ -153,7 +155,6 @@ const compactQuery = '(max-width: 639px)';
 const compact = ref(false);
 const phase = ref<'close' | 'open' | 'closing'>('close');
 const shownId = ref('');
-const labels = ref<Record<string, string>>({});
 const listStyle = ref<Record<string, string>>({});
 let hideTimer = 0;
 
@@ -288,26 +289,24 @@ function choiceLabel(field: GroupDropdownChoiceField, source?: GroupDropdownValu
 }
 
 function buttonText(field: GroupDropdownField) {
-	return labels.value[field.id] || field.label;
+	const shown = isRange(field) ? rangeLabel(field) : choiceLabel(field);
+	if (!shown) {
+		return field.label;
+	}
+	return isRange(field) ? `${field.label}: ${shown}` : shown;
 }
 
-function syncLabel(field: GroupDropdownField, source?: GroupDropdownValue) {
-	const shown = isRange(field) ? rangeLabel(field, source) : choiceLabel(field, source);
-	labels.value[field.id] = shown
-		? isRange(field)
-			? `${field.label}: ${shown}`
-			: shown
-		: field.label;
-}
-
-function syncLabels(source?: GroupDropdownValue) {
-	props.data.forEach((field) => syncLabel(field, source));
-}
+const filterText = computed(() => {
+	const field = props.data.find((item) => item.id === props.mainFilter);
+	if (!field || isRange(field)) {
+		return 'Filter';
+	}
+	return choiceLabel(field) || 'Filter';
+});
 
 function write(next: GroupDropdownValue) {
 	const value = withoutOffMarketTags(next);
 	modelValue.value = value;
-	syncLabels(value);
 }
 
 function patch(id: string, value: string | string[]) {
@@ -576,7 +575,6 @@ onMounted(() => {
 	emitPhase('load', NAME, rootEl.value);
 	emitPhase('loaded', NAME, rootEl.value);
 	emitPhase('render', NAME, rootEl.value);
-	syncLabels();
 	emitPhase('rendered', NAME, rootEl.value);
 });
 

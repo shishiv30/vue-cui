@@ -6,6 +6,7 @@
 			:model-value="modelValue"
 			:data="filters"
 			:tip="filterTip"
+			main-filter="propertyStatus"
 			@update:model-value="emit('update:modelValue', $event)"
 			@change="emit('change')"
 			@input="emit('change')"

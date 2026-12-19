@@ -64,6 +64,8 @@ export function travelMatch(text: string): Travel | null {
 	const miles = Math.min(TRAVEL_MAX_MILES, Math.max(1, Math.round(minutes * speed)));
 	return { miles, start: m.index, end: m.index + m[0].length };
 }
+/** "apple office", "google hq": a site word after a brand name is not part of the name. */
+const SITE_WORD = / (?:offices?|hq|headquarters|campus)$/;
 const SCHOOL = /\b(?:schools?|elementary|middle|high school|preschool|pre-?k|kindergarten)\b/i;
 // Words after "near" that are not a named place.
 const NOT_ANCHOR =
@@ -239,7 +241,9 @@ function parseFrom(
 	const kept = norm(region).length;
 	if (kept > 0 && kept < 3) region = tail.slice(0, tail.search(STOP));
 	region = region.trimEnd();
-	const name = norm(region);
+	// "apple office", "google hq": the site word is not part of the brand name, so the nearest
+	// site of the brand wins (not the one row named "Apple - Boston Office").
+	const name = norm(region).replace(SITE_WORD, '');
 	if (name.length < 2 || SCHOOL.test(name)) return null;
 	const key = trailingCategory(name);
 	return {
@@ -380,6 +384,27 @@ export function findAnchors(
 		)
 		.slice(0, size)
 		.map((h) => h.r);
+}
+
+/**
+ * Anchor picks in order: a researched office first (`curated:` id, data/poi-curated, our own
+ * preorder), then the name match ("Apple - Austin campus" before "Apple Wellness Center"), then
+ * nearest `from`. No `name`: by distance only. No `from`: distance does not count.
+ */
+export function nearestFirst<
+	T extends { id?: string; name?: string; lat: string | number; lng: string | number },
+>(rows: T[], from?: { lat: number; lng: number } | null, name?: string): T[] {
+	const want = name ? anchorName(name) : '';
+	const key = (r: T) => [
+		want && r.id?.startsWith('curated:') ? 0 : 1,
+		want ? nameRank(r.name || '', norm(r.name || ''), want) : 0,
+		from ? geoDistance(from, { lat: Number(r.lat), lng: Number(r.lng) }) : 0,
+	];
+	const keys = new Map(rows.map((r) => [r, key(r)]));
+	return [...rows].sort((a, b) => {
+		const [x, y] = [keys.get(a)!, keys.get(b)!];
+		return x[0] - y[0] || x[1] - y[1] || x[2] - y[2];
+	});
 }
 
 /** Home search around a POI: the box of `miles` around it (`/property/search?ne&sw&zoom`). */

@@ -497,7 +497,9 @@ export function getCountiesForSitemap(
 					href: `${search}/${getCountyPath(countyCode, stateUpper)}`,
 					text: countyName,
 					...(total
-						? { extra: { href: sitemapHref, text: `(${total} ${total === 1 ? 'city' : 'cities'})` } }
+						? {
+								extra: { href: sitemapHref, text: `(${total} ${total === 1 ? 'city' : 'cities'})` },
+							}
 						: {}),
 				});
 			}

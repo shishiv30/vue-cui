@@ -49,3 +49,40 @@ export const SCENE_CONFIG = {
 	layout: { maxGapX: 180, maxGapY: 110, aspect: 1.6, linkGapX: 110, linkGapY: 56 },
 };
 export type SceneConfig = typeof SCENE_CONFIG;
+
+/** Ambient constellation (ambient.ts): idle plexus and the typing swarm. */
+export const AMBIENT_CONFIG = {
+	areaPerStar: 22000, // one star per this many px²
+	minStars: 36,
+	maxStars: 48,
+	drift: 0.2, // start speed (px / frame)
+	flow: 0.004, // wander force
+	damping: 0.98,
+	linkDist: 110, // neighbor link reach (px)
+	linkAlpha: 0.28,
+	buildMs: 5000, // idle build-in: stars appear over this time
+	popMs: 1200,
+	linkInMs: 1800,
+	signalEveryMs: 2200, // a signal comet starts about this often
+	signalHops: 4,
+	hopMs: 900,
+	levelTau: 900, // field fade time constant
+	// Idle shape: a turning globe at the center
+	shapeSize: 0.26, // radius as a share of min(width, height)
+	shapeY: 0.4, // center height as a share of the height
+	spin: 0.00012, // rad / ms
+	tilt: 0.35, // rad
+	shapeAlpha: 0.55,
+	spring: 0.0016, // pull back onto the globe
+	burst: 3.2, // typing starts: outward kick (px / frame)
+	dimLevel: 0.22, // field strength after a search
+	// Typing
+	reach: 220, // a word pulls stars within this distance
+	orbit: 46, // ring radius stars settle on around a word
+	attract: 0.0004,
+	swirl: 0.015,
+	packetMs: 2600, // one energy packet star → word
+	sparksPerKey: 3,
+	sparkMs: 900,
+	rippleMs: 1400,
+};

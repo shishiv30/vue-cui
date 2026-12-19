@@ -1,0 +1,489 @@
+{
+	"version": 1,
+	"split": "hash(q) % 5 === 0 is holdout",
+	"all": {
+		"cases": 466,
+		"exact": 1,
+		"place": {
+			"right": 278,
+			"wrong": 0,
+			"missed": 0,
+			"rightRate": 1
+		},
+		"falsePositiveRate": 0,
+		"ambiguityRate": 0.036,
+		"ambiguousCases": 13,
+		"guessedRate": 0.0116,
+		"levels": {
+			"exact": 1102,
+			"fuzzy": 9,
+			"guessed": 13
+		},
+		"sources": {
+			"regex": 252,
+			"alias": 863,
+			"fuzzy": 9,
+			"pos": 0
+		},
+		"fields": {
+			"dim": {
+				"precision": null,
+				"recall": 1,
+				"tp": 37,
+				"fp": 0,
+				"fn": 0
+			},
+			"filter.isNewConstruction": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 3,
+				"fp": 0,
+				"fn": 0
+			},
+			"filter.isOpenHousesOnly": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 2,
+				"fp": 0,
+				"fn": 0
+			},
+			"filter.maxBed": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 3,
+				"fp": 0,
+				"fn": 0
+			},
+			"filter.maxHoa": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 8,
+				"fp": 0,
+				"fn": 0
+			},
+			"filter.maxPrice": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 74,
+				"fp": 0,
+				"fn": 0
+			},
+			"filter.maxSqft": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 2,
+				"fp": 0,
+				"fn": 0
+			},
+			"filter.maxYear": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 1,
+				"fp": 0,
+				"fn": 0
+			},
+			"filter.minBath": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 12,
+				"fp": 0,
+				"fn": 0
+			},
+			"filter.minBed": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 25,
+				"fp": 0,
+				"fn": 0
+			},
+			"filter.minLot": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 5,
+				"fp": 0,
+				"fn": 0
+			},
+			"filter.minPrice": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 10,
+				"fp": 0,
+				"fn": 0
+			},
+			"filter.minSqft": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 4,
+				"fp": 0,
+				"fn": 0
+			},
+			"filter.minYear": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 2,
+				"fp": 0,
+				"fn": 0
+			},
+			"filter.propertyTypes": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 71,
+				"fp": 0,
+				"fn": 0
+			},
+			"filter.searchPropertyStatus": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 15,
+				"fp": 0,
+				"fn": 0
+			},
+			"label": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 342,
+				"fp": 0,
+				"fn": 0
+			},
+			"metric": {
+				"precision": null,
+				"recall": 1,
+				"tp": 25,
+				"fp": 0,
+				"fn": 0
+			},
+			"place": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 183,
+				"fp": 0,
+				"fn": 0
+			},
+			"stance": {
+				"precision": null,
+				"recall": 1,
+				"tp": 10,
+				"fp": 0,
+				"fn": 0
+			},
+			"why": {
+				"precision": null,
+				"recall": 1,
+				"tp": 8,
+				"fp": 0,
+				"fn": 0
+			}
+		}
+	},
+	"tune": {
+		"cases": 377,
+		"exact": 1,
+		"place": {
+			"right": 218,
+			"wrong": 0,
+			"missed": 0,
+			"rightRate": 1
+		},
+		"falsePositiveRate": 0,
+		"ambiguityRate": 0.0408,
+		"ambiguousCases": 12,
+		"guessedRate": 0.0132,
+		"levels": {
+			"exact": 894,
+			"fuzzy": 5,
+			"guessed": 12
+		},
+		"sources": {
+			"regex": 206,
+			"alias": 700,
+			"fuzzy": 5,
+			"pos": 0
+		},
+		"fields": {
+			"dim": {
+				"precision": null,
+				"recall": 1,
+				"tp": 32,
+				"fp": 0,
+				"fn": 0
+			},
+			"filter.isNewConstruction": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 2,
+				"fp": 0,
+				"fn": 0
+			},
+			"filter.isOpenHousesOnly": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 1,
+				"fp": 0,
+				"fn": 0
+			},
+			"filter.maxBed": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 3,
+				"fp": 0,
+				"fn": 0
+			},
+			"filter.maxHoa": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 8,
+				"fp": 0,
+				"fn": 0
+			},
+			"filter.maxPrice": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 62,
+				"fp": 0,
+				"fn": 0
+			},
+			"filter.maxSqft": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 2,
+				"fp": 0,
+				"fn": 0
+			},
+			"filter.maxYear": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 1,
+				"fp": 0,
+				"fn": 0
+			},
+			"filter.minBath": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 9,
+				"fp": 0,
+				"fn": 0
+			},
+			"filter.minBed": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 18,
+				"fp": 0,
+				"fn": 0
+			},
+			"filter.minLot": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 5,
+				"fp": 0,
+				"fn": 0
+			},
+			"filter.minPrice": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 9,
+				"fp": 0,
+				"fn": 0
+			},
+			"filter.minSqft": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 4,
+				"fp": 0,
+				"fn": 0
+			},
+			"filter.minYear": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 1,
+				"fp": 0,
+				"fn": 0
+			},
+			"filter.propertyTypes": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 63,
+				"fp": 0,
+				"fn": 0
+			},
+			"filter.searchPropertyStatus": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 13,
+				"fp": 0,
+				"fn": 0
+			},
+			"label": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 267,
+				"fp": 0,
+				"fn": 0
+			},
+			"metric": {
+				"precision": null,
+				"recall": 1,
+				"tp": 22,
+				"fp": 0,
+				"fn": 0
+			},
+			"place": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 144,
+				"fp": 0,
+				"fn": 0
+			},
+			"stance": {
+				"precision": null,
+				"recall": 1,
+				"tp": 6,
+				"fp": 0,
+				"fn": 0
+			},
+			"why": {
+				"precision": null,
+				"recall": 1,
+				"tp": 5,
+				"fp": 0,
+				"fn": 0
+			}
+		}
+	},
+	"holdout": {
+		"cases": 89,
+		"exact": 1,
+		"place": {
+			"right": 60,
+			"wrong": 0,
+			"missed": 0,
+			"rightRate": 1
+		},
+		"falsePositiveRate": 0,
+		"ambiguityRate": 0.0149,
+		"ambiguousCases": 1,
+		"guessedRate": 0.0047,
+		"levels": {
+			"exact": 208,
+			"fuzzy": 4,
+			"guessed": 1
+		},
+		"sources": {
+			"regex": 46,
+			"alias": 163,
+			"fuzzy": 4,
+			"pos": 0
+		},
+		"fields": {
+			"dim": {
+				"precision": null,
+				"recall": 1,
+				"tp": 5,
+				"fp": 0,
+				"fn": 0
+			},
+			"filter.isNewConstruction": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 1,
+				"fp": 0,
+				"fn": 0
+			},
+			"filter.isOpenHousesOnly": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 1,
+				"fp": 0,
+				"fn": 0
+			},
+			"filter.maxPrice": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 12,
+				"fp": 0,
+				"fn": 0
+			},
+			"filter.minBath": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 3,
+				"fp": 0,
+				"fn": 0
+			},
+			"filter.minBed": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 7,
+				"fp": 0,
+				"fn": 0
+			},
+			"filter.minPrice": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 1,
+				"fp": 0,
+				"fn": 0
+			},
+			"filter.minYear": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 1,
+				"fp": 0,
+				"fn": 0
+			},
+			"filter.propertyTypes": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 8,
+				"fp": 0,
+				"fn": 0
+			},
+			"filter.searchPropertyStatus": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 2,
+				"fp": 0,
+				"fn": 0
+			},
+			"label": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 75,
+				"fp": 0,
+				"fn": 0
+			},
+			"metric": {
+				"precision": null,
+				"recall": 1,
+				"tp": 3,
+				"fp": 0,
+				"fn": 0
+			},
+			"place": {
+				"precision": 1,
+				"recall": 1,
+				"tp": 39,
+				"fp": 0,
+				"fn": 0
+			},
+			"stance": {
+				"precision": null,
+				"recall": 1,
+				"tp": 4,
+				"fp": 0,
+				"fn": 0
+			},
+			"why": {
+				"precision": null,
+				"recall": 1,
+				"tp": 3,
+				"fp": 0,
+				"fn": 0
+			}
+		}
+	},
+	"latencyMs": {
+		"p50": 0.521,
+		"p95": 1.716,
+		"n": 466
+	}
+}

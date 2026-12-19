@@ -2,6 +2,7 @@
 
 .shifter {
 	--shifter-height: 200px;
+	--shifter-item-width: 280px;
 	position: relative;
 	width: 100%;
 	max-width: 100%;
@@ -55,7 +56,7 @@
 
 	// Slotted cards (e.g. Article): the card owns its size and look.
 	&.cards .shifter-scroller > * {
-		flex: 0 0 var(--item-width, auto);
+		flex: 0 0 var(--shifter-item-width);
 		min-width: 0;
 		height: auto;
 		padding: 0;

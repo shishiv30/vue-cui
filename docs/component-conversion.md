@@ -104,8 +104,8 @@ Worked examples: `client/src/components/Grid.stories.ts`, `client/src/components
 | Plugin | `client/js/plugins/_header.js`              |
 | Data   | `server/ejs/comp_header.js` `getHeaderData` |
 | Model  | `client/src/components/headerModel.ts`      |
-| Vue    | `client/src/components/Header.vue`          |
-| Story  | `client/src/components/Header.stories.ts`   |
+| Vue    | `client/src/components/PageHeader.vue`          |
+| Story  | `client/src/components/PageHeader.stories.ts`   |
 
 `HeaderUiModel`: optional `search`, `menu` (`{ text, href, children? }`), `sticky`, `className` (for example `major active`). Overlay and the menu button toggle `body-expand-header` and lock scroll below 640px. One submenu is open at a time. Scroll down adds `header-close`.
 
@@ -220,7 +220,7 @@ Directive with one shared `div.autocomplete-list` and one `div.autocomplete-over
 - While open, `html.autocomplete-open` locks page scrolling. Lock on `html`, not `body`: `html` is the scrolling element in this app.
 - The list copies the input's color, background, border and radius into `--autocomplete-list-*` variables, so the two read as one box. Its position comes from `--autocomplete-top`, `--autocomplete-bottom`, `--autocomplete-left` and `--autocomplete-width`, so a `listClass` can replace the layout.
 
-Worked example, the Header search (`client/src/components/Header.vue`):
+Worked example, the Header search (`client/src/components/PageHeader.vue`):
 
 ```vue
 <input v-autocomplete="searchSource" @autocomplete-select="goToGeo" />

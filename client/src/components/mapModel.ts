@@ -78,6 +78,8 @@ export interface MapMoved {
 	center: MapLatLng;
 	ne: MapLatLng;
 	sw: MapLatLng;
+	/** true: a user pan or zoom. false: a program fit or move (keeps the open card). */
+	byUser?: boolean;
 }
 
 /** Min/max lat/lng over every ring point; `null` when there are no points. */

@@ -71,15 +71,6 @@ function getGeoSections(geo, geoIds) {
 	};
 }
 
-/** Listing status in search-filter terms: rental, for sale (active / pending) or sold (anything else). */
-function listingStatusOf(meta) {
-	if (meta.isRental) {
-		return 'rental';
-	}
-	const name = String(meta.listingStatus?.name || '').toUpperCase();
-	return name && name !== 'ACTIVE' && name !== 'PENDING' ? 'sold' : '';
-}
-
 function getSeo(geo, placeName) {
 	const place = placeName || 'Property';
 	const typePart = geo && geo.type ? `${geo.type} ` : '';
@@ -153,9 +144,7 @@ export default {
 					: '';
 			if (listGeoPath) {
 				geo = getGeoByPath(listGeoPath);
-				// path status (`/sold`) wins; else the listing's own status. URL filters stay.
-				status = status || listingStatusOf(meta);
-				filter = { ...filter, ...getFilterByQuery({ 'propertyStatus[]': status }) };
+				// zip search with no default filter: the path status (`/sold`) and the url query only
 			}
 		}
 		// `/property/search?ne=..&sw=..&zoom=..`: no geo, the map viewport is the search.

@@ -434,7 +434,13 @@ export type GeoCandidate = {
 	upper: boolean;
 	corrected: boolean;
 };
-export type GeoMention = { item: GeoItem; score: number; parts: GeoCandidate[] };
+export type GeoMention = {
+	item: GeoItem;
+	score: number;
+	parts: GeoCandidate[];
+	/** Close same-type places in other states that no signal could split; the picked item is first. */
+	choices?: GeoItem[];
+};
 export type MentionWord = {
 	norm: string;
 	upper: boolean;
@@ -449,6 +455,11 @@ const WORD_CODES = new Set(GEO_WORD_CODES);
 const MIN_MENTION_SCORE = 4;
 /** Mentions this far below the best one are side noise ("happy" in "so happy … austin tx"). */
 const MENTION_SPREAD = 1.5;
+/**
+ * Two same-name places in different states are "close" (a real choice, not a guess) when their
+ * scores differ by less than this (log10 population scale: 1.0 = 10x population). Tuned on `npm run eval:geo`.
+ */
+export const AMBIGUITY_GAP = 1.0;
 
 /**
  * Longest-first runs (up to 4 words) of consecutive words that name a geo. A null word breaks runs.
@@ -503,6 +514,8 @@ export function pickGeoMentions(
 	dropped?: GeoMention[],
 	/** Score added per candidate from its context (e.g. "prefer X" +, "not X" −). */
 	boost: (c: GeoCandidate, item: GeoItem) => number = () => 0,
+	/** Splits close places by a signal (user location, previous search, geo alias); undefined = no signal. */
+	resolve?: (c: GeoCandidate, items: GeoItem[]) => GeoItem | undefined,
 ): GeoMention[] {
 	const states = new Set(
 		cands.flatMap((c) => c.items.filter((i) => i.type === 'state').map((i) => i.state)),
@@ -532,11 +545,26 @@ export function pickGeoMentions(
 		if (state) return { item: state, score: score(state, c), parts: [c] };
 		let item = c.items[0];
 		let top = -Infinity;
-		for (const i of c.items) {
-			const v = score(i, c);
-			if (v > top) [item, top] = [i, v];
-		}
-		return { item, score: top, parts: [c] };
+		const scored = c.items.map((i) => ({ i, v: score(i, c) }));
+		for (const { i, v } of scored) if (v > top) [item, top] = [i, v];
+		// Close same-type places in other states: a signal picks one, else both go back as a choice.
+		const close = scored.filter(
+			(x) =>
+				x.i.type === item.type &&
+				x.i.state !== item.state &&
+				item.type !== 'state' &&
+				x.v >= MIN_MENTION_SCORE &&
+				top - x.v < AMBIGUITY_GAP,
+		);
+		if (!close.length) return { item, score: top, parts: [c] };
+		// One option per state: the best-scoring place of each.
+		const opts = [item];
+		for (const x of close.sort((a, b) => b.v - a.v))
+			if (!opts.some((o) => o.state === x.i.state)) opts.push(x.i);
+		if (opts.length < 2) return { item, score: top, parts: [c] };
+		const pick = resolve?.(c, opts);
+		if (pick) return { item: pick, score: scored.find((x) => x.i === pick)!.v, parts: [c] };
+		return { item, score: top, parts: [c], choices: opts };
 	});
 	// A guarded noise word ("a lake in michigan") is no place, so it never hides the state.
 	const places = best.filter(

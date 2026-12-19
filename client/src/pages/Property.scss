@@ -198,41 +198,33 @@ $case-2: 'screen and (min-width: #{$screen-sm-min}), screen and (orientation: la
 	grid-area: map;
 }
 
-// Chat panel (GeoCanvas): fills the viewport under the nav, like the map; X top right.
-.result-chat {
+// Chat panel (GeoCanvas root): fills the viewport under the nav, like the map; X top right.
+// Like `.map`: fill the panel, not the screen (/geo is fixed full screen with a results column).
+.geo-merge.result-chat {
 	grid-area: chat;
 	position: relative;
-	display: flex;
-	flex-direction: column;
+	inset: auto;
+	width: 100%;
 	height: calc(100dvh - var(--sticky-top));
 	min-height: 160px;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: minmax(0, 1fr);
+	container-type: inline-size;
 
-	// Like `.map`: fill the panel, not the screen (/geo is fixed full screen with a results column).
-	> .geo-merge {
-		position: relative;
-		inset: auto;
-		flex: 1 1 auto;
-		width: 100%;
-		min-height: 0;
-		grid-template-columns: minmax(0, 1fr);
-		grid-template-rows: minmax(0, 1fr);
-		container-type: inline-size;
-
-		.geo-canvas {
-			grid-row: 1;
-		}
-
-		.geo-canvas-rate {
-			position: absolute;
-		}
+	.geo-canvas {
+		grid-row: 1;
 	}
 
-	> .result-chat-close {
-		position: absolute;
-		top: var(--g2);
-		right: var(--g2);
-		z-index: 3;
+	// Two columns: sticky like the map (this rule comes later, so it must restate it).
+	@media #{$case-2} {
+		position: sticky;
+		top: var(--sticky-top);
+		align-self: start;
 	}
+}
+
+.geo-canvas {
+	background-color: var(--color-bg-l1);
 }
 
 .geo-info {
@@ -262,20 +254,16 @@ $case-2: 'screen and (min-width: #{$screen-sm-min}), screen and (orientation: la
 	// Card width of the list; --result-width follows it, so every view has the same column.
 	--list-item-width: 260px;
 
-	@media screen and (max-width: $screen-xs-max) {
-		--list-item-width: 260px;
-	}
-
 	@media (min-width: $screen-sm-min) and (max-width: $screen-sm-max) {
 		--list-item-width: 280px;
 	}
 
 	@media (min-width: $screen-md-min) and (max-width: $screen-md-max) {
-		--list-item-width: 330px;
+		--list-item-width: 300px;
 	}
 
 	@media screen and (min-width: $screen-lg-min) {
-		--list-item-width: 380px;
+		--list-item-width: 320px;
 	}
 
 	@include hidden-scrollbar();
