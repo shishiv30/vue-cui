@@ -12,6 +12,8 @@ module.exports = {
 		console: true,
 		workbox: true,
 		importScripts: true,
+		// Vite define (vite.config.ts)
+		__APP_BASE__: 'readonly',
 	},
 	plugins: ['unused-imports'],
 	extends: ['eslint:recommended', 'prettier'],

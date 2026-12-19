@@ -1,6 +1,6 @@
 <template>
 	<div ref="pageEl" :class="pageStatus">
-		<Header :model="header" />
+		<PageHeader :model="header" />
 		<Nav
 			v-model="filterValue"
 			:geo="geo"
@@ -25,7 +25,7 @@
 					class="btn"
 					type="button"
 					aria-label="Close map"
-					@click="detailMap = false"
+					@click="closeDetailMap"
 				>
 					<i class="icon-close" aria-hidden="true"></i>
 				</button>
@@ -52,17 +52,19 @@
 				</button>
 			</template>
 		</MapView>
-		<section v-if="chatOpen" class="result-chat">
-			<button
-				class="btn result-chat-close"
-				type="button"
-				aria-label="Close chat"
-				@click="closeChat"
-			>
-				<i class="icon-close" aria-hidden="true"></i>
-			</button>
-			<GeoCanvas :show-results="false" autofocus @node-click="onChatNode" />
-		</section>
+		<GeoCanvas
+			v-if="chatOpen"
+			class="result-chat"
+			:show-results="false"
+			autofocus
+			@node-click="onChatNode"
+		>
+			<template #actions>
+				<button class="btn" type="button" aria-label="Close chat" @click="closeChat">
+					<i class="icon-close" aria-hidden="true"></i>
+				</button>
+			</template>
+		</GeoCanvas>
 		<Detail
 			v-if="hasDetail"
 			:key="propertyId"
@@ -88,10 +90,10 @@
 			:show-reset="filtersActive"
 			:heading="heading"
 			:as-heading="!detail"
-			:in-detail="inDetail"
 			:view-href="viewHref"
 			:view="view"
 			:show-list="!detailMap"
+			:in-detail="inDetail"
 			:page-index="pageIndex"
 			:page-size="pageSize"
 			:total-count="articleTotalCount"
@@ -118,7 +120,7 @@ import debounce from 'lodash/debounce.js';
 import { useRoute, useRouter } from 'vue-router';
 import { geoSectionUrl, usePropertyStore, type GeoSection, type GeoSectionView } from '../store';
 import Detail from '../components/Detail.vue';
-import Header from '../components/Header.vue';
+import PageHeader from '../components/PageHeader.vue';
 import Aside from './Aside.vue';
 import Nav from './Nav.vue';
 import PageFooter from './PageFooter.vue';
@@ -172,6 +174,7 @@ function listingSearchHref() {
 	}
 	const at = route.fullPath.indexOf('?');
 	const queryPart = at < 0 ? '' : route.fullPath.slice(at);
+	// no `/sold` in a listing url: the listing's own status (sold) applies
 	const status = listing.status || store.status || '';
 	const path = listing.roam
 		? `/property/search${STATUS_PATH[status] || ''}`
@@ -318,20 +321,45 @@ watch(
 
 // A listing url with a map box (`?ne&sw&zoom`) opens with the map beside it.
 const detailMap = ref(!!listingIdFromPath(route.path) && !!mapCoords.value);
+// Close the map beside a listing: only the view changes (grid). The listing stays open.
+function closeDetailMap() {
+	detailMap.value = false;
+	const query = { ...route.query };
+	['ne', 'sw', 'zoom'].forEach((key) => delete query[key]);
+	void router.replace({ path: route.path, query });
+}
 // Chat panel (GeoCanvas) over the current view; closing it shows that view again. Not in the url.
 const chatOpen = ref(false);
-// Close the chat: back to the view under it; with no prev view (opened direct on the map), the grid.
+// Close the chat: only the view changes (grid). The listing stays open.
 function closeChat() {
 	chatOpen.value = false;
-	if (view.value === 'map' && !window.history.state?.back && viewHref.value) {
+	if (inDetail.value) {
+		closeDetailMap();
+	} else if (view.value === 'map' && viewHref.value) {
 		void router.push(viewHref.value);
 	}
 }
 // Chat link or POI: run that search; the chat stays open. Geo / school clicks stay in the canvas panel.
 function onChatNode(event: GeoNodeClickEvent) {
 	if ((event.type === 'link' || event.type === 'poi') && event.href) {
-		void router.push(event.href);
+		void openSearch(event.href);
 	}
+}
+// Run a search. On a listing: the list and filter change, the listing and its view stay.
+async function openSearch(href: string) {
+	const listing = listingSearchFromPath(route.path);
+	if (!listing) {
+		void router.push(href);
+		return;
+	}
+	const [path, queryPart = ''] = href.split('?');
+	await loadSearch(href);
+	const { status } = splitStatusFromGeoPath(path.replace(/^\/property\/?/, ''));
+	const query = Object.fromEntries(new URLSearchParams(queryPart));
+	void router.replace({
+		path: propertyListingHref(listing.id, { roam: false, status }),
+		query,
+	});
 }
 // Query part of the current search ("?..." or ""), kept across view links.
 const query = computed(() => {
@@ -477,6 +505,8 @@ watch(showMap, (open) => {
 		startView.value = mapCoords.value;
 	}
 });
+// A `/search` url uses its ne/sw/zoom box (center, then zoom). Other urls fit the boundary, else the pins.
+const urlBox = computed(() => (/\/search(\/|$)/.test(route.path) ? startView.value : null));
 const mapModel = computed<MapUiModel>(() => ({
 	className: 'result-map',
 	// the card closes and opens by the user; until then a school search opens its pin, a listing detail wins
@@ -484,15 +514,15 @@ const mapModel = computed<MapUiModel>(() => ({
 		pickedId.value !== undefined
 			? (pickedId.value ?? undefined)
 			: (homeMarker.value?.id ?? poiMarker.value[0]?.id),
-	// a url viewport wins over fitting the boundary or the pins
-	fitMarkers: !startView.value,
+	// a search url viewport wins over fitting the boundary or the pins
+	fitMarkers: !urlBox.value,
 	fitKey: fitKey.value,
-	...(startView.value && {
+	...(urlBox.value && {
 		center: {
-			lat: (startView.value.ne.lat + startView.value.sw.lat) / 2,
-			lng: (startView.value.ne.lng + startView.value.sw.lng) / 2,
+			lat: (urlBox.value.ne.lat + urlBox.value.sw.lat) / 2,
+			lng: (urlBox.value.ne.lng + urlBox.value.sw.lng) / 2,
 		},
-		zoom: startView.value.zoom,
+		zoom: urlBox.value.zoom,
 	}),
 	gestureHandling: 'greedy',
 	disablePoi: true,
@@ -526,7 +556,12 @@ function searchUrl(extra: Record<string, string> = {}) {
 		value ? params.set(key, value) : params.delete(key),
 	);
 	const text = params.toString().replace(/%2C/g, ',');
-	return `${search.value.path}${text ? `?${text}` : ''}`;
+	// On a listing url the listing stays: its path keeps the search (`/search`, status).
+	const listing = listingSearchFromPath(route.path);
+	const path = listing
+		? propertyListingHref(listing.id, { roam: listing.roam, status: listing.status })
+		: search.value.path;
+	return `${path}${text ? `?${text}` : ''}`;
 }
 
 // Sort links in the result title (`?sort=&order=`, see helpers/filter.ts SORT_COLUMNS).
@@ -543,9 +578,6 @@ const SORTS = [
 	{ text: 'Recently updated', sort: 'updated', order: 'desc' },
 ];
 const sortOptions = computed(() => {
-	if (inDetail.value) {
-		return [];
-	}
 	const { sort = '', order = '', ne = '', sw = '', zoom = '' } = search.value.query;
 	// The map view stays open: keep its viewport.
 	const viewport = { ne, sw, zoom } as Record<string, string>;
@@ -661,8 +693,9 @@ let zoomLevel = mapCoords.value?.zoom ?? 12;
 function onZoomed(zoom: number) {
 	zoomLevel = zoom;
 }
-function onMoved({ center, ne, sw }: MapMoved) {
-	closePickedCard();
+function onMoved({ center, ne, sw, byUser }: MapMoved) {
+	// only a user move closes the card; a fit to the boundary or pins keeps it open
+	if (byUser) closePickedCard();
 	current.coords = { ne, sw, zoom: zoomLevel };
 	current.center = center;
 	checkBoundary();
@@ -862,13 +895,15 @@ function onFilterChange() {
 			});
 			return;
 		}
-		const { geoPath } = splitStatusFromGeoPath(search.value.path.replace(/^\/property\/?/, ''));
+		const split = splitStatusFromGeoPath(search.value.path.replace(/^\/property\/?/, ''));
+		// A bare `/property/sold` has no geo: the status is the whole path.
+		const geoPath = /^(sold|rentals)$/.test(split.geoPath) ? '' : split.geoPath;
 		void router.replace({ path: searchCanonicalPath(geoPath, status), query });
 	}, 200);
 }
 
-async function loadSearch() {
-	const href = listingSearchHref();
+async function loadSearch(target = '') {
+	const href = target || listingSearchHref();
 	const path = href.split('?')[0].replace(/\/+$/, '') || '/';
 	if (path === '/property' || matchPropertySpaRoute(path)?.id !== 'geo') {
 		return;

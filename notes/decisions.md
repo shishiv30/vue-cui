@@ -258,3 +258,24 @@ Entry format:
 - Why: commit 0c48b8d moved these lists from TS into data; the skill must point fixes there.
 - Files: `.claude/skills/geo-vocab-evolve/SKILL.md`
 - Approvals: user ☑
+
+## 2026-12-18 AST / light tree: skip
+
+- Status: decided (eval numbers)
+- What: no clause tree or per-chip scope. `npm run eval:geo`: 458 cases, tune failures = 0, exact 1.0. No scope failures to fix.
+- Why: R7 builds a tree only if most failures are scope problems; there are none. Conflict `why` codes cover negation, compare, change of mind and contrast without a tree.
+- Revisit: when the feedback loop shows scope failures.
+
+## 2026-12-18 Incremental parsing: skip
+
+- Status: decided (eval numbers)
+- What: no incremental parser, no cache. Parse latency p50 about 0.55 ms, p95 about 1.78 ms (node, `eval:geo`), far below the 2000 ms debounce in `GeoCanvas.vue`.
+- Why: R8 builds nothing when p95 is far below the debounce. Browser and NLP-worker timings are not measured yet; revisit if they show a high p95.
+
+## 2026-12-18 geo-vocab-evolve / geo-feedback-review use the eval and the holdout rule
+
+- Status: pending approval (docs-maintainer + one developer)
+- What: `.claude/skills/geo-vocab-evolve/SKILL.md` runs `npm run eval:geo -- --compare` and reads only `npm run eval:geo -- --tune-failures`; `.claude/skills/geo-feedback-review/SKILL.md` says promoted cases join the eval and holdout cases are never used to tune.
+- Why: the holdout score only means something if nobody tunes on it.
+- Files: `.claude/skills/geo-vocab-evolve/SKILL.md`, `.claude/skills/geo-feedback-review/SKILL.md`
+- Approvals: docs-maintainer ☐, developer ☐

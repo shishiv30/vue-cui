@@ -1,6 +1,6 @@
 <template>
 	<div class="page-trends">
-		<Header :model="header" />
+		<PageHeader :model="header" />
 		<nav v-if="breadcrumbLinks.length" class="breadcrumb" aria-label="breadcrumb">
 			<ul>
 				<li v-for="(link, index) in breadcrumbLinks" :key="index">
@@ -35,7 +35,7 @@
 import { computed, onMounted, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { usePropertyStore } from '../store';
-import Header from '../components/Header.vue';
+import PageHeader from '../components/PageHeader.vue';
 import { headerMock } from '../components/headerModel';
 import LinkGroups from './LinkGroups.vue';
 import Faq from '../components/Faq.vue';

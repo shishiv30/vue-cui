@@ -16,6 +16,7 @@
 			v-model="model"
 			:data="data"
 			align="right"
+			:main-filter="mainFilter"
 			@change="onChange"
 			@input="onInput"
 		/>
@@ -33,6 +34,8 @@ defineProps<{
 	data: GroupDropdownField[];
 	/** Shows a Reset button first, with this clickable tip below it. Empty hides both. */
 	tip?: string;
+	/** Field id whose chosen option names the Filter button, e.g. `propertyStatus`. */
+	mainFilter?: string;
 }>();
 
 const model = defineModel<GroupDropdownValue>({ default: () => ({}) });

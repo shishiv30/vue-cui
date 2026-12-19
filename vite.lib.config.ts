@@ -26,7 +26,7 @@ export default defineConfig({
 				'client/src/components/formEnumOption.ts',
 				'client/src/components/GroupDropdown.vue',
 				'client/src/components/groupdropdownModel.ts',
-				'client/src/components/Header.vue',
+				'client/src/components/PageHeader.vue',
 				'client/src/components/headerModel.ts',
 				'client/src/components/Layout.vue',
 				'client/src/components/layoutModel.ts',

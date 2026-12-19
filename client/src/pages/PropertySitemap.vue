@@ -1,6 +1,6 @@
 <template>
 	<div>
-		<Header :model="header" />
+		<PageHeader :model="header" />
 		<nav class="nav" aria-label="navigation">
 			<Breadcrumb :geo="geo" prefix="property/sitemap" />
 		</nav>
@@ -14,7 +14,7 @@ import { computed, onMounted, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { usePropertyStore } from '../store';
 import Breadcrumb from '../components/Breadcrumb.vue';
-import Header from '../components/Header.vue';
+import PageHeader from '../components/PageHeader.vue';
 import PageFooter from './PageFooter.vue';
 import Sitemap from '../components/Sitemap.vue';
 import { headerMock } from '../components/headerModel';

@@ -3,7 +3,7 @@
 		<div
 			ref="rootEl"
 			class="geo-canvas"
-			:class="{ 'panel-open': panel }"
+			:class="{ 'panel-open': panel, 'view-reply': view === 'reply' }"
 			@click="onClick"
 			@mousemove="onMove"
 		>
@@ -12,23 +12,25 @@
 				v-if="speechSupported"
 				type="button"
 				class="geo-canvas-mic"
-				:class="{ active: listening }"
+				:class="{ active: listening, typing: phase === 'typing' && !listening }"
 				:aria-label="listening ? 'Stop voice input' : 'Voice input'"
 				:aria-pressed="listening"
 				@click.stop="toggleSpeech"
 			>
 				<i v-if="!listening" class="icon-microphone" aria-hidden="true"></i>
+				<span class="geo-canvas-typing" aria-hidden="true"><i></i><i></i><i></i></span>
 			</button>
 			<label class="geo-canvas-input">
-				<span class="sr-only">Geo query: type a place and what you want to know, Enter to run</span>
 				<input
 					ref="inputEl"
 					type="text"
+					aria-label="Geo query: type a place and what you want to know, Enter to run"
+					placeholder="Type a place and what you want to know…"
 					autocomplete="off"
 					autocapitalize="off"
 					spellcheck="false"
 					@input="onInput"
-					@keydown.enter.prevent="machine.submit()"
+					@keydown.enter.prevent="submit"
 					@keydown.esc="closePanel"
 					@focus="warmNlp"
 				/>
@@ -46,11 +48,57 @@
 				</template>
 				<span v-else aria-live="polite">Thanks</span>
 			</div>
-			<p class="sr-only" aria-live="polite">{{ STATUS[phase] }} {{ liveText }}</p>
+			<div
+				v-if="choiceChip"
+				class="geo-canvas-choice"
+				role="group"
+				:aria-label="`Which ${choiceChip.original}?`"
+				@click.stop
+			>
+				<span>{{ choiceChip.original }}?</span>
+				<button
+					v-for="g in choiceChip.choices"
+					:key="g.path"
+					type="button"
+					class="btn small pill chip"
+					:class="{ selected: g.path === choiceChip.geo?.path }"
+					@click="pickChoice(g)"
+				>
+					{{ geoLabel(g) }}
+				</button>
+			</div>
+			<Radio v-model="view" class="geo-canvas-view" :data="VIEWS" />
+			<p class="sr-only" aria-live="polite">{{ announced }}</p>
+			<p
+				v-if="reply && view === 'reply'"
+				class="geo-canvas-reply"
+				:class="[reply.tone, { typing: shown < replyText.length }]"
+			>
+				<template v-for="(seg, i) in shownSegments" :key="i">
+					<component
+						:is="seg.href ? 'a' : 'button'"
+						v-if="seg.chipId"
+						:href="seg.href"
+						:type="seg.href ? undefined : 'button'"
+						class="geo-canvas-key"
+						:class="seg.kind"
+						@click.stop.prevent="onKey(seg)"
+						@mouseenter="scene?.focus(seg.chipId)"
+						@mouseleave="onKeyLeave"
+						@focus="scene?.focus(seg.chipId)"
+						@blur="scene?.focus('')"
+					>
+						{{ seg.text }}
+					</component>
+					<template v-else>{{ seg.text }}</template>
+				</template>
+			</p>
 			<ul class="geo-canvas-a11y" aria-label="Keywords and results">
-				<li v-for="chip in bench" :key="chip.id">
+				<li v-for="chip in view === 'rows' ? bench : []" :key="chip.id">
 					<button
 						type="button"
+						class="chip"
+						:class="{ fuzzy: chip.level === 'fuzzy' }"
 						@focus="scene?.focus(chip.id)"
 						@blur="scene?.focus('')"
 						@click.stop="openBench(chip.id)"
@@ -113,7 +161,7 @@
 						<h3>Matched by</h3>
 						<p>
 							“{{ panel.chip.original }}”
-							<span v-if="panel.chip.corrected"> → {{ panel.chip.label }}</span>
+							<span v-if="panel.chip.level === 'fuzzy'"> → {{ panel.chip.label }}</span>
 						</p>
 					</section>
 					<section v-if="panel.profile">
@@ -185,12 +233,18 @@
 				</div>
 			</section>
 		</section>
+		<!-- Overlay controls in the top right corner (e.g. a close button), like Map. -->
+		<div v-if="$slots.actions" class="geo-actions">
+			<slot name="actions"></slot>
+		</div>
 	</section>
 </template>
 
 <script setup lang="ts">
-import { ref, computed, shallowRef, onMounted, onBeforeUnmount } from 'vue';
+import debounce from 'lodash/debounce.js';
+import { ref, computed, shallowRef, watch, onMounted, onBeforeUnmount } from 'vue';
 import Article from './Article.vue';
+import Radio from './Radio.vue';
 import { formatShortNumber } from '../../js/core/format.js';
 import { mapSchoolToArticle } from '../../../helpers/article';
 import {
@@ -212,7 +266,7 @@ import { parseSchoolQuery, schoolNameWords, type SchoolQuery } from '../../../he
 import { syncPois, findAnchorsOffline, findByCategoryOffline } from '../utils/poiCache';
 import { locateUser, storedUserCity, userPoint } from '../utils/userLocation';
 import { showToast } from './toastModel';
-import { poiHref, midpointOf, type PoiQuery } from '../../../helpers/poiSearch';
+import { poiHref, midpointOf, nearestFirst, type PoiQuery } from '../../../helpers/poiSearch';
 import type { SchoolRow } from '../../../helpers/schoolSync';
 import type { GeoItem } from '../../../helpers/geoQuery';
 import { METRICS } from '../../../data/comps/geoCanvasVocab.js';
@@ -223,6 +277,8 @@ import {
 	type Chip,
 	type Parsed,
 } from '../../../helpers/geoCanvas/extract';
+import { buildReply, type Segment } from '../../../helpers/geoCanvas/reply';
+import { segmentHref, type ReplyLinkCtx } from '../../../helpers/geoCanvas/replyLinks';
 import { toFeedbackOutput, type FeedbackRating } from '../../../helpers/geoCanvas/feedback';
 import { addRuntimePlace, type PlaceLookups } from '../../../helpers/geoCanvas/runtimePlace';
 import { createQueryMachine, type Phase } from './geoCanvas/queryMachine';
@@ -237,7 +293,6 @@ import { geoPrior, rememberPick } from './geoCanvas/learn';
 import { tokenStats, type TokenStats } from './geoCanvas/tokens';
 import {
 	createScene,
-	STATUS,
 	type Scene,
 	type ResultInput,
 	type GeoNodeInput,
@@ -282,6 +337,7 @@ async function useMyLocation() {
 	} catch (err) {
 		// The browser asks only once per site: after a "Block" it fails at once with no pop-up.
 		const code = (err as GeolocationPositionError | null)?.code;
+		locationDenied.value = true;
 		showToast(
 			code === 1
 				? 'Location is blocked for this site. Allow it in the browser (lock icon in the address bar) and try again'
@@ -293,10 +349,145 @@ async function useMyLocation() {
 }
 /** Set after mount so SSR markup stays the same. */
 const translatable = ref(false);
+// Reply state (browser only: SSR renders no reply). Offline = the browser says so, or a fetch failed.
+const browserOnline = ref(true);
+const fetchFailed = ref(false);
+const geoReady = ref(false);
+const nlpFailed = ref(false);
+const locationDenied = ref(false);
+const replyError = ref<'network' | 'translate' | null>(null);
+/** What the reply is about: the last parse (null: nothing parsed) and its text; null: no reply yet. */
+const replyInput = shallowRef<{ parsed: Parsed | null; raw: string } | null>(null);
+let waitingForGeo = false;
+const onOnline = () => {
+	browserOnline.value = true;
+	fetchFailed.value = false;
+};
+const onOffline = () => (browserOnline.value = false);
+const failedFetch = () => {
+	fetchFailed.value = true;
+	return null;
+};
 // Input language: always auto (the picker is hidden).
 const lang = 'auto';
 const parsed = shallowRef<Parsed | null>(null);
+/** Places of the last search (parser signal after user location) and the user's pick from a choice. */
+let previousPlaces: GeoItem[] = [];
+/** A place the parser could not split (two close same-name places): ask, do not guess. */
+const choiceChip = computed(() =>
+	parsed.value?.chips.find((c) => c.kind === 'place' && !c.supersededBy && c.choices?.length),
+);
+function pickChoice(geo: GeoItem) {
+	previousPlaces = [geo];
+	machine.input(rawText.value, true);
+	machine.submit();
+}
 const matches = shallowRef<Match[]>([]);
+const reply = computed(() => {
+	const r = replyInput.value;
+	if (!r) return null;
+	const done = phase.value === 'completed' || phase.value === 'noMatch';
+	return buildReply(r.parsed, r.raw, {
+		online: browserOnline.value && !fetchFailed.value,
+		geoReady: geoReady.value,
+		resultCount: done ? matches.value.length : null,
+		error: replyError.value,
+		userGeoDenied: locationDenied.value,
+		nlpFailed: nlpFailed.value,
+	});
+});
+// Views: Chat (the friendly reply, default) or Debug (the bench + raw rows). Remembered in the browser.
+const VIEWS = [
+	{ value: 'reply', text: 'Chat' },
+	{ value: 'rows', text: 'Debug' },
+];
+const VIEW_KEY = 'geoCanvasView';
+const view = ref<'reply' | 'rows'>('reply');
+watch(view, (v) => {
+	scene.value?.setMode(v);
+	try {
+		localStorage.setItem(VIEW_KEY, v);
+	} catch {
+		// private mode: the choice lasts for this visit only
+	}
+});
+
+/** The reply as one list of segments (sentences joined by a space) and the typing reveal over it. */
+/** A reply keyword with its search page link (computed once per reply, not per render). */
+type KeySegment = Segment & { href?: string };
+const replySegments = computed<KeySegment[]>(() =>
+	(reply.value?.segments || [])
+		.flatMap((segs, i) => (i ? [{ text: ' ' }, ...segs] : segs))
+		.map((seg) => (seg.chipId ? { ...seg, href: segmentHref(seg, replyLinks.value) } : seg)),
+);
+const replyText = computed(() => replySegments.value.map((s) => s.text).join(''));
+const shown = ref(0);
+let typingTimer: ReturnType<typeof setInterval> | undefined;
+let reducedMotion = false;
+const TYPE_MS = 18;
+const TYPE_CHARS = 2;
+const shownSegments = computed(() => {
+	let left = shown.value;
+	const out: KeySegment[] = [];
+	for (const seg of replySegments.value) {
+		if (left <= 0) break;
+		out.push(left >= seg.text.length ? seg : { ...seg, text: seg.text.slice(0, left) });
+		left -= seg.text.length;
+	}
+	return out;
+});
+// A new reply restarts the typing; text that only grows (the result note arrives) keeps typing on.
+watch(replyText, (next, prev) => {
+	clearInterval(typingTimer);
+	let same = 0;
+	while (same < next.length && same < prev.length && next[same] === prev[same]) same++;
+	shown.value = reducedMotion || view.value === 'rows' ? next.length : Math.min(shown.value, same);
+	if (shown.value >= next.length) return;
+	typingTimer = setInterval(() => {
+		shown.value = Math.min(next.length, shown.value + TYPE_CHARS);
+		if (shown.value >= next.length) clearInterval(typingTimer);
+	}, TYPE_MS);
+});
+
+/** Screen readers hear the full reply once, when the search settles (not while it types or runs). */
+const announced = computed(() =>
+	['idle', 'completed', 'noMatch', 'error'].includes(phase.value) ? replyText.value : '',
+);
+/** Hover ends: keep the canvas focus while the button itself still has keyboard focus. */
+function onKeyLeave(e: MouseEvent) {
+	if (e.currentTarget !== document.activeElement) scene.value?.focus('');
+}
+
+/** A keyword in the reply: a place opens its panel, a filter its links, the other choice re-runs the search. */
+function onKey(seg: KeySegment) {
+	const id = seg.chipId!;
+	// A search page link: the host navigates, like a panel link.
+	if (seg.href) {
+		const path = seg.geoPath || replyLinks.value?.chipGeo.get(id);
+		const geo =
+			matches.value.find((m) => m.geo.path === path)?.geo || matches.value[0]?.geo || null;
+		emit('nodeClick', { type: 'link', href: seg.href, geo, filterId: seg.kind!, label: seg.text });
+		return;
+	}
+	if (seg.kind === 'choice') {
+		const geo = parsed.value?.chips
+			.find((c) => c.id === id)
+			?.choices?.find((g) => g.path === seg.geoPath);
+		if (geo) pickChoice(geo);
+	} else if (seg.kind === 'place' && matches.value.find((m) => m.chip.id === id)?.detail) {
+		openResult(id);
+	} else openBench(id);
+}
+
+/** Search page link of each reply keyword (set after a search). */
+const replyLinks = shallowRef<ReplyLinkCtx | null>(null);
+
+/** Enter: an empty box gets a friendly nudge, text runs now. */
+function submit() {
+	if (inputEl.value!.value.trim()) return machine.submit();
+	replyError.value = null;
+	replyInput.value = { parsed: null, raw: '' };
+}
 /** Schools of the matched places (or found by name) for the school words of the query. */
 const schools = shallowRef<SchoolRow[]>([]);
 /** School rows as no-photo cards: rating circle, level, district. */
@@ -337,6 +528,8 @@ function anchorTo(id: string) {
 }
 let frame = 0;
 let observer: ResizeObserver | undefined;
+let cancelFit: (() => void) | undefined;
+const RESIZE_DEBOUNCE_MS = 500;
 let themeObserver: MutationObserver | undefined;
 
 const bench = computed(() => (parsed.value ? benchChips(parsed.value) : []));
@@ -364,16 +557,6 @@ function openCard(item: GeoItem) {
 }
 
 const detailMatches = computed(() => matches.value.filter((m) => m.detail));
-const liveText = computed(() => {
-	if (phase.value === 'completed') {
-		const s = stats.value;
-		const saved = s ? `, about ${s.saved} of ${s.rawTokens} tokens saved` : '';
-		return `${matches.value.length} places matched: ${matches.value.map((m) => geoLabel(m.geo)).join(', ')}${saved}`;
-	}
-	return parsed.value && phase.value !== 'typing'
-		? `keywords: ${bench.value.map((c) => c.label).join(', ')}`
-		: '';
-});
 /** Geo path → its named anchor's top POI id: the geo's links carry it as `poi[]`. */
 const anchorPoiIds = new Map<string, string>();
 function withAnchorPoi(href: string, geoPath: string) {
@@ -444,6 +627,9 @@ function rate(rating: FeedbackRating) {
 	if (!searched) machine.input('');
 }
 
+let lastRaw = '';
+/** Any letter outside Latin script (CJK, Cyrillic, Arabic…): what the translator must handle. */
+const NON_LATIN = /[^\p{Script=Latin}\P{L}]/u;
 const machine = createQueryMachine({
 	debounceMs: 2000,
 	onPhase(next) {
@@ -451,9 +637,20 @@ const machine = createQueryMachine({
 		scene.value?.setPhase(next);
 		// A search started (auto or Enter): voice input stops.
 		if (next === 'converting') speech?.stop();
+		if (next === 'typing' || next === 'converting') {
+			replyError.value = null;
+			fetchFailed.value = false;
+			locationDenied.value = false;
+			replyInput.value = null;
+			replyLinks.value = null;
+		}
 		if (next === 'typing') {
 			rated.value = '';
 			schools.value = [];
+		}
+		if (next === 'error') {
+			replyError.value = 'network';
+			replyInput.value = { parsed: null, raw: lastRaw };
 		}
 		if (next === 'typing' || next === 'idle') {
 			parsed.value = null;
@@ -463,12 +660,31 @@ const machine = createQueryMachine({
 		}
 	},
 	async run(raw, ctx) {
+		lastRaw = raw;
 		ctx.phase('converting');
+		if (!geoReady.value) {
+			// The place data is still loading: say so, and run again once it is in.
+			waitingForGeo = true;
+			replyInput.value = { parsed: null, raw };
+			ctx.phase('idle');
+			return;
+		}
 		const text = translatable.value ? await toEnglishQuery(raw, lang) : raw;
 		if (ctx.stale()) return;
+		if (text === raw && translatable.value && NON_LATIN.test(raw)) {
+			// Translation gave nothing back: ask for English instead of guessing.
+			replyError.value = 'translate';
+			replyInput.value = { parsed: null, raw };
+			ctx.phase('idle');
+			return;
+		}
 		const tags = await tagQuery(text);
 		if (ctx.stale()) return;
-		const result = extractQuery(text, tags, geoIndexOffline(), geoPrior);
+		nlpFailed.value = !tags;
+		const result = extractQuery(text, tags, geoIndexOffline(), geoPrior, {
+			user: userGeo.value,
+			previous: previousPlaces,
+		});
 		const schoolQuery = parseSchoolQuery(text);
 		// No place typed: anchor, school name or the user's city (shared with the feedback replay).
 		const source = await addRuntimePlace(result, text, userGeo.value, placeLookups, ctx.stale);
@@ -482,9 +698,11 @@ const machine = createQueryMachine({
 			if (ctx.stale()) return;
 		}
 		if (source === 'none') {
+			replyInput.value = { parsed: result, raw };
 			ctx.phase('idle');
 			return;
 		}
+		replyInput.value = { parsed: result, raw };
 		lastInput = { raw, query: text, tagged: !!tags?.length };
 		rated.value = '';
 		parsed.value = result;
@@ -527,6 +745,7 @@ const machine = createQueryMachine({
 		if (!(await ctx.wait(parseShown))) return;
 		ctx.phase('matching');
 		matches.value = found;
+		if (found.length) previousPlaces = found.map((m) => m.geo);
 		const [schoolsByGeo, profilesOf, poisByGeo] = await work;
 		if (ctx.stale()) return;
 		nodeEvents.clear();
@@ -539,6 +758,7 @@ const machine = createQueryMachine({
 		const linkNodes: LinkNodeInput[] = [];
 		// The first filter link of a geo ("rent", or "all filters") is the root of its nearby list.
 		const rootOf = new Map<string, string>();
+		const rootHref = new Map<string, string>();
 		schoolFilter.value = '';
 		found.forEach((m, i) => {
 			if (linkNodes.some((l) => l.geoId === m.geo.path)) return;
@@ -556,9 +776,25 @@ const machine = createQueryMachine({
 				linkNodes.push({ id, geoId: m.geo.path, label: l.label.split(' · ').slice(1).join(' · ') });
 				if (rootOf.has(m.geo.path)) continue;
 				rootOf.set(m.geo.path, id);
+				rootHref.set(m.geo.path, l.href);
 				if (!schoolFilter.value) schoolFilter.value = l.href.split('?')[1] || '';
 			}
 		});
+		const firstPoi = [...poisByGeo.values()].find((list) => list.length)?.[0];
+		replyLinks.value = {
+			geoHref: rootHref,
+			chipGeo: new Map(found.map((m) => [m.chip.id, m.geo.path])),
+			poiHref: firstPoi && poiHref(firstPoi, firstPoi.miles),
+			choiceHref: new Map(
+				result.chips
+					.flatMap((c) => c.choices || [])
+					.map((g) => {
+						const href = buildFilterLinks(result, g, null).find((l) => l.href)?.href;
+						return [g.path, href ? withAnchorPoi(href, g.path) : ''];
+					})
+					.filter(([, href]) => href) as [string, string][],
+			),
+		};
 		// Top schools hang under the root filter link as info nodes: a pick shows the school's article.
 		for (const [geoId, list] of schoolsByGeo) {
 			for (const s of list.slice(0, SCHOOL_NODES)) {
@@ -646,6 +882,7 @@ async function findSchools(text: string, q: SchoolQuery, found: Match[]) {
 		await syncSchools([...new Set(found.map((m) => m.geo.state))]);
 	} catch {
 		// offline: search what is stored
+		fetchFailed.value = true;
 	}
 	const name = schoolNameWords(
 		text,
@@ -678,7 +915,7 @@ const placeLookups: PlaceLookups = {
 		if (q.level?.length) query.set('level', q.level.join(','));
 		const found = await fetch(`/api/school/find?${query}`)
 			.then((r) => (r.ok ? r.json() : null))
-			.catch(() => null);
+			.catch(failedFetch);
 		const row: SchoolRow | undefined = found?.rows?.[0];
 		if (!row) return undefined;
 		await syncSchools([row.state]).catch(() => {});
@@ -699,7 +936,7 @@ async function anchorPlace(name: string, near: GeoItem | null): Promise<GeoItem 
 	}
 	const data = await fetch(`/api/poi/anchor?${query}`)
 		.then((r) => (r.ok ? r.json() : null))
-		.catch(() => null);
+		.catch(failedFetch);
 	const row = data?.rows?.[0];
 	return row ? findGeoOffline(`${row.city} ${row.state}`) || null : null;
 }
@@ -723,13 +960,17 @@ async function findPois(q: PoiQuery, found: Match[]) {
 	if (q.kind === 'category' && q.name) return byGeo;
 	const states = [...new Set(found.map((m) => m.geo.state))];
 	// offline: search what is stored. Schools sync alongside, for a name no POI has ("Harker").
-	const schools = q.kind === 'anchor' ? syncSchools(states).catch(() => {}) : null;
-	await syncPois(states).catch(() => {});
+	const schools = q.kind === 'anchor' ? syncSchools(states).catch(failedFetch) : null;
+	await syncPois(states).catch(failedFetch);
 	for (const m of found) {
 		let rows: { id: string; name: string; lat: string; lng: string }[] =
 			q.kind === 'anchor'
-				? findAnchorsOffline(q.name!, m.geo.state, m.geo, POI_NODES)
-				: findByCategoryOffline(q.categoryIds, m.geo.state, m.geo, CATEGORY_MILES, POI_NODES);
+				? findAnchorsOffline(q.name!, m.geo.state, m.geo, 50)
+				: findByCategoryOffline(q.categoryIds, m.geo.state, m.geo, CATEGORY_MILES, 50);
+		// Anchor: researched office, then name match, then nearest the user (else the place
+		// center). A kind of place: nearest only.
+		const name = q.kind === 'anchor' ? q.name : undefined;
+		rows = nearestFirst(rows, userGeo.value || m.geo, name).slice(0, POI_NODES);
 		if (!rows.length && schools) {
 			await schools;
 			rows = filterSchoolsOffline({ name: q.name!.split(' ') }, m.geo.state)
@@ -792,6 +1033,7 @@ function toggleSpeech() {
 
 function onInput() {
 	rawText.value = inputEl.value!.value;
+	if (!rawText.value.trim()) replyInput.value = null;
 	machine.input(inputEl.value!.value);
 }
 
@@ -801,7 +1043,7 @@ function profileOf(path: string) {
 			path,
 			fetch(`/api/geo/profile/${path}`)
 				.then((r) => (r.ok ? r.json() : null))
-				.catch(() => null),
+				.catch(failedFetch),
 		);
 	}
 	return profiles.get(path)!;
@@ -916,22 +1158,36 @@ function onMove(e: MouseEvent) {
 // (rAF itself stops while the tab is hidden.)
 const BUSY_MS = 1000 / 60 - 2;
 const IDLE_MS = 1000 / 12 - 2;
+// The ambient backdrop drifts slowly: 30 fps is smooth enough and halves the idle cost.
+const AMBIENT_MS = 1000 / 30 - 2;
 let drawnAt = 0;
 function loop(now: number) {
 	frame = requestAnimationFrame(loop);
 	const input = inputEl.value!;
 	scene.value!.setRaw(input.value, input.selectionStart ?? 0, input.selectionEnd ?? 0, now);
-	if (now - drawnAt < (scene.value!.busy(now) ? BUSY_MS : IDLE_MS)) return;
+	const s = scene.value!;
+	const budget = s.busy(now) ? BUSY_MS : s.ambientActive() ? AMBIENT_MS : IDLE_MS;
+	if (now - drawnAt < budget) return;
 	drawnAt = now;
-	scene.value!.draw(now);
+	s.draw(now);
 }
 
 onMounted(async () => {
 	const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	reducedMotion = reduced;
 	scene.value = createScene(canvasEl.value!, reduced);
+	try {
+		view.value = localStorage.getItem(VIEW_KEY) === 'rows' ? 'rows' : 'reply';
+	} catch {
+		// storage blocked: keep the default
+	}
+	scene.value.setMode(view.value);
 	const fit = () => scene.value!.resize(rootEl.value!.clientWidth, rootEl.value!.clientHeight);
 	fit();
-	observer = new ResizeObserver(fit);
+	// Resize once, after the size has stopped changing for RESIZE_DEBOUNCE_MS.
+	const fitLater = debounce(fit, RESIZE_DEBOUNCE_MS);
+	cancelFit = () => fitLater.cancel();
+	observer = new ResizeObserver(() => fitLater());
 	observer.observe(rootEl.value!);
 	// The scene reads its colors on resize only: redraw when the theme class flips.
 	themeObserver = new MutationObserver(fit);
@@ -941,25 +1197,38 @@ onMounted(async () => {
 	frame = requestAnimationFrame(loop);
 	if (props.autofocus) inputEl.value!.focus();
 	translatable.value = canTranslate();
+	browserOnline.value = navigator.onLine;
+	window.addEventListener('online', onOnline);
+	window.addEventListener('offline', onOffline);
 	speechSupported.value = !!speechCtor();
 	await loadGeo();
+	geoReady.value = true;
 	userGeo.value = (storedUserCity() && findGeoOffline(storedUserCity())) || null;
 	try {
 		await syncGeo();
 	} catch {
 		// keep the stored geos
+		fetchFailed.value = true;
 	}
-	// Run the starting query once the geos are in.
-	if (props.query) {
+	// Run the starting query once the geos are in (or the one typed while they loaded).
+	if (waitingForGeo && inputEl.value!.value.trim()) {
+		waitingForGeo = false;
+		machine.input(inputEl.value!.value, true);
+		machine.submit();
+	} else if (props.query) {
 		inputEl.value!.value = props.query;
 		machine.input(props.query);
 	}
 });
 
 onBeforeUnmount(() => {
+	clearInterval(typingTimer);
+	window.removeEventListener('online', onOnline);
+	window.removeEventListener('offline', onOffline);
 	speech?.stop();
 	cancelAnimationFrame(frame);
 	observer?.disconnect();
+	cancelFit?.();
 	themeObserver?.disconnect();
 	machine.stop();
 });

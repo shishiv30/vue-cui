@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import { expect, waitFor, within } from 'storybook/test';
 import { computed } from 'vue';
-import Header from './Header.vue';
+import PageHeader from './PageHeader.vue';
 import {
 	headerMock,
 	type HeaderMenuItem,
@@ -49,8 +49,8 @@ function mockGeoApi() {
 }
 
 const meta = {
-	title: 'Components/Header',
-	component: Header,
+	title: 'Components/PageHeader',
+	component: PageHeader,
 	tags: ['autodocs'],
 	parameters: {
 		docs: {
@@ -115,7 +115,7 @@ export const Default: Story = {
 		menu: headerMock.menu,
 	},
 	render: (args) => ({
-		components: { Header },
+		components: { PageHeader },
 		setup() {
 			const model = computed<HeaderUiModel>(() => ({
 				name: args.name,
@@ -127,7 +127,7 @@ export const Default: Story = {
 			}));
 			return { model };
 		},
-		template: '<Header :model="model" />',
+		template: '<PageHeader :model="model" />',
 	}),
 	play: async ({ canvas, userEvent }) => {
 		await expect(canvas.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');

@@ -8,7 +8,7 @@
 .geo-merge {
 	// System theme colors (light and dark themes switch them).
 	--gc-bg: var(--color-bg);
-	--gc-fg: var(--color-9);
+	--gc-fg: var(--color);
 	--gc-muted: var(--color-5);
 	--gc-line: var(--color-border);
 	--gc-word: var(--color-6);
@@ -23,6 +23,28 @@
 	--gc-link: var(--gc-line);
 	--gc-link-hot: var(--gc-geo);
 	--gc-comet: var(--gc-fg);
+	// Ambient backdrop (ambient.ts): theme muted for stars, brand red for the accents.
+	--gc-star: var(--gc-muted);
+	--gc-star-accent: var(--gc-geo);
+	--gc-star-hot: var(--gc-place);
+	// Spacing: every gap, padding and offset below comes from these, built on the --g* and
+	// --comp-size-* scales. scene.ts reads --geo-canvas-row-inset, -label and -max on resize.
+	--geo-canvas-gap-2xs: var(--gxs);
+	--geo-canvas-gap-xs: var(--g0);
+	--geo-canvas-gap-sm: var(--g1);
+	--geo-canvas-gap-md: var(--g2);
+	--geo-canvas-gap-lg: var(--g3);
+	--geo-canvas-gap-xl: var(--g4);
+	--geo-canvas-edge: var(--g3);
+	--geo-canvas-row-inset: var(--g2); // keyword / bench / raw rows: left and right margin
+	--geo-canvas-label: var(--comp-size-1); // row gutter (busy spinner)
+	--geo-canvas-control: var(--comp-size-2);
+	--geo-canvas-control-input: var(--comp-size-1);
+	--geo-canvas-max: 900px; // timeline width cap
+	--geo-canvas-left: max(var(--geo-canvas-row-inset), 50% - var(--geo-canvas-max) / 2);
+	--geo-canvas-panel-w: min(360px, 100% - 2 * var(--geo-canvas-edge));
+	--geo-canvas-panel-gap: calc(var(--g3) + var(--g1));
+	--geo-canvas-panel-lift: calc(var(--g5) + var(--g0));
 
 	position: fixed;
 	inset: 0;
@@ -47,8 +69,6 @@
 }
 
 .geo-canvas {
-	--gc-label: 28px; // row gutter (busy spinner); keep in sync with scene.ts col.label
-
 	position: relative;
 	min-width: 0;
 	min-height: 0;
@@ -69,10 +89,10 @@
 	// native editing, selection and IME; the canvas mirrors value and selection every frame.
 	.geo-canvas-input {
 		position: absolute;
-		top: calc(95% - 22px);
-		left: calc(max(16px, 50% - 450px) + var(--gc-label));
-		width: calc(min(900px, 100% - 32px) - var(--gc-label));
-		height: 32px;
+		top: calc(95% - var(--geo-canvas-control-input) - var(--geo-canvas-gap-md));
+		left: calc(var(--geo-canvas-left) + var(--geo-canvas-label));
+		width: calc(min(var(--geo-canvas-max), 100% - 2 * var(--geo-canvas-row-inset)) - var(--geo-canvas-label));
+		height: var(--geo-canvas-control-input);
 
 		input {
 			width: 100%;
@@ -92,19 +112,25 @@
 			&::selection {
 				background: transparent;
 			}
+
+			// Debug view: the canvas draws its own hint on the raw row.
+			&::placeholder {
+				color: transparent;
+			}
 		}
 	}
 
 	// Voice input: at the start of the input row (the row gutter), above the invisible input.
 	.geo-canvas-mic {
 		position: absolute;
-		top: calc(95% - 22px);
-		left: max(16px, 50% - 450px);
+		// Centered on the input row (same top as .geo-canvas-input).
+		top: calc(95% - var(--geo-canvas-gap-md) - (var(--geo-canvas-control-input) + var(--geo-canvas-control)) / 2);
+		left: var(--geo-canvas-left);
 		z-index: 2;
 		display: grid;
 		place-items: center;
-		width: var(--gc-label);
-		height: 32px;
+		width: var(--geo-canvas-label);
+		height: var(--geo-canvas-control);
 		padding: 0;
 		border: 0;
 		background: none;
@@ -112,16 +138,191 @@
 		cursor: pointer;
 
 		// Listening: the canvas draws the typing wave here; the button stays as the stop target.
+
+		// Typing: the mic hides and three bouncing dots take its place.
+		.geo-canvas-typing {
+			display: none;
+			gap: 3px;
+
+			i {
+				width: 4px;
+				height: 4px;
+				border-radius: 50%;
+				background: currentColor;
+				animation: geo-canvas-typing 1s infinite ease-in-out;
+
+				&:nth-child(2) {
+					animation-delay: 0.15s;
+				}
+
+				&:nth-child(3) {
+					animation-delay: 0.3s;
+				}
+			}
+		}
+
+		&.typing {
+			pointer-events: none;
+
+			.icon-microphone {
+				display: none;
+			}
+
+			.geo-canvas-typing {
+				display: flex;
+			}
+		}
+	}
+
+	@keyframes geo-canvas-typing {
+		0%,
+		60%,
+		100% {
+			opacity: 0.3;
+			transform: translateY(0);
+		}
+
+		30% {
+			opacity: 1;
+			transform: translateY(-3px);
+		}
+	}
+
+	// View tabs: Reply (default) or Rows (the bench + raw rows, for debugging).
+	.geo-canvas-view {
+		position: absolute;
+		right: var(--geo-canvas-gap-md);
+		bottom: 0;
+		z-index: 3;
+	}
+
+	// Reply view: the native input shows its own text (the canvas no longer draws the raw row).
+	&.view-reply .geo-canvas-input input {
+		color: var(--gc-fg);
+		caret-color: var(--gc-fg);
+
+		// Chat view: the hint shows only while the input is empty (native placeholder).
+		&::placeholder {
+			color: var(--gc-muted);
+		}
+
+		&::selection {
+			background: color-mix(in srgb, var(--gc-geo) 35%, transparent);
+		}
+	}
+
+	// The reply: what we understood and why, typed out above the input (aria-live text is separate).
+	// Tone states: .info (default), .warn (a heads-up, offline), .error (something went wrong).
+	// .typing shows a caret while the text is still arriving.
+	.geo-canvas-reply {
+		position: absolute;
+		bottom: calc(5% + var(--geo-canvas-control-input) + var(--geo-canvas-gap-md) + var(--geo-canvas-gap-sm));
+		left: var(--geo-canvas-left);
+		z-index: 2;
+		box-sizing: border-box;
+		width: min(var(--geo-canvas-max), 100% - 2 * var(--geo-canvas-row-inset));
+		margin: 0;
+		padding: 0 0 0 var(--geo-canvas-gap-sm);
+		border-left: 2px solid var(--gc-line);
+		font-size: var(--font-size-5);
+		line-height: 1.4;
+		color: var(--gc-fg);
+		pointer-events: none;
+
+		&.warn {
+			border-left-color: var(--gc-metric);
+		}
+
+		&.error {
+			border-left-color: var(--gc-miss);
+		}
+
+		&.typing::after {
+			content: '|';
+			color: var(--gc-muted);
+		}
+	}
+
+	// A keyword in the reply, as a link. Kind classes tint it like its chip on the canvas.
+	.geo-canvas-key {
+		display: inline;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+		font: inherit;
+		line-height: inherit;
+		text-align: inherit;
+		white-space: nowrap;
+		color: var(--gc-geo);
+		text-decoration: underline dotted;
+		text-underline-offset: 0.2em;
+		cursor: pointer;
+		pointer-events: auto;
+
+		&.place {
+			color: var(--gc-place);
+		}
+
+		&.filter {
+			color: var(--gc-dimension);
+		}
+
+		&.poi,
+		&.metric {
+			color: var(--gc-metric);
+		}
+
+		&:hover,
+		&:focus-visible {
+			text-decoration-style: solid;
+			outline: none;
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--gc-geo);
+			outline-offset: 2px;
+		}
+	}
+
+	// Close same-name places ("Columbus, OH" / "Columbus, GA"): pick one; the search reruns.
+	.geo-canvas-choice {
+		position: absolute;
+		right: var(--geo-canvas-gap-md);
+		bottom: var(--geo-canvas-gap-md);
+		z-index: 2;
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--geo-canvas-gap-sm);
+		align-items: center;
+		justify-content: flex-end;
+		max-width: calc(100% - var(--geo-canvas-gap-xl));
+		font-size: var(--font-size-6);
+		color: var(--gc-muted);
+	}
+
+	// Chip states: .fuzzy = spell-corrected (shown dashed), .selected = the current pick.
+	.chip {
+		&.fuzzy {
+			border-style: dashed;
+			font-style: italic;
+		}
+
+		&.selected {
+			font-weight: 600;
+		}
 	}
 
 	// Good / Bad rating of the finished interpretation (feedback loop, phase 1).
 	.geo-canvas-rate {
 		position: absolute;
-		bottom: var(--g2);
-		left: var(--g2);
+		bottom: 0;
+		left: var(--geo-canvas-gap-md);
 		z-index: 2;
 		display: flex;
-		gap: var(--g1);
+		gap: var(--geo-canvas-gap-sm);
 		align-items: center;
 		font:
 			11px ui-monospace,
@@ -131,9 +332,9 @@
 		color: var(--gc-muted);
 
 		button {
-			min-width: 44px;
-			min-height: 44px;
-			padding: 0 var(--g1);
+			min-width: var(--comp-size-1);
+			min-height: var(--comp-size-1);
+			padding: 0 var(--geo-canvas-gap-sm);
 			font: inherit;
 			color: inherit;
 			background: transparent;
@@ -161,21 +362,21 @@
 
 	.geo-canvas-panel {
 		position: absolute;
-		top: 16px;
-		right: 16px;
+		top: var(--geo-canvas-edge);
+		right: var(--geo-canvas-edge);
 		bottom: 32%;
-		width: min(360px, calc(100% - 32px));
+		width: var(--geo-canvas-panel-w);
 		overflow: auto;
-		padding: var(--g3);
+		padding: var(--geo-canvas-gap-lg);
 		display: grid;
 		align-content: start;
-		gap: var(--g2);
+		gap: var(--geo-canvas-gap-md);
 		border: 1px solid var(--gc-line);
 		border-radius: 12px;
 		background: color-mix(in srgb, var(--gc-bg) 88%, transparent);
 		backdrop-filter: blur(8px);
 		opacity: 0;
-		transform: translateX(16px);
+		transform: translateX(var(--geo-canvas-edge));
 		pointer-events: none;
 		transition:
 			opacity var(--animation-time, 0.3s),
@@ -190,20 +391,28 @@
 		// Floats beside the clicked node (--ax / --ay set from the node), right of it on the left
 		// half, left of it on the right half; clamped inside the canvas.
 		&.floating {
-			--gap: 24px;
-			top: clamp(16px, calc(var(--ay) - 48px), calc(40% - 16px));
+			--gap: var(--geo-canvas-panel-gap);
+			top: clamp(
+				var(--geo-canvas-edge),
+				calc(var(--ay) - var(--geo-canvas-panel-lift)),
+				calc(40% - var(--geo-canvas-edge))
+			);
 			right: auto;
 			bottom: auto;
-			left: clamp(16px, calc(var(--ax) + var(--gap)), calc(100% - min(360px, 100% - 32px) - 16px));
+			left: clamp(
+				var(--geo-canvas-edge),
+				calc(var(--ax) + var(--gap)),
+				calc(100% - var(--geo-canvas-panel-w) - var(--geo-canvas-edge))
+			);
 			max-height: 60%;
 			transform: scale(0.96);
 			transform-origin: left top;
 
 			&.flip {
 				left: clamp(
-					16px,
-					calc(var(--ax) - var(--gap) - min(360px, 100% - 32px)),
-					calc(100% - min(360px, 100% - 32px) - 16px)
+					var(--geo-canvas-edge),
+					calc(var(--ax) - var(--gap) - var(--geo-canvas-panel-w)),
+					calc(100% - var(--geo-canvas-panel-w) - var(--geo-canvas-edge))
 				);
 				transform-origin: right top;
 			}
@@ -217,7 +426,7 @@
 		header,
 		section {
 			display: grid;
-			gap: var(--g1);
+			gap: var(--geo-canvas-gap-sm);
 			justify-items: start;
 		}
 
@@ -242,7 +451,7 @@
 		dl {
 			display: grid;
 			grid-template-columns: 1fr auto;
-			gap: var(--g0) var(--g2);
+			gap: var(--geo-canvas-gap-xs) var(--geo-canvas-gap-md);
 			width: 100%;
 			margin: 0;
 		}
@@ -268,8 +477,8 @@
 	// .btn look; only the spot is ours
 	.geo-canvas-close {
 		position: absolute;
-		top: var(--g1);
-		right: var(--g1);
+		top: var(--geo-canvas-gap-sm);
+		right: var(--geo-canvas-gap-sm);
 		z-index: 1;
 	}
 
@@ -285,14 +494,14 @@
 			flex-wrap: wrap;
 			align-items: baseline;
 			justify-content: space-between;
-			gap: var(--g0) var(--g2);
-			padding: var(--g1) 0;
+			gap: var(--geo-canvas-gap-xs) var(--geo-canvas-gap-md);
+			padding: var(--geo-canvas-gap-sm) 0;
 			border-bottom: 1px solid var(--gc-line);
 		}
 
 		li.active {
 			border-left: 2px solid var(--gc-dimension);
-			padding-left: var(--g1);
+			padding-left: var(--geo-canvas-gap-sm);
 		}
 	}
 
@@ -308,18 +517,18 @@
 	min-height: 0;
 	overflow-y: auto;
 	scrollbar-width: none;
-	padding: 16px 16px 16px 0;
+	padding: var(--geo-canvas-edge) var(--geo-canvas-edge) var(--geo-canvas-edge) 0;
 
 	&::-webkit-scrollbar {
 		display: none;
 	}
 	display: flex;
 	flex-direction: column;
-	gap: var(--g2);
+	gap: var(--geo-canvas-gap-md);
 
 	.geo-results-group {
 		display: grid;
-		gap: 6px;
+		gap: calc(var(--geo-canvas-gap-xs) + var(--geo-canvas-gap-2xs));
 	}
 
 	.geo-results-type {
@@ -334,8 +543,8 @@
 		min-width: 0;
 		display: flex;
 		flex-direction: column;
-		gap: var(--gxs);
-		padding: 8px 10px;
+		gap: var(--geo-canvas-gap-2xs);
+		padding: var(--geo-canvas-gap-sm) calc(var(--geo-canvas-gap-sm) + var(--geo-canvas-gap-2xs));
 		border: 1px solid var(--gc-line);
 		background: transparent;
 		color: var(--gc-fg);
@@ -359,7 +568,7 @@
 		footer {
 			display: flex;
 			justify-content: space-between;
-			gap: var(--g1);
+			gap: var(--geo-canvas-gap-sm);
 		}
 
 		&:hover,
@@ -388,7 +597,7 @@
 		max-height: 200px;
 		overflow-x: auto;
 		overflow-y: hidden;
-		padding: var(--g2) var(--g3) var(--g1);
+		padding: var(--geo-canvas-gap-md) var(--geo-canvas-gap-lg) var(--geo-canvas-gap-sm);
 		scroll-snap-type: x mandatory;
 
 		&.empty {
@@ -421,6 +630,16 @@
 @keyframes geoResultIn {
 	from {
 		opacity: 0;
-		transform: translateY(4px);
+		transform: translateY(var(--geo-canvas-gap-xs));
 	}
+}
+
+// Overlay controls in the top right corner (slot `actions`), like `.map-actions`.
+.geo-merge > .geo-actions {
+	position: absolute;
+	top: var(--geo-canvas-gap-md);
+	right: var(--geo-canvas-gap-md);
+	z-index: 3;
+	display: flex;
+	gap: var(--geo-canvas-gap-sm);
 }

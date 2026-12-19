@@ -63,6 +63,28 @@ export type Dimension = {
 	needs?: string;
 };
 export type ChipKind = 'place' | 'metric' | 'dimension';
+/** How a chip was found: a pattern rule, a vocabulary / geo name or alias, a spell fix, or leftover words. */
+export type ChipSource = 'regex' | 'alias' | 'fuzzy' | 'pos';
+/** How sure we are: as typed, spell-corrected, or a guess (leftover words, or an unresolved close pick). */
+export type ChipLevel = 'exact' | 'fuzzy' | 'guessed';
+/**
+ * Conflict types and the `why` each leaves on the chip that lost (or, for overlapping spans, won).
+ * Priority, first match wins: overlap > negation > compare > change-of-mind > contrast >
+ * later mention / later filter. A typo is not a loss: the fixed chip says `fuzzy:typo`.
+ */
+export const WHY = {
+	overlap: 'won:longer-phrase',
+	negation: 'excluded:negation',
+	compare: 'lost:compare',
+	changeOfMind: 'superseded:change-of-mind',
+	contrast: 'superseded:contrast',
+	laterMention: 'superseded:later-mention',
+	laterFilter: 'superseded:later-filter',
+	typo: 'fuzzy:typo',
+	ambiguous: 'ambiguous:close-candidates',
+} as const;
+/** Previous search and the user's place: optional input, so the parser stays pure. */
+export type GeoContext = { user?: GeoItem | null; previous?: GeoItem[] };
 export type Chip = {
 	id: string;
 	kind: ChipKind;
@@ -72,7 +94,12 @@ export type Chip = {
 	original: string;
 	start: number;
 	end: number;
-	corrected: boolean;
+	source: ChipSource;
+	level: ChipLevel;
+	/** Why this chip lost or was superseded (see WHY). */
+	why?: string;
+	/** Close same-name places the signals could not split ("Springfield, IL" / "Springfield, MO"), picked one first. */
+	choices?: GeoItem[];
 	metric?: Metric;
 	dimension?: Dimension;
 	/** A place resolved in the geo index (label is its display name). */
@@ -84,6 +111,8 @@ export type Chip = {
 	/** Place intent at its latest mention: "not X" → exclude, "prefer X" / "back to X" → prefer. */
 	stance?: 'exclude' | 'prefer';
 };
+/** A chip while the parser builds it: `source` is set in one pass at the end. */
+type Draft = Omit<Chip, 'source'> & { source?: ChipSource };
 export type Correction = { original: string; corrected: string; start: number; end: number };
 export type Parsed = {
 	rawQuery: string;
@@ -571,6 +600,7 @@ export function extractQuery(
 	tags: Tag[] | null = null,
 	geo?: GeoIndex,
 	prior?: (item: GeoItem) => number,
+	context?: GeoContext,
 ): Parsed {
 	if (geo) withAliases(geo);
 	const geoWords = geo?.vocab;
@@ -653,13 +683,15 @@ export function extractQuery(
 			}
 		}
 	}
-	const chips: Chip[] = [];
+	const chips: Draft[] = [];
 	const used = new Array(words.length).fill(false);
 	const span = (from: number, to: number) => ({
 		start: words[from].start,
 		end: words[to].end,
 		original: raw.slice(words[from].start, words[to].end),
-		corrected: corrections.some((c) => c.start >= words[from].start && c.end <= words[to].end),
+		level: (corrections.some((c) => c.start >= words[from].start && c.end <= words[to].end)
+			? 'fuzzy'
+			: 'exact') as ChipLevel,
 	});
 	const add = (
 		kind: ChipKind,
@@ -1261,7 +1293,25 @@ export function extractQuery(
 			if (w === undefined) wantOfCand.set(c, (w = wantAt(words[c.from].start, words[c.to].end)));
 			return w === 2 || (w >= 0 && words[c.from].start === changeTo) ? 3 : w < 0 ? -3 : 0;
 		};
-		const kept = pickGeoMentions(all, prior, dropped, boost);
+		// Signals that split close same-name places, in order: user location, previous search, geo alias.
+		// Population (the score) decides only when the gap is wide; a close pair goes back as a choice.
+		const only = (list: GeoItem[]) => (list.length === 1 ? list[0] : undefined);
+		const resolve = (c: GeoCandidate, items: GeoItem[]) => {
+			const user = context?.user;
+			const before = context?.previous || [];
+			const alias = (GEO_ALIASES as Record<string, string>)[
+				words
+					.slice(c.from, c.to + 1)
+					.map((w) => w.norm)
+					.join(' ')
+			];
+			return (
+				(user && only(items.filter((g) => g.state === user.state))) ||
+				(before.length && only(items.filter((g) => before.some((p) => p.state === g.state)))) ||
+				items.find((g) => g.path === alias)
+			);
+		};
+		const kept = pickGeoMentions(all, prior, dropped, boost, resolve);
 		// A place named twice sits at its latest mention: the query streams, the last word wins
 		// ("denver, go to boulder, back to denver" → Denver).
 		const lastOwn = (m: GeoMention) =>
@@ -1291,7 +1341,7 @@ export function extractQuery(
 				hint &&
 				hint !== m.item.type &&
 				first.items.find((g) => g.type === hint && g.state === m.item.state);
-			if (typed) m.item = typed;
+			if (typed) [m.item, m.choices] = [typed, undefined];
 			chips.push({
 				id: `place:${words[first.from].start}`,
 				kind: 'place',
@@ -1299,9 +1349,10 @@ export function extractQuery(
 				start: words[first.from].start,
 				end: words[first.to].end,
 				original: parts.map((c) => raw.slice(words[c.from].start, words[c.to].end)).join(' … '),
-				corrected: parts.some((c) => c.corrected),
+				level: m.choices ? 'guessed' : parts.some((c) => c.corrected) ? 'fuzzy' : 'exact',
 				geo: m.item,
 				spans: parts.map((c) => [words[c.from].start, words[c.to].end]),
+				...(m.choices ? { choices: m.choices, why: WHY.ambiguous } : {}),
 				...(m.early ? { supersededBy: 'later' } : {}),
 			});
 		}
@@ -1336,7 +1387,7 @@ export function extractQuery(
 				));
 		if (hit) {
 			const { start, end } = hit;
-			const overlaps = (c: Chip) => c.start < end && c.end > start;
+			const overlaps = (c: Draft) => c.start < end && c.end > start;
 			// "school district" is already a metric chip; a bare "school" metric gives way to this one.
 			const metrics = chips.filter((c) => c.kind === 'metric' && overlaps(c));
 			if (named || metrics.every((c) => c.end - c.start <= end - start)) {
@@ -1349,18 +1400,20 @@ export function extractQuery(
 						]
 							.filter(Boolean)
 							.join(' ');
+				const before = chips.length;
 				const kept = chips.filter(
 					(c) => !(overlaps(c) && (c.kind === 'metric' || (named && c.kind === 'place'))),
 				);
 				chips.length = 0;
 				chips.push(...kept, {
+					...(kept.length < before ? { why: WHY.overlap } : {}),
 					id: `dimension:school:${start}`,
 					kind: 'dimension',
 					label,
 					start,
 					end,
 					original: hit.text,
-					corrected: false,
+					level: 'exact',
 					dimension: { type: 'school', label, value: 'school' },
 				});
 			}
@@ -1380,15 +1433,17 @@ export function extractQuery(
 		const kept = chips.filter(
 			(c) => !(c.start < nameEnd && c.end > start && !(c.kind === 'place' && c.geo)),
 		);
+		const absorbed = chips.length > kept.length;
 		chips.length = 0;
 		chips.push(...kept, {
+			...(absorbed ? { why: WHY.overlap } : {}),
 			id: `dimension:poi:${start}`,
 			kind: 'dimension',
 			label,
 			start,
 			end: nameEnd,
 			original: raw.slice(start, nameEnd),
-			corrected: false,
+			level: 'exact',
 			dimension: {
 				type: 'poi',
 				label,
@@ -1407,7 +1462,7 @@ export function extractQuery(
 			start,
 			end,
 			original: raw.slice(start, end),
-			corrected: false,
+			level: 'exact',
 			dimension: { type, label, value: type, miles },
 		});
 	const travel = poiQuery ? null : travelMatch(raw);
@@ -1440,6 +1495,20 @@ export function extractQuery(
 		if (content) run.push(i);
 	}
 	flush();
+	// Source and level of every chip (one pass: the chip builders above set only `level`).
+	for (const c of chips) {
+		const d = c.dimension;
+		c.source =
+			c.level === 'fuzzy'
+				? 'fuzzy'
+				: d && ['range', 'school', 'poi', 'radius', 'midpoint'].includes(d.type)
+					? 'regex'
+					: c.kind === 'place' && !c.geo
+						? 'pos'
+						: 'alias';
+		if (c.source === 'pos') c.level = 'guessed';
+		if (c.level === 'fuzzy') c.why ??= WHY.typo;
+	}
 	chips.sort((a, b) => a.start - b.start);
 	// 6. Final picks. Each chip gets a want score from its clause ("not dallas" −1, "rather pick
 	// dallas" 2, else 1). Unwanted chips are struck. Among places, the most wanted win; between
@@ -1453,6 +1522,18 @@ export function extractQuery(
 		}),
 	);
 	const placeChips = chips.filter((c) => c.kind === 'place');
+	const compared = new Set<string>();
+	// The conflict a chip lost to, by priority (see WHY).
+	const lostWhy = (c: Draft) =>
+		compared.has(c.id)
+			? WHY.compare
+			: want.get(c.id)! < 0
+				? WHY.negation
+				: c.start < changeAt
+					? WHY.changeOfMind
+					: c.start < contrastAt
+						? WHY.contrast
+						: WHY.laterMention;
 	// "A is nicer than B" / "dallas is worse than austin" / "prefer A to B": one wins, one is out.
 	for (let k = 1; k < placeChips.length; k++) {
 		const [a, b] = [placeChips[k - 1], placeChips[k]];
@@ -1464,6 +1545,7 @@ export function extractQuery(
 		const aWins = prefer || COMPARE_BEATS.test(gap) || !COMPARE_WORSE.test(gap);
 		want.set((aWins ? a : b).id, 2);
 		want.set((aWins ? b : a).id, -1);
+		compared.add((aWins ? b : a).id);
 	}
 	// A list keeps its negation: "avoid dallas and fort worth" excludes both.
 	for (let k = 1; k < placeChips.length; k++) {
@@ -1481,30 +1563,34 @@ export function extractQuery(
 		else if (w >= 2) c.stance = 'prefer';
 	}
 	for (const c of placeChips)
-		if (c.supersededBy === 'later')
+		if (c.supersededBy === 'later') {
 			c.supersededBy = placeChips.find((n) => n.start > c.start && n.supersededBy !== 'later')?.id;
-	const listed = (a: Chip, b: Chip) => LISTED.test(lower.slice(a.end, b.start));
+			c.why = lostWhy(c);
+		}
+	const listed = (a: Draft, b: Draft) => LISTED.test(lower.slice(a.end, b.start));
 	const open = placeChips.filter((c) => !c.supersededBy);
-	for (const c of open) if (want.get(c.id)! < 0) c.supersededBy = c.id;
+	for (const c of open) if (want.get(c.id)! < 0) [c.supersededBy, c.why] = [c.id, lostWhy(c)];
 	const wanted = open.filter((c) => !c.supersededBy);
 	const top = Math.max(...wanted.map((c) => want.get(c.id)!));
 	const best = wanted.filter((c) => want.get(c.id) === top);
-	for (const c of wanted) if (want.get(c.id)! < top) c.supersededBy = best[0].id;
+	for (const c of wanted)
+		if (want.get(c.id)! < top) [c.supersededBy, c.why] = [best[0].id, lostWhy(c)];
 	for (let k = 1; k < best.length; k++) {
 		if (!listed(best[k - 1], best[k]))
-			for (const p of best.slice(0, k)) p.supersededBy ??= best[k].id;
+			for (const p of best.slice(0, k))
+				if (!p.supersededBy) [p.supersededBy, p.why] = [best[k].id, lostWhy(p)];
 	}
 	// "not downtown", "without pool": an unwanted wish is struck too.
 	for (const c of chips)
 		if (c.dimension && !Object.keys(c.dimension.filter || {}).length && want.get(c.id)! < 0)
-			c.supersededBy = c.id;
+			[c.supersededBy, c.why] = [c.id, lostWhy(c)];
 	const field = (key: string) => key.replace(/^(min|max)/, '');
-	const explicit = (c: Chip) =>
+	const explicit = (c: Draft) =>
 		c.dimension!.type === 'range' || c.dimension!.type === 'propertyType';
 	const filterChips = chips.filter((c) => Object.keys(c.dimension?.filter || {}).length);
 	for (const [k, c] of filterChips.entries()) {
 		if (want.get(c.id)! < 0 && !replaces.has(c.id)) {
-			c.supersededBy = c.id;
+			[c.supersededBy, c.why] = [c.id, lostWhy(c)];
 			continue;
 		}
 		const keys = Object.keys(c.dimension!.filter!);
@@ -1535,7 +1621,7 @@ export function extractQuery(
 			};
 			continue;
 		}
-		c.supersededBy = later.id;
+		[c.supersededBy, c.why] = [later.id, WHY.laterFilter];
 	}
 	const live = chips.filter((c) => !c.supersededBy);
 	const places = live.filter((c) => c.kind === 'place');
@@ -1554,7 +1640,7 @@ export function extractQuery(
 	return {
 		rawQuery: raw,
 		normalizedQuery: normalized,
-		chips,
+		chips: chips as Chip[],
 		keywords: live.filter((c) => c.kind !== 'dimension').map((c) => c.label),
 		entities: places.map((c) => ({ type: 'place', value: c.label, matched: false })),
 		dimensions: dims,

@@ -31,9 +31,9 @@ export async function addRuntimePlace(
 ): Promise<PlaceSource> {
 	if (hasSignal(result)) return 'typed';
 	const anchor = result.chips.find((c) => c.dimension?.poi?.kind === 'anchor' && !c.supersededBy);
-	// The employer's site nearest the user: locate first; denied → its main site. A named
-	// place ("near Harker") needs no location.
-	if (anchor?.dimension?.poi?.workplace && !userGeo) userGeo = await lookups.locate();
+	// Any named anchor ("I work at Apple", "close to apple office"): its site nearest the user.
+	// Locate first; denied → its main site.
+	if (anchor && !userGeo) userGeo = await lookups.locate();
 	if (stale()) return 'stale';
 	const anchorGeo = anchor
 		? await lookups.anchorPlace(anchor.dimension!.poi!.name!, userGeo)
@@ -74,7 +74,8 @@ export async function addRuntimePlace(
 		kind: 'place',
 		label: geoLabel(geo),
 		original: text.slice(at.start, at.end),
-		corrected: false,
+		source: 'alias',
+		level: 'exact',
 		geo,
 		...at,
 	});

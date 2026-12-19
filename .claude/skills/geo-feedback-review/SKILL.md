@@ -34,4 +34,5 @@ Likely **parser bug** when: a word in the query has a known vocab meaning that i
 - Records are scrubbed; never add personal data back. Never paste queries into outside services other than the review script.
 - Never edit original log lines; corrections live in `labels.jsonl` and fixtures.
 - Spot-check about 10% of high-confidence `parser-bug` verdicts before promoting.
+- Promoted cases join the `npm run eval:geo` score (tune / holdout split by query hash). Never use holdout cases to tune the parser.
 - Next step: `geo-vocab-evolve`.

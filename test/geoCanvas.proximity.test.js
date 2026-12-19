@@ -176,10 +176,11 @@ const runtime = async (q) => {
 	await addRuntimePlace(parse(q), q, null, s.lookups);
 	return s.calls;
 };
-test('runtime: workplace and self locate, a named place does not', async () => {
+test('runtime: workplace, named place and self locate (nearest site to the user)', async () => {
 	assert.equal((await runtime('I work at Apple, 3 bed')).locate, 1);
+	assert.equal((await runtime('find house closer to apple office')).locate, 1);
 	assert.equal((await runtime('homes near me')).locate, 1);
-	assert.equal((await runtime('3 bed near Harker')).locate, 0);
+	assert.equal((await runtime('3 bed near Harker')).locate, 1);
 });
 test('runtime: a negated school looks up nothing', async () => {
 	const neg = await runtime("don't want to be near Elsa England Elementary");

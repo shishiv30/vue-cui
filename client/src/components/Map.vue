@@ -981,6 +981,7 @@ function emitMoved() {
 		center: c,
 		ne: { lat: b.north, lng: b.east },
 		sw: { lat: b.south, lng: b.west },
+		byUser: false,
 	});
 }
 
@@ -1159,6 +1160,7 @@ onMounted(async () => {
 					center: c,
 					ne: { lat: b.north, lng: b.east },
 					sw: { lat: b.south, lng: b.west },
+					byUser: true,
 				});
 			}
 		});

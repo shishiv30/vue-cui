@@ -1,6 +1,6 @@
 <template>
 	<div class="page-home">
-		<Header :model="header" />
+		<PageHeader :model="header" />
 		<main>
 			<section class="section inline major bg home-hero">
 				<div class="fixed fixed-max-xs flex vertical center middle">
@@ -47,7 +47,7 @@
 import { computed, onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { usePropertyStore } from '../store';
-import Header from '../components/Header.vue';
+import PageHeader from '../components/PageHeader.vue';
 import { headerMock } from '../components/headerModel';
 import vAutocomplete from '../directives/autocomplete';
 import type { AutocompleteOptions } from '../directives/autocomplete';
