@@ -18,10 +18,11 @@ Requirement: [REQ-20261219-poi-enrich](../../../notes/requirements/REQ-20261219-
 
 1. `npm run enrich -- --report --state <ST>` — see coverage.
 2. `npm run enrich -- --plan --state <ST> --kind employer|poi|school --limit 100 --batch 25` — writes `queue/*.json` (gitignored). Priority: curated employers, then anchors (airport, hospital, university, mall, stadium, base), schools by enrollment.
-3. One **haiku** subagent per batch, in background, in parallel (charter §0). Prompt: read the batch, web research (Wikidata, Wikipedia, official site, OSM ≤1 req/s), write `<batch>.result.json` only: `[{id, aka[], attrs{}, sources[], confidence, status?}]`. Junk row → `status: "rejected"` + `attrs.note`.
-4. `npm run enrich -- --merge <batch>.result.json --state <ST> --kind <kind>` per result. Skipped ids = no source or unknown id; check them.
-5. Spot check: one haiku re-verifies ~10% of merged rows; wrong → re-merge with `status: "rejected"`.
-6. `npm test`, `npm run build:vite`. Log the round in the REQ changelog (rows, coverage %).
+3. Free first: `npm run enrich -- --pull-open --state <ST> --kind poi|school` (Wikidata, no tokens; rerun if a class times out, merge is additive). Then `--plan` again: matched rows drop out.
+4. One **haiku** subagent per batch, in background, in parallel (charter §0). Prompt: read the batch, web research (Wikidata, Wikipedia, official site, OSM ≤1 req/s), write `<batch>.result.json` only: `[{id, aka[], attrs{}, sources[], confidence, status?}]`. Junk row → `status: "rejected"` + `attrs.note`.
+5. `npm run enrich -- --merge <batch>.result.json --state <ST> --kind <kind>` per result. Skipped ids = no source or unknown id; check them.
+6. Spot check: one haiku re-verifies ~10% of merged rows; wrong → re-merge with `status: "rejected"`.
+7. `npm test`, `npm run build:vite`. Log the round in the REQ changelog (rows, coverage %).
 
 ## Rules
 

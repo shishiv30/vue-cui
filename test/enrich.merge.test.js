@@ -101,3 +101,41 @@ describe('anchor alias match', () => {
 		assert.equal(findAnchors(rows, 'aus')[0].id, 'p1');
 	});
 });
+
+describe('open-data match', async () => {
+	const { matchOpen, nameScore } = await import('../helpers/enrichOpen.ts');
+	const rows = [
+		{
+			id: 'a',
+			name: 'American Airlines Austin-Bergstorm International Airport',
+			lat: 30.193,
+			lng: -97.671,
+		},
+		{ id: 'm', name: 'Robert Mueller Municipal Airport', lat: 30.298, lng: -97.698 },
+	];
+	const items = [
+		{
+			qid: 'Q1',
+			label: 'Austin-Bergstrom International Airport',
+			aka: ['ABIA', 'BSM'],
+			lat: 30.195,
+			lng: -97.67,
+			code: 'AUS',
+		},
+		{
+			qid: 'Q2',
+			label: 'Robert Mueller Municipal Airport',
+			aka: ['AUS', 'KAUS'],
+			lat: 30.298,
+			lng: -97.698,
+		},
+		{ qid: 'Q3', label: 'Austin-Bergstrom International Airport', aka: [], lat: 31.5, lng: -97.67 },
+	];
+	test('matches by place and name; a code only as the current IATA code', () => {
+		const out = Object.fromEntries(matchOpen(rows, items).map((r) => [r.id, r]));
+		assert.deepEqual(out.a.aka, ['Austin-Bergstrom International Airport', 'ABIA', 'AUS']);
+		assert.equal(out.a.attrs.wikidata, 'Q1');
+		assert.deepEqual(out.m.aka, ['Robert Mueller Municipal Airport']);
+		assert.ok(nameScore('Klein High School', 'Klein Oak High School') < 1);
+	});
+});
