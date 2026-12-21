@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import {
 	benchChips,
 	extractQuery,
-	editDistance,
 	parseAmount,
 	hasSignal,
 } from '../helpers/geoCanvas/extract.ts';
+import { editDistance } from '../helpers/editDistance.ts';
 import { createQueryMachine } from '../client/src/components/geoCanvas/queryMachine.ts';
 import { orderLayout } from '../client/src/components/geoCanvas/projection.ts';
 import { buildFilterLinks } from '../helpers/geoCanvas/filterLinks.ts';
@@ -70,6 +70,15 @@ test('extract: ranges, property types and multi-word places', () => {
 	);
 	assert.equal(parseAmount('$1.2m'), 1200000);
 	assert.equal(editDistance('austn', 'austin'), 1);
+});
+
+test('extract: rent before a home type is Rental; POI typo still finds the kind', () => {
+	const q = extractQuery('show some rent house closer to hospitial in austin tx');
+	assert.ok(!q.chips.some((c) => c.metric?.key === 'rent' && !c.supersededBy));
+	assert.ok(q.chips.some((c) => c.dimension?.value === 'rental'));
+	const poi = q.chips.find((c) => c.dimension?.type === 'poi');
+	assert.deepEqual(poi.dimension.poi.categoryIds, ['hospital']);
+	assert.ok(extractQuery('rent in austin tx').chips.some((c) => c.metric?.key === 'rent'));
 });
 
 test('extract: POS tags drop verbs from places', () => {

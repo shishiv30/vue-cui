@@ -1,0 +1,40 @@
+# REQ-20261219-poi-enrich: POI / workplace / school enrichment (long-term)
+
+| Field        | Value                                                                     |
+| ------------ | ------------------------------------------------------------------------- |
+| Status       | in progress (long-term, rounds logged below)                              |
+| Owner (dev)  | application-developer                                                     |
+| Requested by | user                                                                      |
+| Branch / PR  | `master`                                                                  |
+| Related docs | `docs/open-data-sync.md` §7, `.claude/skills/poi-enrich/SKILL.md`          |
+
+## Why
+
+Base rows have name, category and coords only. Users type aliases ("ABIA", "UT", "Dell HQ"). Goal: the best POI, workplace and school data: aliases + attributes for every row, with sources.
+
+## Decisions
+
+- Sidecar CSVs keyed by base id; base sync untouched.
+- Skill + script, run on demand; haiku subagents do web research; script validates and merges.
+- Pilot: TX (curated employers, anchors, top schools by enrollment).
+
+## Requirements
+
+- [x] R1 Schema `helpers/enrichSchema.ts` (columns, attr whitelist, merge, clean).
+- [x] R2 `scripts/enrich.mjs` (`npm run enrich`): `--plan`, `--merge`, `--report`.
+- [x] R3 Packs add `aka` (POI format 2, school format 3); server rows load `aka`.
+- [x] R4 Search: exact alias = exact name (`findAnchors`); school name match includes `aka`.
+- [x] R5 Tests `test/enrich.merge.test.js`.
+- [x] R6 Skill `poi-enrich`; pointer in `open-data-sync`.
+- [ ] R7 Open-source pull without tokens (Wikidata SPARQL / OSM tags) as `--pull-open`.
+- [ ] R8 TX pilot ≥80% coverage; then next states.
+- [ ] R9 Show attrs (website, programs, mascot) on detail pages.
+
+## Human checks
+
+- `/geo`: "homes near ABIA", "near UT Austin", an alias from the TX sidecar.
+
+## Changelog
+
+- 2026-12-19: created; R1–R6 built (application-developer)
+- 2026-12-19: round 1 TX (6 haiku batches): employer 40/40, school 50, poi 19 (31 of 50 sampled anchors unfound: junk or mislabeled category); rule: alias equal to the name's lead dropped (T-Mobile branch case) (application-developer)

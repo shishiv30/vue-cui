@@ -287,3 +287,11 @@ Entry format:
 - Why: the holdout score only means something if nobody tunes on it.
 - Files: `.claude/skills/geo-vocab-evolve/SKILL.md`, `.claude/skills/geo-feedback-review/SKILL.md`
 - Approvals: docs-maintainer ☐, developer ☐
+
+## 2026-12-19 New skill `poi-enrich`
+
+- Status: pending approval (docs-maintainer + one developer)
+- What: new `.claude/skills/poi-enrich/SKILL.md`; pointer line in `.claude/skills/open-data-sync/SKILL.md`.
+- Why: long-term enrichment job (REQ-20261219-poi-enrich) needs one repeatable loop.
+- Files: `.claude/skills/poi-enrich/SKILL.md`, `.claude/skills/open-data-sync/SKILL.md`
+- Approvals: user ☑ (asked for skill + scripts), docs-maintainer ☐, developer ☐

@@ -135,12 +135,12 @@ const norm = (s: string) =>
 		.replace(/[^a-z0-9]+/g, ' ')
 		.trim();
 
-// "Elsa England Elementary - Round Rock ISD": a word may name the district. Normalized once per row.
+// "Elsa England Elementary - Round Rock ISD": a word may name the district; aliases (`aka`) count. Normalized once per row.
 const HAYSTACK = new WeakMap<SchoolRow, string>();
 const haystack = (r: SchoolRow) => {
 	let n = HAYSTACK.get(r);
 	if (n === undefined) {
-		n = ` ${norm(r.name)} ${norm(r.district_name || '')} `;
+		n = ` ${norm(r.name)} ${norm(r.district_name || '')} ${norm(r.aka || '')} `;
 		HAYSTACK.set(r, n);
 	}
 	return n;

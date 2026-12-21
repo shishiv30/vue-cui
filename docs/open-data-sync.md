@@ -97,6 +97,13 @@ Example: NCES public `ncessch` for an Austin school is mapped to a 7-digit id on
 - `npm run schools:idmap -- --state TX --dry-run`: 0 existing ids change.
 - `npm run build:vite`
 
+## 7. Enrichment (aliases and attributes)
+
+- Sidecars keyed by base `id`: `data/poi-enrich/<st>.csv` (employers + POI), `data/schools-enrich/<st>.csv`. Columns `id,aka,attrs,sources,confidence,reviewed_at,status`; schema in `helpers/enrichSchema.ts`.
+- `npm run enrich -- --plan|--merge <file>|--report` (`scripts/enrich.mjs`). Research is done by haiku subagents (skill `poi-enrich`).
+- Packs add `aka` as the last column (POI pack format 2, school pack format 3). An exact alias ranks like the exact name.
+- Base syncs never touch sidecars; a removed base id just drops out of the report.
+
 ## Related
 
 - [geo-data.md](geo-data.md) — geo ids and sync.
