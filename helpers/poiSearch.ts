@@ -357,7 +357,13 @@ export function findAnchors(
 			hits.push({ r, key: keys[i], d: center ? geoDistance(center, r) : 0, aka: akaHit?.has(i) });
 		}
 	});
-	const rank = new Map(hits.map((h) => [h, want && !h.aka ? nameRank(h.r.name, h.key, want) : 0]));
+	// An alias ranks like the brand itself: below a row named exactly that.
+	const rank = new Map(
+		hits.map((h) => {
+			const r = want ? nameRank(h.r.name, h.key, want) : 0;
+			return [h, h.aka ? Math.min(1, r) : r];
+		}),
+	);
 	// No center: among equal-rank names the brand's main site wins, the one with most of its rows
 	// within ~15 km ("Google" → Mountain View, not a sales office).
 	const crowd = new Map<(typeof hits)[number], number>();

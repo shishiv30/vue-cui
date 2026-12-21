@@ -26,7 +26,7 @@ Base rows have name, category and coords only. Users type aliases ("ABIA", "UT",
 - [x] R4 Search: exact alias = exact name (`findAnchors`); school name match includes `aka`.
 - [x] R5 Tests `test/enrich.merge.test.js`.
 - [x] R6 Skill `poi-enrich`; pointer in `open-data-sync`.
-- [ ] R7 Open-source pull without tokens (Wikidata SPARQL / OSM tags) as `--pull-open`.
+- [x] R7 Open-source pull without tokens: Wikidata SPARQL by map box, one class per request (`--pull-open`, `helpers/enrichOpen.ts`). OSM tags: not yet.
 - [ ] R8 TX pilot ≥80% coverage; then next states.
 - [ ] R9 Show attrs (website, programs, mascot) on detail pages.
 
@@ -38,3 +38,4 @@ Base rows have name, category and coords only. Users type aliases ("ABIA", "UT",
 
 - 2026-12-19: created; R1–R6 built (application-developer)
 - 2026-12-19: round 1 TX (6 haiku batches): employer 40/40, school 50, poi 19 (31 of 50 sampled anchors unfound: junk or mislabeled category); rule: alias equal to the name's lead dropped (T-Mobile branch case) (application-developer)
+- 2026-12-20: R7 built; TX Wikidata pull: schools +862, POI +773, no tokens. Rules: 3-letter code alias only as current IATA code (Mueller kept "AUS" in Wikidata); one-word alias must not match a multi-word sub-unit (UTRGV Graduate College); alias ranks below an exact name. Plan skips junk anchor names (person, firm, gate, dean). (application-developer)

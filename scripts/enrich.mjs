@@ -1,6 +1,7 @@
 // Enrichment job for POI, workplace and school rows (skill: .claude/skills/poi-enrich).
 //   npm run enrich -- --plan --state TX --kind employer|school|poi [--limit 100] [--batch 25]
 //   npm run enrich -- --merge <result.json> --state TX --kind school
+//   npm run enrich -- --pull-open --state TX --kind poi|school   (Wikidata, no tokens)
 //   npm run enrich -- --report [--state TX]
 // Writes sidecars only (data/poi-enrich, data/schools-enrich). Base rows are never edited.
 import fs from 'node:fs';
@@ -13,6 +14,7 @@ import {
 	mergeEnrich,
 	parseEnrich,
 } from '../helpers/enrichSchema.ts';
+import { OPEN_CLASSES, matchOpen, openQuery, parseOpenItems } from '../helpers/enrichOpen.ts';
 
 const args = process.argv.slice(2);
 const opt = (k, d) => {
@@ -51,13 +53,23 @@ function baseRows(k, st) {
 				name: r.name,
 				city: r.city,
 				state: st,
+				lat: r.lat,
+				lng: r.lng,
 				hint: `${r.employer} ${r.kind} ${r.address}`,
 			}));
 	}
 	if (k === 'poi') {
 		return rowsOf(readTable(`data/poi/${lc}.csv`))
 			.filter((r) => POI_KINDS.has(r.category) && !r.id.startsWith('curated:'))
-			.map((r) => ({ id: r.id, name: r.name, city: r.city, state: st, hint: r.category }));
+			.map((r) => ({
+				id: r.id,
+				name: r.name,
+				city: r.city,
+				state: st,
+				lat: r.lat,
+				lng: r.lng,
+				hint: r.category,
+			}));
 	}
 	return rowsOf(readTable(`data/schools/${lc}.csv`))
 		.filter((r) => r.nces_status !== 'closed')
@@ -67,19 +79,47 @@ function baseRows(k, st) {
 			name: r.name,
 			city: r.city,
 			state: st,
+			lat: r.lat,
+			lng: r.lng,
 			hint: `${r.level} ${r.grades} ${r.mode} ${r.district_name} nces:${r.nces_id}`.trim(),
 		}));
 }
+
+// Not worth a web review: a person ("Martinez Raul Dr"), a firm, a gate, a dean's office. The
+// sample review (REQ-20261219-poi-enrich round 1) found most such anchors unfindable.
+const JUNK = /\b(dr|md|dds|do|pa|pllc|llc|inc|ltd|dean|gate \d+)\.?$|\b(dean|gate \d+)\b/i;
 
 const sidecar = (k, st) => path.join(enrichDir(k), `${st.toLowerCase()}.csv`);
 const readSidecar = (k, st) =>
 	fs.existsSync(sidecar(k, st)) ? parseEnrich(fs.readFileSync(sidecar(k, st), 'utf8')) : [];
 
+/** Merge results into the sidecar of `kind` / `state`; employer and poi share one sidecar. */
+function mergeInto(results) {
+	const names = new Map(
+		(kind === 'school'
+			? baseRows('school', state)
+			: [...baseRows('employer', state), ...baseRows('poi', state)]
+		).map((r) => [r.id, r.name]),
+	);
+	const today = new Date().toISOString().slice(0, 10);
+	const out = mergeEnrich(readSidecar(kind, state), results, names, today);
+	fs.mkdirSync(enrichDir(kind), { recursive: true });
+	fs.writeFileSync(sidecar(kind, state), enrichToCsv(out.rows));
+	console.log(
+		JSON.stringify({
+			file: sidecar(kind, state),
+			added: out.added,
+			updated: out.updated,
+			skipped: out.skipped.length,
+		}),
+	);
+}
+
 if (has('plan')) {
 	if (!state) throw new Error('--state needed');
 	const done = new Set(readSidecar(kind, state).map((r) => r.id));
 	const todo = baseRows(kind, state)
-		.filter((r) => !done.has(r.id))
+		.filter((r) => !done.has(r.id) && !(kind === 'poi' && JUNK.test(r.name)))
 		.slice(0, Number(opt('limit', 100)));
 	const size = Number(opt('batch', 25));
 	const dir = path.join(enrichDir(kind), 'queue');
@@ -97,26 +137,30 @@ if (has('plan')) {
 } else if (has('merge')) {
 	if (!state) throw new Error('--state needed');
 	const input = JSON.parse(fs.readFileSync(opt('merge'), 'utf8'));
-	const results = Array.isArray(input) ? input : input.results;
-	// Employer and poi share one sidecar: names from both.
-	const names = new Map(
-		(kind === 'school'
-			? baseRows('school', state)
-			: [...baseRows('employer', state), ...baseRows('poi', state)]
-		).map((r) => [r.id, r.name]),
-	);
-	const today = new Date().toISOString().slice(0, 10);
-	const out = mergeEnrich(readSidecar(kind, state), results, names, today);
-	fs.mkdirSync(enrichDir(kind), { recursive: true });
-	fs.writeFileSync(sidecar(kind, state), enrichToCsv(out.rows));
-	console.log(
-		JSON.stringify({
-			file: sidecar(kind, state),
-			added: out.added,
-			updated: out.updated,
-			skipped: out.skipped,
-		}),
-	);
+	mergeInto(Array.isArray(input) ? input : input.results);
+} else if (has('pull-open')) {
+	if (!state || kind === 'employer') throw new Error('--state and --kind poi|school needed');
+	const rows = baseRows(kind, state).filter((r) => r.lat && r.lng);
+	const lats = rows.map((r) => Number(r.lat));
+	const lngs = rows.map((r) => Number(r.lng));
+	const box = [Math.min(...lats), Math.min(...lngs), Math.max(...lats), Math.max(...lngs)];
+	// One class per request: one query for all classes can pass Wikidata's 60 s limit.
+	const items = [];
+	for (const q of Object.keys(OPEN_CLASSES[kind])) {
+		const url = `https://query.wikidata.org/sparql?${new URLSearchParams({ query: openQuery(kind, box, [q]) })}`;
+		const res = await fetch(url, {
+			headers: { Accept: 'application/sparql-results+json', 'User-Agent': 'open-data-enrich/0.1' },
+		});
+		if (!res.ok) {
+			console.warn(`wikidata ${q} ${OPEN_CLASSES[kind][q]}: ${res.status}, skipped`);
+			continue;
+		}
+		items.push(...parseOpenItems(await res.json()));
+		await new Promise((r) => setTimeout(r, 1000));
+	}
+	const results = matchOpen(rows, items);
+	console.log(JSON.stringify({ items: items.length, matched: results.length }));
+	mergeInto(results);
 } else if (has('report')) {
 	const report = {};
 	for (const k of ENRICH_KINDS) {
