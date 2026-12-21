@@ -117,6 +117,7 @@ describe('open-data match', async () => {
 		{
 			qid: 'Q1',
 			label: 'Austin-Bergstrom International Airport',
+			cls: 'Q1248784',
 			aka: ['ABIA', 'BSM'],
 			lat: 30.195,
 			lng: -97.67,
@@ -125,6 +126,7 @@ describe('open-data match', async () => {
 		{
 			qid: 'Q2',
 			label: 'Robert Mueller Municipal Airport',
+			cls: 'Q1248784',
 			aka: ['AUS', 'KAUS'],
 			lat: 30.298,
 			lng: -97.698,
@@ -137,5 +139,45 @@ describe('open-data match', async () => {
 		assert.equal(out.a.attrs.wikidata, 'Q1');
 		assert.deepEqual(out.m.aka, ['Robert Mueller Municipal Airport']);
 		assert.ok(nameScore('Klein High School', 'Klein Oak High School') < 1);
+	});
+
+	test('another kind of place, a part of it or a sibling does not match', async () => {
+		const { sameName } = await import('../helpers/enrichOpen.ts');
+		const at = { lat: 36, lng: -115 };
+		const hospital = { id: 'h', name: 'Boulder City Hospital', category: 'hospital', ...at };
+		const airport = { qid: 'Q9', label: 'Boulder City Airport', aka: [], cls: 'Q1248784', ...at };
+		assert.deepEqual(matchOpen([hospital], [airport]), []);
+		const stead = { id: 'r', name: 'Reno-Stead Airport', category: 'airport', ...at };
+		const tahoe = {
+			qid: 'Q7',
+			label: 'Reno–Tahoe International Airport',
+			aka: ['Reno Airport'],
+			cls: 'Q1248784',
+			...at,
+		};
+		assert.deepEqual(matchOpen([stead], [tahoe]), []);
+		assert.ok(!sameName('Miller Hall at Bentley University', 'Bentley University'));
+		assert.ok(!sameName('Canyon Middle School', 'Canyon High School'));
+		assert.ok(!sameName('Covenant Medical Center', 'University Medical Center'));
+		assert.ok(sameName('Rocori Senior High School', 'Rocori High School'));
+		assert.ok(sameName('Carroll T Welch School', 'Carroll Welch School'));
+	});
+
+	test('a 3-letter name stays an alias outside airports', () => {
+		const at = { lat: 32.98, lng: -96.75 };
+		const row = {
+			id: 'u',
+			name: 'University of Texas at Dallas',
+			category: 'college_university',
+			...at,
+		};
+		const item = {
+			qid: 'Q8',
+			label: 'University of Texas at Dallas',
+			aka: ['UTD'],
+			cls: 'Q3918',
+			...at,
+		};
+		assert.ok(matchOpen([row], [item])[0].aka.includes('UTD'));
 	});
 });
