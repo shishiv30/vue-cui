@@ -41,7 +41,11 @@ export const SCHOOL_COLUMNS = [
 	'student_teacher_ratio',
 ] as const;
 
-export type SchoolRow = Record<(typeof SCHOOL_COLUMNS)[number], string>;
+/** `aka`: pipe-joined aliases from the sidecar (data/schools-enrich), packs only. */
+export type SchoolRow = Record<(typeof SCHOOL_COLUMNS)[number], string> & { aka?: string };
+
+/** Pack columns: base columns plus the sidecar `aka`. */
+export const SCHOOL_PACK_COLUMNS = [...SCHOOL_COLUMNS, 'aka'] as const;
 
 // CCD codes: https://educationdata.urban.org/documentation/schools.html
 const CCD_LEVEL: Record<number, string> = {
@@ -182,13 +186,15 @@ export function schoolsToCsv(rows: SchoolRow[]): string {
 	return toCsv([[...SCHOOL_COLUMNS], ...body]) + '\n';
 }
 
-/** Client school pack (GET /api/school/pack/:state): rows are arrays in SCHOOL_COLUMNS order. */
-export const SCHOOL_PACK_FORMAT = 2;
+/** Client school pack (GET /api/school/pack/:state): rows are arrays in SCHOOL_PACK_COLUMNS order. */
+export const SCHOOL_PACK_FORMAT = 3;
 export type SchoolPack = { format: number; state: string; version: string; rows: string[][] };
 
 export function unpackSchoolRows(rows: string[][]): SchoolRow[] {
 	return rows.map(
-		(r) => Object.fromEntries(SCHOOL_COLUMNS.map((c, i) => [c, r[i] || ''])) as SchoolRow,
+		(r) => Object.fromEntries(
+				SCHOOL_PACK_COLUMNS.map((c, i) => [c, r[i] || '']).filter(([c, v]) => c !== 'aka' || v),
+			) as SchoolRow,
 	);
 }
 

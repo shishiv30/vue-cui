@@ -5,6 +5,7 @@ import {
 	POI_CATEGORY_BY_KEY,
 	POI_EMPLOYERS,
 } from './poiCategories';
+import { editDistance } from './editDistance';
 import { boundsAround } from './schoolSearch';
 import type { PoiRow } from './poiSync';
 import { mapCoordsQuery } from './url';
@@ -82,6 +83,13 @@ const WORDS = POI_CATEGORIES.flatMap((c) => c.words.map((w) => ({ w, key: c.key 
 );
 const BRANDS = Object.keys(POI_BRANDS).sort((a, b) => b.length - a.length);
 
+/** A one-word category with a typo ("hospitial" → hospital); long words only, one edit. */
+function typoWord(word: string) {
+	if (word.length < 6) return undefined;
+	const hit = WORDS.find(({ w }) => !w.includes(' ') && editDistance(word, w, 1) === 1);
+	return hit && { ...hit, w: word };
+}
+
 /** Category keys spelled out at the start of `text` ("coffee shops and parks"), in order. */
 function leadingCategories(text: string): { keys: string[]; last: string } {
 	const keys: string[] = [];
@@ -89,7 +97,8 @@ function leadingCategories(text: string): { keys: string[]; last: string } {
 	let rest = text;
 	for (;;) {
 		rest = rest.replace(ARTICLE, '');
-		const hit = WORDS.find(({ w }) => rest === w || rest.startsWith(`${w} `));
+		const hit =
+			WORDS.find(({ w }) => rest === w || rest.startsWith(`${w} `)) || typoWord(rest.split(' ')[0]);
 		if (!hit) break;
 		if (!keys.includes(hit.key)) keys.push(hit.key);
 		last = hit.w;
@@ -248,7 +257,9 @@ function parseFrom(
 		kind: 'anchor',
 		name,
 		categoryIds: key ? [key] : [],
-		radiusMiles: radiusMiles(key && !workplace ? POI_CATEGORY_BY_KEY.get(key)!.radiusMiles : ANCHOR_MILES),
+		radiusMiles: radiusMiles(
+			key && !workplace ? POI_CATEGORY_BY_KEY.get(key)!.radiusMiles : ANCHOR_MILES,
+		),
 		...(workplace ? { workplace } : {}),
 		start,
 		end: lead + region.length,
@@ -299,7 +310,10 @@ export function nearestAnchorSite<T extends PoiRow>(
  * Anchors whose name matches (every query word is a name word; exact name first), nearest to
  * `center` first when given. Rows come from the client anchor cache (one state).
  */
-const nameKeys = new WeakMap<PoiRow[], { list: string[]; set: Set<string> }>();
+const nameKeys = new WeakMap<
+	PoiRow[],
+	{ list: string[]; set: Set<string>; aka: Map<string, Set<number>> }
+>();
 
 export function findAnchors(
 	rows: PoiRow[],
@@ -311,16 +325,27 @@ export function findAnchors(
 	let cached = nameKeys.get(rows);
 	if (!cached) {
 		const list = rows.map((r) => norm(r.name));
-		nameKeys.set(rows, (cached = { list, set: new Set(list) }));
+		// Sidecar aliases (`aka`, data/poi-enrich): an exact alias counts as the exact name.
+		const aka = new Map<string, Set<number>>();
+		rows.forEach((r, i) =>
+			(r.aka || '').split('|').forEach((a) => {
+				const k = norm(a);
+				if (k) (aka.get(k) || aka.set(k, new Set()).get(k)!).add(i);
+			}),
+		);
+		nameKeys.set(rows, (cached = { list, set: new Set(list), aka }));
 	}
 	const keys = cached.list;
 	// A nickname expands only when no row is named exactly that ("U of M" in MN stays itself).
 	const typed = norm(name);
 	const want =
-		POI_ANCHOR_ALIASES[typed] && !cached.set.has(typed) ? POI_ANCHOR_ALIASES[typed] : typed;
+		POI_ANCHOR_ALIASES[typed] && !cached.set.has(typed) && !cached.aka.has(typed)
+			? POI_ANCHOR_ALIASES[typed]
+			: typed;
+	const akaHit = cached.aka.get(want);
 	const words = want ? want.split(' ').map((w) => ` ${w} `) : []; // no name: nearest first
 	const box = center ? boundsAround(center.lat, center.lng, center.km || 40) : null;
-	const hits: { r: PoiRow; key: string; d: number }[] = [];
+	const hits: { r: PoiRow; key: string; d: number; aka?: boolean }[] = [];
 	rows.forEach((r, i) => {
 		if (box) {
 			const lat = Number(r.lat);
@@ -328,11 +353,11 @@ export function findAnchors(
 			if (lat < box[0] || lat > box[2] || lng < box[1] || lng > box[3]) return;
 		}
 		const have = ` ${keys[i]} `;
-		if (words.every((w) => have.includes(w))) {
-			hits.push({ r, key: keys[i], d: center ? geoDistance(center, r) : 0 });
+		if (akaHit?.has(i) || words.every((w) => have.includes(w))) {
+			hits.push({ r, key: keys[i], d: center ? geoDistance(center, r) : 0, aka: akaHit?.has(i) });
 		}
 	});
-	const rank = new Map(hits.map((h) => [h, want ? nameRank(h.r.name, h.key, want) : 0]));
+	const rank = new Map(hits.map((h) => [h, want && !h.aka ? nameRank(h.r.name, h.key, want) : 0]));
 	// No center: among equal-rank names the brand's main site wins, the one with most of its rows
 	// within ~15 km ("Google" → Mountain View, not a sales office).
 	const crowd = new Map<(typeof hits)[number], number>();

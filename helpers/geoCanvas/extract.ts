@@ -25,6 +25,7 @@ import { parseSchoolQuery } from '../schoolSearch';
 import { proximityHits } from './proximity';
 import { alt } from './regex';
 import { CLAUSE } from './spans';
+import { editDistance } from '../editDistance';
 import { parsePoiQuery, poiLabel, travelMatch, type PoiQuery } from '../poiSearch';
 import {
 	geoCandidates,
@@ -177,6 +178,7 @@ const ENTRIES: Entry[] = [
 	),
 ].sort((a, b) => b.words.length - a.words.length);
 const INTENT_MULTIGEN = ENTRIES.find((e) => e.dimension?.value === 'multiGen')!.dimension!;
+const STATUS_RENTAL = ENTRIES.find((e) => e.dimension?.value === 'rental')!.dimension!;
 const VOCAB = new Set(ENTRIES.flatMap((e) => e.words));
 /** Entries by first word (longest first), so a word checks only the phrases it can start. */
 const ENTRY_BY_FIRST = new Map<string, typeof ENTRIES>();
@@ -221,33 +223,6 @@ const bound = (side: 'min' | 'max') => (side === 'max' ? '≤' : '≥');
 const RANGE_PHRASES = (['max', 'min'] as const)
 	.flatMap((side) => RANGE_WORDS[side].map((p) => ({ side, words: p.split(' ') })))
 	.sort((a, b) => b.words.length - a.words.length);
-
-/** Damerau–Levenshtein distance, stopping early past `max`. */
-export function editDistance(a: string, b: string, max = 2): number {
-	if (Math.abs(a.length - b.length) > max || b.length >= ROWS[0].length) return max + 1;
-	// Three rolling rows (transposition looks back two rows); no allocation per comparison.
-	let prev2 = ROWS[0];
-	let prev = ROWS[1];
-	let cur = ROWS[2];
-	for (let j = 0; j <= b.length; j++) prev[j] = j;
-	for (let i = 1; i <= a.length; i++) {
-		cur[0] = i;
-		let rowMin = i;
-		for (let j = 1; j <= b.length; j++) {
-			const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-			let v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
-			if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
-				v = Math.min(v, prev2[j - 2] + 1);
-			}
-			cur[j] = v;
-			if (v < rowMin) rowMin = v;
-		}
-		if (rowMin > max) return max + 1;
-		[prev2, prev, cur] = [prev, cur, prev2];
-	}
-	return prev[b.length];
-}
-const ROWS = [new Int32Array(64), new Int32Array(64), new Int32Array(64)];
 
 // Short words are too often real words to "fix" ("last" is not "least").
 const allowed = (word: string) => (word.length >= 7 ? 2 : word.length >= 5 ? 1 : 0);
@@ -1170,7 +1145,16 @@ export function extractQuery(
 			.find((e) => matchAt(words, i, e.words) && e.words.every((_, k) => !used[i + k]));
 		if (!entry) continue;
 		const to = i + entry.words.length - 1;
-		if (entry.metric) add('metric', entry.metric.label, i, to, { metric: entry.metric });
+		// "rent house", "rent condo": rent before a home type is the Rental wish, not the metric.
+		const next = words[to + 1];
+		const rentHome =
+			entry.metric?.key === 'rent' &&
+			next &&
+			[...(ENTRY_BY_FIRST.get(next.norm) || []), ...(ENTRY_BY_FIRST.get(next.lemma) || [])].some(
+				(e) => e.dimension?.type === 'propertyType',
+			);
+		if (rentHome) add('dimension', STATUS_RENTAL.label, i, to, { dimension: STATUS_RENTAL });
+		else if (entry.metric) add('metric', entry.metric.label, i, to, { metric: entry.metric });
 		else {
 			const d = entry.dimension!;
 			// One chip per wish ("quiet suburb", "home for sale"); the extra words just join it.

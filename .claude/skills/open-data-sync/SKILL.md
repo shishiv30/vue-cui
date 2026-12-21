@@ -35,6 +35,10 @@ Full reference: [docs/open-data-sync.md](../../../docs/open-data-sync.md). Requi
 2. `npm run sync:poi`: writes `data/poi/<st>.csv`.
 3. Restart the app.
 
+### Enrichment (aliases, attributes)
+
+- Separate loop: the `poi-enrich` skill (`npm run enrich`). Sidecars survive every sync above.
+
 ## Checks
 
 - Every row in `data/schools/*.csv` has a 7-digit `id`; ids unique.

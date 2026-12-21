@@ -24,3 +24,5 @@ data/schools-snapshot/
 
 # Last geo canvas test round (npm run test:geo-report), shown in /geo/console
 test/results/
+data/poi-enrich/queue/
+data/schools-enrich/queue/

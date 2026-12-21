@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from 'fs';
 import path from 'path';
 import { CsvTable, readCell } from '../../helpers/geoSync.js';
 import { POI_COLUMNS, type PoiRow } from '../../helpers/poiSync.js';
+import { akaById, parseEnrich } from '../../helpers/enrichSchema.js';
 import { logStep } from '../controllers/realestate.js';
 
 export type StatePoiRow = PoiRow & { state: string };
@@ -18,11 +19,19 @@ export function allPoiRows(): StatePoiRow[] {
 		.flatMap((f) => {
 			const table = new CsvTable(readFileSync(path.join(root, f), 'utf8'));
 			const state = f.slice(0, 2).toUpperCase();
+			// Sidecar aliases (data/poi-enrich, scripts/enrich.mjs), when there are any.
+			let aka = new Map<string, string>();
+			try {
+				aka = akaById(parseEnrich(readFileSync(path.join(root, '../poi-enrich', f), 'utf8')));
+			} catch {
+				// no sidecar for this state yet
+			}
 			return table.rows.map(
 				(r) =>
 					({
 						...Object.fromEntries(POI_COLUMNS.map((c) => [c, readCell(table.get(r, c))])),
 						state,
+						aka: aka.get(readCell(table.get(r, 'id'))) || '',
 					}) as StatePoiRow,
 			);
 		});

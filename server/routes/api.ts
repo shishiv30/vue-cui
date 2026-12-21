@@ -23,10 +23,11 @@ import { CsvTable, readCell } from '../../helpers/geoSync.js';
 import { allPoiRows } from '../utils/poiRows.js';
 import { allSchoolRows } from '../utils/schoolRows.js';
 import { matchSchoolName } from '../../helpers/schoolSearch.js';
-import { SCHOOL_COLUMNS, SCHOOL_PACK_FORMAT } from '../../helpers/schoolSync.js';
-import { POI_COLUMNS, POI_PACK_FORMAT } from '../../helpers/poiSync.js';
+import { SCHOOL_PACK_COLUMNS, SCHOOL_PACK_FORMAT } from '../../helpers/schoolSync.js';
+import { POI_PACK_COLUMNS, POI_PACK_FORMAT } from '../../helpers/poiSync.js';
 import { findAnchors, nearestAnchorSite } from '../../helpers/poiSearch.js';
 import { createHash } from 'crypto';
+import { akaById, parseEnrich } from '../../helpers/enrichSchema.js';
 import fs from 'fs/promises';
 import { readdirSync, readFileSync } from 'fs';
 import path from 'path';
@@ -254,8 +255,24 @@ export function packVersion(label: string, state: string) {
 	return Object.hasOwn(states, state) ? states[state] : '';
 }
 
-function csvPacks(dir: string, format: number, columns: readonly string[], label: string) {
+function csvPacks(
+	dir: string,
+	format: number,
+	columns: readonly string[],
+	label: string,
+	enrichDir: string,
+) {
 	const root = path.join(process.cwd(), dir);
+	// Sidecar aliases (scripts/enrich.mjs) join the pack as the `aka` column.
+	const enrichFile = (state: string) =>
+		path.join(process.cwd(), enrichDir, `${state.toLowerCase()}.csv`);
+	const readEnrich = (state: string) => {
+		try {
+			return readFileSync(enrichFile(state), 'utf8');
+		} catch {
+			return '';
+		}
+	};
 	let manifest: { text: string; states: Record<string, string> } | null = null;
 	const packs = new Map<string, string>();
 	const getManifest = () => {
@@ -271,6 +288,7 @@ function csvPacks(dir: string, format: number, columns: readonly string[], label
 			states[file.slice(0, 2).toUpperCase()] = createHash('md5')
 				.update(`${format}:`)
 				.update(readFileSync(path.join(root, file)))
+				.update(readEnrich(file.slice(0, 2)))
 				.digest('hex')
 				.slice(0, 12);
 		}
@@ -286,7 +304,12 @@ function csvPacks(dir: string, format: number, columns: readonly string[], label
 			const table = new CsvTable(
 				readFileSync(path.join(root, `${state.toLowerCase()}.csv`), 'utf8'),
 			);
-			const rows = table.rows.map((r) => columns.map((c) => readCell(table.get(r, c))));
+			const aka = akaById(parseEnrich(readEnrich(state)));
+			const rows = table.rows.map((r) =>
+				columns.map((c) =>
+					c === 'aka' ? aka.get(readCell(table.get(r, 'id'))) || '' : readCell(table.get(r, c)),
+				),
+			);
 			pack = JSON.stringify({ format, state, version, rows });
 			packs.set(state, pack);
 		}
@@ -305,8 +328,8 @@ function csvPacks(dir: string, format: number, columns: readonly string[], label
 	});
 }
 
-csvPacks('data/schools', SCHOOL_PACK_FORMAT, SCHOOL_COLUMNS, 'school');
-csvPacks('data/poi', POI_PACK_FORMAT, POI_COLUMNS, 'poi');
+csvPacks('data/schools', SCHOOL_PACK_FORMAT, SCHOOL_PACK_COLUMNS, 'school', 'data/schools-enrich');
+csvPacks('data/poi', POI_PACK_FORMAT, POI_PACK_COLUMNS, 'poi', 'data/poi-enrich');
 
 /**
  * A named anchor with no place typed (`/api/poi/anchor?name=apple`): the best row across every

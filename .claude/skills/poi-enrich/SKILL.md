@@ -1,0 +1,31 @@
+---
+name: poi-enrich
+description: Run the long-term enrichment job for POI, workplace (employer) and school rows — plan batches, research aliases and attributes with haiku subagents on the web, merge into sidecar CSVs, report coverage. Use when asked to enrich, add aliases or attributes, review POI / workplace / school info, or continue the enrichment project.
+---
+
+# POI / workplace / school enrichment
+
+Requirement: [REQ-20261219-poi-enrich](../../../notes/requirements/REQ-20261219-poi-enrich.md). Doc: [docs/open-data-sync.md](../../../docs/open-data-sync.md) §7.
+
+## Data
+
+- Sidecars only: `data/poi-enrich/<st>.csv` (employer + poi), `data/schools-enrich/<st>.csv`.
+- Columns: `id,aka,attrs,sources,confidence,reviewed_at,status`. Schema + allowed attrs: `helpers/enrichSchema.ts` (one source of truth).
+- Never edit base rows (`data/poi`, `data/schools`, `data/poi-curated`). Never invent ids.
+- Packs and search read `aka` (POI pack format 2, school pack format 3).
+
+## Loop (one round)
+
+1. `npm run enrich -- --report --state <ST>` — see coverage.
+2. `npm run enrich -- --plan --state <ST> --kind employer|poi|school --limit 100 --batch 25` — writes `queue/*.json` (gitignored). Priority: curated employers, then anchors (airport, hospital, university, mall, stadium, base), schools by enrollment.
+3. One **haiku** subagent per batch, in background, in parallel (charter §0). Prompt: read the batch, web research (Wikidata, Wikipedia, official site, OSM ≤1 req/s), write `<batch>.result.json` only: `[{id, aka[], attrs{}, sources[], confidence, status?}]`. Junk row → `status: "rejected"` + `attrs.note`.
+4. `npm run enrich -- --merge <batch>.result.json --state <ST> --kind <kind>` per result. Skipped ids = no source or unknown id; check them.
+5. Spot check: one haiku re-verifies ~10% of merged rows; wrong → re-merge with `status: "rejected"`.
+6. `npm test`, `npm run build:vite`. Log the round in the REQ changelog (rows, coverage %).
+
+## Rules
+
+- Sources required per row (URL actually read). No guessed aliases.
+- No personal data (no people names, contacts). No keys.
+- Respect rate limits; generic user agent.
+- New attr key → add to `ENRICH_ATTRS` first (one place).

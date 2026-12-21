@@ -5,7 +5,11 @@ import { toCsv, guardCell } from './geoSync';
 
 export const POI_COLUMNS = ['id', 'name', 'category', 'lat', 'lng', 'city', 'zip'] as const;
 
-export type PoiRow = Record<(typeof POI_COLUMNS)[number], string>;
+/** `aka`: pipe-joined aliases from the sidecar (data/poi-enrich), packs only. */
+export type PoiRow = Record<(typeof POI_COLUMNS)[number], string> & { aka?: string };
+
+/** Pack columns: base columns plus the sidecar `aka`. */
+export const POI_PACK_COLUMNS = [...POI_COLUMNS, 'aka'] as const;
 
 /** CSV text of the rows, header first, formula cells guarded (same as the school CSVs). */
 export function poisToCsv(rows: PoiRow[]): string {
@@ -13,9 +17,11 @@ export function poisToCsv(rows: PoiRow[]): string {
 	return toCsv([[...POI_COLUMNS], ...body]) + '\n';
 }
 
-/** Client anchor pack (GET /api/poi/pack/:state): rows are arrays in POI_COLUMNS order. */
-export const POI_PACK_FORMAT = 1;
+/** Client anchor pack (GET /api/poi/pack/:state): rows are arrays in POI_PACK_COLUMNS order. */
+export const POI_PACK_FORMAT = 2;
 
 export function unpackPoiRows(rows: string[][]): PoiRow[] {
-	return rows.map((r) => Object.fromEntries(POI_COLUMNS.map((c, i) => [c, r[i] || ''])) as PoiRow);
+	return rows.map((r) => Object.fromEntries(
+				POI_PACK_COLUMNS.map((c, i) => [c, r[i] || '']).filter(([c, v]) => c !== 'aka' || v),
+			) as PoiRow);
 }
