@@ -638,7 +638,7 @@ const NEARBY_NUMERIC_FLAGS = [
 
 // Our sortColumn (helpers/filter.ts SORT_COLUMNS) → the SOA enum nearbysearch honors (verified:
 // PRICE, DOM, SQFT, PRICEPERSQFT…, order ASC / DESC). onMarketDate desc = fewest days on market.
-// yearBuilt has no SOA enum, so it is dropped.
+// yearBuilt has no SOA enum: never put it in a URL (helpers/filter.ts SORT_COLUMNS).
 const SOA_SORT: Record<string, [string, boolean?]> = {
 	listPrice: ['PRICE'],
 	pricePerSqft: ['PRICEPERSQFT'],

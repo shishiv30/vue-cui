@@ -1,0 +1,76 @@
+{
+	"open": [],
+	"unclear": [
+		{
+			"id": "9f290a60-20d1-4eb6-8c11-42af567d3859",
+			"query": "find the House nearby Elsa Elementary School",
+			"badVotes": 1,
+			"seen": {
+				"places": [],
+				"filters": {},
+				"metrics": [],
+				"dims": []
+			},
+			"now": {
+				"places": [
+					{
+						"path": "al/robertsdale",
+						"live": true,
+						"stance": null,
+						"span": [
+							22,
+							44
+						]
+					}
+				],
+				"filters": {
+					"propertyTypes": [
+						"single_family"
+					]
+				},
+				"metrics": [],
+				"dims": [
+					"propertyType",
+					"proximity",
+					"school"
+				]
+			},
+			"changed": true,
+			"verdict": "unclear",
+			"reason": "partial school name \"Elsa Elementary\" matched an AL town; product call on partial names"
+		},
+		{
+			"id": "4954290e-2261-4e1e-be40-221374585704",
+			"query": "I would like to see house for sale closer to lower office",
+			"badVotes": 1,
+			"seen": null,
+			"now": {
+				"places": [
+					{
+						"path": "oh/columbus",
+						"live": true,
+						"stance": null,
+						"span": [
+							35,
+							57
+						]
+					}
+				],
+				"filters": {
+					"propertyTypes": [
+						"single_family"
+					]
+				},
+				"metrics": [],
+				"dims": [
+					"propertyType",
+					"status",
+					"poi"
+				]
+			},
+			"changed": true,
+			"verdict": "unclear",
+			"reason": "\"lower office\" -> Columbus OH; typo of Lowe's? needs a person"
+		}
+	]
+}

@@ -27,16 +27,18 @@ async function readJsonl(file: string) {
 	}
 }
 
-export async function listDays(dir = FEEDBACK_DIR) {
+/** Days with a day file or unflushed records (UTC), newest first. */
+export async function listDays(dir = FEEDBACK_DIR, buffer = feedbackBuffer) {
+	let files = [];
 	try {
-		return (await readdir(dir))
+		files = (await readdir(dir))
 			.filter((f) => /^\d{4}-\d{2}-\d{2}\.jsonl$/.test(f))
-			.map((f) => f.slice(0, 10))
-			.sort()
-			.reverse();
+			.map((f) => f.slice(0, 10));
 	} catch {
-		return [];
+		// no dir yet
 	}
+	const queued = buffer.queue.map((r) => String(r.ts).slice(0, 10));
+	return [...new Set([...files, ...queued])].sort().reverse();
 }
 
 export const readLabels = (dir = FEEDBACK_DIR) => readJsonl(path.join(dir, LABELS));

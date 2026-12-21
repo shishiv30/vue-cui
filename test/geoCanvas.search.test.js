@@ -1,17 +1,12 @@
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
-import { initialGeoData, getGeoData } from '../data/index.js';
-import { buildGeoPacks, unpackGeoRows, buildGeoIndex } from '../helpers/geoQuery.ts';
+import { loadGeoIndex } from './helpers/geoIndex.js';
 import { extractQuery } from '../helpers/geoCanvas/extract.ts';
 import patterns from './fixtures/geoCanvasSearchPatterns.js';
 
 let index;
 before(async () => {
-	await initialGeoData();
-	const packs = buildGeoPacks(getGeoData());
-	index = buildGeoIndex(
-		Object.entries(packs).flatMap(([state, rows]) => unpackGeoRows(state, rows)),
-	);
+	index = await loadGeoIndex();
 });
 
 for (const row of patterns) {

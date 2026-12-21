@@ -640,4 +640,23 @@ export default [
 		places: ['co/denver'],
 		why: ['superseded:later-filter'],
 	},
+	{
+		round: 'feedback',
+		q: 'show rent room house closer to hospitial in austin tx',
+		filter: { searchPropertyStatus: 'FOR_RENT', propertyTypes: ['single_family'] },
+		dims: ['rental', 'hospital'],
+		places: ['tx/austin'],
+	},
+	{
+		round: 'feedback',
+		q: 'rent a room in austin',
+		filter: { searchPropertyStatus: 'FOR_RENT' },
+		places: ['tx/austin'],
+	},
+	{
+		round: 'feedback',
+		q: 'room for rent in austin tx',
+		filter: { searchPropertyStatus: 'FOR_RENT' },
+		places: ['tx/austin'],
+	},
 ];

@@ -1,22 +1,20 @@
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { initialGeoData, getGeoData } from '../data/index.js';
-import { buildGeoPacks, unpackGeoRows, buildGeoIndex } from '../helpers/geoQuery.ts';
-import { extractQuery } from '../helpers/geoCanvas/extract.ts';
+import { loadIndex, loadLookups, replayQuery } from '../scripts/feedback-replay.mjs';
 
 // Promoted feedback cases (scripts/feedback-promote.mjs → test/fixtures/geo-canvas-feedback.cases.json).
 // Same assertions as geoCanvas.vocab.cases.test.js. An empty or missing fixture passes.
 const FILE = 'test/fixtures/geo-canvas-feedback.cases.json';
 const CASES = existsSync(FILE) ? JSON.parse(readFileSync(FILE, 'utf8')) : [];
 
+// Same path as the canvas and scripts/feedback-replay.mjs: the parser plus the runtime place
+// (school, POI, anchor), so cases from the review compare like for like.
 let index;
+let lookups;
 before(async () => {
-	await initialGeoData();
-	const packs = buildGeoPacks(getGeoData());
-	index = buildGeoIndex(
-		Object.entries(packs).flatMap(([state, rows]) => unpackGeoRows(state, rows)),
-	);
+	index = await loadIndex();
+	lookups = loadLookups(index);
 });
 
 test('feedback cases fixture is a list', () => {
@@ -24,34 +22,22 @@ test('feedback cases fixture is a list', () => {
 });
 
 for (const c of CASES) {
-	test(`feedback case (${c.source}): ${c.q}`, () => {
-		const all = extractQuery(c.q, null, index).chips;
-		const live = all.filter((x) => !x.supersededBy);
-		const got = live
-			.map((x) => `${x.kind}:${x.metric?.key || x.dimension?.type || x.geo?.path}`)
-			.join(' | ');
-		const filter = Object.assign({}, ...live.map((x) => x.dimension?.filter || {}));
-		assert.deepEqual(filter, c.filter || {}, got);
-		for (const key of c.metrics || []) {
-			assert.ok(
-				live.some((x) => x.metric?.key === key),
-				`metric ${key} missing: ${got}`,
-			);
-		}
-		for (const type of c.dims || []) {
-			assert.ok(
-				live.some((x) => x.dimension?.type === type),
-				`dim ${type} missing: ${got}`,
-			);
-		}
-		const paths = live
-			.filter((x) => x.kind === 'place')
-			.map((x) => x.geo.path)
-			.sort();
-		assert.deepEqual(paths, [...(c.places || [])].sort(), got);
+	test(`feedback case (${c.source}): ${c.q}`, async () => {
+		const { now, source } = await replayQuery(c.q, index, lookups);
+		const got = JSON.stringify(now);
+		assert.deepEqual(now.filters, c.filter || {}, got);
+		for (const key of c.metrics || [])
+			assert.ok(now.metrics.includes(key), `metric ${key}: ${got}`);
+		for (const type of c.dims || []) assert.ok(now.dims.includes(type), `dim ${type}: ${got}`);
+		// An anchor place ("my workplace") follows the user's location, which records do not keep.
+		if (source === 'anchor') return;
+		const live = now.places.filter((p) => p.live);
+		assert.deepEqual(live.map((p) => p.path).sort(), [...(c.places || [])].sort(), got);
+		// Only "exclude" changes the search; "prefer" is display only.
 		for (const [path, stance] of Object.entries(c.stances || {})) {
-			const chip = all.find((x) => x.geo?.path === path);
-			assert.equal(chip?.stance, stance, `${path} stance: ${got}`);
+			if (stance !== 'exclude') continue;
+			const p = now.places.find((x) => x.path === path);
+			assert.equal(p?.stance, stance, `${path} stance: ${got}`);
 		}
 	});
 }

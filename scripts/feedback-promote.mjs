@@ -9,6 +9,7 @@
  */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
+import { appendLabel, readLabels } from '../server/geoCanvas/feedbackStore.ts';
 
 const dir = path.resolve('test/fixtures');
 export const OUT = path.join(dir, 'geo-canvas-feedback.cases.json');
@@ -51,6 +52,14 @@ export function promote(existing, reviewed, good) {
 	return { cases: [...byQuery.values()], added };
 }
 
+/** Ids of reviewed bad reports that are approved and now a case: solved. */
+export function solvedIds(reviewed, cases) {
+	const qs = new Set(cases.map((c) => c.q.trim().toLowerCase()));
+	return reviewed
+		.filter((r) => isApproved(r) && qs.has(String(r.query).trim().toLowerCase()))
+		.map((r) => r.id);
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
 	const read = (f) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : []);
 	const { cases, added } = promote(
@@ -60,4 +69,12 @@ if (import.meta.url === `file://${process.argv[1]}`) {
 	);
 	writeFileSync(OUT, JSON.stringify(cases, null, '\t') + '\n');
 	console.log(`${added} added, ${cases.length} cases → ${OUT}`);
+	// Fixed and now a test case: mark the bad report solved (labels.jsonl; the console shows it).
+	const solved = solvedIds(read(path.join(dir, 'geo-canvas-feedback.reviewed.json')), cases);
+	const done = new Set((await readLabels()).filter((l) => l.resolved).map((l) => l.id));
+	const ts = new Date().toISOString();
+	const fresh = solved.filter((id) => !done.has(id));
+	for (const id of fresh)
+		await appendLabel({ id, resolved: true, note: 'fixed', ts, by: 'promote' });
+	console.log(`${fresh.length} bad reports marked solved`);
 }

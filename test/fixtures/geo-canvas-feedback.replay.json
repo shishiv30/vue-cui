@@ -106,7 +106,8 @@
 			"filters": {},
 			"metrics": [],
 			"dims": [
-				"poi"
+				"poi",
+				"intent"
 			]
 		}
 	},
@@ -188,6 +189,61 @@
 		}
 	},
 	{
+		"id": "3233bb04-1b38-4a75-9998-e5f8a1f083e5",
+		"query": "I want to buy a house in austin tx",
+		"rating": "good",
+		"status": "same",
+		"source": "typed",
+		"now": {
+			"places": [
+				{
+					"path": "tx/austin",
+					"live": true,
+					"stance": null,
+					"span": [
+						25,
+						31
+					]
+				}
+			],
+			"filters": {},
+			"metrics": [],
+			"dims": []
+		}
+	},
+	{
+		"id": "ab5658eb-5f2b-40f8-bf42-d849f791322c",
+		"query": "search new build after 2025 nearby austin 3b 2b",
+		"rating": "good",
+		"status": "same",
+		"source": "typed",
+		"now": {
+			"places": [
+				{
+					"path": "tx/austin",
+					"live": true,
+					"stance": null,
+					"span": [
+						35,
+						41
+					]
+				}
+			],
+			"filters": {
+				"minYear": 2025,
+				"minBed": 3,
+				"minBath": 2
+			},
+			"metrics": [],
+			"dims": [
+				"range",
+				"proximity",
+				"range",
+				"range"
+			]
+		}
+	},
+	{
 		"id": "633d8308-7a5c-44ee-81ed-9266cd3a8b6d",
 		"query": "find the property close to the Elsa England Elementary School",
 		"rating": "bad",
@@ -256,6 +312,227 @@
 			"dims": [
 				"propertyType",
 				"intent"
+			]
+		}
+	},
+	{
+		"id": "9f290a60-20d1-4eb6-8c11-42af567d3859",
+		"query": "find the House nearby Elsa Elementary School",
+		"rating": "bad",
+		"status": "changed",
+		"source": "school",
+		"now": {
+			"places": [
+				{
+					"path": "al/robertsdale",
+					"live": true,
+					"stance": null,
+					"span": [
+						22,
+						44
+					]
+				}
+			],
+			"filters": {
+				"propertyTypes": [
+					"single_family"
+				]
+			},
+			"metrics": [],
+			"dims": [
+				"propertyType",
+				"proximity",
+				"school"
+			]
+		}
+	},
+	{
+		"id": "032b5c10-e1f6-4d7f-ad06-0f7fafb82c30",
+		"query": "find house closer to apple office",
+		"rating": "bad",
+		"status": "changed",
+		"source": "anchor",
+		"now": {
+			"places": [
+				{
+					"path": "ca/cupertino",
+					"live": true,
+					"stance": null,
+					"span": [
+						11,
+						33
+					]
+				}
+			],
+			"filters": {
+				"propertyTypes": [
+					"single_family"
+				]
+			},
+			"metrics": [],
+			"dims": [
+				"propertyType",
+				"poi"
+			]
+		}
+	},
+	{
+		"id": "3ef65548-beaa-4996-96ec-37523b26645e",
+		"query": "I would like to see house in round rock, no change to appartment",
+		"rating": "bad",
+		"status": "same",
+		"source": "typed",
+		"now": {
+			"places": [
+				{
+					"path": "tx/round-rock",
+					"live": true,
+					"stance": null,
+					"span": [
+						29,
+						39
+					]
+				}
+			],
+			"filters": {
+				"propertyTypes": [
+					"single_family"
+				]
+			},
+			"metrics": [],
+			"dims": [
+				"propertyType"
+			]
+		}
+	},
+	{
+		"id": "ccaf809a-5302-4e97-a5c4-52124a2608ce",
+		"query": "show rent room house closer to hospitial in austin tx",
+		"rating": "bad",
+		"status": "changed",
+		"source": "typed",
+		"now": {
+			"places": [
+				{
+					"path": "tx/austin",
+					"live": true,
+					"stance": null,
+					"span": [
+						44,
+						50
+					]
+				}
+			],
+			"filters": {
+				"searchPropertyStatus": "FOR_RENT",
+				"propertyTypes": [
+					"single_family"
+				]
+			},
+			"metrics": [],
+			"dims": [
+				"status",
+				"propertyType",
+				"poi"
+			]
+		}
+	},
+	{
+		"id": "a127e9c0-1a27-4957-96ac-bf52f7ceab00",
+		"query": "show some rent house closer to hospitial in austin tx",
+		"rating": "bad",
+		"status": "changed",
+		"source": "typed",
+		"now": {
+			"places": [
+				{
+					"path": "tx/austin",
+					"live": true,
+					"stance": null,
+					"span": [
+						44,
+						50
+					]
+				}
+			],
+			"filters": {
+				"searchPropertyStatus": "FOR_RENT",
+				"propertyTypes": [
+					"single_family"
+				]
+			},
+			"metrics": [],
+			"dims": [
+				"status",
+				"propertyType",
+				"poi"
+			]
+		}
+	},
+	{
+		"id": "547d9d21-5957-4cae-98a1-e6ba2854086e",
+		"query": "help me find 3b 2b house for sale in austin tax new build after 2025",
+		"rating": "bad",
+		"status": "changed",
+		"source": "typed",
+		"now": {
+			"places": [
+				{
+					"path": "tx/austin",
+					"live": true,
+					"stance": null,
+					"span": [
+						37,
+						43
+					]
+				}
+			],
+			"filters": {
+				"minBed": 3,
+				"minBath": 2,
+				"propertyTypes": [
+					"single_family"
+				],
+				"minYear": 2025
+			},
+			"metrics": [],
+			"dims": [
+				"range",
+				"range",
+				"propertyType",
+				"status",
+				"range"
+			]
+		}
+	},
+	{
+		"id": "4954290e-2261-4e1e-be40-221374585704",
+		"query": "I would like to see house for sale closer to lower office",
+		"rating": "bad",
+		"status": "changed",
+		"source": "anchor",
+		"now": {
+			"places": [
+				{
+					"path": "oh/columbus",
+					"live": true,
+					"stance": null,
+					"span": [
+						35,
+						57
+					]
+				}
+			],
+			"filters": {
+				"propertyTypes": [
+					"single_family"
+				]
+			},
+			"metrics": [],
+			"dims": [
+				"propertyType",
+				"status",
+				"poi"
 			]
 		}
 	}

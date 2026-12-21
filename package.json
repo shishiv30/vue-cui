@@ -43,7 +43,8 @@
 		"feedback:cases": "tsx scripts/feedback-to-cases.mjs",
 		"feedback:replay": "tsx scripts/feedback-replay.mjs",
 		"feedback:review": "tsx scripts/feedback-review.mjs",
-		"feedback:promote": "tsx scripts/feedback-promote.mjs"
+		"feedback:promote": "tsx scripts/feedback-promote.mjs",
+		"feedback:open": "tsx scripts/feedback-to-cases.mjs && tsx scripts/feedback-replay.mjs && tsx scripts/feedback-open.mjs"
 	},
 	"license": "MIT",
 	"engines": {

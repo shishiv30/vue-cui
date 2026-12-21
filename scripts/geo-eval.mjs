@@ -38,7 +38,14 @@ export function loadCases() {
 	const all = [];
 	for (const c of vocabCases) all.push({ src: 'vocab', ...c });
 	if (existsSync(FEEDBACK))
-		for (const c of JSON.parse(readFileSync(FEEDBACK, 'utf8'))) all.push({ src: 'feedback', ...c });
+		for (const c of JSON.parse(readFileSync(FEEDBACK, 'utf8'))) {
+			// Feedback places can come from runtime lookups (school, POI, anchor) the parser alone
+			// cannot see; test/geoCanvas.feedback.cases.test.js checks them on the full path.
+			// "prefer" is display only. So the eval scores the rest.
+			const { places, stances = {}, ...rest } = c;
+			const exclude = Object.entries(stances).filter(([, v]) => v === 'exclude');
+			all.push({ src: 'feedback', ...rest, stances: Object.fromEntries(exclude) });
+		}
 	for (const [q, p] of sentences) all.push({ src: 'sentence', q, places: [p] });
 	for (const [, q, places, labels] of useCases) all.push({ src: 'useCase', q, places, labels });
 	return all;

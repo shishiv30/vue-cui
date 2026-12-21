@@ -305,7 +305,15 @@ export const useAdminFeedbackStore = defineStore('adminFeedback', {
 		},
 		addRecord(record: AdminRecord) {
 			if (this.records.some((r) => r.id === record.id)) return;
-			if (this.day && !record.ts.startsWith(this.day)) return;
+			const day = record.ts.slice(0, 10);
+			if (!this.days.includes(day)) this.days = [day, ...this.days].sort().reverse();
+			// Viewing the newest day and a new (UTC) day starts: follow it live.
+			if (this.day && day > this.day && this.days[1] === this.day) {
+				this.day = day;
+				this.records = [record];
+				return;
+			}
+			if (this.day && day !== this.day) return;
 			this.records = [record, ...this.records];
 		},
 		/** Apply an admin label: any mix of rating, note and resolved. */
@@ -331,9 +339,11 @@ export const useAdminFeedbackStore = defineStore('adminFeedback', {
 			const d = msg.data;
 			if (msg.type === 'hello') {
 				this.applyStats(d.stats);
-				if (!this.day || this.day === new Date().toISOString().slice(0, 10)) {
-					this.records = d.records;
-				}
+				// Day from the server's records, not the browser clock (time zones differ).
+				const day = d.records[0]?.ts.slice(0, 10);
+				if (!this.day || day === this.day) this.records = d.records;
+				// Records that came between the REST load and this hello: oldest first.
+				else for (const r of [...d.records].reverse()) this.addRecord(r);
 			} else if (msg.type === 'record') {
 				this.addRecord(d);
 				this.pending++;

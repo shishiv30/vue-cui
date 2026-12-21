@@ -295,3 +295,11 @@ Entry format:
 - Why: long-term enrichment job (REQ-20261219-poi-enrich) needs one repeatable loop.
 - Files: `.claude/skills/poi-enrich/SKILL.md`, `.claude/skills/open-data-sync/SKILL.md`
 - Approvals: user ☑ (asked for skill + scripts), docs-maintainer ☐, developer ☐
+
+## 2026-12-20 Feedback loop: `feedback:open` list + sonnet fix loop
+
+- Status: approved by the user (asked for it); docs-maintainer + developer to confirm
+- What: new `npm run feedback:open` (`scripts/feedback-open.mjs`) lists unsolved bad reports; `geo-vocab-evolve` gets a short "Fix open reports" loop run by one sonnet subagent that adds cases + variants per fix; `geo-feedback-review` ends with `feedback:open` and allows a manual `reviewed.json` when there is no API key. `feedback:promote` marks each fixed bad report solved (`labels.jsonl`, `by: promote`).
+- Why: a steady, cheap path from a user's bad vote to a tested parser fix.
+- Files: `scripts/feedback-open.mjs`, `package.json`, `.claude/skills/geo-vocab-evolve/SKILL.md`, `.claude/skills/geo-feedback-review/SKILL.md`, `test/geoCanvas.feedbackOpen.test.js`
+- Approvals: user ☑, docs-maintainer ☐, developer ☐
