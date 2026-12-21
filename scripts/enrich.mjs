@@ -20,7 +20,14 @@ import {
 	mergeEnrich,
 	parseEnrich,
 } from '../helpers/enrichSchema.ts';
-import { OPEN_CLASSES, matchOpen, openQuery, parseOpenItems } from '../helpers/enrichOpen.ts';
+import {
+	OPEN_CLASSES,
+	POI_KINDS,
+	matchOpen,
+	openQuery,
+	parseOpenItems,
+} from '../helpers/enrichOpen.ts';
+import { wikidataUrl } from './lib/endpoints.mjs';
 
 const args = process.argv.slice(2);
 const opt = (k, d) => {
@@ -32,16 +39,6 @@ const state = String(opt('state', '')).toUpperCase();
 const kind = opt('kind', 'employer');
 if (!ENRICH_KINDS.includes(kind)) throw new Error(`bad --kind ${kind}`);
 
-// Anchor kinds worth a review (named, popular). Offices are mostly employers already curated.
-const POI_KINDS = new Set([
-	'airport',
-	'hospital',
-	'college_university',
-	'shopping_mall',
-	'stadium_arena',
-	'military_base',
-]);
-
 const readTable = (file) =>
 	fs.existsSync(file) ? new CsvTable(fs.readFileSync(file, 'utf8')) : null;
 const rowsOf = (t) =>
@@ -50,50 +47,38 @@ const rowsOf = (t) =>
 /** Base rows of a kind in a state, review priority first. */
 function baseRows(k, st) {
 	const lc = st.toLowerCase();
+	const pick = (r, hint) => ({
+		id: r.id,
+		name: r.name,
+		city: r.city,
+		state: st,
+		lat: r.lat,
+		lng: r.lng,
+		category: r.category,
+		hint,
+	});
 	if (k === 'employer') {
 		const ids = new Set(rowsOf(readTable(`data/poi/${lc}.csv`)).map((r) => r.id));
 		return rowsOf(readTable('data/poi-curated/employers.csv'))
 			.filter((r) => r.state === st && ids.has(r.id))
-			.map((r) => ({
-				id: r.id,
-				name: r.name,
-				city: r.city,
-				state: st,
-				lat: r.lat,
-				lng: r.lng,
-				hint: `${r.employer} ${r.kind} ${r.address}`,
-			}));
+			.map((r) => pick(r, `${r.employer} ${r.kind} ${r.address}`));
 	}
 	if (k === 'poi') {
 		return rowsOf(readTable(`data/poi/${lc}.csv`))
 			.filter((r) => POI_KINDS.has(r.category) && !r.id.startsWith('curated:'))
-			.map((r) => ({
-				id: r.id,
-				name: r.name,
-				city: r.city,
-				state: st,
-				lat: r.lat,
-				lng: r.lng,
-				hint: r.category,
-			}));
+			.map((r) => pick(r, r.category));
 	}
 	return rowsOf(readTable(`data/schools/${lc}.csv`))
 		.filter((r) => r.nces_status !== 'closed')
 		.sort((a, b) => Number(b.enrollment || 0) - Number(a.enrollment || 0))
-		.map((r) => ({
-			id: r.id,
-			name: r.name,
-			city: r.city,
-			state: st,
-			lat: r.lat,
-			lng: r.lng,
-			hint: `${r.level} ${r.grades} ${r.mode} ${r.district_name} nces:${r.nces_id}`.trim(),
-		}));
+		.map((r) =>
+			pick(r, `${r.level} ${r.grades} ${r.mode} ${r.district_name} nces:${r.nces_id}`.trim()),
+		);
 }
 
 // Not worth a web review: a person ("Martinez Raul Dr"), a firm, a gate, a dean's office. The
 // sample review (REQ-20261219-poi-enrich round 1) found most such anchors unfindable.
-const JUNK = /\b(dr|md|dds|do|pa|pllc|llc|inc|ltd|dean|gate \d+)\.?$|\b(dean|gate \d+)\b/i;
+const JUNK = /\b(dr|md|dds|do|pa|pllc|llc|inc|ltd)\.?$|\b(dean|gate \d+)\b/i;
 
 const sidecar = (k, st) => path.join(enrichDir(k), `${st.toLowerCase()}.csv`);
 const readSidecar = (k, st) =>
@@ -159,7 +144,7 @@ if (has('plan')) {
 	// One class per request: one query for all classes can pass Wikidata's 60 s limit. A class
 	// that still times out is asked again in 4 quarter boxes (big states: FL, WA airports).
 	const ask = async (q, b) => {
-		const url = `https://query.wikidata.org/sparql?${new URLSearchParams({ query: openQuery(kind, b, [q]) })}`;
+		const url = wikidataUrl(openQuery(kind, b, [q]));
 		try {
 			const res = await fetch(url, {
 				headers: {
@@ -167,7 +152,7 @@ if (has('plan')) {
 					'User-Agent': 'open-data-enrich/0.1',
 				},
 			});
-			return res.ok ? parseOpenItems(await res.json()) : null;
+			return res.ok ? parseOpenItems(await res.json(), q) : null;
 		} catch (err) {
 			console.warn(`wikidata ${q}: ${err.message}`); // network drop: the quarter retry asks again
 			return null;
@@ -175,8 +160,12 @@ if (has('plan')) {
 			await new Promise((r) => setTimeout(r, 1000));
 		}
 	};
-	const items = [];
-	for (const q of Object.keys(OPEN_CLASSES[kind])) {
+	// `--cached`: match the last answers again (a matcher change needs no new requests).
+	const cache = path.join(enrichDir(kind), 'queue', `open-${kind}-${state.toLowerCase()}.json`);
+	const items =
+		has('cached') && fs.existsSync(cache) ? JSON.parse(fs.readFileSync(cache, 'utf8')) : [];
+	const fresh = !items.length;
+	for (const q of fresh ? Object.keys(OPEN_CLASSES[kind]) : []) {
 		let got = await ask(q, box);
 		if (!got) {
 			const [s, w, n, e] = box;
@@ -191,10 +180,14 @@ if (has('plan')) {
 			for (const b of quarters) {
 				const part = await ask(q, b);
 				if (part) got.push(...part);
-				else console.warn(`wikidata ${q} ${OPEN_CLASSES[kind][q]} ${b.join(',')}: skipped`);
+				else console.warn(`wikidata ${q} ${OPEN_CLASSES[kind][q].label} ${b.join(',')}: skipped`);
 			}
 		}
 		items.push(...got);
+	}
+	if (fresh) {
+		fs.mkdirSync(path.dirname(cache), { recursive: true });
+		fs.writeFileSync(cache, JSON.stringify(items));
 	}
 	const results = matchOpen(rows, items);
 	console.log(JSON.stringify({ items: items.length, matched: results.length }));
@@ -257,12 +250,12 @@ if (has('plan')) {
 			if (state && lc !== state.toLowerCase()) continue;
 			const file = `data/${dir}/${f}`;
 			const text = fs.readFileSync(file, 'utf8');
-			const header = text.slice(0, text.indexOf('\n')).replace(/"/g, '').split(',');
+			const { header } = new CsvTable(text);
 			if (header.join() !== ENRICH_COLUMNS.join()) flag('bad header', file, '', header.join());
 			const now = parseEnrich(text);
 			const was = new Map(parseEnrich(gitText(file) || '').map((r) => [r.id, JSON.stringify(r)]));
 			stats.files++;
-			const base = new Map([...names('poi', lc), ...names('schools', lc)]);
+			const base = names(dir.replace('-enrich', ''), lc);
 			const seen = new Set();
 			for (const r of now) {
 				if (seen.has(r.id)) flag('duplicate id', file, r.id);
