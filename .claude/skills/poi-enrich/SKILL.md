@@ -25,6 +25,12 @@ Requirement: [REQ-20261219-poi-enrich](../../../notes/requirements/REQ-20261219-
 6. Spot check: one haiku re-verifies ~10% of merged rows; wrong → re-merge with `status: "rejected"`.
 7. `npm test`, `npm run build:vite`. Log the round in the REQ changelog (rows, coverage %).
 
+## Workplace batches
+
+- Group rows by company: company facts are looked up once for all its sites.
+- Alias = a name of that site. Refuse: a bare city or street, a generic word ("Square"), a company name on a plain office, another place's name, a name no one uses now, "<Company> HQ" on a former HQ.
+- Recheck closed / moved / HQ claims with a second agent. Outdated curated addresses go to the user, not into the sidecar.
+
 ## Rules
 
 - Sources required per row (URL actually read). No guessed aliases.
