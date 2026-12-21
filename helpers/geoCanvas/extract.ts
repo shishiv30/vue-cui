@@ -187,6 +187,12 @@ for (const e of ENTRIES) {
 	list.push(e);
 	ENTRY_BY_FIRST.set(e.words[0], list);
 }
+// One-word range cues ("between", "from", "under"): a town by that name needs a place cue.
+const RANGE_WORD_SET = new Set(
+	Object.values(RANGE_WORDS)
+		.flat()
+		.filter((p) => !p.includes(' ')),
+);
 // Range and unit words are known words too: never "corrected" ("under" must not become "owner").
 const KNOWN = new Set([
 	...VOCAB,
@@ -1057,14 +1063,15 @@ export function extractQuery(
 			continue;
 		}
 		if (before && amount >= (rentQuery ? PRICE_CUES.rentMin : 1000)) {
-			// "between 300k and 500k": one span filter.
-			const hiAt =
-				words[last + 1]?.norm === 'and' || words[last + 1]?.norm === 'to' ? last + 2 : -1;
+			// "between 300k and 500k", "from 300k to 500k": one span filter.
+			const link = words[last + 1]?.norm;
+			const hiAt = link === 'and' || link === 'to' ? last + 2 : -1;
 			let hi = hiAt > 0 ? parseAmount(words[hiAt]?.norm || '') : null;
 			if (hi !== null && SCALE[words[hiAt + 1]?.norm || '']) hi *= SCALE[words[hiAt + 1].norm];
-			if (before.words[0] === 'between' && hi && hi > amount) {
+			const span = before.words[0] === 'between' || (before.words[0] === 'from' && link === 'to');
+			if (span && hi && hi > amount) {
 				const end = SCALE[words[hiAt + 1]?.norm || ''] ? hiAt + 1 : hiAt;
-				addFilter(`Price ${money(amount)}–${money(hi)}`, i - 1, end, {
+				addFilter(`Price ${money(amount)}–${money(hi)}`, i - before.words.length, end, {
 					minPrice: amount,
 					maxPrice: hi,
 				});
@@ -1146,7 +1153,9 @@ export function extractQuery(
 		if (!entry) continue;
 		const to = i + entry.words.length - 1;
 		// "rent house", "rent condo": rent before a home type is the Rental wish, not the metric.
-		const next = words[to + 1];
+		// "rent room house": a bare "room" has no filter, so it is skipped.
+		const roomSkip = /^rooms?$/.test(words[to + 1]?.norm || '') ? 1 : 0;
+		const next = words[to + 1 + roomSkip];
 		const rentHome =
 			entry.metric?.key === 'rent' &&
 			next &&
@@ -1270,7 +1279,9 @@ export function extractQuery(
 				if (PERSON_BEFORE.has(prev) || PERSON_AFTER.has(next)) return NOISE;
 				const oneWord = c.from === c.to;
 				const weak =
-					COMMON_WORD_PLACES.has(words[c.from].norm) || (!c.upper && item.population < SMALL_TOWN);
+					COMMON_WORD_PLACES.has(words[c.from].norm) ||
+					RANGE_WORD_SET.has(words[c.from].norm) ||
+					(!c.upper && item.population < SMALL_TOWN);
 				if (oneWord && weak && !PLACE_PREPS.has(prev)) return NOISE;
 			}
 			let w = wantOfCand.get(c);
@@ -1407,7 +1418,9 @@ export function extractQuery(
 	// Places inside the POI words ("Apple Park", "Stanford") are not places; the rest stay.
 	const poiQuery = parsePoiQuery(
 		raw,
-		chips.filter((c) => c.kind === 'place' && c.geo).map((c) => c.original),
+		chips
+			.filter((c) => c.kind === 'place' && c.geo)
+			.flatMap((c) => c.spans!.map(([a, b]) => raw.slice(a, b))),
 		hits,
 	);
 	if (poiQuery) {

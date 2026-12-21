@@ -12,10 +12,11 @@ Output: `test/fixtures/geo-canvas-feedback.cases.json` (approved cases) and a re
 
 1. `npm run feedback:cases`: dedupe by query, apply admin labels → `good.json` / `bad.json`.
 2. `npm run feedback:replay`: run each query on the current `extractQuery`. `changed` = the parser already behaves differently; re-judge those against the new output.
-3. `npm run feedback:review` (needs `ANTHROPIC_API_KEY`; batch, cheap model): writes `reviewed.json` with `verdict`, `expected`, `reason`, `confidence`, `cause`.
+3. `npm run feedback:review` (needs `ANTHROPIC_API_KEY`; batch, cheap model; without a key, judge the bad records yourself and write the same `reviewed.json` shape with `reviewedBy`): writes `reviewed.json` with `verdict`, `expected`, `reason`, `confidence`, `cause`.
 4. Check each bad record yourself with the rules below. Fix the verdict where the script is wrong.
 5. `npm run feedback:promote`: good + approved `parser-bug` records → test cases.
-6. Write a short summary to `notes/research/geo-canvas-feedback-review.md`: counts per verdict, top causes, the `unclear` list for a person.
+6. `npm run feedback:open`: the unsolved bad list → `geo-canvas-feedback.open.json` (`open` for the AI fix, `unclear` for a person).
+7. Write a short summary to `notes/research/geo-canvas-feedback-review.md`: counts per verdict, top causes, the `unclear` list for a person.
 
 ## False report or parser bug
 

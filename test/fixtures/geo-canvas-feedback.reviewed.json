@@ -1,0 +1,258 @@
+[
+	{
+		"id": "633d8308-7a5c-44ee-81ed-9266cd3a8b6d",
+		"query": "find the property close to the Elsa England Elementary School",
+		"verdict": "parser-bug",
+		"reason": "fixed: school + austin now found",
+		"confidence": "high",
+		"cause": "fixed",
+		"expected": {
+			"places": [
+				{
+					"path": "tx/austin",
+					"live": true,
+					"stance": null,
+					"span": [
+						31,
+						61
+					]
+				}
+			],
+			"filters": {},
+			"metrics": [],
+			"dims": [
+				"proximity",
+				"school"
+			]
+		},
+		"approved": true,
+		"reviewedBy": "claude"
+	},
+	{
+		"id": "a9eb35b6-b6e3-48d2-b9ce-27165b41b5c1",
+		"query": "I want to buy a house nearby Elsa England Elementary School",
+		"verdict": "parser-bug",
+		"reason": "fixed: school + austin now found",
+		"confidence": "high",
+		"cause": "fixed",
+		"expected": {
+			"places": [
+				{
+					"path": "tx/austin",
+					"live": true,
+					"stance": null,
+					"span": [
+						29,
+						59
+					]
+				}
+			],
+			"filters": {},
+			"metrics": [],
+			"dims": [
+				"proximity",
+				"school"
+			]
+		},
+		"approved": true,
+		"reviewedBy": "claude"
+	},
+	{
+		"id": "0618547e-7baa-4418-b96c-0dd1b6a5f640",
+		"query": "find a house close to here",
+		"verdict": "parser-bug",
+		"reason": "fixed: close to here -> nearMe intent; place is the user location (replay has none)",
+		"confidence": "high",
+		"cause": "fixed",
+		"expected": {
+			"places": [],
+			"filters": {
+				"propertyTypes": [
+					"single_family"
+				]
+			},
+			"metrics": [],
+			"dims": [
+				"propertyType",
+				"intent"
+			]
+		},
+		"approved": true,
+		"reviewedBy": "claude"
+	},
+	{
+		"id": "9f290a60-20d1-4eb6-8c11-42af567d3859",
+		"query": "find the House nearby Elsa Elementary School",
+		"verdict": "unclear",
+		"reason": "partial school name \"Elsa Elementary\" matched an AL town; product call on partial names",
+		"confidence": "high",
+		"cause": "ambiguous",
+		"expected": null,
+		"approved": false,
+		"reviewedBy": "claude"
+	},
+	{
+		"id": "032b5c10-e1f6-4d7f-ad06-0f7fafb82c30",
+		"query": "find house closer to apple office",
+		"verdict": "parser-bug",
+		"reason": "fixed: apple office -> cupertino poi",
+		"confidence": "high",
+		"cause": "fixed",
+		"expected": {
+			"places": [
+				{
+					"path": "ca/cupertino",
+					"live": true,
+					"stance": null,
+					"span": [
+						11,
+						33
+					]
+				}
+			],
+			"filters": {
+				"propertyTypes": [
+					"single_family"
+				]
+			},
+			"metrics": [],
+			"dims": [
+				"propertyType",
+				"poi"
+			]
+		},
+		"approved": true,
+		"reviewedBy": "claude"
+	},
+	{
+		"id": "3ef65548-beaa-4996-96ec-37523b26645e",
+		"query": "I would like to see house in round rock, no change to appartment",
+		"verdict": "false-report",
+		"reason": "output right: house in round rock; single_family already excludes apartments",
+		"confidence": "high",
+		"cause": "no-field",
+		"expected": null,
+		"approved": false,
+		"reviewedBy": "claude"
+	},
+	{
+		"id": "ccaf809a-5302-4e97-a5c4-52124a2608ce",
+		"query": "show rent room house closer to hospitial in austin tx",
+		"verdict": "parser-bug",
+		"reason": "fixed: rent room house -> FOR_RENT (room skipped)",
+		"confidence": "high",
+		"cause": "fixed",
+		"expected": {
+			"places": [
+				{
+					"path": "tx/austin",
+					"live": true,
+					"stance": null,
+					"span": [
+						44,
+						50
+					]
+				}
+			],
+			"filters": {
+				"searchPropertyStatus": "FOR_RENT",
+				"propertyTypes": [
+					"single_family"
+				]
+			},
+			"metrics": [],
+			"dims": [
+				"status",
+				"propertyType",
+				"poi"
+			]
+		},
+		"approved": true,
+		"reviewedBy": "claude"
+	},
+	{
+		"id": "a127e9c0-1a27-4957-96ac-bf52f7ceab00",
+		"query": "show some rent house closer to hospitial in austin tx",
+		"verdict": "parser-bug",
+		"reason": "fixed: FOR_RENT + hospital poi + austin",
+		"confidence": "high",
+		"cause": "fixed",
+		"expected": {
+			"places": [
+				{
+					"path": "tx/austin",
+					"live": true,
+					"stance": null,
+					"span": [
+						44,
+						50
+					]
+				}
+			],
+			"filters": {
+				"searchPropertyStatus": "FOR_RENT",
+				"propertyTypes": [
+					"single_family"
+				]
+			},
+			"metrics": [],
+			"dims": [
+				"status",
+				"propertyType",
+				"poi"
+			]
+		},
+		"approved": true,
+		"reviewedBy": "claude"
+	},
+	{
+		"id": "547d9d21-5957-4cae-98a1-e6ba2854086e",
+		"query": "help me find 3b 2b house for sale in austin tax new build after 2025",
+		"verdict": "parser-bug",
+		"reason": "fixed: new build after 2025 -> minYear 2025",
+		"confidence": "high",
+		"cause": "fixed",
+		"expected": {
+			"places": [
+				{
+					"path": "tx/austin",
+					"live": true,
+					"stance": null,
+					"span": [
+						37,
+						43
+					]
+				}
+			],
+			"filters": {
+				"minBed": 3,
+				"minBath": 2,
+				"propertyTypes": [
+					"single_family"
+				],
+				"minYear": 2025
+			},
+			"metrics": [],
+			"dims": [
+				"range",
+				"range",
+				"propertyType",
+				"status",
+				"range"
+			]
+		},
+		"approved": true,
+		"reviewedBy": "claude"
+	},
+	{
+		"id": "4954290e-2261-4e1e-be40-221374585704",
+		"query": "I would like to see house for sale closer to lower office",
+		"verdict": "unclear",
+		"reason": "\"lower office\" -> Columbus OH; typo of Lowe's? needs a person",
+		"confidence": "high",
+		"cause": "ambiguous",
+		"expected": null,
+		"approved": false,
+		"reviewedBy": "claude"
+	}
+]

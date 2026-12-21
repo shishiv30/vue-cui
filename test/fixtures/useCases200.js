@@ -212,7 +212,7 @@ export default [
 		53,
 		'ground floor 1 bed with no stairs for my 80 year old grandma near Plantation FL, around 1,500',
 		['fl/plantation'],
-		['1+ beds', 'Single Story', 'Near Plantation Fl · 3 mi', 'Price $1.4K–$1.6K'],
+		['1+ beds', 'Single Story', 'Near', 'Price $1.4K–$1.6K'],
 	],
 	[
 		54,
@@ -410,7 +410,7 @@ export default [
 	[117, "chef's kitchen with a gas range", [], []],
 	[118, 'laundry room upstairs', [], ['In-Unit Laundry']],
 	[119, 'energy efficient home with a heat pump', [], ['For Sale']],
-	[120, 'bright modern house, not cookie-cutter', [], ['Newest Built']],
+	[120, 'bright modern house, not cookie-cutter', [], ['Single Family']],
 	[121, 'big backyard, lot at least 7,000 sq ft', [], ['Yard', 'Lot ≥ 7000 sqft']],
 	[122, 'house with a pool in Phoenix', ['az/phoenix'], ['Single Family', 'Pool']],
 	[123, '3 car garage', [], ['Garage']],

@@ -27,3 +27,18 @@ School name extraction (replaces the skip-list fix):
 - `matchSchoolName`: no full-name match → the schools matching the most name words (stray filler no longer hides the school). Used by `filterSchoolsOffline`, `searchSchools` and the replay.
 - Parser (`extract.ts` 5b): a capitalized name ending in a level word without "School" ("Elsa England Elementary") is one school chip, not places.
 - Open: "Westlake High" alone is not a school query (`parseSchoolQuery` needs "high school"), so it still reads Westlake, OH. Lowercase names ("elsa england elementary") rely on the name lookup, not the parser chip.
+
+## 2026-12-20
+
+Logs: 19 unique queries (9 good, 10 bad). No API key: reviewed by hand (`reviewedBy: claude`).
+
+| Verdict | Count | Records |
+| --- | --- | --- |
+| fixed (parser-bug, now right) | 6 | Elsa England x2, apple office, rent house near hospital, new build after 2025, close to here (near me) |
+| open (parser-bug) | 1 | "show rent room house closer to hospitial in austin tx": loses FOR_RENT → sonnet fix round |
+| false report | 1 | "house in round rock, no change to appartment": output right |
+| unclear (person) | 2 | "Elsa Elementary School" (partial name → AL town); "closer to lower office" (Lowe's?) |
+
+Test fixes: feedback cases and the eval compared the full runtime output (school, POI, anchor places) to a parser-only run. The case test now replays the full path (`scripts/feedback-replay.mjs`); the eval skips feedback places, and "prefer" stances (display only). Anchor places follow the user's location, which records do not keep, so they are not asserted.
+
+New: `npm run feedback:open` lists the unsolved bad reports for the AI fix loop (`geo-vocab-evolve`).

@@ -133,3 +133,10 @@ Training log for `data/comps/geoCanvasVocab.js`. Cases: `test/geoCanvas.vocab.ca
 - `wantOf` uses it only when no cue word decides: mood ≤ −0.2 excludes the place if the clause holds no filter ("no hoa homes in austin" is safe); mood ≥ 0.3 prefers it.
 - winkNLP misses some words ("sketchy", "nightmare"): those went to `NEG_AFTER`. "dont mind X" is a yes.
 - Rules-only (no tags) behavior is unchanged. `test/geoCanvas.intent.test.js` runs every case with and without tags, plus 8 mood-only cases.
+
+## Round feedback-1: "rent room house"
+
+- Report: "show rent room house closer to hospitial in austin tx" kept metric `rent` and lost `searchPropertyStatus: 'FOR_RENT'`.
+- Cause: the rent-before-home-type rule (`rentHome` in extract.ts) looked only at the next word; "room" sat between "rent" and "house".
+- Fix: a bare "room" / "rooms" after rent is skipped when looking for the home type. No room-rental filter exists beyond the "room for rent" cue, so "room" stays noise.
+- Cases: 3 (`round: 'feedback'` in `test/fixtures/geoVocabCases.js`): the report, "rent a room in austin", "room for rent in austin tx".

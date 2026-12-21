@@ -9,9 +9,23 @@ The parser learns by rules, not weights: every fix is a vocab word, a cue table 
 
 ## Inputs
 
+- Open bad reports: `npm run feedback:open` → `test/fixtures/geo-canvas-feedback.open.json`.
 - Promoted feedback cases: `test/fixtures/geo-canvas-feedback.cases.json` (from `geo-feedback-review`).
 - Round log: `notes/geo-canvas-vocab-rounds.md` (read open issues first).
 - Phrase bank: `notes/research/geo-canvas-search-phrases.md`.
+
+## Fix open reports (the short loop)
+
+The usual run after users vote bad. Keeps the parser improving from real reports.
+
+1. `npm run feedback:open` → `test/fixtures/geo-canvas-feedback.open.json`. Only `open` rows; `unclear` rows go to a person.
+2. Hand the open rows to one **sonnet** subagent (`application-developer`, `model: sonnet`) with this skill. Per row it:
+   - writes the expected output in a new case in `test/geoCanvas.vocab.cases.test.js` (`round: 'feedback'`) and sees it fail;
+   - makes the smallest vocab / cue / extract.ts fix (step 4 rules below);
+   - adds 1–2 nearby variants of the phrase as cases, so the fix is not one-off.
+   - A row it cannot fix without a product decision: leave it, say why.
+3. Verify: step 6 below, plus `npm run eval:geo -- --compare` (no drop).
+4. Close (required after every fix): set `approved: true` + `expected` for each fixed row in `reviewed.json`, then `npm run feedback:promote`: it adds the case and marks the bad report solved in `labels.jsonl` (the console shows it). Rerun `npm run feedback:open`: fixed rows are gone.
 
 ## One round (roles per team charter §0)
 

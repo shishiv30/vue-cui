@@ -24,6 +24,8 @@
 			"path": "/geo-canvas",
 			"ua": "desktop"
 		},
+		"labelNote": "fixed",
+		"resolved": true,
 		"userRating": "bad",
 		"goodVotes": 0,
 		"badVotes": 1
@@ -53,6 +55,8 @@
 			"path": "/geo-canvas",
 			"ua": "desktop"
 		},
+		"labelNote": "fixed",
+		"resolved": true,
 		"userRating": "bad",
 		"goodVotes": 0,
 		"badVotes": 1
@@ -82,6 +86,317 @@
 			"path": "/geo-canvas",
 			"ua": "desktop"
 		},
+		"labelNote": "fixed",
+		"resolved": true,
+		"userRating": "bad",
+		"goodVotes": 0,
+		"badVotes": 1
+	},
+	{
+		"v": 1,
+		"id": "9f290a60-20d1-4eb6-8c11-42af567d3859",
+		"ts": "2026-12-16T05:40:50.805Z",
+		"rating": "bad",
+		"input": {
+			"raw": "find the House nearby Elsa Elementary School",
+			"lang": "auto",
+			"query": "find the House nearby Elsa Elementary School",
+			"tagged": false
+		},
+		"output": {
+			"places": [],
+			"filters": {},
+			"metrics": [],
+			"dims": []
+		},
+		"engine": {
+			"extract": "v0.1.0",
+			"model": null
+		},
+		"page": {
+			"path": "/geo-canvas",
+			"ua": "desktop"
+		},
+		"userRating": "bad",
+		"goodVotes": 0,
+		"badVotes": 1
+	},
+	{
+		"v": 1,
+		"id": "032b5c10-e1f6-4d7f-ad06-0f7fafb82c30",
+		"ts": "2026-12-19T04:11:37.315Z",
+		"rating": "bad",
+		"input": {
+			"raw": "find house closer to apple office",
+			"lang": "auto",
+			"query": "find house closer to apple office",
+			"tagged": true,
+			"searched": true
+		},
+		"engine": {
+			"extract": "v0.1.0",
+			"model": null
+		},
+		"page": {
+			"path": "/geo-canvas",
+			"ua": "desktop"
+		},
+		"output": {
+			"places": [
+				{
+					"path": "ma/boston",
+					"live": true,
+					"stance": null,
+					"span": [
+						11,
+						33
+					]
+				}
+			],
+			"filters": {
+				"propertyTypes": [
+					"single_family"
+				]
+			},
+			"metrics": [],
+			"dims": [
+				"propertyType",
+				"poi"
+			]
+		},
+		"labelNote": "fixed",
+		"resolved": true,
+		"userRating": "bad",
+		"goodVotes": 0,
+		"badVotes": 1
+	},
+	{
+		"v": 1,
+		"id": "3ef65548-beaa-4996-96ec-37523b26645e",
+		"ts": "2026-12-19T05:53:37.279Z",
+		"rating": "bad",
+		"input": {
+			"raw": "I would like to see house in round rock, no change to appartment",
+			"lang": "auto",
+			"query": "I would like to see house in round rock, no change to appartment",
+			"tagged": true,
+			"searched": true
+		},
+		"engine": {
+			"extract": "v0.1.0",
+			"model": null
+		},
+		"page": {
+			"path": "/geo-canvas",
+			"ua": "desktop"
+		},
+		"output": {
+			"places": [
+				{
+					"path": "tx/round-rock",
+					"live": true,
+					"stance": null,
+					"span": [
+						29,
+						39
+					]
+				}
+			],
+			"filters": {
+				"propertyTypes": [
+					"single_family"
+				]
+			},
+			"metrics": [],
+			"dims": [
+				"propertyType"
+			]
+		},
+		"labelNote": "it should ignore filter house, and use new filter apartment",
+		"userRating": "bad",
+		"goodVotes": 0,
+		"badVotes": 1
+	},
+	{
+		"v": 1,
+		"id": "ccaf809a-5302-4e97-a5c4-52124a2608ce",
+		"ts": "2026-12-20T05:19:29.924Z",
+		"rating": "bad",
+		"input": {
+			"raw": "show rent room house closer to hospitial in austin tx",
+			"lang": "auto",
+			"query": "show rent room house closer to hospitial in austin tx",
+			"tagged": true,
+			"searched": true
+		},
+		"engine": {
+			"extract": "v0.1.0",
+			"model": null
+		},
+		"page": {
+			"path": "/geo-canvas",
+			"ua": "desktop"
+		},
+		"output": {
+			"places": [
+				{
+					"path": "tx/austin",
+					"live": true,
+					"stance": null,
+					"span": [
+						44,
+						50
+					]
+				}
+			],
+			"filters": {
+				"propertyTypes": [
+					"single_family"
+				]
+			},
+			"metrics": [
+				"rent"
+			],
+			"dims": [
+				"propertyType",
+				"poi"
+			]
+		},
+		"labelNote": "fixed",
+		"resolved": true,
+		"userRating": "bad",
+		"goodVotes": 0,
+		"badVotes": 1
+	},
+	{
+		"v": 1,
+		"id": "a127e9c0-1a27-4957-96ac-bf52f7ceab00",
+		"ts": "2026-12-20T05:20:38.082Z",
+		"rating": "bad",
+		"input": {
+			"raw": "show some rent house closer to hospitial in austin tx",
+			"lang": "auto",
+			"query": "show some rent house closer to hospitial in austin tx",
+			"tagged": true,
+			"searched": true
+		},
+		"engine": {
+			"extract": "v0.1.0",
+			"model": null
+		},
+		"page": {
+			"path": "/geo-canvas",
+			"ua": "desktop"
+		},
+		"output": {
+			"places": [
+				{
+					"path": "tx/austin",
+					"live": true,
+					"stance": null,
+					"span": [
+						44,
+						50
+					]
+				}
+			],
+			"filters": {
+				"propertyTypes": [
+					"single_family"
+				]
+			},
+			"metrics": [
+				"rent"
+			],
+			"dims": [
+				"propertyType",
+				"poi"
+			]
+		},
+		"labelNote": "fixed",
+		"resolved": true,
+		"userRating": "bad",
+		"goodVotes": 0,
+		"badVotes": 1
+	},
+	{
+		"v": 1,
+		"id": "547d9d21-5957-4cae-98a1-e6ba2854086e",
+		"ts": "2026-12-21T03:56:16.775Z",
+		"rating": "bad",
+		"input": {
+			"raw": "help me find 3b 2b house for sale in austin tax new build after 2025",
+			"lang": "auto",
+			"query": "help me find 3b 2b house for sale in austin tax new build after 2025",
+			"tagged": true,
+			"searched": true
+		},
+		"engine": {
+			"extract": "v0.1.0",
+			"model": null
+		},
+		"page": {
+			"path": "/geo-canvas",
+			"ua": "desktop"
+		},
+		"output": {
+			"places": [
+				{
+					"path": "tx/austin",
+					"live": true,
+					"stance": "prefer",
+					"span": [
+						37,
+						43
+					]
+				}
+			],
+			"filters": {
+				"minBed": 3,
+				"minBath": 2,
+				"propertyTypes": [
+					"single_family"
+				],
+				"isNewConstruction": true,
+				"sortColumn": "yearBuilt",
+				"sortOrder": "desc"
+			},
+			"metrics": [],
+			"dims": [
+				"range",
+				"range",
+				"propertyType",
+				"status",
+				"flag"
+			]
+		},
+		"resolved": true,
+		"userRating": "bad",
+		"goodVotes": 0,
+		"badVotes": 1
+	},
+	{
+		"v": 1,
+		"id": "4954290e-2261-4e1e-be40-221374585704",
+		"ts": "2026-12-21T04:20:57.108Z",
+		"rating": "bad",
+		"input": {
+			"raw": "I would like to see house for sale closer to lower office",
+			"lang": "auto",
+			"query": "I would like to see house for sale closer to lower office",
+			"tagged": false,
+			"searched": false
+		},
+		"engine": {
+			"extract": "v0.1.0",
+			"model": null
+		},
+		"page": {
+			"path": "/geo-canvas",
+			"ua": "desktop"
+		},
+		"output": null,
+		"labelNote": "not trigger but I want to see search nearby \"lower office\" at my current localtion which is austin tx",
 		"userRating": "bad",
 		"goodVotes": 0,
 		"badVotes": 1

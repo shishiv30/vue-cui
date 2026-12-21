@@ -124,13 +124,12 @@ function isOffMarket(status: any) {
 /**
  * URL sort key (`?sort=ppsf&order=asc`) → SOA `sortColumn` (enum in the property service OpenAPI,
  * `/v3/api-docs`, ListingSearchForm). The SOA enum (PRICE, DOM…) is set in
- * server/routes/api.soa.property.ts toSoaSort; nearbysearch ignores these camelCase names.
+ * server/routes/api.soa.property.ts toSoaSort; only columns SOA can sort (no yearBuilt); nearbysearch ignores these camelCase names.
  */
 const SORT_COLUMNS: Record<string, string> = {
 	price: 'listPrice',
 	ppsf: 'pricePerSqft',
 	sqft: 'sqftSize',
-	year: 'yearBuilt',
 	new: 'onMarketDate',
 	lot: 'lotSize',
 	beds: 'bedroom',

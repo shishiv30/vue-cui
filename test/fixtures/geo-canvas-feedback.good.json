@@ -298,5 +298,94 @@
 		"userRating": "good",
 		"goodVotes": 1,
 		"badVotes": 0
+	},
+	{
+		"v": 1,
+		"id": "3233bb04-1b38-4a75-9998-e5f8a1f083e5",
+		"ts": "2026-12-19T05:32:50.785Z",
+		"rating": "good",
+		"input": {
+			"raw": "I want to buy a house in austin tx",
+			"lang": "auto",
+			"query": "I want to buy a house in austin tx",
+			"tagged": true,
+			"searched": true
+		},
+		"engine": {
+			"extract": "v0.1.0",
+			"model": null
+		},
+		"page": {
+			"path": "/geo-canvas",
+			"ua": "desktop"
+		},
+		"output": {
+			"places": [
+				{
+					"path": "tx/austin",
+					"live": true,
+					"stance": null,
+					"span": [
+						25,
+						31
+					]
+				}
+			],
+			"filters": {},
+			"metrics": [],
+			"dims": []
+		},
+		"userRating": "good",
+		"goodVotes": 1,
+		"badVotes": 0
+	},
+	{
+		"v": 1,
+		"id": "ab5658eb-5f2b-40f8-bf42-d849f791322c",
+		"ts": "2026-12-21T04:12:17.984Z",
+		"rating": "good",
+		"input": {
+			"raw": "search new build after 2025 nearby austin 3b 2b",
+			"lang": "auto",
+			"query": "search new build after 2025 nearby austin 3b 2b",
+			"tagged": true,
+			"searched": true
+		},
+		"engine": {
+			"extract": "v0.1.0",
+			"model": null
+		},
+		"page": {
+			"path": "/geo-canvas",
+			"ua": "desktop"
+		},
+		"output": {
+			"places": [
+				{
+					"path": "tx/austin",
+					"live": true,
+					"stance": null,
+					"span": [
+						35,
+						41
+					]
+				}
+			],
+			"filters": {
+				"minYear": 2025,
+				"minBed": 3,
+				"minBath": 2
+			},
+			"metrics": [],
+			"dims": [
+				"range",
+				"proximity",
+				"range",
+				"range"
+			]
+		},
+		"userRating": "good",
+		"goodVotes": 1,
+		"badVotes": 1
 	}
 ]

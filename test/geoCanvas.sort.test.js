@@ -31,15 +31,11 @@ const CASES = {
 		'spacious home',
 	],
 	'sqftSize asc': ['space enough is okay', 'small house is fine', 'cozy condo'],
-	'yearBuilt desc': [
-		'homes sort by year built',
-		'new building',
-		'new construction',
-		'modern homes',
-	],
-	'yearBuilt asc': ['older homes', 'historic homes'],
 	'onMarketDate desc': ['just listed homes', 'newest listings'],
 };
+// SOA cannot sort by yearBuilt: never a sort, never in the URL.
+for (const q of ['new construction', 'homes sort by year built', 'older homes'])
+	test(`sort: ${q} → none`, () => assert.ok(!sortOf(q)));
 for (const [want, queries] of Object.entries(CASES))
 	for (const q of queries) test(`sort: ${q} → ${want}`, () => assert.equal(sortOf(q), want));
 
@@ -48,7 +44,6 @@ test('sort: URL round trip per key', () => {
 		['price', 'listPrice'],
 		['ppsf', 'pricePerSqft'],
 		['sqft', 'sqftSize'],
-		['year', 'yearBuilt'],
 		['new', 'onMarketDate'],
 	]) {
 		assert.equal(
