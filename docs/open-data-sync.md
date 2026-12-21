@@ -100,7 +100,7 @@ Example: NCES public `ncessch` for an Austin school is mapped to a 7-digit id on
 ## 7. Enrichment (aliases and attributes)
 
 - Sidecars keyed by base `id`: `data/poi-enrich/<st>.csv` (employers + POI), `data/schools-enrich/<st>.csv`. Columns `id,aka,attrs,sources,confidence,reviewed_at,status`; schema in `helpers/enrichSchema.ts`.
-- `npm run enrich -- --pull-open|--plan|--merge <file>|--report` (`scripts/enrich.mjs`). `--pull-open` matches Wikidata items (classes in `helpers/enrichOpen.ts`) to base rows by distance (≤1.25 mi) and name, free. The rest is researched by haiku subagents (skill `poi-enrich`).
+- `npm run enrich -- --pull-open|--plan|--merge <file>|--report` (`scripts/enrich.mjs`). `--pull-open` matches Wikidata items (classes in `helpers/enrichOpen.ts`) to base rows by distance (≤1.25 mi) and name, free. `--check [--state ST] [--since REF] [--sample N]` diffs sidecars against git and rule-checks only the changed rows (schema, ids in base data, status, confidence, dates, URLs, aliases, attr types); exit 1 on issues. The rest is researched by haiku subagents (skill `poi-enrich`).
 - Packs add `aka` as the last column (POI pack format 2, school pack format 3). An exact alias ranks like the exact name.
 - Base syncs never touch sidecars; a removed base id just drops out of the report.
 
