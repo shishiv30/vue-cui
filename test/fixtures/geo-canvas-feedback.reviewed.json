@@ -83,12 +83,35 @@
 	{
 		"id": "9f290a60-20d1-4eb6-8c11-42af567d3859",
 		"query": "find the House nearby Elsa Elementary School",
-		"verdict": "unclear",
-		"reason": "partial school name \"Elsa Elementary\" matched an AL town; product call on partial names",
+		"verdict": "parser-bug",
+		"reason": "fixed: partial school name takes the best match (user decision)",
 		"confidence": "high",
-		"cause": "ambiguous",
-		"expected": null,
-		"approved": false,
+		"cause": "fixed",
+		"expected": {
+			"places": [
+				{
+					"path": "tx/austin",
+					"live": true,
+					"stance": null,
+					"span": [
+						22,
+						44
+					]
+				}
+			],
+			"filters": {
+				"propertyTypes": [
+					"single_family"
+				]
+			},
+			"metrics": [],
+			"dims": [
+				"propertyType",
+				"proximity",
+				"school"
+			]
+		},
+		"approved": true,
 		"reviewedBy": "claude"
 	},
 	{
@@ -273,6 +296,72 @@
 				"propertyType",
 				"status",
 				"poi"
+			]
+		},
+		"approved": true,
+		"reviewedBy": "claude"
+	},
+	{
+		"id": "f02ccf34-861c-44eb-9736-e3b770bdf2ef",
+		"query": "how is property around elsa england elementray school",
+		"verdict": "parser-bug",
+		"reason": "fixed: school typo \"elementray\"",
+		"confidence": "high",
+		"cause": "fixed",
+		"expected": {
+			"places": [
+				{
+					"path": "tx/austin",
+					"live": true,
+					"stance": null,
+					"span": [
+						23,
+						53
+					]
+				}
+			],
+			"filters": {},
+			"metrics": [],
+			"dims": [
+				"proximity",
+				"school"
+			]
+		},
+		"approved": true,
+		"reviewedBy": "claude"
+	},
+	{
+		"id": "f4fbfee7-bde9-4b44-8f17-cd6d9759ce8c",
+		"query": "I want to buy an apt in new york ny with 2b 2b",
+		"verdict": "parser-bug",
+		"reason": "fixed: apt is condo",
+		"confidence": "high",
+		"cause": "fixed",
+		"expected": {
+			"places": [
+				{
+					"path": "ny",
+					"live": true,
+					"stance": null,
+					"span": [
+						33,
+						35
+					]
+				}
+			],
+			"filters": {
+				"propertyTypes": [
+					"condo"
+				],
+				"minBed": 2,
+				"minBath": 2
+			},
+			"metrics": [],
+			"dims": [
+				"status",
+				"propertyType",
+				"range",
+				"range"
 			]
 		},
 		"approved": true,

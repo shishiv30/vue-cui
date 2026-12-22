@@ -114,6 +114,7 @@
 			"path": "/geo-canvas",
 			"ua": "desktop"
 		},
+		"resolved": true,
 		"userRating": "bad",
 		"goodVotes": 0,
 		"badVotes": 1
@@ -392,6 +393,233 @@
 		},
 		"output": null,
 		"labelNote": "lower office is a workplace, it should trigger search automatically",
+		"resolved": true,
+		"userRating": "bad",
+		"goodVotes": 0,
+		"badVotes": 1
+	},
+	{
+		"v": 1,
+		"id": "f02ccf34-861c-44eb-9736-e3b770bdf2ef",
+		"ts": "2026-12-21T14:21:07.311Z",
+		"rating": "bad",
+		"input": {
+			"raw": "how is property around elsa england elementray school",
+			"lang": "auto",
+			"query": "how is property around elsa england elementray school",
+			"tagged": true,
+			"searched": true
+		},
+		"engine": {
+			"extract": "v0.1.0",
+			"model": null
+		},
+		"page": {
+			"path": "/geo-canvas",
+			"ua": "mobile"
+		},
+		"output": {
+			"places": [
+				{
+					"path": "tx/elsa",
+					"live": true,
+					"stance": null,
+					"span": [
+						23,
+						27
+					]
+				}
+			],
+			"filters": {},
+			"metrics": [],
+			"dims": [
+				"proximity",
+				"school"
+			]
+		},
+		"resolved": true,
+		"userRating": "bad",
+		"goodVotes": 0,
+		"badVotes": 1
+	},
+	{
+		"v": 1,
+		"id": "39a93a1f-2148-4528-8ee9-b63414ecdcb0",
+		"ts": "2026-12-22T00:33:40.231Z",
+		"rating": "bad",
+		"input": {
+			"raw": "I want to buy a house close to apple inc",
+			"lang": "auto",
+			"query": "I want to buy a house close to apple inc",
+			"tagged": true,
+			"searched": true
+		},
+		"engine": {
+			"extract": "v0.1.0",
+			"model": null
+		},
+		"page": {
+			"path": "/geo-canvas",
+			"ua": "desktop"
+		},
+		"output": {
+			"places": [
+				{
+					"path": "ky/crestview-hills",
+					"live": true,
+					"stance": null,
+					"span": [
+						22,
+						40
+					]
+				}
+			],
+			"filters": {},
+			"metrics": [],
+			"dims": [
+				"poi"
+			]
+		},
+		"labelNote": "somehow it's pointing to ky My current location is missing, it should show tx apple company office closer to me in TX austin",
+		"resolved": true,
+		"userRating": "bad",
+		"goodVotes": 0,
+		"badVotes": 1
+	},
+	{
+		"v": 1,
+		"id": "9ddb88e9-5ec6-416b-b675-089c86ca9e08",
+		"ts": "2026-12-22T00:34:14.915Z",
+		"rating": "bad",
+		"input": {
+			"raw": "I work at ebay, I want to buy a house closer to my office",
+			"lang": "auto",
+			"query": "I work at ebay, I want to buy a house closer to my office",
+			"tagged": true,
+			"searched": true
+		},
+		"engine": {
+			"extract": "v0.1.0",
+			"model": null
+		},
+		"page": {
+			"path": "/geo-canvas",
+			"ua": "desktop"
+		},
+		"output": {
+			"places": [
+				{
+					"path": "ca/san-jose",
+					"live": true,
+					"stance": null,
+					"span": [
+						0,
+						14
+					]
+				}
+			],
+			"filters": {},
+			"metrics": [],
+			"dims": [
+				"poi",
+				"intent"
+			]
+		},
+		"labelNote": "I expect to show Building D, 7700 W Parmer Ln, Austin, TX 78729 which is closer to my location and I dont see context about my current location in the report",
+		"resolved": true,
+		"userRating": "bad",
+		"goodVotes": 0,
+		"badVotes": 1
+	},
+	{
+		"v": 1,
+		"id": "368badaa-aa26-44df-a249-2cb04b89ecb5",
+		"ts": "2026-12-22T00:35:22.568Z",
+		"rating": "bad",
+		"input": {
+			"raw": "I want to buy a house closer to ea sport company",
+			"lang": "auto",
+			"query": "I want to buy a house closer to ea sport company",
+			"tagged": true,
+			"searched": true
+		},
+		"engine": {
+			"extract": "v0.1.0",
+			"model": null
+		},
+		"page": {
+			"path": "/geo-canvas",
+			"ua": "desktop"
+		},
+		"output": {
+			"places": [
+				{
+					"path": "tx/brushy-creek",
+					"live": true,
+					"stance": null,
+					"span": [
+						0,
+						48
+					]
+				}
+			],
+			"filters": {},
+			"metrics": [],
+			"dims": [
+				"poi"
+			]
+		},
+		"labelNote": "there is no my current location info in the input, which I guess which cause I dont see poi of ea sprot company closer to my location, what I expect to see is Building C, 7700 W Parmer Ln Ste 250, Bui",
+		"resolved": true,
+		"userRating": "bad",
+		"goodVotes": 0,
+		"badVotes": 1
+	},
+	{
+		"v": 1,
+		"id": "f4fbfee7-bde9-4b44-8f17-cd6d9759ce8c",
+		"ts": "2026-12-22T01:20:28.657Z",
+		"rating": "bad",
+		"input": {
+			"raw": "I want to buy an apt in new york ny with 2b 2b",
+			"lang": "auto",
+			"query": "I want to buy an apt in new york ny with 2b 2b",
+			"tagged": true,
+			"searched": true,
+			"near": "Brushy Creek TX"
+		},
+		"engine": {
+			"extract": "v0.1.0",
+			"model": null
+		},
+		"page": {
+			"path": "/geo-canvas",
+			"ua": "desktop"
+		},
+		"output": {
+			"places": [
+				{
+					"path": "ny",
+					"live": true,
+					"stance": null,
+					"span": [
+						33,
+						35
+					]
+				}
+			],
+			"filters": {
+				"minBed": 2,
+				"minBath": 2
+			},
+			"metrics": [],
+			"dims": [
+				"status",
+				"range",
+				"range"
+			]
+		},
+		"labelNote": "it should be a filter about property condo, since user ask for apt",
 		"resolved": true,
 		"userRating": "bad",
 		"goodVotes": 0,

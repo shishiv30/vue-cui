@@ -15,6 +15,8 @@ export type SchoolQuery = {
 	fuzzy?: boolean;
 	/** [south, west, north, east] */
 	bounds?: [number, number, number, number];
+	/** The user's location: among equally good name matches, the nearest comes first. */
+	near?: { lat: number; lng: number };
 };
 
 const MODE_WORDS: Record<string, string> = {
@@ -31,7 +33,10 @@ const LEVEL_PHRASES: [RegExp, string][] = [
 		/\b(pre-?school|pre-?k|daycare|day care|nursery|toddlers?|babies|baby|infants?|newborn)\b/,
 		'preschool',
 	],
-	[/\b(elementary|elem|primary school|grade school|kindergart\w*|kinder)\b/, 'elementary'],
+	[
+		/\b(elementary|elementray|elementry|elem|primary school|grade school|kindergart\w*|kinder)\b/,
+		'elementary',
+	],
 	[/\b(middle[\s-]*schools?|junior high|jr\.? high|tweens?)\b/, 'middle'],
 	[/\b(high[\s-]*schools?|highschool|hs|teens?|teenagers?|freshman|sophomore)\b/, 'high'],
 ];
@@ -191,6 +196,12 @@ export function boundsAround(
 	return [lat - dLat, lng - dLng, lat + dLat, lng + dLng];
 }
 
+/** True when every name word is a whole word of the school's own name. */
+export function hasFullName(r: SchoolRow, name: string[]): boolean {
+	const own = ` ${norm(r.name)} `;
+	return name.every((w) => own.includes(` ${norm(w)} `));
+}
+
 /** Schools of an area matching the query, best rated first (unrated last, then by name). */
 export function searchSchools(
 	rows: SchoolRow[],
@@ -268,6 +279,8 @@ const NOT_NAME = new Set([
 // Words that end a school name: "Elsa England Elementary", "Westlake High School", "Round Rock ISD".
 const NAME_ANCHORS = new Set([
 	'elementary',
+	'elementray',
+	'elementry',
 	'elem',
 	'primary',
 	'intermediate',
@@ -380,6 +393,30 @@ function fuzzyName(r: SchoolRow, name: string[]): boolean {
 }
 
 /**
+ * Best match first: most name words whole in the school's own name, then a name that starts with
+ * them, then the nearest to the user (location unknown: the bigger school) ("Elsa Elementary": Elsa England before Elsanor).
+ */
+function bestFirst(rows: SchoolRow[], name: string[], near?: SchoolQuery['near']): SchoolRow[] {
+	if (!name.length) return rows;
+	const start = `${name.join(' ')} `;
+	const away = (r: SchoolRow) =>
+		near ? (Number(r.lat) - near.lat) ** 2 + (Number(r.lng) - near.lng) ** 2 : 0;
+	const scored = rows.map((r) => {
+		const own = `${norm(r.name)} `;
+		return {
+			r,
+			words: name.filter((w) => ` ${own}`.includes(` ${w} `)).length,
+			first: Number(own.startsWith(start)),
+			away: away(r),
+			size: Number(r.enrollment || 0),
+		};
+	});
+	return scored
+		.sort((a, b) => b.words - a.words || b.first - a.first || a.away - b.away || b.size - a.size)
+		.map((x) => x.r);
+}
+
+/**
  * filterSchools, but a name that matches no school whole falls back to the schools matching the
  * most name words (at least one): a stray word ("affordable", "quiet") no longer hides the school.
  */
@@ -394,7 +431,7 @@ export function matchSchoolName(rows: SchoolRow[], q: SchoolQuery): SchoolRow[] 
 		const exact = new Set(hits);
 		hits = [...hits, ...base.filter((r) => !exact.has(r) && fuzzyName(r, name))];
 	}
-	if (hits.length || name.length < 2) return hits;
+	if (hits.length || name.length < 2) return bestFirst(hits, name, q.near);
 	let best = 0;
 	const scored: [SchoolRow, number][] = [];
 	for (const r of base) {
@@ -406,5 +443,9 @@ export function matchSchoolName(rows: SchoolRow[], q: SchoolQuery): SchoolRow[] 
 		}
 		scored.push([r, score]);
 	}
-	return scored.map(([r]) => r);
+	return bestFirst(
+		scored.map(([r]) => r),
+		name,
+		q.near,
+	);
 }

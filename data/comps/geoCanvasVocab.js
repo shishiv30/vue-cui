@@ -298,6 +298,8 @@ export const DIMENSIONS = [
 			'condominiums',
 			'apartment',
 			'apartments',
+			'apt',
+			'apts',
 			'loft',
 			'lofts',
 			'co op',

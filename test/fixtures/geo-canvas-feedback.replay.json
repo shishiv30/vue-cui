@@ -65,7 +65,7 @@
 				{
 					"path": "tx/round-rock",
 					"live": true,
-					"stance": null,
+					"stance": "prefer",
 					"span": [
 						33,
 						43
@@ -246,6 +246,19 @@
 		}
 	},
 	{
+		"id": "25b002f8-539e-4aea-a682-91836b877352",
+		"query": "I would like to play war3, how about dota2",
+		"rating": "good",
+		"status": "changed",
+		"source": "none",
+		"now": {
+			"places": [],
+			"filters": {},
+			"metrics": [],
+			"dims": []
+		}
+	},
+	{
 		"id": "633d8308-7a5c-44ee-81ed-9266cd3a8b6d",
 		"query": "find the property close to the Elsa England Elementary School",
 		"rating": "bad",
@@ -326,7 +339,7 @@
 		"now": {
 			"places": [
 				{
-					"path": "al/robertsdale",
+					"path": "tx/austin",
 					"live": true,
 					"stance": null,
 					"span": [
@@ -482,7 +495,7 @@
 				{
 					"path": "tx/austin",
 					"live": true,
-					"stance": null,
+					"stance": "prefer",
 					"span": [
 						37,
 						43
@@ -535,6 +548,142 @@
 				"propertyType",
 				"status",
 				"poi"
+			]
+		}
+	},
+	{
+		"id": "f02ccf34-861c-44eb-9736-e3b770bdf2ef",
+		"query": "how is property around elsa england elementray school",
+		"rating": "bad",
+		"status": "changed",
+		"source": "school",
+		"now": {
+			"places": [
+				{
+					"path": "tx/austin",
+					"live": true,
+					"stance": null,
+					"span": [
+						23,
+						53
+					]
+				}
+			],
+			"filters": {},
+			"metrics": [],
+			"dims": [
+				"proximity",
+				"school"
+			]
+		}
+	},
+	{
+		"id": "39a93a1f-2148-4528-8ee9-b63414ecdcb0",
+		"query": "I want to buy a house close to apple inc",
+		"rating": "bad",
+		"status": "changed",
+		"source": "anchor",
+		"now": {
+			"places": [
+				{
+					"path": "ca/cupertino",
+					"live": true,
+					"stance": null,
+					"span": [
+						22,
+						40
+					]
+				}
+			],
+			"filters": {},
+			"metrics": [],
+			"dims": [
+				"poi"
+			]
+		}
+	},
+	{
+		"id": "9ddb88e9-5ec6-416b-b675-089c86ca9e08",
+		"query": "I work at ebay, I want to buy a house closer to my office",
+		"rating": "bad",
+		"status": "same",
+		"source": "anchor",
+		"now": {
+			"places": [
+				{
+					"path": "ca/san-jose",
+					"live": true,
+					"stance": null,
+					"span": [
+						0,
+						14
+					]
+				}
+			],
+			"filters": {},
+			"metrics": [],
+			"dims": [
+				"poi",
+				"intent"
+			]
+		}
+	},
+	{
+		"id": "368badaa-aa26-44df-a249-2cb04b89ecb5",
+		"query": "I want to buy a house closer to ea sport company",
+		"rating": "bad",
+		"status": "changed",
+		"source": "anchor",
+		"now": {
+			"places": [
+				{
+					"path": "ca/redwood-city",
+					"live": true,
+					"stance": null,
+					"span": [
+						22,
+						48
+					]
+				}
+			],
+			"filters": {},
+			"metrics": [],
+			"dims": [
+				"poi"
+			]
+		}
+	},
+	{
+		"id": "f4fbfee7-bde9-4b44-8f17-cd6d9759ce8c",
+		"query": "I want to buy an apt in new york ny with 2b 2b",
+		"rating": "bad",
+		"status": "changed",
+		"source": "typed",
+		"now": {
+			"places": [
+				{
+					"path": "ny",
+					"live": true,
+					"stance": null,
+					"span": [
+						33,
+						35
+					]
+				}
+			],
+			"filters": {
+				"propertyTypes": [
+					"condo"
+				],
+				"minBed": 2,
+				"minBath": 2
+			},
+			"metrics": [],
+			"dims": [
+				"status",
+				"propertyType",
+				"range",
+				"range"
 			]
 		}
 	}

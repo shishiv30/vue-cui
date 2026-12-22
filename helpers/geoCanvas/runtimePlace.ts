@@ -1,5 +1,5 @@
 import type { GeoItem } from '../geoQuery';
-import { parseSchoolQuery, schoolNameWords, type SchoolQuery } from '../schoolSearch';
+import { hasFullName, parseSchoolQuery, schoolNameWords, type SchoolQuery } from '../schoolSearch';
 import type { SchoolRow } from '../schoolSync';
 import { benchChips, geoLabel, hasSignal, type Parsed } from './extract';
 
@@ -58,11 +58,14 @@ export async function addRuntimePlace(
 	const schoolQuery = schoolChip ? parseSchoolQuery(text) : null;
 	const name = schoolChip && schoolQuery ? schoolNameWords(schoolChip.original, []) : [];
 	const school =
-		!anchorGeo && !userGeo && name.length
-			? await lookups.findSchool({ ...schoolQuery, name })
+		!anchorGeo && name.length
+			? await lookups.findSchool({ ...schoolQuery, name, near: userGeo ?? undefined })
 			: undefined;
 	if (stale()) return 'stale';
-	const schoolGeo = !userGeo && school ? lookups.findGeo(`${school.city} ${school.state}`) : null;
+	// Located: the nearest school of that name wins over the user's city, but only on a full name
+	// (a loose match must not move the search away).
+	const isNamed = school && (!userGeo || hasFullName(school, name));
+	const schoolGeo = isNamed ? lookups.findGeo(`${school.city} ${school.state}`) : null;
 	const userPlace = benchChips(result).length || schoolChip ? userGeo : null;
 	const geo = anchorGeo || schoolGeo || userPlace;
 	if (!geo) return 'none';

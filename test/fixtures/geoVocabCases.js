@@ -690,4 +690,40 @@ export default [
 		filter: { propertyTypes: ['condo'] },
 		places: ['tx/austin'],
 	},
+	{
+		round: 'feedback-3',
+		q: 'I want to buy an apt in new york ny with 2b 2b',
+		filter: { propertyTypes: ['condo'], minBed: 2, minBath: 2 },
+	},
+	{
+		round: 'feedback-3',
+		q: '2 bed apts in austin',
+		filter: { propertyTypes: ['condo'], minBed: 2 },
+		places: ['tx/austin'],
+	},
+	{
+		round: 'feedback-3',
+		q: 'how is property around elsa england elementray school',
+		dims: ['near', 'school'],
+		places: [],
+	},
+	{
+		round: 'feedback-3',
+		q: 'homes near elsa england elementry',
+		dims: ['near', 'school'],
+		places: [],
+	},
+	{
+		round: 'feedback-3',
+		q: 'apple office nearby houses',
+		filter: { propertyTypes: ['single_family'] },
+		dims: ['apple'],
+		places: [],
+	},
+	{
+		round: 'feedback-3',
+		q: 'google campus nearby homes',
+		dims: ['google'],
+		places: [],
+	},
 ];

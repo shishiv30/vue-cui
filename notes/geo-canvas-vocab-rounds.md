@@ -158,3 +158,14 @@ Training log for `data/comps/geoCanvasVocab.js`. Cases: `test/geoCanvas.vocab.ca
 - Report "I would like to see house for sale closer to lower office" did not search. Cause: winkNLP scored the clause -0.5, and that mood negated the near phrase. `proximity.ts` now ignores mood; only cue words negate a near phrase.
 - The replay ran without winkNLP tags, so it passed while the browser still failed. It now uses the tags.
 - Cases: `test/geoCanvas.searchUrl.test.js`, `test/geoCanvas.sort.test.js`, `test/geoCanvas.anchorPlace.test.js`, `test/fixtures/geoVocabCases.js`.
+
+## Round feedback-3: apt, school typo, "apple office nearby houses"
+
+- Open reports 3 -> 0. Paraphrase 159 pass, 0 fail, 6 bad-expect. Eval: compare ok.
+- "apt" / "apts" are condo words.
+- "elementray" / "elementry" read as "elementary" (`helpers/schoolSearch.ts`).
+- "<brand> office / hq / campus nearby" at the start of a query is a workplace anchor (`SITE_FIRST`, `helpers/poiSearch.ts`). Closes the paraphrase-1 open item.
+- Cases: 6 (`round: 'feedback-3'`).
+- Partial school name takes the best match (user decision): `bestFirst` in `helpers/schoolSearch.ts`.
+- Several schools of that name: the nearest to the user's location first; unknown location: the bigger one.
+- A named school or workplace lists every match in the area / nearest city, no cap. Category searches and unnamed school lists keep their caps.

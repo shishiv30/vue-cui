@@ -359,13 +359,14 @@ router.get('/school/find', (req, res) => {
 	const level = String(req.query.level || '')
 		.split(',')
 		.filter(Boolean);
+	const lat = Number(req.query.lat);
+	const lng = Number(req.query.lng);
 	const rows = matchSchoolName(allSchoolRows(), {
 		name,
 		fuzzy: true,
 		level: level.length ? level : undefined,
-	})
-		.sort((a, b) => Number(b.rating || 0) - Number(a.rating || 0))
-		.slice(0, 5);
+		near: req.query.lat && Number.isFinite(lat + lng) ? { lat, lng } : undefined,
+	}).slice(0, 5);
 	logStep('school.find', { count: rows.length });
 	res.set('Cache-Control', CACHE_CONTROL.DAY);
 	res.json({ rows });

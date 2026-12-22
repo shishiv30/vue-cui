@@ -521,8 +521,6 @@ const schoolCards = computed(() =>
 /** Query of the root filter link ("rent"): school links search homes with it. */
 const schoolFilter = ref('');
 const SCHOOLS_SHOWN = 5;
-/** Schools drawn as link nodes per place on the canvas. */
-const SCHOOL_NODES = SCHOOLS_SHOWN;
 const panel = ref<Panel | null>(null);
 /** The school picked in the list; its article shows in the side panel. */
 const schoolPanel = ref<SchoolRow | null>(null);
@@ -852,7 +850,7 @@ const machine = createQueryMachine({
 		};
 		// Top schools hang under the root filter link as info nodes: a pick shows the school's article.
 		for (const [geoId, list] of schoolsByGeo) {
-			for (const s of list.slice(0, SCHOOL_NODES)) {
+			for (const s of list) {
 				const id = `school:${geoId}:${s.id}`;
 				schoolNodes.set(id, s);
 				const label = s.rating ? `${s.name} · ${s.rating}/10` : s.name;
@@ -944,14 +942,18 @@ async function findSchools(text: string, q: SchoolQuery, found: Match[]) {
 		// A place taken from a school name keeps those words for the name lookup.
 		found.filter((m) => !/^place:(school|user):/.test(m.chip.id)).map((m) => m.chip.original),
 	);
-	const search = (query: SchoolQuery) =>
-		new Map(found.map((m) => [m.geo.path, searchSchoolsOffline(m.geo, query, SCHOOLS_SHOWN)]));
+	const search = (query: SchoolQuery, size = SCHOOLS_SHOWN) =>
+		new Map(found.map((m) => [m.geo.path, searchSchoolsOffline(m.geo, query, size)]));
 	// Leftover words may be a school name; drop them when nothing matches.
-	let byGeo = name.length ? search({ ...q, name, fuzzy: true }) : new Map<string, SchoolRow[]>();
-	if (![...byGeo.values()].some((list) => list.length)) byGeo = search(q);
+	// A named search lists every match in the area.
+	let byGeo = name.length
+		? search({ ...q, name, fuzzy: true }, Infinity)
+		: new Map<string, SchoolRow[]>();
+	const isNamed = [...byGeo.values()].some((list) => list.length);
+	if (!isNamed) byGeo = search(q);
 	const seen = new Map<string, SchoolRow>();
 	for (const list of byGeo.values()) for (const s of list) seen.set(s.id, s);
-	schools.value = [...seen.values()].slice(0, SCHOOLS_SHOWN);
+	schools.value = [...seen.values()].slice(0, isNamed ? undefined : SCHOOLS_SHOWN);
 	return byGeo;
 }
 
@@ -964,15 +966,20 @@ const placeLookups: PlaceLookups = {
 	async findSchool(q) {
 		await loadSchools();
 		const stored = filterSchoolsOffline({ ...q, fuzzy: true })[0];
-		if (stored || !q.name?.length) return stored;
-		// No stored state has it: ask the server (all states), then store that state.
+		// Located: the server knows every state, so it can tell which match is nearest.
+		if ((stored && !q.near) || !q.name?.length) return stored;
+		// Ask the server (all states), then store that state.
 		const query = new URLSearchParams({ name: q.name.join(' ') });
 		if (q.level?.length) query.set('level', q.level.join(','));
+		if (q.near) {
+			query.set('lat', q.near.lat.toFixed(3));
+			query.set('lng', q.near.lng.toFixed(3));
+		}
 		const found = await fetch(`/api/school/find?${query}`)
 			.then((r) => (r.ok ? r.json() : null))
 			.catch(failedFetch);
 		const row: SchoolRow | undefined = found?.rows?.[0];
-		if (!row) return undefined;
+		if (!row) return stored;
 		await syncSchools([row.state]).catch(() => {});
 		return row;
 	},
@@ -1018,14 +1025,16 @@ async function findPois(q: PoiQuery, found: Match[]) {
 	const schools = q.kind === 'anchor' ? syncSchools(states).catch(failedFetch) : null;
 	await syncPois(states).catch(failedFetch);
 	for (const m of found) {
-		let rows: { id: string; name: string; lat: string; lng: string }[] =
+		let rows: { id: string; name: string; lat: string; lng: string; city?: string }[] =
 			q.kind === 'anchor'
 				? findAnchorsOffline(q.name!, m.geo.state, m.geo, 50)
 				: findByCategoryOffline(q.categoryIds, m.geo.state, m.geo, CATEGORY_MILES, 50);
 		// Anchor: researched office, then name match, then nearest the user (else the place
 		// center). A kind of place: nearest only.
 		const name = q.kind === 'anchor' ? q.name : undefined;
-		rows = nearestFirst(rows, userGeo.value || m.geo, name).slice(0, POI_NODES);
+		rows = nearestFirst(rows, userGeo.value || m.geo, name);
+		// A named place lists all its sites in the nearest one's city.
+		rows = name ? rows.filter((r) => r.city === rows[0]?.city) : rows.slice(0, POI_NODES);
 		if (!rows.length && schools) {
 			await schools;
 			rows = filterSchoolsOffline({ name: q.name!.split(' ') }, m.geo.state)

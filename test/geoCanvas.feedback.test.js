@@ -145,8 +145,9 @@ let lookups;
 for (const r of good) {
 	test(`feedback replay: ${r.input.query}`, async (t) => {
 		lookups ??= loadLookups(index);
+		// A good vote on an off-topic query has no output: it must keep finding no place.
 		const live = (o) =>
-			o.places
+			(o?.places ?? [])
 				.filter((p) => p.live)
 				.map((p) => (r.input.tagged ? p.path : `${p.path}:${p.stance}`))
 				.sort();
@@ -162,6 +163,8 @@ for (const [query, path] of [
 	['I want to buy a house nearby Elsa England Elementary School', 'tx/austin'],
 	// No "School": the name is still a school, not the towns Elsa, TX and England, AR.
 	['affordable home near Elsa England Elementary', 'tx/austin'],
+	// A partial name takes the best match, not a longer word (Elsanor, AL).
+	['find the House nearby Elsa Elementary School', 'tx/austin'],
 ]) {
 	test(`feedback fixed: ${query}`, async () => {
 		lookups ??= loadLookups(index);
@@ -173,3 +176,13 @@ for (const [query, path] of [
 		);
 	});
 }
+
+test('feedback fixed: among same-name schools the nearest to the user wins', async () => {
+	lookups ??= loadLookups(index);
+	const q = 'find the house nearby Elsa Elementary School';
+	const michigan = await replayQuery(q, index, lookups, 'Flint MI');
+	assert.deepEqual(
+		michigan.now.places.filter((p) => p.live).map((p) => p.path),
+		['mi/corunna'],
+	);
+});

@@ -186,7 +186,7 @@ test('runtime: a negated school looks up nothing', async () => {
 	const neg = await runtime("don't want to be near Elsa England Elementary");
 	assert.equal(neg.findSchool + neg.locate, 0);
 });
-test('runtime: a school with no place uses the user city, not a global name lookup', async () => {
+test('runtime: a named school looks up the nearest match; none found keeps the user city', async () => {
 	for (const q of [
 		'near Elsa England Elementary',
 		'find the House nearby Elsa Elementary School',
@@ -194,7 +194,7 @@ test('runtime: a school with no place uses the user city, not a global name look
 		const s = stubs();
 		const result = parse(q);
 		assert.equal(await addRuntimePlace(result, q, null, s.lookups), 'user', q);
-		assert.deepEqual([s.calls.locate, s.calls.findSchool], [1, 0], q);
+		assert.deepEqual([s.calls.locate, s.calls.findSchool], [1, 1], q);
 	}
 });
 test('runtime: a school with no place and no location falls back to the school city', async () => {
