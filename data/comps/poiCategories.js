@@ -289,6 +289,10 @@ export const POI_BRANDS = {
 export const POI_ANCHOR_ALIASES = {
 	// employers
 	'apple hq': 'apple park',
+	ea: 'electronic arts',
+	'ea sports': 'electronic arts',
+	'ea sport': 'electronic arts',
+	'ea games': 'electronic arts',
 	ojo: 'ojo labs',
 	ojolabs: 'ojo labs',
 	'lower llc': 'lower',
@@ -494,4 +498,5 @@ export const POI_EMPLOYERS = {
 	block: 'Oakland CA',
 	stripe: 'South San Francisco CA',
 	robinhood: 'Menlo Park CA',
+	'electronic arts': 'Redwood City CA',
 };

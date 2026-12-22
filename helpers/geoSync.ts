@@ -220,3 +220,12 @@ export async function syncState(
 		},
 	};
 }
+
+/** Pack rows (arrays in `columns` order) → objects. An empty `aka` is left out, as in the CSV rows. */
+export function unpackRows(columns: readonly string[], rows: string[][]): Record<string, string>[] {
+	return rows.map((r) =>
+		Object.fromEntries(
+			columns.map((c, i) => [c, r[i] || '']).filter(([c, v]) => c !== 'aka' || v),
+		),
+	);
+}

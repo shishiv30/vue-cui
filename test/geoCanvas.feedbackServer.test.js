@@ -9,10 +9,10 @@ import { WebSocket } from 'ws';
 import { FeedbackBuffer } from '../server/geoCanvas/feedbackBuffer.ts';
 import { attachAdminSocket } from '../server/geoCanvas/adminSocket.ts';
 import adminRouter from '../server/routes/api.admin.geoCanvas.ts';
-import { applyLabels } from '../helpers/geoCanvas/feedback.ts';
+import { applyLabels, toCase } from '../helpers/geoCanvas/feedback.ts';
 import { toCases } from '../scripts/feedback-to-cases.mjs';
 import { replayRecords } from '../scripts/feedback-replay.mjs';
-import { promote, toCase } from '../scripts/feedback-promote.mjs';
+import { promote } from '../scripts/feedback-promote.mjs';
 import { heuristics, verdictOf } from '../scripts/feedback-review.mjs';
 
 const rec = (id, ts = '2026-12-01T10:00:00.000Z', rating = 'good', query = `q${id}`) => ({
@@ -91,18 +91,37 @@ test('applyLabels: latest admin label wins, originals untouched', () => {
 	assert.equal(records[1].rating, 'bad');
 });
 
-test('applyLabels: note-only keeps rating, resolved sticks', () => {
+test('applyLabels: note-only keeps rating, resolved sticks and locks the note', () => {
 	const [out] = applyLabels(
 		[rec('a', undefined, 'bad')],
 		[
+			{ id: 'a', note: 'parser fixed', ts: '1', by: 'admin' },
 			{ id: 'a', resolved: true, ts: '2', by: 'admin' },
-			{ id: 'a', note: 'parser fixed', ts: '3', by: 'admin' },
+			{ id: 'a', note: 'late edit', ts: '3', by: 'admin' },
 		],
 	);
 	assert.equal(out.rating, 'bad');
 	assert.equal(out.labeledBy, undefined);
 	assert.equal(out.resolved, true);
 	assert.equal(out.labelNote, 'parser fixed');
+});
+
+test("won't fix: latest wins, resolved beats it, counts and cases skip it", async () => {
+	const { kpis } = await import('../helpers/geoCanvas/adminStats.ts');
+	const { toCases } = await import('../scripts/feedback-to-cases.mjs');
+	const off = { id: 'a', wontfix: true, ts: '1', by: 'admin' };
+	const bad = { ...rec('a', undefined, 'bad'), v: 1 };
+	const [ignored] = applyLabels([bad], [off]);
+	assert.equal(ignored.wontfix, true);
+	assert.equal(kpis([ignored]).bad, 0);
+	const [reopened] = applyLabels([bad], [off, { ...off, wontfix: false, ts: '2' }]);
+	assert.equal(reopened.wontfix, undefined);
+	assert.equal(kpis([reopened]).bad, 1);
+	const [fixed] = applyLabels([bad], [off, { id: 'a', resolved: true, ts: '2', by: 'admin' }]);
+	assert.equal(fixed.wontfix, undefined);
+	const line = JSON.stringify({ ...bad, input: { raw: 'buy', query: '' } });
+	assert.equal(toCases([line]).bad.length, 1);
+	assert.equal(toCases([line], [JSON.stringify(off)]).bad.length, 0);
 });
 
 async function listen() {

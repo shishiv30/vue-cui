@@ -34,19 +34,38 @@
 					@keydown.esc="closePanel"
 					@focus="warmNlp"
 				/>
+				<!-- Auto search countdown: refills on every key, runs out when the search starts. -->
+				<span
+					v-if="phase === 'typing' && view === 'reply'"
+					:key="typedCount"
+					class="geo-canvas-fuse"
+					:style="{ '--geo-canvas-fuse-ms': `${AUTO_SEARCH_MS}ms` }"
+					aria-hidden="true"
+				></span>
 			</label>
 			<div
-				v-if="rated || rawText.trim() || (parsed && searchDone)"
+				v-if="!voteClosed && (rated || rawText.trim() || (parsed && searchDone))"
 				class="geo-canvas-rate"
 				role="group"
 				aria-label="Rate this result"
 				@click.stop
 			>
-				<template v-if="!rated">
-					<button type="button" @click="rate('good')">👍 Good</button>
-					<button type="button" @click="rate('bad')">👎 Bad</button>
-				</template>
-				<span v-else aria-live="polite">Thanks</span>
+				<button
+					type="button"
+					:class="{ selected: rated === 'good' }"
+					:aria-pressed="rated === 'good'"
+					@click="rate('good')"
+				>
+					👍 Good
+				</button>
+				<button
+					type="button"
+					:class="{ selected: rated === 'bad' }"
+					:aria-pressed="rated === 'bad'"
+					@click="rate('bad')"
+				>
+					👎 Bad
+				</button>
 			</div>
 			<div
 				v-if="choiceChip"
@@ -534,7 +553,7 @@ function anchorTo(id: string) {
 let frame = 0;
 let observer: ResizeObserver | undefined;
 let cancelFit: (() => void) | undefined;
-const RESIZE_DEBOUNCE_MS = 500;
+const RESIZE_DEBOUNCE_MS = 150;
 let themeObserver: MutationObserver | undefined;
 
 const bench = computed(() => (parsed.value ? benchChips(parsed.value) : []));
@@ -604,39 +623,67 @@ function clearInput() {
 	rawText.value = '';
 }
 
+/** How long the vote stays open to change (good ↔ bad) before it is sent. */
+const VOTE_OPEN_MS = 5000;
+/** The window ended and the vote went out: hide the buttons until the next typing. */
+const voteClosed = ref(false);
+let pendingVote: { body: Record<string, unknown>; timer: number } | null = null;
+
+/** Send the held vote now (window over, new typing, or page hidden). Fire and forget. */
+function sendVote() {
+	const vote = pendingVote;
+	if (!vote) return;
+	pendingVote = null;
+	clearTimeout(vote.timer);
+	voteClosed.value = true;
+	fetch('/api/geo-canvas/feedback', {
+		method: 'POST',
+		headers: { 'Content-Type': 'application/json' },
+		body: JSON.stringify(vote.body),
+		keepalive: true,
+	}).catch(() => {});
+}
+
 /**
  * Vote on the last search, or on typed text that never ran (stuck before a search).
- * Fire and forget: a failed post is silent. Then the raw text is cleared.
+ * The vote is held VOTE_OPEN_MS so the user can switch it; one record is sent.
  */
 function rate(rating: FeedbackRating) {
+	if (pendingVote) {
+		pendingVote.body.rating = rating;
+		rated.value = rating;
+		return;
+	}
 	if (rated.value) return;
 	const searched = !!parsed.value && searchDone.value;
 	if (!searched && !rawText.value.trim()) return;
 	rated.value = rating;
+	// City only, never the point: a "nearest office" report can't be replayed without it.
+	const near = userGeo.value ? `${userGeo.value.name} ${userGeo.value.state}` : undefined;
 	const body = {
 		rating,
 		input: searched
-			? { ...lastInput, lang, searched: true }
-			: { raw: rawText.value.trim(), query: '', tagged: false, lang, searched: false },
+			? { ...lastInput, lang, searched: true, near }
+			: { raw: rawText.value.trim(), query: '', tagged: false, lang, searched: false, near },
 		output: searched ? toFeedbackOutput(parsed.value!) : null,
 		page: { ua: matchMedia('(pointer: coarse)').matches ? 'mobile' : 'desktop' },
 	};
-	fetch('/api/geo-canvas/feedback', {
-		method: 'POST',
-		headers: { 'Content-Type': 'application/json' },
-		body: JSON.stringify(body),
-		keepalive: true,
-	}).catch(() => {});
+	pendingVote = { body, timer: window.setTimeout(sendVote, VOTE_OPEN_MS) };
 	clearInput();
-	// Text that never ran: drop its pending auto search too.
+	// Text that never ran: drop its pending auto search now, not when the vote is sent (by then
+	// the user may be typing something new).
 	if (!searched) machine.input('');
 }
 
 let lastRaw = '';
 /** Any letter outside Latin script (CJK, Cyrillic, Arabic…): what the translator must handle. */
 const NON_LATIN = /[^\p{Script=Latin}\P{L}]/u;
+/** Pause after the last key before the auto search runs (also the countdown line's length). */
+const AUTO_SEARCH_MS = 2000;
+/** Bumped per key: re-keys the countdown line so it restarts. */
+const typedCount = ref(0);
 const machine = createQueryMachine({
-	debounceMs: 2000,
+	debounceMs: AUTO_SEARCH_MS,
 	onPhase(next) {
 		phase.value = next;
 		scene.value?.setPhase(next);
@@ -650,6 +697,8 @@ const machine = createQueryMachine({
 			replyLinks.value = null;
 		}
 		if (next === 'typing') {
+			sendVote();
+			voteClosed.value = false;
 			submitted.value = false;
 			rated.value = '';
 			schools.value = [];
@@ -1039,6 +1088,7 @@ function toggleSpeech() {
 
 function onInput() {
 	rawText.value = inputEl.value!.value;
+	typedCount.value++;
 	if (!rawText.value.trim()) replyInput.value = null;
 	machine.input(inputEl.value!.value);
 }
@@ -1179,6 +1229,7 @@ function loop(now: number) {
 }
 
 onMounted(async () => {
+	window.addEventListener('pagehide', sendVote);
 	const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 	reducedMotion = reduced;
 	scene.value = createScene(canvasEl.value!, reduced);
@@ -1228,6 +1279,8 @@ onMounted(async () => {
 });
 
 onBeforeUnmount(() => {
+	sendVote();
+	window.removeEventListener('pagehide', sendVote);
 	clearInterval(typingTimer);
 	window.removeEventListener('online', onOnline);
 	window.removeEventListener('offline', onOffline);

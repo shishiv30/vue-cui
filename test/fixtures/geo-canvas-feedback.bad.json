@@ -24,7 +24,6 @@
 			"path": "/geo-canvas",
 			"ua": "desktop"
 		},
-		"labelNote": "fixed",
 		"resolved": true,
 		"userRating": "bad",
 		"goodVotes": 0,
@@ -55,7 +54,6 @@
 			"path": "/geo-canvas",
 			"ua": "desktop"
 		},
-		"labelNote": "fixed",
 		"resolved": true,
 		"userRating": "bad",
 		"goodVotes": 0,
@@ -86,7 +84,6 @@
 			"path": "/geo-canvas",
 			"ua": "desktop"
 		},
-		"labelNote": "fixed",
 		"resolved": true,
 		"userRating": "bad",
 		"goodVotes": 0,
@@ -164,7 +161,7 @@
 				"poi"
 			]
 		},
-		"labelNote": "fixed",
+		"labelNote": "it should be austin apple address",
 		"resolved": true,
 		"userRating": "bad",
 		"goodVotes": 0,
@@ -262,7 +259,6 @@
 				"poi"
 			]
 		},
-		"labelNote": "fixed",
 		"resolved": true,
 		"userRating": "bad",
 		"goodVotes": 0,
@@ -313,7 +309,6 @@
 				"poi"
 			]
 		},
-		"labelNote": "fixed",
 		"resolved": true,
 		"userRating": "bad",
 		"goodVotes": 0,
@@ -396,7 +391,8 @@
 			"ua": "desktop"
 		},
 		"output": null,
-		"labelNote": "not trigger but I want to see search nearby \"lower office\" at my current localtion which is austin tx",
+		"labelNote": "lower office is a workplace, it should trigger search automatically",
+		"resolved": true,
 		"userRating": "bad",
 		"goodVotes": 0,
 		"badVotes": 1

@@ -39,12 +39,14 @@
 		"poi:sync": "bash poi-service/sync.sh",
 		"poi:service": "tsx poi-service/server.ts",
 		"sync:poi": "tsx scripts/sync-poi-anchors.mjs",
+		"poi:address-check": "tsx scripts/poi-address-check.mjs",
 		"enrich": "tsx scripts/enrich.mjs",
 		"feedback:cases": "tsx scripts/feedback-to-cases.mjs",
 		"feedback:replay": "tsx scripts/feedback-replay.mjs",
 		"feedback:review": "tsx scripts/feedback-review.mjs",
 		"feedback:promote": "tsx scripts/feedback-promote.mjs",
-		"feedback:open": "tsx scripts/feedback-to-cases.mjs && tsx scripts/feedback-replay.mjs && tsx scripts/feedback-open.mjs"
+		"feedback:open": "tsx scripts/feedback-to-cases.mjs && tsx scripts/feedback-replay.mjs && tsx scripts/paraphrase-check.mjs && tsx scripts/feedback-open.mjs",
+		"paraphrase:check": "tsx scripts/paraphrase-check.mjs"
 	},
 	"license": "MIT",
 	"engines": {

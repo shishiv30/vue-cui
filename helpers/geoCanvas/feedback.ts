@@ -7,6 +7,9 @@ import type { Parsed } from './extract';
 export const FEEDBACK_VERSION = 1;
 export const RAW_MAX = 500;
 
+/** Match key of a query: reports, cases and replays of the same text share it. */
+export const queryKey = (q: unknown) => String(q).trim().toLowerCase();
+
 export type FeedbackRating = 'good' | 'bad';
 export type FeedbackPlace = {
 	path: string;
@@ -26,7 +29,15 @@ export type FeedbackRecord = {
 	ts: string;
 	rating: FeedbackRating;
 	/** `searched` false: voted on typed text that never ran (the user got stuck before a search). */
-	input: { raw: string; lang: string; query: string; tagged: boolean; searched: boolean };
+	input: {
+		raw: string;
+		lang: string;
+		query: string;
+		tagged: boolean;
+		searched: boolean;
+		/** The user's city ("Austin TX") when they shared a location; never the exact point. */
+		near?: string;
+	};
 	/** null when no search ran (`input.searched` false). */
 	output: FeedbackOutput | null;
 	engine: { extract: string; model: string | null };
@@ -53,6 +64,32 @@ export function toFeedbackOutput(parsed: Parsed): FeedbackOutput {
 	};
 }
 
+/** A case in the assertion shape of the vocab cases test, from an expected output. */
+export function toCase(
+	query: string,
+	expected: FeedbackOutput,
+	source: string,
+	id: string,
+	note?: string,
+) {
+	const live = expected.places.filter((p) => p.live);
+	const stances: Record<string, string> = {};
+	for (const p of expected.places) if (p.stance) stances[p.path] = p.stance;
+	return {
+		q: query,
+		filter: expected.filters || {},
+		metrics: expected.metrics || [],
+		dims: expected.dims || [],
+		places: live.map((p) => p.path),
+		stances,
+		expected,
+		source,
+		id,
+		// The admin's final note: why it was wrong, kept for training.
+		...(note ? { note } : {}),
+	};
+}
+
 // Order matters: emails before phones, phones before street numbers.
 const PII: RegExp[] = [
 	/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g,
@@ -66,6 +103,8 @@ export function scrubPii(text: string) {
 }
 
 const isStr = (v: unknown, max = RAW_MAX): v is string => typeof v === 'string' && v.length <= max;
+/** "Austin TX": a city name and state only, so no coordinates or address can get in. */
+const CITY = /^[\p{L}][\p{L} .'’-]{0,58} [A-Z]{2}$/u;
 const isStrList = (v: unknown) =>
 	Array.isArray(v) && v.length <= 50 && v.every((s) => isStr(s, 80));
 
@@ -91,6 +130,7 @@ export function validateFeedback(
 			query: scrubPii(input.query),
 			tagged: input.tagged === true,
 			searched,
+			...(isStr(input.near, 64) && CITY.test(input.near) ? { near: input.near } : {}),
 		},
 		engine: { extract: engine, model: null },
 		page: { path: '/geo-canvas', ua: page?.ua === 'mobile' ? 'mobile' : 'desktop' },
@@ -116,12 +156,14 @@ export function validateFeedback(
 	};
 }
 
-/** One admin action. Any mix of: a rating override, a note, `resolved` (fixed and turned into a test case). */
+/** One admin action. Any mix of: a rating override, a note, `resolved` (fixed and turned into a test case), `wontfix` (true = ignore, false = reopen). */
 export type FeedbackLabel = {
 	id: string;
 	rating?: FeedbackRating;
 	note?: string;
 	resolved?: boolean;
+	/** Ignored (sent by mistake, not a bug): out of the counts, the bad list and the test cases. */
+	wontfix?: boolean;
 	ts: string;
 	by: 'admin';
 };
@@ -129,20 +171,27 @@ export type LabeledRecord = FeedbackRecord & {
 	labeledBy?: 'admin';
 	labelNote?: string;
 	resolved?: boolean;
+	/** Ignored (sent by mistake, not a bug): out of the counts, the bad list and the test cases. */
+	wontfix?: boolean;
 };
 
 /**
  * Admin labels on top of the user rating, oldest first: the latest rating and the latest note win,
- * `resolved` sticks. Originals are untouched.
+ * `resolved` sticks and locks the note. Originals are untouched.
  */
 export function applyLabels(records: FeedbackRecord[], labels: FeedbackLabel[]): LabeledRecord[] {
-	const byId = new Map<string, { rating?: FeedbackRating; note?: string; resolved?: boolean }>();
+	const byId = new Map<
+		string,
+		{ rating?: FeedbackRating; note?: string; resolved?: boolean; wontfix?: boolean }
+	>();
 	for (const l of [...labels].sort((a, b) => String(a?.ts).localeCompare(String(b?.ts)))) {
 		if (!l?.id) continue;
 		const m = byId.get(l.id) || {};
 		if (l.rating === 'good' || l.rating === 'bad') m.rating = l.rating;
-		if (l.note) m.note = l.note;
+		// Resolved locks the note: the one given with the fix (or before it) is kept for training.
+		if (l.note && !m.resolved) m.note = l.note;
 		if (l.resolved === true) m.resolved = true;
+		if (typeof l.wontfix === 'boolean') m.wontfix = l.wontfix;
 		byId.set(l.id, m);
 	}
 	return records.map((r) => {
@@ -153,6 +202,26 @@ export function applyLabels(records: FeedbackRecord[], labels: FeedbackLabel[]):
 			...(m.rating ? { rating: m.rating, labeledBy: 'admin' as const } : {}),
 			...(m.note ? { labelNote: m.note } : {}),
 			...(m.resolved ? { resolved: true } : {}),
+			...(m.wontfix && !m.resolved ? { wontfix: true } : {}),
 		};
 	});
+}
+
+/**
+ * Why a bad report is not fixed yet, replayed on the canvas path (null = fixed). A report counts
+ * as fixed only when it now searches somewhere and its output moved from what the user saw.
+ * A workplace (`anchor`) report with no saved city (`near`) can't be replayed where the user was,
+ * so an equal output proves nothing: the admin decides.
+ */
+export function notFixedReason(
+	reported: FeedbackOutput | null,
+	now: FeedbackOutput,
+	source: string,
+	near?: string,
+): string | null {
+	if (source === 'none' || !now.places.some((p) => p.live)) return 'still no search';
+	const unknownCity = source === 'anchor' && !near;
+	if (reported && !unknownCity && JSON.stringify(now) === JSON.stringify(reported))
+		return 'same output as reported';
+	return null;
 }

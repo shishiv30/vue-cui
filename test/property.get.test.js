@@ -110,3 +110,22 @@ describe('property.get detail by propertyId', () => {
 		}
 	});
 });
+
+describe('property.get POI pin', () => {
+	test('?poi[]= pin has name and full address', async () => {
+		// No geo and no map box: no listing search, only the pin.
+		const model = await propertyConfig.get({ poiId: 'curated:lower:2' });
+		const poi = model.data.poi;
+		assert.equal(poi?.name, 'Lower - Austin office');
+		assert.equal(poi?.address, '1801 E 6th St, Austin, TX 78701');
+		assert.equal(poi?.type, 'poi');
+	});
+});
+
+describe('poi address data', () => {
+	test('client anchor pack leaves the street address out (download size)', async () => {
+		const { POI_COLUMNS, POI_PACK_COLUMNS } = await import('../helpers/poiSync.ts');
+		assert.ok(POI_COLUMNS.includes('address'));
+		assert.ok(!POI_PACK_COLUMNS.includes('address'));
+	});
+});

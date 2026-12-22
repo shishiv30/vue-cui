@@ -6,7 +6,7 @@
  */
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
-import { loadGeoIndex } from './helpers/geoIndex.js';
+import { loadIndex } from '../server/geoCanvas/replay.ts';
 import { extractQuery } from '../helpers/geoCanvas/extract.ts';
 import { buildFilterLinks } from '../helpers/geoCanvas/filterLinks.ts';
 import { getQueryStringByFilter } from '../helpers/filter.ts';
@@ -146,7 +146,7 @@ while (cases.length < COUNT) {
 
 let index;
 before(async () => {
-	index = await loadGeoIndex();
+	index = await loadIndex();
 });
 
 function searchUrl(q) {
@@ -166,5 +166,4 @@ test('search url: new build after year', () =>
 	assert.equal(
 		searchUrl('search new build after 2025 nearby austin 3b 2b'),
 		'/property/tx/austin?bed=3_&bath=2_&year=2025_',
-	),
-);
+	));

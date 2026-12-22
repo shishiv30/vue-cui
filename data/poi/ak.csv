@@ -1,3 +1,3 @@
-"id","name","category","lat","lng","city","zip"
-"744c0d55-e8c1-443c-b746-2bc6598c4623","Arvin Bellamy","shopping_mall","32.9314","-90.6142","Anchorage","99504"
-"c8c7d97c-b110-4d96-9c7a-0a6fb99dbbcb","Alaskan Village Mall","shopping_mall","41.09748","-112.00704","Anchorage","99501"
+"id","name","category","lat","lng","city","zip","address"
+"744c0d55-e8c1-443c-b746-2bc6598c4623","Arvin Bellamy","shopping_mall","32.9314","-90.6142","Anchorage","99504","249 Yellow Leaf Cir"
+"c8c7d97c-b110-4d96-9c7a-0a6fb99dbbcb","Alaskan Village Mall","shopping_mall","41.09748","-112.00704","Anchorage","99501","1120 E 10th Ave"

@@ -6,6 +6,7 @@ Entry format: `- [ ] YYYY-MM-DD, to <who>, from <who>: <question>? A (recommende
 
 ## Open
 
+- [ ] 2026-12-21, to user, from main: what should "Elsa Elementary School" (a partial school name) find? Schools whose name has those words (recommended) / ask the user to choose. Context: [geo-canvas-feedback-review](research/geo-canvas-feedback-review.md).
 - [ ] 2026-12-12, to user, from docs-maintainer: rating and review count after SOA is removed from the default school sync? Keep last SOA values frozen, refresh only with `--with-soa` (recommended) / drop ratings / name another source. Context: [REQ-20261212-open-data-sync](requirements/REQ-20261212-open-data-sync.md), [docs/open-data-sync.md](../docs/open-data-sync.md)
 - [ ] 2026-12-12, to user, from docs-maintainer: sync cadence for schools and POI? Manual per upstream release (recommended) / scheduled job. Context: [docs/open-data-sync.md](../docs/open-data-sync.md) section 3
 

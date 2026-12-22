@@ -442,11 +442,12 @@ const poiMarker = computed<MapMarker[]>(() => {
 			id: 'poi',
 			position: { lat: poi.lat, lng: poi.lng },
 			title: poi.name,
+			desc: poi.address,
 			icon: poi.type === 'poi' ? 'icon-map-marker' : 'icon-mortar-board',
 			theme: 'major active',
 			poi: true,
 			// a school: its article as a float card (rating circle in place of the photo); a POI
-			// (workplace) pin only shows its name
+			// (workplace) pin shows its name and address (map-info)
 			article:
 				poi.type === 'poi'
 					? undefined

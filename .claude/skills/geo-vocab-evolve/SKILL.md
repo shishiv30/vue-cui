@@ -27,6 +27,16 @@ The usual run after users vote bad. Keeps the parser improving from real reports
 3. Verify: step 6 below, plus `npm run eval:geo -- --compare` (no drop).
 4. Close (required after every fix): set `approved: true` + `expected` for each fixed row in `reviewed.json`, then `npm run feedback:promote`: it adds the case and marks the bad report solved in `labels.jsonl` (the console shows it). Rerun `npm run feedback:open`: fixed rows are gone.
 
+## Paraphrase mining (more phrasings from few reports)
+
+Too few reports to train a model, so multiply them. Rules stay the engine; tests grow.
+
+1. **Seeds**: rows of `geo-canvas-feedback.good.json` and `bad.json` (use the fixed output as truth), plus one seed per vocab intent label in `data/comps/geoCanvasVocab.js`.
+2. **Generate** (one **sonnet** subagent): ~15 rephrasings per seed: word order, typos, slang, filler, number styles ("3 bd", "three bedrooms"), other US places. Append to `test/fixtures/geoParaphrases.json` as `{ q, seed, expect: { places, filter, dims, metrics } }`; dedupe by query. Only filter fields from `helpers/filter.ts`. No personal data. Write `expect` from meaning, never from what the parser gives.
+3. **Check**: `npm run paraphrase:check` sets `status` pass / fail. Failing rows join `npm run feedback:open` (capped per run).
+4. **Fix**: the short loop above. A wrong expectation → set `status: 'bad-expect'`, never bend the parser to it.
+5. Rerun `npm run paraphrase:check`: fixed rows turn `pass` and are then asserted by `test/geoCanvas.paraphrase.test.js` and scored by the eval.
+
 ## One round (roles per team charter §0)
 
 1. **SEO** (opus, WebSearch): ~12 real phrases for the round theme → phrase bank. No personal data.

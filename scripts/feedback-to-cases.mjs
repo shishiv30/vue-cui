@@ -9,7 +9,7 @@
  */
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
-import { applyLabels } from '../helpers/geoCanvas/feedback.ts';
+import { applyLabels, queryKey } from '../helpers/geoCanvas/feedback.ts';
 
 const dir = path.resolve(process.argv[2] || 'logs/geo-canvas-feedback');
 const out = path.resolve('test/fixtures');
@@ -34,16 +34,17 @@ export function toCases(lines, labelLines = []) {
 		.filter((r) => r?.v === 1 && (r.input?.query || r.input?.raw))
 		.map((r) => (r.input.query ? r : { ...r, input: { ...r.input, query: r.input.raw } }));
 	const original = new Map(records.map((r) => [r.id, r.rating]));
-	const labeled = applyLabels(records, parseLines(labelLines));
+	// "Won't fix" = sent by mistake: no vote, no bad record, no case.
+	const labeled = applyLabels(records, parseLines(labelLines)).filter((r) => !r.wontfix);
 	const votes = new Map();
 	for (const r of labeled) {
-		const key = r.input.query.trim().toLowerCase();
+		const key = queryKey(r.input.query);
 		const v = votes.get(key) || { good: 0, bad: 0 };
 		v[r.rating] += 1;
 		votes.set(key, v);
 	}
 	for (const rec of labeled) {
-		const key = rec.input.query.trim().toLowerCase();
+		const key = queryKey(rec.input.query);
 		const v = votes.get(key);
 		const r = { ...rec, userRating: original.get(rec.id), goodVotes: v.good, badVotes: v.bad };
 		const prev = byQuery.get(key);

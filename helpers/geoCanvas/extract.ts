@@ -178,6 +178,7 @@ const ENTRIES: Entry[] = [
 	),
 ].sort((a, b) => b.words.length - a.words.length);
 const INTENT_MULTIGEN = ENTRIES.find((e) => e.dimension?.value === 'multiGen')!.dimension!;
+const INTENT_NEAR_ME = ENTRIES.find((e) => e.dimension?.value === 'nearMe')!.dimension!;
 const STATUS_RENTAL = ENTRIES.find((e) => e.dimension?.value === 'rental')!.dimension!;
 const VOCAB = new Set(ENTRIES.flatMap((e) => e.words));
 /** Entries by first word (longest first), so a word checks only the phrases it can start. */
@@ -602,7 +603,8 @@ export function extractQuery(
 	// longer wins: it drops to neutral, so a later place takes over. Dislikes stay.
 	let contrastAt = -1;
 	for (const m of lower.matchAll(CONTRAST)) contrastAt = m.index!;
-	const wantAt = (start: number, end: number) =>
+	// `mood`: false skips the sentiment guess (a "near X" phrase is a request by itself).
+	const wantAt = (start: number, end: number, mood = true) =>
 		Math.min(
 			start < changeAt || start < contrastAt ? 1 : 2,
 			wantOf(
@@ -611,7 +613,7 @@ export function extractQuery(
 				end,
 				words.some((w) => w.neg && w.start >= start && w.end <= end),
 				(a, b) => !chips.some((c) => c.kind !== 'place' && c.start >= a && c.end <= b),
-				words.find((w) => w.start >= start)?.mood,
+				mood ? words.find((w) => w.start >= start)?.mood : 0,
 			),
 		);
 	const corrected = new Set<number>();
@@ -969,7 +971,8 @@ export function extractQuery(
 			continue;
 		}
 		// Year built: "built after 2010", "newer than 2015", "built before 1990".
-		if (!scale && /^\d{4}$/.test(w) && amount >= 1900 && amount <= 2100) {
+		const unitNext = CUE.yearNot.has(words[i + 1]?.norm || '');
+		if (!scale && !unitNext && /^\d{4}$/.test(w) && amount >= 1900 && amount <= 2100) {
 			let k = i;
 			while (k > i - 3 && CUE.year.has(words[k - 1]?.norm || '')) k--;
 			const cue = words.slice(k, i).map((x) => x.norm);
@@ -1352,6 +1355,23 @@ export function extractQuery(
 			});
 		}
 	}
+	// A bare "nearby" with nothing but a home type ("any houses nearby") means near me.
+	const bareNear = chips.find(
+		(c) =>
+			c.dimension?.type === 'proximity' &&
+			/^(?:nearby|near by|close by)$/i.test(raw.slice(c.start, c.end)),
+	);
+	if (
+		bareNear &&
+		!hits.length &&
+		chips.every((c) => c === bareNear || c.dimension?.type === 'propertyType')
+	) {
+		chips.splice(chips.indexOf(bareNear), 1, {
+			...bareNear,
+			label: INTENT_NEAR_ME.label,
+			dimension: INTENT_NEAR_ME,
+		});
+	}
 	// 5b. School words ("Elsa England Elementary School", "rate > 8 middle school") are one keyword.
 	// A capitalized school name is not a place: the places inside it are dropped.
 	const schoolQuery = parseSchoolQuery(raw);
@@ -1585,7 +1605,16 @@ export function extractQuery(
 	const explicit = (c: Draft) =>
 		c.dimension!.type === 'range' || c.dimension!.type === 'propertyType';
 	const filterChips = chips.filter((c) => Object.keys(c.dimension?.filter || {}).length);
+	// "new build after 2025": a year bound says what "new" means, so the flag is dropped.
+	const yearChip = filterChips.find(
+		(c) => c.dimension!.filter!.minYear !== undefined && want.get(c.id)! >= 0,
+	);
+	if (yearChip)
+		for (const c of filterChips)
+			if (c.dimension!.filter!.isNewConstruction)
+				[c.supersededBy, c.why] = [yearChip.id, WHY.laterFilter];
 	for (const [k, c] of filterChips.entries()) {
+		if (c.supersededBy) continue;
 		if (want.get(c.id)! < 0 && !replaces.has(c.id)) {
 			[c.supersededBy, c.why] = [c.id, lostWhy(c)];
 			continue;

@@ -74,6 +74,8 @@ export const AMBIENT_CONFIG = {
 	tilt: 0.35, // rad
 	shapeAlpha: 0.55,
 	spring: 0.0016, // pull back onto the globe
+	settleMs: 900, // after a resize: stars and nodes are back in place within this time
+	settleTau: 150, // glide time constant while settling (ms)
 	burst: 3.2, // typing starts: outward kick (px / frame)
 	dimLevel: 0.22, // field strength after a search
 	// Typing

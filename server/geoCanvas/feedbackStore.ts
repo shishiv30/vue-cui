@@ -2,9 +2,13 @@
 import { appendFile, mkdir, readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { FEEDBACK_DIR, feedbackBuffer } from './feedbackBuffer.js';
+import { counted } from '../../helpers/geoCanvas/adminStats.js';
 import { applyLabels } from '../../helpers/geoCanvas/feedback.js';
 
 const LABELS = 'labels.jsonl';
+
+/** Regression cases: written by "Mark fixed" and scripts/feedback-promote.mjs. */
+export const CASES_FILE = path.resolve('test/fixtures/geo-canvas-feedback.cases.json');
 
 function parseLines(text: string) {
 	const out = [];
@@ -57,7 +61,8 @@ export async function readRecords(day: string, dir = FEEDBACK_DIR, buffer = feed
 	return applyLabels(all, await readLabels(dir));
 }
 
-export function summarize(records, buffer = feedbackBuffer) {
+export function summarize(all, buffer = feedbackBuffer) {
+	const records = counted(all);
 	const good = records.filter((r) => r.rating === 'good').length;
 	const flipped = records.filter((r) => r.labeledBy === 'admin').length;
 	return {

@@ -3,6 +3,7 @@ import path from 'path';
 import { CsvTable, readCell } from '../../helpers/geoSync.js';
 import { POI_COLUMNS, type PoiRow } from '../../helpers/poiSync.js';
 import { akaById, parseEnrich } from '../../helpers/enrichSchema.js';
+import { readEnrichText } from './enrichText.js';
 import { logStep } from '../controllers/realestate.js';
 
 export type StatePoiRow = PoiRow & { state: string };
@@ -20,12 +21,7 @@ export function allPoiRows(): StatePoiRow[] {
 			const table = new CsvTable(readFileSync(path.join(root, f), 'utf8'));
 			const state = f.slice(0, 2).toUpperCase();
 			// Sidecar aliases (data/poi-enrich, scripts/enrich.mjs), when there are any.
-			let aka = new Map<string, string>();
-			try {
-				aka = akaById(parseEnrich(readFileSync(path.join(root, '../poi-enrich', f), 'utf8')));
-			} catch {
-				// no sidecar for this state yet
-			}
+			const aka = akaById(parseEnrich(readEnrichText('poi', state)));
 			return table.rows.map(
 				(r) =>
 					({

@@ -274,6 +274,23 @@ test('segments: place, filters and the other choice are links', () => {
 	assert.ok(kinds('median home price in boise').has('metric'));
 });
 
+test('poi reply: "homes around them" opens the same POI search as the POI name', () => {
+	const segs = reply('homes near a starbucks in austin').segments.flat();
+	const poi = segs.filter((s) => s.kind === 'poi');
+	// The POI name plus the linked words ("here are homes around them" / "homes close to").
+	assert.equal(poi.length, 2, JSON.stringify(segs));
+	assert.equal(poi[0].chipId, poi[1].chipId);
+	assert.ok(poi.some((s) => /homes/.test(s.text)));
+	assert.ok(!segs.some((s) => s.text.includes('[[')));
+});
+
+test('templates: [[words:slot]] names a known slot', () => {
+	for (const [key, t] of Object.entries(REPLY_TEMPLATES))
+		for (const line of t.lines)
+			for (const [, slot] of line.matchAll(/\[\[[^\]]+:(\w+)\]\]/g))
+				assert.ok(REPLY_SLOTS.includes(slot), `${key}: unknown link slot ${slot}`);
+});
+
 test('errors and offline notes have no links', () => {
 	assert.ok(
 		!CASES.offlineCached()

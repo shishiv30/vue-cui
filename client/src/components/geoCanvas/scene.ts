@@ -696,7 +696,9 @@ export function createScene(
 		ctx.lineWidth = 1;
 
 		for (const n of nodes.values()) {
-			const k = reducedMotion ? 1 : glideStep(MOTION.glide);
+			const k = reducedMotion
+				? 1
+				: glideStep(ambient.settling() ? AMBIENT_CONFIG.settleTau : MOTION.glide);
 			n.x += (n.tx - n.x) * k;
 			n.y += (n.ty - n.y) * k;
 			n.idleGlow = 0;
@@ -1132,6 +1134,8 @@ export function createScene(
 			alpha,
 			calm ? wordAnchors() : [],
 			calm ? 1 : AMBIENT_CONFIG.dimLevel,
+			// Globe only on an empty input; a search keeps the stars scattered.
+			!raw.length,
 		);
 		drawGraph(now);
 		const recent = now - typedAt < 700;

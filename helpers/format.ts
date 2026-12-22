@@ -37,3 +37,8 @@ export function formatShortNumber<T>(value: T): string | T {
 export function formatTrim<T>(value: T): T | string {
 	return typeof value === 'string' ? value.trim() : value;
 }
+
+/** "1 Main St, Austin, TX 78701"; empty parts are skipped. */
+export function formatAddress(street?: string, city?: string, state?: string, zip?: string) {
+	return [street, city, state && zip ? `${state} ${zip}` : state].filter(Boolean).join(', ');
+}

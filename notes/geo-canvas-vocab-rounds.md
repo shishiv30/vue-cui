@@ -140,3 +140,21 @@ Training log for `data/comps/geoCanvasVocab.js`. Cases: `test/geoCanvas.vocab.ca
 - Cause: the rent-before-home-type rule (`rentHome` in extract.ts) looked only at the next word; "room" sat between "rent" and "house".
 - Fix: a bare "room" / "rooms" after rent is skipped when looking for the home type. No room-rental filter exists beyond the "room for rent" cue, so "room" stays noise.
 - Cases: 3 (`round: 'feedback'` in `test/fixtures/geoVocabCases.js`): the report, "rent a room in austin", "room for rent in austin tx".
+
+## Round paraphrase-1: first paraphrase mining pass
+
+- Before: 165 paraphrases, 144 pass, 15 fail. After: 158 pass, 1 fail, 6 bad-expect. Eval no drop (exact 1).
+- "closer to" / "closest to" / "next to" added to the `proximity` dimension words (they were only in `PROXIMITY_CUES`).
+- `NUMBER_CUES`: `after` is a year anchor and `construction` a year word, so a bare "after 2025" (4-digit 1900-2100 only) and "new construction after 2025" give `minYear`. extract.ts: a live `minYear` strikes the `isNewConstruction` flag ("new build after 2025" = built after, not the flag).
+- extract.ts: a bare "nearby" / "near by" / "close by" with only a home type besides it ("any houses nearby") becomes the Near Me intent. Other dims keep the plain `Near` chip ("similar homes nearby").
+- `SITE_WORD` (poiSearch.ts): typos "ofice" / "ofis" after a brand ("apple ofice").
+- Cases: 5 (`round: 'paraphrase-1'` in `test/fixtures/geoVocabCases.js`).
+- Open: "apple office nearby houses" needs a postfix cue ("<poi> nearby"): the cue takes "houses" as its target and the brand is lost. Needs a proximity.ts change (target before the cue).
+
+## Round feedback-2: "new build after 2025", "closer to lower office"
+
+- Report "search new build after 2025 nearby austin 3b 2b" gave `construction=true&sort=year&order=desc`. Expected `year=2025_`. The upstream cannot sort by year, so the `yearDesc` / `yearAsc` intents and the `year` sort column (`helpers/filter.ts`) are gone. Never emit a query string the upstream does not support.
+- `yearNot`: a unit after the number ("after 2000 dollars deposit") means it is not a year.
+- Report "I would like to see house for sale closer to lower office" did not search. Cause: winkNLP scored the clause -0.5, and that mood negated the near phrase. `proximity.ts` now ignores mood; only cue words negate a near phrase.
+- The replay ran without winkNLP tags, so it passed while the browser still failed. It now uses the tags.
+- Cases: `test/geoCanvas.searchUrl.test.js`, `test/geoCanvas.sort.test.js`, `test/geoCanvas.anchorPlace.test.js`, `test/fixtures/geoVocabCases.js`.

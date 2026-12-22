@@ -39,6 +39,8 @@ Logs: 19 unique queries (9 good, 10 bad). No API key: reviewed by hand (`reviewe
 | false report | 1 | "house in round rock, no change to appartment": output right |
 | unclear (person) | 2 | "Elsa Elementary School" (partial name → AL town); "closer to lower office" (Lowe's?) |
 
+Later the same day: "closer to lower office" answered by the user (Lower is a workplace) and fixed; the FOR_RENT row was fixed too (rounds feedback-1, feedback-2). Still unclear: "Elsa Elementary School".
+
 Test fixes: feedback cases and the eval compared the full runtime output (school, POI, anchor places) to a parser-only run. The case test now replays the full path (`scripts/feedback-replay.mjs`); the eval skips feedback places, and "prefer" stances (display only). Anchor places follow the user's location, which records do not keep, so they are not asserted.
 
 New: `npm run feedback:open` lists the unsolved bad reports for the AI fix loop (`geo-vocab-evolve`).

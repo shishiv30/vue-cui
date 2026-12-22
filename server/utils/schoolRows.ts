@@ -3,6 +3,7 @@ import path from 'path';
 import { CsvTable, readCell } from '../../helpers/geoSync.js';
 import { SCHOOL_COLUMNS, type SchoolRow } from '../../helpers/schoolSync.js';
 import { akaById, parseEnrich } from '../../helpers/enrichSchema.js';
+import { readEnrichText } from './enrichText.js';
 import { logStep } from '../controllers/realestate.js';
 
 const ROOT = path.join(process.cwd(), 'data/schools');
@@ -18,12 +19,7 @@ export function schoolsOfState(state: string): SchoolRow[] {
 		try {
 			const table = new CsvTable(readFileSync(path.join(ROOT, `${st}.csv`), 'utf8'));
 			// Sidecar aliases (data/schools-enrich, scripts/enrich.mjs), when there are any.
-			let aka = new Map<string, string>();
-			try {
-				aka = akaById(parseEnrich(readFileSync(path.join(ROOT, '../schools-enrich', `${st}.csv`), 'utf8')));
-			} catch {
-				// no sidecar for this state yet
-			}
+			const aka = akaById(parseEnrich(readEnrichText('school', st)));
 			rows = table.rows.map((r) => {
 				const row = Object.fromEntries(
 					SCHOOL_COLUMNS.map((c) => [c, readCell(table.get(r, c))]),

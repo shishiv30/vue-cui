@@ -143,7 +143,10 @@ function hasConflict(live: Chip[]) {
 type Links = Record<string, Segment[]>;
 type Pick = { key: string; slots: Record<string, string>; links: Links };
 
-/** A line with its slots filled, as plain and keyword segments. The first letter is capitalized. */
+/**
+ * A line with its slots filled, as plain and keyword segments. The first letter is capitalized.
+ * `[[words:slot]]` makes plain words a keyword with the slot's link (no link → plain words).
+ */
 function render(line: string, slots: Record<string, string>, links: Links): Segment[] {
 	const out: Segment[] = [];
 	const add = (seg: Segment) => {
@@ -152,7 +155,14 @@ function render(line: string, slots: Record<string, string>, links: Links): Segm
 		if (last && !last.chipId && !seg.chipId) last.text += seg.text;
 		else out.push({ ...seg });
 	};
-	for (const part of line.split(/(\{\w+\})/)) {
+	for (const part of line.split(/(\{\w+\}|\[\[[^\]]+:\w+\]\])/)) {
+		// "[[here are homes around them:poi]]": plain words that open the same link as {poi}.
+		const linked = /^\[\[([^\]]+):(\w+)\]\]$/.exec(part);
+		if (linked) {
+			const key = links[linked[2]]?.find((x) => x.chipId);
+			add(key ? { ...key, text: linked[1] } : { text: linked[1] });
+			continue;
+		}
 		const name = /^\{(\w+)\}$/.exec(part)?.[1];
 		if (!name) add({ text: part });
 		else {

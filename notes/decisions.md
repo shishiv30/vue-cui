@@ -303,3 +303,11 @@ Entry format:
 - Why: a steady, cheap path from a user's bad vote to a tested parser fix.
 - Files: `scripts/feedback-open.mjs`, `package.json`, `.claude/skills/geo-vocab-evolve/SKILL.md`, `.claude/skills/geo-feedback-review/SKILL.md`, `test/geoCanvas.feedbackOpen.test.js`
 - Approvals: user ☑, docs-maintainer ☐, developer ☐
+
+## 2026-12-20 Paraphrase mining for geo search
+
+- Status: approved by the user (chose it over runtime LLM fallback and embeddings); docs-maintainer + developer to confirm
+- What: a sonnet subagent writes rephrasings of real reports into `test/fixtures/geoParaphrases.json`; `npm run paraphrase:check` replays them on the full canvas path; failures join `feedback:open`; passing rows are tests and eval cases.
+- Why: ~20 rated queries are too few to train a model; rephrasings find missing vocab at scale with no runtime cost.
+- Files: `scripts/paraphrase-check.mjs`, `scripts/feedback-open.mjs`, `scripts/geo-eval.mjs`, `package.json`, `test/geoCanvas.paraphrase.test.js`, `test/geoCanvas.feedback.cases.test.js`, `.claude/skills/geo-vocab-evolve/SKILL.md`
+- Approvals: user ☑, docs-maintainer ☐, developer ☐

@@ -207,7 +207,8 @@
 			]
 		},
 		"source": "parser-bug",
-		"id": "032b5c10-e1f6-4d7f-ad06-0f7fafb82c30"
+		"id": "032b5c10-e1f6-4d7f-ad06-0f7fafb82c30",
+		"note": "it should be austin apple address"
 	},
 	{
 		"q": "show some rent house closer to hospitial in austin tx",
@@ -610,5 +611,151 @@
 		},
 		"source": "parser-bug",
 		"id": "ccaf809a-5302-4e97-a5c4-52124a2608ce"
+	},
+	{
+		"q": "I would like to see house for sale closer to lower office",
+		"filter": {
+			"propertyTypes": [
+				"single_family"
+			]
+		},
+		"metrics": [],
+		"dims": [
+			"propertyType",
+			"status",
+			"poi"
+		],
+		"places": [
+			"oh/columbus"
+		],
+		"stances": {},
+		"expected": {
+			"places": [
+				{
+					"path": "oh/columbus",
+					"live": true,
+					"stance": null,
+					"span": [
+						35,
+						57
+					]
+				}
+			],
+			"filters": {
+				"propertyTypes": [
+					"single_family"
+				]
+			},
+			"metrics": [],
+			"dims": [
+				"propertyType",
+				"status",
+				"poi"
+			]
+		},
+		"source": "parser-bug",
+		"id": "4954290e-2261-4e1e-be40-221374585704",
+		"note": "lower office is a workplace, it should trigger search automatically"
+	},
+	{
+		"q": "I want to buy a house closer to ea sport company",
+		"filter": {},
+		"metrics": [],
+		"dims": [
+			"poi"
+		],
+		"places": [
+			"ca/redwood-city"
+		],
+		"stances": {},
+		"expected": {
+			"places": [
+				{
+					"path": "ca/redwood-city",
+					"live": true,
+					"stance": null,
+					"span": [
+						22,
+						48
+					]
+				}
+			],
+			"filters": {},
+			"metrics": [],
+			"dims": [
+				"poi"
+			]
+		},
+		"source": "fixed",
+		"id": "368badaa-aa26-44df-a249-2cb04b89ecb5",
+		"note": "there is no my current location info in the input, which I guess which cause I dont see poi of ea sprot company closer to my location, what I expect to see is Building C, 7700 W Parmer Ln Ste 250, Bui"
+	},
+	{
+		"q": "I want to buy a house close to apple inc",
+		"filter": {},
+		"metrics": [],
+		"dims": [
+			"poi"
+		],
+		"places": [
+			"ca/cupertino"
+		],
+		"stances": {},
+		"expected": {
+			"places": [
+				{
+					"path": "ca/cupertino",
+					"live": true,
+					"stance": null,
+					"span": [
+						22,
+						40
+					]
+				}
+			],
+			"filters": {},
+			"metrics": [],
+			"dims": [
+				"poi"
+			]
+		},
+		"source": "fixed",
+		"id": "39a93a1f-2148-4528-8ee9-b63414ecdcb0",
+		"note": "somehow it's pointing to ky My current location is missing, it should show tx apple company office closer to me in TX austin"
+	},
+	{
+		"q": "I work at ebay, I want to buy a house closer to my office",
+		"filter": {},
+		"metrics": [],
+		"dims": [
+			"poi",
+			"intent"
+		],
+		"places": [
+			"ca/san-jose"
+		],
+		"stances": {},
+		"expected": {
+			"places": [
+				{
+					"path": "ca/san-jose",
+					"live": true,
+					"stance": null,
+					"span": [
+						0,
+						14
+					]
+				}
+			],
+			"filters": {},
+			"metrics": [],
+			"dims": [
+				"poi",
+				"intent"
+			]
+		},
+		"source": "fixed",
+		"id": "9ddb88e9-5ec6-416b-b675-089c86ca9e08",
+		"note": "I expect to show Building D, 7700 W Parmer Ln, Austin, TX 78729 which is closer to my location and I dont see context about my current location in the report"
 	}
 ]

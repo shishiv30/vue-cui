@@ -17,6 +17,7 @@ import {
 } from '../../helpers/geo.js';
 import { getGeoData } from '../../data/index.js';
 import { getGeoCityByIp } from '../../helpers/ip.js';
+import { formatAddress } from '../../helpers/format.js';
 import { buildDetailSeo } from '../../helpers/article.js';
 import { apiDataToUiData, uiPayloadToPayload } from '../page/mapProperty.js';
 import { pageContext } from '../page/pageContext.js';
@@ -161,8 +162,16 @@ export default {
 		// `?poi[]=`: a POI has no boundary (a school has one), so the geo or map search stays and
 		// the POI is a pin + heading. A school search sets geo.poi itself.
 		const poiRow = geo?.type !== 'school' && payload.poiId ? poiById(payload.poiId) : null;
+		// "1 Main St, Austin, TX 78701"; "Near 1 Main St, …" when the source had no street line
+		// (filled by scripts/sync-poi-anchors.mjs); city only when nothing is near.
 		const poiPin = poiRow
-			? { name: poiRow.name, lat: Number(poiRow.lat), lng: Number(poiRow.lng), type: 'poi' }
+			? {
+					name: poiRow.name,
+					address: formatAddress(poiRow.address, poiRow.city, poiRow.state, poiRow.zip),
+					lat: Number(poiRow.lat),
+					lng: Number(poiRow.lng),
+					type: 'poi',
+				}
 			: null;
 		let nearbyRaw;
 		[nearbyRaw, listingRaw, historiesRaw] = await Promise.all([

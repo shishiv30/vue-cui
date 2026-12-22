@@ -2,7 +2,8 @@
  * Human-style reply wordings for the geo canvas (helpers/geoCanvas/reply.ts).
  * One entry per case key: `role` says where it sits in the reply, `tone` is its severity
  * (info < warn < error), `lines` are 2-3 wordings; one is picked by a hash of the query.
- * Each line is one sentence. Slots: see REPLY_SLOTS. English only.
+ * Each line is one sentence. Slots: see REPLY_SLOTS. `[[words:slot]]` links plain words like the
+ * slot (`[[here are homes around them:poi]]`). English only.
  * Roles: opener (what we understood), reason (why), next (what to do), error (instead of an opener),
  * offline (always last).
  */
@@ -76,8 +77,8 @@ export const REPLY_TEMPLATES = {
 		role: 'opener',
 		tone: 'info',
 		lines: [
-			'I found {poi} near {place}; here are homes around them.',
-			'Here are homes close to {poi} in {place}.',
+			'I found {poi} near {place}; [[here are homes around them:poi]].',
+			'Here are [[homes close to:poi]] {poi} in {place}.',
 		],
 	},
 	school: {

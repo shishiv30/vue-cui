@@ -26,7 +26,7 @@ labeled test records. Records grow the test suite and, later, train a small inte
 ### Client (`client/src/pages/GeoCanvas.vue`)
 
 - After each finished interpretation (bench settled), show two buttons: 👍 Good / 👎 Bad.
-- One click per interpretation; buttons then show "Thanks" and disable. A new query resets them.
+- One vote per interpretation. The buttons stay 5 s after a click so the user can switch good / bad, then hide until new typing; one record is sent (user decision 2026-12-21, replaces the "Thanks" text).
 - On click, POST the record (below). Fire and forget; failure is silent.
 
 ### Record payload (v1)

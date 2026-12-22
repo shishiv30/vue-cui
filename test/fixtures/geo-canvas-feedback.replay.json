@@ -81,7 +81,8 @@
 			"metrics": [],
 			"dims": [
 				"status",
-				"propertyType"
+				"propertyType",
+				"proximity"
 			]
 		}
 	},
@@ -132,7 +133,8 @@
 			"filters": {},
 			"metrics": [],
 			"dims": [
-				"poi"
+				"poi",
+				"proximity"
 			]
 		}
 	},

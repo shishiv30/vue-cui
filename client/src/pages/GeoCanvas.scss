@@ -91,7 +91,9 @@
 		position: absolute;
 		top: calc(95% - var(--geo-canvas-control-input) - var(--geo-canvas-gap-md));
 		left: calc(var(--geo-canvas-left) + var(--geo-canvas-label));
-		width: calc(min(var(--geo-canvas-max), 100% - 2 * var(--geo-canvas-row-inset)) - var(--geo-canvas-label));
+		width: calc(
+			min(var(--geo-canvas-max), 100% - 2 * var(--geo-canvas-row-inset)) - var(--geo-canvas-label)
+		);
 		height: var(--geo-canvas-control-input);
 
 		input {
@@ -124,7 +126,10 @@
 	.geo-canvas-mic {
 		position: absolute;
 		// Centered on the input row (same top as .geo-canvas-input).
-		top: calc(95% - var(--geo-canvas-gap-md) - (var(--geo-canvas-control-input) + var(--geo-canvas-control)) / 2);
+		top: calc(
+			95% - var(--geo-canvas-gap-md) -
+				(var(--geo-canvas-control-input) + var(--geo-canvas-control)) / 2
+		);
 		left: var(--geo-canvas-left);
 		z-index: 2;
 		display: grid;
@@ -197,6 +202,31 @@
 	}
 
 	// Reply view: the native input shows its own text (the canvas no longer draws the raw row).
+	// Auto search countdown under the input (chat view): the line fills over the debounce pause,
+	// like the canvas hairline in the Debug view; full = the search starts.
+	.geo-canvas-fuse {
+		position: absolute;
+		right: 0;
+		bottom: 0;
+		left: 0;
+		height: 1.5px;
+		background: var(--gc-metric);
+		opacity: 0.7;
+		transform-origin: left;
+		animation: geo-canvas-fuse var(--geo-canvas-fuse-ms, 2s) linear forwards;
+		pointer-events: none;
+	}
+
+	@keyframes geo-canvas-fuse {
+		from {
+			transform: scaleX(0);
+		}
+
+		to {
+			transform: scaleX(1);
+		}
+	}
+
 	&.view-reply .geo-canvas-input input {
 		color: var(--gc-fg);
 		caret-color: var(--gc-fg);
@@ -216,7 +246,9 @@
 	// .typing shows a caret while the text is still arriving.
 	.geo-canvas-reply {
 		position: absolute;
-		bottom: calc(5% + var(--geo-canvas-control-input) + var(--geo-canvas-gap-md) + var(--geo-canvas-gap-sm));
+		bottom: calc(
+			5% + var(--geo-canvas-control-input) + var(--geo-canvas-gap-md) + var(--geo-canvas-gap-sm)
+		);
 		left: var(--geo-canvas-left);
 		z-index: 2;
 		box-sizing: border-box;
@@ -346,6 +378,12 @@
 				color: var(--gc-fg, currentColor);
 				text-decoration: underline;
 				outline: none;
+			}
+
+			// The held vote (still switchable for a few seconds).
+			&.selected {
+				color: var(--gc-fg, currentColor);
+				font-weight: 600;
 			}
 		}
 	}

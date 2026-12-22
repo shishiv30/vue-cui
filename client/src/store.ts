@@ -124,6 +124,8 @@ export type PropertyState = {
 	/** Point-of-interest search (a school, or `?poi[]=` a POI row: type 'poi'): pinned on the map. */
 	poi: {
 		name: string;
+		/** A POI row's address ("Austin, TX 78701"); schools show their card instead. */
+		address?: string;
 		lat: number;
 		lng: number;
 		rating?: number;
@@ -316,16 +318,21 @@ export const useAdminFeedbackStore = defineStore('adminFeedback', {
 			if (this.day && day !== this.day) return;
 			this.records = [record, ...this.records];
 		},
-		/** Apply an admin label: any mix of rating, note and resolved. */
-		applyLabel(id: string, l: { rating?: 'good' | 'bad'; note?: string; resolved?: boolean }) {
+		/** Apply an admin label: any mix of rating, note, resolved and wontfix. */
+		applyLabel(
+			id: string,
+			l: { rating?: 'good' | 'bad'; note?: string; resolved?: boolean; wontfix?: boolean },
+		) {
 			this.records = this.records.map((r) =>
 				r.id !== id
 					? r
 					: {
 							...r,
 							...(l.rating ? { rating: l.rating, labeledBy: 'admin' } : {}),
-							...(l.note ? { labelNote: l.note } : {}),
+							// Resolved locks the note (same rule as applyLabels).
+							...(l.note && !r.resolved ? { labelNote: l.note } : {}),
 							...(l.resolved ? { resolved: true } : {}),
+							...(l.wontfix === undefined ? {} : { wontfix: l.wontfix }),
 						},
 			);
 		},

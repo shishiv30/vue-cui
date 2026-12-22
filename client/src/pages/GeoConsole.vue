@@ -127,7 +127,12 @@
 							class="admin-row"
 							:class="[
 								r.rating,
-								{ flipped: r.labeledBy === 'admin', resolved: r.resolved, new: fresh.has(r.id) },
+								{
+									flipped: r.labeledBy === 'admin',
+									resolved: r.resolved,
+									wontfix: r.wontfix,
+									new: fresh.has(r.id),
+								},
 							]"
 						>
 							<details class="admin-item">
@@ -135,6 +140,7 @@
 									<span class="admin-pill" :class="r.rating">{{ r.rating }}</span>
 									<span class="admin-query" :title="inputText(r)">
 										<span v-if="r.resolved" class="admin-pill admin-tag">resolved</span>
+										<span v-else-if="r.wontfix" class="admin-pill admin-tag">won't fix</span>
 										<span v-else-if="r.labeledBy === 'admin'" class="admin-pill admin-tag"
 											>admin</span
 										>
@@ -146,7 +152,7 @@
 											:class="{ selected: copied === r.id }"
 											:aria-label="copied === r.id ? 'Copied' : 'Copy input'"
 											:title="copied === r.id ? 'Copied' : 'Copy input'"
-											@click.prevent.stop="copyInput(r)"
+											@click.prevent.stop="copyText(r.id, inputText(r))"
 										>
 											<i :class="copied === r.id ? 'icon-check' : 'icon-copy'"></i>
 										</button>
@@ -154,22 +160,63 @@
 									<span class="admin-col-time">{{ r.ts.slice(11, 16) }}</span>
 								</summary>
 								<div class="admin-detail">
+									<button
+										type="button"
+										class="btn small admin-id"
+										:class="{ selected: copied === `id:${r.id}` }"
+										:title="copied === `id:${r.id}` ? 'Copied' : `Copy id ${r.id}`"
+										@click.prevent.stop="copyText(`id:${r.id}`, r.id)"
+									>
+										<i :class="copied === `id:${r.id}` ? 'icon-check' : 'icon-copy'"></i>
+										{{ r.id.slice(0, 8) }}
+									</button>
 									<span class="admin-chips">{{
 										r.output ? chipsSummary(r) || 'empty' : 'no search'
 									}}</span>
+									<span class="admin-chips">User near: {{ r.input.near || 'not shared' }}</span>
 									<pre class="admin-out">{{ JSON.stringify(r.output, null, 2) }}</pre>
-									<Textbox v-model="notes[r.id]" class="admin-note" label="Note" />
+									<p v-if="r.resolved" class="admin-note final">
+										{{ r.labelNote || 'No note' }}
+									</p>
+									<Textbox
+										v-else
+										:model-value="noteText(r)"
+										class="admin-note"
+										label="Note"
+										@update:model-value="notes[r.id] = $event"
+									/>
 									<div class="admin-actions">
-										<button type="button" class="btn small" @click="saveNote(r)">Save note</button>
+										<button
+											v-if="!r.resolved"
+											type="button"
+											class="btn small"
+											:class="{ selected: noteSaved(r) }"
+											:disabled="!noteText(r).trim() || noteSaved(r)"
+											@click="saveNote(r)"
+										>
+											{{ noteSaved(r) ? 'Note saved' : 'Save note' }}
+										</button>
+										<button
+											v-if="!r.resolved && (r.rating === 'bad' || r.wontfix)"
+											type="button"
+											class="btn small"
+											:disabled="ignoring === r.id"
+											@click="setWontfix(r, !r.wontfix)"
+										>
+											{{ r.wontfix ? 'Reopen' : "Won't fix" }}
+										</button>
 										<button
 											type="button"
 											class="btn small major"
-											:disabled="r.resolved || fixing === r.id"
+											:disabled="r.resolved || r.wontfix || fixing === r.id"
 											@click="fix(r)"
 										>
 											{{ r.resolved ? 'Resolved' : 'Mark fixed' }}
 										</button>
 									</div>
+									<p v-if="fixErrors[r.id]" class="admin-error" role="alert">
+										{{ fixErrors[r.id] }}
+									</p>
 								</div>
 							</details>
 						</li>
@@ -261,6 +308,7 @@ const testRows = computed(() => [
 const search = ref('');
 const offset = ref(0);
 const notes = reactive<Record<string, string>>({});
+const fixErrors = reactive<Record<string, string>>({});
 const now = ref(Date.now());
 const loading = ref(true);
 const loadFailed = ref(false);
@@ -431,19 +479,23 @@ async function login() {
 const fixing = ref('');
 const copied = ref('');
 
-/** Copy the row input; the icon shows a check for a moment. */
-function copyInput(r: AdminRecord) {
+/** Copy text; the button keyed `key` shows a check for a moment. */
+function copyText(key: string, text: string) {
 	navigator.clipboard
-		?.writeText(inputText(r))
+		?.writeText(text)
 		.then(() => {
-			copied.value = r.id;
-			setTimeout(() => copied.value === r.id && (copied.value = ''), FLASH_MS * 2);
+			copied.value = key;
+			setTimeout(() => copied.value === key && (copied.value = ''), FLASH_MS * 2);
 		})
 		.catch(() => {});
 }
 
+/** The note box shows the saved note until the admin edits it. */
+const noteText = (r: AdminRecord) => notes[r.id] ?? r.labelNote ?? '';
+const noteSaved = (r: AdminRecord) => !!r.labelNote && noteText(r).trim() === r.labelNote;
+
 async function saveNote(r: AdminRecord) {
-	const note = notes[r.id]?.trim();
+	const note = noteText(r).trim();
 	if (!note) return;
 	const res = await fetch('/api/admin/geo-canvas/label', {
 		method: 'POST',
@@ -453,16 +505,33 @@ async function saveNote(r: AdminRecord) {
 	if (res.ok) store.applyLabel(r.id, { note });
 }
 
+const ignoring = ref('');
+/** Ignore a report sent by mistake (or reopen it). A typed note is saved with it. */
+async function setWontfix(r: AdminRecord, wontfix: boolean) {
+	ignoring.value = r.id;
+	const note = noteText(r).trim() || undefined;
+	const res = await fetch('/api/admin/geo-canvas/label', {
+		method: 'POST',
+		headers: { 'Content-Type': 'application/json' },
+		body: JSON.stringify({ id: r.id, wontfix, note }),
+	}).catch(() => null);
+	ignoring.value = '';
+	fixErrors[r.id] = res?.ok ? '' : 'Could not save';
+	if (res?.ok) store.applyLabel(r.id, { wontfix, note });
+}
+
 /** Fixed: the server adds a test case from the current parser output, then marks it resolved. */
 async function fix(r: AdminRecord) {
 	fixing.value = r.id;
-	const note = notes[r.id]?.trim() || undefined;
+	const note = noteText(r).trim() || undefined;
 	const res = await fetch('/api/admin/geo-canvas/fix', {
 		method: 'POST',
 		headers: { 'Content-Type': 'application/json' },
 		body: JSON.stringify({ id: r.id, day: r.ts.slice(0, 10), note }),
 	}).catch(() => null);
 	fixing.value = '';
+	// Refused: the report still fails on the current parser; say why.
+	fixErrors[r.id] = res?.ok ? '' : (await res?.json().catch(() => null))?.error || 'Fix failed';
 	if (res?.ok) {
 		store.applyLabel(r.id, { resolved: true, note });
 		emitPhase('labeled', 'adminGeoCanvas', null);

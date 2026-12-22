@@ -194,6 +194,8 @@ School data (`data/schools/<st>.csv`, `npm run sync:schools`), its `/api/school/
 - **User location** (no button; asked when a query needs the user's place, `client/src/utils/userLocation.ts`): Geolocation API (lat/lng only) → `nearestGeo` on the local index, or `GET /api/geo/nearest?lat&lng` (rounded to 3 decimals) before the first sync. It then syncs that state's school + anchor packs. The located city is the place of a query that names none. Only the city name is kept (sessionStorage); the point stays in memory for the page (`userPoint()`). A "near me" query adds a "Near you · N mi" link (homes within 2 mi of the point, or the typed radius). Denied / unavailable: a notice asks to allow location.
 - **Prefetch:** `/property/<st>/…` pages add `<link rel="prefetch">` for that state's school and anchor packs (`packVersion` in `server/routes/api.ts`).
 - **Query animation:** a query's parse + results animation fits `SCENE_CONFIG.queryBudgetMs` (2000 ms); the real work runs during it.
+- **Idle globe:** the background dots form a slowly turning globe only while the input is empty and no result is shown (`ambient.ts`, `gather`). Once the user types or a search ran, they stay scattered.
+- **POI pin on the search page:** a `poiId` search shows the POI's name and full address in the map info (`poiPin` in `server/controllers/property.ts`), e.g. "1801 E 6th St, Austin, TX 78701". `Near …` means the source had no street line; see [open-data-sync.md](open-data-sync.md).
 
 ## Geo page (`/geo`, canvas + results; `/geo/canvas` redirects)
 
