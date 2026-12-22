@@ -387,5 +387,30 @@
 		"userRating": "good",
 		"goodVotes": 1,
 		"badVotes": 1
+	},
+	{
+		"v": 1,
+		"id": "25b002f8-539e-4aea-a682-91836b877352",
+		"ts": "2026-12-21T14:22:31.021Z",
+		"rating": "good",
+		"input": {
+			"raw": "I would like to play war3, how about dota2",
+			"lang": "auto",
+			"query": "I would like to play war3, how about dota2",
+			"tagged": false,
+			"searched": false
+		},
+		"engine": {
+			"extract": "v0.1.0",
+			"model": null
+		},
+		"page": {
+			"path": "/geo-canvas",
+			"ua": "mobile"
+		},
+		"output": null,
+		"userRating": "good",
+		"goodVotes": 1,
+		"badVotes": 0
 	}
 ]

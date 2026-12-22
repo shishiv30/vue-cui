@@ -1914,11 +1914,7 @@
 				"poi"
 			]
 		},
-		"status": "fail",
-		"problems": [
-			"filter {}",
-			"dim propertyType missing"
-		]
+		"status": "pass"
 	},
 	{
 		"q": "find house closer to apple headquarters",

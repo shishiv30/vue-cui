@@ -122,6 +122,10 @@ const WITH = /\bwith\s+/gi;
  * The one POI the user cares most about when several are named ("near Google and a gym"):
  * the workplace, then a named place, then a kind of place by its displayOrder.
  */
+// "Apple office nearby houses": the brand site comes before the cue. Only at the start.
+const SITE_FIRST =
+	/^\s*(?!(?:my|our|your|his|her|their|an?|the|post|home|any|find|show)\s)([a-z0-9&'.-]+)\s+(?:office|hq|headquarters|campus)\s+(?:nearby|near by|close by)\b(?=\s*(?:houses?|homes?)?\s*$)/i;
+
 export function parsePoiQuery(
 	text: string,
 	places: string[] = [],
@@ -138,6 +142,16 @@ export function parsePoiQuery(
 		.map(parse)
 		.find((q) => q);
 	if (work) return work;
+	const site = SITE_FIRST.exec(text);
+	if (site)
+		return {
+			kind: 'anchor',
+			name: norm(site[1]),
+			categoryIds: [],
+			radiusMiles: travel ?? ANCHOR_MILES,
+			start: 0,
+			end: site[0].length,
+		};
 	const found = live
 		.filter((h) => h.kind === 'poi')
 		.map((h) => [h, parse(h)] as const)
