@@ -2,6 +2,10 @@
 
 Newest first. One or two lines each, with a link to the source. The `retro` skill marks each lesson `→ applied: <file>` or `→ kept`. More than 10 unmarked lessons: a retro is due.
 
+- 2026-12-21: When an action is delayed (held vote), keep its cleanup at click time. Cleanup run later can cancel what the user has started since.
+- 2026-12-21: Feedback days are UTC and records wait up to 10 min in the buffer: a day list read from files alone hides new reports. Source: [docs/geo-canvas-feedback.md](../docs/geo-canvas-feedback.md).
+- 2026-12-20: Sentiment is not negation: "I would like to see…" can score negative. Let mood decide place liking only, never whether a "near X" phrase counts.
+- 2026-12-20: A replay or check must run the browser's full path (winkNLP tags + runtime places). Without the tags a report was marked fixed while the browser still failed. Source: [geo-canvas-vocab-rounds](geo-canvas-vocab-rounds.md), round feedback-2.
 - 2026-12-12: SOA `school_id` = state FIPS + per-state sequence; not computable from NCES ids (`ncessch`, PSS). Keep the frozen NCES→id map and mint only new ids; never re-derive ids. Source: [docs/open-data-sync.md](../docs/open-data-sync.md) section 4, [REQ-20261212-open-data-sync](requirements/REQ-20261212-open-data-sync.md).
 - 2026-12-08: SOA `GET /listings/nearbysearch/v2` needs `size`; without it → 400 (the cause of the school-id search failure). Source: [REQ-20261208-school-search](requirements/REQ-20261208-school-search.md). → kept
 - 2026-12-08: A school's `boundaryId` is the geo-boundary key (`data.boundaryKey`). Charter and private schools have none: use a lat/lng box search instead. → kept

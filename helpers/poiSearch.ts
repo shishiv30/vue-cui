@@ -64,7 +64,7 @@ export function travelMatch(text: string): Travel | null {
 	return { miles, start: m.index, end: m.index + m[0].length };
 }
 /** "apple office", "google hq": a site word after a brand name is not part of the name. */
-const SITE_WORD = / (?:offices?|hq|headquarters|campus)$/;
+const SITE_WORD = / (?:offices?|ofices?|ofis|hq|headquarters|campus)$/;
 const SCHOOL = /\b(?:schools?|elementary|middle|high school|preschool|pre-?k|kindergarten)\b/i;
 // Words after "near" that are not a named place.
 const NOT_ANCHOR =
@@ -266,9 +266,19 @@ function parseFrom(
 	};
 }
 
+const LEGAL_TAIL = /(?: (?:inc|incorporated|corp|corporation|company|co|llc|ltd))+$/;
+
+/** "apple inc" → "apple": a legal ending is dropped only when the rest is a known employer. */
+function bareName(name: string): string {
+	const typed = norm(name);
+	if (POI_ANCHOR_ALIASES[typed]) return typed;
+	const bare = typed.replace(LEGAL_TAIL, '');
+	return POI_EMPLOYERS[bare] || POI_ANCHOR_ALIASES[bare] ? bare : typed;
+}
+
 /** Normalized anchor name, nicknames expanded ("msft" → "microsoft"). */
 export function anchorName(name: string): string {
-	const want = norm(name);
+	const want = bareName(name);
 	return POI_ANCHOR_ALIASES[want] || want;
 }
 
@@ -288,7 +298,10 @@ function nameRank(raw: string, key: string, want: string): number {
 /**
  * The employer's site nearest the user (`near`): among the brand's own rows (researched offices
  * first, else rows named like the best hit), the closest one; without `near`, the best hit (HQ).
+ * No researched office within LOCAL_KM: a row named exactly like the brand there wins ("Ebay" in
+ * Austin, not the HQ in San Jose).
  */
+const LOCAL_KM = 80;
 export function nearestAnchorSite<T extends PoiRow>(
 	rows: T[],
 	name: string,
@@ -301,9 +314,18 @@ export function nearestAnchorSite<T extends PoiRow>(
 	const own = curated.length
 		? curated
 		: top.filter((r) => norm(r.name) === want || norm(r.name).startsWith(`${want} `));
-	return (own.length ? own : top).reduce((a, b) =>
-		geoDistance(near, b) < geoDistance(near, a) ? b : a,
-	);
+	const nearest = (list: T[]) =>
+		list.reduce((a, b) => (geoDistance(near, b) < geoDistance(near, a) ? b : a));
+	const best = nearest(own.length ? own : top);
+	const box = boundsAround(near.lat, near.lng, LOCAL_KM);
+	const isLocal = (r: T) =>
+		Number(r.lat) >= box[0] &&
+		Number(r.lat) <= box[2] &&
+		Number(r.lng) >= box[1] &&
+		Number(r.lng) <= box[3];
+	if (isLocal(best)) return best;
+	const local = top.filter((r) => norm(r.name) === want && isLocal(r));
+	return local.length ? nearest(local) : best;
 }
 
 /**
@@ -337,7 +359,7 @@ export function findAnchors(
 	}
 	const keys = cached.list;
 	// A nickname expands only when no row is named exactly that ("U of M" in MN stays itself).
-	const typed = norm(name);
+	const typed = bareName(name);
 	const want =
 		POI_ANCHOR_ALIASES[typed] && !cached.set.has(typed) && !cached.aka.has(typed)
 			? POI_ANCHOR_ALIASES[typed]

@@ -12,10 +12,9 @@
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { initialGeoData, getGeoData } from '../data/index.js';
-import { buildGeoPacks, unpackGeoRows, buildGeoIndex } from '../helpers/geoQuery.ts';
 import { extractQuery } from '../helpers/geoCanvas/extract.ts';
 import { buildReply } from '../helpers/geoCanvas/reply.ts';
+import { loadIndex } from '../server/geoCanvas/replay.ts';
 import { REPLY_TEMPLATES } from '../data/comps/geoReplyTemplates.js';
 import vocabCases from '../test/fixtures/geoVocabCases.js';
 import sentences from '../test/fixtures/geoCanvasSentences.js';
@@ -24,6 +23,7 @@ import useCases from '../test/fixtures/useCases200.js';
 export const OUT = 'test/results/geo-eval-last.json';
 export const BASELINE = 'test/fixtures/geo-eval-baseline.json';
 const FEEDBACK = 'test/fixtures/geo-canvas-feedback.cases.json';
+const PARAPHRASES = 'test/fixtures/geoParaphrases.json';
 /** Holdout share: hash % HOLDOUT_MOD === 0 (20%). */
 const HOLDOUT_MOD = 5;
 
@@ -46,17 +46,14 @@ export function loadCases() {
 			const exclude = Object.entries(stances).filter(([, v]) => v === 'exclude');
 			all.push({ src: 'feedback', ...rest, stances: Object.fromEntries(exclude) });
 		}
+	// Passing AI rephrasings (scripts/paraphrase-check.mjs), filters and dims only.
+	if (existsSync(PARAPHRASES))
+		for (const r of JSON.parse(readFileSync(PARAPHRASES, 'utf8')))
+			if (r.status === 'pass')
+				all.push({ src: 'feedback', q: r.q, filter: r.expect.filter || {}, dims: r.expect.dims });
 	for (const [q, p] of sentences) all.push({ src: 'sentence', q, places: [p] });
 	for (const [, q, places, labels] of useCases) all.push({ src: 'useCase', q, places, labels });
 	return all;
-}
-
-export async function loadIndex() {
-	await initialGeoData();
-	const packs = buildGeoPacks(getGeoData());
-	return buildGeoIndex(
-		Object.entries(packs).flatMap(([state, rows]) => unpackGeoRows(state, rows)),
-	);
 }
 
 /** Items (strings) of the groups a case asserts, from the live chips. Same reads as the case tests. */

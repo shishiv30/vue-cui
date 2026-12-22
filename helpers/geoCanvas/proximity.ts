@@ -56,7 +56,7 @@ const MODE = new RegExp(
 export function proximityHits(
 	raw: string,
 	lower: string,
-	wantAt: (start: number, end: number) => number,
+	wantAt: (start: number, end: number, mood?: boolean) => number,
 ): ProxHit[] {
 	const clauses = clauseSpans(raw);
 	const clauseEnd = (at: number) =>
@@ -99,7 +99,9 @@ export function proximityHits(
 			kind,
 			cue,
 			target,
-			neg: wantAt(cue[0], target[1]) < 0,
+			// Only a real "not" negates a near phrase: the sentiment score of its clause does not
+			// ("closer to lower office" scores negative for the word "lower").
+			neg: wantAt(cue[0], target[1], false) < 0,
 			weak: WEAK.has(lower.slice(...cue)),
 			name,
 		});

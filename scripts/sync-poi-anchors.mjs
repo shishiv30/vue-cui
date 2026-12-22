@@ -54,7 +54,7 @@ const client = new pg.Client({
 });
 await client.connect();
 const { rows } = await client.query(
-	`SELECT id, name, category, lat, lng, city, left(zipcode, 5) AS zip,
+	`SELECT id, name, category, lat, lng, city, left(zipcode, 5) AS zip, trim(address) AS address,
 	        substr(region, 4) AS state
 	   FROM poi
 	  WHERE (category = ANY($1) OR (category = ANY($4) AND lower(name) LIKE ANY($3))
@@ -65,6 +65,44 @@ const { rows } = await client.query(
 	  ORDER BY region, id`,
 	[POI_ANCHOR_TYPES, only, ALIAS_PREFIXES, ALIAS_TYPES, EMPLOYER_TYPES, EMPLOYER_NAME],
 );
+// No street address in the source (airports, bases, stadiums, big campuses): the nearest addressed
+// place within NEAR_ADDRESS_M stands in, marked "Near …" as it is approximate.
+const NEAR_ADDRESS_M = 250;
+const noAddress = rows.filter((r) => !r.address).map((r) => r.id);
+const near = await client.query(
+	`SELECT p.id, (SELECT 'Near ' || trim(q.address) FROM poi q
+	                WHERE q.address IS NOT NULL AND trim(q.address) <> '' AND q.id <> p.id
+	                  AND ST_DWithin(q.geom, p.geom, $2)
+	                ORDER BY q.geom <-> p.geom LIMIT 1) AS address
+	   FROM poi p WHERE p.id = ANY($1)`,
+	[noAddress, NEAR_ADDRESS_M],
+);
+const nearById = new Map(near.rows.filter((r) => r.address).map((r) => [r.id, r.address]));
+for (const r of rows) if (!r.address) r.address = nearById.get(r.id) || '';
+console.log(
+	`poi address: ${noAddress.length} without, ${nearById.size} filled from a place nearby`,
+);
+// No city either (remote airfields, bases): the nearest place's city and zip, so a pin always
+// shows where it is.
+const NEAR_CITY_M = 30_000;
+const noCity = rows.filter((r) => !r.city).map((r) => r.id);
+const cities = await client.query(
+	`SELECT p.id, c.city, c.zip FROM poi p
+	   CROSS JOIN LATERAL (SELECT q.city, left(q.zipcode, 5) AS zip FROM poi q
+	                        WHERE q.city IS NOT NULL AND trim(q.city) <> ''
+	                          AND ST_DWithin(q.geom, p.geom, $2)
+	                        ORDER BY q.geom <-> p.geom LIMIT 1) c
+	  WHERE p.id = ANY($1)`,
+	[noCity, NEAR_CITY_M],
+);
+const cityById = new Map(cities.rows.map((c) => [c.id, c]));
+for (const r of rows) {
+	const c = !r.city && cityById.get(r.id);
+	if (!c) continue;
+	r.city = c.city;
+	r.zip ||= c.zip || '';
+}
+console.log(`poi city: ${noCity.length} without, ${cityById.size} filled from a place nearby`);
 await client.end();
 
 const byState = new Map();
@@ -78,6 +116,7 @@ for (const r of rows) {
 		lng: round(r.lng),
 		city: r.city || '',
 		zip: r.zip || '',
+		address: r.address || '',
 	});
 }
 // Researched offices (data/poi-curated/employers.csv, checked by poi-curated-check.mjs) go first;
@@ -89,7 +128,7 @@ for (const r of curated.rows) {
 	const state = get('state');
 	if (only && state !== only) continue;
 	const row = Object.fromEntries(
-		['id', 'name', 'category', 'lat', 'lng', 'city', 'zip'].map((c) => [c, get(c)]),
+		['id', 'name', 'category', 'lat', 'lng', 'city', 'zip', 'address'].map((c) => [c, get(c)]),
 	);
 	const employer = lower(get('employer'));
 	const list = byState.get(state) || [];

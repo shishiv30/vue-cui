@@ -2,7 +2,7 @@
 
 // Admin geo console. States are classes:
 // .admin.down, .admin-status.connecting/.live/.down, .admin-kpi.bad/.warn/.changed,
-// .admin-row.good/.bad/.flipped/.resolved/.new/.loading.
+// .admin-row.good/.bad/.flipped/.resolved/.wontfix/.new/.loading.
 // Layout uses container queries on .admin, not viewport media.
 .admin {
 	container: admin / inline-size;
@@ -206,8 +206,9 @@
 	&.bad {
 		border-left-color: var(--color-danger);
 	}
-	// Fixed and covered by a test case: done, so it steps back.
-	&.resolved {
+	// Fixed and covered by a test case, or ignored: done, so it steps back.
+	&.resolved,
+	&.wontfix {
 		border-left-color: var(--color-border);
 		opacity: 0.6;
 	}
@@ -280,6 +281,15 @@
 	.admin-note {
 		flex: 1 1 14rem;
 		max-width: 20rem;
+
+		// Resolved: the final note, read-only (kept for training).
+		&.final {
+			margin: 0;
+			padding: var(--g1) var(--g2);
+			border-left: 3px solid var(--color-border);
+			font-size: 0.875rem;
+			white-space: pre-wrap;
+		}
 	}
 	.admin-actions {
 		display: flex;
@@ -507,6 +517,13 @@
 		font-size: 0.75rem;
 		line-height: 1;
 	}
+	// Report id: short text, full id copied (tracking across labels, cases and fixes).
+	.admin-id {
+		flex: none;
+		min-height: 0;
+		font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	}
+
 	.admin-input {
 		min-width: 0;
 		overflow: hidden;

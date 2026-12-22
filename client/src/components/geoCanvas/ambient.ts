@@ -34,10 +34,14 @@ export function createAmbient(ctx: CanvasRenderingContext2D, reducedMotion: bool
 	/** 0..1 field strength; 0..1 pull toward the words. Both glide. */
 	let level = 0;
 	let pull = 0;
+	/** How formed the globe is (0 scattered, 1 globe). Only an empty input gathers it. */
+	let shape = 1;
 	/** Idle shape: a slowly turning globe. Star i's home on a unit sphere, and the globe's edges. */
 	let home: [number, number, number][] = [];
 	let shapeEdges: [number, number][] = [];
 	let hadAnchors = false;
+	/** Time left (ms) of the quick settle after a resize. */
+	let settle = 0;
 	/** Globe spin for this frame (set once per step). */
 	let spin = { c: 1, s: 0, R: 0 };
 	const depth = (d: number) => 0.35 + 0.65 * d;
@@ -68,13 +72,18 @@ export function createAmbient(ctx: CanvasRenderingContext2D, reducedMotion: bool
 	}
 
 	function resize(width: number, height: number) {
+		// Same size (theme flip, the observer's first call) or hidden: nothing moves.
+		if (!width || !height || (width === W && height === H)) return;
+		const sx = width / (W || width);
+		const sy = height / (H || height);
 		W = width;
 		H = height;
+		if (stars.length) settle = C.settleMs;
 		const n = Math.round(Math.min(C.maxStars, Math.max(C.minStars, (W * H) / C.areaPerStar)));
 		const old = stars;
 		stars = Array.from({ length: n }, (_, i) => {
 			const keep = old[i];
-			if (keep) return { ...keep, x: keep.x % W, y: keep.y % H };
+			if (keep) return { ...keep, x: keep.x * sx, y: keep.y * sy };
 			return {
 				x: rnd() * W,
 				y: rnd() * H,
@@ -127,13 +136,15 @@ export function createAmbient(ctx: CanvasRenderingContext2D, reducedMotion: bool
 		if (ripples.length > 6) ripples = ripples.slice(-6);
 	}
 
-	function step(now: number, dt: number, anchors: Anchor[], target: number) {
+	function step(now: number, dt: number, anchors: Anchor[], target: number, gather: boolean) {
 		const k = 1 - Math.exp(-dt / C.levelTau);
 		level += (target - level) * k;
 		pull += ((anchors.length ? 1 : 0) - pull) * k;
+		// The globe re-forms only when the input is cleared; after a search the stars stay scattered.
+		shape += ((gather && !anchors.length ? 1 : 0) - shape) * k;
 		const a = reducedMotion ? 0.6 : now * C.spin;
 		spin = { c: Math.cos(a), s: Math.sin(a), R: Math.min(W, H) * C.shapeSize };
-		if (anchors.length && !hadAnchors && !reducedMotion) {
+		if (anchors.length && !hadAnchors && shape > 0.5 && !reducedMotion) {
 			// Typing starts: the globe bursts open, stars fly out from its center.
 			for (const s of stars) {
 				const dx = s.x - W / 2;
@@ -144,7 +155,7 @@ export function createAmbient(ctx: CanvasRenderingContext2D, reducedMotion: bool
 			}
 		}
 		hadAnchors = anchors.length > 0;
-		const form = 1 - pull;
+		const form = shape;
 		if (reducedMotion) {
 			stars.forEach((s, i) => {
 				const h = homeAt(i);
@@ -153,7 +164,18 @@ export function createAmbient(ctx: CanvasRenderingContext2D, reducedMotion: bool
 			return;
 		}
 		const f = dt / 16;
+		const quick = settle > 0 && form > 0.5 ? 1 - Math.exp(-dt / C.settleTau) : 0;
+		settle = Math.max(0, settle - dt);
 		stars.forEach((s, i) => {
+			// After a resize: glide straight home (no spring, so no overshoot).
+			if (quick) {
+				const h = homeAt(i);
+				s.x += (h.x - s.x) * quick;
+				s.y += (h.y - s.y) * quick;
+				s.z += (h.z - s.z) * quick;
+				s.vx = s.vy = 0;
+				return;
+			}
 			// Slow curl-ish flow: each star wanders on its own phase.
 			const a = Math.sin(now * 0.00021 + s.seed) * Math.PI + Math.cos(now * 0.00013 + s.seed * 2);
 			s.vx += Math.cos(a) * C.flow * f;
@@ -177,14 +199,19 @@ export function createAmbient(ctx: CanvasRenderingContext2D, reducedMotion: bool
 				s.vy += (h.y - s.y) * C.spring * form * form * f;
 				s.z += (h.z - s.z) * 0.05 * f;
 			}
-			s.vx *= C.damping;
-			s.vy *= C.damping;
+			// Damping per 16 ms, so the spring stays calm at the 12 fps idle rate too.
+			const damp = Math.pow(C.damping, f);
+			s.vx *= damp;
+			s.vy *= damp;
 			s.x += s.vx * s.z * f;
 			s.y += s.vy * s.z * f;
-			if (form < 0.5 && s.x < -20) s.x += W + 40;
-			else if (s.x > W + 20) s.x -= W + 40;
-			if (form < 0.5 && s.y < -20) s.y += H + 40;
-			else if (s.y > H + 20) s.y -= H + 40;
+			// Wrap only while scattered: a star flying home onto the globe never jumps sides.
+			if (form < 0.5) {
+				if (s.x < -20) s.x += W + 40;
+				else if (s.x > W + 20) s.x -= W + 40;
+				if (s.y < -20) s.y += H + 40;
+				else if (s.y > H + 20) s.y -= H + 40;
+			}
 		});
 	}
 
@@ -228,20 +255,23 @@ export function createAmbient(ctx: CanvasRenderingContext2D, reducedMotion: bool
 		alpha: (c: string, a: number) => string,
 		anchors: Anchor[],
 		target: number,
+		gather = true,
 	) {
 		if (!stars.length) return;
 		// Build-in: new stars light up one by one, scattered in time.
 		stars.forEach((s, i) => {
-			if (s.born < 0)
-				s.born = now + (reducedMotion ? 0 : (i / stars.length) * C.buildMs + rnd() * 300);
+			if (s.born >= 0) return;
+			// Stars added by a resize join within the settle, not over the slow first build.
+			const wait = settle > 0 ? rnd() * settle : (i / stars.length) * C.buildMs + rnd() * 300;
+			s.born = now + (reducedMotion ? 0 : wait);
 		});
-		step(now, dt, anchors, target);
+		step(now, dt, anchors, target, gather);
 		if (level < 0.01) return;
 		const L = level;
 		const born = (s: Star) =>
 			now < s.born ? 0 : reducedMotion ? 1 : outBack((now - s.born) / C.popMs);
 		const links = neighbors();
-		const form = 1 - pull;
+		const form = shape;
 		// Globe edges: the idle shape, brighter on the front side.
 		if (form > 0.02) {
 			ctx.lineWidth = 0.8;
@@ -402,5 +432,8 @@ export function createAmbient(ctx: CanvasRenderingContext2D, reducedMotion: bool
 	/** Needs full frame rate while the field moves. */
 	const active = () => !reducedMotion && level > 0.05;
 
-	return { resize, keystroke, draw, active };
+	/** Just resized: everything glides to its new place quickly. */
+	const settling = () => settle > 0;
+
+	return { resize, keystroke, draw, active, settling };
 }

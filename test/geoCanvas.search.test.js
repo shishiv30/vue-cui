@@ -1,12 +1,12 @@
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
-import { loadGeoIndex } from './helpers/geoIndex.js';
+import { loadIndex } from '../server/geoCanvas/replay.ts';
 import { extractQuery } from '../helpers/geoCanvas/extract.ts';
 import patterns from './fixtures/geoCanvasSearchPatterns.js';
 
 let index;
 before(async () => {
-	index = await loadGeoIndex();
+	index = await loadIndex();
 });
 
 for (const row of patterns) {

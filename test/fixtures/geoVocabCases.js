@@ -659,4 +659,35 @@ export default [
 		filter: { searchPropertyStatus: 'FOR_RENT' },
 		places: ['tx/austin'],
 	},
+	{
+		round: 'paraphrase-1',
+		q: 'buy property closer to austin',
+		places: ['tx/austin'],
+		dims: ['near'],
+	},
+	{
+		round: 'paraphrase-1',
+		q: 'search property next to elsa england elementary school',
+		dims: ['near', 'school'],
+	},
+	{
+		round: 'paraphrase-1',
+		q: 'new construction after 2025 near dallas 3b 2b',
+		filter: { minYear: 2025, minBed: 3, minBath: 2 },
+		places: ['tx/dallas'],
+	},
+	{
+		round: 'paraphrase-1',
+		q: 'denver 3 bd 2 ba after 2025',
+		filter: { minYear: 2025, minBed: 3, minBath: 2 },
+		places: ['co/denver'],
+	},
+	{ round: 'paraphrase-1', q: 'any houses nearby', dims: ['single_family', 'nearMe'] },
+	// A unit after a year-like number: not a year.
+	{
+		round: 'paraphrase-1',
+		q: 'apartments after 2000 dollars deposit in austin',
+		filter: { propertyTypes: ['condo'] },
+		places: ['tx/austin'],
+	},
 ];

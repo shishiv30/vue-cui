@@ -5,11 +5,16 @@ import path from 'node:path';
 import { logStep } from '../controllers/realestate.js';
 import { COOKIE, adminEnabled, cookieValue, isAdmin, safeEqual } from '../geoCanvas/adminAuth.js';
 import { broadcast } from '../geoCanvas/adminSocket.js';
-import { extractQuery } from '../../helpers/geoCanvas/extract.js';
-import { toFeedbackOutput } from '../../helpers/geoCanvas/feedback.js';
-import { OUT as CASES_FILE, toCase } from '../../scripts/feedback-promote.mjs';
+import { notFixedReason, queryKey, toCase } from '../../helpers/geoCanvas/feedback.js';
 import { getGeoIndex } from './api.js';
-import { appendLabel, listDays, readRecords, summarize } from '../geoCanvas/feedbackStore.js';
+import {
+	CASES_FILE,
+	appendLabel,
+	listDays,
+	readLabels,
+	readRecords,
+	summarize,
+} from '../geoCanvas/feedbackStore.js';
 import { HOUR_MS } from '../../helpers/time.js';
 
 /** Admin routes for geo canvas feedback. No ADMIN_TOKEN env → 404 (feature off). */
@@ -62,28 +67,42 @@ router.get('/geo-canvas/tests', (req, res) => {
 const note = (v) => (typeof v === 'string' && v.trim() ? { note: v.trim().slice(0, 200) } : {});
 const validId = (id) => typeof id === 'string' && id && id.length <= 80;
 
-/** Save a note (and optionally a rating) on a record. */
+/** Save any of: a note, a rating, `wontfix` (true = ignore the report, false = reopen it). */
 router.post('/geo-canvas/label', express.json({ limit: '2kb' }), async (req, res) => {
-	const { id, rating } = req.body || {};
+	const { id, rating, wontfix } = req.body || {};
 	const n = note(req.body?.note);
-	if (!validId(id) || (rating !== undefined && rating !== 'good' && rating !== 'bad'))
+	if (
+		!validId(id) ||
+		(rating !== undefined && rating !== 'good' && rating !== 'bad') ||
+		(wontfix !== undefined && typeof wontfix !== 'boolean')
+	)
 		return res.status(400).json({ error: 'invalid label' });
-	if (!rating && !n.note) return res.status(400).json({ error: 'nothing to save' });
+	const mark = wontfix === undefined ? {} : { wontfix };
+	if (!rating && !n.note && wontfix === undefined)
+		return res.status(400).json({ error: 'nothing to save' });
+	// A resolved report is final (training data): its note is read-only and it can't be ignored.
+	if ((n.note || wontfix) && (await readLabels()).some((l) => l.id === id && l.resolved))
+		return res.status(409).json({ error: 'resolved: report is locked' });
 	await appendLabel({
 		id,
 		...(rating ? { rating } : {}),
+		...mark,
 		...n,
 		ts: new Date().toISOString(),
 		by: 'admin',
 	});
-	broadcast('label', { id, ...(rating ? { rating } : {}), ...n });
-	logStep('geoCanvasAdmin.label', { id, rating });
+	broadcast('label', { id, ...(rating ? { rating } : {}), ...mark, ...n });
+	logStep('geoCanvasAdmin.label', { id, rating, ...mark });
 	res.status(204).end();
 });
 
+/** Place lookups on local data (schools, POI), built once: the geo index never changes. */
+let lookups = null;
+
 /**
- * Mark fixed: the current parser output for the record's text becomes a regression case
- * (test/fixtures/geo-canvas-feedback.cases.json, same query replaced), then the record is resolved.
+ * Mark fixed: replays the record's text on the canvas path. Refused (409) while it still does not
+ * search or gives the same output the user rated bad. Else the output becomes a regression case
+ * (test/fixtures/geo-canvas-feedback.cases.json, same query replaced) and the record is resolved.
  */
 router.post('/geo-canvas/fix', express.json({ limit: '2kb' }), async (req, res) => {
 	const { id, day } = req.body || {};
@@ -94,15 +113,24 @@ router.post('/geo-canvas/fix', express.json({ limit: '2kb' }), async (req, res) 
 	const index = getGeoIndex();
 	if (!index) return res.status(503).json({ error: 'geo data not loaded' });
 	const q = (record.input.query || record.input.raw).trim();
-	const expected = toFeedbackOutput(extractQuery(q, null, index));
+	// Same path as the canvas (NLP tags + runtime place): fixed only if it now really works.
+	// Loaded on the first fix: it brings the NLP model, which no other route needs.
+	const { loadLookups, replayQuery } = await import('../geoCanvas/replay.js');
+	lookups ||= loadLookups(index);
+	const { now: expected, source } = await replayQuery(q, index, lookups, record.input.near);
+	const reason = notFixedReason(record.output, expected, source, record.input.near);
+	if (reason) {
+		logStep('geoCanvasAdmin.notFixed', { id, reason });
+		return res.status(409).json({ error: `not fixed: ${reason}`, now: expected });
+	}
+	const n = note(req.body?.note);
 	const cases = existsSync(CASES_FILE) ? JSON.parse(readFileSync(CASES_FILE, 'utf8')) : [];
-	const key = q.toLowerCase();
+	const key = queryKey(q);
 	const next = [
-		...cases.filter((c) => c.q.trim().toLowerCase() !== key),
-		toCase(q, expected, 'fixed', id),
+		...cases.filter((c) => queryKey(c.q) !== key),
+		toCase(q, expected, 'fixed', id, n.note || record.labelNote),
 	];
 	writeFileSync(CASES_FILE, JSON.stringify(next, null, '\t') + '\n');
-	const n = note(req.body?.note);
 	await appendLabel({ id, resolved: true, ...n, ts: new Date().toISOString(), by: 'admin' });
 	broadcast('label', { id, resolved: true, ...n });
 	logStep('geoCanvasAdmin.fixed', { id, cases: next.length });

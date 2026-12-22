@@ -1,12 +1,6 @@
-import { toCsv, guardCell, readCell } from './geoSync';
+import { toCsv, guardCell, readCell, unpackRows } from './geoSync';
 import { metersBetween } from './geo';
-import {
-	COORD_DRIFT_METERS,
-	nameZipKey,
-	normCity,
-	normName,
-	normStreet,
-} from './schoolDiff';
+import { COORD_DRIFT_METERS, nameZipKey, normCity, normName, normStreet } from './schoolDiff';
 
 // Pure: no IO. scripts/sync-schools.mjs fetches the sources and writes data/schools/<st>.csv.
 // Sources: NCES CCD directory via the Urban Institute Education Data API (public schools, no key)
@@ -191,11 +185,7 @@ export const SCHOOL_PACK_FORMAT = 3;
 export type SchoolPack = { format: number; state: string; version: string; rows: string[][] };
 
 export function unpackSchoolRows(rows: string[][]): SchoolRow[] {
-	return rows.map(
-		(r) => Object.fromEntries(
-				SCHOOL_PACK_COLUMNS.map((c, i) => [c, r[i] || '']).filter(([c, v]) => c !== 'aka' || v),
-			) as SchoolRow,
-	);
+	return unpackRows(SCHOOL_PACK_COLUMNS, rows) as SchoolRow[];
 }
 
 // ---------- NCES merge ----------

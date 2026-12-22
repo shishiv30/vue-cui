@@ -7,7 +7,7 @@ import { initialGeoData, getGeoData } from '../data/index.js';
 import { buildGeoPacks, unpackGeoRows, buildGeoIndex } from '../helpers/geoQuery.ts';
 import { toCases } from '../scripts/feedback-to-cases.mjs';
 import { parseReply } from '../scripts/feedback-review.mjs';
-import { loadLookups, replayQuery } from '../scripts/feedback-replay.mjs';
+import { loadLookups, replayQuery } from '../server/geoCanvas/replay.ts';
 
 const output = {
 	places: [{ path: 'tx/austin', live: true, stance: null, span: [9, 15] }],
@@ -47,6 +47,14 @@ test('validateFeedback keeps a good record and drops unknown fields', () => {
 	assert.equal(r.page.ua, 'mobile');
 	assert.ok(!('userId' in r) && !('ip' in r));
 	assert.ok(r.ts);
+});
+
+test('validateFeedback keeps the city in `near`, never a point or an address', () => {
+	const near = (v) =>
+		validateFeedback(body({ input: { ...body().input, near: v } }), 'v1', id).input.near;
+	assert.equal(near('Brushy Creek TX'), 'Brushy Creek TX');
+	for (const bad of ['30.45,-97.75', '7700 W Parmer Ln TX', 'x'.repeat(90), 5, undefined])
+		assert.equal(near(bad), undefined);
 });
 
 test('validateFeedback scrubs raw and query', () => {

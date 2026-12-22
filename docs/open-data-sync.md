@@ -49,7 +49,7 @@ POI steps:
 
 1. `npm run poi:sync [-- <release>]`: Overture → Postgres `poi` table. Default release is set in `poi-service/sync.sh`.
 2. If `data/poi-curated/employers.csv` changed (researched employer offices): `npx tsx scripts/poi-curated-check.mjs` must report 0 bad.
-3. `npm run sync:poi`: write `data/poi/<st>.csv` (curated rows first, same-site Overture rows dropped).
+3. `npm run sync:poi`: write `data/poi/<st>.csv` (curated rows first, same-site Overture rows dropped). Columns end with `address` (street line). No street in the source: the nearest addressed place within 250 m, written `Near …`; no city: the nearest place's city and zip (30 km). Check coverage: `npm run poi:address-check [-- --list 20]` (counts only; exit 1 when a row has nothing to show).
 4. Restart the app. See [poi-service.md](poi-service.md).
 
 ## 3. Cadence

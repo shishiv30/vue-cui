@@ -128,3 +128,5 @@ None required. Optional, backward compatible: `Select` accepts a `class` passthr
 7. Empty filter shows message + Clear filters.
 8. Light and dark themes: all states readable.
 - Charts are square (1:1).
+9. An open row shows its short report id; a click copies the full id (user request 2026-12-21).
+10. A resolved report's note is read-only, not cleared (user decision 2026-12-20).

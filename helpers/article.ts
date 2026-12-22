@@ -1,4 +1,4 @@
-import { formatNumber } from './format';
+import { formatAddress, formatNumber } from './format';
 import { shortMoney } from './market.js';
 import { dateToString, durationText } from './datetime.js';
 import { geoDistance, getGeoDisplayText } from './geo.js';
@@ -475,13 +475,7 @@ export type SchoolLike = {
 export function mapSchoolToArticle(school: SchoolLike, filter = '') {
 	const page = school.city && school.state ? schoolHref(school as SchoolRow) : null;
 	const rating = Number(school.rating) || 0;
-	const cityLine = [
-		school.city,
-		school.state && school.zip ? `${school.state} ${school.zip}` : school.state,
-	]
-		.filter(Boolean)
-		.join(', ');
-	const address = [school.street, cityLine].filter(Boolean).join(', ');
+	const address = formatAddress(school.street, school.city, school.state, school.zip);
 	return {
 		title: address || school.name,
 		desc: address ? school.name : undefined,
