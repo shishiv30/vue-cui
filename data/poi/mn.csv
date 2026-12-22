@@ -1,6 +1,6 @@
 "id","name","category","lat","lng","city","zip"
 "curated:target:2","Target - Brooklyn Park campus","corporate_or_business_office","45.13404","-93.36951","Brooklyn Park","55445"
-"curated:unitedhealth:1","Unitedhealth - Minnetonka office","corporate_or_business_office","44.89853","-93.44283","Minnetonka","55343"
+"curated:unitedhealth:1","Unitedhealth - Eden Prairie HQ","corporate_or_business_office","44.89103","-93.41679","Eden Prairie","55344"
 "curated:wells-fargo:2","Wells Fargo - Minneapolis Wells Fargo Center","corporate_or_business_office","44.97652","-93.27125","Minneapolis","55402"
 "curated:ibm:4","IBM - Rochester MN","corporate_or_business_office","44.05833","-92.50556","Rochester","55901"
 "curated:target:1","Target - Target HQ","corporate_or_business_office","44.97379","-93.27583","Minneapolis","55403"
