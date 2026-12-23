@@ -6,17 +6,18 @@ Goal: build the local dataset from open sources only. SOA is needed only for a o
 
 ## 1. Sources
 
-| Data                                         | Source                                 | Script / command                                      | Key or VPN |
-| -------------------------------------------- | -------------------------------------- | ----------------------------------------------------- | ---------- |
-| Geo (state, county, city, zip, neighborhood) | `data/csv/*.csv` (ids frozen)          | none (`sync:geo` removed 2026-12-14)                  | none       |
-| Geo profile                                  | Geoarea profile                        | `npm run sync:profile`                                | VPN        |
-| School directory (public)                    | NCES CCD (`npm run sync:nces`)         | `scripts/nces-download.mjs`, `scripts/nces-build.mjs` | none       |
-| School directory (private)                   | NCES PSS                               | `scripts/nces-download.mjs`, `scripts/nces-build.mjs` | none       |
-| School coordinates                           | NCES EDGE geocodes                     | `scripts/nces-download.mjs`                           | none       |
-| School merge                                 | NCES + our CSV                         | `npm run diff:schools`, `npm run merge:schools`       | none       |
-| School sync                                  | NCES → id map → CSV                    | `npm run sync:schools`                                | none       |
-| POI (workplace, category)                    | Overture Maps                          | `npm run poi:sync` (`poi-service/sync.sh`)            | none       |
-| POI anchor packs                             | local `poi` table + `data/poi-curated` | `npm run sync:poi` (`scripts/sync-poi-anchors.mjs`)   | none       |
+| Data                                           | Source                                   | Script / command                                          | Key or VPN |
+| ---------------------------------------------- | ---------------------------------------- | --------------------------------------------------------- | ---------- |
+| Geo (state, county, city, zip, neighborhood)   | `data/csv/*.csv` (ids frozen)            | none (`sync:geo` removed 2026-12-14)                      | none       |
+| Geo profile                                    | Geoarea profile                          | `npm run sync:profile`                                    | VPN        |
+| School directory (public)                      | NCES CCD (`npm run sync:nces`)           | `scripts/nces-download.mjs`, `scripts/nces-build.mjs`     | none       |
+| School directory (private)                     | NCES PSS                                 | `scripts/nces-download.mjs`, `scripts/nces-build.mjs`     | none       |
+| School coordinates                             | NCES EDGE geocodes                       | `scripts/nces-download.mjs`                               | none       |
+| School merge                                   | NCES + our CSV                           | `npm run diff:schools`, `npm run merge:schools`           | none       |
+| School sync                                    | NCES → id map → CSV                      | `npm run sync:schools`                                    | none       |
+| POI (workplace, category)                      | Overture Maps                            | `npm run poi:sync` (`poi-service/sync.sh`)                | none       |
+| POI anchor packs                               | local `poi` table + `data/poi-curated`   | `npm run sync:poi` (`scripts/sync-poi-anchors.mjs`)       | none       |
+| Geo photos (state, top 500 cities) | Wikimedia (Wikipedia, Commons, Wikidata) | `npm run sync:geo-images` (`scripts/sync-geo-images.mjs`) | none       |
 
 Note: `npm run sync:nces` runs `scripts/nces-download.mjs`. `npm run build:nces` runs `scripts/nces-build.mjs`.
 
@@ -51,6 +52,16 @@ POI steps:
 2. If `data/poi-curated/employers.csv` changed (researched employer offices): `npx tsx scripts/poi-curated-check.mjs` must report 0 bad.
 3. `npm run sync:poi`: write `data/poi/<st>.csv` (curated rows first, same-site Overture rows dropped). Columns end with `address` (street line). No street in the source: the nearest addressed place within 250 m, written `Near …`; no city: the nearest place's city and zip (30 km). Check coverage: `npm run poi:address-check [-- --list 20]` (counts only; exit 1 when a row has nothing to show).
 4. Restart the app. See [poi-service.md](poi-service.md).
+
+Welcome photo steps:
+
+1. `npm run sync:geo-images [-- --type state|county|city] [--state TX]`. Needs `cwebp` (`brew install webp`). One request at a time; it waits when Wikimedia is busy. Resumable: rerun to continue. Counties are skipped (they use the state photo) unless listed in the override file or asked for with `--type county`.
+2. Source order: override → Wikipedia main photo (cities) → Commons categories → main photo again with a lower size limit (counties: Wikidata photo, often the courthouse).
+3. Bad photo: add `path, commons_file` to `data/geo-images-override.csv` (the file name on Commons, without `File:`) and rerun. All 50 states are picked by hand here (one landmark each).
+4. `npm run sync:geo-images -- --check`: missing places, broken rows, total MB.
+5. Restart the app: the index is read once.
+
+Output: `client/assets/images/geo/<geo path>.webp` and `data/geo-images.csv` (author, license, source). Only public domain, CC0, CC BY and CC BY-SA photos are kept; the page must show the credit.
 
 ## 3. Cadence
 

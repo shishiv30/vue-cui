@@ -38,6 +38,7 @@
 		"schools:idmap": "tsx scripts/schools-idmap.mjs",
 		"poi:sync": "bash poi-service/sync.sh",
 		"poi:service": "tsx poi-service/server.ts",
+		"sync:geo-images": "tsx scripts/sync-geo-images.mjs",
 		"sync:poi": "tsx scripts/sync-poi-anchors.mjs",
 		"poi:address-check": "tsx scripts/poi-address-check.mjs",
 		"enrich": "tsx scripts/enrich.mjs",

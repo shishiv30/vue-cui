@@ -8,7 +8,7 @@ import {
 	getNeighborhoodPath,
 } from '../helpers/geo.js';
 import { geoType } from '../helpers/geo.js';
-import { parseCsv } from '../helpers/geoSync.js';
+import { parseCsv, readCell } from '../helpers/geoSync.js';
 
 const rootPath = process.cwd(); // Get the root directory
 const inputFolder = path.join(rootPath, 'data/csv'); // Define the input folder
@@ -16,6 +16,7 @@ const outputFolder = path.join(rootPath, 'dist'); // Define the output folder
 
 // In-memory cache to avoid re-reading files on nodemon restarts
 let geoDataCache = null;
+let geoImages = null;
 
 function trimValue(value) {
 	//remove space and double quotes from begin and end of the string
@@ -271,4 +272,23 @@ export async function initialGeoData() {
  */
 export function getGeoData() {
 	return geoDataCache;
+}
+
+/**
+ * Welcome photos by geo path (`data/geo-images.csv`), read once. Empty when the file is missing.
+ * @returns {Map<string, import('../helpers/geoImage.js').GeoImageRow>}
+ */
+export function getGeoImages() {
+	if (!geoImages) {
+		geoImages = new Map();
+		const file = path.join(rootPath, 'data/geo-images.csv');
+		if (fs.existsSync(file)) {
+			const [header, ...rows] = parseCsv(fs.readFileSync(file, 'utf8'));
+			for (const row of rows) {
+				const item = Object.fromEntries(header.map((key, i) => [key, readCell(row[i])]));
+				geoImages.set(item.path, item);
+			}
+		}
+	}
+	return geoImages;
 }

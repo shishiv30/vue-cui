@@ -55,6 +55,7 @@
 		<GeoCanvas
 			v-if="chatOpen"
 			class="result-chat"
+			:geo-path="store.geoPath"
 			:show-results="false"
 			autofocus
 			@node-click="onChatNode"

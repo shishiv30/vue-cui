@@ -9,7 +9,9 @@ import {
 	getSchoolsSection,
 } from '../controllers/geoSections.js';
 import { parseMapCoords } from '../../helpers/url.js';
-import { getStatesForSitemap } from '../../helpers/geo.js';
+import { findGeoByPath, getGeoByPath, getStatesForSitemap } from '../../helpers/geo.js';
+import { findGeoImage, toGeoPhoto } from '../../helpers/geoImage.js';
+import config from '../config.js';
 import {
 	buildGeoPacks,
 	buildGeoIndex,
@@ -18,7 +20,7 @@ import {
 	GEO_PACK_FORMAT,
 	type GeoIndex,
 } from '../../helpers/geoQuery.js';
-import { getGeoData } from '../../data/index.js';
+import { getGeoData, getGeoImages } from '../../data/index.js';
 import { CsvTable, readCell } from '../../helpers/geoSync.js';
 import { allPoiRows } from '../utils/poiRows.js';
 import { allSchoolRows } from '../utils/schoolRows.js';
@@ -373,10 +375,11 @@ router.get('/school/find', (req, res) => {
 });
 
 /** One geo's profile by geo path (`/api/geo/profile/tx/austin`), from data/geo-profile/<path>.json. 404 when none. */
+const GEO_PATH = /^[a-z]{2}(\/[a-z0-9_-]+){0,2}$/;
 const GEO_PROFILE_DIR = path.join(process.cwd(), 'data/geo-profile');
 router.get(/^\/geo\/profile\/(.+)$/, async (req, res) => {
 	const geoPath = String(req.params[0]).toLowerCase();
-	if (!/^[a-z]{2}(\/[a-z0-9_-]+){0,2}$/.test(geoPath)) {
+	if (!GEO_PATH.test(geoPath)) {
 		return res.status(400).json({ error: 'bad geo path' });
 	}
 	const text = await fs
@@ -385,6 +388,19 @@ router.get(/^\/geo\/profile\/(.+)$/, async (req, res) => {
 	if (!text) return res.status(404).json({ error: 'no profile' });
 	res.set('Cache-Control', CACHE_CONTROL.DAY);
 	res.type('json').send(text);
+});
+
+/** Photo of a geo by path (`/api/geo/image/tx/austin`): `{ src, credit }`, see `findGeoImage`. 404 when none. */
+router.get(/^\/geo\/image\/(.+)$/, (req, res) => {
+	const geoPath = String(req.params[0]).toLowerCase();
+	const geo = GEO_PATH.test(geoPath) ? getGeoByPath(geoPath) : null;
+	if (!geo) return res.status(400).json({ error: 'bad geo path' });
+	// A renamed duplicate city (`ca/lakeside-kern`) keeps its own photo.
+	if (geo.type === 'city') geo.cityPath = findGeoByPath(geoPath, getGeoData())?.path;
+	const row = findGeoImage(geo, getGeoImages(), getGeoData());
+	if (!row) return res.status(404).json({ error: 'no image' });
+	res.set('Cache-Control', CACHE_CONTROL.DAY);
+	res.json(toGeoPhoto(row, config.cdnHost));
 });
 
 router.get('/geo', async (req, res) => {
