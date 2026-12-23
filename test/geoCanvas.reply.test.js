@@ -89,6 +89,8 @@ const CASES = {
 	nothing: () => reply('mortgage payment calculator'),
 	chat: () => reply('hello there'),
 	needPlace: () => reply('rowhome under 300k'),
+	needLocation: () => reply('3 bed near a gym'),
+	needCity: () => reply('3 bed near a gym in texas', { needCity: true }),
 	unknownPlace: () => {
 		const p = parse('homes in austin');
 		delete p.chips.find((c) => c.kind === 'place').geo;

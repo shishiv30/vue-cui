@@ -197,12 +197,17 @@ test('runtime: a named school looks up the nearest match; none found keeps the u
 		assert.deepEqual([s.calls.locate, s.calls.findSchool], [1, 1], q);
 	}
 });
-test('runtime: a school with no place and no location falls back to the school city', async () => {
+test('runtime: no place and no location: a unique school name gives its city, else ask', async () => {
 	const s = stubs();
 	s.lookups.locate = async () => null;
-	s.lookups.findSchool = async () => ({ city: 'Austin', state: 'TX' });
 	const q = 'near Elsa England Elementary';
-	assert.equal(await addRuntimePlace(parse(q), q, null, s.lookups), 'school');
+	for (const [isOnly, source] of [
+		[true, 'school'],
+		[false, 'locate'],
+	]) {
+		s.lookups.findSchool = async () => ({ school: { city: 'Austin', state: 'TX' }, isOnly });
+		assert.equal(await addRuntimePlace(parse(q), q, null, s.lookups), source);
+	}
 });
 test('runtime: a typed place or state keeps the school search there', async () => {
 	for (const q of [

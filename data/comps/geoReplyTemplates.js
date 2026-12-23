@@ -17,6 +17,7 @@ export const REPLY_SLOTS = [
 	'excluded',
 	'count',
 	'poi',
+	'school',
 	'miles',
 	'metric',
 	'unsupported',
@@ -85,8 +86,8 @@ export const REPLY_TEMPLATES = {
 		role: 'opener',
 		tone: 'info',
 		lines: [
-			'Here are the top schools around {place}.',
-			'I found some schools near {place} for you.',
+			'Here are the [[top schools:school]] around {place}.',
+			'I found [[some schools:school]] near {place} for you.',
 		],
 	},
 	travel: {
@@ -195,6 +196,14 @@ export const REPLY_TEMPLATES = {
 			"Your location isn't available right now; check the permission in your browser to search near you.",
 		],
 	},
+	needCity: {
+		role: 'reason',
+		tone: 'warn',
+		lines: [
+			'A whole state is too wide to find the closest ones; add a city.',
+			'I need a city in that state to find the closest places.',
+		],
+	},
 	resultMany: {
 		role: 'next',
 		tone: 'info',
@@ -258,6 +267,14 @@ export const REPLY_TEMPLATES = {
 		lines: [
 			"Tell me which city to look in and I'll take it from there.",
 			"I've got your filters but I need a place; try adding a city or a state.",
+		],
+	},
+	needLocation: {
+		role: 'error',
+		tone: 'warn',
+		lines: [
+			"Add a city, or allow your location in the browser, and I'll find the closest ones.",
+			'I need a starting point; type a city or allow your location in the browser.',
 		],
 	},
 	unknownPlace: {

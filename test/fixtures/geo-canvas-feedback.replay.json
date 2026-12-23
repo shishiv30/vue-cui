@@ -91,19 +91,9 @@
 		"query": "I work for movoto I want to buy a house closer to my workplace",
 		"rating": "good",
 		"status": "changed",
-		"source": "anchor",
+		"source": "locate",
 		"now": {
-			"places": [
-				{
-					"path": "ca/san-mateo",
-					"live": true,
-					"stance": null,
-					"span": [
-						0,
-						17
-					]
-				}
-			],
+			"places": [],
 			"filters": {},
 			"metrics": [],
 			"dims": [
@@ -117,19 +107,9 @@
 		"query": "I work for movoto want to buy a house closer to movoto",
 		"rating": "good",
 		"status": "changed",
-		"source": "anchor",
+		"source": "locate",
 		"now": {
-			"places": [
-				{
-					"path": "ca/san-mateo",
-					"live": true,
-					"stance": null,
-					"span": [
-						0,
-						17
-					]
-				}
-			],
+			"places": [],
 			"filters": {},
 			"metrics": [],
 			"dims": [
@@ -335,19 +315,9 @@
 		"query": "find the House nearby Elsa Elementary School",
 		"rating": "bad",
 		"status": "changed",
-		"source": "school",
+		"source": "locate",
 		"now": {
-			"places": [
-				{
-					"path": "tx/austin",
-					"live": true,
-					"stance": null,
-					"span": [
-						22,
-						44
-					]
-				}
-			],
+			"places": [],
 			"filters": {
 				"propertyTypes": [
 					"single_family"
@@ -366,19 +336,9 @@
 		"query": "find house closer to apple office",
 		"rating": "bad",
 		"status": "changed",
-		"source": "anchor",
+		"source": "locate",
 		"now": {
-			"places": [
-				{
-					"path": "ca/cupertino",
-					"live": true,
-					"stance": null,
-					"span": [
-						11,
-						33
-					]
-				}
-			],
+			"places": [],
 			"filters": {
 				"propertyTypes": [
 					"single_family"
@@ -525,19 +485,9 @@
 		"query": "I would like to see house for sale closer to lower office",
 		"rating": "bad",
 		"status": "changed",
-		"source": "anchor",
+		"source": "locate",
 		"now": {
-			"places": [
-				{
-					"path": "oh/columbus",
-					"live": true,
-					"stance": null,
-					"span": [
-						35,
-						57
-					]
-				}
-			],
+			"places": [],
 			"filters": {
 				"propertyTypes": [
 					"single_family"
@@ -582,19 +532,9 @@
 		"query": "I want to buy a house close to apple inc",
 		"rating": "bad",
 		"status": "changed",
-		"source": "anchor",
+		"source": "locate",
 		"now": {
-			"places": [
-				{
-					"path": "ca/cupertino",
-					"live": true,
-					"stance": null,
-					"span": [
-						22,
-						40
-					]
-				}
-			],
+			"places": [],
 			"filters": {},
 			"metrics": [],
 			"dims": [
@@ -606,20 +546,10 @@
 		"id": "9ddb88e9-5ec6-416b-b675-089c86ca9e08",
 		"query": "I work at ebay, I want to buy a house closer to my office",
 		"rating": "bad",
-		"status": "same",
-		"source": "anchor",
+		"status": "changed",
+		"source": "locate",
 		"now": {
-			"places": [
-				{
-					"path": "ca/san-jose",
-					"live": true,
-					"stance": null,
-					"span": [
-						0,
-						14
-					]
-				}
-			],
+			"places": [],
 			"filters": {},
 			"metrics": [],
 			"dims": [
@@ -633,19 +563,9 @@
 		"query": "I want to buy a house closer to ea sport company",
 		"rating": "bad",
 		"status": "changed",
-		"source": "anchor",
+		"source": "locate",
 		"now": {
-			"places": [
-				{
-					"path": "ca/redwood-city",
-					"live": true,
-					"stance": null,
-					"span": [
-						22,
-						48
-					]
-				}
-			],
+			"places": [],
 			"filters": {},
 			"metrics": [],
 			"dims": [
@@ -684,6 +604,31 @@
 				"propertyType",
 				"range",
 				"range"
+			]
+		}
+	},
+	{
+		"id": "6d3f0b79-e4d5-4282-add9-a7b8c6aaf47b",
+		"query": "Is there a house closer to Austin?",
+		"rating": "bad",
+		"status": "changed",
+		"source": "typed",
+		"now": {
+			"places": [
+				{
+					"path": "tx/austin",
+					"live": true,
+					"stance": null,
+					"span": [
+						27,
+						33
+					]
+				}
+			],
+			"filters": {},
+			"metrics": [],
+			"dims": [
+				"proximity"
 			]
 		}
 	}

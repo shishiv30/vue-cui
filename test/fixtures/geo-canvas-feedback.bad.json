@@ -624,5 +624,53 @@
 		"userRating": "bad",
 		"goodVotes": 0,
 		"badVotes": 1
+	},
+	{
+		"v": 1,
+		"id": "6d3f0b79-e4d5-4282-add9-a7b8c6aaf47b",
+		"ts": "2026-12-23T04:36:23.563Z",
+		"rating": "bad",
+		"input": {
+			"raw": "有没有离奥斯汀比较近的房子",
+			"lang": "zh",
+			"query": "Is there a house closer to Austin?",
+			"tagged": true,
+			"searched": true
+		},
+		"engine": {
+			"extract": "v0.1.0",
+			"model": null
+		},
+		"page": {
+			"path": "/geo-canvas",
+			"ua": "desktop"
+		},
+		"output": {
+			"places": [
+				{
+					"path": "tx/austin",
+					"live": true,
+					"stance": null,
+					"span": [
+						27,
+						33
+					]
+				}
+			],
+			"filters": {
+				"propertyTypes": [
+					"single_family"
+				]
+			},
+			"metrics": [],
+			"dims": [
+				"propertyType",
+				"poi"
+			]
+		},
+		"resolved": true,
+		"userRating": "bad",
+		"goodVotes": 0,
+		"badVotes": 1
 	}
 ]

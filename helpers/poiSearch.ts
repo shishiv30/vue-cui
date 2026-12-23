@@ -472,10 +472,31 @@ export function nearestFirst<
 	});
 }
 
-/** Home search around a POI: the box of `miles` around it (`/property/search?ne&sw&zoom`). */
+/**
+ * Where POI distances are measured from. A typed place: its own center, never the user. A typed
+ * state has no useful center: the user when in that state, else null (ask for a city). No typed
+ * place: the user's point, else their city, else the place found for the query.
+ */
+export function poiCenter(
+	geo: { type: string; state: string; lat: number; lng: number },
+	isTyped: boolean,
+	userGeo: { state: string; lat: number; lng: number } | null,
+	userPoint: { lat: number; lng: number } | null,
+): { lat: number; lng: number } | null {
+	const user = userPoint || userGeo;
+	if (!isTyped) return user || geo;
+	if (geo.type !== 'state') return geo;
+	return userGeo?.state === geo.state ? user : null;
+}
+
+/**
+ * Home search around a POI: the box of `miles` around it (`/property/search?ne&sw&zoom`), with the
+ * listing filters of the query (`filterQuery`, a query string).
+ */
 export function poiHref(
 	p: { id?: string; lat: string | number; lng: string | number },
 	miles: number,
+	filterQuery = '',
 ): string {
 	const lat = Number(p.lat);
 	const lng = Number(p.lng);
@@ -483,7 +504,8 @@ export function poiHref(
 	const zoom = Math.max(6, Math.min(16, Math.round(15 - Math.log2(Math.max(miles, 0.5)))));
 	const q = mapCoordsQuery({ ne: { lat: north, lng: east }, sw: { lat: south, lng: west } }, zoom);
 	// `poi[]`: the search page pins the POI and names it in the heading
-	return `/property/search?${new URLSearchParams({ ...q, ...(p.id && { 'poi[]': p.id }) })}`;
+	const area = new URLSearchParams({ ...q, ...(p.id && { 'poi[]': p.id }) });
+	return `/property/search?${area}${filterQuery && `&${filterQuery}`}`;
 }
 
 /** Chip label: "Near Google · 3 mi", "Near Gyms / Parks · 1 mi". */

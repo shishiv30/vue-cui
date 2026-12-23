@@ -19,5 +19,5 @@ test('replay: a school is found by an alias its name does not match', async () =
 	});
 	assert.ok(row, 'no school with a useful alias in data/schools-enrich');
 	const found = await loadLookups(null).findSchool(byAlias(row));
-	assert.equal(found?.id, row.id);
+	assert.equal(found?.school.id, row.id);
 });

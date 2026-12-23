@@ -4,7 +4,7 @@ import { alt } from './regex';
 
 /** Where a "near" target ends: a preposition, a joiner, a first-person verb, punctuation, a digit. */
 export const STOP =
-	/\s+(?:in|within|around|at|for|with|under|over|and|or|that|which|so|but|like|from|on|to|i|we|my|our|want|wants|wanna|need|needs|looking|hoping|planning|would|will|sort|sorted)\b|,|;|\.|\s+\d|$/i;
+	/\s+(?:in|within|around|at|for|with|under|over|and|or|that|which|so|but|like|from|on|to|i|we|my|our|want|wants|wanna|need|needs|looking|hoping|planning|would|will|sort|sorted)\b|[,;.!?…]|\s+\d|$/i;
 
 // Clause breaks. "anything but X" keeps its "but" (it is a negation, not a new clause).
 export const CLAUSE = new RegExp(

@@ -44,3 +44,7 @@ Later the same day: "closer to lower office" answered by the user (Lower is a wo
 Test fixes: feedback cases and the eval compared the full runtime output (school, POI, anchor places) to a parser-only run. The case test now replays the full path (`scripts/feedback-replay.mjs`); the eval skips feedback places, and "prefer" stances (display only). Anchor places follow the user's location, which records do not keep, so they are not asserted.
 
 New: `npm run feedback:open` lists the unsolved bad reports for the AI fix loop (`geo-vocab-evolve`).
+
+## 2026-12-22
+
+1 open report: "Is there a house closer to Austin?" → parser-bug, fixed (round feedback-4). 0 unclear.

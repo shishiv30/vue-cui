@@ -211,7 +211,7 @@ export function applyLabels(records: FeedbackRecord[], labels: FeedbackLabel[]):
  * Why a bad report is not fixed yet, replayed on the canvas path (null = fixed). A report counts
  * as fixed only when it now searches somewhere and its output moved from what the user saw.
  * A workplace (`anchor`) report with no saved city (`near`) can't be replayed where the user was,
- * so an equal output proves nothing: the admin decides.
+ * so it proves nothing (`locate`: the search asks for the location): the admin decides.
  */
 export function notFixedReason(
 	reported: FeedbackOutput | null,
@@ -219,6 +219,7 @@ export function notFixedReason(
 	source: string,
 	near?: string,
 ): string | null {
+	if (source === 'locate' && !near) return null;
 	if (source === 'none' || !now.places.some((p) => p.live)) return 'still no search';
 	const unknownCity = source === 'anchor' && !near;
 	if (reported && !unknownCity && JSON.stringify(now) === JSON.stringify(reported))
