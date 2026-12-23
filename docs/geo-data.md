@@ -317,4 +317,16 @@ A full-screen canvas report for one free-text query (REQ-20261207-geo-canvas). T
 | `geoChange` | `{ geo, chip? }`                                                                                            | The detail panel moved to a geo            |
 | `nodeClick` | `type`: `link` (`href`, `geo`, `filterId`, `label`), `poi` (`href`, `geo`, `poi`), `school`, `geo`, `bench` | A node or panel link was picked            |
 
-Props: `query` (run on mount), `autofocus` (default `true`), `showResults` (default `true`). The `/geo` page (`pages/GeoCanvas.vue`) opens `link` / `poi` hrefs in a new tab.
+Props: `query` (run on mount), `autofocus` (default `true`), `showResults` (default `true`), `geoPath` (background photo until a query finds a place). The `/geo` page (`pages/GeoCanvas.vue`) opens `link` / `poi` hrefs in a new tab.
+
+## Photo of a geo
+
+`findGeoImage` (`helpers/geoImage.ts`) picks the photo of a geo from `data/geo-images.csv`:
+
+- State, top 500 city: their own photo. County: its state's, unless one was added by hand.
+- Zip, neighborhood, address, school: the photo of their city.
+- No photo: city → county → state → none.
+
+`GeoCanvas` shows the photo behind its stage, faded and slightly blurred (`.geo-canvas-photo.active`), with the credit top left. Place: the first match of the last query, else the host's `geoPath`, else the user's stored city. It loads from `GET /api/geo/image/<geo path>` → `{ src, credit }` (404: no photo, 400: malformed path, cached 1 day).
+
+The files come from `npm run sync:geo-images` ([open-data-sync.md](open-data-sync.md)).

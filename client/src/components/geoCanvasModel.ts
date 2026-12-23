@@ -10,7 +10,16 @@ export interface GeoCanvasModel {
 	autofocus?: boolean;
 	/** Show the result cards under the canvas. */
 	showResults?: boolean;
+	/** Geo path (`tx/austin`) of the background photo until a query finds a place. */
+	geoPath?: string | null;
 }
+
+/** Background photo (`GET /api/geo/image/<geo path>`). */
+export type GeoCanvasPhoto = {
+	src: string;
+	/** CC licenses ask for the author, the source and the license. */
+	credit: { author: string; href?: string; license?: string; licenseHref?: string };
+};
 
 export type GeoCanvasPoi = { id: string; name: string; lat: number; lng: number; miles: number };
 

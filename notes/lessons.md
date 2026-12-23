@@ -2,6 +2,7 @@
 
 Newest first. One or two lines each, with a link to the source. The `retro` skill marks each lesson `→ applied: <file>` or `→ kept`. More than 10 unmarked lessons: a retro is due.
 
+- 2026-12-22: Commons search (`generator=search`) often answers `cirrussearch-too-busy-error`. Read categories (`generator=categorymembers`) instead: fast and stable. Source: [REQ-20261222-geo-welcome-images](requirements/REQ-20261222-geo-welcome-images.md).
 - 2026-12-21: When an action is delayed (held vote), keep its cleanup at click time. Cleanup run later can cancel what the user has started since.
 - 2026-12-21: Feedback days are UTC and records wait up to 10 min in the buffer: a day list read from files alone hides new reports. Source: [docs/geo-canvas-feedback.md](../docs/geo-canvas-feedback.md).
 - 2026-12-20: Sentiment is not negation: "I would like to see…" can score negative. Let mood decide place liking only, never whether a "near X" phrase counts.

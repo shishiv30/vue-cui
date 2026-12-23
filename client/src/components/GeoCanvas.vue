@@ -7,6 +7,16 @@
 			@click="onClick"
 			@mousemove="onMove"
 		>
+			<!-- Photo of the place, behind the transparent stage. Keyed: each photo fades in. -->
+			<img
+				v-if="photo"
+				:key="photo.src"
+				class="geo-canvas-photo"
+				:class="{ active: photoLoaded === photo.src }"
+				:src="photo.src"
+				alt=""
+				@load="photoLoaded = photo.src"
+			/>
 			<canvas ref="canvasEl" class="geo-canvas-stage" aria-hidden="true"></canvas>
 			<button
 				v-if="speechSupported"
@@ -86,6 +96,24 @@
 					{{ geoLabel(g) }}
 				</button>
 			</div>
+			<p v-if="photo" class="geo-canvas-credit" @click.stop>
+				Photo:
+				<a v-if="photo.credit.href" :href="photo.credit.href" target="_blank" rel="noopener">{{
+					photo.credit.author
+				}}</a>
+				<template v-else>{{ photo.credit.author }}</template>
+				<template v-if="photo.credit.license">
+					·
+					<a
+						v-if="photo.credit.licenseHref"
+						:href="photo.credit.licenseHref"
+						target="_blank"
+						rel="noopener"
+						>{{ photo.credit.license }}</a
+					>
+					<template v-else>{{ photo.credit.license }}</template>
+				</template>
+			</p>
 			<Radio v-model="view" class="geo-canvas-view" :data="VIEWS" />
 			<p class="sr-only" aria-live="polite">{{ announced }}</p>
 			<p
@@ -319,6 +347,7 @@ import {
 } from './geoCanvas/scene';
 import type {
 	GeoCanvasModel,
+	GeoCanvasPhoto,
 	GeoChangeEvent,
 	GeoHitEvent,
 	GeoNodeClickEvent,
@@ -403,6 +432,21 @@ function pickChoice(geo: GeoItem) {
 	machine.submit();
 }
 const matches = shallowRef<Match[]>([]);
+/** Place of the background photo: the last match, else the host's geo, else the user's city. */
+const photoPath = computed<string>(
+	(last) => matches.value[0]?.geo.path || last || props.geoPath || userGeo.value?.path || '',
+);
+const photo = shallowRef<GeoCanvasPhoto | null>(null);
+const photoLoaded = ref('');
+async function loadPhoto() {
+	const path = photoPath.value;
+	if (!path) return;
+	const next = await fetch(`/api/geo/image/${path}`)
+		.then((r) => (r.ok ? r.json() : null))
+		.catch(() => null); // decoration only: never an error state
+	if (path === photoPath.value) photo.value = next;
+}
+watch(photoPath, loadPhoto);
 /** The user pressed Enter for this text. An auto search (debounce) with no match stays silent. */
 const submitted = ref(false);
 const reply = computed(() => {
@@ -1261,6 +1305,7 @@ onMounted(async () => {
 		themeObserver.observe(el, { attributes: true, attributeFilter: ['class'] });
 	}
 	frame = requestAnimationFrame(loop);
+	void loadPhoto();
 	if (props.autofocus) inputEl.value!.focus();
 	translatable.value = canTranslate();
 	browserOnline.value = navigator.onLine;

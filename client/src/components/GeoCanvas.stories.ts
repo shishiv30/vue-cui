@@ -15,6 +15,13 @@ function mockGeoApi() {
 	const routes: [RegExp, (m: RegExpMatchArray) => unknown][] = [
 		[/^\/api\/geo\/manifest/, () => mock.geoManifest],
 		[/^\/api\/geo\/pack\/TX/, () => mock.geoPack],
+		[
+			/^\/api\/geo\/image\/tx/,
+			() => ({
+				src: 'https://picsum.photos/seed/austin/1280/720',
+				credit: { author: 'Lorem Picsum', href: 'https://picsum.photos' },
+			}),
+		],
 		[/^\/api\/geo\/profile\/(.+)$/, (m) => (mock.profiles as Record<string, unknown>)[m[1]]],
 		[/^\/api\/school\/manifest/, () => mock.schoolManifest],
 		[/^\/api\/school\/pack\/TX/, () => mock.schoolPack],
