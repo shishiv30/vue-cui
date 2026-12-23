@@ -20,6 +20,8 @@ export type ReplyOutcome = {
 	error?: 'network' | 'translate' | null;
 	/** The browser refused the user's location. */
 	userGeoDenied?: boolean;
+	/** A kind of place in a whole state ("gym in Texas") with no point to measure from. */
+	needCity?: boolean;
 	/** The NLP tagger was not available. */
 	nlpFailed?: boolean;
 };
@@ -210,6 +212,8 @@ function plan(parsed: Parsed, outcome: ReplyOutcome) {
 	};
 	const near = dims.find((c) => c.dimension!.derive === 'userLocation');
 	const poi = dims.find((c) => c.dimension!.poi);
+	const school = dimOf('school');
+	if (school) links.school = [link('', school)];
 	const radius = dimOf('radius');
 	const metric = live.find((c) => c.metric);
 	if (poi?.dimension?.poi) {
@@ -246,9 +250,11 @@ function plan(parsed: Parsed, outcome: ReplyOutcome) {
 	else if (changed && names.length)
 		open('change', { orig: changed.label }, { orig: [link(changed.label, changed)] });
 	else if (dimOf('midpoint') && names.length > 1) open('midpoint');
-	else if (poi && !bare) open('poi');
+	else if (poi && !bare && !outcome.needCity) open('poi');
 	else if (radius && !bare) open('travel');
-	else if (dimOf('school') && !bare) open('school');
+	else if (school && !bare) open('school');
+	// A POI or school with no place and no location: ask, never guess.
+	else if (bare && (poi || school)) open('needLocation');
 	else if (near) open('nearMe');
 	else if (names.length > 1) open('multi');
 	else if (metric && !bare) open('metric');
@@ -277,6 +283,7 @@ function plan(parsed: Parsed, outcome: ReplyOutcome) {
 		(c) => c.dimension!.needs && c.dimension!.derive !== 'userLocation',
 	);
 	if (hasConflict(live)) why('conflict', {});
+	else if (outcome.needCity) why('needCity', {});
 	else if (near && outcome.userGeoDenied) why('locationDenied', {});
 	else if (choice) {
 		const other = choice.choices!.find((g) => g.path !== choice.geo?.path);
@@ -316,12 +323,13 @@ function plan(parsed: Parsed, outcome: ReplyOutcome) {
 			{ unsupported: linkList(some.map((c) => link(c.label.toLowerCase(), c))) },
 		);
 	}
-	if (opener!.key === 'needPlace') reason = null;
+	const isAsking = ['needPlace', 'needLocation'].includes(opener!.key);
+	if (isAsking) reason = null;
 
 	// Next step (not for a reply that asks for a place).
 	let next: Pick | null = null;
 	const count = outcome.resultCount;
-	if (opener!.key === 'needPlace') next = null;
+	if (isAsking) next = null;
 	else if (count === 0) next = { key: 'resultNone', slots, links };
 	else if (count != null && count >= 3) next = { key: 'resultMany', slots, links };
 	else if (count != null && typed.length > count) next = { key: 'resultFew', slots, links };

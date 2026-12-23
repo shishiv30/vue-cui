@@ -17,7 +17,7 @@ import {
 	unpackGeoRows,
 } from '../../helpers/geoQuery.js';
 import { nearestAnchorSite } from '../../helpers/poiSearch.js';
-import { matchSchoolName } from '../../helpers/schoolSearch.js';
+import { matchSchoolName, pickSchool } from '../../helpers/schoolSearch.js';
 import { tagText } from '../../client/src/components/geoCanvas/tagger.js';
 import { allPoiRows } from '../utils/poiRows.js';
 import { allSchoolRows } from '../utils/schoolRows.js';
@@ -42,7 +42,7 @@ export function loadLookups(index) {
 	return {
 		findGeo,
 		async findSchool(q) {
-			return matchSchoolName(allSchoolRows(), q)[0];
+			return pickSchool(matchSchoolName(allSchoolRows(), q), q.name ?? []);
 		},
 		async anchorPlace(name, near) {
 			const row = nearestAnchorSite(allPoiRows(), name, near ?? undefined);

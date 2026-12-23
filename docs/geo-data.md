@@ -280,8 +280,19 @@ A full-screen canvas report for one free-text query (REQ-20261207-geo-canvas). T
   - **"Near" phrases (one matcher):** `PROXIMITY_CUES` in `data/comps/geoCanvasVocab.js` (near / weak / scoped / self / work / employer) is the only cue list. The Near Me words are built from it; `helpers/geoCanvas/proximity.ts` (`proximityHits`) reads every cue once, inside its clause, after the filters (§2) and before places (§3). Kind of target, first match wins: school (`schoolTargetAt`, any case, "high" needs "school") > employer (anchor with `poi.workplace`, the location is asked) > self / work place without employer ("me", "my office": Near Me, location asked) > POI (category, brand or named anchor, no location). A place name stays a place ("near Round Rock").
   - A school hit claims its words, so no place comes from them ("Austin" in "near austin high school"). Negation reuses the want score (`wantOf`), no list of its own: a negated hit is struck or absent and asks for nothing (no POI, no school or location lookup in `runtimePlace.ts`).
   - Guards: `in` / `on` / `at` are cues only before a school, "me" or a work place ("homes on Main St" is not a POI); `around` / `by` take a kind of place, never a bare name or a number ("by price", "around 700k"); "by" plus a travel mode is travel; "close to me and a gym" gives the gym the same cue. Travel phrases keep the `TRAVEL` path. The "Near" dimension chip keeps its four words (`near`, `nearby`, `around`, `close to`).
-  - Runtime place (`runtimePlace.ts`): the user's location is asked only for a live Near Me chip or a live employer anchor; a named place ("near Harker") needs none. A school search always has a geo: the typed place or state ("… in TX", "… in Austin"), else the city of the nearest school with that full name (`/api/school/find`, the user's location asked), else the user's city. Location unknown: the best name match, the bigger school first. A named school or workplace lists every match in the area / nearest city.
+  - Runtime place (`runtimePlace.ts`): a POI (named or a kind), a school or Near Me with no typed place asks for the user's location. A typed place or state never does, except a kind of place in a whole state. Location unknown: nothing is guessed (source `locate`, reply `needLocation`), except a school whose full name is unique (`pickSchool`): its own city. Located: the workplace site or the full-name school nearest the user, else the user's city.
 - **Filter links:** `/property/<geo path>?<query>` from `getQueryStringByFilter` (`helpers/filter.ts`). A combined link drops a min price above the typed max.
+- **Search paths** (REQ-20261222-geo-search-paths):
+
+  | Query                   | Order of the POIs              | Links                |
+  | ----------------------- | ------------------------------ | -------------------- |
+  | Place only              | -                              | place                |
+  | POI or school only      | nearest the user               | POI / school only    |
+  | Place + POI             | nearest the place center       | place + POI / school |
+  | State + a kind of place | nearest the user in that state | else ask for a city  |
+  - Place: `/property/<geo path>`. POI or workplace: `/property/search?ne&sw&zoom&poi[]=<id>` (`poiHref`). School: `/property/<st>/<city>/<id>_school` (`schoolHref`). All keep the listing filters. A place link never carries `poi[]`.
+  - Distances start at `poiCenter` (`helpers/poiSearch.ts`). A kind of place lists the nearest 10 within 10 mi. A named one ranks researched offices, then the name match, then distance, and lists every site in the best one's city (in a state: all, up to 50). A named POI is searched within 40 km of the typed place.
+
 - **Accessibility:** focusable buttons mirror the chips, the status line is `aria-live`, and `prefers-reduced-motion` turns the animation off.
 
 ## Geo profile API

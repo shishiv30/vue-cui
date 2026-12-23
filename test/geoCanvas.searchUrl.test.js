@@ -167,3 +167,21 @@ test('search url: new build after year', () =>
 		searchUrl('search new build after 2025 nearby austin 3b 2b'),
 		'/property/tx/austin?bed=3_&bath=2_&year=2025_',
 	));
+
+test('a question about any house is the plain city search', async () => {
+	const index = await loadIndex();
+	for (const q of [
+		'Is there a house closer to Austin?',
+		'Is there any house near Austin?',
+		'Are there houses close to Austin?',
+		'Are there any houses near Austin?',
+	]) {
+		const parsed = extractQuery(q, null, index);
+		const geo = parsed.chips.find((c) => c.kind === 'place' && !c.supersededBy)?.geo;
+		assert.deepEqual(
+			buildFilterLinks(parsed, geo).map((l) => l.href),
+			['/property/tx/austin'],
+			q,
+		);
+	}
+});

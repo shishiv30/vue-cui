@@ -202,6 +202,16 @@ export function hasFullName(r: SchoolRow, name: string[]): boolean {
 	return name.every((w) => own.includes(` ${norm(w)} `));
 }
 
+/** The best school of a name search, and whether it is the only one with that full name. */
+export type SchoolMatch = { school: SchoolRow; isOnly: boolean };
+
+/** Best of `rows` (best first, as `matchSchoolName` returns them). */
+export function pickSchool(rows: SchoolRow[], name: string[]): SchoolMatch | undefined {
+	if (!rows.length) return undefined;
+	const full = rows.filter((r) => hasFullName(r, name));
+	return { school: rows[0], isOnly: full.length === 1 && full[0] === rows[0] };
+}
+
 /** Schools of an area matching the query, best rated first (unrated last, then by name). */
 export function searchSchools(
 	rows: SchoolRow[],

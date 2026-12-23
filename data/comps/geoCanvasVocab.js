@@ -1799,7 +1799,7 @@ export const STOP_WORDS =
 
 /**
  * Phrases that carry no filter: a word that is only a noun here, not a wish.
- * "how much house can I afford", "buy a house", "I just sold my house" (the user's own sale).
+ * "how much house can I afford", "buy a house", "is there a house", "I just sold my house" (the user's own sale).
  */
 export const PLAIN_PHRASES = [
 	// Place-priority cues (WANT_CUES), not a "best" metric.
@@ -1809,6 +1809,11 @@ export const PLAIN_PHRASES = [
 	'how much house',
 	'buy a house',
 	'buying a house',
+	// A question about any home, not the single family type.
+	'is there a house',
+	'is there any house',
+	'are there houses',
+	'are there any houses',
 	'i just sold my house',
 	'i sold my house',
 	// Noun phrases whose words look like a filter but are not one.

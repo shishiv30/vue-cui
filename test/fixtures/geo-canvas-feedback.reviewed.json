@@ -366,5 +366,32 @@
 		},
 		"approved": true,
 		"reviewedBy": "claude"
+	},
+	{
+		"id": "6d3f0b79-e4d5-4282-add9-a7b8c6aaf47b",
+		"query": "Is there a house closer to Austin?",
+		"verdict": "parser-bug",
+		"reason": "\"Austin?\" was read as a workplace (3 mi POI): the ? stayed on the near target; user: expects the plain Austin city search, no home type",
+		"confidence": "high",
+		"cause": "fixed",
+		"expected": {
+			"places": [
+				{
+					"path": "tx/austin",
+					"live": true,
+					"stance": null,
+					"span": [
+						27,
+						33
+					]
+				}
+			],
+			"filters": {},
+			"metrics": [],
+			"dims": [
+				"proximity"
+			]
+		},
+		"reviewedBy": "claude"
 	}
 ]

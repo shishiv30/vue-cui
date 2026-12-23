@@ -152,23 +152,23 @@ for (const r of good) {
 				.map((p) => (r.input.tagged ? p.path : `${p.path}:${p.stance}`))
 				.sort();
 		const { now, source } = await replayQuery(r.input.query, index, lookups);
-		if (source === 'anchor' || source === 'user') return t.skip('needs the user location');
+		if (['anchor', 'user', 'locate'].includes(source)) return t.skip('needs the user location');
 		assert.deepEqual(live(now), live(r.output));
 	});
 }
 
 // Fixed bad feedback: the school name gives the place (canvas lookups on local data).
-for (const [query, path] of [
+for (const [query, path, near] of [
 	['find the property close to the Elsa England Elementary School', 'tx/austin'],
 	['I want to buy a house nearby Elsa England Elementary School', 'tx/austin'],
 	// No "School": the name is still a school, not the towns Elsa, TX and England, AR.
 	['affordable home near Elsa England Elementary', 'tx/austin'],
-	// A partial name takes the best match, not a longer word (Elsanor, AL).
-	['find the House nearby Elsa Elementary School', 'tx/austin'],
+	// A partial name takes the match nearest the user, not a longer word (Elsanor, AL).
+	['find the House nearby Elsa Elementary School', 'tx/austin', 'Austin TX'],
 ]) {
 	test(`feedback fixed: ${query}`, async () => {
 		lookups ??= loadLookups(index);
-		const { now, source } = await replayQuery(query, index, lookups);
+		const { now, source } = await replayQuery(query, index, lookups, near);
 		assert.equal(source, 'school');
 		assert.deepEqual(
 			now.places.filter((p) => p.live).map((p) => p.path),

@@ -180,9 +180,7 @@
 		color: var(--gc-muted);
 		cursor: pointer;
 
-		// Listening: the canvas draws the typing wave here; the button stays as the stop target.
-
-		// Typing: the mic hides and three bouncing dots take its place.
+		// Typing or listening: the mic hides and three bouncing dots take its place.
 		.geo-canvas-typing {
 			display: none;
 			gap: 3px;
@@ -204,9 +202,12 @@
 			}
 		}
 
-		&.typing {
+		// Listening (.active): the dots stay clickable, to stop.
+		&.typing:not(.active) {
 			pointer-events: none;
+		}
 
+		&.typing {
 			.icon-microphone {
 				display: none;
 			}
@@ -385,12 +386,46 @@
 		}
 	}
 
-	// Good / Bad rating of the finished interpretation (feedback loop, phase 1).
-	.geo-canvas-rate {
+	// Bottom left corner: input language + rating, level with the view tabs on the right.
+	.geo-canvas-corner {
 		position: absolute;
 		bottom: 0;
 		left: var(--geo-canvas-gap-md);
-		z-index: 2;
+		z-index: 3;
+		display: flex;
+		gap: var(--geo-canvas-gap-sm);
+		align-items: center;
+	}
+
+	// Compact select: as wide as the picked language; the label is for screen readers.
+	.geo-canvas-lang {
+		width: fit-content;
+		background: transparent;
+
+		> label {
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+		}
+
+		> select {
+			field-sizing: content;
+			height: var(--comp-size-1);
+			padding: 0 var(--geo-canvas-gap-xl) 0 var(--geo-canvas-gap-sm);
+			border: 0;
+			box-shadow: none;
+			font-size: var(--font-size-6);
+			color: var(--gc-fg);
+		}
+
+		> i {
+			right: var(--geo-canvas-gap-sm);
+		}
+	}
+
+	// Good / Bad rating of the finished interpretation (feedback loop, phase 1).
+	.geo-canvas-rate {
 		display: flex;
 		gap: var(--geo-canvas-gap-sm);
 		align-items: center;

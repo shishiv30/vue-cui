@@ -169,3 +169,12 @@ Training log for `data/comps/geoCanvasVocab.js`. Cases: `test/geoCanvas.vocab.ca
 - Partial school name takes the best match (user decision): `bestFirst` in `helpers/schoolSearch.ts`.
 - Several schools of that name: the nearest to the user's location first; unknown location: the bigger one.
 - A named school or workplace lists every match in the area / nearest city, no cap. Category searches and unnamed school lists keep their caps.
+
+## Round feedback-4: "closer to Austin?"
+
+- Report "Is there a house closer to Austin?" (translated from Chinese) gave the POI chip "Near Austin · 3 mi" instead of the plain `Near` chip.
+- Cause: `STOP` (`helpers/geoCanvas/spans.ts`) did not end a near target at `?` or `!`, so "Austin?" did not match the place "Austin" and became a workplace name.
+- Fix: `STOP` ends at the same punctuation as `CLAUSE` (`? ! …` added).
+- User decision: this query is the plain city search (`/property/tx/austin`). "is there a house" / "are there any houses" joined `PLAIN_PHRASES`: any home, no single family filter.
+- Cases: 3 (`round: 'feedback-4'`).
+- URL test: `test/geoCanvas.searchUrl.test.js`.

@@ -726,4 +726,23 @@ export default [
 		dims: ['google'],
 		places: [],
 	},
+	{
+		round: 'feedback-4',
+		q: 'Is there a house closer to Austin?',
+		filter: {},
+		dims: ['near'],
+		places: ['tx/austin'],
+	},
+	{
+		round: 'feedback-4',
+		q: 'any homes near Dallas!',
+		dims: ['near'],
+		places: ['tx/dallas'],
+	},
+	{
+		round: 'feedback-4',
+		q: 'any homes near Google?',
+		dims: ['google'],
+		places: [],
+	},
 ];

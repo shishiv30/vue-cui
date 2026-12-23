@@ -886,5 +886,37 @@
 		},
 		"source": "parser-bug",
 		"id": "9f290a60-20d1-4eb6-8c11-42af567d3859"
+	},
+	{
+		"q": "Is there a house closer to Austin?",
+		"filter": {},
+		"metrics": [],
+		"dims": [
+			"proximity"
+		],
+		"places": [
+			"tx/austin"
+		],
+		"stances": {},
+		"expected": {
+			"places": [
+				{
+					"path": "tx/austin",
+					"live": true,
+					"stance": null,
+					"span": [
+						27,
+						33
+					]
+				}
+			],
+			"filters": {},
+			"metrics": [],
+			"dims": [
+				"proximity"
+			]
+		},
+		"source": "parser-bug",
+		"id": "6d3f0b79-e4d5-4282-add9-a7b8c6aaf47b"
 	}
 ]

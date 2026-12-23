@@ -22,8 +22,9 @@ export function compare(expect, now, source) {
 	for (const d of expect.dims || []) if (!now.dims.includes(d)) out.push(`dim ${d} missing`);
 	for (const m of expect.metrics || [])
 		if (!now.metrics.includes(m)) out.push(`metric ${m} missing`);
-	// An anchor place ("my workplace") follows the user's location: not asserted.
-	if (source !== 'anchor' && expect.places) {
+	// An anchor place ("my workplace") follows the user's location, and `locate` asks for it: not
+	// asserted (the record's location is not kept).
+	if (source !== 'anchor' && source !== 'locate' && expect.places) {
 		const got = now.places
 			.filter((p) => p.live)
 			.map((p) => p.path)

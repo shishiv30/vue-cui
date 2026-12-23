@@ -270,12 +270,6 @@ export function createScene(
 		phase = next;
 	}
 
-	// Voice input on: the input row shows the typing wave until it stops.
-	let listening = false;
-	function setListening(on: boolean) {
-		listening = on;
-	}
-
 	/** Mirror the input: keep birth times of unchanged chars so only new ones animate in. */
 	function setRaw(value: string, start: number, end: number, now: number) {
 		const old = rawText;
@@ -1144,7 +1138,7 @@ export function createScene(
 			drawStats();
 			drawRowBusy(0, phase === 'matching' || phase === 'propagating' ? 'spin' : null, now);
 			drawRowBusy(1, phase === 'converting' ? 'spin' : null, now);
-			drawRowBusy(2, listening || (phase === 'typing' && recent) ? 'wave' : null, now);
+			drawRowBusy(2, phase === 'typing' && recent ? 'wave' : null, now);
 			drawRaw(now);
 			drawBench(now);
 			drawActive(now);
@@ -1191,7 +1185,6 @@ export function createScene(
 		nodeAt,
 		resize,
 		setPhase,
-		setListening,
 		setMode,
 		setRaw,
 		setParsed,
