@@ -1,10 +1,20 @@
 # App: home valuation
 
-| Doc      | Build | Owner                 | Depends on    | Updated    |
-| -------- | ----- | --------------------- | ------------- | ---------- |
-| approved | todo  | application-developer | WF-09, APP-01 | 2026-12-23 |
+| Doc    | Build | Owner                 | Depends on                   | Updated    |
+| ------ | ----- | --------------------- | ---------------------------- | ---------- |
+| review | todo  | application-developer | source project from the user | 2026-12-24 |
 
 First real user of the workflow engine. The earlier requirement had this page out of scope; this project brings it in.
+
+## Changed by the user (2026-12-24)
+
+Paused until the user introduces the source project. The rest of this page is the older plan.
+
+- `permitAvm` is an internal SOA field: the SOA gives no estimate for that home. It does not limit our own calculator.
+- The estimate is our own, computed in the browser by pure functions from another project.
+- Input: the target home's details, set by the user, and the nearby homes the user picks to compare.
+- It shows only after that input, never by default on a listing.
+- `GET /api/value/get` (built) is then not needed. Decide on removing it when the calculator starts.
 
 ## Known
 

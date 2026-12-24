@@ -108,15 +108,15 @@ Runs beside Phase 1. Independent of login and workflow.
 
 ## Phase 6: Apps
 
-| Task   | What                                         | Needs                    | Status  |
-| ------ | -------------------------------------------- | ------------------------ | ------- |
-| APP-01 | [Lead](../apps/lead.md)                      | API-02, ACC-01           | todo    |
-| APP-02 | Verify the value service                     | access                   | done    |
-| APP-03 | [Valuation](../apps/valuation.md)            | WF-09, APP-01, APP-02    | todo    |
-| APP-04 | Verify the rates service                     | host and auth rule       | blocked |
-| APP-05 | [Rate estimate](../apps/rates.md)            | WF-09, APP-04            | blocked |
-| APP-06 | Homeowner adapter (gRPC)                     | SOA-05, package approval | todo    |
-| APP-07 | [Claim and owner page](../apps/homeowner.md) | ACC-09, APP-02, APP-06   | todo    |
+| Task   | What                                         | Needs                        | Status  |
+| ------ | -------------------------------------------- | ---------------------------- | ------- |
+| APP-01 | [Lead](../apps/lead.md)                      | API-02, ACC-01               | todo    |
+| APP-02 | Verify the value service                     | access                       | done    |
+| APP-03 | [Valuation](../apps/valuation.md)            | source project from the user | later   |
+| APP-04 | Verify the rates service                     | host and auth rule           | blocked |
+| APP-05 | [Rate estimate](../apps/rates.md)            | WF-09, APP-04                | blocked |
+| APP-06 | Homeowner adapter (gRPC)                     | SOA-05, package approval     | todo    |
+| APP-07 | [Claim and owner page](../apps/homeowner.md) | ACC-09, APP-02, APP-06       | todo    |
 
 ## Before each sub-project
 

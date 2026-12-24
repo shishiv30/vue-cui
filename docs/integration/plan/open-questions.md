@@ -41,6 +41,6 @@ Asked when the sub-project starts. The recommendation comes first. Move an answe
 ## Apps
 
 - [ ] Rates service: which host, and does it accept our key? **Blocks APP-04, APP-05**
-- [ ] Value service: it forbids showing the value for all 126 listings checked. Ask its owner (recommended) / keep the page empty
+- [x] Value service forbids showing its value: not used. We compute our own estimate in the browser (user, 2026-12-24)
 
 Business questions are in each app doc under "Decide at kickoff": [lead](../apps/lead.md), [valuation](../apps/valuation.md), [rates](../apps/rates.md), [homeowner](../apps/homeowner.md). Platform questions: [tracking](../platform/tracking.md), [experiments](../platform/experiments.md).

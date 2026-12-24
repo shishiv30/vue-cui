@@ -29,7 +29,7 @@ function mockGeoApi() {
 		[/^\/api\/poi\/pack\/TX/, () => mock.poiPack],
 		[/^\/api\/poi\/city\/tx\/austin/, () => mock.poiCity],
 		[/^\/api\/poi\/nearby/, () => ({ places: [] })],
-		[/^\/api\/poi\/anchor/, () => ({ rows: [] })],
+		[/^\/api\/poi\/search/, () => ({ rows: [] })],
 		[/^\/api\/geo-canvas\/feedback/, () => ({ ok: true })],
 	];
 	window.fetch = async (input, init) => {
