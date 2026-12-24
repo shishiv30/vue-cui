@@ -206,13 +206,13 @@ function toPageState(classified: ClassifiedPage, data: Record<string, unknown> |
 	const kind = classified.action === 'sitemap' ? 'sitemap' : classified.action;
 	const pageData = ui?.data;
 	const geoPage = classified.action === 'search' || classified.action === 'trends';
-	const page = {
-		title,
-		marker: 'vue-property',
-		kind,
+	const chrome = {
 		header: pageData?.header ?? headerComponent?.data ?? null,
 		footer: pageData?.footer ?? footerComponent?.data ?? null,
 		breadcrumb: pageData?.breadcrumb ?? data?.breadcrumb ?? null,
+	};
+	// The one list of page fields that `uiData.data` repeats: add new fields here.
+	const content = {
 		// A config may send its own groups (home); otherwise they come from the link components.
 		groups:
 			classified.action === 'search' || classified.action === 'trends'
@@ -242,6 +242,13 @@ function toPageState(classified: ClassifiedPage, data: Record<string, unknown> |
 		trends: classified.action === 'trends' ? (pageData?.trends ?? null) : null,
 		nearby: geoPage ? (pageData?.nearby ?? []) : [],
 		geoPath: classified.action === 'search' ? ((pageData?.geoPath as string) ?? null) : null,
+	};
+	const page = {
+		title,
+		marker: 'vue-property',
+		kind,
+		...chrome,
+		...content,
 		// `<link rel="canonical">` path; the SSR shell falls back to the request path without query.
 		canonical: (pageData?.canonical as string) || null,
 		// `noindex` for urls that must stay out of the index; the SSR shell adds the robots meta.
@@ -262,22 +269,9 @@ function toPageState(classified: ClassifiedPage, data: Record<string, unknown> |
 				data: {
 					...ui.data,
 					kind: page.kind,
-					groups: page.groups,
-					articles: page.articles,
-					articleTotalCount: page.articleTotalCount,
-					filters: page.filters,
-					detail: page.detail,
-					heading: page.heading,
-					boundaryKey: page.boundaryKey,
-					poi: page.poi,
-					market: page.market,
-					trends: page.trends,
-					nearby: page.nearby,
-					geoPath: page.geoPath,
+					...content,
 					status: page.status,
-					header: page.header,
-					footer: page.footer,
-					breadcrumb: page.breadcrumb,
+					...chrome,
 				},
 			}
 		: null;
@@ -297,21 +291,8 @@ function toPageState(classified: ClassifiedPage, data: Record<string, unknown> |
 			data: {
 				geo: data?.geo ?? null,
 				kind: page.kind,
-				header: page.header,
-				footer: page.footer,
-				breadcrumb: page.breadcrumb,
-				groups: page.groups,
-				articles: page.articles,
-				articleTotalCount: page.articleTotalCount,
-				filters: page.filters,
-				detail: page.detail,
-				heading: page.heading,
-				boundaryKey: page.boundaryKey,
-				poi: page.poi,
-				market: page.market,
-				trends: page.trends,
-				nearby: page.nearby,
-				geoPath: page.geoPath,
+				...chrome,
+				...content,
 			},
 		},
 	};
