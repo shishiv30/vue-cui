@@ -51,4 +51,4 @@ The server loads the state and puts it in the page state, so the right step is i
 
 ## Limits today
 
-Sessions live in memory: a restart loses them, and they work on one server only. Before production use a shared store (API-05).
+Sessions live in memory: a restart loses them, and they work on one server only. That is accepted for one machine (user, 2026-12-24). A second machine needs a shared store (API-05).

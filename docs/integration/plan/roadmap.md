@@ -54,13 +54,13 @@ Runs beside Phase 1. Independent of login and workflow.
 
 ## Phase 2: API base ([guide](../api/guide.md))
 
-| Task   | What                              | Needs             | Status |
-| ------ | --------------------------------- | ----------------- | ------ |
-| API-01 | Result, error codes, HTTP answers | SOA-05            | done   |
-| API-02 | Origin, content type, rate limit  | —                 | done   |
-| API-03 | Session hardening                 | —                 | done   |
-| API-04 | Browser helper                    | API-01            | done   |
-| API-05 | Shared session store              | before production | todo   |
+| Task   | What                              | Needs          | Status |
+| ------ | --------------------------------- | -------------- | ------ |
+| API-01 | Result, error codes, HTTP answers | SOA-05         | done   |
+| API-02 | Origin, content type, rate limit  | —              | done   |
+| API-03 | Session hardening                 | —              | done   |
+| API-04 | Browser helper                    | API-01         | done   |
+| API-05 | Shared session store              | second machine | later  |
 
 ## Phase 3: Account ([guide](../account/guide.md))
 
@@ -133,7 +133,7 @@ Runs beside Phase 1. Independent of login and workflow.
 | SOA enums reach into the geo canvas parser | Own step (SOA-07) with `eval:geo`                    |
 | Test accounts come late                    | Only Phase 3 and leads wait. Phases 1, 2 and 4 go on |
 | Engine grows too big                       | It grows only when a real workflow needs it          |
-| Sessions are lost on restart               | Fine for the demo. API-05 before production          |
+| Sessions are lost on restart               | Accepted: one machine (user, 2026-12-24)             |
 
 ## Old tickets
 

@@ -25,7 +25,7 @@
 - **Server** (`server/`, TypeScript, Express): `index.ts` is the entry. The request goes through middleware (`middleware/`), then routes (`routes/`), then config-driven controllers (`controllers/`, `BaseController` + `configBase.ts`: `beforeGet` / `get` / `preload`), then page models (`page/`: header, footer, filter and links models). Vue SSR (`client/src/entry-server.ts`) renders into the HTML shell `client/src/index.html`. SOA upstreams are proxied in `routes/api.soa.*.ts`.
 - **Mapping** (`helpers/`): pure transforms from upstream data to UI models. Seed and mock payloads live in `data/`.
 - **Vue app and library** (`client/src/`): `components/` (`<Name>.vue`, `<name>Model.ts`, `<Name>.stories.ts`), `directives/`, `pages/`, `router.ts`, `store.ts` (Pinia), and `lib/index.ts` (the public exports).
-- **Client utilities** (`client/src/utils/`): the event bus (`event.ts`), dev log (`log.ts`), browser caches and `fetchJson.ts`. The old `data-role` runtime (`client/js/`) is gone; date and time pickers will be Vue components (`notes/requirements/REQ-20261219-datetime-pickers.md`).
+- **Client utilities** (`client/src/utils/`): the event bus (`event.ts`), dev log (`log.ts`), browser caches and `fetchJson.ts`. The old `data-role` runtime (`client/js/`) is gone; `DatePicker.vue` exists, time and datetime pickers are not built (`notes/requirements/REQ-20261219-datetime-pickers.md`).
 - **CSS** (`client/scss/`): one global stylesheet, `index.scss`.
 
 ## Folder ownership

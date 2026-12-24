@@ -36,7 +36,7 @@ Asked when the sub-project starts. The recommendation comes first. Move an answe
 
 ## Production
 
-- [ ] Shared session store: Redis (recommended) / the database we have / one server only
+- [x] Shared session store: not now. One server, sessions in memory (user, 2026-12-24)
 
 ## Apps
 
