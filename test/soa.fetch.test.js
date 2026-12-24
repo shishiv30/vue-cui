@@ -4,7 +4,7 @@
  */
 import { afterEach, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
-import config from '../server/config.js';
+import config from '../server/soa/config.js';
 import { fetchFromSoa, parseSoaText } from '../server/controllers/realestate.js';
 import { getSoaLogs, runWithSoaLogs } from '../server/utils/requestLog.js';
 import {

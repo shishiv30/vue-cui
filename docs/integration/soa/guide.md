@@ -25,6 +25,8 @@ SOA-03 is built: `npm run fixtures:soa` records 10 cases (needs the upstream), `
 
 SOA-04 is built: `server/utils/requestLog.ts` holds the log. The SOA client adds its curls with `addSoaCurl`.
 
+SOA-05 is built: `server/soa/config.ts` and `client.ts`. `server/controllers/realestate.ts` only re-exports until SOA-09. Open check: a test image holds no `.env` file.
+
 ## Rules while moving
 
 - Move first, improve later. No behavior change in SOA-04 to SOA-08.

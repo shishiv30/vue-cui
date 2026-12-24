@@ -1,6 +1,6 @@
 # Upstream API docs
 
-One file per upstream used by the demo site (REQ-20261201-demo-site). Hosts live only in `.env.local`; docs show paths relative to the env var. Auth for all except geo-boundary: header `X-MData-Key: <SOA_API_KEY>`.
+One file per upstream used by the demo site (REQ-20261201-demo-site). Hosts live only in `server/soa/.env.local`; docs show paths relative to the env var. Auth for all except geo-boundary: header `X-MData-Key: <SOA_API_KEY>`.
 
 | Doc                                        | Env var                       | Endpoints                                   | Page sections                                                             |
 | ------------------------------------------ | ----------------------------- | ------------------------------------------- | ------------------------------------------------------------------------- |

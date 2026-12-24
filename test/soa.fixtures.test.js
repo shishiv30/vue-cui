@@ -1,6 +1,6 @@
 /**
  * Page output is unchanged: replay the recorded upstream responses (test/fixtures/soa, recorded by
- * `npm run fixtures:soa`), run the same loaders and compare. No network, no .env.local.
+ * `npm run fixtures:soa`), run the same loaders and compare. No network, no env files.
  */
 import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -25,8 +25,9 @@ let restoreConfig;
 before(async () => {
 	const restoreConsole = muteConsole();
 	const { default: config } = await import('../server/config.js');
+	const { default: soaConfig } = await import('../server/soa/config.js');
 	restoreConsole();
-	restoreConfig = stubConfig(config, STUB_CONFIG);
+	restoreConfig = stubConfig([config, soaConfig], STUB_CONFIG);
 });
 
 after(() => {

@@ -16,6 +16,12 @@ services:
         required: false
       - path: .env.local
         required: false
+      - path: server/soa/.env
+        required: false
+      - path: server/soa/.env.${NODE_ENV:-production}
+        required: false
+      - path: server/soa/.env.local
+        required: false
     environment:
       - NODE_ENV=${NODE_ENV}
       - PORT=${PORT}

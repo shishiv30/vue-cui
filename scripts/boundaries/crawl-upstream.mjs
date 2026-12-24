@@ -10,11 +10,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { performance } from 'node:perf_hooks';
-import dotenv from 'dotenv';
 import { initialGeoData, getGeoData } from '../../data/index.js';
 import { getGeoIds, getBoundaryKey, isBoundaryRings } from '../../helpers/geo.ts';
-
-dotenv.config({ path: '.env.local' });
+import soaConfig from '../../server/soa/config.ts';
 
 const OUT_DIR = 'data-out/boundaries/out';
 const MISS_FILE = 'data-out/boundaries/neighborhood-misses.txt';
@@ -23,9 +21,9 @@ const RETRIES = 2;
 const TIMEOUT_MS = 10000;
 const PROGRESS_EVERY = 500;
 const limit = parseInt(process.argv[2] || '', 10) || Infinity;
-const DOMAIN = (process.env.GEO_BOUNDARY_DOMAIN || '').replace(/\/$/, '');
+const DOMAIN = soaConfig.geoBoundaryDomain;
 if (!DOMAIN) {
-	throw new Error('GEO_BOUNDARY_DOMAIN not set in .env.local');
+	throw new Error('GEO_BOUNDARY_DOMAIN not set (server/soa/.env.local)');
 }
 
 /** Every neighborhood key, built the way the page builds it (getGeoIds -> getBoundaryKey). */

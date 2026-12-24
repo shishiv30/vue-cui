@@ -123,7 +123,7 @@ One 7 s outlier seen (single category). `SOA_TIMEOUT` covers it.
 ```ts
 // server/routes/api.soa.poi.ts (new, fetch only, REQ §4)
 import config from '../config.js';
-import { fetchFromSoa } from '../controllers/realestate.js';
+import { fetchFromSoa } from '../soa/client.js';
 
 export const POI_CATEGORY_IDS = '2,3,5,6';
 

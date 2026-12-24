@@ -40,11 +40,16 @@ export const CASES = {
 	boundary: { loader: 'boundary', key: '' },
 };
 
-/** Point the app config at stub values; returns a restore function. */
-export function stubConfig(config, values) {
-	const before = { ...config };
-	Object.assign(config, values);
-	return () => Object.assign(config, before);
+/** Point the app and SOA configs at stub values (each takes its own keys); returns a restore. */
+export function stubConfig(configs, values) {
+	const restores = configs.map((config) => {
+		const before = { ...config };
+		for (const key of Object.keys(config)) {
+			if (key in values) config[key] = values[key];
+		}
+		return () => Object.assign(config, before);
+	});
+	return () => restores.forEach((restore) => restore());
 }
 
 export const STUB_CONFIG = {

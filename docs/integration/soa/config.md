@@ -2,7 +2,7 @@
 
 | Doc      | Build | Owner                 | Depends on          | Updated    |
 | -------- | ----- | --------------------- | ------------------- | ---------- |
-| approved | todo  | application-developer | [design](design.md) | 2026-12-23 |
+| approved | doing | application-developer | [design](design.md) | 2026-12-23 |
 
 ## Decision
 
@@ -37,6 +37,10 @@ These are real leak risks, checked in the repo on 2026-12-23.
 | `docker-compose.yml`, `run-docker.sh`, `run-container.sh` | Read root env files                      | Also read `server/soa/.env.<mode>`                                                    |
 | `scripts/soa-reverse-proxy.js`, `scripts/boundaries/*`    | Read host names from root env            | Read them through `server/soa/config.ts`                                              |
 | `local-dev`, `create-api` skills                          | Name `.env.local` and `server/config.ts` | New path (team-config approval, charter §9)                                           |
+
+Done on 2026-12-23 (SOA-05), except the two skills (need approval) and one check: a test image must hold no `.env` file (Docker was not running). `docker-compose.yml` covers the two shell scripts, so they did not change.
+
+Any place that runs from files must move these names from its root `.env.<mode>` to `server/soa/.env.<mode>`. The root copies are no longer the place to edit.
 
 ## One key
 

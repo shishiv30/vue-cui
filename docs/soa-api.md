@@ -6,12 +6,12 @@ Short reference for the SOA APIs (Geoarea, Property, School, User, POI). Full sp
 
 ## Auth (all services)
 
-| Item            | Value                         |
-| --------------- | ----------------------------- |
-| **Auth header** | `X-MData-Key: <SOA_API_KEY>`  |
-| **Key in env**  | `SOA_API_KEY` in `.env.local` |
+| Item            | Value                                    |
+| --------------- | ---------------------------------------- |
+| **Auth header** | `X-MData-Key: <SOA_API_KEY>`             |
+| **Key in env**  | `SOA_API_KEY` in `server/soa/.env.local` |
 
-**Env vars (optional, in `.env.local`):**
+**Env vars (optional, in `server/soa/.env.local`):**
 
 | Var                           | Service                                                                                |
 | ----------------------------- | -------------------------------------------------------------------------------------- |
@@ -23,7 +23,7 @@ Short reference for the SOA APIs (Geoarea, Property, School, User, POI). Full sp
 | `MARKETSTATISTICS_API_DOMAIN` | Market statistics ([docs/api/marketstatistics.md](api/marketstatistics.md))            |
 | `SOA_TIMEOUT`                 | Upstream timeout in ms (default 5000). A slow call returns `null`, like any SOA error. |
 
-`fetchFromSoa` (`server/controllers/realestate.ts`) parse the body with `parseSoaText`: some upstreams send raw control characters inside JSON strings, which are replaced by spaces only when the first parse fails. Nearby searches (`/listings/nearbysearch/v2` GET, `/listings/nearbysoldsearch`) need `location=lat,lng`; `withLocation` in `api.soa.property.ts` builds it. **propertyId** (property record id, `mlsPublicRecordAssociation.id`) is the only id: card ids, `detail_<propertyId>` URLs, tracking and every property call (`/properties/{propertyId}/primary-listing`, `/histories`). `mapSOADataToMetadata` sets `metadata.propertyId` from it; the listing `id` is not used. The primary listing's `address` has lat / lng, `cityGeoId`, `countyGeoId`, `neighborhood{M,N,R}GeoId` and `zipCode`, so the detail "more" call needs no geoarea lookup.
+`fetchFromSoa` (`server/soa/client.ts`) parse the body with `parseSoaText`: some upstreams send raw control characters inside JSON strings, which are replaced by spaces only when the first parse fails. Nearby searches (`/listings/nearbysearch/v2` GET, `/listings/nearbysoldsearch`) need `location=lat,lng`; `withLocation` in `api.soa.property.ts` builds it. **propertyId** (property record id, `mlsPublicRecordAssociation.id`) is the only id: card ids, `detail_<propertyId>` URLs, tracking and every property call (`/properties/{propertyId}/primary-listing`, `/histories`). `mapSOADataToMetadata` sets `metadata.propertyId` from it; the listing `id` is not used. The primary listing's `address` has lat / lng, `cityGeoId`, `countyGeoId`, `neighborhood{M,N,R}GeoId` and `zipCode`, so the detail "more" call needs no geoarea lookup.
 
 ---
 
