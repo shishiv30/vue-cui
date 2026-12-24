@@ -15,6 +15,7 @@ import config from '../config.js';
 import { buildGeoPacks, GEO_PACK_FORMAT } from '../../helpers/geoQuery.js';
 import { getGeoIndex } from '../../helpers/geoIndex.js';
 import { locateGeo, toPoint } from '../utils/locateGeo.js';
+import { findAddress } from '../utils/addressMatch.js';
 import { sendResult } from '../utils/sendResult.js';
 import { fail, ok } from '../../helpers/types/result.js';
 import { getGeoData, getGeoImages } from '../../data/index.js';
@@ -238,6 +239,35 @@ router.get('/geo/locate', async (req, res, next) => {
 	} catch (error) {
 		next(error);
 	}
+});
+
+/**
+ * @openapi
+ * /geo/address:
+ *   get:
+ *     summary: A typed street we hold (a school or POI), as an address geo
+ *     parameters:
+ *       - { in: query, name: street, required: true, schema: { type: string } }
+ *       - { in: query, name: zip, schema: { type: string } }
+ *       - { in: query, name: city, schema: { type: string } }
+ *       - { in: query, name: state, schema: { type: string } }
+ *     responses:
+ *       200: { description: "`Geo` of kind address" }
+ *       400: { description: invalid_input }
+ *       404: { description: "not_found: not a street we hold" }
+ *     tags: [Geo]
+ */
+// A typed street may be the user's home: never logged or cached.
+router.get('/geo/address', (req, res) => {
+	res.set('Cache-Control', CACHE_CONTROL.NO_STORE);
+	const read = (value) => (typeof value === 'string' && value.length <= 120 ? value : '');
+	const { street, zip, city, state } = req.query;
+	const query = { street: read(street), zip: read(zip), city: read(city), state: read(state) };
+	if (!query.street || !(query.zip || (query.city && query.state))) {
+		return sendResult(res, fail('invalid_input'));
+	}
+	const found = findAddress(query);
+	sendResult(res, found ? ok(found) : fail('not_found'));
 });
 
 router.get('/geo/pack/:state', (req, res) => {

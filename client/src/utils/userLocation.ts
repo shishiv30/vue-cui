@@ -39,21 +39,29 @@ function toItem(geo: Geo): GeoItem {
 	};
 }
 
+/**
+ * The place around a point: `/api/geo/locate` (3 decimals), or offline the nearest center of the
+ * local index.
+ */
+export async function locatePoint(index: GeoIndex, lat: number, lng: number) {
+	const found = await getJson<{ city: Geo | null; best: Geo }>(
+		`/api/geo/locate?lat=${lat.toFixed(3)}&lng=${lng.toFixed(3)}`,
+	);
+	if (found) {
+		const place = toItem(found.city ?? found.best);
+		return index.items.find((item) => item.path === place.path) || place;
+	}
+	return (index.items.length && nearestGeo(index, lat, lng)?.city) || null;
+}
+
 export async function locateUser(
 	index: GeoIndex,
 ): Promise<{ state: string; city: GeoItem } | null> {
 	if (typeof navigator === 'undefined' || !navigator.geolocation) return null;
 	const { latitude: lat, longitude: lng } = (await position()).coords;
 	point = { lat, lng };
-	const found = await getJson<{ city: Geo | null; best: Geo }>(
-		`/api/geo/locate?lat=${lat.toFixed(3)}&lng=${lng.toFixed(3)}`,
-	);
-	const place = found && toItem(found.city ?? found.best);
-	const near = place
-		? { state: place.state, city: index.items.find((item) => item.path === place.path) || place }
-		: index.items.length
-			? nearestGeo(index, lat, lng)
-			: null;
+	const city = await locatePoint(index, lat, lng);
+	const near = city && { state: city.state, city };
 	if (near) sessionStorage.setItem(KEY, `${near.city.name} ${near.state}`);
 	return near;
 }

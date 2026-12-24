@@ -4,6 +4,7 @@
  */
 import { mergeFilter } from '../filter';
 import type { Parsed } from './extract';
+import { findTypedPlace } from './typedPlace';
 
 export const FEEDBACK_VERSION = 1;
 export const RAW_MAX = 500;
@@ -119,6 +120,8 @@ export function validateFeedback(
 	if (rating !== 'good' && rating !== 'bad') return null;
 	if (!input || !isStr(input.raw) || !input.raw.trim() || !isStr(input.query, RAW_MAX * 2))
 		return null;
+	// A typed point is the user's: no record of it, scrubbed or not.
+	if ([input.raw, input.query].some((text) => findTypedPlace(text)?.kind === 'point')) return null;
 	const searched = input.searched !== false;
 	const base = {
 		v: FEEDBACK_VERSION,
