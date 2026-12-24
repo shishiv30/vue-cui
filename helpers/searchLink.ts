@@ -124,3 +124,10 @@ export function parseLink(url: string, types = CONTENT_TYPES): Search | null {
 	if (box) search.box = box;
 	return search;
 }
+
+/** A search link of ours in its written form. Not a relative search path (no items) → null. */
+export function getSearchUrlByLink(url: unknown): string | null {
+	if (typeof url !== 'string' || url.length > 1000 || !/^\/(?![/\\])/.test(url)) return null;
+	const search = parseLink(url);
+	return search && !search.item ? buildLink(search) : null;
+}

@@ -3,12 +3,15 @@
 import { boundsAround } from '../../../helpers/schoolSearch.js';
 import { KM_PER_MILE } from '../../../helpers/geo.js';
 import { logStep } from '../../utils/requestLog.js';
+import { fail, ok } from '../../../helpers/types/result.js';
+import { upstreamFailure } from '../errors.js';
 import { withSchool } from '../../utils/schoolPlace.js';
 import { fetchFromSoa } from '../client.js';
 import config from '../config.js';
 import {
 	fromSoaFilter,
 	getSearchHousePayload,
+	toAddress,
 	toHistory,
 	toListing,
 	toListings,
@@ -72,6 +75,19 @@ export async function searchListingsByGeo(geo, filter = null) {
 
 export async function searchListingById(propertyId) {
 	return toListing(await searchPropertyListingInfoById(propertyId));
+}
+
+/** The zipcode of a listing, `ok(null)` when it has none; a failure when the service is down. */
+export async function searchZipcodeById(propertyId) {
+	let failed = null;
+	const onFail = (status) => (failed = { status });
+	const raw = await searchPropertyListingInfoById(propertyId, {}, { onFail }).catch(() => {
+		onFail();
+		return null;
+	});
+	if (failed) return failed.status === 404 ? ok(null) : upstreamFailure(failed.status);
+	const zipcode = String(toAddress(raw?.address)?.zipcode ?? '');
+	return /^\d{5}$/.test(zipcode) ? ok(zipcode) : ok(null);
 }
 
 export async function searchHistoryById(propertyId) {

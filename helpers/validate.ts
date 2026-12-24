@@ -8,3 +8,34 @@ export const isPrice = (value: unknown) => Number.isInteger(value) && (value as 
 export const isPassword = (value: unknown) => String(value).length >= 8;
 /** One-time code sent by email or SMS. */
 export const isCode = (value: unknown) => /^\d{6}$/.test(String(value));
+/** A home id as the urls carry it. */
+export const isPropertyId = (value: unknown): value is string =>
+	typeof value === 'string' && /^[\w-]{1,64}$/.test(value);
+export const isObject = (value: unknown): value is Record<string, unknown> =>
+	!!value && typeof value === 'object' && !Array.isArray(value);
+/** A real calendar day as `YYYY-MM-DD`. */
+export const isDay = (value: unknown) => {
+	if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+	const date = new Date(`${value}T00:00:00Z`);
+	return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value);
+};
+export type FieldRules = Record<string, (value: unknown) => boolean>;
+
+/**
+ * Checks a request body: every rule's field must pass, those in `optional` may be left out, and
+ * no other field may be there. `null`: the body is fine.
+ */
+export function getBadFieldsByBody(body: unknown, rules: FieldRules, optional: string[] = []) {
+	const source = isObject(body) ? body : {};
+	const bad: Record<string, string> = {};
+	for (const [name, rule] of Object.entries(rules)) {
+		const value = source[name];
+		if (value === undefined) {
+			if (!optional.includes(name)) bad[name] = 'required';
+		} else if (!rule(value)) bad[name] = 'invalid';
+	}
+	for (const name of Object.keys(source)) {
+		if (!Object.hasOwn(rules, name)) bad[name] = 'invalid';
+	}
+	return Object.keys(bad).length ? bad : null;
+}

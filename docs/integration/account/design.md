@@ -4,6 +4,15 @@
 | -------- | ----- | ------------------------------------- | ----------------------------- | ---------- |
 | approved | doing | application-developer, ui-ux-designer | [requirement](requirement.md) | 2026-12-24 |
 
+## Built (server)
+
+Built, not tested against the real service. Contract and points to confirm: [docs/api/user.md](../../api/user.md).
+
+- Routes: `server/routes/api.account.ts` (sign in, password, code, profile), `server/routes/api.saved.ts` (favorites, saved searches). Adapter `server/soa/user/`.
+- Every POST: `guard()`; every answer `private, no-store`. Login: new session id, workflows move along.
+- A code or link finishes only in the session that asked. The link page is `/?token=...`: the UI must post it to `/api/code/link` (or `/api/password/reset`), remove it from the address bar and send no referrer.
+- Waits: all UI, Google, password change (no known upstream call), favorite ids in page state.
+
 ## Pieces
 
 | Piece          | Where                          | Note                                                 |

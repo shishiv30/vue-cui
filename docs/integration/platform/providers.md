@@ -11,9 +11,11 @@ Not SOA: these are public platforms. They do not change when the SOA changes, so
 | Google sign-in | Login                    | Token check in the login route; client id in root env | todo (ACC-08) |
 | Apple sign-in  | Login                    | Same pattern                                          | later         |
 | Google Maps    | Map                      | Exists                                                | done          |
-| GA4            | Analytics                | One browser adapter, [tracking.md](tracking.md)       | todo          |
-| Split          | Feature flags, A/B tests | One server adapter, [experiments.md](experiments.md)  | todo          |
+| GA4            | Analytics                | One browser adapter, [tracking.md](tracking.md)       | needs id      |
+| Split          | Feature flags, A/B tests | One server adapter, [experiments.md](experiments.md)  | needs key     |
 | Email and SMS  | Codes                    | **None.** The user service sends them                 | n/a           |
+
+Config names and what an empty value does: [config.md](../../config.md).
 
 ## Rules
 

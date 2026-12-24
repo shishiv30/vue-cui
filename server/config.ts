@@ -24,6 +24,10 @@ const appHost = process.env.APP_HOST || defaultOrigin;
 const config = {
 	sessionSecret: process.env.SESSION_SECRET || '',
 	port,
+	/** Optional features: an empty value turns one off (docs/config.md). */
+	gaId: process.env.GA_ID || '',
+	splitApiKey: process.env.SPLIT_API_KEY || '',
+	googleLoginClientId: process.env.GOOGLE_LOGIN_CLIENT_ID || '',
 	domain: process.env.DOMAIN,
 	mode: NODE_ENV,
 	/** Local boundary files `{dir}/{key}` (JSON string[] of encoded polylines), read before the upstream. */

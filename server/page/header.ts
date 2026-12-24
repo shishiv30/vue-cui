@@ -1,7 +1,7 @@
 // @ts-nocheck
 import config from '../config.js';
 import { headerMock } from '../../client/src/components/headerModel.js';
-import { sessionUser } from '../middleware/session.js';
+import { sessionFavoriteIds, sessionUser } from '../middleware/session.js';
 import { CACHE_CONTROL } from '../utils/cacheControl.js';
 
 const APP_HOST = config.appHost || '';
@@ -50,11 +50,17 @@ export function headerData(linkTableOverride) {
 
 /**
  * First paint for a signed-in user: `user` and `header.user` (first name only) in the page state,
- * and no shared copy of the page. Anonymous: the state is returned as is.
+ * the favorite ids when the session has them, and no shared copy of the page. Anonymous: the state is returned as is.
  */
 export function withPageUser(req, res, state) {
 	const user = sessionUser(req);
 	if (!user) return state;
 	res.set('Cache-Control', CACHE_CONTROL.PRIVATE_PAGE);
-	return { ...state, user, ...(state?.header && { header: { ...state.header, user } }) };
+	const favoriteIds = sessionFavoriteIds(req);
+	return {
+		...state,
+		user,
+		...(favoriteIds && { favoriteIds }),
+		...(state?.header && { header: { ...state.header, user } }),
+	};
 }

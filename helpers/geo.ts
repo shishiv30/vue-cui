@@ -238,6 +238,23 @@ export function searchCenterByGeo(geo: any, data: any) {
 	return searchGeoByPath(path, data);
 }
 
+/**
+ * The zipcode of a geo path in the local data: the zip itself on a zip path, else the zip of the
+ * city or neighborhood that is nearest to its center. Null when the data has none.
+ */
+export function searchZipcodeByPath(path: string, data: any): string | null {
+	const geo = getGeoByPath(path);
+	if (!geo) return null;
+	const record = searchGeoByPath(path, data) ?? searchCenterByGeo(geo, data);
+	if (!record) return null;
+	if (record.zipcode) return record.zipcode;
+	const near = (data.zipcode ?? [])
+		.filter((zip: any) => record.zips?.includes(zip.zipcode))
+		.map((zip: any) => ({ zipcode: zip.zipcode, away: metersBetween(record, zip) }))
+		.sort((a: any, b: any) => a.away - b.away);
+	return near[0]?.zipcode ?? null;
+}
+
 /** Geo types with a native schools input upstream (top-rated by geo; docs/api/geo-sections.md). */
 export const SCHOOLS_GEO_TYPES = [geoType.city, geoType.zipcode, geoType.neighborhood];
 /** Geo types the market upstream supports. */

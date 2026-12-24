@@ -42,7 +42,7 @@ Today no route needs hiding (user, 2026-12-23). A same-domain check may come lat
 
 - Never log email, phone, name, code, password, token or answers.
 - Account and workflow answers: `Cache-Control: no-store`. Pages with a user: `private, no-store`, and the CDN skips its cache.
-- Leads: consent is unchecked by default. The server rejects a lead without it and stores text version and time.
+- Leads: consent is given by sending; the text is under the button (user decision 29: the form has three fields only). The server sends the text and its version upstream. The text itself waits for the user.
 
 ## Tests
 

@@ -10,6 +10,7 @@ import { CACHE_CONTROL } from '../utils/cacheControl.js';
 import { workflowStore } from '../utils/workflowStore.js';
 import { fail, ok } from '../../helpers/types/result.js';
 import type { WorkflowDefinition, WorkflowState } from '../../helpers/workflow.js';
+import { isObject } from '../../helpers/validate.js';
 
 const DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../data/workflows');
 const ID = /^[a-z0-9-]{1,40}$/;
@@ -39,10 +40,6 @@ export function searchDefinitionById(id: unknown, load: LoadDefinition = loadFil
 }
 
 type SessionRequest = Request & { session?: object; sessionID: string };
-
-function isObject(value: unknown): value is Record<string, unknown> {
-	return !!value && typeof value === 'object' && !Array.isArray(value);
-}
 
 const isCount = (value: unknown) => Number.isInteger(value) && (value as number) >= 0;
 

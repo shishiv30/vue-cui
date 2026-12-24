@@ -10,17 +10,25 @@ import config from './config.js';
 
 /** Client-only pages (no server page model) and their titles. */
 const DOCUMENT_PAGES: Record<string, string> = {
+	'/account': 'Account',
 	'/document': 'Document',
 	'/geo': 'Geo Canvas',
 	'/geo/canvas': 'Geo Canvas',
 	'/geo/console': 'Geo Console',
 };
+/** Never indexed. */
+const PRIVATE_PATHS = ['/account', '/geo/console'];
 import session from './middleware/session.js';
+import linkToken from './middleware/linkToken.js';
 import geo from './middleware/geo.js';
 import { searchGeoByPoint } from './utils/searchGeoByPoint.js';
 import router from './routes/index.js';
 import { packVersion } from './routes/api.js';
 import { withPageUser } from './page/header.js';
+import { CACHE_CONTROL } from './utils/cacheControl.js';
+import { withPublicState } from './utils/publicState.js';
+import { split } from './utils/split.js';
+import { searchEmptySettings } from './utils/optionalSettings.js';
 import { attachAdminSocket } from './geoCanvas/adminSocket.js';
 import { ENGINE as FEEDBACK_ENGINE } from './routes/api.geoCanvasFeedback.js';
 import swaggerSpec from './swaggerConfig.js';
@@ -50,10 +58,14 @@ const isProd = config.mode === 'production' || config.mode === 'stage';
 const app = express();
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 app.use(compression());
+app.use(linkToken);
 session(app);
 app.use(cors({ origin: config.corsOrigins }));
 app.use((req, res, next) => {
-	res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+	// `linkToken` may have set a stricter one.
+	if (!res.getHeader('Referrer-Policy')) {
+		res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+	}
 	res.append('Link', '</llms.txt>; rel="describedby"');
 	next();
 });
@@ -158,24 +170,29 @@ app.use(async (req, res, next) => {
 				: undefined;
 		const title = pageState?.title || DOCUMENT_PAGES[pagePath] || 'Property';
 		template = template.replace('<title>Property</title>', `<title>${title}</title>`);
-		const rendered = await render(url, withPageUser(req, res, pageState));
+		// Signed out too: the same address shows the user's data after sign-in.
+		if (pagePath === '/account') res.set('Cache-Control', CACHE_CONTROL.PRIVATE_PAGE);
+		const state = await withPublicState(req, res, withPageUser(req, res, pageState));
+		const rendered = await render(url, state);
 		// SSR-only head tags (canonical, preload); the client does not update them.
 		const attr = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 		const canonical = (pageState as { canonical?: string } | undefined)?.canonical || req.path;
 		const head = [`<link rel="canonical" href="${attr(config.appHost + canonical)}" />`];
 		const robots =
 			(pageState as { robots?: string } | undefined)?.robots ||
-			(pagePath.startsWith('/admin') || pagePath === '/geo/console' ? 'noindex, nofollow' : '');
+			(pagePath.startsWith('/admin') || PRIVATE_PATHS.includes(pagePath)
+				? 'noindex, nofollow'
+				: '');
 		if (robots) {
 			head.push(`<meta name="robots" content="${attr(robots)}" />`);
 		}
 		// A page of a state (/property/tx/…): prefetch that state's school and anchor packs, so the
 		// geo canvas finds them in the HTTP cache (same URL the client cache fetches).
-		const state = pagePath.match(/^\/property\/([a-z]{2})(?:\/|$)/i)?.[1].toUpperCase();
-		for (const label of state ? ['school', 'poi'] : []) {
-			const version = packVersion(label, state!);
+		const stateCode = pagePath.match(/^\/property\/([a-z]{2})(?:\/|$)/i)?.[1].toUpperCase();
+		for (const label of stateCode ? ['school', 'poi'] : []) {
+			const version = packVersion(label, stateCode!);
 			if (version) {
-				const href = `${config.appHost}/api/${label}/pack/${state}?v=${version}`;
+				const href = `${config.appHost}/api/${label}/pack/${stateCode}?v=${version}`;
 				head.push(`<link rel="prefetch" href="${attr(href)}" as="fetch" crossorigin />`);
 			}
 		}
@@ -206,5 +223,8 @@ const server = app.listen(config.port, () => {
 	console.log(`Document page at ${config.appHost}/document`);
 	// In the background, so the first location lookup does not wait.
 	void searchGeoByPoint.warm();
+	split.warm();
+	const off = searchEmptySettings();
+	if (off.length) console.log(`[config] off, empty value: ${off.join(', ')}`);
 });
 attachAdminSocket(server, { engine: FEEDBACK_ENGINE });

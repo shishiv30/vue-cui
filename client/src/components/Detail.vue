@@ -11,6 +11,7 @@
 			<DetailBodySlider :model="model?.album" />
 			<DetailBodyDescription :model="model?.paragraph" />
 		</div>
+		<slot name="contact" />
 		<DetailBodyFacts :model="model?.record" />
 		<DetailBodyOpenHouses :model="model?.openHouses" />
 		<DetailBodyTimeline :model="model?.timeline" />

@@ -22,7 +22,9 @@ Every SOA setting lives in `server/soa/`: names, defaults, checks **and** the lo
 
 ## Names that move out of the root files
 
-`SOA_API_KEY`, `SOA_TIMEOUT`, `PROPERTY_API_DOMAIN`, `USER_API_DOMAIN`, `MARKETSTATISTICS_API_DOMAIN`, `GEO_BOUNDARY_DOMAIN`, `AVM_API_DOMAIN`, `HOMEOWNER_GRPC_HOST`, `HOMEOWNER_PROTO_PATH`, `RATES_API_DOMAIN`.
+`SOA_API_KEY`, `SOA_TIMEOUT`, `PROPERTY_API_DOMAIN`, `USER_API_DOMAIN`, `MARKETSTATISTICS_API_DOMAIN`, `GEO_BOUNDARY_DOMAIN`, `AVM_API_DOMAIN`, `HOMEOWNER_GRPC_HOST`, `HOMEOWNER_PROTO_PATH`, `RATES_API_DOMAIN`, `SOA_CONSUMER_SOURCE` (optional header `Soa-Api-Consumer-Source`, sent only when set).
+
+All names and their empty behaviour: [config.md](../../config.md).
 
 Stay in the root: `GEO_BOUNDARY_DIR` (our files), `GOOGLE_LOGIN_CLIENT_ID`, `GOOGLE_MAPS_API_KEY`, `SESSION_SECRET`, app and CDN hosts.
 

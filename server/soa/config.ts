@@ -29,6 +29,12 @@ const config = {
 	marketStatisticsApiDomain: envUrl('MARKETSTATISTICS_API_DOMAIN'),
 	geoBoundaryDomain: envUrl('GEO_BOUNDARY_DOMAIN'),
 	avmApiDomain: envUrl('AVM_API_DOMAIN'),
+	ratesApiDomain: envUrl('RATES_API_DOMAIN'),
+	/** Homeowner gRPC `host:port`, not a URL. */
+	homeownerGrpcHost: process.env.HOMEOWNER_GRPC_HOST || '',
+	homeownerProtoPath: process.env.HOMEOWNER_PROTO_PATH || '',
+	/** Optional `Soa-Api-Consumer-Source` request header. Empty: not sent. */
+	soaConsumerSource: process.env.SOA_CONSUMER_SOURCE || '',
 	/** Upstream call timeout in ms; a timed-out call returns null like any other SOA error. */
 	soaTimeout: parseInt(process.env.SOA_TIMEOUT || '', 10) || 5000,
 };
@@ -41,5 +47,14 @@ const missing = [
 	'GEO_BOUNDARY_DOMAIN',
 ].filter((name) => !process.env[name]);
 if (missing.length) console.warn(`[soa-config] not set: ${missing.join(', ')}`);
+
+/** Optional features: empty turns one off quietly. */
+const off = [
+	'AVM_API_DOMAIN',
+	'RATES_API_DOMAIN',
+	'HOMEOWNER_GRPC_HOST',
+	'HOMEOWNER_PROTO_PATH',
+].filter((name) => !process.env[name]);
+if (off.length) console.warn(`[soa-config] off, empty value: ${off.join(', ')}`);
 
 export default config;

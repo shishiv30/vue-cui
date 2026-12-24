@@ -10,45 +10,49 @@ Status here is per endpoint: `todo`, `doing`, `done`, `accepted`, `later`. "Upst
 
 | Endpoint                    | Send                                           | Get back         | Upstream today                           | Status |
 | --------------------------- | ---------------------------------------------- | ---------------- | ---------------------------------------- | ------ |
-| `POST /api/login`           | `email, password`                              | `user`           | `/authentication`                        | todo   |
-| `POST /api/signup`          | `email, password, firstName, lastName, phone?` | `user`           | `/users`                                 | todo   |
+| `POST /api/login`           | `email, password`                              | `user`           | `/authentication`                        | doing  |
+| `POST /api/signup`          | `email, password, firstName, lastName, phone?` | `user`           | `/users`                                 | doing  |
 | `POST /api/logout`          | —                                              | `ok`             | none, session only                       | done   |
 | `GET /api/me`               | —                                              | `user` or `null` | none, session only                       | done   |
 | `POST /api/login/google`    | `credential`                                   | `user`           | `/social/secure/login/v2`                | todo   |
 | `POST /api/login/apple`     | —                                              | `user`           | not checked                              | later  |
-| `POST /api/code/send`       | `channel` (`email` or `phone`), `email`        | `ok`             | `/email/otp`, `/phone/otp`               | todo   |
-| `POST /api/code/verify`     | `channel, email, code`                         | `user`           | `/email/otp/verify`, `/phone/otp/verify` | todo   |
-| `POST /api/code/link`       | `token`                                        | `user`           | `/email/otp/token/verify`                | todo   |
-| `POST /api/password/forgot` | `email`                                        | `ok`             | `/email/reset-password`                  | todo   |
-| `POST /api/password/reset`  | `token, password`                              | `ok`             | `/tokens/{token}/password`               | todo   |
-| `POST /api/password/change` | `oldPassword, password`                        | `ok`             | **unknown**, verify                      | todo   |
-| `GET /api/profile/get`      | —                                              | `profile`        | `/users/{id}/info`                       | todo   |
-| `POST /api/profile/save`    | changed fields                                 | `profile`        | `/users/{id}`                            | todo   |
+| `POST /api/code/send`       | `channel` (`email` or `phone`), `email`        | `ok`             | `/email/otp`, `/phone/otp`               | doing  |
+| `POST /api/code/verify`     | `channel, email, code`                         | `user`           | `/email/otp/verify`, `/phone/otp/verify` | doing  |
+| `POST /api/code/link`       | `token`                                        | `user`           | `/email/otp/token/verify`                | doing  |
+| `POST /api/password/forgot` | `email`                                        | `ok`             | `/email/reset-password`                  | doing  |
+| `POST /api/password/reset`  | `token, password`                              | `ok`             | `/tokens/{token}/password`               | doing  |
+| `POST /api/password/change` | `oldPassword, password`                        | `ok`             | no known call: answers `unavailable`     | doing  |
+| `GET /api/profile/get`      | —                                              | `profile`        | `/users/{id}/info`                       | doing  |
+| `POST /api/profile/save`    | changed fields                                 | `profile`        | `/users/{id}`                            | doing  |
 
 `user` is `{ firstName }` and nothing private. `profile` is only for the account page.
+
+`doing` here and below: built, not tested against the real service ([user.md](../../api/user.md)). `signup` takes `phone` as 10 digits; `save` calls answer `{ profile }`, `{ searchId }` or `{ ok }`; lists answer `{ items }`.
 
 ## Saved things
 
 | Endpoint                                       | Send         | Get back   | Upstream today                    | Status |
 | ---------------------------------------------- | ------------ | ---------- | --------------------------------- | ------ |
-| `GET /api/favorite/list`                       | —            | `items`    | `/users/{id}/favorite/properties` | todo   |
-| `POST /api/favorite/add`                       | `propertyId` | `ok`       | `/users/{id}/favorites`           | todo   |
-| `POST /api/favorite/remove`                    | `propertyId` | `ok`       | `/users/{id}/favorites`           | todo   |
-| `GET /api/search/list`                         | —            | `items`    | `/users/{id}/saved-searches`      | todo   |
-| `POST /api/search/save`                        | `name, url`  | `searchId` | `/users/{id}/saved-searches`      | todo   |
-| `POST /api/search/remove`                      | `searchId`   | `ok`       | `/users/{id}/saved-searches/{id}` | todo   |
+| `GET /api/favorite/list`                       | —            | `items`    | `/users/{id}/favorite/properties` | doing  |
+| `POST /api/favorite/add`                       | `propertyId` | `ok`       | `/users/{id}/favorites`           | doing  |
+| `POST /api/favorite/remove`                    | `propertyId` | `ok`       | `/users/{id}/favorites`           | doing  |
+| `GET /api/search/list`                         | —            | `items`    | `/users/{id}/saved-searches`      | doing  |
+| `POST /api/search/save`                        | `name, url`  | `searchId` | `/users/{id}/saved-searches`      | doing  |
+| `POST /api/search/remove`                      | `searchId`   | `ok`       | `/users/{id}/saved-searches/{id}` | doing  |
 | `GET /api/notice/get`, `POST /api/notice/save` | choices      | choices    | **unknown**, verify               | later  |
 
 ## Business
 
-| Endpoint                                                                                     | Send                                                           | Get back                 | Upstream today           | Status |
-| -------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | ------------------------ | ------------------------ | ------ |
-| `POST /api/lead/send`                                                                        | `type, firstName, email, phone, zipcode, consent, propertyId?` | `ok`                     | `/hotleads`              | todo   |
-| `GET /api/value/get`                                                                         | `propertyId`                                                   | `value, low, high, date` | home value service       | done   |
-| `GET /api/rates/get`                                                                         | `state, years`                                                 | `rate, date`             | rates service            | todo   |
-| `GET /api/home/list`, `POST /api/home/claim`, `POST /api/home/remove`, `POST /api/home/save` | `propertyId`, loan fields                                      | homes                    | homeowner service (gRPC) | todo   |
+| Endpoint                                                                                     | Send                                                   | Get back                 | Upstream today                                         | Status |
+| -------------------------------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------ | ------------------------------------------------------ | ------ |
+| `POST /api/lead/send`                                                                        | `type, name, email, phone, propertyId?, geoPath?, key` | `ok`                     | `/hotleads`                                            | doing  |
+| `GET /api/value/get`                                                                         | `propertyId`                                           | `value, low, high, date` | home value service                                     | done   |
+| `GET /api/rates/get`                                                                         | `state, years`                                         | `rate, date`             | rates service; our API done, SOA side empty            | doing  |
+| `GET /api/home/list`, `POST /api/home/claim`, `POST /api/home/remove`, `POST /api/home/save` | `propertyId`, loan fields                              | homes                    | homeowner service (gRPC); our API done, SOA side empty | doing  |
 
-`GET /api/home` already returns the Home page state. The paths above do not clash, but confirm the name at kickoff.
+`GET /api/home` already returns the Home page state. `/api/home/list`, `claim`, `remove` and `save` do not clash with it.
+
+The four home calls need a session (`login_required`) and answer `{ homes }`. `claim` and `remove` take `propertyId`; `save` takes `propertyId, loans`. Types: `helpers/types/home.ts`, `helpers/types/rates.ts`.
 
 ## Workflow
 

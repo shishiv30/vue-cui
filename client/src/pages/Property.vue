@@ -6,7 +6,9 @@
 			:geo="geo"
 			:filters="filters"
 			:filter-tip="filterTip"
+			:saved="account.savedUrls.includes(searchHref)"
 			@change="onFilterChange"
+			@save="account.saveSearch(store.heading || store.title, searchHref)"
 		/>
 		<MapView
 			ref="mapView"
@@ -74,7 +76,21 @@
 			:geo="detailGeo"
 			@section="(section) => loadSection(detailGeoUrls, section)"
 		>
+			<template #contact>
+				<LeadForm v-if="propertyId" :key="propertyId" :property-id="String(propertyId)" />
+			</template>
 			<template #actions>
+				<button
+					v-if="propertyId"
+					type="button"
+					class="btn favorite-toggle"
+					:class="{ on: isFavorite }"
+					:aria-pressed="isFavorite"
+					aria-label="Favorite"
+					@click="account.setFavorite(String(propertyId), !isFavorite)"
+				>
+					<i :class="isFavorite ? 'icon-heart' : 'icon-heart-o'" aria-hidden="true"></i>
+				</button>
 				<PropertySwitch
 					:view="chatOpen ? 'chat' : detailMap ? 'map' : 'grid'"
 					:has-map="markers.length > 0 || typeof detail?.metadata?.geo?.lat === 'number'"
@@ -88,6 +104,8 @@
 		</Detail>
 		<Result
 			:articles="articles"
+			:favorite-ids="account.favoriteIds"
+			@favorite="account.setFavorite"
 			:show-reset="filtersActive"
 			:heading="heading"
 			:as-heading="!detail"
@@ -119,7 +137,14 @@
 import { computed, onMounted, ref, watch } from 'vue';
 import debounce from 'lodash/debounce.js';
 import { useRoute, useRouter } from 'vue-router';
-import { geoSectionUrl, usePropertyStore, type GeoSection, type GeoSectionView } from '../store';
+import {
+	geoSectionUrl,
+	useAccountStore,
+	usePropertyStore,
+	type GeoSection,
+	type GeoSectionView,
+} from '../store';
+import LeadForm from './LeadForm.vue';
 import Detail from '../components/Detail.vue';
 import PageHeader from '../components/PageHeader.vue';
 import Aside from './Aside.vue';
@@ -163,6 +188,9 @@ import {
 import { usePageHeader } from './usePageHeader';
 import { getJson } from '../utils/fetchJson';
 const store = usePropertyStore();
+const account = useAccountStore();
+// Hearts of a signed-in user: asked once, then kept in the store.
+onMounted(() => void account.loadFavorites());
 const route = useRoute();
 const router = useRouter();
 // The current search (`{geoPath}?{filter}`, list or map): what the list shows and where a listing closes to.
@@ -705,6 +733,7 @@ watch(pageIndex, () => {
 	window.scrollTo({ top: 0 });
 });
 const hasDetail = computed(() => !!detail.value);
+const isFavorite = computed(() => account.favoriteIds.includes(String(propertyId.value)));
 const inDetail = computed(() => view.value === 'detail' || hasDetail.value);
 watch(inDetail, (open) => {
 	if (!open) {
