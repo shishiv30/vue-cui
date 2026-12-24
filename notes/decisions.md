@@ -2,6 +2,23 @@
 
 Newest first. Approval rule: team charter §9.
 
+## 2026-12-24: Tracking skill matches the built code; motion rule exception
+
+- Status: a) approved and applied · b) approved and applied
+- a) PLT-01, `.claude/skills/add-ga-event/SKILL.md`:
+  - Why: it says `emit('track.<name>')`, which never reaches the collector's `on('track.collector')`: a namespaced emit calls that namespace only. It also plans a `lib/analytics.ts` adapter that was not built.
+  - What: `emit('track', { component, event, data })`; events and `data` keys listed in `helpers/trackEvents.ts`; collector `client/src/utils/track.ts` posts to `server/routes/api.track.ts`; GA4 is a later listener (PLT-03, needs a GA id). Per [tracking.md](../docs/integration/platform/tracking.md). The `model.track` opt-in field is dropped (nothing uses it).
+  - Wait: edit after the PLT-02 code is committed.
+  - Review (docs-maintainer): approve.
+  - Approvals: docs-maintainer ☑ · application-developer ☑ (2026-12-24, author of the PLT-02 code; `emit` claim run against `client/src/utils/event.ts`)
+  - Commit the skill with or after the PLT-02 code.
+  - For PLT-03: a `track` listener gets the raw payload, so GA4 must run it through `cleanEvent` first.
+- b) WF-07, `.claude/rules/design-principles.md`, "Motion":
+  - Why: step height animates with pure CSS ([decision 11](../docs/integration/plan/decisions.md), [ui.md](../docs/integration/workflow/ui.md)).
+  - What: narrow exception for `grid-template-rows` on content the user opened or moved to, with a reduced-motion fallback.
+  - Review (docs-maintainer): approve. Narrow, CSS only, no JS measuring. Cost: it animates layout, so it must not spread to content that moves on its own.
+  - Approvals: docs-maintainer ☑ · user ☑ (2026-12-23, decision 11; charter §9 user approval)
+
 ## 2026-12-23: System integration project
 
 - Status: planning (documents only; the user reviews them)

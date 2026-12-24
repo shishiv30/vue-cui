@@ -1,37 +1,35 @@
 ---
 name: add-ga-event
-description: Add Google Analytics (GA4) event tracking at the component-library level in vue-cui — components emit tracking intents on the existing event bus and a single GA adapter sends them. Use when a component needs analytics, when wiring GA into an app, or when defining event names/params.
+description: Add a tracked event in vue-cui — list it in helpers/trackEvents.ts and emit `track` on the one event bus; the collector posts batches to /api/track. Use when a page or component needs analytics, when defining event names or data keys, or when wiring GA4 (not built yet).
 ---
 
-# GA events (component-library level)
+# Tracking events
 
-**Status:** there is no GA code in the repo yet. The first time you use this skill, build the adapter (step 1) and add a `done` row to `docs/change-list.md`.
+**Status:** the collector (`client/src/utils/track.ts`) and `POST /api/track` are built. GA4 (PLT-03) is not. Design: [tracking.md](../../../docs/integration/platform/tracking.md).
 
 ## Principle
 
-Components never call `gtag` or `dataLayer`. They describe *what happened* on the one bus (`client/src/utils/event.ts`). A single adapter, shipped by the library, turns those bus events into GA4 events. Apps opt in once. This keeps components SSR-safe, testable in Storybook, and free of any analytics vendor.
+Never call `gtag` or `dataLayer`. Say what happened on the one bus (`client/src/utils/event.ts`).
 
-## 1. The adapter (one time)
+## Add an event
 
-- Create `client/src/lib/analytics.ts`, exported from `client/src/lib/index.ts`. It provides:
-  - `installGa({ measurementId, debug?, consent? })`: loads gtag on the client only (guard with `typeof window`), then subscribes with `on('track', …)` / namespaced `track.*` events.
-  - `track(name, params)`: a helper that emits `track.<component>` on the bus.
-- Map each bus payload `{ event, params }` to `gtag('event', event, params)`.
-- Respect consent: queue events until consent is granted if `consent` is set.
-- The app calls `installGa` once, in `client/src/main.ts`, with the measurement ID from env (`server/config.ts` → page model). The ID is never hardcoded.
+1. List it in `TRACK_EVENTS` (`helpers/trackEvents.ts`): `<object>_<action>` -> allowed `data` keys.
+2. Emit exactly `track`:
 
-## 2. Make a component trackable
+   ```ts
+   emit('track', { component: 'workflow', event: 'workflow_step', data: { id, version, step } });
+   ```
 
-- **Model.** Add an optional `track?: { event: string; params?: Record<string, string | number> }` field to `<name>Model.ts`. Add per-action fields only if the component has several actions, e.g. `trackClick`, `trackChange`.
-- **Component.** When the action happens, after the `changed` event, `emit('track.<name>', { event, params: { ...model.track.params, component: '<name>', value } })`. No tracking fires when the model has no `track` field.
-- **Story.** Add `track` as a Controls arg. Storybook actions show the bus event, and GA is never loaded in Storybook.
+   Never `track.x`: a namespaced emit skips the collector.
+3. Unknown events and keys are dropped. Values are booleans, integers 0 to 1000000, or code names (letter first; letters, digits, `_` and `-`; max 64).
+4. Never email, phone, name, address, answers, amounts or search text.
 
-## Naming
+## Delivery
 
-- **Event names:** snake_case `<object>_<action>`, such as `filter_change`, `slider_next`, `listing_click`. Keep within GA4 limits: 40 characters or fewer, no reserved names.
-- **Standard params:** `component`, `value`, `page_type`, `geo_path`. Never send PII (emails, phone numbers, full addresses).
+`installTracking()` in `client/src/main.ts` batches to `POST /api/track`, which writes log lines. App only, not a library export.
+
+GA4 later: a second `on('track.<namespace>')` listener with one table (our event -> GA event).
 
 ## Check
 
-- Add a unit test that the adapter maps a bus event to the right `gtag` call (stub `window.gtag`).
-- Run the `verify` skill.
+`test/api.track.test.js`, then the `verify` skill.
