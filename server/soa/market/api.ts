@@ -1,9 +1,9 @@
 /**
- * Market statistics SOA (MARKETSTATISTICS_API_DOMAIN). Fetch functions only, no router.
+ * Market statistics SOA (MARKETSTATISTICS_API_DOMAIN). Fetch functions only.
  * Contract: docs/api/marketstatistics.md.
  */
-import config from '../soa/config.js';
-import { fetchFromSoa } from '../controllers/realestate.js';
+import { fetchFromSoa } from '../client.js';
+import config from '../config.js';
 
 /**
  * Last 6 months for city, county, zip and neighborhood in one call. Returns null on error.

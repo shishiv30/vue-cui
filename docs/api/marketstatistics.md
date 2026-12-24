@@ -173,7 +173,7 @@ Line order: nbhd → zip → city → county (most local first; tiles read `line
 
 ## 7. Example code
 
-Fetch (new `server/routes/api.soa.market.ts`, no router, REQ §4):
+Fetch (`server/soa/market/api.ts`, no router, REQ §4):
 
 ```ts
 import config from '../config.js';

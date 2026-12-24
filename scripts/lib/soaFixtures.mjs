@@ -101,7 +101,7 @@ function normalize(result) {
 export async function runCase(input, now) {
 	const pages = await import('../../server/utils/propertyPageState.js');
 	const sections = await import('../../server/controllers/geoSections.js');
-	const { getGeoBoundary } = await import('../../server/routes/api.soa.boundary.js');
+	const { getGeoBoundary } = await import('../../server/utils/geoBoundary.js');
 	const { runWithSoaLogs } = await import('../../server/utils/requestLog.js');
 	const { initialGeoData } = await import('../../data/index.js');
 	await initialGeoData();

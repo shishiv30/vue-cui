@@ -41,8 +41,8 @@ import {
 	toDropdownFields,
 } from '../utils/propertyPageState.js';
 import { logStep } from '../utils/requestLog.js';
-import { getGeoBoundary } from './api.soa.boundary.js';
 import { CACHE_CONTROL } from '../utils/cacheControl.js';
+import { getGeoBoundary } from '../utils/geoBoundary.js';
 
 /**
  * @swagger

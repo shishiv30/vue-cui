@@ -12,7 +12,7 @@ import { getGeoData } from '../../data/index.js';
 import { footerData } from '../page/footer.js';
 import { headerData } from '../page/header.js';
 import { pageContext } from '../page/pageContext.js';
-import { getMarketData } from '../routes/api.soa.market.js';
+import { soa } from '../soa/index.js';
 import { logStep } from '../utils/requestLog.js';
 
 /** Nearby cities from local geo data only (never by id). Not in local data → []. */
@@ -37,7 +37,7 @@ export default {
 	get: async function (payload) {
 		const geo = getGeoByPath(String(payload.geoPath || ''));
 		const geoIds = geo ? getGeoIds(geo, getGeoData()) : null;
-		const raw = geoIds ? await getMarketData(geoIds) : null;
+		const raw = geoIds ? await soa.market.getMarketData(geoIds) : null;
 		const pageGeo = toPageGeo(geo, getGeoData());
 		const geoPath = pageGeo?.path ?? '';
 		const market = raw ? mapMarket(raw, pageGeo, `/property/${geoPath}`) : null;
