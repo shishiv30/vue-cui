@@ -8,6 +8,60 @@ import { DAY_MS, HOUR_MS } from '../../helpers/time.js';
 /** Memory store cap; oldest sessions drop first. */
 const MAX_SESSIONS = 10000;
 
+/**
+ * Crawlers and scripts: no session, so they cannot push real users out of the store. Not
+ * `express-useragent`: its list also matches in-app browsers (Pinterest, WhatsApp).
+ */
+const BOT_AGENT =
+	/(?<!cu)bot|crawl|spider|slurp|facebookexternalhit|mediapartners|google-inspectiontool|googleother|embedly|pingdom|lighthouse|monitoring|curl|wget|python|go-http-client|okhttp|postman/i;
+const LOCAL_HOSTS = ['localhost', '127.0.0.1', '[::1]'];
+
+export function isBot(req) {
+	const agent = req.headers['user-agent'];
+	return !agent || BOT_AGENT.test(agent);
+}
+
+/**
+ * New session id (call at login). Keeps what belongs to the visit. Resolves with the old id, for
+ * stores keyed by it. Rejects without a session (bots).
+ */
+export function regenerateSession(req): Promise<string> {
+	return new Promise((resolve, reject) => {
+		if (!req.session) {
+			reject(new Error('No session to regenerate'));
+			return;
+		}
+		const oldId = req.sessionID;
+		const { history, landingPage, landingUrl } = req.session;
+		req.session.regenerate((error) => {
+			if (error) {
+				reject(error);
+				return;
+			}
+			Object.assign(req.session, { history, landingPage, landingUrl });
+			resolve(oldId);
+		});
+	});
+}
+
+/** Logout: removes the session from the store and the cookie from the browser. */
+export function destroySession(req, res): Promise<void> {
+	return new Promise((resolve, reject) => {
+		if (!req.session) {
+			resolve();
+			return;
+		}
+		req.session.destroy((error) => {
+			if (error) {
+				reject(error);
+				return;
+			}
+			res.clearCookie('connect.sid', { path: '/' });
+			resolve();
+		});
+	});
+}
+
 export default function (app) {
 	let secret = config.sessionSecret;
 	if (!secret) {
@@ -20,8 +74,15 @@ export default function (app) {
 	// Bounded store: expired sessions are pruned and the count is capped (default store never evicts).
 	const MemoryStore = createMemoryStore(session);
 	const SESSION_MAX_AGE_MS = DAY_MS;
+	const deployed = config.mode === 'production' || config.mode === 'stage';
 	const sess = {
-		cookie: { maxAge: SESSION_MAX_AGE_MS },
+		// `secure` when deployed, except plain http on this machine (local production build).
+		cookie: (req) => ({
+			maxAge: SESSION_MAX_AGE_MS,
+			httpOnly: true,
+			sameSite: 'lax',
+			secure: deployed && (req.secure || !LOCAL_HOSTS.includes(req.hostname)),
+		}),
 		secret,
 		resave: false,
 		saveUninitialized: true,
@@ -29,14 +90,22 @@ export default function (app) {
 	};
 	if (app.get('env') === 'production') {
 		app.set('trust proxy', 1); // trust first proxy
-		sess.cookie.secure = true; // serve secure cookies
+	}
+	if (config.mode === 'stage') {
+		// Stage does not trust the proxy for `req.ip`; the cookie still has to see its https.
+		sess.proxy = true;
 	}
 
-	app.use(session(sess));
+	const withSession = session(sess);
+	app.use((req, res, next) => (isBot(req) ? next() : withSession(req, res, next)));
 
 	//session middleware of history
 	app.use(function (req, res, next) {
 		const MAX_VIEW_COUNT = 10;
+		if (!req.session) {
+			next();
+			return;
+		}
 		if (!req.session.history) {
 			req.session.history = [];
 		}
