@@ -70,7 +70,7 @@ const meta = {
 					'| `safe` | Safe text and border on a light safe background. |',
 					'| `tip` | Tip text and border on a light tip background. |',
 					'| `active` | Swaps text and background. |',
-					'| `loading` | Cursor is wait. |',
+					'| `loading` | Spinner over the label, same width, no clicks. Set `aria-busy` with it. |',
 					'| `[disabled]` | Forces the muted root colors. |',
 					'| `pill` | Sets `--btn-radius` to half the button size. |',
 				].join('\n'),
@@ -137,6 +137,7 @@ export const Default: Story = {
 		args.status === 'loading' && 'loading',
 	]"
 	:disabled="args.status === 'disabled' ? '' : null"
+	:aria-busy="args.status === 'loading' ? 'true' : null"
 >Button</button>
 		`,
 	}),
@@ -156,6 +157,8 @@ export const Default: Story = {
 		}
 		if (args.status === 'loading') {
 			await expectClassWhenSet(button, 'loading');
+			await expect(button).toHaveAttribute('aria-busy', 'true');
+			await expect(getComputedStyle(button).pointerEvents).toBe('none');
 		} else {
 			await expectClassAbsent(button, 'loading');
 		}
@@ -165,4 +168,10 @@ export const Default: Story = {
 			await expectClassAbsent(button, 'pill');
 		}
 	},
+};
+
+export const Loading: Story = {
+	args: { status: 'loading', color: 'major' },
+	render: Default.render,
+	play: Default.play,
 };

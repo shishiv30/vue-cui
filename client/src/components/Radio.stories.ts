@@ -90,3 +90,16 @@ export const GroupButton: Story = {
 	render: Default.render,
 	play: Default.play,
 };
+
+export const Keyboard: Story = {
+	args: Default.args,
+	render: Default.render,
+	play: async ({ canvas, userEvent }) => {
+		const [male, female] = canvas.getAllByRole('radio');
+		await userEvent.tab();
+		await expect(male).toHaveFocus();
+		await userEvent.keyboard('{ArrowDown}');
+		await expect(female).toHaveFocus();
+		await expect(female).toBeChecked();
+	},
+};

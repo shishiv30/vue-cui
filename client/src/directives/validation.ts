@@ -48,6 +48,7 @@ function showError(el: Field, message: string) {
 		parent.dataset.tooltip = message;
 	}
 	parent.classList.add('has-error');
+	el.setAttribute('aria-invalid', 'true');
 }
 
 function showPass(el: Field, isRequired: boolean, value: string) {
@@ -56,6 +57,7 @@ function showPass(el: Field, isRequired: boolean, value: string) {
 		return;
 	}
 	parent.classList.remove('has-error');
+	el.removeAttribute('aria-invalid');
 	if (parent.dataset.tooltip) {
 		delete parent.dataset.tooltip;
 	}

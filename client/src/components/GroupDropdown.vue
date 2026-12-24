@@ -545,11 +545,13 @@ function onCompactChange(event: MediaQueryListEvent) {
 
 function onFocusOut(event: FocusEvent) {
 	const root = rootEl.value;
-	if (!root || (event.relatedTarget && root.contains(event.relatedTarget as Node))) {
+	// The compact sheet is teleported to `body`, so it is checked on its own.
+	const inside = (node: Node | null) => !!(root?.contains(node) || listEl.value?.contains(node));
+	if (!root || inside(event.relatedTarget as Node | null)) {
 		return;
 	}
 	window.setTimeout(() => {
-		if (!root.contains(document.activeElement)) {
+		if (!inside(document.activeElement)) {
 			close();
 		}
 	}, 0);

@@ -28,8 +28,23 @@
 		margin-right: var(--g3);
 		user-select: none;
 
+		position: relative;
+
+		// Out of sight but still focusable: the `span` draws the control.
 		> input {
-			display: none;
+			position: absolute;
+			top: 50%;
+			left: 0;
+			width: 1px;
+			height: 1px;
+			margin: 0;
+			opacity: 0;
+		}
+
+		> input:focus-visible + span {
+			outline: 2px solid var(--color-major);
+			outline-offset: 1px;
+			border-radius: var(--radius-0);
 		}
 
 		> span {

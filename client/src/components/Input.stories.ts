@@ -62,7 +62,9 @@ const meta = {
 					'Put `input` on a wrapper around a text field.',
 					'Size, color, and `active` come from the shared mixins.',
 					'`left` and `right` reserve space for an icon.',
-					'`has-error` with `data-tooltip` prints that text in the field.',
+					'Error: add `has-error`, put the text in a `p.input-error` after the field, and set',
+					'`aria-invalid` and `aria-describedby` on the field.',
+					'`has-error` with `data-tooltip` (used by `v-validation`) also prints below the field.',
 					'',
 					'| Class | What it does |',
 					'| --- | --- |',
@@ -83,6 +85,7 @@ const meta = {
 					'| `right` | Pads the field on the right and pins the icon there. |',
 					'| `has-success` | Uses the current text color. |',
 					'| `has-error` | Danger text, background, and border. |',
+					'| `input-error` | Error text below the field. |',
 				].join('\n'),
 			},
 		},
@@ -115,7 +118,7 @@ const meta = {
 		status: {
 			control: { type: 'inline-radio', labels: statusLabels },
 			options: status,
-			description: '`has-success` or `has-error`. Error also sets `data-tooltip`.',
+			description: '`has-success` or `has-error`. Error also adds the text and ARIA.',
 			table: { category: 'props' },
 		},
 	},
@@ -140,10 +143,16 @@ export const Default: Story = {
 <div
 	class="input"
 	:class="[args.size, args.color, args.active, args.side, args.status]"
-	:data-tooltip="args.status === 'has-error' ? 'Required' : null"
 >
 	<span v-if="args.side">*</span>
-	<input type="text" placeholder="Input">
+	<input
+		type="text"
+		placeholder="Input"
+		aria-label="Name"
+		:aria-invalid="args.status === 'has-error' ? 'true' : null"
+		:aria-describedby="args.status === 'has-error' ? 'input-story-error' : null"
+	>
+	<p v-if="args.status === 'has-error'" id="input-story-error" class="input-error">Required</p>
 </div>
 		`,
 	}),
@@ -164,9 +173,16 @@ export const Default: Story = {
 		await userEvent.type(field, 'typed');
 		await expect(field).toHaveValue('typed');
 		if (args.status === 'has-error') {
-			await expect(root).toHaveAttribute('data-tooltip', 'Required');
+			await expect(field).toHaveAttribute('aria-invalid', 'true');
+			await expect(field).toHaveAccessibleDescription('Required');
 		} else {
-			await expect(root).not.toHaveAttribute('data-tooltip');
+			await expect(field).not.toHaveAttribute('aria-invalid');
 		}
 	},
+};
+
+export const HasError: Story = {
+	args: { status: 'has-error' },
+	render: Default.render,
+	play: Default.play,
 };

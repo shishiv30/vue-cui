@@ -107,19 +107,22 @@
 	}
 
 	&.has-error {
-		--input-color: var(--color-danger);
+		// Toward the text color: plain danger is under 4.5:1 for small text.
+		--input-color: color-mix(in srgb, var(--color-danger) 75%, var(--color-root));
 		--input-color-bg: var(--color-danger-l1);
 		--input-color-border: var(--color-danger);
 
-		&[data-tooltip]:after {
-			position: absolute;
-			top: 2px;
-			right: var(--g2);
+		&[data-tooltip]::after {
+			content: attr(data-tooltip);
+		}
+
+		&[data-tooltip]::after,
+		> .input-error {
+			display: block;
+			margin: var(--gxs) 0 0;
 			color: var(--input-color);
 			font-size: var(--font-size-6);
-			content: attr(data-tooltip);
 			line-height: var(--line-height-2);
-			z-index: 4;
 		}
 	}
 }
