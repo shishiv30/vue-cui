@@ -3,7 +3,7 @@ import type { AdminRecord } from '../../helpers/geoCanvas/adminStats';
 import type { ArticleUiModel } from './components/articleModel';
 import type { PropertyDetailModel } from './components/detailModel';
 import type { GroupDropdownField } from './components/groupDropdownModel';
-import type { HeaderUiModel } from './components/headerModel';
+import type { HeaderUiModel, HeaderUser } from './components/headerModel';
 import type { ListUiModel } from './components/listModel';
 import { getJson } from './utils/fetchJson';
 
@@ -106,6 +106,8 @@ export type PropertyState = {
 	kind: PropertyKind;
 	header: HeaderUiModel | null;
 	footer: FooterModel | null;
+	/** Signed in only; set by the server on first paint. */
+	user: HeaderUser | null;
 	breadcrumb: BreadcrumbModel | null;
 	/** Page geo (`helpers/geo.ts`). Breadcrumb links are built from this. */
 	geo: Record<string, unknown> | null;
@@ -156,6 +158,7 @@ const emptyState = (): PropertyState => ({
 	footer: null,
 	breadcrumb: null,
 	geo: null,
+	user: null,
 	groups: [],
 	states: [],
 	articles: [],
