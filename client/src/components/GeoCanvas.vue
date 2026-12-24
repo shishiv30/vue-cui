@@ -326,15 +326,18 @@ import {
 	type SchoolQuery,
 } from '../../../helpers/schoolSearch';
 import { syncPois, findAnchorsOffline, findByCategoryOffline } from '../utils/poiCache';
-import { locateUser, storedUserCity, userPoint } from '../utils/userLocation';
-import { showToast } from './toastModel';
+import { locatePoint, locateUser, storedUserCity, userPoint } from '../utils/userLocation';
+import { getJson } from '../utils/fetchJson';
+import type { Geo } from '../../../helpers/types/geo';
 import {
-	poiCenter,
-	poiHref,
-	midpointOf,
-	nearestFirst,
-	type PoiQuery,
-} from '../../../helpers/poiSearch';
+	blankTyped,
+	findTypedPlace,
+	resolveTyped,
+	type TypedLookups,
+	type TypedResult,
+} from '../../../helpers/geoCanvas/typedPlace';
+import { showToast } from './toastModel';
+import { poiCenter, nearestFirst, type PoiQuery } from '../../../helpers/poiSearch';
 import type { SchoolRow } from '../../../helpers/schoolSync';
 import { normalizeGeoText, type GeoItem } from '../../../helpers/geoQuery';
 import { METRICS } from '../../../data/comps/geoCanvasVocab.js';
@@ -345,6 +348,7 @@ import {
 	type Chip,
 	type Parsed,
 } from '../../../helpers/geoCanvas/extract';
+import { getCanvasLinks, type CanvasPoi } from '../../../helpers/canvasLinks';
 import { buildReply, type Segment } from '../../../helpers/geoCanvas/reply';
 import { segmentHref, type ReplyLinkCtx } from '../../../helpers/geoCanvas/replyLinks';
 import { toFeedbackOutput, type FeedbackRating } from '../../../helpers/geoCanvas/feedback';
@@ -357,16 +361,9 @@ import {
 	readField,
 	type FilterLink,
 } from '../../../helpers/geoCanvas/filterLinks';
-import { filterQueryOf } from '../../../helpers/searchLink';
 import { geoPrior, rememberPick } from './geoCanvas/learn';
 import { tokenStats, type TokenStats } from './geoCanvas/tokens';
-import {
-	createScene,
-	type Scene,
-	type ResultInput,
-	type GeoNodeInput,
-	type LinkNodeInput,
-} from './geoCanvas/scene';
+import { createScene, type Scene, type ResultInput, type GeoNodeInput } from './geoCanvas/scene';
 import type {
 	GeoCanvasModel,
 	GeoCanvasPhoto,
@@ -611,16 +608,14 @@ const rated = ref<FeedbackRating | ''>('');
 let lastInput = { raw: '', query: '', tagged: false };
 const profiles = new Map<string, Promise<any>>();
 /** Link / POI node id → the event its click emits (the host navigates, not the canvas). */
-const nodeEvents = new Map<string, GeoNodeClickEvent>();
+let nodeEvents = new Map<string, GeoNodeClickEvent>();
 /** School nodes on the canvas: an info node opens its article, not a page. */
-const schoolNodes = new Map<string, SchoolRow>();
+let schoolNodes = new Map<string, SchoolRow>();
 /** Nearest places of a kind per place. A named POI lists every match (up to NAMED_MAX). */
 const POI_NODES = 10;
 const NAMED_MAX = 50;
 /** Category search area around a place center; each pick then links homes within its radius. */
 const CATEGORY_MILES = 10;
-/** "near me" with no radius typed: homes within this many miles of the user's point. */
-const NEAR_ME_MILES = 2;
 /** The clicked node the detail panel floats next to (canvas px); null = docked panel. */
 const anchor = ref<{ x: number; y: number; flip: boolean } | null>(null);
 
@@ -729,6 +724,9 @@ function rate(rating: FeedbackRating) {
 	const searched = !!parsed.value && searchDone.value;
 	if (!searched && !rawText.value.trim()) return;
 	rated.value = rating;
+	// A typed point is the user's: thank them, record nothing.
+	const typedText = searched ? lastInput.raw : rawText.value;
+	if (findTypedPlace(typedText)?.kind === 'point') return clearInput();
 	// City only, never the point: a "nearest office" report can't be replayed without it.
 	const near = userGeo.value ? `${userGeo.value.name} ${userGeo.value.state}` : undefined;
 	const body = {
@@ -810,16 +808,34 @@ const machine = createQueryMachine({
 			ctx.phase('idle');
 			return;
 		}
-		const tags = await tagQuery(text);
+		// A typed point or street is read apart from the words around it.
+		const typed = findTypedPlace(text);
+		const words = blankTyped(text, typed);
+		const tags = await tagQuery(words);
 		if (ctx.stale()) return;
 		nlpFailed.value = !tags;
-		const result = extractQuery(text, tags, geoIndexOffline(), geoPrior, {
+		const result = extractQuery(words, tags, geoIndexOffline(), geoPrior, {
 			user: userGeo.value,
 			previous: previousPlaces,
 		});
-		const schoolQuery = parseSchoolQuery(text);
+		const schoolQuery = parseSchoolQuery(words);
+		const at: TypedResult = typed ? await resolveTyped(result, text, typed, typedLookups) : {};
+		if (ctx.stale()) return;
+		if (at.failed) {
+			showToast('That point is not on our map. Try a city or zip');
+			replyInput.value = { parsed: result, raw };
+			ctx.phase('idle');
+			return;
+		}
+		if (at.approximate !== undefined) {
+			showToast(
+				at.approximate
+					? `We cannot find that street. Showing ${at.approximate}`
+					: 'Add a city or zip code to that address',
+			);
+		}
 		// No place typed: anchor, school name or the user's city (shared with the feedback replay).
-		const source = await addRuntimePlace(result, text, userGeo.value, placeLookups, ctx.stale);
+		const source = await addRuntimePlace(result, words, userGeo.value, placeLookups, ctx.stale);
 		if (source === 'stale') return;
 		// "near me": the point, not only the city (a city from an earlier page has no point yet).
 		const nearMe = result.chips.some(
@@ -847,7 +863,8 @@ const machine = createQueryMachine({
 		const needCity = isStateWide && states.some((c) => c.geo!.state !== userGeo.value?.state);
 		// Typed place: distances from its center. Only a POI or school: from the user.
 		const isTyped = source === 'typed';
-		const centerOf = (geo: GeoItem) => poiCenter(geo, isTyped, userGeo.value, userPoint());
+		const centerOf = (geo: GeoItem) =>
+			at.spot ?? poiCenter(geo, isTyped, userGeo.value, userPoint());
 		replyInput.value = { parsed: result, raw, needCity };
 		lastInput = { raw, query: text, tagged: !!tags?.length };
 		rated.value = '';
@@ -882,10 +899,12 @@ const machine = createQueryMachine({
 		// download) and the profiles for filtered listing links (median for budget / luxury).
 		const work = Promise.all([
 			schoolQuery && found.length
-				? findSchools(text, schoolQuery, found, source === 'user' ? centerOf : null)
+				? findSchools(words, schoolQuery, found, at.spot || source === 'user' ? centerOf : null)
 				: new Map<string, SchoolRow[]>(),
 			Promise.all(found.map((m) => (m.detail ? profileOf(m.geo.path) : null))),
-			poiQuery && found.length ? findPois(poiQuery, found, centerOf) : new Map<string, PoiPick[]>(),
+			poiQuery && found.length
+				? findPois(poiQuery, found, centerOf)
+				: new Map<string, CanvasPoi[]>(),
 		]);
 		if (!(await ctx.wait(parseShown))) return;
 		ctx.phase('matching');
@@ -893,125 +912,30 @@ const machine = createQueryMachine({
 		if (found.length) previousPlaces = found.map((m) => m.geo);
 		const [schoolsByGeo, profilesOf, poisByGeo] = await work;
 		if (ctx.stale()) return;
-		nodeEvents.clear();
-		schoolNodes.clear();
-		const linkNodes: LinkNodeInput[] = [];
-		// The first filter link of a geo ("rent", or "all filters") is the root of its nearby list.
-		const rootOf = new Map<string, string>();
-		const rootHref = new Map<string, string>();
-		// Geo path → its listing filters: the POI and area links of that geo keep them.
-		const filterOf = new Map<string, string>();
-		schoolFilter.value = '';
-		found.forEach((m, i) => {
-			if (filterOf.has(m.geo.path)) return;
-			const geoLinks = buildFilterLinks(result, m.geo, profilesOf[i]);
-			const filterQuery = filterQueryOf(geoLinks.find((l) => l.href)?.href || '');
-			filterOf.set(m.geo.path, filterQuery);
-			schoolFilter.value ||= filterQuery;
-			// Only a POI or school was typed: its own links, no city search the user did not ask for.
-			const hasPicks = poisByGeo.get(m.geo.path)?.length || schoolsByGeo.get(m.geo.path)?.length;
-			if (!isTyped && hasPicks) return;
-			for (const l of geoLinks) {
-				if (!l.href) continue;
-				const id = `link:${m.geo.path}:${l.id}`;
-				nodeEvents.set(id, {
-					type: 'link',
-					href: l.href,
-					geo: m.geo,
-					filterId: l.id,
-					label: l.label,
-				});
-				linkNodes.push({ id, geoId: m.geo.path, label: l.label.split(' · ').slice(1).join(' · ') });
-				if (rootOf.has(m.geo.path)) continue;
-				rootOf.set(m.geo.path, id);
-				rootHref.set(m.geo.path, l.href);
-			}
+		const links = getCanvasLinks({
+			parsed: result,
+			found: found.map((m, i) => ({ chip: m.chip, geo: m.geo, profile: profilesOf[i] })),
+			schools: schoolsByGeo,
+			pois: poisByGeo,
+			isTyped,
+			userPath: userGeo.value?.path,
+			point: nearMe ? userPoint() : null,
+			spot: at.spot,
 		});
-		const [poiGeo, poiList] = [...poisByGeo].find(([, list]) => list.length) || [];
-		const firstPoi = poiList?.[0];
-		const firstSchool = [...schoolsByGeo.values()].find((list) => list.length)?.[0];
-		replyLinks.value = {
-			geoHref: rootHref,
-			chipGeo: new Map(found.map((m) => [m.chip.id, m.geo.path])),
-			poiHref: firstPoi && poiHref(firstPoi, firstPoi.miles, filterOf.get(poiGeo!)),
-			schoolHref: firstSchool && mapSchoolToArticle(firstSchool, schoolFilter.value).href,
-			schoolChipId: result.chips.find((c) => c.dimension?.type === 'school' && !c.supersededBy)?.id,
-			choiceHref: new Map(
-				result.chips
-					.flatMap((c) => c.choices || [])
-					.map((g) => {
-						const href = buildFilterLinks(result, g, null).find((l) => l.href)?.href;
-						return [g.path, href || ''];
-					})
-					.filter(([, href]) => href) as [string, string][],
-			),
-		};
-		// Top schools hang under the root filter link as info nodes: a pick shows the school's article.
-		for (const [geoId, list] of schoolsByGeo) {
-			for (const s of list) {
-				const id = `school:${geoId}:${s.id}`;
-				schoolNodes.set(id, s);
-				const label = s.rating ? `${s.name} · ${s.rating}/10` : s.name;
-				linkNodes.push({ id, geoId: rootOf.get(geoId) || geoId, label, info: true });
-			}
-		}
-		// POI picks (a workplace, or the nearest places of a kind) link to homes around each one.
-		for (const [geoId, list] of poisByGeo) {
-			for (const p of list) {
-				const id = `poi:${geoId}:${p.id}`;
-				nodeEvents.set(id, {
-					type: 'poi',
-					href: poiHref(p, p.miles, filterOf.get(geoId)),
-					geo: found.find((m) => m.geo.path === geoId)?.geo || null,
-					poi: p,
-				});
-				linkNodes.push({
-					id,
-					geoId: rootOf.get(geoId) || geoId,
-					label: `${p.name} · ${p.miles} mi`,
-				});
-			}
-		}
-		// Search-area links ("within an hour of Austin", "halfway between …") hang under the root.
-		const addLink = (id: string, geo: GeoItem, filterId: string, label: string, href: string) => {
-			nodeEvents.set(id, { type: 'link', href, geo, filterId, label });
-			linkNodes.push({ id, geoId: rootOf.get(geo.path) || geo.path, label });
-		};
-		const radius = result.chips.find((c) => c.dimension?.type === 'radius' && !c.supersededBy);
-		const miles = radius?.dimension?.miles;
-		if (miles) {
-			for (const m of found) {
-				const href = poiHref({ lat: m.geo.lat, lng: m.geo.lng }, miles, filterOf.get(m.geo.path));
-				addLink(`radius:${m.geo.path}`, m.geo, 'radius', radius!.label, href);
-			}
-		}
-		// "find a house close to me": homes around the user's own point.
-		const point = nearMe ? userPoint() : null;
-		const home = point && (found.find((m) => m.geo.path === userGeo.value?.path) || found[0]);
-		if (point && home) {
-			const r = miles ?? NEAR_ME_MILES;
-			const href = poiHref(point, r, filterOf.get(home.geo.path));
-			addLink('nearMe', home.geo, 'nearMe', `Near you · ${r} mi`, href);
-		}
-		const midway = result.chips.some((c) => c.dimension?.type === 'midpoint' && !c.supersededBy);
-		if (midway && found.length >= 2) {
-			const [a, b] = found;
-			const mid = midpointOf(a.geo, b.geo);
-			const r = miles ?? mid.miles;
-			const id = `midpoint:${a.geo.path}:${b.geo.path}`;
-			const href = poiHref(mid, r, filterOf.get(a.geo.path));
-			addLink(id, a.geo, 'midpoint', `Midpoint · ${r} mi`, href);
-		}
+		replyLinks.value = links.replyLinks;
+		schoolFilter.value = links.schoolFilter;
+		nodeEvents = links.events;
+		schoolNodes = links.schoolNodes;
 		const { total, lineDone } = scene.value!.setResults(
 			list,
 			[...geos.values()],
 			performance.now(),
-			linkNodes,
+			links.nodes,
 		);
 		ctx.phase('propagating');
 		if (!(await ctx.wait(lineDone))) return;
 		// The active line is refreshed: what it sends vs what was typed.
-		stats.value = tokenStats(text, [
+		stats.value = tokenStats(words, [
 			...found.map((m) => geoLabel(m.geo)),
 			// Filters are sent as the raw words that named them ("2b", "under 600k").
 			...chips.filter((c) => c.kind !== 'place').map((c) => c.original),
@@ -1021,7 +945,7 @@ const machine = createQueryMachine({
 		const done = found.length ? 'completed' : 'noMatch';
 		ctx.phase(done);
 		emit('geoHit', {
-			query: text,
+			query: words,
 			phase: done,
 			matches: found.map((m) => m.geo),
 			schools: schools.value,
@@ -1107,6 +1031,11 @@ const placeLookups: PlaceLookups = {
 	},
 };
 
+const typedLookups: TypedLookups = {
+	locate: (lat, lng) => locatePoint(geoIndexOffline(), lat, lng),
+	address: (query) => getJson<Geo>(`/api/geo/address?${new URLSearchParams(query)}`),
+};
+
 async function anchorPlace(name: string, near: GeoItem): Promise<GeoItem | null> {
 	const query = new URLSearchParams({
 		name,
@@ -1120,22 +1049,20 @@ async function anchorPlace(name: string, near: GeoItem): Promise<GeoItem | null>
 	return row ? findGeoOffline(`${row.city} ${row.state}`) || null : null;
 }
 
-type PoiPick = { id: string; name: string; lat: number; lng: number; miles: number };
-
 /**
  * POIs per matched place from the stored packs (the states sync first): a named anchor (else a
  * school of that name: "like Harker"), or the places of a kind, nearest `centerOf` the place first.
  * Kinds the pack does not carry (cafes, parks) give none.
  */
 async function findPois(q: PoiQuery, found: Match[], centerOf: CenterOf) {
-	const toPoiPick = (id: string, name: string, lat: unknown, lng: unknown): PoiPick => ({
+	const toPoiPick = (id: string, name: string, lat: unknown, lng: unknown): CanvasPoi => ({
 		id,
 		name,
 		lat: Number(lat),
 		lng: Number(lng),
 		miles: q.radiusMiles,
 	});
-	const byGeo = new Map<string, PoiPick[]>();
+	const byGeo = new Map<string, CanvasPoi[]>();
 	if (q.kind === 'category' && q.name) return byGeo;
 	const states = [...new Set(found.map((m) => m.geo.state))];
 	// offline: search what is stored. Schools sync alongside, for a name no POI has ("Harker").

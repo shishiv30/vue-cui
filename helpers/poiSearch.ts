@@ -10,7 +10,7 @@ import { boundsAround } from './schoolSearch';
 import type { PoiRow } from './poiSync';
 import { PROPERTY_FIELDS } from './filter';
 import { parseFilter } from './filterFormat';
-import { buildLink } from './searchLink';
+import { getReferenceLinks } from './referenceLinks';
 import {
 	KM_PER_MILE,
 	foldGeoText,
@@ -507,15 +507,8 @@ export function poiHref(
 	miles: number,
 	filterQuery = '',
 ): string {
-	const lat = Number(p.lat);
-	const lng = Number(p.lng);
-	const [south, west, north, east] = boundsAround(lat, lng, miles * KM_PER_MILE);
-	const zoom = Math.max(6, Math.min(16, Math.round(15 - Math.log2(Math.max(miles, 0.5)))));
-	const filter = parseFilter(PROPERTY_FIELDS, filterQuery);
-	// `poi[]`: the search page pins the POI and names it in the heading
-	if (p.id) filter.poi = [p.id];
-	const box = { ne: { lat: north, lng: east }, sw: { lat: south, lng: west }, zoom };
-	return buildLink({ type: 'property', roam: true, box, filter });
+	const geo = { lat: Number(p.lat), lng: Number(p.lng), miles, poiId: p.id };
+	return getReferenceLinks(geo, parseFilter(PROPERTY_FIELDS, filterQuery))[0].href;
 }
 
 /** Chip label: "Near Google · 3 mi", "Near Gyms / Parks · 1 mi". */
