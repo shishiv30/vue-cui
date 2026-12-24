@@ -115,7 +115,7 @@ export function geoPathFromPath(pathname: string) {
 }
 
 /** Listing status in the path: for sale `''`, sold `/sold`, rental `/rentals`. Keys match `propertyStatus[]`. */
-export const STATUS_PATH: Record<string, string> = Object.fromEntries(
+const STATUS_PATH: Record<string, string> = Object.fromEntries(
 	Object.entries(PROPERTY_FIELDS.find((field) => field.inPath)!.inPath!).map(([status, word]) => [
 		status,
 		`/${word}`,
@@ -194,4 +194,50 @@ export function propertyListingHref(
 	search: { roam?: boolean; status?: string } = {},
 ) {
 	return `/property/detail_${encodeURIComponent(propertyId)}${search.roam ? '/search' : ''}${STATUS_PATH[search.status || ''] || ''}`;
+}
+
+/** `/search` in the path: the map box decides the area. */
+export function isRoamPath(pathname: string) {
+	return /\/search(\/|$)/.test(pathname);
+}
+
+/**
+ * The url of a listing opened from `fromPath`. Its own tail wins (refresh, paste), else it takes
+ * the search of the list (`/search`, status).
+ */
+export function listingHrefFrom(toPath: string, fromPath: string) {
+	const own = listingSearchFromPath(toPath);
+	const search =
+		own && (own.roam || own.status)
+			? own
+			: {
+					roam: fromPath.startsWith('/property/') && isRoamPath(fromPath),
+					status: splitStatusFromGeoPath(fromPath).status,
+				};
+	return propertyListingHref(listingIdFromPath(toPath), search);
+}
+
+/** The search path with another status; the place (or `search`) stays. */
+export function searchPathWithStatus(pathname: string, status: string) {
+	const { geoPath } = splitStatusFromGeoPath(geoPathFromPath(pathname));
+	// a bare `/property/sold` has no place: the status is the whole path
+	return searchCanonicalPath(/^(sold|rentals)$/.test(geoPath) ? '' : geoPath, status);
+}
+
+/** The list API call of a search url (`/property/<place>?query`). Not a search page → null. */
+export function searchApiUrl(href: string) {
+	const [, rawPath, query] = href.match(/^([^?]*)([\s\S]*)$/)!;
+	const path = rawPath.replace(/\/+$/, '');
+	if (path === '/property' || matchPropertySpaRoute(path)?.id !== 'geo') {
+		return null;
+	}
+	const place = geoPathFromPath(path);
+	const { geoPath, status } = splitStatusFromGeoPath(place);
+	if (geoPath !== 'search') {
+		return `/api/property/search/${place}${query}`;
+	}
+	// the map box only: the status goes as a query
+	const params = new URLSearchParams(query);
+	if (status) params.set('propertyStatus[]', status);
+	return `/api/property/search?${params}`;
 }

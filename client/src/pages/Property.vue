@@ -152,14 +152,13 @@ import { getHref, mapCoordsQuery, parseMapCoords } from '../../../helpers/url.js
 import { getZipcodePath, MARKET_GEO_TYPES, SCHOOLS_GEO_TYPES } from '../../../helpers/geo';
 import { mapSchoolToArticle } from '../../../helpers/article';
 import {
-	geoPathFromPath,
+	isRoamPath,
 	listingIdFromPath,
 	listingSearchFromPath,
-	matchPropertySpaRoute,
 	propertyListingHref,
+	searchApiUrl,
 	searchCanonicalPath,
-	splitStatusFromGeoPath,
-	STATUS_PATH,
+	searchPathWithStatus,
 } from '../../../helpers/routes/propertySpaRoutes.js';
 import { headerMock } from '../components/headerModel';
 import { getJson } from '../utils/fetchJson';
@@ -174,16 +173,12 @@ function listingSearchHref() {
 	if (!listing) {
 		return route.fullPath;
 	}
-	const at = route.fullPath.indexOf('?');
-	const queryPart = at < 0 ? '' : route.fullPath.slice(at);
 	// no `/sold` in a listing url: the listing's own status (sold) applies
 	const status = listing.status || store.status || '';
-	const path = listing.roam
-		? `/property/search${STATUS_PATH[status] || ''}`
-		: store.geoPath
-			? searchCanonicalPath(store.geoPath, status)
-			: '/property';
-	return `${path}${queryPart}`;
+	const place = listing.roam ? 'search' : store.geoPath;
+	const path = place ? searchCanonicalPath(place, status) : '/property';
+	// the query stays as written, unknown keys too
+	return `${path}${route.fullPath.match(/\?.*/)?.[0] ?? ''}`;
 }
 const searchHref = ref(listingSearchHref());
 // Every search url (pager, filters, map ⇄ list) builds from the current search, never from a listing url.
@@ -203,7 +198,7 @@ watch(
 );
 const closeHref = computed(() => {
 	if (!detailMap.value || !mapTail.value) return searchHref.value;
-	return `${searchHref.value.split('?')[0]}?${mapTail.value}`;
+	return `${search.value.path}?${mapTail.value}`;
 });
 const detail = computed(() => store.detail);
 // The header stays put here: the list and map scroll under it.
@@ -348,12 +343,6 @@ function onChatNode(event: GeoNodeClickEvent) {
 		void router.push(event.href);
 	}
 }
-// Query part of the current search ("?..." or ""), kept across view links.
-const query = computed(() => {
-	const at = searchHref.value.indexOf('?');
-	return at < 0 ? '' : searchHref.value.slice(at);
-});
-
 // Geo boundary: fetched only while the map is shown; the browser caches the response.
 const boundary = ref<string[]>([]);
 // Boundary key of the shown boundary, and the new-search key the map fits on.
@@ -492,7 +481,7 @@ watch(showMap, (open) => {
 	}
 });
 // A `/search` url uses its ne/sw/zoom box (center, then zoom). Other urls fit the boundary, else the pins.
-const urlBox = computed(() => (/\/search(\/|$)/.test(route.path) ? startView.value : null));
+const urlBox = computed(() => (isRoamPath(route.path) ? startView.value : null));
 const mapModel = computed<MapUiModel>(() => ({
 	className: 'result-map',
 	// the card closes and opens by the user; until then a school search opens its pin, a listing detail wins
@@ -851,7 +840,8 @@ function onFilterChange() {
 	window.clearTimeout(filterTimer);
 	filterTimer = window.setTimeout(() => {
 		const query: Record<string, string | string[]> = getQueryByFilter(activeFilter.value);
-		['size', 'sort', 'order'].forEach((key) => {
+		// Sort, page size and the map viewport stay across filter changes.
+		['size', 'sort', 'order', 'ne', 'sw', 'zoom'].forEach((key) => {
 			const kept = search.value.query[key];
 			if (typeof kept === 'string' && kept) {
 				query[key] = kept;
@@ -860,13 +850,6 @@ function onFilterChange() {
 		// Status lives in the path (`/sold`, `/rentals`), not the query.
 		const status = [query['propertyStatus[]']].flat()[0] || '';
 		delete query['propertyStatus[]'];
-		// The map viewport stays across filter changes.
-		['ne', 'sw', 'zoom'].forEach((key) => {
-			const kept = search.value.query[key];
-			if (typeof kept === 'string' && kept) {
-				query[key] = kept;
-			}
-		});
 		// On a listing url the listing stays: its url carries the search (`/search`, status, query).
 		const listing = listingSearchFromPath(route.path);
 		if (listing) {
@@ -876,29 +859,17 @@ function onFilterChange() {
 			});
 			return;
 		}
-		const split = splitStatusFromGeoPath(search.value.path.replace(/^\/property\/?/, ''));
-		// A bare `/property/sold` has no geo: the status is the whole path.
-		const geoPath = /^(sold|rentals)$/.test(split.geoPath) ? '' : split.geoPath;
-		void router.replace({ path: searchCanonicalPath(geoPath, status), query });
+		void router.replace({ path: searchPathWithStatus(search.value.path, status), query });
 	}, 200);
 }
 
-async function loadSearch(target = '') {
-	const href = target || listingSearchHref();
-	const path = href.split('?')[0].replace(/\/+$/, '') || '/';
-	if (path === '/property' || matchPropertySpaRoute(path)?.id !== 'geo') {
-		return;
+async function loadSearch() {
+	const href = listingSearchHref();
+	const url = searchApiUrl(href);
+	if (url) {
+		searchHref.value = href;
+		await store.loadPage(url);
 	}
-	searchHref.value = href;
-	// `/property/search[/sold]`: the map box only, status as a query; else the geo path (status in it).
-	const roam = path.match(/^\/property\/search(?:\/(sold|rentals))?$/);
-	if (roam) {
-		const params = new URLSearchParams(query.value);
-		if (roam[1]) params.set('propertyStatus[]', roam[1] === 'sold' ? 'sold' : 'rental');
-		await store.loadPage(`/api/property/search?${params}`);
-		return;
-	}
-	await store.loadPage(`/api/property/search/${geoPathFromPath(path)}${query.value}`);
 }
 
 // Reload the list when its search changes (a listing url carries it too); closing back to the
