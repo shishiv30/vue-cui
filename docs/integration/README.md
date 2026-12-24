@@ -64,7 +64,7 @@ Rules:
 | [Workflow: moving between steps](workflow/navigation.md)  | approved | todo  |
 | [Workflow: saving and restoring](workflow/storage.md)     | approved | todo  |
 | [Workflow: screen, progress, animation](workflow/ui.md)   | approved | todo  |
-| [Workflow: build guide](workflow/guide.md)                | approved | todo  |
+| [Workflow: build guide](workflow/guide.md)                | approved | doing |
 | [Common components: plan](components/plan.md)             | approved | todo  |
 | [App: lead](apps/lead.md)                                 | approved | todo  |
 | [App: home valuation](apps/valuation.md)                  | approved | todo  |
