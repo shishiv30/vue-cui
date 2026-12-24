@@ -20,6 +20,8 @@ import {
 	WORD_NUMBERS,
 } from '../../data/comps/geoCanvasVocab.js';
 import { GEO_ALIASES, NAME_SHORT_FORMS } from '../../data/comps/geoAliases.js';
+import { filterEntries } from '../filter';
+import type { Range } from '../filterFormat';
 import { titleCase } from '../geo.js';
 import { parseSchoolQuery } from '../schoolSearch';
 import { proximityHits } from './proximity';
@@ -696,16 +698,15 @@ export function extractQuery(
 	let rentAt = -1;
 	const replaces = new Set<string>();
 	const rooms = (pairs: [number, Unit][], from: number, to: number) => {
-		const filter: Record<string, number> = {};
+		const filter: { bed?: { min: number }; bath?: { min: number } } = {};
 		for (const [n, unit] of pairs) {
-			const bed =
-				unit === 'bed' || (unit === 'either' && filter.minBed === undefined && bedEnd !== from - 1);
-			filter[bed ? 'minBed' : 'minBath'] = n;
+			const bed = unit === 'bed' || (unit === 'either' && !filter.bed && bedEnd !== from - 1);
+			filter[bed ? 'bed' : 'bath'] = { min: n };
 		}
-		bedEnd = filter.minBed !== undefined && filter.minBath === undefined ? to : -2;
+		bedEnd = filter.bed && !filter.bath ? to : -2;
 		const label = [
-			filter.minBed !== undefined && `${filter.minBed}+ beds`,
-			filter.minBath !== undefined && `${filter.minBath}+ baths`,
+			filter.bed && `${filter.bed.min}+ beds`,
+			filter.bath && `${filter.bath.min}+ baths`,
 		]
 			.filter(Boolean)
 			.join(' · ');
@@ -756,7 +757,7 @@ export function extractQuery(
 			const loText = /[km]$/i.test(between[1]) ? between[1] : between[1] + tail;
 			const [lo, hi] = [parseAmount(loText), parseAmount(between[2])];
 			if (lo && hi && lo >= 1000 && hi > lo) {
-				addFilter(`Price ${money(lo)}–${money(hi)}`, i, i, { minPrice: lo, maxPrice: hi });
+				addFilter(`Price ${money(lo)}–${money(hi)}`, i, i, { price: { min: lo, max: hi } });
 				continue;
 			}
 		}
@@ -777,8 +778,8 @@ export function extractQuery(
 		const spanUnit = roomSpan && unitOf(words[i + 1]?.norm);
 		if (roomSpan && spanUnit && spanUnit !== 'either') {
 			const [lo, hi] = [+roomSpan[1], +roomSpan[2]];
-			const key = spanUnit === 'bed' ? 'Bed' : 'Bath';
-			addFilter(`${lo}–${hi} ${spanUnit}s`, i, i + 1, { [`min${key}`]: lo, [`max${key}`]: hi });
+			const key = spanUnit === 'bed' ? 'bed' : 'bath';
+			addFilter(`${lo}–${hi} ${spanUnit}s`, i, i + 1, { [key]: { min: lo, max: hi } });
 			i++;
 			continue;
 		}
@@ -795,7 +796,7 @@ export function extractQuery(
 				const side = rangeBefore?.side === 'max' ? 'max' : 'min';
 				const start = rangeBefore ? i - rangeBefore.words.length : i;
 				addFilter(`Lot ${bound(side)} ${w} acre`, start, i + 1 + gap, {
-					[`${side}Lot`]: Math.round(fraction * ACRE_SQFT),
+					lot: { [side]: Math.round(fraction * ACRE_SQFT) },
 				});
 				i += 1 + gap;
 			}
@@ -818,10 +819,9 @@ export function extractQuery(
 			: null;
 		const orUnit = orHi !== null ? unitOf(words[i + 3]?.norm) : undefined;
 		if (!scale && orUnit && orUnit !== 'either' && orHi! > amount && orHi! < 20) {
-			const key = orUnit === 'bed' ? 'Bed' : 'Bath';
+			const key = orUnit === 'bed' ? 'bed' : 'bath';
 			addFilter(`${amount}–${orHi} ${orUnit}s`, i, i + 3, {
-				[`min${key}`]: amount,
-				[`max${key}`]: orHi,
+				[key]: { min: amount, max: orHi },
 			});
 			i += 3;
 			continue;
@@ -839,7 +839,7 @@ export function extractQuery(
 		) {
 			const price = amount * PRICE_CUES.monthlyToPrice;
 			const end = PRICE_CUES.monthly.includes(words[m]?.norm) ? m : last;
-			addFilter(`Price ≤ ${money(price)}`, before ? from : i, end, { maxPrice: price });
+			addFilter(`Price ≤ ${money(price)}`, before ? from : i, end, { price: { max: price } });
 			i = end;
 			continue;
 		}
@@ -863,7 +863,7 @@ export function extractQuery(
 			let end = incomeCue[1];
 			while (PRICE_CUES.incomeTail.includes(words[end + 1]?.norm)) end++;
 			const price = amount * PRICE_CUES.incomeToPrice;
-			addFilter(`Price ≤ ${money(price)}`, incomeCue[0], end, { maxPrice: price });
+			addFilter(`Price ≤ ${money(price)}`, incomeCue[0], end, { price: { max: price } });
 			i = end;
 			continue;
 		}
@@ -874,7 +874,7 @@ export function extractQuery(
 				: null;
 		if (loanCue) {
 			const price = Math.round(amount / (1 - PRICE_CUES.defaultDownPct / 100));
-			addFilter(`Price ≤ ${money(price)}`, loanCue[0], loanCue[1], { maxPrice: price });
+			addFilter(`Price ≤ ${money(price)}`, loanCue[0], loanCue[1], { price: { max: price } });
 			i = loanCue[1];
 			continue;
 		}
@@ -885,7 +885,7 @@ export function extractQuery(
 		);
 		if (approved && amount >= 1000) {
 			addFilter(`Price ≤ ${money(amount)}`, i - linkedAt - approved.length, last, {
-				maxPrice: amount,
+				price: { max: amount },
 			});
 			i = last;
 			continue;
@@ -906,13 +906,13 @@ export function extractQuery(
 			}
 			if (cueFrom >= 0) {
 				const price = Math.round(amount / ((downPct || PRICE_CUES.defaultDownPct) / 100));
-				addFilter(`Price ≤ ${money(price)}`, cueFrom, cueTo, { maxPrice: price });
+				addFilter(`Price ≤ ${money(price)}`, cueFrom, cueTo, { price: { max: price } });
 				i = cueTo;
 				continue;
 			}
 			// "20% down on a 500k home": the price is explicit, the percent is context.
 			if (downPct && !/^\d{5}$/.test(w)) {
-				addFilter(`Price ≤ ${money(amount)}`, i, last, { maxPrice: amount });
+				addFilter(`Price ≤ ${money(amount)}`, i, last, { price: { max: amount } });
 				i = last;
 				continue;
 			}
@@ -921,8 +921,8 @@ export function extractQuery(
 			// "at most 2 beds" / "under 3 baths" → max; otherwise a minimum ("3 beds" = 3+,
 			// "more than 2 baths" = 3+). The range words join the chip.
 			if (before?.side === 'max' && unit !== 'either') {
-				const key = unit === 'bed' ? 'Bed' : 'Bath';
-				addFilter(`≤ ${amount} ${unit}s`, from, i + 1, { [`max${key}`]: amount });
+				const key = unit === 'bed' ? 'bed' : 'bath';
+				addFilter(`≤ ${amount} ${unit}s`, from, i + 1, { [key]: { max: amount } });
 			} else {
 				const n = before && CUE.strictMin.has(before.words.join(' ')) ? amount + 1 : amount;
 				const r = rooms([[n, unit]], i, i + 1);
@@ -944,7 +944,7 @@ export function extractQuery(
 			: null;
 		if (!scale && sizeHi && sizeHi > amount && sizeUnitAt(i + 3)) {
 			const end = i + 2 + sizeUnitAt(i + 3);
-			addFilter(`Size ${amount}–${sizeHi} sqft`, from, end, { minSqft: amount, maxSqft: sizeHi });
+			addFilter(`Size ${amount}–${sizeHi} sqft`, from, end, { sqft: { min: amount, max: sizeHi } });
 			i = end;
 			continue;
 		}
@@ -965,7 +965,7 @@ export function extractQuery(
 			const end = i + (acre ? 1 : sqftLen);
 			const shown = acre ? `${amount} acre${amount === 1 ? '' : 's'}` : `${amount} sqft`;
 			addFilter(`${lot ? 'Lot' : 'Size'} ${bound(side)} ${shown}`, lotWord ? from - 1 : from, end, {
-				[`${side}${lot ? 'Lot' : 'Sqft'}`]: n,
+				[lot ? 'lot' : 'sqft']: { [side]: n },
 			});
 			i = end;
 			continue;
@@ -979,7 +979,7 @@ export function extractQuery(
 			if (cue.some((x) => CUE.yearAnchor.has(x))) {
 				const side = cue.some((x) => CUE.yearMax.has(x)) ? 'max' : 'min';
 				addFilter(`Built ${bound(side)} ${amount}`, k, i, {
-					[`${side}Year`]: amount,
+					year: { [side]: amount },
 				});
 				continue;
 			}
@@ -994,7 +994,7 @@ export function extractQuery(
 			// "monthly dues": the month word is part of the cue, not a rent.
 			const hoaFrom = PRICE_CUES.monthly.includes(words[hoaAt - 1]?.norm) ? hoaAt - 1 : hoaAt;
 			addFilter(`HOA ${bound(side)} ${money(amount)}`, hoaFrom, last, {
-				[`${side}Hoa`]: amount,
+				hoa: { [side]: amount },
 			});
 			i = last;
 			continue;
@@ -1009,7 +1009,7 @@ export function extractQuery(
 				: -1;
 		if (!before && amount >= 1000 && (POSTFIX_MAX.has(after) || orLess || monthAt > 0)) {
 			const end = orLess ? last + 2 : monthAt > 0 ? monthAt : last + 1;
-			addFilter(`Price ≤ ${money(amount)}`, i, end, { maxPrice: amount });
+			addFilter(`Price ≤ ${money(amount)}`, i, end, { price: { max: amount } });
 			if (monthAt > 0) rentAt = monthAt;
 			i = end;
 			continue;
@@ -1018,21 +1018,19 @@ export function extractQuery(
 		if (!before && amount >= 1000 && !/^\d{5}$/.test(w) && AROUND.has(words[i - 1]?.norm || '')) {
 			const from = POSTFIX_MAX.has(words[i - 2]?.norm || '') ? i - 2 : i - 1;
 			const [lo, hi] = [Math.round(amount * 0.9), Math.round(amount * 1.1)];
-			addFilter(`Price ${money(lo)}–${money(hi)}`, from, last, { minPrice: lo, maxPrice: hi });
+			addFilter(`Price ${money(lo)}–${money(hi)}`, from, last, { price: { min: lo, max: hi } });
 			i = last;
 			continue;
 		}
 		// A bare amount after a price ("under 500k, ok make it 600k") replaces that price's side.
 		const lastPrice =
 			!/^\d{5}$/.test(w) &&
-			[...chips]
-				.reverse()
-				.find((c) => c.dimension?.filter && /Price/.test(Object.keys(c.dimension.filter).join()));
+			[...chips].reverse().find((c) => c.dimension?.filter && 'price' in c.dimension.filter);
 		if (!before && amount >= 1000 && lastPrice) {
-			const min =
-				'minPrice' in lastPrice.dimension!.filter! && !('maxPrice' in lastPrice.dimension!.filter!);
+			const bounds = lastPrice.dimension!.filter!.price as Range;
+			const min = bounds.min !== undefined && bounds.max === undefined;
 			addFilter(`Price ${min ? '≥' : '≤'} ${money(amount)}`, i, last, {
-				[min ? 'minPrice' : 'maxPrice']: amount,
+				price: { [min ? 'min' : 'max']: amount },
 			});
 			// "no 400k" is a correction, not a refusal.
 			replaces.add(chips.at(-1)!.id);
@@ -1059,7 +1057,7 @@ export function extractQuery(
 			const price = Math.round(amount * 1e6);
 			const side = bareCue.side;
 			addFilter(`Price ${bound(side)} ${money(price)}`, cueAt - bareCue.words.length, last, {
-				[`${side}Price`]: price,
+				price: { [side]: price },
 			});
 			if (CEILING.has(bareCue.words.join(' '))) replaces.add(chips.at(-1)!.id);
 			i = last;
@@ -1075,15 +1073,14 @@ export function extractQuery(
 			if (span && hi && hi > amount) {
 				const end = SCALE[words[hiAt + 1]?.norm || ''] ? hiAt + 1 : hiAt;
 				addFilter(`Price ${money(amount)}–${money(hi)}`, i - before.words.length, end, {
-					minPrice: amount,
-					maxPrice: hi,
+					price: { min: amount, max: hi },
 				});
 				i = end;
 				continue;
 			}
 			const label = `Price ${bound(before.side)} ${money(amount)}`;
 			addFilter(label, i - before.words.length, last, {
-				[before.side === 'max' ? 'maxPrice' : 'minPrice']: amount,
+				price: { [before.side === 'max' ? 'max' : 'min']: amount },
 			});
 			i = last;
 		}
@@ -1094,10 +1091,10 @@ export function extractQuery(
 		rentAt < 0 &&
 		rentWord >= 0 &&
 		!buyMonthly &&
-		chips.some((c) => /Price/.test(Object.keys(c.dimension?.filter || {}).join()))
+		chips.some((c) => c.dimension?.filter && 'price' in c.dimension.filter)
 	)
 		rentAt = rentWord;
-	if (rentAt >= 0) addFilter('Rental', rentAt, rentAt, { searchPropertyStatus: 'FOR_RENT' });
+	if (rentAt >= 0) addFilter('Rental', rentAt, rentAt, { propertyStatus: 'rental' });
 	// 2b. "Near" phrases: a school claims its words, so no place chip comes from them ("Austin"
 	// in "near austin high school"). Near Me stays with the vocabulary (§4); an employer's
 	// place words stay (§5c drops them only when they are the anchor's name).
@@ -1223,7 +1220,7 @@ export function extractQuery(
 			dimension: INTENT_MULTIGEN,
 		});
 	const hasRooms = chips.some(
-		(c) => c.dimension?.type === 'range' && c.dimension.filter?.minBed !== undefined,
+		(c) => c.dimension?.type === 'range' && (c.dimension.filter?.bed as Range)?.min !== undefined,
 	);
 	if ((kidCount || elders) && !hasRooms) {
 		const beds =
@@ -1234,9 +1231,10 @@ export function extractQuery(
 			Math.ceil(kidRooms.kids / 2);
 		// The household count replaces the family default ("kids" → 3+ beds).
 		for (const c of chips)
-			if (c.dimension?.filter?.minBed !== undefined && c.dimension.type !== 'range') {
-				const { minBed, ...rest } = c.dimension.filter;
-				c.dimension = { ...c.dimension, filter: Object.keys(rest).length ? rest : undefined };
+			if ((c.dimension?.filter?.bed as Range)?.min !== undefined && c.dimension!.type !== 'range') {
+				const { bed, ...rest }: Record<string, any> = c.dimension!.filter!;
+				if (bed.max !== undefined) rest.bed = { max: bed.max };
+				c.dimension = { ...c.dimension!, filter: Object.keys(rest).length ? rest : undefined };
 			}
 		const label = `Household of ${adults + elders + kidCount} · ${beds}+ beds`;
 		chips.push({
@@ -1244,7 +1242,7 @@ export function extractQuery(
 			kind: 'dimension',
 			label,
 			...span(first, last),
-			dimension: { type: 'range', label, value: 'household', filter: { minBed: beds } },
+			dimension: { type: 'range', label, value: 'household', filter: { bed: { min: beds } } },
 		});
 	}
 	// 5. Places.
@@ -1601,17 +1599,19 @@ export function extractQuery(
 	for (const c of chips)
 		if (c.dimension && !Object.keys(c.dimension.filter || {}).length && want.get(c.id)! < 0)
 			[c.supersededBy, c.why] = [c.id, lostWhy(c)];
-	const field = (key: string) => key.replace(/^(min|max)/, '');
+	// `price.min` and `price.max` are ends of one field.
+	const field = (key: string) => key.split('.')[0];
+	const partsOf = (c: Draft) => filterEntries(c.dimension!.filter).map(([key]) => key);
 	const explicit = (c: Draft) =>
 		c.dimension!.type === 'range' || c.dimension!.type === 'propertyType';
 	const filterChips = chips.filter((c) => Object.keys(c.dimension?.filter || {}).length);
 	// "new build after 2025": a year bound says what "new" means, so the flag is dropped.
 	const yearChip = filterChips.find(
-		(c) => c.dimension!.filter!.minYear !== undefined && want.get(c.id)! >= 0,
+		(c) => (c.dimension!.filter!.year as Range)?.min !== undefined && want.get(c.id)! >= 0,
 	);
 	if (yearChip)
 		for (const c of filterChips)
-			if (c.dimension!.filter!.isNewConstruction)
+			if (c.dimension!.filter!.construction)
 				[c.supersededBy, c.why] = [yearChip.id, WHY.laterFilter];
 	for (const [k, c] of filterChips.entries()) {
 		if (c.supersededBy) continue;
@@ -1619,14 +1619,14 @@ export function extractQuery(
 			[c.supersededBy, c.why] = [c.id, lostWhy(c)];
 			continue;
 		}
-		const keys = Object.keys(c.dimension!.filter!);
+		const keys = partsOf(c);
 		const later = filterChips.slice(k + 1).find((n) => {
 			if (want.get(n.id)! < 0) return false;
 			// A typed number or type ("4 bed", "multi-family") beats a word's implied default
 			// ("kids" → 3+ beds, "cash flow" → multi family + sort).
 			if (explicit(c) && !explicit(n)) return false;
 			// Min and max of one field are one filter: "300k-500k, actually up to 450k" → 450k.
-			const all = Object.keys(n.dimension!.filter!);
+			const all = partsOf(n);
 			// A range is replaced by a later bound of its field ("300k-500k, actually up to 450k").
 			const range = keys.length === 2 && field(keys[0]) === field(keys[1]);
 			return range
@@ -1634,16 +1634,16 @@ export function extractQuery(
 				: keys.every((k) => all.includes(k));
 		});
 		if (!later) continue;
-		const types = c.dimension!.filter!.propertyTypes as string[] | undefined;
+		const types = c.dimension!.filter!.propertyType as string[] | undefined;
 		// "house with an ADU, or a lot": an "or" between two types keeps both.
 		if (types && (listed(c, later) || /\bor\b/.test(lower.slice(c.end, later.start)))) {
 			// "condo or townhouse": one filter with both types.
 			const merged = [
-				...new Set([...types, ...(later.dimension!.filter!.propertyTypes as string[])]),
+				...new Set([...types, ...(later.dimension!.filter!.propertyType as string[])]),
 			];
 			later.dimension = {
 				...later.dimension!,
-				filter: { ...later.dimension!.filter, propertyTypes: merged },
+				filter: { ...later.dimension!.filter, propertyType: merged },
 			};
 			continue;
 		}

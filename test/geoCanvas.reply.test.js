@@ -77,7 +77,7 @@ const CASES = {
 			end: 0,
 			source: 'regex',
 			level: 'exact',
-			dimension: { type: 'range', label: 'x', value: '', filter: { minPrice: 900000 } },
+			dimension: { type: 'range', label: 'x', value: '', filter: { price: { min: 900000 } } },
 		});
 		return buildReply(p, 'austin under 500k');
 	},

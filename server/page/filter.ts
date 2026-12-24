@@ -3,7 +3,7 @@ import {
 	FILTER_PROPERTY_TYPES,
 	FILTER_PROPERTY_STATUSES,
 	propertyTypeLabel,
-	propertyTypesOfSoa,
+	propertyTypesOf,
 } from '../../helpers/filter.js';
 
 const BED_STOPS = ['no_min', 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 'no_max'];
@@ -100,19 +100,14 @@ function rangeField(id, label, stops, minValue, maxValue, format) {
 
 /**
  * Filter fields for the Vue `Filter` component.
- * @param {Record<string, unknown>} [filter] SOA nearby-search fields
+ * @param {Record<string, unknown>} [filter] the search filter (helpers/filter.ts)
  */
 export function filterFields(filter = {}) {
 	const source = filter && typeof filter === 'object' ? filter : {};
 	const selectedTypes = new Set(
-		Array.isArray(source.propertyTypes) ? propertyTypesOfSoa(source.propertyTypes) : [],
+		Array.isArray(source.propertyType) ? propertyTypesOf(source.propertyType) : [],
 	);
-	const status =
-		source.searchPropertyStatus === 'INACTIVE'
-			? 'sold'
-			: source.searchPropertyStatus === 'FOR_RENT'
-				? 'rental'
-				: '';
+	const status = source.propertyStatus || '';
 	const offMarket = status === 'sold' || status === 'rental';
 
 	return [
@@ -140,12 +135,15 @@ export function filterFields(filter = {}) {
 				checked: selectedTypes.has(value),
 			})),
 		},
-		{ ...rangeField('bed', 'Bed', BED_STOPS, source.minBed, source.maxBed, 'count'), ranger: 5 },
 		{
-			...rangeField('bath', 'Bath', BED_STOPS, source.minBath, source.maxBath, 'count'),
+			...rangeField('bed', 'Bed', BED_STOPS, source.bed?.min, source.bed?.max, 'count'),
 			ranger: 5,
 		},
-		rangeField('price', 'Price', PRICE_STOPS, source.minPrice, source.maxPrice, 'price'),
+		{
+			...rangeField('bath', 'Bath', BED_STOPS, source.bath?.min, source.bath?.max, 'count'),
+			ranger: 5,
+		},
+		rangeField('price', 'Price', PRICE_STOPS, source.price?.min, source.price?.max, 'price'),
 		{
 			id: 'tags',
 			type: 'tags',
@@ -156,27 +154,27 @@ export function filterFields(filter = {}) {
 					name: 'photo',
 					value: 'true',
 					label: 'Photo',
-					checked: source.hasPhoto === true,
+					checked: source.photo === true,
 				},
 				{
 					name: 'construction',
 					value: 'true',
 					label: 'New construction',
-					checked: !offMarket && source.isNewConstruction === true,
+					checked: !offMarket && source.construction === true,
 					disabled: offMarket,
 				},
 				{
 					name: 'openhouse',
 					value: 'true',
 					label: 'Open house',
-					checked: !offMarket && source.isOpenHousesOnly === true,
+					checked: !offMarket && source.openhouse === true,
 					disabled: offMarket,
 				},
 			],
 		},
-		rangeField('sqft', 'Sqft', SQFT_STOPS, source.minSqft, source.maxSqft, 'sqft'),
-		rangeField('lot', 'Lot', LOT_STOPS, source.minLot, source.maxLot, 'sqft'),
-		rangeField('year', 'Year built', YEAR_STOPS, source.minYear, source.maxYear, 'year'),
-		rangeField('hoa', 'HOA', HOA_STOPS, source.minHoa, source.maxHoa, 'price'),
+		rangeField('sqft', 'Sqft', SQFT_STOPS, source.sqft?.min, source.sqft?.max, 'sqft'),
+		rangeField('lot', 'Lot', LOT_STOPS, source.lot?.min, source.lot?.max, 'sqft'),
+		rangeField('year', 'Year built', YEAR_STOPS, source.year?.min, source.year?.max, 'year'),
+		rangeField('hoa', 'HOA', HOA_STOPS, source.hoa?.min, source.hoa?.max, 'price'),
 	];
 }

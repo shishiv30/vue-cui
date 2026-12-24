@@ -11,22 +11,14 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": null,
-					"span": [
-						23,
-						29
-					]
+					"span": [23, 29]
 				}
 			],
 			"filters": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			},
 			"metrics": [],
-			"dims": [
-				"status",
-				"propertyType"
-			]
+			"dims": ["status", "propertyType"]
 		}
 	},
 	{
@@ -41,17 +33,12 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": null,
-					"span": [
-						0,
-						30
-					]
+					"span": [0, 30]
 				}
 			],
 			"filters": {},
 			"metrics": [],
-			"dims": [
-				"school"
-			]
+			"dims": ["school"]
 		}
 	},
 	{
@@ -66,24 +53,15 @@
 					"path": "tx/round-rock",
 					"live": true,
 					"stance": "prefer",
-					"span": [
-						33,
-						43
-					]
+					"span": [33, 43]
 				}
 			],
 			"filters": {
-				"searchPropertyStatus": "FOR_RENT",
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyStatus": "rental",
+				"propertyType": ["single_family"]
 			},
 			"metrics": [],
-			"dims": [
-				"status",
-				"propertyType",
-				"proximity"
-			]
+			"dims": ["status", "propertyType", "proximity"]
 		}
 	},
 	{
@@ -96,10 +74,7 @@
 			"places": [],
 			"filters": {},
 			"metrics": [],
-			"dims": [
-				"poi",
-				"intent"
-			]
+			"dims": ["poi", "intent"]
 		}
 	},
 	{
@@ -112,10 +87,7 @@
 			"places": [],
 			"filters": {},
 			"metrics": [],
-			"dims": [
-				"poi",
-				"proximity"
-			]
+			"dims": ["poi", "proximity"]
 		}
 	},
 	{
@@ -130,17 +102,12 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": null,
-					"span": [
-						31,
-						37
-					]
+					"span": [31, 37]
 				}
 			],
 			"filters": {},
 			"metrics": [],
-			"dims": [
-				"proximity"
-			]
+			"dims": ["proximity"]
 		}
 	},
 	{
@@ -155,19 +122,16 @@
 					"path": "ca/san-francisco",
 					"live": true,
 					"stance": null,
-					"span": [
-						0,
-						13
-					]
+					"span": [0, 13]
 				}
 			],
 			"filters": {
-				"minBed": 2
+				"bed": {
+					"min": 2
+				}
 			},
 			"metrics": [],
-			"dims": [
-				"range"
-			]
+			"dims": ["range"]
 		}
 	},
 	{
@@ -182,10 +146,7 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": null,
-					"span": [
-						25,
-						31
-					]
+					"span": [25, 31]
 				}
 			],
 			"filters": {},
@@ -205,24 +166,22 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": null,
-					"span": [
-						35,
-						41
-					]
+					"span": [35, 41]
 				}
 			],
 			"filters": {
-				"minYear": 2025,
-				"minBed": 3,
-				"minBath": 2
+				"year": {
+					"min": 2025
+				},
+				"bed": {
+					"min": 3
+				},
+				"bath": {
+					"min": 2
+				}
 			},
 			"metrics": [],
-			"dims": [
-				"range",
-				"proximity",
-				"range",
-				"range"
-			]
+			"dims": ["range", "proximity", "range", "range"]
 		}
 	},
 	{
@@ -250,18 +209,12 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": null,
-					"span": [
-						31,
-						61
-					]
+					"span": [31, 61]
 				}
 			],
 			"filters": {},
 			"metrics": [],
-			"dims": [
-				"proximity",
-				"school"
-			]
+			"dims": ["proximity", "school"]
 		}
 	},
 	{
@@ -276,18 +229,12 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": null,
-					"span": [
-						29,
-						59
-					]
+					"span": [29, 59]
 				}
 			],
 			"filters": {},
 			"metrics": [],
-			"dims": [
-				"proximity",
-				"school"
-			]
+			"dims": ["proximity", "school"]
 		}
 	},
 	{
@@ -299,15 +246,10 @@
 		"now": {
 			"places": [],
 			"filters": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			},
 			"metrics": [],
-			"dims": [
-				"propertyType",
-				"intent"
-			]
+			"dims": ["propertyType", "intent"]
 		}
 	},
 	{
@@ -319,16 +261,10 @@
 		"now": {
 			"places": [],
 			"filters": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			},
 			"metrics": [],
-			"dims": [
-				"propertyType",
-				"proximity",
-				"school"
-			]
+			"dims": ["propertyType", "proximity", "school"]
 		}
 	},
 	{
@@ -340,15 +276,10 @@
 		"now": {
 			"places": [],
 			"filters": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			},
 			"metrics": [],
-			"dims": [
-				"propertyType",
-				"poi"
-			]
+			"dims": ["propertyType", "poi"]
 		}
 	},
 	{
@@ -363,21 +294,14 @@
 					"path": "tx/round-rock",
 					"live": true,
 					"stance": null,
-					"span": [
-						29,
-						39
-					]
+					"span": [29, 39]
 				}
 			],
 			"filters": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			},
 			"metrics": [],
-			"dims": [
-				"propertyType"
-			]
+			"dims": ["propertyType"]
 		}
 	},
 	{
@@ -392,24 +316,15 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": null,
-					"span": [
-						44,
-						50
-					]
+					"span": [44, 50]
 				}
 			],
 			"filters": {
-				"searchPropertyStatus": "FOR_RENT",
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyStatus": "rental",
+				"propertyType": ["single_family"]
 			},
 			"metrics": [],
-			"dims": [
-				"status",
-				"propertyType",
-				"poi"
-			]
+			"dims": ["status", "propertyType", "poi"]
 		}
 	},
 	{
@@ -424,24 +339,15 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": null,
-					"span": [
-						44,
-						50
-					]
+					"span": [44, 50]
 				}
 			],
 			"filters": {
-				"searchPropertyStatus": "FOR_RENT",
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyStatus": "rental",
+				"propertyType": ["single_family"]
 			},
 			"metrics": [],
-			"dims": [
-				"status",
-				"propertyType",
-				"poi"
-			]
+			"dims": ["status", "propertyType", "poi"]
 		}
 	},
 	{
@@ -456,28 +362,23 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": "prefer",
-					"span": [
-						37,
-						43
-					]
+					"span": [37, 43]
 				}
 			],
 			"filters": {
-				"minBed": 3,
-				"minBath": 2,
-				"propertyTypes": [
-					"single_family"
-				],
-				"minYear": 2025
+				"bed": {
+					"min": 3
+				},
+				"bath": {
+					"min": 2
+				},
+				"propertyType": ["single_family"],
+				"year": {
+					"min": 2025
+				}
 			},
 			"metrics": [],
-			"dims": [
-				"range",
-				"range",
-				"propertyType",
-				"status",
-				"range"
-			]
+			"dims": ["range", "range", "propertyType", "status", "range"]
 		}
 	},
 	{
@@ -489,16 +390,10 @@
 		"now": {
 			"places": [],
 			"filters": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			},
 			"metrics": [],
-			"dims": [
-				"propertyType",
-				"status",
-				"poi"
-			]
+			"dims": ["propertyType", "status", "poi"]
 		}
 	},
 	{
@@ -513,18 +408,12 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": null,
-					"span": [
-						23,
-						53
-					]
+					"span": [23, 53]
 				}
 			],
 			"filters": {},
 			"metrics": [],
-			"dims": [
-				"proximity",
-				"school"
-			]
+			"dims": ["proximity", "school"]
 		}
 	},
 	{
@@ -537,9 +426,7 @@
 			"places": [],
 			"filters": {},
 			"metrics": [],
-			"dims": [
-				"poi"
-			]
+			"dims": ["poi"]
 		}
 	},
 	{
@@ -552,10 +439,7 @@
 			"places": [],
 			"filters": {},
 			"metrics": [],
-			"dims": [
-				"poi",
-				"intent"
-			]
+			"dims": ["poi", "intent"]
 		}
 	},
 	{
@@ -568,9 +452,7 @@
 			"places": [],
 			"filters": {},
 			"metrics": [],
-			"dims": [
-				"poi"
-			]
+			"dims": ["poi"]
 		}
 	},
 	{
@@ -585,26 +467,20 @@
 					"path": "ny",
 					"live": true,
 					"stance": null,
-					"span": [
-						33,
-						35
-					]
+					"span": [33, 35]
 				}
 			],
 			"filters": {
-				"propertyTypes": [
-					"condo"
-				],
-				"minBed": 2,
-				"minBath": 2
+				"propertyType": ["condo"],
+				"bed": {
+					"min": 2
+				},
+				"bath": {
+					"min": 2
+				}
 			},
 			"metrics": [],
-			"dims": [
-				"status",
-				"propertyType",
-				"range",
-				"range"
-			]
+			"dims": ["status", "propertyType", "range", "range"]
 		}
 	},
 	{
@@ -619,17 +495,12 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": null,
-					"span": [
-						27,
-						33
-					]
+					"span": [27, 33]
 				}
 			],
 			"filters": {},
 			"metrics": [],
-			"dims": [
-				"proximity"
-			]
+			"dims": ["proximity"]
 		}
 	}
 ]

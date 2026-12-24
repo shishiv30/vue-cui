@@ -4,6 +4,7 @@ import path from 'node:path';
 import { FEEDBACK_DIR, feedbackBuffer } from './feedbackBuffer.js';
 import { counted } from '../../helpers/geoCanvas/adminStats.js';
 import { applyLabels } from '../../helpers/geoCanvas/feedback.js';
+import { soa } from '../soa/index.js';
 
 const LABELS = 'labels.jsonl';
 
@@ -52,13 +53,19 @@ export async function appendLabel(label, dir = FEEDBACK_DIR) {
 	await appendFile(path.join(dir, LABELS), JSON.stringify(label) + '\n');
 }
 
+/** Records saved before SOA-07 name filters in upstream words. */
+const toOurWords = (r) =>
+	r.output
+		? { ...r, output: { ...r.output, filters: soa.listing.fromSoaFilter(r.output.filters) } }
+		: r;
+
 /** Day file + unflushed buffer (that day), with admin labels applied. Newest first. */
 export async function readRecords(day: string, dir = FEEDBACK_DIR, buffer = feedbackBuffer) {
 	const saved = await readJsonl(path.join(dir, `${day}.jsonl`));
 	const seen = new Set(saved.map((r) => r.id));
 	const queued = buffer.queue.filter((r) => String(r.ts).startsWith(day) && !seen.has(r.id));
 	const all = [...saved, ...queued].sort((a, b) => b.ts.localeCompare(a.ts));
-	return applyLabels(all, await readLabels(dir));
+	return applyLabels(all.map(toOurWords), await readLabels(dir));
 }
 
 export function summarize(all, buffer = feedbackBuffer) {

@@ -2,6 +2,7 @@
  * Geo canvas feedback records (REQ-20261211-geo-canvas-feedback-training, phase 1).
  * Shared by the page (build), the server route (validate + scrub) and the scripts (replay).
  */
+import { mergeFilter } from '../filter';
 import type { Parsed } from './extract';
 
 export const FEEDBACK_VERSION = 1;
@@ -48,7 +49,7 @@ export type FeedbackRecord = {
 export function toFeedbackOutput(parsed: Parsed): FeedbackOutput {
 	const live = parsed.chips.filter((c) => !c.supersededBy);
 	const filters: Record<string, unknown> = {};
-	for (const c of live) Object.assign(filters, c.dimension?.filter);
+	for (const c of live) mergeFilter(filters, c.dimension?.filter);
 	return {
 		places: parsed.chips
 			.filter((c) => c.kind === 'place')

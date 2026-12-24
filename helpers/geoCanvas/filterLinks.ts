@@ -4,7 +4,7 @@
  * Only a dimension with a real listing filter becomes a link; "high home value" becomes a price
  * filter only when the geo profile has the median to compare with. Nothing is made up.
  */
-import { filterBySoa } from '../filter';
+import { mergeFilter, searchFilter } from '../filter';
 import { buildLink } from '../searchLink';
 import { geoLabel, type Parsed } from './extract';
 import type { GeoItem } from '../geoQuery';
@@ -37,7 +37,7 @@ export function buildFilterLinks(parsed: Parsed, geo: GeoRef | null, profile?: a
 	if (!geo) return [];
 	const place = geoLabel(geo);
 	const href = (filter: Record<string, unknown>) =>
-		buildLink({ type: 'property', geo: { path: geo.path }, filter: filterBySoa(filter) });
+		buildLink({ type: 'property', geo: { path: geo.path }, filter: searchFilter(filter) });
 	const links: FilterLink[] = [];
 	const all: Record<string, any> = {};
 	for (const chip of parsed.chips.filter((c) => !c.supersededBy)) {
@@ -47,13 +47,13 @@ export function buildFilterLinks(parsed: Parsed, geo: GeoRef | null, profile?: a
 			const median = readField(profile, 'realEstateMarket.medianHomeValue');
 			const derived =
 				dim.derive === 'belowMedian' && median
-					? { maxPrice: median }
+					? { price: { max: median } }
 					: dim.derive === 'aboveMedian' && median
-						? { minPrice: median }
+						? { price: { min: median } }
 						: {};
-			const filter = { ...dim.filter, ...derived };
+			const filter = mergeFilter({}, dim.filter, derived);
 			const usable = Object.keys(filter).length > 0;
-			if (usable) Object.assign(all, filter);
+			if (usable) mergeFilter(all, filter);
 			links.push({
 				id: chip.id,
 				label: `${place} · ${chip.label}`,
@@ -71,7 +71,7 @@ export function buildFilterLinks(parsed: Parsed, geo: GeoRef | null, profile?: a
 		const filter = dim?.filter;
 		// "For Sale" has an empty filter: it adds nothing to the listing link.
 		if (filter && Object.keys(filter).length) {
-			Object.assign(all, filter);
+			mergeFilter(all, filter);
 			links.push({ id: chip.id, label: `${place} · ${chip.label}`, href: href(filter) });
 			continue;
 		}
@@ -79,8 +79,8 @@ export function buildFilterLinks(parsed: Parsed, geo: GeoRef | null, profile?: a
 		const value = readField(profile, chip.metric.field);
 		const level = levelOf(parsed, chip.start);
 		if (chip.metric.key === 'homeValue' && value && level) {
-			const filter = level === 'high' ? { minPrice: value } : { maxPrice: value };
-			Object.assign(all, filter);
+			const filter = { price: level === 'high' ? { min: value } : { max: value } };
+			mergeFilter(all, filter);
 			links.push({
 				id: chip.id,
 				label: `${place} · ${chip.label} · ${level === 'high' ? 'above' : 'below'} median`,
@@ -98,8 +98,7 @@ export function buildFilterLinks(parsed: Parsed, geo: GeoRef | null, profile?: a
 	}
 	const actionable = links.filter((l) => l.href);
 	// Conflicting bounds (e.g. "under 500k" + "high home value" above a 555k median) → keep the typed range.
-	for (const k of ['Price', 'Bed', 'Bath'])
-		if (all[`min${k}`] > all[`max${k}`]) delete all[`min${k}`];
+	for (const k of ['price', 'bed', 'bath']) if (all[k]?.min > all[k]?.max) delete all[k].min;
 	if (actionable.length > 1) {
 		links.unshift({ id: 'all', label: `${place} · all filters`, href: href(all) });
 	}

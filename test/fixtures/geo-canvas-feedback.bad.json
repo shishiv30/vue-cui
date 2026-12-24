@@ -145,22 +145,14 @@
 					"path": "ma/boston",
 					"live": true,
 					"stance": null,
-					"span": [
-						11,
-						33
-					]
+					"span": [11, 33]
 				}
 			],
 			"filters": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			},
 			"metrics": [],
-			"dims": [
-				"propertyType",
-				"poi"
-			]
+			"dims": ["propertyType", "poi"]
 		},
 		"labelNote": "it should be austin apple address",
 		"resolved": true,
@@ -194,21 +186,14 @@
 					"path": "tx/round-rock",
 					"live": true,
 					"stance": null,
-					"span": [
-						29,
-						39
-					]
+					"span": [29, 39]
 				}
 			],
 			"filters": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			},
 			"metrics": [],
-			"dims": [
-				"propertyType"
-			]
+			"dims": ["propertyType"]
 		},
 		"labelNote": "it should ignore filter house, and use new filter apartment",
 		"userRating": "bad",
@@ -241,24 +226,14 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": null,
-					"span": [
-						44,
-						50
-					]
+					"span": [44, 50]
 				}
 			],
 			"filters": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			},
-			"metrics": [
-				"rent"
-			],
-			"dims": [
-				"propertyType",
-				"poi"
-			]
+			"metrics": ["rent"],
+			"dims": ["propertyType", "poi"]
 		},
 		"resolved": true,
 		"userRating": "bad",
@@ -291,24 +266,14 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": null,
-					"span": [
-						44,
-						50
-					]
+					"span": [44, 50]
 				}
 			],
 			"filters": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			},
-			"metrics": [
-				"rent"
-			],
-			"dims": [
-				"propertyType",
-				"poi"
-			]
+			"metrics": ["rent"],
+			"dims": ["propertyType", "poi"]
 		},
 		"resolved": true,
 		"userRating": "bad",
@@ -341,30 +306,23 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": "prefer",
-					"span": [
-						37,
-						43
-					]
+					"span": [37, 43]
 				}
 			],
 			"filters": {
-				"minBed": 3,
-				"minBath": 2,
-				"propertyTypes": [
-					"single_family"
-				],
-				"isNewConstruction": true,
-				"sortColumn": "yearBuilt",
-				"sortOrder": "desc"
+				"bed": {
+					"min": 3
+				},
+				"bath": {
+					"min": 2
+				},
+				"propertyType": ["single_family"],
+				"construction": true,
+				"sort": "yearBuilt",
+				"order": "desc"
 			},
 			"metrics": [],
-			"dims": [
-				"range",
-				"range",
-				"propertyType",
-				"status",
-				"flag"
-			]
+			"dims": ["range", "range", "propertyType", "status", "flag"]
 		},
 		"resolved": true,
 		"userRating": "bad",
@@ -424,18 +382,12 @@
 					"path": "tx/elsa",
 					"live": true,
 					"stance": null,
-					"span": [
-						23,
-						27
-					]
+					"span": [23, 27]
 				}
 			],
 			"filters": {},
 			"metrics": [],
-			"dims": [
-				"proximity",
-				"school"
-			]
+			"dims": ["proximity", "school"]
 		},
 		"resolved": true,
 		"userRating": "bad",
@@ -468,17 +420,12 @@
 					"path": "ky/crestview-hills",
 					"live": true,
 					"stance": null,
-					"span": [
-						22,
-						40
-					]
+					"span": [22, 40]
 				}
 			],
 			"filters": {},
 			"metrics": [],
-			"dims": [
-				"poi"
-			]
+			"dims": ["poi"]
 		},
 		"labelNote": "somehow it's pointing to ky My current location is missing, it should show tx apple company office closer to me in TX austin",
 		"resolved": true,
@@ -512,18 +459,12 @@
 					"path": "ca/san-jose",
 					"live": true,
 					"stance": null,
-					"span": [
-						0,
-						14
-					]
+					"span": [0, 14]
 				}
 			],
 			"filters": {},
 			"metrics": [],
-			"dims": [
-				"poi",
-				"intent"
-			]
+			"dims": ["poi", "intent"]
 		},
 		"labelNote": "I expect to show Building D, 7700 W Parmer Ln, Austin, TX 78729 which is closer to my location and I dont see context about my current location in the report",
 		"resolved": true,
@@ -557,17 +498,12 @@
 					"path": "tx/brushy-creek",
 					"live": true,
 					"stance": null,
-					"span": [
-						0,
-						48
-					]
+					"span": [0, 48]
 				}
 			],
 			"filters": {},
 			"metrics": [],
-			"dims": [
-				"poi"
-			]
+			"dims": ["poi"]
 		},
 		"labelNote": "there is no my current location info in the input, which I guess which cause I dont see poi of ea sprot company closer to my location, what I expect to see is Building C, 7700 W Parmer Ln Ste 250, Bui",
 		"resolved": true,
@@ -602,22 +538,19 @@
 					"path": "ny",
 					"live": true,
 					"stance": null,
-					"span": [
-						33,
-						35
-					]
+					"span": [33, 35]
 				}
 			],
 			"filters": {
-				"minBed": 2,
-				"minBath": 2
+				"bed": {
+					"min": 2
+				},
+				"bath": {
+					"min": 2
+				}
 			},
 			"metrics": [],
-			"dims": [
-				"status",
-				"range",
-				"range"
-			]
+			"dims": ["status", "range", "range"]
 		},
 		"labelNote": "it should be a filter about property condo, since user ask for apt",
 		"resolved": true,
@@ -651,22 +584,14 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": null,
-					"span": [
-						27,
-						33
-					]
+					"span": [27, 33]
 				}
 			],
 			"filters": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			},
 			"metrics": [],
-			"dims": [
-				"propertyType",
-				"poi"
-			]
+			"dims": ["propertyType", "poi"]
 		},
 		"resolved": true,
 		"userRating": "bad",

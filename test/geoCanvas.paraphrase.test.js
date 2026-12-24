@@ -16,18 +16,21 @@ before(async () => {
 
 test('compare: same filters, dims present, live places', () => {
 	const now = {
-		filters: { minBed: 3 },
+		filters: { bed: { min: 3 } },
 		dims: ['range', 'poi'],
 		metrics: [],
 		places: [{ path: 'tx/austin', live: true }],
 	};
 	assert.deepEqual(
-		compare({ filter: { minBed: 3 }, dims: ['poi'], places: ['tx/austin'] }, now),
+		compare({ filter: { bed: { min: 3 } }, dims: ['poi'], places: ['tx/austin'] }, now),
 		[],
 	);
 	assert.equal(compare({ filter: {}, places: ['tx/austin'] }, now).length, 1);
-	assert.equal(compare({ filter: { minBed: 3 }, places: ['tx/dallas'] }, now).length, 1);
-	assert.deepEqual(compare({ filter: { minBed: 3 }, places: ['tx/dallas'] }, now, 'anchor'), []);
+	assert.equal(compare({ filter: { bed: { min: 3 } }, places: ['tx/dallas'] }, now).length, 1);
+	assert.deepEqual(
+		compare({ filter: { bed: { min: 3 } }, places: ['tx/dallas'] }, now, 'anchor'),
+		[],
+	);
 });
 
 for (const r of ROWS) {

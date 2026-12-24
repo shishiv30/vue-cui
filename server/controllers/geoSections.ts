@@ -123,12 +123,7 @@ export async function getMarketSection(query: GeoSectionQuery) {
 	if (!geo || !MARKET_GEO_TYPES.includes(geo.type)) {
 		return null;
 	}
-	const raw = await soa.market.getMarketData({
-		cityId: geo.cityId,
-		zipcode: geo.type === geoType.zipcode ? geo.zipcode : 0,
-		nbhdId: geo.nbhdId,
-		countyId: geo.countyId,
-	});
+	const raw = await soa.market.getMarketData(geo);
 	const market = mapMarket(raw, geo, `/property/${geo.path}`);
 	logStep('geoSection.market', { path: query.path, found: !!market });
 	return market;

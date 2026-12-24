@@ -3,32 +3,22 @@
 		"q": "i want to buy a house in austin",
 		"seed": "I want to buy house in austin",
 		"expect": {
-			"places": [
-				"tx/austin"
-			],
+			"places": ["tx/austin"],
 			"filter": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			}
 		},
 		"status": "bad-expect",
-		"problems": [
-			"filter {}"
-		],
+		"problems": ["filter {}"],
 		"note": "\"a house\" is generic by design (PLAIN_PHRASES): no type filter"
 	},
 	{
 		"q": "buy house austin",
 		"seed": "I want to buy house in austin",
 		"expect": {
-			"places": [
-				"tx/austin"
-			],
+			"places": ["tx/austin"],
 			"filter": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			}
 		},
 		"status": "pass"
@@ -37,32 +27,22 @@
 		"q": "wanna buy a house in austin tx",
 		"seed": "I want to buy house in austin",
 		"expect": {
-			"places": [
-				"tx/austin"
-			],
+			"places": ["tx/austin"],
 			"filter": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			}
 		},
 		"status": "bad-expect",
-		"problems": [
-			"filter {}"
-		],
+		"problems": ["filter {}"],
 		"note": "\"a house\" is generic by design (PLAIN_PHRASES): no type filter"
 	},
 	{
 		"q": "I want to buy house in dallas",
 		"seed": "I want to buy house in austin",
 		"expect": {
-			"places": [
-				"tx/dallas"
-			],
+			"places": ["tx/dallas"],
 			"filter": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			}
 		},
 		"status": "pass"
@@ -71,32 +51,22 @@
 		"q": "looking to buy a house in Denver CO",
 		"seed": "I want to buy house in austin",
 		"expect": {
-			"places": [
-				"co/denver"
-			],
+			"places": ["co/denver"],
 			"filter": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			}
 		},
 		"status": "bad-expect",
-		"problems": [
-			"filter {}"
-		],
+		"problems": ["filter {}"],
 		"note": "\"a house\" is generic by design (PLAIN_PHRASES): no type filter"
 	},
 	{
 		"q": "i wnat to buy hosue in seattle",
 		"seed": "I want to buy house in austin",
 		"expect": {
-			"places": [
-				"wa/seattle"
-			],
+			"places": ["wa/seattle"],
 			"filter": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			}
 		},
 		"status": "pass"
@@ -105,13 +75,9 @@
 		"q": "houses for sale in austin",
 		"seed": "I want to buy house in austin",
 		"expect": {
-			"places": [
-				"tx/austin"
-			],
+			"places": ["tx/austin"],
 			"filter": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			}
 		},
 		"status": "pass"
@@ -120,13 +86,9 @@
 		"q": "austin house to buy",
 		"seed": "I want to buy house in austin",
 		"expect": {
-			"places": [
-				"tx/austin"
-			],
+			"places": ["tx/austin"],
 			"filter": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			}
 		},
 		"status": "pass"
@@ -135,13 +97,9 @@
 		"q": "I would like to purchase a house in Dallas TX",
 		"seed": "I want to buy house in austin",
 		"expect": {
-			"places": [
-				"tx/dallas"
-			],
+			"places": ["tx/dallas"],
 			"filter": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			}
 		},
 		"status": "pass"
@@ -150,51 +108,35 @@
 		"q": "please help me buy a house in seattle wa",
 		"seed": "I want to buy house in austin",
 		"expect": {
-			"places": [
-				"wa/seattle"
-			],
+			"places": ["wa/seattle"],
 			"filter": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			}
 		},
 		"status": "bad-expect",
-		"problems": [
-			"filter {}"
-		],
+		"problems": ["filter {}"],
 		"note": "\"a house\" is generic by design (PLAIN_PHRASES): no type filter"
 	},
 	{
 		"q": "buy a house in denver",
 		"seed": "I want to buy house in austin",
 		"expect": {
-			"places": [
-				"co/denver"
-			],
+			"places": ["co/denver"],
 			"filter": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			}
 		},
 		"status": "bad-expect",
-		"problems": [
-			"filter {}"
-		],
+		"problems": ["filter {}"],
 		"note": "\"a house\" is generic by design (PLAIN_PHRASES): no type filter"
 	},
 	{
 		"q": "gonna buy house in austin texas",
 		"seed": "I want to buy house in austin",
 		"expect": {
-			"places": [
-				"tx/austin"
-			],
+			"places": ["tx/austin"],
 			"filter": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			}
 		},
 		"status": "pass"
@@ -203,13 +145,9 @@
 		"q": "single family home for sale in dallas",
 		"seed": "I want to buy house in austin",
 		"expect": {
-			"places": [
-				"tx/dallas"
-			],
+			"places": ["tx/dallas"],
 			"filter": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			}
 		},
 		"status": "pass"
@@ -218,13 +156,9 @@
 		"q": "want a house in austin",
 		"seed": "I want to buy house in austin",
 		"expect": {
-			"places": [
-				"tx/austin"
-			],
+			"places": ["tx/austin"],
 			"filter": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			}
 		},
 		"status": "pass"
@@ -233,13 +167,9 @@
 		"q": "I want to buy house in Round Rock",
 		"seed": "I want to buy house in austin",
 		"expect": {
-			"places": [
-				"tx/round-rock"
-			],
+			"places": ["tx/round-rock"],
 			"filter": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			}
 		},
 		"status": "pass"
@@ -249,9 +179,7 @@
 		"seed": "Elsa England Elementary School",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"school"
-			]
+			"dims": ["school"]
 		},
 		"status": "pass"
 	},
@@ -260,9 +188,7 @@
 		"seed": "Elsa England Elementary School",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"school"
-			]
+			"dims": ["school"]
 		},
 		"status": "pass"
 	},
@@ -271,9 +197,7 @@
 		"seed": "Elsa England Elementary School",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"school"
-			]
+			"dims": ["school"]
 		},
 		"status": "pass"
 	},
@@ -282,9 +206,7 @@
 		"seed": "Elsa England Elementary School",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"school"
-			]
+			"dims": ["school"]
 		},
 		"status": "pass"
 	},
@@ -293,9 +215,7 @@
 		"seed": "Elsa England Elementary School",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"school"
-			]
+			"dims": ["school"]
 		},
 		"status": "pass"
 	},
@@ -304,9 +224,7 @@
 		"seed": "Elsa England Elementary School",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"school"
-			]
+			"dims": ["school"]
 		},
 		"status": "pass"
 	},
@@ -315,9 +233,7 @@
 		"seed": "Elsa England Elementary School",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"school"
-			]
+			"dims": ["school"]
 		},
 		"status": "pass"
 	},
@@ -326,9 +242,7 @@
 		"seed": "Elsa England Elementary School",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"school"
-			]
+			"dims": ["school"]
 		},
 		"status": "pass"
 	},
@@ -337,9 +251,7 @@
 		"seed": "Elsa England Elementary School",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"school"
-			]
+			"dims": ["school"]
 		},
 		"status": "pass"
 	},
@@ -348,9 +260,7 @@
 		"seed": "Elsa England Elementary School",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"school"
-			]
+			"dims": ["school"]
 		},
 		"status": "pass"
 	},
@@ -359,9 +269,7 @@
 		"seed": "Elsa England Elementary School",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"school"
-			]
+			"dims": ["school"]
 		},
 		"status": "pass"
 	},
@@ -370,9 +278,7 @@
 		"seed": "Elsa England Elementary School",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"school"
-			]
+			"dims": ["school"]
 		},
 		"status": "pass"
 	},
@@ -380,14 +286,10 @@
 		"q": "i want to rent a house closer to round rock",
 		"seed": "I want to rent a house closer to Round rock with preschool support",
 		"expect": {
-			"places": [
-				"tx/round-rock"
-			],
+			"places": ["tx/round-rock"],
 			"filter": {
-				"searchPropertyStatus": "FOR_RENT",
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyStatus": "rental",
+				"propertyType": ["single_family"]
 			}
 		},
 		"status": "pass"
@@ -396,14 +298,10 @@
 		"q": "rent house near round rock",
 		"seed": "I want to rent a house closer to Round rock with preschool support",
 		"expect": {
-			"places": [
-				"tx/round-rock"
-			],
+			"places": ["tx/round-rock"],
 			"filter": {
-				"searchPropertyStatus": "FOR_RENT",
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyStatus": "rental",
+				"propertyType": ["single_family"]
 			}
 		},
 		"status": "pass"
@@ -412,14 +310,10 @@
 		"q": "house for rent in round rock tx",
 		"seed": "I want to rent a house closer to Round rock with preschool support",
 		"expect": {
-			"places": [
-				"tx/round-rock"
-			],
+			"places": ["tx/round-rock"],
 			"filter": {
-				"searchPropertyStatus": "FOR_RENT",
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyStatus": "rental",
+				"propertyType": ["single_family"]
 			}
 		},
 		"status": "pass"
@@ -428,14 +322,10 @@
 		"q": "I wanna rent a hosue close to Round Rock",
 		"seed": "I want to rent a house closer to Round rock with preschool support",
 		"expect": {
-			"places": [
-				"tx/round-rock"
-			],
+			"places": ["tx/round-rock"],
 			"filter": {
-				"searchPropertyStatus": "FOR_RENT",
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyStatus": "rental",
+				"propertyType": ["single_family"]
 			}
 		},
 		"status": "pass"
@@ -444,14 +334,10 @@
 		"q": "looking to rent a house near Dallas",
 		"seed": "I want to rent a house closer to Round rock with preschool support",
 		"expect": {
-			"places": [
-				"tx/dallas"
-			],
+			"places": ["tx/dallas"],
 			"filter": {
-				"searchPropertyStatus": "FOR_RENT",
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyStatus": "rental",
+				"propertyType": ["single_family"]
 			}
 		},
 		"status": "pass"
@@ -460,14 +346,10 @@
 		"q": "I want to rent a house closer to Denver",
 		"seed": "I want to rent a house closer to Round rock with preschool support",
 		"expect": {
-			"places": [
-				"co/denver"
-			],
+			"places": ["co/denver"],
 			"filter": {
-				"searchPropertyStatus": "FOR_RENT",
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyStatus": "rental",
+				"propertyType": ["single_family"]
 			}
 		},
 		"status": "pass"
@@ -476,14 +358,10 @@
 		"q": "rent a house near seattle please",
 		"seed": "I want to rent a house closer to Round rock with preschool support",
 		"expect": {
-			"places": [
-				"wa/seattle"
-			],
+			"places": ["wa/seattle"],
 			"filter": {
-				"searchPropertyStatus": "FOR_RENT",
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyStatus": "rental",
+				"propertyType": ["single_family"]
 			}
 		},
 		"status": "pass"
@@ -492,14 +370,10 @@
 		"q": "house rental in austin",
 		"seed": "I want to rent a house closer to Round rock with preschool support",
 		"expect": {
-			"places": [
-				"tx/austin"
-			],
+			"places": ["tx/austin"],
 			"filter": {
-				"searchPropertyStatus": "FOR_RENT",
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyStatus": "rental",
+				"propertyType": ["single_family"]
 			}
 		},
 		"status": "pass"
@@ -508,14 +382,10 @@
 		"q": "need to rent a house close to austin with a good preschool",
 		"seed": "I want to rent a house closer to Round rock with preschool support",
 		"expect": {
-			"places": [
-				"tx/austin"
-			],
+			"places": ["tx/austin"],
 			"filter": {
-				"searchPropertyStatus": "FOR_RENT",
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyStatus": "rental",
+				"propertyType": ["single_family"]
 			}
 		},
 		"status": "pass"
@@ -524,14 +394,10 @@
 		"q": "renting a house nearby Round Rock",
 		"seed": "I want to rent a house closer to Round rock with preschool support",
 		"expect": {
-			"places": [
-				"tx/round-rock"
-			],
+			"places": ["tx/round-rock"],
 			"filter": {
-				"searchPropertyStatus": "FOR_RENT",
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyStatus": "rental",
+				"propertyType": ["single_family"]
 			}
 		},
 		"status": "pass"
@@ -540,14 +406,10 @@
 		"q": "rent single family home in dallas tx",
 		"seed": "I want to rent a house closer to Round rock with preschool support",
 		"expect": {
-			"places": [
-				"tx/dallas"
-			],
+			"places": ["tx/dallas"],
 			"filter": {
-				"searchPropertyStatus": "FOR_RENT",
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyStatus": "rental",
+				"propertyType": ["single_family"]
 			}
 		},
 		"status": "pass"
@@ -556,14 +418,10 @@
 		"q": "i want to rent house closer to round rock with daycare",
 		"seed": "I want to rent a house closer to Round rock with preschool support",
 		"expect": {
-			"places": [
-				"tx/round-rock"
-			],
+			"places": ["tx/round-rock"],
 			"filter": {
-				"searchPropertyStatus": "FOR_RENT",
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyStatus": "rental",
+				"propertyType": ["single_family"]
 			}
 		},
 		"status": "pass"
@@ -572,14 +430,10 @@
 		"q": "want to rent a house in denver co",
 		"seed": "I want to rent a house closer to Round rock with preschool support",
 		"expect": {
-			"places": [
-				"co/denver"
-			],
+			"places": ["co/denver"],
 			"filter": {
-				"searchPropertyStatus": "FOR_RENT",
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyStatus": "rental",
+				"propertyType": ["single_family"]
 			}
 		},
 		"status": "pass"
@@ -589,9 +443,7 @@
 		"seed": "I work for movoto I want to buy a house closer to my workplace",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"poi"
-			]
+			"dims": ["poi"]
 		},
 		"status": "pass"
 	},
@@ -600,9 +452,7 @@
 		"seed": "I work for movoto I want to buy a house closer to my workplace",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"poi"
-			]
+			"dims": ["poi"]
 		},
 		"status": "pass"
 	},
@@ -611,9 +461,7 @@
 		"seed": "I work for movoto I want to buy a house closer to my workplace",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"poi"
-			]
+			"dims": ["poi"]
 		},
 		"status": "pass"
 	},
@@ -622,9 +470,7 @@
 		"seed": "I work for movoto I want to buy a house closer to my workplace",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"poi"
-			]
+			"dims": ["poi"]
 		},
 		"status": "pass"
 	},
@@ -633,9 +479,7 @@
 		"seed": "I work for movoto I want to buy a house closer to my workplace",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"poi"
-			]
+			"dims": ["poi"]
 		},
 		"status": "pass"
 	},
@@ -644,9 +488,7 @@
 		"seed": "I work for movoto I want to buy a house closer to my workplace",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"poi"
-			]
+			"dims": ["poi"]
 		},
 		"status": "pass"
 	},
@@ -655,9 +497,7 @@
 		"seed": "I work for movoto I want to buy a house closer to my workplace",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"poi"
-			]
+			"dims": ["poi"]
 		},
 		"status": "pass"
 	},
@@ -666,9 +506,7 @@
 		"seed": "I work for movoto I want to buy a house closer to my workplace",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"poi"
-			]
+			"dims": ["poi"]
 		},
 		"status": "pass"
 	},
@@ -677,9 +515,7 @@
 		"seed": "I work for movoto I want to buy a house closer to my workplace",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"poi"
-			]
+			"dims": ["poi"]
 		},
 		"status": "pass"
 	},
@@ -688,9 +524,7 @@
 		"seed": "I work for movoto I want to buy a house closer to my workplace",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"poi"
-			]
+			"dims": ["poi"]
 		},
 		"status": "pass"
 	},
@@ -699,9 +533,7 @@
 		"seed": "I work for movoto want to buy a house closer to movoto",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"poi"
-			]
+			"dims": ["poi"]
 		},
 		"status": "pass"
 	},
@@ -710,9 +542,7 @@
 		"seed": "I work for movoto want to buy a house closer to movoto",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"poi"
-			]
+			"dims": ["poi"]
 		},
 		"status": "pass"
 	},
@@ -721,9 +551,7 @@
 		"seed": "I work for movoto want to buy a house closer to movoto",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"poi"
-			]
+			"dims": ["poi"]
 		},
 		"status": "pass"
 	},
@@ -732,9 +560,7 @@
 		"seed": "I work for movoto want to buy a house closer to movoto",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"poi"
-			]
+			"dims": ["poi"]
 		},
 		"status": "pass"
 	},
@@ -743,9 +569,7 @@
 		"seed": "I work for movoto want to buy a house closer to movoto",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"poi"
-			]
+			"dims": ["poi"]
 		},
 		"status": "pass"
 	},
@@ -754,9 +578,7 @@
 		"seed": "I work for movoto want to buy a house closer to movoto",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"poi"
-			]
+			"dims": ["poi"]
 		},
 		"status": "pass"
 	},
@@ -765,9 +587,7 @@
 		"seed": "I work for movoto want to buy a house closer to movoto",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"poi"
-			]
+			"dims": ["poi"]
 		},
 		"status": "pass"
 	},
@@ -775,13 +595,9 @@
 		"q": "i want to buy property close to austin",
 		"seed": "I want to buy a house close to Austin",
 		"expect": {
-			"places": [
-				"tx/austin"
-			],
+			"places": ["tx/austin"],
 			"filter": {},
-			"dims": [
-				"proximity"
-			]
+			"dims": ["proximity"]
 		},
 		"status": "pass"
 	},
@@ -789,13 +605,9 @@
 		"q": "buy property near austin",
 		"seed": "I want to buy a house close to Austin",
 		"expect": {
-			"places": [
-				"tx/austin"
-			],
+			"places": ["tx/austin"],
 			"filter": {},
-			"dims": [
-				"proximity"
-			]
+			"dims": ["proximity"]
 		},
 		"status": "pass"
 	},
@@ -803,13 +615,9 @@
 		"q": "I want to buy something close to Dallas",
 		"seed": "I want to buy a house close to Austin",
 		"expect": {
-			"places": [
-				"tx/dallas"
-			],
+			"places": ["tx/dallas"],
 			"filter": {},
-			"dims": [
-				"proximity"
-			]
+			"dims": ["proximity"]
 		},
 		"status": "pass"
 	},
@@ -817,13 +625,9 @@
 		"q": "looking to buy close to Denver",
 		"seed": "I want to buy a house close to Austin",
 		"expect": {
-			"places": [
-				"co/denver"
-			],
+			"places": ["co/denver"],
 			"filter": {},
-			"dims": [
-				"proximity"
-			]
+			"dims": ["proximity"]
 		},
 		"status": "pass"
 	},
@@ -831,13 +635,9 @@
 		"q": "i wanna buy a place closer to seattle",
 		"seed": "I want to buy a house close to Austin",
 		"expect": {
-			"places": [
-				"wa/seattle"
-			],
+			"places": ["wa/seattle"],
 			"filter": {},
-			"dims": [
-				"proximity"
-			]
+			"dims": ["proximity"]
 		},
 		"status": "pass"
 	},
@@ -845,13 +645,9 @@
 		"q": "want to buy near austin tx",
 		"seed": "I want to buy a house close to Austin",
 		"expect": {
-			"places": [
-				"tx/austin"
-			],
+			"places": ["tx/austin"],
 			"filter": {},
-			"dims": [
-				"proximity"
-			]
+			"dims": ["proximity"]
 		},
 		"status": "pass"
 	},
@@ -859,13 +655,9 @@
 		"q": "properties nearby austin",
 		"seed": "I want to buy a house close to Austin",
 		"expect": {
-			"places": [
-				"tx/austin"
-			],
+			"places": ["tx/austin"],
 			"filter": {},
-			"dims": [
-				"proximity"
-			]
+			"dims": ["proximity"]
 		},
 		"status": "pass"
 	},
@@ -873,13 +665,9 @@
 		"q": "buy property closer to austin",
 		"seed": "I want to buy a house close to Austin",
 		"expect": {
-			"places": [
-				"tx/austin"
-			],
+			"places": ["tx/austin"],
 			"filter": {},
-			"dims": [
-				"proximity"
-			]
+			"dims": ["proximity"]
 		},
 		"status": "pass"
 	},
@@ -887,13 +675,9 @@
 		"q": "I want to buy property close to Dallas TX",
 		"seed": "I want to buy a house close to Austin",
 		"expect": {
-			"places": [
-				"tx/dallas"
-			],
+			"places": ["tx/dallas"],
 			"filter": {},
-			"dims": [
-				"proximity"
-			]
+			"dims": ["proximity"]
 		},
 		"status": "pass"
 	},
@@ -901,13 +685,9 @@
 		"q": "find me property close to austin",
 		"seed": "I want to buy a house close to Austin",
 		"expect": {
-			"places": [
-				"tx/austin"
-			],
+			"places": ["tx/austin"],
 			"filter": {},
-			"dims": [
-				"proximity"
-			]
+			"dims": ["proximity"]
 		},
 		"status": "pass"
 	},
@@ -915,13 +695,9 @@
 		"q": "buy a place close to Denver CO",
 		"seed": "I want to buy a house close to Austin",
 		"expect": {
-			"places": [
-				"co/denver"
-			],
+			"places": ["co/denver"],
 			"filter": {},
-			"dims": [
-				"proximity"
-			]
+			"dims": ["proximity"]
 		},
 		"status": "pass"
 	},
@@ -929,13 +705,9 @@
 		"q": "i want to buy close to austn",
 		"seed": "I want to buy a house close to Austin",
 		"expect": {
-			"places": [
-				"tx/austin"
-			],
+			"places": ["tx/austin"],
 			"filter": {},
-			"dims": [
-				"proximity"
-			]
+			"dims": ["proximity"]
 		},
 		"status": "pass"
 	},
@@ -943,11 +715,11 @@
 		"q": "san francisco 2 bedroom",
 		"seed": "San Francisco two bedroom",
 		"expect": {
-			"places": [
-				"ca/san-francisco"
-			],
+			"places": ["ca/san-francisco"],
 			"filter": {
-				"minBed": 2
+				"bed": {
+					"min": 2
+				}
 			}
 		},
 		"status": "pass"
@@ -956,11 +728,11 @@
 		"q": "SF 2br",
 		"seed": "San Francisco two bedroom",
 		"expect": {
-			"places": [
-				"ca/san-francisco"
-			],
+			"places": ["ca/san-francisco"],
 			"filter": {
-				"minBed": 2
+				"bed": {
+					"min": 2
+				}
 			}
 		},
 		"status": "pass"
@@ -969,11 +741,11 @@
 		"q": "san francisco 2 bd",
 		"seed": "San Francisco two bedroom",
 		"expect": {
-			"places": [
-				"ca/san-francisco"
-			],
+			"places": ["ca/san-francisco"],
 			"filter": {
-				"minBed": 2
+				"bed": {
+					"min": 2
+				}
 			}
 		},
 		"status": "pass"
@@ -982,11 +754,11 @@
 		"q": "two bedroom san francisco",
 		"seed": "San Francisco two bedroom",
 		"expect": {
-			"places": [
-				"ca/san-francisco"
-			],
+			"places": ["ca/san-francisco"],
 			"filter": {
-				"minBed": 2
+				"bed": {
+					"min": 2
+				}
 			}
 		},
 		"status": "pass"
@@ -995,11 +767,11 @@
 		"q": "san fransisco two bedroom",
 		"seed": "San Francisco two bedroom",
 		"expect": {
-			"places": [
-				"ca/san-francisco"
-			],
+			"places": ["ca/san-francisco"],
 			"filter": {
-				"minBed": 2
+				"bed": {
+					"min": 2
+				}
 			}
 		},
 		"status": "pass"
@@ -1008,11 +780,11 @@
 		"q": "2 bedrooms in san francisco",
 		"seed": "San Francisco two bedroom",
 		"expect": {
-			"places": [
-				"ca/san-francisco"
-			],
+			"places": ["ca/san-francisco"],
 			"filter": {
-				"minBed": 2
+				"bed": {
+					"min": 2
+				}
 			}
 		},
 		"status": "pass"
@@ -1021,11 +793,11 @@
 		"q": "Austin two bedroom",
 		"seed": "San Francisco two bedroom",
 		"expect": {
-			"places": [
-				"tx/austin"
-			],
+			"places": ["tx/austin"],
 			"filter": {
-				"minBed": 2
+				"bed": {
+					"min": 2
+				}
 			}
 		},
 		"status": "pass"
@@ -1034,11 +806,11 @@
 		"q": "dallas 2 bedroom",
 		"seed": "San Francisco two bedroom",
 		"expect": {
-			"places": [
-				"tx/dallas"
-			],
+			"places": ["tx/dallas"],
 			"filter": {
-				"minBed": 2
+				"bed": {
+					"min": 2
+				}
 			}
 		},
 		"status": "pass"
@@ -1047,11 +819,11 @@
 		"q": "denver two bedrooms",
 		"seed": "San Francisco two bedroom",
 		"expect": {
-			"places": [
-				"co/denver"
-			],
+			"places": ["co/denver"],
 			"filter": {
-				"minBed": 2
+				"bed": {
+					"min": 2
+				}
 			}
 		},
 		"status": "pass"
@@ -1060,11 +832,11 @@
 		"q": "seattle 2br",
 		"seed": "San Francisco two bedroom",
 		"expect": {
-			"places": [
-				"wa/seattle"
-			],
+			"places": ["wa/seattle"],
 			"filter": {
-				"minBed": 2
+				"bed": {
+					"min": 2
+				}
 			}
 		},
 		"status": "pass"
@@ -1073,11 +845,11 @@
 		"q": "austin tx 2 bd",
 		"seed": "San Francisco two bedroom",
 		"expect": {
-			"places": [
-				"tx/austin"
-			],
+			"places": ["tx/austin"],
 			"filter": {
-				"minBed": 2
+				"bed": {
+					"min": 2
+				}
 			}
 		},
 		"status": "pass"
@@ -1086,11 +858,11 @@
 		"q": "looking for a two bedroom in seattle",
 		"seed": "San Francisco two bedroom",
 		"expect": {
-			"places": [
-				"wa/seattle"
-			],
+			"places": ["wa/seattle"],
 			"filter": {
-				"minBed": 2
+				"bed": {
+					"min": 2
+				}
 			}
 		},
 		"status": "pass"
@@ -1099,11 +871,11 @@
 		"q": "2bd dallas tx",
 		"seed": "San Francisco two bedroom",
 		"expect": {
-			"places": [
-				"tx/dallas"
-			],
+			"places": ["tx/dallas"],
 			"filter": {
-				"minBed": 2
+				"bed": {
+					"min": 2
+				}
 			}
 		},
 		"status": "pass"
@@ -1112,11 +884,11 @@
 		"q": "san francisco ca 2 beds",
 		"seed": "San Francisco two bedroom",
 		"expect": {
-			"places": [
-				"ca/san-francisco"
-			],
+			"places": ["ca/san-francisco"],
 			"filter": {
-				"minBed": 2
+				"bed": {
+					"min": 2
+				}
 			}
 		},
 		"status": "pass"
@@ -1125,13 +897,17 @@
 		"q": "new build after 2025 near austin 3 bed 2 bath",
 		"seed": "search new build after 2025 nearby austin 3b 2b",
 		"expect": {
-			"places": [
-				"tx/austin"
-			],
+			"places": ["tx/austin"],
 			"filter": {
-				"minYear": 2025,
-				"minBed": 3,
-				"minBath": 2
+				"year": {
+					"min": 2025
+				},
+				"bed": {
+					"min": 3
+				},
+				"bath": {
+					"min": 2
+				}
 			}
 		},
 		"status": "pass"
@@ -1140,13 +916,17 @@
 		"q": "austin 3bd 2ba built after 2025",
 		"seed": "search new build after 2025 nearby austin 3b 2b",
 		"expect": {
-			"places": [
-				"tx/austin"
-			],
+			"places": ["tx/austin"],
 			"filter": {
-				"minYear": 2025,
-				"minBed": 3,
-				"minBath": 2
+				"year": {
+					"min": 2025
+				},
+				"bed": {
+					"min": 3
+				},
+				"bath": {
+					"min": 2
+				}
 			}
 		},
 		"status": "pass"
@@ -1155,13 +935,17 @@
 		"q": "3b 2b new build after 2025 close to austin",
 		"seed": "search new build after 2025 nearby austin 3b 2b",
 		"expect": {
-			"places": [
-				"tx/austin"
-			],
+			"places": ["tx/austin"],
 			"filter": {
-				"minYear": 2025,
-				"minBed": 3,
-				"minBath": 2
+				"year": {
+					"min": 2025
+				},
+				"bed": {
+					"min": 3
+				},
+				"bath": {
+					"min": 2
+				}
 			}
 		},
 		"status": "pass"
@@ -1170,13 +954,17 @@
 		"q": "built after 2025 3 bedrooms 2 bathrooms austin",
 		"seed": "search new build after 2025 nearby austin 3b 2b",
 		"expect": {
-			"places": [
-				"tx/austin"
-			],
+			"places": ["tx/austin"],
 			"filter": {
-				"minYear": 2025,
-				"minBed": 3,
-				"minBath": 2
+				"year": {
+					"min": 2025
+				},
+				"bed": {
+					"min": 3
+				},
+				"bath": {
+					"min": 2
+				}
 			}
 		},
 		"status": "pass"
@@ -1185,13 +973,17 @@
 		"q": "new construction after 2025 near dallas 3b 2b",
 		"seed": "search new build after 2025 nearby austin 3b 2b",
 		"expect": {
-			"places": [
-				"tx/dallas"
-			],
+			"places": ["tx/dallas"],
 			"filter": {
-				"minYear": 2025,
-				"minBed": 3,
-				"minBath": 2
+				"year": {
+					"min": 2025
+				},
+				"bed": {
+					"min": 3
+				},
+				"bath": {
+					"min": 2
+				}
 			}
 		},
 		"status": "pass"
@@ -1200,13 +992,17 @@
 		"q": "search for new build after 2025 nearby denver 3b 2b",
 		"seed": "search new build after 2025 nearby austin 3b 2b",
 		"expect": {
-			"places": [
-				"co/denver"
-			],
+			"places": ["co/denver"],
 			"filter": {
-				"minYear": 2025,
-				"minBed": 3,
-				"minBath": 2
+				"year": {
+					"min": 2025
+				},
+				"bed": {
+					"min": 3
+				},
+				"bath": {
+					"min": 2
+				}
 			}
 		},
 		"status": "pass"
@@ -1215,13 +1011,17 @@
 		"q": "seattle 3 bedroom 2 bath built after 2025",
 		"seed": "search new build after 2025 nearby austin 3b 2b",
 		"expect": {
-			"places": [
-				"wa/seattle"
-			],
+			"places": ["wa/seattle"],
 			"filter": {
-				"minYear": 2025,
-				"minBed": 3,
-				"minBath": 2
+				"year": {
+					"min": 2025
+				},
+				"bed": {
+					"min": 3
+				},
+				"bath": {
+					"min": 2
+				}
 			}
 		},
 		"status": "pass"
@@ -1230,13 +1030,17 @@
 		"q": "3br 2ba austin tx year built after 2025",
 		"seed": "search new build after 2025 nearby austin 3b 2b",
 		"expect": {
-			"places": [
-				"tx/austin"
-			],
+			"places": ["tx/austin"],
 			"filter": {
-				"minYear": 2025,
-				"minBed": 3,
-				"minBath": 2
+				"year": {
+					"min": 2025
+				},
+				"bed": {
+					"min": 3
+				},
+				"bath": {
+					"min": 2
+				}
 			}
 		},
 		"status": "pass"
@@ -1245,13 +1049,17 @@
 		"q": "look for new build after 2025 nearby Austin three bedrooms two bathrooms",
 		"seed": "search new build after 2025 nearby austin 3b 2b",
 		"expect": {
-			"places": [
-				"tx/austin"
-			],
+			"places": ["tx/austin"],
 			"filter": {
-				"minYear": 2025,
-				"minBed": 3,
-				"minBath": 2
+				"year": {
+					"min": 2025
+				},
+				"bed": {
+					"min": 3
+				},
+				"bath": {
+					"min": 2
+				}
 			}
 		},
 		"status": "pass"
@@ -1260,13 +1068,17 @@
 		"q": "austin 3b2b after 2025 new build",
 		"seed": "search new build after 2025 nearby austin 3b 2b",
 		"expect": {
-			"places": [
-				"tx/austin"
-			],
+			"places": ["tx/austin"],
 			"filter": {
-				"minYear": 2025,
-				"minBed": 3,
-				"minBath": 2
+				"year": {
+					"min": 2025
+				},
+				"bed": {
+					"min": 3
+				},
+				"bath": {
+					"min": 2
+				}
 			}
 		},
 		"status": "pass"
@@ -1275,13 +1087,17 @@
 		"q": "3b 2b dallas tx built after 2025",
 		"seed": "search new build after 2025 nearby austin 3b 2b",
 		"expect": {
-			"places": [
-				"tx/dallas"
-			],
+			"places": ["tx/dallas"],
 			"filter": {
-				"minYear": 2025,
-				"minBed": 3,
-				"minBath": 2
+				"year": {
+					"min": 2025
+				},
+				"bed": {
+					"min": 3
+				},
+				"bath": {
+					"min": 2
+				}
 			}
 		},
 		"status": "pass"
@@ -1290,13 +1106,17 @@
 		"q": "nearby austin new build 2025 or newer 3b 2b",
 		"seed": "search new build after 2025 nearby austin 3b 2b",
 		"expect": {
-			"places": [
-				"tx/austin"
-			],
+			"places": ["tx/austin"],
 			"filter": {
-				"minYear": 2025,
-				"minBed": 3,
-				"minBath": 2
+				"year": {
+					"min": 2025
+				},
+				"bed": {
+					"min": 3
+				},
+				"bath": {
+					"min": 2
+				}
 			}
 		},
 		"status": "pass"
@@ -1305,13 +1125,17 @@
 		"q": "search new buld after 2025 nearby austin 3b 2b",
 		"seed": "search new build after 2025 nearby austin 3b 2b",
 		"expect": {
-			"places": [
-				"tx/austin"
-			],
+			"places": ["tx/austin"],
 			"filter": {
-				"minYear": 2025,
-				"minBed": 3,
-				"minBath": 2
+				"year": {
+					"min": 2025
+				},
+				"bed": {
+					"min": 3
+				},
+				"bath": {
+					"min": 2
+				}
 			}
 		},
 		"status": "pass"
@@ -1320,13 +1144,17 @@
 		"q": "denver 3 bd 2 ba after 2025",
 		"seed": "search new build after 2025 nearby austin 3b 2b",
 		"expect": {
-			"places": [
-				"co/denver"
-			],
+			"places": ["co/denver"],
 			"filter": {
-				"minYear": 2025,
-				"minBed": 3,
-				"minBath": 2
+				"year": {
+					"min": 2025
+				},
+				"bed": {
+					"min": 3
+				},
+				"bath": {
+					"min": 2
+				}
 			}
 		},
 		"status": "pass"
@@ -1336,10 +1164,7 @@
 		"seed": "find the property close to the Elsa England Elementary School",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"proximity",
-				"school"
-			]
+			"dims": ["proximity", "school"]
 		},
 		"status": "pass"
 	},
@@ -1348,10 +1173,7 @@
 		"seed": "find the property close to the Elsa England Elementary School",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"proximity",
-				"school"
-			]
+			"dims": ["proximity", "school"]
 		},
 		"status": "pass"
 	},
@@ -1360,10 +1182,7 @@
 		"seed": "find the property close to the Elsa England Elementary School",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"proximity",
-				"school"
-			]
+			"dims": ["proximity", "school"]
 		},
 		"status": "pass"
 	},
@@ -1372,10 +1191,7 @@
 		"seed": "find the property close to the Elsa England Elementary School",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"proximity",
-				"school"
-			]
+			"dims": ["proximity", "school"]
 		},
 		"status": "pass"
 	},
@@ -1384,10 +1200,7 @@
 		"seed": "find the property close to the Elsa England Elementary School",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"proximity",
-				"school"
-			]
+			"dims": ["proximity", "school"]
 		},
 		"status": "pass"
 	},
@@ -1396,10 +1209,7 @@
 		"seed": "find the property close to the Elsa England Elementary School",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"proximity",
-				"school"
-			]
+			"dims": ["proximity", "school"]
 		},
 		"status": "pass"
 	},
@@ -1408,10 +1218,7 @@
 		"seed": "find the property close to the Elsa England Elementary School",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"proximity",
-				"school"
-			]
+			"dims": ["proximity", "school"]
 		},
 		"status": "pass"
 	},
@@ -1420,10 +1227,7 @@
 		"seed": "find the property close to the Elsa England Elementary School",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"proximity",
-				"school"
-			]
+			"dims": ["proximity", "school"]
 		},
 		"status": "pass"
 	},
@@ -1432,10 +1236,7 @@
 		"seed": "find the property close to the Elsa England Elementary School",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"proximity",
-				"school"
-			]
+			"dims": ["proximity", "school"]
 		},
 		"status": "pass"
 	},
@@ -1444,10 +1245,7 @@
 		"seed": "find the property close to the Elsa England Elementary School",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"proximity",
-				"school"
-			]
+			"dims": ["proximity", "school"]
 		},
 		"status": "pass"
 	},
@@ -1456,10 +1254,7 @@
 		"seed": "I want to buy a house nearby Elsa England Elementary School",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"proximity",
-				"school"
-			]
+			"dims": ["proximity", "school"]
 		},
 		"status": "pass"
 	},
@@ -1468,10 +1263,7 @@
 		"seed": "I want to buy a house nearby Elsa England Elementary School",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"proximity",
-				"school"
-			]
+			"dims": ["proximity", "school"]
 		},
 		"status": "pass"
 	},
@@ -1480,10 +1272,7 @@
 		"seed": "I want to buy a house nearby Elsa England Elementary School",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"proximity",
-				"school"
-			]
+			"dims": ["proximity", "school"]
 		},
 		"status": "pass"
 	},
@@ -1492,10 +1281,7 @@
 		"seed": "I want to buy a house nearby Elsa England Elementary School",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"proximity",
-				"school"
-			]
+			"dims": ["proximity", "school"]
 		},
 		"status": "pass"
 	},
@@ -1504,10 +1290,7 @@
 		"seed": "I want to buy a house nearby Elsa England Elementary School",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"proximity",
-				"school"
-			]
+			"dims": ["proximity", "school"]
 		},
 		"status": "pass"
 	},
@@ -1516,10 +1299,7 @@
 		"seed": "I want to buy a house nearby Elsa England Elementary School",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"proximity",
-				"school"
-			]
+			"dims": ["proximity", "school"]
 		},
 		"status": "pass"
 	},
@@ -1528,10 +1308,7 @@
 		"seed": "I want to buy a house nearby Elsa England Elementary School",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"proximity",
-				"school"
-			]
+			"dims": ["proximity", "school"]
 		},
 		"status": "pass"
 	},
@@ -1540,10 +1317,7 @@
 		"seed": "I want to buy a house nearby Elsa England Elementary School",
 		"expect": {
 			"filter": {},
-			"dims": [
-				"proximity",
-				"school"
-			]
+			"dims": ["proximity", "school"]
 		},
 		"status": "pass"
 	},
@@ -1552,14 +1326,9 @@
 		"seed": "find a house close to here",
 		"expect": {
 			"filter": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			},
-			"dims": [
-				"propertyType",
-				"intent"
-			]
+			"dims": ["propertyType", "intent"]
 		},
 		"status": "pass"
 	},
@@ -1568,14 +1337,9 @@
 		"seed": "find a house close to here",
 		"expect": {
 			"filter": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			},
-			"dims": [
-				"propertyType",
-				"intent"
-			]
+			"dims": ["propertyType", "intent"]
 		},
 		"status": "pass"
 	},
@@ -1584,14 +1348,9 @@
 		"seed": "find a house close to here",
 		"expect": {
 			"filter": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			},
-			"dims": [
-				"propertyType",
-				"intent"
-			]
+			"dims": ["propertyType", "intent"]
 		},
 		"status": "pass"
 	},
@@ -1600,14 +1359,9 @@
 		"seed": "find a house close to here",
 		"expect": {
 			"filter": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			},
-			"dims": [
-				"propertyType",
-				"intent"
-			]
+			"dims": ["propertyType", "intent"]
 		},
 		"status": "pass"
 	},
@@ -1616,14 +1370,9 @@
 		"seed": "find a house close to here",
 		"expect": {
 			"filter": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			},
-			"dims": [
-				"propertyType",
-				"intent"
-			]
+			"dims": ["propertyType", "intent"]
 		},
 		"status": "pass"
 	},
@@ -1632,14 +1381,9 @@
 		"seed": "find a house close to here",
 		"expect": {
 			"filter": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			},
-			"dims": [
-				"propertyType",
-				"intent"
-			]
+			"dims": ["propertyType", "intent"]
 		},
 		"status": "pass"
 	},
@@ -1648,14 +1392,9 @@
 		"seed": "find a house close to here",
 		"expect": {
 			"filter": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			},
-			"dims": [
-				"propertyType",
-				"intent"
-			]
+			"dims": ["propertyType", "intent"]
 		},
 		"status": "pass"
 	},
@@ -1664,14 +1403,9 @@
 		"seed": "find a house close to here",
 		"expect": {
 			"filter": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			},
-			"dims": [
-				"propertyType",
-				"intent"
-			]
+			"dims": ["propertyType", "intent"]
 		},
 		"status": "pass"
 	},
@@ -1680,14 +1414,9 @@
 		"seed": "find a house close to here",
 		"expect": {
 			"filter": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			},
-			"dims": [
-				"propertyType",
-				"intent"
-			]
+			"dims": ["propertyType", "intent"]
 		},
 		"status": "pass"
 	},
@@ -1696,14 +1425,9 @@
 		"seed": "find a house close to here",
 		"expect": {
 			"filter": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			},
-			"dims": [
-				"propertyType",
-				"intent"
-			]
+			"dims": ["propertyType", "intent"]
 		},
 		"status": "pass"
 	},
@@ -1712,14 +1436,9 @@
 		"seed": "find a house close to here",
 		"expect": {
 			"filter": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			},
-			"dims": [
-				"propertyType",
-				"intent"
-			]
+			"dims": ["propertyType", "intent"]
 		},
 		"status": "pass"
 	},
@@ -1728,14 +1447,9 @@
 		"seed": "find a house close to here",
 		"expect": {
 			"filter": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			},
-			"dims": [
-				"propertyType",
-				"intent"
-			]
+			"dims": ["propertyType", "intent"]
 		},
 		"status": "pass"
 	},
@@ -1743,18 +1457,11 @@
 		"q": "find house closer to apple office",
 		"seed": "find house closer to apple office",
 		"expect": {
-			"places": [
-				"ca/cupertino"
-			],
+			"places": ["ca/cupertino"],
 			"filter": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			},
-			"dims": [
-				"propertyType",
-				"poi"
-			]
+			"dims": ["propertyType", "poi"]
 		},
 		"status": "pass"
 	},
@@ -1762,18 +1469,11 @@
 		"q": "house near apple office",
 		"seed": "find house closer to apple office",
 		"expect": {
-			"places": [
-				"ca/cupertino"
-			],
+			"places": ["ca/cupertino"],
 			"filter": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			},
-			"dims": [
-				"propertyType",
-				"poi"
-			]
+			"dims": ["propertyType", "poi"]
 		},
 		"status": "pass"
 	},
@@ -1781,18 +1481,11 @@
 		"q": "find a house close to apple hq",
 		"seed": "find house closer to apple office",
 		"expect": {
-			"places": [
-				"ca/cupertino"
-			],
+			"places": ["ca/cupertino"],
 			"filter": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			},
-			"dims": [
-				"propertyType",
-				"poi"
-			]
+			"dims": ["propertyType", "poi"]
 		},
 		"status": "pass"
 	},
@@ -1800,18 +1493,11 @@
 		"q": "houses nearby apple office",
 		"seed": "find house closer to apple office",
 		"expect": {
-			"places": [
-				"ca/cupertino"
-			],
+			"places": ["ca/cupertino"],
 			"filter": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			},
-			"dims": [
-				"propertyType",
-				"poi"
-			]
+			"dims": ["propertyType", "poi"]
 		},
 		"status": "pass"
 	},
@@ -1819,18 +1505,11 @@
 		"q": "find hosue closer to apple ofice",
 		"seed": "find house closer to apple office",
 		"expect": {
-			"places": [
-				"ca/cupertino"
-			],
+			"places": ["ca/cupertino"],
 			"filter": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			},
-			"dims": [
-				"propertyType",
-				"poi"
-			]
+			"dims": ["propertyType", "poi"]
 		},
 		"status": "pass"
 	},
@@ -1838,43 +1517,25 @@
 		"q": "i work at apple find a house near my office",
 		"seed": "find house closer to apple office",
 		"expect": {
-			"places": [
-				"ca/cupertino"
-			],
+			"places": ["ca/cupertino"],
 			"filter": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			},
-			"dims": [
-				"propertyType",
-				"poi"
-			]
+			"dims": ["propertyType", "poi"]
 		},
 		"status": "bad-expect",
-		"problems": [
-			"filter {}",
-			"dim propertyType missing",
-			"places []"
-		],
+		"problems": ["filter {}", "dim propertyType missing", "places []"],
 		"note": "\"a house\" is generic by design (PLAIN_PHRASES): no type filter"
 	},
 	{
 		"q": "house close to apple campus",
 		"seed": "find house closer to apple office",
 		"expect": {
-			"places": [
-				"ca/cupertino"
-			],
+			"places": ["ca/cupertino"],
 			"filter": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			},
-			"dims": [
-				"propertyType",
-				"poi"
-			]
+			"dims": ["propertyType", "poi"]
 		},
 		"status": "pass"
 	},
@@ -1882,18 +1543,11 @@
 		"q": "find me a house near the apple office",
 		"seed": "find house closer to apple office",
 		"expect": {
-			"places": [
-				"ca/cupertino"
-			],
+			"places": ["ca/cupertino"],
 			"filter": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			},
-			"dims": [
-				"propertyType",
-				"poi"
-			]
+			"dims": ["propertyType", "poi"]
 		},
 		"status": "pass"
 	},
@@ -1901,18 +1555,11 @@
 		"q": "apple office nearby houses",
 		"seed": "find house closer to apple office",
 		"expect": {
-			"places": [
-				"ca/cupertino"
-			],
+			"places": ["ca/cupertino"],
 			"filter": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			},
-			"dims": [
-				"propertyType",
-				"poi"
-			]
+			"dims": ["propertyType", "poi"]
 		},
 		"status": "pass"
 	},
@@ -1920,18 +1567,11 @@
 		"q": "find house closer to apple headquarters",
 		"seed": "find house closer to apple office",
 		"expect": {
-			"places": [
-				"ca/cupertino"
-			],
+			"places": ["ca/cupertino"],
 			"filter": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			},
-			"dims": [
-				"propertyType",
-				"poi"
-			]
+			"dims": ["propertyType", "poi"]
 		},
 		"status": "pass"
 	},
@@ -1939,20 +1579,12 @@
 		"q": "show rent house closer to hospital in austin tx",
 		"seed": "show rent room house closer to hospitial in austin tx",
 		"expect": {
-			"places": [
-				"tx/austin"
-			],
+			"places": ["tx/austin"],
 			"filter": {
-				"searchPropertyStatus": "FOR_RENT",
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyStatus": "rental",
+				"propertyType": ["single_family"]
 			},
-			"dims": [
-				"status",
-				"propertyType",
-				"poi"
-			]
+			"dims": ["status", "propertyType", "poi"]
 		},
 		"status": "pass"
 	},
@@ -1960,20 +1592,12 @@
 		"q": "rent house near hospital in austin",
 		"seed": "show rent room house closer to hospitial in austin tx",
 		"expect": {
-			"places": [
-				"tx/austin"
-			],
+			"places": ["tx/austin"],
 			"filter": {
-				"searchPropertyStatus": "FOR_RENT",
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyStatus": "rental",
+				"propertyType": ["single_family"]
 			},
-			"dims": [
-				"status",
-				"propertyType",
-				"poi"
-			]
+			"dims": ["status", "propertyType", "poi"]
 		},
 		"status": "pass"
 	},
@@ -1981,20 +1605,12 @@
 		"q": "show me houses for rent close to a hospital in austin tx",
 		"seed": "show rent room house closer to hospitial in austin tx",
 		"expect": {
-			"places": [
-				"tx/austin"
-			],
+			"places": ["tx/austin"],
 			"filter": {
-				"searchPropertyStatus": "FOR_RENT",
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyStatus": "rental",
+				"propertyType": ["single_family"]
 			},
-			"dims": [
-				"status",
-				"propertyType",
-				"poi"
-			]
+			"dims": ["status", "propertyType", "poi"]
 		},
 		"status": "pass"
 	},
@@ -2002,20 +1618,12 @@
 		"q": "rent a house closer to hospitial in dallas tx",
 		"seed": "show rent room house closer to hospitial in austin tx",
 		"expect": {
-			"places": [
-				"tx/dallas"
-			],
+			"places": ["tx/dallas"],
 			"filter": {
-				"searchPropertyStatus": "FOR_RENT",
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyStatus": "rental",
+				"propertyType": ["single_family"]
 			},
-			"dims": [
-				"status",
-				"propertyType",
-				"poi"
-			]
+			"dims": ["status", "propertyType", "poi"]
 		},
 		"status": "pass"
 	},
@@ -2023,20 +1631,12 @@
 		"q": "house for rent near hospital denver co",
 		"seed": "show rent room house closer to hospitial in austin tx",
 		"expect": {
-			"places": [
-				"co/denver"
-			],
+			"places": ["co/denver"],
 			"filter": {
-				"searchPropertyStatus": "FOR_RENT",
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyStatus": "rental",
+				"propertyType": ["single_family"]
 			},
-			"dims": [
-				"status",
-				"propertyType",
-				"poi"
-			]
+			"dims": ["status", "propertyType", "poi"]
 		},
 		"status": "pass"
 	},
@@ -2044,20 +1644,12 @@
 		"q": "show some rent house closer to hospital in seattle wa",
 		"seed": "show rent room house closer to hospitial in austin tx",
 		"expect": {
-			"places": [
-				"wa/seattle"
-			],
+			"places": ["wa/seattle"],
 			"filter": {
-				"searchPropertyStatus": "FOR_RENT",
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyStatus": "rental",
+				"propertyType": ["single_family"]
 			},
-			"dims": [
-				"status",
-				"propertyType",
-				"poi"
-			]
+			"dims": ["status", "propertyType", "poi"]
 		},
 		"status": "pass"
 	},
@@ -2065,20 +1657,12 @@
 		"q": "rent hosue close to hospital austin",
 		"seed": "show rent room house closer to hospitial in austin tx",
 		"expect": {
-			"places": [
-				"tx/austin"
-			],
+			"places": ["tx/austin"],
 			"filter": {
-				"searchPropertyStatus": "FOR_RENT",
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyStatus": "rental",
+				"propertyType": ["single_family"]
 			},
-			"dims": [
-				"status",
-				"propertyType",
-				"poi"
-			]
+			"dims": ["status", "propertyType", "poi"]
 		},
 		"status": "pass"
 	},
@@ -2086,20 +1670,12 @@
 		"q": "i want to rent a house nearby a hospital in austin",
 		"seed": "show rent room house closer to hospitial in austin tx",
 		"expect": {
-			"places": [
-				"tx/austin"
-			],
+			"places": ["tx/austin"],
 			"filter": {
-				"searchPropertyStatus": "FOR_RENT",
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyStatus": "rental",
+				"propertyType": ["single_family"]
 			},
-			"dims": [
-				"status",
-				"propertyType",
-				"poi"
-			]
+			"dims": ["status", "propertyType", "poi"]
 		},
 		"status": "pass"
 	},
@@ -2107,20 +1683,12 @@
 		"q": "austin tx rent house near hospital",
 		"seed": "show rent room house closer to hospitial in austin tx",
 		"expect": {
-			"places": [
-				"tx/austin"
-			],
+			"places": ["tx/austin"],
 			"filter": {
-				"searchPropertyStatus": "FOR_RENT",
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyStatus": "rental",
+				"propertyType": ["single_family"]
 			},
-			"dims": [
-				"status",
-				"propertyType",
-				"poi"
-			]
+			"dims": ["status", "propertyType", "poi"]
 		},
 		"status": "pass"
 	},
@@ -2128,20 +1696,12 @@
 		"q": "show rental house closer to hospitial in austin tx",
 		"seed": "show rent room house closer to hospitial in austin tx",
 		"expect": {
-			"places": [
-				"tx/austin"
-			],
+			"places": ["tx/austin"],
 			"filter": {
-				"searchPropertyStatus": "FOR_RENT",
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyStatus": "rental",
+				"propertyType": ["single_family"]
 			},
-			"dims": [
-				"status",
-				"propertyType",
-				"poi"
-			]
+			"dims": ["status", "propertyType", "poi"]
 		},
 		"status": "pass"
 	},
@@ -2149,20 +1709,12 @@
 		"q": "rent house closer to the hospital in dallas",
 		"seed": "show rent room house closer to hospitial in austin tx",
 		"expect": {
-			"places": [
-				"tx/dallas"
-			],
+			"places": ["tx/dallas"],
 			"filter": {
-				"searchPropertyStatus": "FOR_RENT",
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyStatus": "rental",
+				"propertyType": ["single_family"]
 			},
-			"dims": [
-				"status",
-				"propertyType",
-				"poi"
-			]
+			"dims": ["status", "propertyType", "poi"]
 		},
 		"status": "pass"
 	},
@@ -2170,20 +1722,12 @@
 		"q": "show rent house nearby hospital in denver",
 		"seed": "show rent room house closer to hospitial in austin tx",
 		"expect": {
-			"places": [
-				"co/denver"
-			],
+			"places": ["co/denver"],
 			"filter": {
-				"searchPropertyStatus": "FOR_RENT",
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyStatus": "rental",
+				"propertyType": ["single_family"]
 			},
-			"dims": [
-				"status",
-				"propertyType",
-				"poi"
-			]
+			"dims": ["status", "propertyType", "poi"]
 		},
 		"status": "pass"
 	},
@@ -2191,20 +1735,12 @@
 		"q": "show some rent house near hospital in austin",
 		"seed": "show some rent house closer to hospitial in austin tx",
 		"expect": {
-			"places": [
-				"tx/austin"
-			],
+			"places": ["tx/austin"],
 			"filter": {
-				"searchPropertyStatus": "FOR_RENT",
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyStatus": "rental",
+				"propertyType": ["single_family"]
 			},
-			"dims": [
-				"status",
-				"propertyType",
-				"poi"
-			]
+			"dims": ["status", "propertyType", "poi"]
 		},
 		"status": "pass"
 	},
@@ -2212,20 +1748,12 @@
 		"q": "some houses for rent closer to hospital in austin tx",
 		"seed": "show some rent house closer to hospitial in austin tx",
 		"expect": {
-			"places": [
-				"tx/austin"
-			],
+			"places": ["tx/austin"],
 			"filter": {
-				"searchPropertyStatus": "FOR_RENT",
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyStatus": "rental",
+				"propertyType": ["single_family"]
 			},
-			"dims": [
-				"status",
-				"propertyType",
-				"poi"
-			]
+			"dims": ["status", "propertyType", "poi"]
 		},
 		"status": "pass"
 	},
@@ -2233,20 +1761,12 @@
 		"q": "show some rent house closer to hospital dallas tx",
 		"seed": "show some rent house closer to hospitial in austin tx",
 		"expect": {
-			"places": [
-				"tx/dallas"
-			],
+			"places": ["tx/dallas"],
 			"filter": {
-				"searchPropertyStatus": "FOR_RENT",
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyStatus": "rental",
+				"propertyType": ["single_family"]
 			},
-			"dims": [
-				"status",
-				"propertyType",
-				"poi"
-			]
+			"dims": ["status", "propertyType", "poi"]
 		},
 		"status": "pass"
 	},
@@ -2254,20 +1774,12 @@
 		"q": "show a few rent houses closer to a hospital in seattle",
 		"seed": "show some rent house closer to hospitial in austin tx",
 		"expect": {
-			"places": [
-				"wa/seattle"
-			],
+			"places": ["wa/seattle"],
 			"filter": {
-				"searchPropertyStatus": "FOR_RENT",
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyStatus": "rental",
+				"propertyType": ["single_family"]
 			},
-			"dims": [
-				"status",
-				"propertyType",
-				"poi"
-			]
+			"dims": ["status", "propertyType", "poi"]
 		},
 		"status": "pass"
 	},
@@ -2275,16 +1787,18 @@
 		"q": "find 3b 2b house for sale in austin tx new build after 2025",
 		"seed": "help me find 3b 2b house for sale in austin tax new build after 2025",
 		"expect": {
-			"places": [
-				"tx/austin"
-			],
+			"places": ["tx/austin"],
 			"filter": {
-				"minBed": 3,
-				"minBath": 2,
-				"minYear": 2025,
-				"propertyTypes": [
-					"single_family"
-				]
+				"bed": {
+					"min": 3
+				},
+				"bath": {
+					"min": 2
+				},
+				"year": {
+					"min": 2025
+				},
+				"propertyType": ["single_family"]
 			}
 		},
 		"status": "pass"
@@ -2293,16 +1807,18 @@
 		"q": "3 bed 2 bath house for sale in austin new build after 2025",
 		"seed": "help me find 3b 2b house for sale in austin tax new build after 2025",
 		"expect": {
-			"places": [
-				"tx/austin"
-			],
+			"places": ["tx/austin"],
 			"filter": {
-				"minBed": 3,
-				"minBath": 2,
-				"minYear": 2025,
-				"propertyTypes": [
-					"single_family"
-				]
+				"bed": {
+					"min": 3
+				},
+				"bath": {
+					"min": 2
+				},
+				"year": {
+					"min": 2025
+				},
+				"propertyType": ["single_family"]
 			}
 		},
 		"status": "pass"
@@ -2311,16 +1827,18 @@
 		"q": "help me find 3 bedroom 2 bathroom house in austin built after 2025",
 		"seed": "help me find 3b 2b house for sale in austin tax new build after 2025",
 		"expect": {
-			"places": [
-				"tx/austin"
-			],
+			"places": ["tx/austin"],
 			"filter": {
-				"minBed": 3,
-				"minBath": 2,
-				"minYear": 2025,
-				"propertyTypes": [
-					"single_family"
-				]
+				"bed": {
+					"min": 3
+				},
+				"bath": {
+					"min": 2
+				},
+				"year": {
+					"min": 2025
+				},
+				"propertyType": ["single_family"]
 			}
 		},
 		"status": "pass"
@@ -2329,16 +1847,18 @@
 		"q": "3br 2ba house austin tx after 2025 new build",
 		"seed": "help me find 3b 2b house for sale in austin tax new build after 2025",
 		"expect": {
-			"places": [
-				"tx/austin"
-			],
+			"places": ["tx/austin"],
 			"filter": {
-				"minBed": 3,
-				"minBath": 2,
-				"minYear": 2025,
-				"propertyTypes": [
-					"single_family"
-				]
+				"bed": {
+					"min": 3
+				},
+				"bath": {
+					"min": 2
+				},
+				"year": {
+					"min": 2025
+				},
+				"propertyType": ["single_family"]
 			}
 		},
 		"status": "pass"
@@ -2347,16 +1867,18 @@
 		"q": "house for sale in dallas tx 3b 2b new build after 2025",
 		"seed": "help me find 3b 2b house for sale in austin tax new build after 2025",
 		"expect": {
-			"places": [
-				"tx/dallas"
-			],
+			"places": ["tx/dallas"],
 			"filter": {
-				"minBed": 3,
-				"minBath": 2,
-				"minYear": 2025,
-				"propertyTypes": [
-					"single_family"
-				]
+				"bed": {
+					"min": 3
+				},
+				"bath": {
+					"min": 2
+				},
+				"year": {
+					"min": 2025
+				},
+				"propertyType": ["single_family"]
 			}
 		},
 		"status": "pass"
@@ -2365,16 +1887,18 @@
 		"q": "help me find a 3b 2b house for sale in denver new build after 2025",
 		"seed": "help me find 3b 2b house for sale in austin tax new build after 2025",
 		"expect": {
-			"places": [
-				"co/denver"
-			],
+			"places": ["co/denver"],
 			"filter": {
-				"minBed": 3,
-				"minBath": 2,
-				"minYear": 2025,
-				"propertyTypes": [
-					"single_family"
-				]
+				"bed": {
+					"min": 3
+				},
+				"bath": {
+					"min": 2
+				},
+				"year": {
+					"min": 2025
+				},
+				"propertyType": ["single_family"]
 			}
 		},
 		"status": "pass"
@@ -2383,16 +1907,18 @@
 		"q": "3bd 2ba house for sale seattle wa built after 2025",
 		"seed": "help me find 3b 2b house for sale in austin tax new build after 2025",
 		"expect": {
-			"places": [
-				"wa/seattle"
-			],
+			"places": ["wa/seattle"],
 			"filter": {
-				"minBed": 3,
-				"minBath": 2,
-				"minYear": 2025,
-				"propertyTypes": [
-					"single_family"
-				]
+				"bed": {
+					"min": 3
+				},
+				"bath": {
+					"min": 2
+				},
+				"year": {
+					"min": 2025
+				},
+				"propertyType": ["single_family"]
 			}
 		},
 		"status": "pass"
@@ -2401,16 +1927,18 @@
 		"q": "help me find 3b 2b hosue for sale in austin tx new build after 2025",
 		"seed": "help me find 3b 2b house for sale in austin tax new build after 2025",
 		"expect": {
-			"places": [
-				"tx/austin"
-			],
+			"places": ["tx/austin"],
 			"filter": {
-				"minBed": 3,
-				"minBath": 2,
-				"minYear": 2025,
-				"propertyTypes": [
-					"single_family"
-				]
+				"bed": {
+					"min": 3
+				},
+				"bath": {
+					"min": 2
+				},
+				"year": {
+					"min": 2025
+				},
+				"propertyType": ["single_family"]
 			}
 		},
 		"status": "pass"
@@ -2419,16 +1947,18 @@
 		"q": "austin tx 3b 2b houses for sale new build after 2025",
 		"seed": "help me find 3b 2b house for sale in austin tax new build after 2025",
 		"expect": {
-			"places": [
-				"tx/austin"
-			],
+			"places": ["tx/austin"],
 			"filter": {
-				"minBed": 3,
-				"minBath": 2,
-				"minYear": 2025,
-				"propertyTypes": [
-					"single_family"
-				]
+				"bed": {
+					"min": 3
+				},
+				"bath": {
+					"min": 2
+				},
+				"year": {
+					"min": 2025
+				},
+				"propertyType": ["single_family"]
 			}
 		},
 		"status": "pass"
@@ -2437,16 +1967,18 @@
 		"q": "i need a three bedroom two bath house for sale in austin built after 2025",
 		"seed": "help me find 3b 2b house for sale in austin tax new build after 2025",
 		"expect": {
-			"places": [
-				"tx/austin"
-			],
+			"places": ["tx/austin"],
 			"filter": {
-				"minBed": 3,
-				"minBath": 2,
-				"minYear": 2025,
-				"propertyTypes": [
-					"single_family"
-				]
+				"bed": {
+					"min": 3
+				},
+				"bath": {
+					"min": 2
+				},
+				"year": {
+					"min": 2025
+				},
+				"propertyType": ["single_family"]
 			}
 		},
 		"status": "pass"
@@ -2455,16 +1987,18 @@
 		"q": "find 3b/2b house for sale in dallas, new build after 2025",
 		"seed": "help me find 3b 2b house for sale in austin tax new build after 2025",
 		"expect": {
-			"places": [
-				"tx/dallas"
-			],
+			"places": ["tx/dallas"],
 			"filter": {
-				"minBed": 3,
-				"minBath": 2,
-				"minYear": 2025,
-				"propertyTypes": [
-					"single_family"
-				]
+				"bed": {
+					"min": 3
+				},
+				"bath": {
+					"min": 2
+				},
+				"year": {
+					"min": 2025
+				},
+				"propertyType": ["single_family"]
 			}
 		},
 		"status": "pass"
@@ -2473,16 +2007,18 @@
 		"q": "house for sale austin 3 beds 2 baths newer than 2025",
 		"seed": "help me find 3b 2b house for sale in austin tax new build after 2025",
 		"expect": {
-			"places": [
-				"tx/austin"
-			],
+			"places": ["tx/austin"],
 			"filter": {
-				"minBed": 3,
-				"minBath": 2,
-				"minYear": 2025,
-				"propertyTypes": [
-					"single_family"
-				]
+				"bed": {
+					"min": 3
+				},
+				"bath": {
+					"min": 2
+				},
+				"year": {
+					"min": 2025
+				},
+				"propertyType": ["single_family"]
 			}
 		},
 		"status": "pass"

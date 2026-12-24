@@ -241,7 +241,7 @@ async function seed(name, input) {
 		const { soa } = await import('../server/soa/index.js');
 		const found = await soa.listing.searchHouse(
 			{ type: 'city', city: 'austin', state: 'TX' },
-			{ pageSize: ITEMS, pageIndex: 1 },
+			{ size: ITEMS, index: 1 },
 		);
 		const id = found?.listings?.[0]?.mlsPublicRecordAssociation?.id;
 		if (!id) throw new Error('no seed listing');

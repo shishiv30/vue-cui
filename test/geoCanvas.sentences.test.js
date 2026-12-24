@@ -4,17 +4,22 @@ import { initialGeoData, getGeoData } from '../data/index.js';
 import { buildGeoPacks, unpackGeoRows, buildGeoIndex } from '../helpers/geoQuery.ts';
 import { extractQuery } from '../helpers/geoCanvas/extract.ts';
 import sentences from './fixtures/geoCanvasSentences.js';
+import { mergeFilter } from '../helpers/filter.ts';
 
 let index;
 before(async () => {
 	await initialGeoData();
 	const packs = buildGeoPacks(getGeoData());
-	index = buildGeoIndex(Object.entries(packs).flatMap(([state, rows]) => unpackGeoRows(state, rows)));
+	index = buildGeoIndex(
+		Object.entries(packs).flatMap(([state, rows]) => unpackGeoRows(state, rows)),
+	);
 });
 
 for (const [sentence, path] of sentences) {
 	test(`one place: ${path}`, () => {
-		const places = extractQuery(sentence, null, index).chips.filter((c) => c.kind === 'place' && !c.supersededBy);
+		const places = extractQuery(sentence, null, index).chips.filter(
+			(c) => c.kind === 'place' && !c.supersededBy,
+		);
 		assert.deepEqual(
 			places.map((c) => c.geo.path),
 			[path],
@@ -29,8 +34,14 @@ test('the raw sentence is kept; noise corrections are not shown', () => {
 	assert.equal(parsed.rawQuery, sentence);
 	const place = parsed.chips.find((c) => c.kind === 'place');
 	assert.equal(place.label, 'Austin, TX');
-	assert.deepEqual(place.spans.map(([a, b]) => sentence.slice(a, b)), ['austin', 'tx', 'teaxs']);
-	assert.deepEqual(parsed.corrections.map((c) => c.corrected), ['texas']);
+	assert.deepEqual(
+		place.spans.map(([a, b]) => sentence.slice(a, b)),
+		['austin', 'tx', 'teaxs'],
+	);
+	assert.deepEqual(
+		parsed.corrections.map((c) => c.corrected),
+		['texas'],
+	);
 });
 
 // The query streams: a later place / filter replaces an earlier one; the earlier is kept, struck.
@@ -39,7 +50,7 @@ const CHANGES = [
 		q: "tell me where is the best place to live in austin with 2b 2b 300k buget, no let's change to another city san mateo ca",
 		final: ['ca/san-mateo'],
 		replaced: ['tx/austin'],
-		filter: { minBed: 2, minBath: 2, maxPrice: 300000 },
+		filter: { bed: { min: 2 }, bath: { min: 2 }, price: { max: 300000 } },
 	},
 	{
 		// A change of mind resets "austin is better"; Round Rock (said after) wins.
@@ -53,13 +64,17 @@ const CHANGES = [
 		final: ['tx/plano'],
 		replaced: ['tx/dallas'],
 	},
-	{ q: 'homes in denver, actually make it boulder colorado', final: ['co/boulder'], replaced: ['co/denver'] },
+	{
+		q: 'homes in denver, actually make it boulder colorado',
+		final: ['co/boulder'],
+		replaced: ['co/denver'],
+	},
 	{ q: 'condo in miami or orlando florida', final: ['fl/miami', 'fl/orlando'], replaced: [] },
 	{
 		q: 'seattle 2b under 500k, wait 3b under 700k',
 		final: ['wa/seattle'],
 		replaced: [],
-		filter: { minBed: 3, maxPrice: 700000 },
+		filter: { bed: { min: 3 }, price: { max: 700000 } },
 		struck: 2,
 	},
 ];
@@ -67,11 +82,17 @@ for (const c of CHANGES) {
 	test(`later wins: ${c.q.slice(0, 48)}`, () => {
 		const parsed = extractQuery(c.q, null, index);
 		const places = parsed.chips.filter((x) => x.kind === 'place');
-		assert.deepEqual(places.filter((x) => !x.supersededBy).map((x) => x.geo.path), c.final);
-		assert.deepEqual(places.filter((x) => x.supersededBy).map((x) => x.geo.path), c.replaced);
+		assert.deepEqual(
+			places.filter((x) => !x.supersededBy).map((x) => x.geo.path),
+			c.final,
+		);
+		assert.deepEqual(
+			places.filter((x) => x.supersededBy).map((x) => x.geo.path),
+			c.replaced,
+		);
 		if (c.filter) {
 			const live = parsed.chips.filter((x) => x.dimension?.filter && !x.supersededBy);
-			assert.deepEqual(Object.assign({}, ...live.map((x) => x.dimension.filter)), c.filter);
+			assert.deepEqual(mergeFilter({}, ...live.map((x) => x.dimension.filter)), c.filter);
 		}
 		if (c.struck) {
 			assert.equal(parsed.chips.filter((x) => x.dimension && x.supersededBy).length, c.struck);
@@ -106,8 +127,14 @@ for (const [q, paths] of PREFS) {
 	test(`want: ${q}`, async () => {
 		const { tagText } = await import('../client/src/components/geoCanvas/tagger.ts');
 		for (const tags of [null, tagText(nlp, q)]) {
-			const live = extractQuery(q, tags, index).chips.filter((c) => c.kind === 'place' && !c.supersededBy);
-			assert.deepEqual(live.map((c) => c.geo.path).sort(), paths, tags ? 'with tags' : 'rules only');
+			const live = extractQuery(q, tags, index).chips.filter(
+				(c) => c.kind === 'place' && !c.supersededBy,
+			);
+			assert.deepEqual(
+				live.map((c) => c.geo.path).sort(),
+				paths,
+				tags ? 'with tags' : 'rules only',
+			);
 		}
 	});
 }
@@ -115,11 +142,16 @@ for (const [q, paths] of PREFS) {
 test('want: filters (not / or)', () => {
 	const types = (q) =>
 		extractQuery(q, null, index)
-			.chips.filter((c) => c.dimension?.filter?.propertyTypes && !c.supersededBy)
-			.flatMap((c) => c.dimension.filter.propertyTypes);
+			.chips.filter((c) => c.dimension?.filter?.propertyType && !c.supersededBy)
+			.flatMap((c) => c.dimension.filter.propertyType);
 	assert.deepEqual(types('condo but not townhouse in austin'), ['condo']);
-	assert.deepEqual([...new Set(types('townhouse or a condo in orlando'))].sort(), ['condo', 'townhouse']);
-	const price = extractQuery('houston instead of austin under 400k', null, index).chips.find((c) => c.dimension?.filter?.maxPrice);
+	assert.deepEqual([...new Set(types('townhouse or a condo in orlando'))].sort(), [
+		'condo',
+		'townhouse',
+	]);
+	const price = extractQuery('houston instead of austin under 400k', null, index).chips.find(
+		(c) => c.dimension?.filter?.price?.max,
+	);
 	assert.equal(price.supersededBy, undefined);
 });
 
@@ -154,7 +186,9 @@ const GUARDS = [
 ];
 for (const [q, paths] of GUARDS) {
 	test(`guard: ${q}`, () => {
-		const live = extractQuery(q, null, index).chips.filter((c) => c.kind === 'place' && !c.supersededBy);
+		const live = extractQuery(q, null, index).chips.filter(
+			(c) => c.kind === 'place' && !c.supersededBy,
+		);
 		assert.deepEqual(live.map((c) => c.geo.path).sort(), paths);
 	});
 }
@@ -173,8 +207,11 @@ const HOUSEHOLDS = [
 for (const [q, beds, multiGen] of HOUSEHOLDS) {
 	test(`household: ${q}`, () => {
 		const live = extractQuery(q, null, index).chips.filter((c) => !c.supersededBy);
-		const filter = Object.assign({}, ...live.map((c) => c.dimension?.filter || {}));
-		assert.equal(filter.minBed, beds);
-		assert.equal(live.some((c) => c.dimension?.value === 'multiGen'), multiGen);
+		const filter = mergeFilter({}, ...live.map((c) => c.dimension?.filter));
+		assert.equal(filter.bed?.min, beds);
+		assert.equal(
+			live.some((c) => c.dimension?.value === 'multiGen'),
+			multiGen,
+		);
 	});
 }

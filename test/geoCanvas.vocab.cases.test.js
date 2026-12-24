@@ -5,6 +5,7 @@ import { buildGeoPacks, unpackGeoRows, buildGeoIndex } from '../helpers/geoQuery
 import { extractQuery } from '../helpers/geoCanvas/extract.ts';
 
 import CASES from './fixtures/geoVocabCases.js';
+import { mergeFilter } from '../helpers/filter.ts';
 
 let index;
 before(async () => {
@@ -24,7 +25,7 @@ for (const c of CASES) {
 			.join(' | ');
 		if (c.filter) {
 			// sort rides on some intents; test/geoCanvas.sort.test.js covers it
-			const { sortColumn, sortOrder, ...filter } = Object.assign(
+			const { sort, order, ...filter } = mergeFilter(
 				{},
 				...live.map((x) => x.dimension?.filter || {}),
 			);

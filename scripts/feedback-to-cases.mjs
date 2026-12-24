@@ -10,6 +10,7 @@
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { applyLabels, queryKey } from '../helpers/geoCanvas/feedback.ts';
+import { soa } from '../server/soa/index.ts';
 
 const dir = path.resolve(process.argv[2] || 'logs/geo-canvas-feedback');
 const out = path.resolve('test/fixtures');
@@ -32,7 +33,13 @@ export function toCases(lines, labelLines = []) {
 	// A vote on typed text that never ran (`searched: false`) has no query: replay its raw text.
 	const records = parseLines(lines)
 		.filter((r) => r?.v === 1 && (r.input?.query || r.input?.raw))
-		.map((r) => (r.input.query ? r : { ...r, input: { ...r.input, query: r.input.raw } }));
+		.map((r) => (r.input.query ? r : { ...r, input: { ...r.input, query: r.input.raw } }))
+		// Records saved before SOA-07 name filters in upstream words.
+		.map((r) =>
+			r.output
+				? { ...r, output: { ...r.output, filters: soa.listing.fromSoaFilter(r.output.filters) } }
+				: r,
+		);
 	const original = new Map(records.map((r) => [r.id, r.rating]));
 	// "Won't fix" = sent by mistake: no vote, no bad record, no case.
 	const labeled = applyLabels(records, parseLines(labelLines)).filter((r) => !r.wontfix);
