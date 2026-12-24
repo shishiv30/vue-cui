@@ -1,0 +1,92 @@
+@use './_var.screen.scss' as *;
+
+/* Workflow host: step animation, messages and the action bar. */
+.page-workflow {
+	.workflow-note p {
+		margin: 0 0 var(--g1);
+	}
+
+	.workflow-error {
+		margin: var(--g1) 0 0;
+		color: color-mix(in srgb, var(--color-danger) 75%, var(--color-root));
+	}
+
+	.workflow-loading {
+		min-height: calc(var(--comp-size-3) * 4);
+	}
+
+	.workflow-actions {
+		display: flex;
+		justify-content: flex-end;
+		gap: var(--g2);
+		padding: var(--g2) 0;
+		background: var(--color-bg);
+
+		> .btn {
+			min-height: 44px;
+		}
+
+		/* The only primary button stays right; Back stays left. */
+		> .btn.default:first-child {
+			margin-right: auto;
+		}
+	}
+}
+
+.workflow-stage {
+	overflow-x: clip;
+}
+
+.workflow-step {
+	display: grid;
+	grid-template-rows: 1fr;
+}
+
+.workflow-step-inner {
+	min-height: 0;
+	overflow: hidden;
+}
+
+/* Room for focus outlines inside the clipped box. */
+.workflow-step-body {
+	padding: var(--g1);
+}
+
+.workflow-step-enter-active,
+.workflow-step-leave-active {
+	transition:
+		grid-template-rows calc(var(--animation-time) * 2) ease,
+		opacity calc(var(--animation-time) * 2) ease,
+		transform calc(var(--animation-time) * 2) ease;
+}
+
+.workflow-step-enter-from,
+.workflow-step-leave-to {
+	grid-template-rows: 0fr;
+	opacity: 0;
+}
+
+/* Next comes from the right, Back from the left. */
+.workflow-stage.forward .workflow-step-enter-from,
+.workflow-stage.back .workflow-step-leave-to {
+	transform: translateX(var(--g4));
+}
+
+.workflow-stage.forward .workflow-step-leave-to,
+.workflow-stage.back .workflow-step-enter-from {
+	transform: translateX(calc(var(--g4) * -1));
+}
+
+@media (max-width: $screen-xs-max) {
+	.page-workflow .workflow-actions {
+		position: sticky;
+		bottom: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.workflow-step-enter-active,
+	.workflow-step-leave-active {
+		transition: none;
+	}
+}

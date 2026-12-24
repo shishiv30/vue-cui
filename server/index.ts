@@ -30,6 +30,7 @@ import {
 	loadPropertySearchPageState,
 	loadPropertySitemapPageState,
 	loadPropertyTrendsPageState,
+	loadWorkflowPageState,
 } from './utils/propertyPageState.js';
 import { canonicalPropertyUrl } from '../helpers/routes/propertySpaRoutes.js';
 type ListingPreloadState = {
@@ -76,6 +77,7 @@ if (!isProd) {
 			pagePath === '/' ||
 			pagePath === '/property' ||
 			pagePath.startsWith('/property/') ||
+			pagePath.startsWith('/workflow/') ||
 			Object.hasOwn(DOCUMENT_PAGES, pagePath) ||
 			pagePath === '/document.html' ||
 			pagePath.startsWith('/api') ||
@@ -106,6 +108,7 @@ app.use(async (req, res, next) => {
 		| Awaited<ReturnType<typeof loadPropertySearchPageState>>
 		| Awaited<ReturnType<typeof loadPropertySitemapPageState>>
 		| Awaited<ReturnType<typeof loadPropertyTrendsPageState>>
+		| ReturnType<typeof loadWorkflowPageState>
 		| null = null;
 	try {
 		propertyPage =
@@ -117,7 +120,9 @@ app.use(async (req, res, next) => {
 						? await loadPropertyTrendsPageState(req)
 						: pagePath.startsWith('/property')
 							? await loadPropertySearchPageState(req)
-							: null;
+							: pagePath.startsWith('/workflow/')
+								? loadWorkflowPageState(req, res)
+								: null;
 	} catch (error) {
 		next(error);
 		return;
@@ -199,7 +204,7 @@ const server = app.listen(config.port, () => {
 	console.log(`Property page at ${config.appHost}/property`);
 	console.log(`Home page at ${config.appHost}/`);
 	console.log(`Document page at ${config.appHost}/document`);
-});
-attachAdminSocket(server, { engine: FEEDBACK_ENGINE });
 	// In the background, so the first location lookup does not wait.
 	void locateGeo.warm();
+});
+attachAdminSocket(server, { engine: FEEDBACK_ENGINE });

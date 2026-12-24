@@ -6,6 +6,7 @@ import type { GroupDropdownField } from './components/groupDropdownModel';
 import type { HeaderUiModel, HeaderUser } from './components/headerModel';
 import type { ListUiModel } from './components/listModel';
 import { getJson } from './utils/fetchJson';
+import type { WorkflowState } from '../../helpers/workflow';
 
 export type PageLink = {
 	href: string;
@@ -98,16 +99,16 @@ export type TrendsModel = {
 	lines: { label: string; rows: { month: string; value: string; percent: number }[] }[];
 }[];
 
-export type PropertyKind = 'home' | 'sitemap' | 'search' | 'trends' | '';
+export type PropertyKind = 'home' | 'sitemap' | 'search' | 'trends' | 'workflow' | '';
 
 export type PropertyState = {
 	title: string;
 	marker: string;
 	kind: PropertyKind;
 	header: HeaderUiModel | null;
-	footer: FooterModel | null;
 	/** Signed in only; set by the server on first paint. */
 	user: HeaderUser | null;
+	footer: FooterModel | null;
 	breadcrumb: BreadcrumbModel | null;
 	/** Page geo (`helpers/geo.ts`). Breadcrumb links are built from this. */
 	geo: Record<string, unknown> | null;
@@ -143,6 +144,8 @@ export type PropertyState = {
 	/** Search list status (`sold` / `rental` / ''): with geoPath, the url a listing closes to. */
 	status: string;
 	geoSections: { [K in GeoSection]: GeoSectionEntry<K> };
+	/** Workflow page: the saved state (`null`: nothing saved) of one workflow. */
+	workflow: { id: string; saved: WorkflowState | null } | null;
 };
 
 export type UiData = {
@@ -155,10 +158,10 @@ const emptyState = (): PropertyState => ({
 	marker: 'vue-property',
 	kind: '',
 	header: null,
+	user: null,
 	footer: null,
 	breadcrumb: null,
 	geo: null,
-	user: null,
 	groups: [],
 	states: [],
 	articles: [],
@@ -180,6 +183,7 @@ const emptyState = (): PropertyState => ({
 		forSale: { url: null, done: false, model: null },
 		sold: { url: null, done: false, model: null },
 	},
+	workflow: null,
 });
 
 export const usePropertyStore = defineStore('property', {

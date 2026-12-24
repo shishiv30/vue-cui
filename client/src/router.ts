@@ -12,6 +12,7 @@ import Document from './pages/Document.vue';
 import { listingHrefFrom } from '../../helpers/routes/propertySpaRoutes.js';
 const GeoCanvas = () => import('./pages/GeoCanvas.vue');
 const GeoConsole = () => import('./pages/GeoConsole.vue');
+const Workflow = () => import('./pages/Workflow.vue');
 
 export function createPropertyRouter(history: RouterHistory = createWebHistory()) {
 	const router = createRouter({
@@ -54,6 +55,11 @@ export function createPropertyRouter(history: RouterHistory = createWebHistory()
 				path: '/property/:geoPath(.*)*',
 				name: 'property-geo',
 				component: Property,
+			},
+			{
+				path: '/workflow/:id',
+				name: 'workflow',
+				component: Workflow,
 			},
 			{
 				path: '/document',

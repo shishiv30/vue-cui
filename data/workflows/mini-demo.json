@@ -1,0 +1,36 @@
+{
+	"id": "mini-demo",
+	"version": 1,
+	"start": "goal",
+	"steps": {
+		"goal": {
+			"title": "What do you want to do?",
+			"comp": "ChoiceStep",
+			"data": {
+				"label": "Goal",
+				"options": [
+					{ "value": "buy", "text": "Buy" },
+					{ "value": "sell", "text": "Sell" }
+				]
+			},
+			"next": "note"
+		},
+		"note": {
+			"title": "Anything else?",
+			"comp": "FieldsStep",
+			"data": { "fields": [{ "id": "note", "label": "Note", "required": true }] },
+			"next": "review"
+		},
+		"review": {
+			"title": "Review",
+			"comp": "SummaryStep",
+			"data": {
+				"help": "This is a demo. Nothing is sent.",
+				"rows": [
+					{ "label": "Goal", "step": "goal" },
+					{ "label": "Note", "step": "note", "field": "note" }
+				]
+			}
+		}
+	}
+}

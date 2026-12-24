@@ -1,4 +1,4 @@
-import type { Request } from 'express';
+import type { Request, Response } from 'express';
 import { logStep } from './requestLog.js';
 import home from '../controllers/home.js';
 import trends from '../controllers/trends.js';
@@ -9,6 +9,10 @@ import propertySitemapCounty from '../controllers/propertySitemapCounty.js';
 import propertySitemapCity from '../controllers/propertySitemapCity.js';
 import { matchPropertySpaRoute } from '../../helpers/routes/propertySpaRoutes.js';
 import { parseLink } from '../../helpers/searchLink.js';
+import { findDefinition } from '../routes/api.workflow.js';
+import { workflowStore } from './workflowStore.js';
+import { footerData } from '../page/footer.js';
+import { CACHE_CONTROL } from './cacheControl.js';
 
 type PageConfig = {
 	beforeGet?: (req: Request, payload: Request['query']) => Request['query'];
@@ -394,4 +398,29 @@ export async function loadPropertyTrendsPageState(req: Request) {
 	const classified = classifyPropertyTrendsPath(req.path);
 	if (!classified) return null;
 	return loadClassified(req, classified);
+}
+
+/**
+ * Workflow `/workflow/<id>`: the saved state of this session is in the first HTML. Private and
+ * never indexed. Unknown id: null (404).
+ */
+export function loadWorkflowPageState(req: Request, res: Response) {
+	const definition = findDefinition(req.path.match(/^\/workflow\/([^/]+)\/?$/)?.[1]);
+	if (!definition) return null;
+	const { id } = definition;
+	const { session, sessionID } = req as Request & { session?: object; sessionID: string };
+	const saved = session ? workflowStore.get(sessionID, id) : null;
+	logStep('workflow.page', { id, found: !!saved });
+	res.set('Cache-Control', CACHE_CONTROL.PRIVATE_PAGE);
+	return {
+		action: 'page' as const,
+		state: {
+			title: 'Demo',
+			kind: 'workflow' as const,
+			canonical: `/workflow/${id}`,
+			robots: 'noindex, nofollow',
+			footer: footerData(null),
+			workflow: { id, saved },
+		},
+	};
 }

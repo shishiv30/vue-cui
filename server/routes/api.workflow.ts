@@ -33,6 +33,11 @@ const loadFile: LoadDefinition = (id) => {
 	return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : undefined;
 };
 
+/** The definition of a workflow id from a URL or body, if there is one. */
+export function findDefinition(id: unknown, load: LoadDefinition = loadFile) {
+	return typeof id === 'string' && ID.test(id) ? load(id) : undefined;
+}
+
 type SessionRequest = Request & { session?: object; sessionID: string };
 
 function isObject(value: unknown): value is Record<string, unknown> {
@@ -78,7 +83,7 @@ export function createWorkflowRouter({ load = loadFile, store = workflowStore } 
 		next();
 	});
 	const post = guard({ maxBody: '20kb' });
-	const find = (id: unknown) => (typeof id === 'string' && ID.test(id) ? load(id) : undefined);
+	const find = (id: unknown) => findDefinition(id, load);
 
 	/**
 	 * @openapi
