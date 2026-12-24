@@ -84,7 +84,7 @@ Runs beside Phase 1. Independent of login and workflow.
 
 | Task  | What                                 | Needs                 | Status |
 | ----- | ------------------------------------ | --------------------- | ------ |
-| WF-01 | Moving logic                         | —                     | todo   |
+| WF-01 | Moving logic                         | —                     | done   |
 | WF-02 | Definition check                     | WF-01                 | todo   |
 | WF-03 | Store and API                        | API-01 to API-03      | todo   |
 | WF-04 | `useWorkflow`                        | WF-01, WF-03          | todo   |

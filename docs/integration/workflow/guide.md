@@ -2,7 +2,7 @@
 
 | Doc      | Build | Owner                                      | Depends on       | Updated    |
 | -------- | ----- | ------------------------------------------ | ---------------- | ---------- |
-| approved | todo  | component-developer, application-developer | API-01 to API-04 | 2026-12-23 |
+| approved | doing | component-developer, application-developer | API-01 to API-04 | 2026-12-23 |
 
 ## Files
 
