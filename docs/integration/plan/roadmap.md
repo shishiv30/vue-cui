@@ -28,7 +28,7 @@ A phase is `accepted` only after the user signs off its criteria.
 | SOA-04 | Move logging to `server/utils/`          | SOA-03              | done   |
 | SOA-05 | Ignore files, `config.ts`, `client.ts`   | SOA-04              | done   |
 | SOA-06 | Move market, boundary, listing           | SOA-05              | done   |
-| SOA-07 | Our own values in filter, vocab, geo ids | SOA-06, LNK-02      | todo   |
+| SOA-07 | Our own values in filter, vocab, geo ids | SOA-06, LNK-02      | done   |
 | SOA-08 | Split mixed mappers                      | SOA-07              | todo   |
 | SOA-09 | Boundary test and CI                     | SOA-08              | todo   |
 | SOA-10 | Swap drill with a stub SOA               | SOA-09              | todo   |
@@ -45,8 +45,8 @@ Runs beside Phase 1. Independent of login and workflow.
 | LNK-04 | Move all callers                            | LNK-03                 | done   |
 | GEO-01 | Address geo from POI, school, workplace     | —                      | done   |
 | GEO-02 | Address to zip, city, county, state         | GEO-01                 | done   |
-| GEO-03 | Point to places by boundary                 | boundary files shipped | todo   |
-| GEO-04 | `/api/geo/locate`, current location uses it | GEO-03                 | todo   |
+| GEO-03 | Point to places by boundary                 | boundary files shipped | done   |
+| GEO-04 | `/api/geo/locate`, current location uses it | GEO-03                 | done   |
 | GEO-05 | Search text: typed points and addresses     | GEO-02, GEO-04         | todo   |
 | LNK-05 | `getReferenceLinks`                         | LNK-04, GEO-01         | todo   |
 | LNK-06 | Drill with a second content type            | LNK-05                 | todo   |
@@ -67,8 +67,8 @@ Runs beside Phase 1. Independent of login and workflow.
 | Task   | What                           | Needs                           | Status  |
 | ------ | ------------------------------ | ------------------------------- | ------- |
 | ACC-01 | Verify the user service        | test accounts, Google client id | blocked |
-| ACC-02 | Validation rules, header user  | —                               | todo    |
-| ACC-03 | `me`, logout, first paint      | API-01 to API-04                | todo    |
+| ACC-02 | Validation rules, header user  | —                               | done    |
+| ACC-03 | `me`, logout, first paint      | API-01 to API-04                | done    |
 | ACC-04 | Login and signup dialog        | ACC-01 to ACC-03                | todo    |
 | ACC-05 | Forgot, reset, change password | ACC-04                          | todo    |
 | ACC-06 | Email code and link            | ACC-04                          | todo    |
@@ -87,20 +87,20 @@ Runs beside Phase 1. Independent of login and workflow.
 | WF-01 | Moving logic                         | —                     | done   |
 | WF-02 | Definition check                     | WF-01                 | done   |
 | WF-03 | Store and API                        | API-01 to API-03      | done   |
-| WF-04 | `useWorkflow`                        | WF-01, WF-03          | todo   |
-| WF-05 | Host component                       | WF-04                 | todo   |
+| WF-04 | `useWorkflow`                        | WF-01, WF-03          | done   |
+| WF-05 | Host component                       | WF-04                 | done   |
 | WF-06 | Progress component                   | —                     | done   |
-| WF-07 | Animation and rule exception         | WF-05                 | todo   |
+| WF-07 | Animation and rule exception         | WF-05                 | done   |
 | WF-08 | Keyboard, error text, loading button | —                     | done   |
-| WF-09 | Demo with mock data                  | WF-02, WF-05 to WF-08 | todo   |
+| WF-09 | Demo with mock data                  | WF-02, WF-05 to WF-08 | done   |
 | WF-10 | SOA store                            | an SOA that offers it | later  |
 
 ## Phase 5: Tracking, experiments, components
 
 | Task   | What                       | Needs                | Status |
 | ------ | -------------------------- | -------------------- | ------ |
-| PLT-01 | Fix the tracking skill     | charter §9 approval  | todo   |
-| PLT-02 | Collector and `/api/track` | API-02, PLT-01       | todo   |
+| PLT-01 | Fix the tracking skill     | charter §9 approval  | done   |
+| PLT-02 | Collector and `/api/track` | API-02, PLT-01       | done   |
 | PLT-03 | GA4 listener               | PLT-02, GA id        | todo   |
 | PLT-04 | Split adapter              | PLT-02, Split key    | todo   |
 | CMP-01 | Date picker                | —                    | done   |
