@@ -1,0 +1,2816 @@
+[
+	{
+		"name": "filter range: price min",
+		"input": {
+			"price": "2_"
+		},
+		"expected": {
+			"filter": {
+				"minPrice": 2
+			},
+			"link": "price=2_"
+		}
+	},
+	{
+		"name": "filter range: price max",
+		"input": {
+			"price": "_5"
+		},
+		"expected": {
+			"filter": {
+				"maxPrice": 5
+			},
+			"link": "price=_5"
+		}
+	},
+	{
+		"name": "filter range: price both",
+		"input": {
+			"price": "2_5"
+		},
+		"expected": {
+			"filter": {
+				"minPrice": 2,
+				"maxPrice": 5
+			},
+			"link": "price=2_5"
+		}
+	},
+	{
+		"name": "filter range: price exact",
+		"input": {
+			"price": "3_3"
+		},
+		"expected": {
+			"filter": {
+				"minPrice": 3,
+				"maxPrice": 3
+			},
+			"link": "price=3_3"
+		}
+	},
+	{
+		"name": "filter range: bed min",
+		"input": {
+			"bed": "2_"
+		},
+		"expected": {
+			"filter": {
+				"minBed": 2
+			},
+			"link": "bed=2_"
+		}
+	},
+	{
+		"name": "filter range: bed max",
+		"input": {
+			"bed": "_5"
+		},
+		"expected": {
+			"filter": {
+				"maxBed": 5
+			},
+			"link": "bed=_5"
+		}
+	},
+	{
+		"name": "filter range: bed both",
+		"input": {
+			"bed": "2_5"
+		},
+		"expected": {
+			"filter": {
+				"minBed": 2,
+				"maxBed": 5
+			},
+			"link": "bed=2_5"
+		}
+	},
+	{
+		"name": "filter range: bed exact",
+		"input": {
+			"bed": "3_3"
+		},
+		"expected": {
+			"filter": {
+				"minBed": 3,
+				"maxBed": 3
+			},
+			"link": "bed=3_3"
+		}
+	},
+	{
+		"name": "filter range: bath min",
+		"input": {
+			"bath": "2_"
+		},
+		"expected": {
+			"filter": {
+				"minBath": 2
+			},
+			"link": "bath=2_"
+		}
+	},
+	{
+		"name": "filter range: bath max",
+		"input": {
+			"bath": "_5"
+		},
+		"expected": {
+			"filter": {
+				"maxBath": 5
+			},
+			"link": "bath=_5"
+		}
+	},
+	{
+		"name": "filter range: bath both",
+		"input": {
+			"bath": "2_5"
+		},
+		"expected": {
+			"filter": {
+				"minBath": 2,
+				"maxBath": 5
+			},
+			"link": "bath=2_5"
+		}
+	},
+	{
+		"name": "filter range: bath exact",
+		"input": {
+			"bath": "3_3"
+		},
+		"expected": {
+			"filter": {
+				"minBath": 3,
+				"maxBath": 3
+			},
+			"link": "bath=3_3"
+		}
+	},
+	{
+		"name": "filter range: sqft min",
+		"input": {
+			"sqft": "2_"
+		},
+		"expected": {
+			"filter": {
+				"minSqft": 2
+			},
+			"link": "sqft=2_"
+		}
+	},
+	{
+		"name": "filter range: sqft max",
+		"input": {
+			"sqft": "_5"
+		},
+		"expected": {
+			"filter": {
+				"maxSqft": 5
+			},
+			"link": "sqft=_5"
+		}
+	},
+	{
+		"name": "filter range: sqft both",
+		"input": {
+			"sqft": "2_5"
+		},
+		"expected": {
+			"filter": {
+				"minSqft": 2,
+				"maxSqft": 5
+			},
+			"link": "sqft=2_5"
+		}
+	},
+	{
+		"name": "filter range: sqft exact",
+		"input": {
+			"sqft": "3_3"
+		},
+		"expected": {
+			"filter": {
+				"minSqft": 3,
+				"maxSqft": 3
+			},
+			"link": "sqft=3_3"
+		}
+	},
+	{
+		"name": "filter range: lot min",
+		"input": {
+			"lot": "2_"
+		},
+		"expected": {
+			"filter": {
+				"minLot": 2
+			},
+			"link": "lot=2_"
+		}
+	},
+	{
+		"name": "filter range: lot max",
+		"input": {
+			"lot": "_5"
+		},
+		"expected": {
+			"filter": {
+				"maxLot": 5
+			},
+			"link": "lot=_5"
+		}
+	},
+	{
+		"name": "filter range: lot both",
+		"input": {
+			"lot": "2_5"
+		},
+		"expected": {
+			"filter": {
+				"minLot": 2,
+				"maxLot": 5
+			},
+			"link": "lot=2_5"
+		}
+	},
+	{
+		"name": "filter range: lot exact",
+		"input": {
+			"lot": "3_3"
+		},
+		"expected": {
+			"filter": {
+				"minLot": 3,
+				"maxLot": 3
+			},
+			"link": "lot=3_3"
+		}
+	},
+	{
+		"name": "filter range: year min",
+		"input": {
+			"year": "2_"
+		},
+		"expected": {
+			"filter": {
+				"minYear": 2
+			},
+			"link": "year=2_"
+		}
+	},
+	{
+		"name": "filter range: year max",
+		"input": {
+			"year": "_5"
+		},
+		"expected": {
+			"filter": {
+				"maxYear": 5
+			},
+			"link": "year=_5"
+		}
+	},
+	{
+		"name": "filter range: year both",
+		"input": {
+			"year": "2_5"
+		},
+		"expected": {
+			"filter": {
+				"minYear": 2,
+				"maxYear": 5
+			},
+			"link": "year=2_5"
+		}
+	},
+	{
+		"name": "filter range: year exact",
+		"input": {
+			"year": "3_3"
+		},
+		"expected": {
+			"filter": {
+				"minYear": 3,
+				"maxYear": 3
+			},
+			"link": "year=3_3"
+		}
+	},
+	{
+		"name": "filter range: hoa min",
+		"input": {
+			"hoa": "2_"
+		},
+		"expected": {
+			"filter": {
+				"minHoa": 2
+			},
+			"link": "hoa=2_"
+		}
+	},
+	{
+		"name": "filter range: hoa max",
+		"input": {
+			"hoa": "_5"
+		},
+		"expected": {
+			"filter": {
+				"maxHoa": 5
+			},
+			"link": "hoa=_5"
+		}
+	},
+	{
+		"name": "filter range: hoa both",
+		"input": {
+			"hoa": "2_5"
+		},
+		"expected": {
+			"filter": {
+				"minHoa": 2,
+				"maxHoa": 5
+			},
+			"link": "hoa=2_5"
+		}
+	},
+	{
+		"name": "filter range: hoa exact",
+		"input": {
+			"hoa": "3_3"
+		},
+		"expected": {
+			"filter": {
+				"minHoa": 3,
+				"maxHoa": 3
+			},
+			"link": "hoa=3_3"
+		}
+	},
+	{
+		"name": "filter type: single_family",
+		"input": {
+			"propertyType[]": ["single_family"]
+		},
+		"expected": {
+			"filter": {
+				"propertyTypes": ["SINGLE_FAMILY_HOUSE"]
+			},
+			"link": "propertyType%5B%5D=single_family"
+		}
+	},
+	{
+		"name": "filter type: condo",
+		"input": {
+			"propertyType[]": ["condo"]
+		},
+		"expected": {
+			"filter": {
+				"propertyTypes": ["CONDO"]
+			},
+			"link": "propertyType%5B%5D=condo"
+		}
+	},
+	{
+		"name": "filter type: townhouse",
+		"input": {
+			"propertyType[]": ["townhouse"]
+		},
+		"expected": {
+			"filter": {
+				"propertyTypes": ["CONDO"]
+			},
+			"link": "propertyType%5B%5D=condo"
+		}
+	},
+	{
+		"name": "filter type: multi_family",
+		"input": {
+			"propertyType[]": ["multi_family"]
+		},
+		"expected": {
+			"filter": {
+				"propertyTypes": ["MULTI_FAMILY"]
+			},
+			"link": "propertyType%5B%5D=multi_family"
+		}
+	},
+	{
+		"name": "filter type: mobile",
+		"input": {
+			"propertyType[]": ["mobile"]
+		},
+		"expected": {
+			"filter": {
+				"propertyTypes": ["MOBILE"]
+			},
+			"link": "propertyType%5B%5D=mobile"
+		}
+	},
+	{
+		"name": "filter type: land",
+		"input": {
+			"propertyType[]": ["land"]
+		},
+		"expected": {
+			"filter": {
+				"propertyTypes": ["LAND"]
+			},
+			"link": "propertyType%5B%5D=land"
+		}
+	},
+	{
+		"name": "filter type: other",
+		"input": {
+			"propertyType[]": ["other"]
+		},
+		"expected": {
+			"filter": {
+				"propertyTypes": ["OTHER"]
+			},
+			"link": "propertyType%5B%5D=other"
+		}
+	},
+	{
+		"name": "filter type: many",
+		"input": {
+			"propertyType[]": ["single_family", "condo", "land"]
+		},
+		"expected": {
+			"filter": {
+				"propertyTypes": ["SINGLE_FAMILY_HOUSE", "CONDO", "LAND"]
+			},
+			"link": "propertyType%5B%5D=single_family&propertyType%5B%5D=condo&propertyType%5B%5D=land"
+		}
+	},
+	{
+		"name": "filter type: no brackets",
+		"input": {
+			"propertyType": "condo"
+		},
+		"expected": {
+			"filter": {
+				"propertyTypes": ["CONDO"]
+			},
+			"link": "propertyType%5B%5D=condo"
+		}
+	},
+	{
+		"name": "filter type: upper case and spaces",
+		"input": {
+			"propertyType[]": [" Condo ", "LAND"]
+		},
+		"expected": {
+			"filter": {
+				"propertyTypes": ["CONDO", "LAND"]
+			},
+			"link": "propertyType%5B%5D=condo&propertyType%5B%5D=land"
+		}
+	},
+	{
+		"name": "filter type: townhouse and condo",
+		"input": {
+			"propertyType[]": ["townhouse", "condo"]
+		},
+		"expected": {
+			"filter": {
+				"propertyTypes": ["CONDO"]
+			},
+			"link": "propertyType%5B%5D=condo"
+		}
+	},
+	{
+		"name": "filter type: one bad of two",
+		"input": {
+			"propertyType[]": ["castle", "land"]
+		},
+		"expected": {
+			"filter": {
+				"propertyTypes": ["LAND"]
+			},
+			"link": "propertyType%5B%5D=land"
+		}
+	},
+	{
+		"name": "filter status: sold",
+		"input": {
+			"propertyStatus[]": "sold"
+		},
+		"expected": {
+			"filter": {
+				"searchPropertyStatus": "INACTIVE"
+			},
+			"link": "propertyStatus%5B%5D=sold"
+		}
+	},
+	{
+		"name": "filter status: rental",
+		"input": {
+			"propertyStatus[]": "rental"
+		},
+		"expected": {
+			"filter": {
+				"searchPropertyStatus": "FOR_RENT"
+			},
+			"link": "propertyStatus%5B%5D=rental"
+		}
+	},
+	{
+		"name": "filter status: no brackets",
+		"input": {
+			"propertyStatus": "sold"
+		},
+		"expected": {
+			"filter": {
+				"searchPropertyStatus": "INACTIVE"
+			},
+			"link": "propertyStatus%5B%5D=sold"
+		}
+	},
+	{
+		"name": "filter status: two values",
+		"input": {
+			"propertyStatus[]": ["rental", "sold"]
+		},
+		"expected": {
+			"filter": {
+				"searchPropertyStatus": "FOR_RENT"
+			},
+			"link": "propertyStatus%5B%5D=rental"
+		}
+	},
+	{
+		"name": "filter status: path word rentals",
+		"input": {
+			"propertyStatus[]": "rentals"
+		},
+		"expected": {
+			"filter": {},
+			"link": ""
+		}
+	},
+	{
+		"name": "filter status: sold drops off-market flags",
+		"input": {
+			"propertyStatus[]": "sold",
+			"construction": "true",
+			"openhouse": "true",
+			"photo": "true"
+		},
+		"expected": {
+			"filter": {
+				"searchPropertyStatus": "INACTIVE",
+				"hasPhoto": true
+			},
+			"link": "propertyStatus%5B%5D=sold&photo=true"
+		}
+	},
+	{
+		"name": "filter status: rental drops off-market flags",
+		"input": {
+			"propertyStatus[]": "rental",
+			"construction": "true",
+			"openhouse": "true"
+		},
+		"expected": {
+			"filter": {
+				"searchPropertyStatus": "FOR_RENT"
+			},
+			"link": "propertyStatus%5B%5D=rental"
+		}
+	},
+	{
+		"name": "filter flag: photo",
+		"input": {
+			"photo": "true"
+		},
+		"expected": {
+			"filter": {
+				"hasPhoto": true
+			},
+			"link": "photo=true"
+		}
+	},
+	{
+		"name": "filter flag: construction",
+		"input": {
+			"construction": "true"
+		},
+		"expected": {
+			"filter": {
+				"isNewConstruction": true
+			},
+			"link": "construction=true"
+		}
+	},
+	{
+		"name": "filter flag: openhouse",
+		"input": {
+			"openhouse": "true"
+		},
+		"expected": {
+			"filter": {
+				"isOpenHousesOnly": true
+			},
+			"link": "openhouse=true"
+		}
+	},
+	{
+		"name": "filter flag: upper case",
+		"input": {
+			"photo": "TRUE"
+		},
+		"expected": {
+			"filter": {
+				"hasPhoto": true
+			},
+			"link": "photo=true"
+		}
+	},
+	{
+		"name": "filter flag: false",
+		"input": {
+			"photo": "false"
+		},
+		"expected": {
+			"filter": {},
+			"link": ""
+		}
+	},
+	{
+		"name": "filter sort: price asc",
+		"input": {
+			"sort": "price",
+			"order": "asc"
+		},
+		"expected": {
+			"filter": {
+				"sortColumn": "listPrice",
+				"sortOrder": "asc"
+			},
+			"link": "sort=price&order=asc"
+		}
+	},
+	{
+		"name": "filter sort: price desc",
+		"input": {
+			"sort": "price",
+			"order": "desc"
+		},
+		"expected": {
+			"filter": {
+				"sortColumn": "listPrice",
+				"sortOrder": "desc"
+			},
+			"link": "sort=price&order=desc"
+		}
+	},
+	{
+		"name": "filter sort: ppsf asc",
+		"input": {
+			"sort": "ppsf",
+			"order": "asc"
+		},
+		"expected": {
+			"filter": {
+				"sortColumn": "pricePerSqft",
+				"sortOrder": "asc"
+			},
+			"link": "sort=ppsf&order=asc"
+		}
+	},
+	{
+		"name": "filter sort: ppsf desc",
+		"input": {
+			"sort": "ppsf",
+			"order": "desc"
+		},
+		"expected": {
+			"filter": {
+				"sortColumn": "pricePerSqft",
+				"sortOrder": "desc"
+			},
+			"link": "sort=ppsf&order=desc"
+		}
+	},
+	{
+		"name": "filter sort: sqft asc",
+		"input": {
+			"sort": "sqft",
+			"order": "asc"
+		},
+		"expected": {
+			"filter": {
+				"sortColumn": "sqftSize",
+				"sortOrder": "asc"
+			},
+			"link": "sort=sqft&order=asc"
+		}
+	},
+	{
+		"name": "filter sort: sqft desc",
+		"input": {
+			"sort": "sqft",
+			"order": "desc"
+		},
+		"expected": {
+			"filter": {
+				"sortColumn": "sqftSize",
+				"sortOrder": "desc"
+			},
+			"link": "sort=sqft&order=desc"
+		}
+	},
+	{
+		"name": "filter sort: new asc",
+		"input": {
+			"sort": "new",
+			"order": "asc"
+		},
+		"expected": {
+			"filter": {
+				"sortColumn": "onMarketDate",
+				"sortOrder": "asc"
+			},
+			"link": "sort=new&order=asc"
+		}
+	},
+	{
+		"name": "filter sort: new desc",
+		"input": {
+			"sort": "new",
+			"order": "desc"
+		},
+		"expected": {
+			"filter": {
+				"sortColumn": "onMarketDate",
+				"sortOrder": "desc"
+			},
+			"link": "sort=new&order=desc"
+		}
+	},
+	{
+		"name": "filter sort: lot asc",
+		"input": {
+			"sort": "lot",
+			"order": "asc"
+		},
+		"expected": {
+			"filter": {
+				"sortColumn": "lotSize",
+				"sortOrder": "asc"
+			},
+			"link": "sort=lot&order=asc"
+		}
+	},
+	{
+		"name": "filter sort: lot desc",
+		"input": {
+			"sort": "lot",
+			"order": "desc"
+		},
+		"expected": {
+			"filter": {
+				"sortColumn": "lotSize",
+				"sortOrder": "desc"
+			},
+			"link": "sort=lot&order=desc"
+		}
+	},
+	{
+		"name": "filter sort: beds asc",
+		"input": {
+			"sort": "beds",
+			"order": "asc"
+		},
+		"expected": {
+			"filter": {
+				"sortColumn": "bedroom",
+				"sortOrder": "asc"
+			},
+			"link": "sort=beds&order=asc"
+		}
+	},
+	{
+		"name": "filter sort: beds desc",
+		"input": {
+			"sort": "beds",
+			"order": "desc"
+		},
+		"expected": {
+			"filter": {
+				"sortColumn": "bedroom",
+				"sortOrder": "desc"
+			},
+			"link": "sort=beds&order=desc"
+		}
+	},
+	{
+		"name": "filter sort: baths asc",
+		"input": {
+			"sort": "baths",
+			"order": "asc"
+		},
+		"expected": {
+			"filter": {
+				"sortColumn": "bathroom",
+				"sortOrder": "asc"
+			},
+			"link": "sort=baths&order=asc"
+		}
+	},
+	{
+		"name": "filter sort: baths desc",
+		"input": {
+			"sort": "baths",
+			"order": "desc"
+		},
+		"expected": {
+			"filter": {
+				"sortColumn": "bathroom",
+				"sortOrder": "desc"
+			},
+			"link": "sort=baths&order=desc"
+		}
+	},
+	{
+		"name": "filter sort: updated asc",
+		"input": {
+			"sort": "updated",
+			"order": "asc"
+		},
+		"expected": {
+			"filter": {
+				"sortColumn": "updatedAt",
+				"sortOrder": "asc"
+			},
+			"link": "sort=updated&order=asc"
+		}
+	},
+	{
+		"name": "filter sort: updated desc",
+		"input": {
+			"sort": "updated",
+			"order": "desc"
+		},
+		"expected": {
+			"filter": {
+				"sortColumn": "updatedAt",
+				"sortOrder": "desc"
+			},
+			"link": "sort=updated&order=desc"
+		}
+	},
+	{
+		"name": "filter sort: no order",
+		"input": {
+			"sort": "price"
+		},
+		"expected": {
+			"filter": {
+				"sortColumn": "listPrice",
+				"sortOrder": "desc"
+			},
+			"link": "sort=price&order=desc"
+		}
+	},
+	{
+		"name": "filter sort: bad order",
+		"input": {
+			"sort": "price",
+			"order": "up"
+		},
+		"expected": {
+			"filter": {
+				"sortColumn": "listPrice",
+				"sortOrder": "desc"
+			},
+			"link": "sort=price&order=desc"
+		}
+	},
+	{
+		"name": "filter sort: bad sort",
+		"input": {
+			"sort": "year",
+			"order": "asc"
+		},
+		"expected": {
+			"filter": {},
+			"link": ""
+		}
+	},
+	{
+		"name": "filter sort: order only",
+		"input": {
+			"order": "asc"
+		},
+		"expected": {
+			"filter": {},
+			"link": ""
+		}
+	},
+	{
+		"name": "filter number: size",
+		"input": {
+			"size": "20"
+		},
+		"expected": {
+			"filter": {
+				"maxCountPerPage": 20
+			},
+			"link": "size=20"
+		}
+	},
+	{
+		"name": "filter number: index",
+		"input": {
+			"index": "2"
+		},
+		"expected": {
+			"filter": {
+				"pageIndex": 2
+			},
+			"link": "index=2"
+		}
+	},
+	{
+		"name": "filter number: zero index",
+		"input": {
+			"index": "0"
+		},
+		"expected": {
+			"filter": {
+				"pageIndex": 0
+			},
+			"link": "index=0"
+		}
+	},
+	{
+		"name": "filter number: negative and decimal",
+		"input": {
+			"size": "-1",
+			"index": "1.5"
+		},
+		"expected": {
+			"filter": {
+				"maxCountPerPage": -1,
+				"pageIndex": 1.5
+			},
+			"link": "size=-1&index=1.5"
+		}
+	},
+	{
+		"name": "filter number: bad numbers",
+		"input": {
+			"size": "all",
+			"index": ""
+		},
+		"expected": {
+			"filter": {},
+			"link": ""
+		}
+	},
+	{
+		"name": "filter bad: empty",
+		"input": {},
+		"expected": {
+			"filter": {},
+			"link": ""
+		}
+	},
+	{
+		"name": "filter bad: unknown key",
+		"input": {
+			"color": "red",
+			"bed": "2_"
+		},
+		"expected": {
+			"filter": {
+				"minBed": 2
+			},
+			"link": "bed=2_"
+		}
+	},
+	{
+		"name": "filter bad: range without underscore",
+		"input": {
+			"bed": "2"
+		},
+		"expected": {
+			"filter": {},
+			"link": ""
+		}
+	},
+	{
+		"name": "filter bad: range with three parts",
+		"input": {
+			"price": "1_2_3"
+		},
+		"expected": {
+			"filter": {},
+			"link": ""
+		}
+	},
+	{
+		"name": "filter bad: range with letters",
+		"input": {
+			"price": "100k_"
+		},
+		"expected": {
+			"filter": {},
+			"link": ""
+		}
+	},
+	{
+		"name": "filter bad: range empty sides",
+		"input": {
+			"price": "_"
+		},
+		"expected": {
+			"filter": {},
+			"link": ""
+		}
+	},
+	{
+		"name": "filter bad: range min above max",
+		"input": {
+			"price": "900_100"
+		},
+		"expected": {
+			"filter": {
+				"minPrice": 900,
+				"maxPrice": 100
+			},
+			"link": "price=900_100"
+		}
+	},
+	{
+		"name": "filter bad: range repeated",
+		"input": {
+			"bed": ["2_", "3_"]
+		},
+		"expected": {
+			"filter": {
+				"minBed": 2
+			},
+			"link": "bed=2_"
+		}
+	},
+	{
+		"name": "filter bad: range with spaces",
+		"input": {
+			"bed": " _3"
+		},
+		"expected": {
+			"filter": {
+				"minBed": 0,
+				"maxBed": 3
+			},
+			"link": "bed=0_3"
+		}
+	},
+	{
+		"name": "filter combined: everything",
+		"input": {
+			"price": "250000_1000000",
+			"bed": "2_4",
+			"bath": "1_",
+			"sqft": "1000_2500",
+			"lot": "_21780",
+			"year": "1990_",
+			"hoa": "_500",
+			"propertyType[]": ["condo", "land"],
+			"photo": "true",
+			"construction": "true",
+			"openhouse": "true",
+			"sort": "price",
+			"order": "asc",
+			"size": "20",
+			"index": "2"
+		},
+		"expected": {
+			"filter": {
+				"minPrice": 250000,
+				"maxPrice": 1000000,
+				"minBed": 2,
+				"maxBed": 4,
+				"minBath": 1,
+				"minSqft": 1000,
+				"maxSqft": 2500,
+				"maxLot": 21780,
+				"minYear": 1990,
+				"maxHoa": 500,
+				"propertyTypes": ["CONDO", "LAND"],
+				"hasPhoto": true,
+				"isNewConstruction": true,
+				"isOpenHousesOnly": true,
+				"sortColumn": "listPrice",
+				"sortOrder": "asc",
+				"maxCountPerPage": 20,
+				"pageIndex": 2
+			},
+			"link": "price=250000_1000000&bed=2_4&bath=1_&sqft=1000_2500&lot=_21780&year=1990_&hoa=_500&propertyType%5B%5D=condo&propertyType%5B%5D=land&photo=true&construction=true&openhouse=true&sort=price&order=asc&size=20&index=2"
+		}
+	},
+	{
+		"name": "filter combined: with map box",
+		"input": {
+			"bed": "2_",
+			"ne": "30.3,-97.6",
+			"sw": "30.2,-97.8",
+			"zoom": "13"
+		},
+		"expected": {
+			"filter": {
+				"minBed": 2,
+				"maxLat": 30.3,
+				"maxLng": -97.6,
+				"minLat": 30.2,
+				"minLng": -97.8
+			},
+			"link": "bed=2_"
+		}
+	},
+	{
+		"name": "filter write: empty",
+		"input": {},
+		"expected": {
+			"query": {},
+			"link": ""
+		}
+	},
+	{
+		"name": "filter write: default sort order",
+		"input": {
+			"sortColumn": "listPrice"
+		},
+		"expected": {
+			"query": {
+				"sort": "price",
+				"order": "desc"
+			},
+			"link": "sort=price&order=desc"
+		}
+	},
+	{
+		"name": "filter write: unknown sort column",
+		"input": {
+			"sortColumn": "yearBuilt",
+			"sortOrder": "asc"
+		},
+		"expected": {
+			"query": {},
+			"link": ""
+		}
+	},
+	{
+		"name": "filter write: null and empty bounds",
+		"input": {
+			"minPrice": null,
+			"maxPrice": "",
+			"minBed": 0
+		},
+		"expected": {
+			"query": {
+				"bed": "0_"
+			},
+			"link": "bed=0_"
+		}
+	},
+	{
+		"name": "filter write: url type values",
+		"input": {
+			"propertyTypes": ["townhouse", "single_family", "castle"]
+		},
+		"expected": {
+			"query": {
+				"propertyType[]": ["condo", "single_family"]
+			},
+			"link": "propertyType%5B%5D=condo&propertyType%5B%5D=single_family"
+		}
+	},
+	{
+		"name": "filter write: unknown status",
+		"input": {
+			"searchPropertyStatus": "ACTIVE"
+		},
+		"expected": {
+			"query": {},
+			"link": ""
+		}
+	},
+	{
+		"name": "filter write: url status word",
+		"input": {
+			"searchPropertyStatus": "sold"
+		},
+		"expected": {
+			"query": {},
+			"link": ""
+		}
+	},
+	{
+		"name": "filter write: sold with off-market flags",
+		"input": {
+			"searchPropertyStatus": "INACTIVE",
+			"isNewConstruction": true,
+			"isOpenHousesOnly": true,
+			"hasPhoto": true
+		},
+		"expected": {
+			"query": {
+				"propertyStatus[]": "sold",
+				"photo": "true"
+			},
+			"link": "propertyStatus%5B%5D=sold&photo=true"
+		}
+	},
+	{
+		"name": "filter write: map bounds are not written",
+		"input": {
+			"maxLat": 30.3,
+			"maxLng": -97.6,
+			"minLat": 30.2,
+			"minLng": -97.8
+		},
+		"expected": {
+			"query": {},
+			"link": ""
+		}
+	},
+	{
+		"name": "filter dropdown: empty",
+		"input": {
+			"price": ["", ""],
+			"propertyType": [],
+			"propertyStatus": "",
+			"tags": []
+		},
+		"expected": {}
+	},
+	{
+		"name": "filter dropdown: ranges",
+		"input": {
+			"price": ["100000", ""],
+			"bed": ["", "3"],
+			"year": ["1990", "2000"]
+		},
+		"expected": {
+			"minPrice": 100000,
+			"maxBed": 3,
+			"minYear": 1990,
+			"maxYear": 2000
+		}
+	},
+	{
+		"name": "filter dropdown: types, status and tags",
+		"input": {
+			"propertyType": ["condo", "land"],
+			"propertyStatus": "rental",
+			"tags": ["photo", "openhouse", "pool"]
+		},
+		"expected": {
+			"propertyTypes": ["CONDO", "LAND"],
+			"searchPropertyStatus": "FOR_RENT",
+			"hasPhoto": true
+		}
+	},
+	{
+		"name": "filter dropdown: sort is not read",
+		"input": {
+			"sort": "price"
+		},
+		"expected": {}
+	},
+	{
+		"name": "status canonical: geo for sale",
+		"input": ["tx/austin", ""],
+		"expected": "/property/tx/austin"
+	},
+	{
+		"name": "status canonical: geo sold",
+		"input": ["tx/austin", "sold"],
+		"expected": "/property/tx/austin/sold"
+	},
+	{
+		"name": "status canonical: geo rental",
+		"input": ["/tx/78701/", "rental"],
+		"expected": "/property/tx/78701/rentals"
+	},
+	{
+		"name": "status canonical: search sold",
+		"input": ["search", "sold"],
+		"expected": "/property/search/sold"
+	},
+	{
+		"name": "status canonical: search rental",
+		"input": ["search", "rental"],
+		"expected": "/property/search/rentals"
+	},
+	{
+		"name": "status canonical: no geo",
+		"input": ["", ""],
+		"expected": "/property"
+	},
+	{
+		"name": "status canonical: no geo sold",
+		"input": ["", "sold"],
+		"expected": "/property/sold"
+	},
+	{
+		"name": "status canonical: unknown status",
+		"input": ["tx/austin", "pending"],
+		"expected": "/property/tx/austin"
+	},
+	{
+		"name": "status split: none",
+		"input": "tx/austin",
+		"expected": {
+			"geoPath": "tx/austin",
+			"status": ""
+		}
+	},
+	{
+		"name": "status split: sold",
+		"input": "tx/austin/sold",
+		"expected": {
+			"geoPath": "tx/austin",
+			"status": "sold"
+		}
+	},
+	{
+		"name": "status split: rentals",
+		"input": "/tx/78701/rentals/",
+		"expected": {
+			"geoPath": "tx/78701",
+			"status": "rental"
+		}
+	},
+	{
+		"name": "status split: search",
+		"input": "search/sold",
+		"expected": {
+			"geoPath": "search",
+			"status": "sold"
+		}
+	},
+	{
+		"name": "status split: bare sold",
+		"input": "sold",
+		"expected": {
+			"geoPath": "sold",
+			"status": ""
+		}
+	},
+	{
+		"name": "status split: word rental",
+		"input": "tx/austin/rental",
+		"expected": {
+			"geoPath": "tx/austin/rental",
+			"status": ""
+		}
+	},
+	{
+		"name": "redirect: sold array",
+		"input": "/property/tx/austin?propertyStatus[]=sold",
+		"expected": "/property/tx/austin/sold"
+	},
+	{
+		"name": "redirect: sold encoded",
+		"input": "/property/tx/austin?propertyStatus%5B%5D=sold&bed=3_",
+		"expected": "/property/tx/austin/sold?bed=3_"
+	},
+	{
+		"name": "redirect: rental plain",
+		"input": "/property/tx/austin?propertyStatus=rental",
+		"expected": "/property/tx/austin/rentals"
+	},
+	{
+		"name": "redirect: status word rentals",
+		"input": "/property/tx/austin?propertyStatus[]=rentals",
+		"expected": "/property/tx/austin?propertyStatus[]=rentals"
+	},
+	{
+		"name": "redirect: path status replaced",
+		"input": "/property/tx/austin/rentals?propertyStatus[]=sold",
+		"expected": "/property/tx/austin/sold"
+	},
+	{
+		"name": "redirect: status with box",
+		"input": "/property/tx/austin?ne=30.3,-97.6&sw=30.2,-97.8&zoom=13&propertyStatus[]=sold",
+		"expected": "/property/tx/austin/sold?ne=30.3%2C-97.6&sw=30.2%2C-97.8&zoom=13"
+	},
+	{
+		"name": "redirect: search with status",
+		"input": "/property/search?propertyStatus[]=sold&zoom=13",
+		"expected": "/property/search?propertyStatus[]=sold&zoom=13"
+	},
+	{
+		"name": "redirect: bare property with status",
+		"input": "/property?propertyStatus[]=sold",
+		"expected": "/property?propertyStatus[]=sold"
+	},
+	{
+		"name": "redirect: sold in path stays",
+		"input": "/property/tx/austin/sold?bed=2_",
+		"expected": "/property/tx/austin/sold?bed=2_"
+	},
+	{
+		"name": "redirect: old geo characters",
+		"input": "/property/mo/st.-louis?bed=2_",
+		"expected": "/property/mo/st-louis?bed=2_"
+	},
+	{
+		"name": "redirect: old geo and status",
+		"input": "/property/mo/st.-louis?propertyStatus[]=sold",
+		"expected": "/property/mo/st.-louis/sold"
+	},
+	{
+		"name": "redirect: city-state form",
+		"input": "/property/austin-tx",
+		"expected": "/property/austin-tx"
+	},
+	{
+		"name": "redirect: listing under geo",
+		"input": "/property/tx/austin/detail_X",
+		"expected": "/property/detail_X"
+	},
+	{
+		"name": "redirect: listing under geo with tail and query",
+		"input": "/property/tx/austin/detail_X/sold?bed=2_",
+		"expected": "/property/detail_X/sold?bed=2_"
+	},
+	{
+		"name": "redirect: listing under geo status",
+		"input": "/property/tx/austin/sold/detail_X",
+		"expected": "/property/detail_X"
+	},
+	{
+		"name": "redirect: old detail form",
+		"input": "/property/detail/tx/austin/X?bed=2_",
+		"expected": "/property/detail_X"
+	},
+	{
+		"name": "redirect: old detail short",
+		"input": "/property/detail/X",
+		"expected": "/property/detail_X"
+	},
+	{
+		"name": "redirect: id query",
+		"input": "/property/tx/austin?id=X&bed=2_",
+		"expected": "/property/detail_X?bed=2_"
+	},
+	{
+		"name": "redirect: id query on search",
+		"input": "/property/search?id=X",
+		"expected": "/property/detail_X"
+	},
+	{
+		"name": "redirect: listing stays",
+		"input": "/property/detail_X/search/sold?zoom=13",
+		"expected": "/property/detail_X/search/sold?zoom=13"
+	},
+	{
+		"name": "redirect: listing trailing slash",
+		"input": "/property/detail_X/",
+		"expected": "/property/detail_X/"
+	},
+	{
+		"name": "redirect: listing status query stays",
+		"input": "/property/detail_X?propertyStatus[]=sold",
+		"expected": "/property/detail_X?propertyStatus[]=sold"
+	},
+	{
+		"name": "redirect: not property",
+		"input": "/geo?id=X",
+		"expected": "/geo?id=X"
+	},
+	{
+		"name": "redirect geo form (not wired): city/state",
+		"input": "austin/tx",
+		"expected": "/property/tx/austin"
+	},
+	{
+		"name": "redirect geo form (not wired): county-state",
+		"input": "san-mateo-county-ca",
+		"expected": "/property/ca/san-mateo_county"
+	},
+	{
+		"name": "redirect geo form (not wired): city-state/hood",
+		"input": "san-mateo-ca/pacific-heights",
+		"expected": "/property/ca/san-mateo/pacific-heights_neighborhood"
+	},
+	{
+		"name": "redirect geo form (not wired): detail prefix",
+		"input": "detail/tx/austin",
+		"expected": "/property/tx/austin"
+	},
+	{
+		"name": "box write: rounding",
+		"input": [
+			{
+				"lat": 30.123456,
+				"lng": -97.000049
+			},
+			{
+				"lat": 30,
+				"lng": -97.99995
+			},
+			12.5
+		],
+		"expected": "ne=30.1235%2C-97.0000&sw=30.0000%2C-97.9999&zoom=13"
+	},
+	{
+		"name": "box write: short decimals",
+		"input": [
+			{
+				"lat": 30.3,
+				"lng": -97.6
+			},
+			{
+				"lat": 30.2,
+				"lng": -97.8
+			},
+			13
+		],
+		"expected": "ne=30.3000%2C-97.6000&sw=30.2000%2C-97.8000&zoom=13"
+	},
+	{
+		"name": "box read: full",
+		"input": {
+			"ne": "30.3,-97.6",
+			"sw": "30.2,-97.8",
+			"zoom": "13"
+		},
+		"expected": {
+			"ne": {
+				"lat": 30.3,
+				"lng": -97.6
+			},
+			"sw": {
+				"lat": 30.2,
+				"lng": -97.8
+			},
+			"zoom": 13
+		}
+	},
+	{
+		"name": "box read: no zoom",
+		"input": {
+			"ne": "30.3,-97.6",
+			"sw": "30.2,-97.8"
+		},
+		"expected": null
+	},
+	{
+		"name": "box read: no sw",
+		"input": {
+			"ne": "30.3,-97.6",
+			"zoom": "13"
+		},
+		"expected": null
+	},
+	{
+		"name": "box read: ne below sw",
+		"input": {
+			"ne": "30.1,-97.6",
+			"sw": "30.2,-97.8",
+			"zoom": "13"
+		},
+		"expected": null
+	},
+	{
+		"name": "box read: out of range",
+		"input": {
+			"ne": "91,-97.6",
+			"sw": "30.2,-97.8",
+			"zoom": "13"
+		},
+		"expected": null
+	},
+	{
+		"name": "box read: zoom too high",
+		"input": {
+			"ne": "30.3,-97.6",
+			"sw": "30.2,-97.8",
+			"zoom": "23"
+		},
+		"expected": null
+	},
+	{
+		"name": "box read: bad point",
+		"input": {
+			"ne": "30.3 -97.6",
+			"sw": "30.2,-97.8",
+			"zoom": "13"
+		},
+		"expected": null
+	},
+	{
+		"name": "canvas place: state",
+		"input": {
+			"geo": {
+				"name": "Texas",
+				"state": "TX",
+				"path": "tx",
+				"type": "state"
+			},
+			"chips": [
+				{
+					"id": "beds",
+					"label": "beds",
+					"start": 0,
+					"dimension": {
+						"type": "filter",
+						"filter": {
+							"minBed": 3
+						}
+					}
+				}
+			]
+		},
+		"expected": [
+			{
+				"id": "beds",
+				"href": "/property/tx?bed=3_"
+			}
+		]
+	},
+	{
+		"name": "canvas place: county",
+		"input": {
+			"geo": {
+				"name": "Travis",
+				"state": "TX",
+				"path": "tx/travis_county",
+				"type": "county"
+			},
+			"chips": [
+				{
+					"id": "beds",
+					"label": "beds",
+					"start": 0,
+					"dimension": {
+						"type": "filter",
+						"filter": {
+							"minBed": 3
+						}
+					}
+				}
+			]
+		},
+		"expected": [
+			{
+				"id": "beds",
+				"href": "/property/tx/travis_county?bed=3_"
+			}
+		]
+	},
+	{
+		"name": "canvas place: city",
+		"input": {
+			"geo": {
+				"name": "Austin",
+				"state": "TX",
+				"path": "tx/austin",
+				"type": "city"
+			},
+			"chips": [
+				{
+					"id": "beds",
+					"label": "beds",
+					"start": 0,
+					"dimension": {
+						"type": "filter",
+						"filter": {
+							"minBed": 3
+						}
+					}
+				}
+			]
+		},
+		"expected": [
+			{
+				"id": "beds",
+				"href": "/property/tx/austin?bed=3_"
+			}
+		]
+	},
+	{
+		"name": "canvas place: zip",
+		"input": {
+			"geo": {
+				"name": "78701",
+				"state": "TX",
+				"path": "tx/78701",
+				"type": "zipcode"
+			},
+			"chips": [
+				{
+					"id": "beds",
+					"label": "beds",
+					"start": 0,
+					"dimension": {
+						"type": "filter",
+						"filter": {
+							"minBed": 3
+						}
+					}
+				}
+			]
+		},
+		"expected": [
+			{
+				"id": "beds",
+				"href": "/property/tx/78701?bed=3_"
+			}
+		]
+	},
+	{
+		"name": "canvas place: neighborhood",
+		"input": {
+			"geo": {
+				"name": "Zilker",
+				"state": "TX",
+				"path": "tx/austin/zilker_neighborhood",
+				"type": "neighborhood"
+			},
+			"chips": [
+				{
+					"id": "beds",
+					"label": "beds",
+					"start": 0,
+					"dimension": {
+						"type": "filter",
+						"filter": {
+							"minBed": 3
+						}
+					}
+				}
+			]
+		},
+		"expected": [
+			{
+				"id": "beds",
+				"href": "/property/tx/austin/zilker_neighborhood?bed=3_"
+			}
+		]
+	},
+	{
+		"name": "canvas filters: no place",
+		"input": {
+			"geo": null,
+			"chips": [
+				{
+					"id": "beds",
+					"label": "beds",
+					"start": 0,
+					"dimension": {
+						"type": "filter",
+						"filter": {
+							"minBed": 3
+						}
+					}
+				}
+			]
+		},
+		"expected": []
+	},
+	{
+		"name": "canvas filters: place only",
+		"input": {
+			"geo": {
+				"name": "Austin",
+				"state": "TX",
+				"path": "tx/austin",
+				"type": "city"
+			},
+			"chips": []
+		},
+		"expected": [
+			{
+				"id": "base",
+				"href": "/property/tx/austin"
+			}
+		]
+	},
+	{
+		"name": "canvas filters: combined",
+		"input": {
+			"geo": {
+				"name": "Austin",
+				"state": "TX",
+				"path": "tx/austin",
+				"type": "city"
+			},
+			"chips": [
+				{
+					"id": "beds",
+					"label": "beds",
+					"start": 0,
+					"dimension": {
+						"type": "filter",
+						"filter": {
+							"minBed": 3
+						}
+					}
+				},
+				{
+					"id": "price",
+					"label": "price",
+					"start": 0,
+					"dimension": {
+						"type": "filter",
+						"filter": {
+							"maxPrice": 500000
+						}
+					}
+				}
+			]
+		},
+		"expected": [
+			{
+				"id": "all",
+				"href": "/property/tx/austin?price=_500000&bed=3_"
+			},
+			{
+				"id": "beds",
+				"href": "/property/tx/austin?bed=3_"
+			},
+			{
+				"id": "price",
+				"href": "/property/tx/austin?price=_500000"
+			}
+		]
+	},
+	{
+		"name": "canvas filters: sold",
+		"input": {
+			"geo": {
+				"name": "Austin",
+				"state": "TX",
+				"path": "tx/austin",
+				"type": "city"
+			},
+			"chips": [
+				{
+					"id": "sold",
+					"label": "sold",
+					"start": 0,
+					"dimension": {
+						"type": "filter",
+						"filter": {
+							"searchPropertyStatus": "INACTIVE"
+						}
+					}
+				}
+			]
+		},
+		"expected": [
+			{
+				"id": "sold",
+				"href": "/property/tx/austin?propertyStatus%5B%5D=sold"
+			}
+		]
+	},
+	{
+		"name": "canvas filters: rental",
+		"input": {
+			"geo": {
+				"name": "Austin",
+				"state": "TX",
+				"path": "tx/austin",
+				"type": "city"
+			},
+			"chips": [
+				{
+					"id": "rent",
+					"label": "rent",
+					"start": 0,
+					"dimension": {
+						"type": "filter",
+						"filter": {
+							"searchPropertyStatus": "FOR_RENT"
+						}
+					}
+				}
+			]
+		},
+		"expected": [
+			{
+				"id": "rent",
+				"href": "/property/tx/austin?propertyStatus%5B%5D=rental"
+			}
+		]
+	},
+	{
+		"name": "canvas filters: type and sort",
+		"input": {
+			"geo": {
+				"name": "Austin",
+				"state": "TX",
+				"path": "tx/austin",
+				"type": "city"
+			},
+			"chips": [
+				{
+					"id": "type",
+					"label": "type",
+					"start": 0,
+					"dimension": {
+						"type": "filter",
+						"filter": {
+							"propertyTypes": ["townhouse"],
+							"sortColumn": "listPrice"
+						}
+					}
+				}
+			]
+		},
+		"expected": [
+			{
+				"id": "type",
+				"href": "/property/tx/austin?propertyType%5B%5D=condo&sort=price&order=desc"
+			}
+		]
+	},
+	{
+		"name": "canvas filters: conflicting bounds keep max",
+		"input": {
+			"geo": {
+				"name": "Austin",
+				"state": "TX",
+				"path": "tx/austin",
+				"type": "city"
+			},
+			"chips": [
+				{
+					"id": "under",
+					"label": "under",
+					"start": 0,
+					"dimension": {
+						"type": "filter",
+						"filter": {
+							"maxPrice": 500000
+						}
+					}
+				},
+				{
+					"id": "over",
+					"label": "over",
+					"start": 0,
+					"dimension": {
+						"type": "filter",
+						"filter": {
+							"minPrice": 600000
+						}
+					}
+				}
+			]
+		},
+		"expected": [
+			{
+				"id": "all",
+				"href": "/property/tx/austin?price=_500000"
+			},
+			{
+				"id": "under",
+				"href": "/property/tx/austin?price=_500000"
+			},
+			{
+				"id": "over",
+				"href": "/property/tx/austin?price=600000_"
+			}
+		]
+	},
+	{
+		"name": "canvas filters: intent below median",
+		"input": {
+			"geo": {
+				"name": "Austin",
+				"state": "TX",
+				"path": "tx/austin",
+				"type": "city"
+			},
+			"chips": [
+				{
+					"id": "cheap",
+					"label": "cheap",
+					"start": 0,
+					"dimension": {
+						"type": "intent",
+						"derive": "belowMedian"
+					}
+				}
+			],
+			"profile": {
+				"realEstateMarket": {
+					"medianHomeValue": 555000
+				}
+			}
+		},
+		"expected": [
+			{
+				"id": "cheap",
+				"href": "/property/tx/austin?price=_555000"
+			}
+		]
+	},
+	{
+		"name": "poi: 3 miles",
+		"input": [
+			{
+				"id": "poi-1",
+				"lat": 30.2672,
+				"lng": -97.7431
+			},
+			3,
+			""
+		],
+		"expected": "/property/search?ne=30.3107%2C-97.6927&sw=30.2237%2C-97.7935&zoom=13&poi%5B%5D=poi-1"
+	},
+	{
+		"name": "poi: 1 mile with filters",
+		"input": [
+			{
+				"id": "poi-1",
+				"lat": 30.2672,
+				"lng": -97.7431
+			},
+			1,
+			"bed=3_&propertyStatus%5B%5D=rental"
+		],
+		"expected": "/property/search?ne=30.2817%2C-97.7263&sw=30.2527%2C-97.7599&zoom=15&poi%5B%5D=poi-1&bed=3_&propertyStatus%5B%5D=rental"
+	},
+	{
+		"name": "poi: no id, string coords, small radius",
+		"input": [
+			{
+				"lat": "30.2672",
+				"lng": "-97.7431"
+			},
+			0.1,
+			""
+		],
+		"expected": "/property/search?ne=30.2686%2C-97.7414&sw=30.2658%2C-97.7448&zoom=16"
+	},
+	{
+		"name": "poi: wide radius",
+		"input": [
+			{
+				"id": "poi-1",
+				"lat": 30.2672,
+				"lng": -97.7431
+			},
+			40,
+			""
+		],
+		"expected": "/property/search?ne=30.8471%2C-97.0716&sw=29.6873%2C-98.4146&zoom=10&poi%5B%5D=poi-1"
+	},
+	{
+		"name": "school: by id",
+		"input": {
+			"id": "11",
+			"name": "Elsa",
+			"city": "Austin",
+			"state": "TX"
+		},
+		"expected": "/property/tx/austin/11_school"
+	},
+	{
+		"name": "school: city suffix",
+		"input": {
+			"id": "11",
+			"name": "Elsa",
+			"city": "Oklahoma City",
+			"state": "OK"
+		},
+		"expected": "/property/ok/oklahoma/11_school"
+	},
+	{
+		"name": "school: non-numeric id, city fallback",
+		"input": {
+			"id": "x1",
+			"name": "Elsa",
+			"city": "St. Louis",
+			"state": "MO"
+		},
+		"expected": "/property/mo/st-louis"
+	},
+	{
+		"name": "school: fallback city suffix",
+		"input": {
+			"id": "x1",
+			"name": "Elsa",
+			"city": "Oklahoma City",
+			"state": "OK"
+		},
+		"expected": "/property/ok/oklahoma"
+	},
+	{
+		"name": "school: no city",
+		"input": {
+			"id": "11",
+			"name": "Elsa",
+			"city": "",
+			"state": "TX"
+		},
+		"expected": null
+	},
+	{
+		"name": "school card: no filter",
+		"input": [
+			{
+				"id": "11",
+				"name": "Elsa",
+				"city": "Austin",
+				"state": "TX"
+			},
+			""
+		],
+		"expected": "/property/tx/austin/11_school"
+	},
+	{
+		"name": "school card: filter",
+		"input": [
+			{
+				"id": "11",
+				"name": "Elsa",
+				"city": "Austin",
+				"state": "TX"
+			},
+			"propertyStatus%5B%5D=rental"
+		],
+		"expected": "/property/tx/austin/11_school?propertyStatus%5B%5D=rental"
+	},
+	{
+		"name": "school card: no state",
+		"input": [
+			{
+				"id": "11",
+				"name": "Elsa",
+				"city": "Austin",
+				"state": ""
+			},
+			"bed=2_"
+		],
+		"expected": null
+	},
+	{
+		"name": "market price links: city",
+		"input": [
+			"dailyCityStatisticsList",
+			{
+				"state": "TX",
+				"county": "Travis County",
+				"city": "Austin",
+				"zipcode": "78704",
+				"neighborhood": "Zilker"
+			}
+		],
+		"expected": [
+			"/property/tx/austin?price=_300000",
+			"/property/tx/austin?price=_400000",
+			"/property/tx/austin?price=_600000"
+		]
+	},
+	{
+		"name": "market price links: zip",
+		"input": [
+			"dailyZipcodeStatisticsList",
+			{
+				"state": "TX",
+				"county": "Travis County",
+				"city": "Austin",
+				"zipcode": "78704",
+				"neighborhood": "Zilker"
+			}
+		],
+		"expected": [
+			"/property/tx/78704?price=_300000",
+			"/property/tx/78704?price=_400000",
+			"/property/tx/78704?price=_600000"
+		]
+	},
+	{
+		"name": "market price links: county",
+		"input": [
+			"dailyCountyStatisticsList",
+			{
+				"state": "TX",
+				"county": "Travis County",
+				"city": "Austin",
+				"zipcode": "78704",
+				"neighborhood": "Zilker"
+			}
+		],
+		"expected": [
+			"/property/tx/travis_county?price=_300000",
+			"/property/tx/travis_county?price=_400000",
+			"/property/tx/travis_county?price=_600000"
+		]
+	},
+	{
+		"name": "market price links: neighborhood",
+		"input": [
+			"dailyNeighborhoodStatisticsList",
+			{
+				"state": "TX",
+				"county": "Travis County",
+				"city": "Austin",
+				"zipcode": "78704",
+				"neighborhood": "Zilker"
+			}
+		],
+		"expected": [
+			"/property/tx/austin/zilker_neighborhood?price=_300000",
+			"/property/tx/austin/zilker_neighborhood?price=_400000",
+			"/property/tx/austin/zilker_neighborhood?price=_600000"
+		]
+	},
+	{
+		"name": "market price links: no state uses page path",
+		"input": [
+			"dailyCityStatisticsList",
+			{
+				"city": "Austin"
+			}
+		],
+		"expected": [
+			"/property/tx/austin?price=_300000",
+			"/property/tx/austin?price=_400000",
+			"/property/tx/austin?price=_600000"
+		]
+	},
+	{
+		"name": "nearby: search",
+		"input": null,
+		"expected": ["/property/tx/st-edwards"]
+	},
+	{
+		"name": "nearby: trends",
+		"input": null,
+		"expected": ["/property/trends/tx/st-edwards"]
+	},
+	{
+		"name": "sitemap: states, first two",
+		"input": null,
+		"expected": ["/property/al", "/property/ak"]
+	},
+	{
+		"name": "sitemap: counties",
+		"input": null,
+		"expected": [
+			{
+				"href": "/property/tx/travis_county",
+				"extra": "/property/sitemap/tx/travis_county"
+			}
+		]
+	},
+	{
+		"name": "sitemap: cities",
+		"input": null,
+		"expected": [
+			{
+				"href": "/property/tx/austin",
+				"extra": "/property/sitemap/tx/austin"
+			},
+			"/property/tx/st-edwards"
+		]
+	},
+	{
+		"name": "sitemap: zips",
+		"input": null,
+		"expected": ["/property/tx/78701"]
+	},
+	{
+		"name": "geo path: state",
+		"input": {
+			"state": "TX",
+			"county": "Travis County",
+			"city": "Austin",
+			"zipcode": "78704",
+			"neighborhood": "Zilker",
+			"type": "state",
+			"schoolId": "11",
+			"address": "101 Mel St"
+		},
+		"expected": "tx"
+	},
+	{
+		"name": "geo path: county",
+		"input": {
+			"state": "TX",
+			"county": "Travis County",
+			"city": "Austin",
+			"zipcode": "78704",
+			"neighborhood": "Zilker",
+			"type": "county",
+			"schoolId": "11",
+			"address": "101 Mel St"
+		},
+		"expected": "tx/travis_county"
+	},
+	{
+		"name": "geo path: city",
+		"input": {
+			"state": "TX",
+			"county": "Travis County",
+			"city": "Austin",
+			"zipcode": "78704",
+			"neighborhood": "Zilker",
+			"type": "city",
+			"schoolId": "11",
+			"address": "101 Mel St"
+		},
+		"expected": "tx/austin"
+	},
+	{
+		"name": "geo path: zipcode",
+		"input": {
+			"state": "TX",
+			"county": "Travis County",
+			"city": "Austin",
+			"zipcode": "78704",
+			"neighborhood": "Zilker",
+			"type": "zipcode",
+			"schoolId": "11",
+			"address": "101 Mel St"
+		},
+		"expected": "tx/78704"
+	},
+	{
+		"name": "geo path: neighborhood",
+		"input": {
+			"state": "TX",
+			"county": "Travis County",
+			"city": "Austin",
+			"zipcode": "78704",
+			"neighborhood": "Zilker",
+			"type": "neighborhood",
+			"schoolId": "11",
+			"address": "101 Mel St"
+		},
+		"expected": "tx/austin/zilker_neighborhood"
+	},
+	{
+		"name": "geo path: school",
+		"input": {
+			"state": "TX",
+			"county": "Travis County",
+			"city": "Austin",
+			"zipcode": "78704",
+			"neighborhood": "Zilker",
+			"type": "school",
+			"schoolId": "11",
+			"address": "101 Mel St"
+		},
+		"expected": "tx/austin/11_school"
+	},
+	{
+		"name": "geo path: address",
+		"input": {
+			"state": "TX",
+			"county": "Travis County",
+			"city": "Austin",
+			"zipcode": "78704",
+			"neighborhood": "Zilker",
+			"type": "address",
+			"schoolId": "11",
+			"address": "101 Mel St"
+		},
+		"expected": "tx/austin/101-mel-st_address"
+	},
+	{
+		"name": "breadcrumb: county page",
+		"input": [
+			{
+				"type": "county",
+				"state": "tx",
+				"county": "travis"
+			}
+		],
+		"expected": ["/", "/property/tx", null]
+	},
+	{
+		"name": "breadcrumb: not in local data",
+		"input": [
+			{
+				"type": "city",
+				"state": "tx",
+				"city": "austin"
+			}
+		],
+		"expected": ["/", null]
+	},
+	{
+		"name": "breadcrumb: listing",
+		"input": [
+			{
+				"type": "address",
+				"state": "tx",
+				"city": "Austin"
+			},
+			"101 Mel St"
+		],
+		"expected": ["/", "/property/tx", null]
+	},
+	{
+		"name": "breadcrumb: sitemap city",
+		"input": null,
+		"expected": [
+			"/property",
+			"/property/sitemap",
+			"/property/sitemap/tx",
+			"/property/sitemap/tx/travis_county",
+			""
+		]
+	},
+	{
+		"name": "listing write: bare",
+		"input": ["X"],
+		"expected": "/property/detail_X"
+	},
+	{
+		"name": "listing write: sold",
+		"input": [
+			"X",
+			{
+				"status": "sold"
+			}
+		],
+		"expected": "/property/detail_X/sold"
+	},
+	{
+		"name": "listing write: rental",
+		"input": [
+			"X",
+			{
+				"status": "rental"
+			}
+		],
+		"expected": "/property/detail_X/rentals"
+	},
+	{
+		"name": "listing write: search",
+		"input": [
+			"X",
+			{
+				"roam": true
+			}
+		],
+		"expected": "/property/detail_X/search"
+	},
+	{
+		"name": "listing write: search sold",
+		"input": [
+			"X",
+			{
+				"roam": true,
+				"status": "sold"
+			}
+		],
+		"expected": "/property/detail_X/search/sold"
+	},
+	{
+		"name": "listing write: search rental",
+		"input": [
+			"X",
+			{
+				"roam": true,
+				"status": "rental"
+			}
+		],
+		"expected": "/property/detail_X/search/rentals"
+	},
+	{
+		"name": "listing write: encoded id",
+		"input": ["a b/c", {}],
+		"expected": "/property/detail_a%20b%2Fc"
+	},
+	{
+		"name": "listing read: bare",
+		"input": "/property/detail_X",
+		"expected": {
+			"listing": {
+				"id": "X",
+				"roam": false,
+				"status": ""
+			},
+			"geoPath": ""
+		}
+	},
+	{
+		"name": "listing read: search rentals",
+		"input": "/property/detail_X/search/rentals",
+		"expected": {
+			"listing": {
+				"id": "X",
+				"roam": true,
+				"status": "rental"
+			},
+			"geoPath": ""
+		}
+	},
+	{
+		"name": "listing read: under geo",
+		"input": "/property/ca/sf/detail_X/sold",
+		"expected": {
+			"listing": {
+				"id": "X",
+				"roam": false,
+				"status": "sold"
+			},
+			"geoPath": "ca/sf"
+		}
+	},
+	{
+		"name": "listing read: encoded id",
+		"input": "/property/detail_a%20b",
+		"expected": {
+			"listing": {
+				"id": "a b",
+				"roam": false,
+				"status": ""
+			},
+			"geoPath": ""
+		}
+	},
+	{
+		"name": "listing read: unknown tail",
+		"input": "/property/detail_X/photos",
+		"expected": {
+			"listing": null,
+			"geoPath": "detail_X/photos"
+		}
+	},
+	{
+		"name": "listing read: not a listing",
+		"input": "/property/tx/austin",
+		"expected": {
+			"listing": null,
+			"geoPath": "tx/austin"
+		}
+	},
+	{
+		"name": "listing card: from property",
+		"input": [
+			{
+				"metadata": {
+					"propertyId": "X"
+				},
+				"id": "X",
+				"imgAlt": "",
+				"title": "",
+				"path": "/property/",
+				"attrs": [],
+				"fields": []
+			},
+			""
+		],
+		"expected": "/property/detail_X"
+	},
+	{
+		"name": "listing card: with host and query",
+		"input": [
+			{
+				"path": "/property/",
+				"id": "X",
+				"href": ""
+			},
+			"https://example.com"
+		],
+		"expected": "https://example.com/property/detail_X"
+	},
+	{
+		"name": "listing card: keeps query",
+		"input": [
+			{
+				"href": "/property/tx/austin?bed=2_",
+				"id": "X"
+			},
+			""
+		],
+		"expected": "/property/tx/austin/detail_X?bed=2_"
+	},
+	{
+		"name": "listing card: already a listing",
+		"input": [
+			{
+				"path": "/property/detail_X",
+				"id": "Y"
+			},
+			""
+		],
+		"expected": "/property/detail_X"
+	},
+	{
+		"name": "page read: geo with filters",
+		"input": "/property/tx/austin?bed=3_&price=_500000",
+		"expected": {
+			"geo": {
+				"state": "TX",
+				"city": "austin",
+				"type": "city"
+			},
+			"prId": null,
+			"poiId": "",
+			"status": "",
+			"listingCity": false,
+			"filter": {
+				"maxPrice": 500000,
+				"minBed": 3
+			}
+		}
+	},
+	{
+		"name": "page read: geo sold",
+		"input": "/property/tx/78701/sold",
+		"expected": {
+			"geo": {
+				"state": "TX",
+				"type": "zipcode",
+				"zipcode": "78701"
+			},
+			"prId": null,
+			"poiId": "",
+			"status": "sold",
+			"listingCity": false,
+			"filter": {
+				"searchPropertyStatus": "INACTIVE"
+			}
+		}
+	},
+	{
+		"name": "page read: geo rentals with box",
+		"input": "/property/tx/austin/rentals?ne=30.3000,-97.6000&sw=30.2000,-97.8000&zoom=13",
+		"expected": {
+			"geo": {
+				"state": "TX",
+				"city": "austin",
+				"type": "city"
+			},
+			"prId": null,
+			"poiId": "",
+			"status": "rental",
+			"listingCity": false,
+			"filter": {
+				"searchPropertyStatus": "FOR_RENT",
+				"maxLat": 30.3,
+				"maxLng": -97.6,
+				"minLat": 30.2,
+				"minLng": -97.8
+			}
+		}
+	},
+	{
+		"name": "page read: search with box",
+		"input": "/property/search?ne=30.3000,-97.6000&sw=30.2000,-97.8000&zoom=13",
+		"expected": {
+			"geo": null,
+			"prId": null,
+			"poiId": "",
+			"status": "",
+			"listingCity": false,
+			"filter": {
+				"maxLat": 30.3,
+				"maxLng": -97.6,
+				"minLat": 30.2,
+				"minLng": -97.8
+			}
+		}
+	},
+	{
+		"name": "page read: search sold",
+		"input": "/property/search/sold?ne=30.3000,-97.6000&sw=30.2000,-97.8000&zoom=13",
+		"expected": {
+			"geo": null,
+			"prId": null,
+			"poiId": "",
+			"status": "sold",
+			"listingCity": false,
+			"filter": {
+				"searchPropertyStatus": "INACTIVE",
+				"maxLat": 30.3,
+				"maxLng": -97.6,
+				"minLat": 30.2,
+				"minLng": -97.8
+			}
+		}
+	},
+	{
+		"name": "page read: search rentals",
+		"input": "/property/search/rentals?ne=30.3000,-97.6000&sw=30.2000,-97.8000&zoom=13",
+		"expected": {
+			"geo": null,
+			"prId": null,
+			"poiId": "",
+			"status": "rental",
+			"listingCity": false,
+			"filter": {
+				"searchPropertyStatus": "FOR_RENT",
+				"maxLat": 30.3,
+				"maxLng": -97.6,
+				"minLat": 30.2,
+				"minLng": -97.8
+			}
+		}
+	},
+	{
+		"name": "page read: search with poi",
+		"input": "/property/search?ne=30.3000,-97.6000&sw=30.2000,-97.8000&zoom=13&poi[]=poi-1",
+		"expected": {
+			"geo": null,
+			"prId": null,
+			"poiId": "poi-1",
+			"status": "",
+			"listingCity": false,
+			"filter": {
+				"maxLat": 30.3,
+				"maxLng": -97.6,
+				"minLat": 30.2,
+				"minLng": -97.8
+			}
+		}
+	},
+	{
+		"name": "page read: listing bare",
+		"input": "/property/detail_X",
+		"expected": {
+			"geo": null,
+			"prId": "X",
+			"poiId": "",
+			"status": "",
+			"listingCity": true,
+			"filter": {}
+		}
+	},
+	{
+		"name": "page read: listing sold",
+		"input": "/property/detail_X/sold",
+		"expected": {
+			"geo": null,
+			"prId": "X",
+			"poiId": "",
+			"status": "sold",
+			"listingCity": true,
+			"filter": {
+				"searchPropertyStatus": "INACTIVE"
+			}
+		}
+	},
+	{
+		"name": "page read: listing search rentals",
+		"input": "/property/detail_X/search/rentals?ne=30.3000,-97.6000&sw=30.2000,-97.8000&zoom=13&bed=2_",
+		"expected": {
+			"geo": null,
+			"prId": "X",
+			"poiId": "",
+			"status": "rental",
+			"listingCity": false,
+			"filter": {
+				"minBed": 2,
+				"searchPropertyStatus": "FOR_RENT",
+				"maxLat": 30.3,
+				"maxLng": -97.6,
+				"minLat": 30.2,
+				"minLng": -97.8
+			}
+		}
+	},
+	{
+		"name": "page read: listing under geo",
+		"input": "/property/tx/austin/detail_X",
+		"expected": {
+			"geo": {
+				"state": "TX",
+				"city": "austin",
+				"type": "city"
+			},
+			"prId": "X",
+			"poiId": "",
+			"status": "",
+			"listingCity": false,
+			"filter": {}
+		}
+	},
+	{
+		"name": "page read: school by id",
+		"input": "/property/tx/austin/11_school",
+		"expected": {
+			"geo": {
+				"state": "TX",
+				"city": "austin",
+				"type": "school",
+				"schoolId": "11"
+			},
+			"prId": null,
+			"poiId": "",
+			"status": "",
+			"listingCity": false,
+			"filter": {}
+		}
+	}
+]
