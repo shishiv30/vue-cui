@@ -27,6 +27,25 @@ export function sessionUser(req): { firstName: string } | null {
 	return user ? { firstName: String(user.firstName || '') } : null;
 }
 
+/** The signed-in user's id, for upstream calls only: never from the client, never sent to it. */
+export function sessionUserId(req): string | null {
+	const id = req.session?.user?.id;
+	return id ? String(id) : null;
+}
+
+/** Above this the ids are not kept, so no page paints from half a list. */
+const MAX_FAVORITES = 500;
+
+/** The favorite home ids of the last list, changed by add and remove; `null`: not read yet. */
+export function sessionFavoriteIds(req): string[] | null {
+	return req.session?.favoriteIds ?? null;
+}
+
+export function keepFavoriteIds(req, ids: string[]) {
+	if (!req.session) return;
+	req.session.favoriteIds = ids.length > MAX_FAVORITES ? undefined : ids;
+}
+
 /**
  * New session id (call at login). Keeps what belongs to the visit. Resolves with the old id, for
  * stores keyed by it. Rejects without a session (bots).
@@ -38,13 +57,13 @@ export function regenerateSession(req): Promise<string> {
 			return;
 		}
 		const oldId = req.sessionID;
-		const { history, landingPage, landingUrl } = req.session;
+		const { history, landingPage, landingUrl, anonymousId } = req.session;
 		req.session.regenerate((error) => {
 			if (error) {
 				reject(error);
 				return;
 			}
-			Object.assign(req.session, { history, landingPage, landingUrl });
+			Object.assign(req.session, { history, landingPage, landingUrl, anonymousId });
 			resolve(oldId);
 		});
 	});

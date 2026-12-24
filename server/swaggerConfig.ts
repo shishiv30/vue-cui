@@ -24,6 +24,10 @@ const options = {
 		'./server/routes/api.account.ts',
 		'./server/routes/api.track.ts',
 		'./server/routes/api.value.ts',
+		'./server/routes/api.rates.ts',
+		'./server/routes/api.home.ts',
+		'./server/routes/api.lead.ts',
+		'./server/routes/api.saved.ts',
 	], // Path from root
 };
 

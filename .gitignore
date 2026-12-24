@@ -5,7 +5,10 @@ report.html
 /dist
 .vite/
 /client/assets/video
-.env.local
+# Local env values (names only in .env.example)
+.env
+.env.*
+!.env.example
 dist-lib
 
 # SOA values (names only in .env.example)

@@ -6,9 +6,8 @@ import { logStep } from '../utils/requestLog.js';
 import { sendResult } from '../utils/sendResult.js';
 import { CACHE_CONTROL } from '../utils/cacheControl.js';
 import { fail } from '../../helpers/types/result.js';
+import { isPropertyId } from '../../helpers/validate.js';
 
-/** A home id as the urls carry it. */
-const PROPERTY_ID = /^[\w-]{1,64}$/;
 const RATE = { max: 30 };
 
 export function createValueRouter() {
@@ -35,7 +34,7 @@ export function createValueRouter() {
 		res.set('Cache-Control', CACHE_CONTROL.NO_STORE);
 		if (limited(req.ip || '-')) return sendResult(res, fail('too_many'));
 		const { propertyId } = req.query;
-		if (typeof propertyId !== 'string' || !PROPERTY_ID.test(propertyId)) {
+		if (!isPropertyId(propertyId)) {
 			return sendResult(res, fail('invalid_input', { propertyId: 'required' }));
 		}
 		try {

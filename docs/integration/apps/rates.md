@@ -13,6 +13,16 @@ Second user of the workflow engine.
 - Rates change daily: show the date and "estimate". Cache on the server for a short time.
 - Payment math is a pure function in `helpers/`, with unit tests.
 
+## Built
+
+- `GET /api/rates/get?state=TX&years=30` -> `{ rate, date }`. State: our state codes. Years: 15, 20 or 30. 30 calls a minute per address, `no-store`.
+- Type `helpers/types/rates.ts`, route `server/routes/api.rates.ts`, adapter `server/soa/rates/api.ts`.
+
+## Waits
+
+- The adapter answers `unavailable`: rates service address, auth and a recorded answer (APP-04).
+- Server cache, payment math, steps, UI.
+
 ## Decide at kickoff
 
 - [ ] Purchase, refinance, or both

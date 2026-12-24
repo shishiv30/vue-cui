@@ -98,6 +98,9 @@ export async function fetchFromSoa(baseUrl, method, path, options = {}) {
 		if (config.soaApiKey) {
 			headers['X-MData-Key'] = config.soaApiKey;
 		}
+		if (config.soaConsumerSource) {
+			headers['Soa-Api-Consumer-Source'] = config.soaConsumerSource;
+		}
 		const init = {
 			method: method.toUpperCase(),
 			headers,

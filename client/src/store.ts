@@ -5,7 +5,11 @@ import type { PropertyDetailModel } from './components/detailModel';
 import type { GroupDropdownField } from './components/groupDropdownModel';
 import type { HeaderUiModel, HeaderUser } from './components/headerModel';
 import type { ListUiModel } from './components/listModel';
-import { getJson } from './utils/fetchJson';
+import { getJson, getResult, postJson } from './utils/fetchJson';
+import { emit } from './utils/event';
+import { showToast } from './components/toastModel';
+import type { ResultError } from '../../helpers/types/result';
+import type { Favorite, SavedSearch } from '../../helpers/types/user';
 import type { WorkflowState } from '../../helpers/workflow';
 
 export type PageLink = {
@@ -108,6 +112,8 @@ export type PropertyState = {
 	header: HeaderUiModel | null;
 	/** Signed in only; set by the server on first paint. */
 	user: HeaderUser | null;
+	/** Signed in only, on first paint; hearts read them from `useAccountStore`. */
+	favoriteIds: string[] | null;
 	footer: FooterModel | null;
 	breadcrumb: BreadcrumbModel | null;
 	/** Page geo (`helpers/geo.ts`). Breadcrumb links are built from this. */
@@ -144,6 +150,10 @@ export type PropertyState = {
 	/** Search list status (`sold` / `rental` / ''): with geoPath, the url a listing closes to. */
 	status: string;
 	geoSections: { [K in GeoSection]: GeoSectionEntry<K> };
+	/** Public GA4 id; empty: analytics off. Set by the server on first paint. */
+	gaId: string;
+	/** Flag name -> treatment, set by the server on first paint. Never passed to components. */
+	flags: Record<string, string>;
 	/** Workflow page: the saved state (`null`: nothing saved) of one workflow. */
 	workflow: { id: string; saved: WorkflowState | null } | null;
 };
@@ -159,6 +169,7 @@ const emptyState = (): PropertyState => ({
 	kind: '',
 	header: null,
 	user: null,
+	favoriteIds: null,
 	footer: null,
 	breadcrumb: null,
 	geo: null,
@@ -184,6 +195,8 @@ const emptyState = (): PropertyState => ({
 		sold: { url: null, done: false, model: null },
 	},
 	workflow: null,
+	gaId: '',
+	flags: {},
 });
 
 export const usePropertyStore = defineStore('property', {
@@ -196,6 +209,7 @@ export const usePropertyStore = defineStore('property', {
 					this[key] = next[key] as never;
 				}
 			});
+			if (next.favoriteIds) useAccountStore().seedFavoriteIds(next.favoriteIds);
 		},
 		applyUi(ui: UiData) {
 			if (ui.seo?.title) {
@@ -291,6 +305,224 @@ export const usePropertyStore = defineStore('property', {
 			}
 			this.applyUi(ui);
 			return ui;
+		},
+	},
+});
+
+/** A `track` event of the account and lead actions. Never a name, address or id of a person. */
+function track(event: string, data: Record<string, string> = {}) {
+	emit('track', { component: 'account', event, data });
+}
+
+/** One per form, kept for the retry. `randomUUID` needs https or localhost. */
+const newKey = () =>
+	globalThis.crypto?.randomUUID?.() ??
+	`${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
+
+const SAVE_FAILED = "We couldn't save. Try again.";
+
+export type LeadBody = {
+	type: 'contact' | 'tour';
+	name: string;
+	email: string;
+	phone: string;
+	geoPath?: string;
+};
+
+const accountState = () => ({
+	signInOpen: false,
+	/** The action that asked for sign-in; it runs after it. */
+	pending: null as null | (() => unknown),
+	favoriteIds: [] as string[],
+	favorites: [] as Favorite[],
+	favoritesState: 'idle' as 'idle' | 'loading' | 'ready' | 'error',
+	/** Favorites added since the list was read: it has no listing for them yet. */
+	favoritesStale: false,
+	/** The ids came with the page: the hearts need no read. */
+	favoriteIdsGiven: false,
+	/** Id -> wanted state of a call in flight. */
+	favoriteBusy: {} as Record<string, boolean>,
+	searches: null as SavedSearch[] | null,
+	savedUrls: [] as string[],
+	/** By property id, so a listing opened again cannot send twice. */
+	leads: {} as Record<string, { key: string; sent: boolean; busy: boolean }>,
+});
+
+/** Favorite reads in flight, one per store. */
+const favoriteReads = new WeakMap<object, Promise<void>>();
+
+/**
+ * Account actions: the sign-in dialog, favorites, saved searches, sent leads. Browser only, so
+ * not part of the server page state. The user itself is `usePropertyStore().user`.
+ * A password, code or token never enters this store.
+ */
+export const useAccountStore = defineStore('account', {
+	state: accountState,
+	actions: {
+		/** Back to the start. Sent leads stay: they are never sent twice. */
+		clear() {
+			const leads = this.leads;
+			this.$reset();
+			this.leads = leads;
+		},
+		openSignIn() {
+			this.pending = null;
+			this.signInOpen = true;
+		},
+		closeSignIn() {
+			this.pending = null;
+			this.signInOpen = false;
+		},
+		/** Runs `action` now, or after sign-in. */
+		requireSignIn(action: () => unknown) {
+			if (usePropertyStore().user) {
+				void action();
+				return;
+			}
+			this.pending = action;
+			this.signInOpen = true;
+		},
+		signedIn(user: HeaderUser) {
+			const action = this.pending;
+			this.clear();
+			usePropertyStore().user = user;
+			void this.loadFavorites();
+			void action?.();
+		},
+		async signOut() {
+			const result = await postJson('/api/logout');
+			if (!result.ok) {
+				showToast("We couldn't log you out. Try again.");
+				return false;
+			}
+			usePropertyStore().user = null;
+			this.clear();
+			return true;
+		},
+		/** The session ended: ask to sign in, then run `action`. */
+		expired(error: ResultError, action: () => unknown) {
+			if (error.code !== 'login_required') return false;
+			usePropertyStore().user = null;
+			this.clear();
+			this.requireSignIn(action);
+			return true;
+		},
+		seedFavoriteIds(ids: string[]) {
+			this.favoriteIds = [...ids];
+			this.favoriteIdsGiven = true;
+		},
+		/**
+		 * Asked once, and not for hearts whose ids came with the page. `stale` wants the listings:
+		 * it reads then, and again when something was added since.
+		 */
+		loadFavorites(stale = false): Promise<void> {
+			if (!usePropertyStore().user) return Promise.resolve();
+			const reading = favoriteReads.get(this);
+			if (reading) return reading;
+			if (!stale && this.favoriteIdsGiven && this.favoritesState === 'idle') {
+				return Promise.resolve();
+			}
+			if (this.favoritesState === 'ready' && !(stale && this.favoritesStale)) {
+				return Promise.resolve();
+			}
+			this.favoritesState = 'loading';
+			const read = getResult<{ items: Favorite[] }>('/api/favorite/list').then((result) => {
+				favoriteReads.delete(this);
+				if (!result.ok) {
+					this.favoritesState = 'error';
+					return;
+				}
+				this.favorites = result.data.items ?? [];
+				const ids = new Set(this.favorites.map((item) => item.propertyId));
+				// Calls still in flight win over the list.
+				for (const [id, on] of Object.entries(this.favoriteBusy)) {
+					if (on) ids.add(id);
+					else ids.delete(id);
+				}
+				this.favoriteIds = [...ids];
+				this.favoritesStale = false;
+				this.favoritesState = 'ready';
+			});
+			favoriteReads.set(this, read);
+			return read;
+		},
+		markFavorite(id: string, on: boolean) {
+			const others = this.favoriteIds.filter((item) => item !== id);
+			this.favoriteIds = on ? [...others, id] : others;
+		},
+		/** The heart flips at once and flips back when the call fails. */
+		async setFavorite(id: string, on: boolean): Promise<void> {
+			if (!usePropertyStore().user) {
+				this.requireSignIn(() => this.setFavorite(id, true));
+				return;
+			}
+			if (id in this.favoriteBusy) return;
+			this.favoriteBusy[id] = on;
+			this.markFavorite(id, on);
+			void this.loadFavorites();
+			const result = await postJson(`/api/favorite/${on ? 'add' : 'remove'}`, { propertyId: id });
+			delete this.favoriteBusy[id];
+			if (result.ok) {
+				this.markFavorite(id, on);
+				if (on) this.favoritesStale = true;
+				track(on ? 'favorite_add' : 'favorite_remove');
+				return;
+			}
+			this.markFavorite(id, !on);
+			if (!this.expired(result.error, () => this.setFavorite(id, on))) showToast(SAVE_FAILED);
+		},
+		async saveSearch(name: string, url: string): Promise<void> {
+			if (!usePropertyStore().user) {
+				this.requireSignIn(() => this.saveSearch(name, url));
+				return;
+			}
+			if (this.savedUrls.includes(url)) return;
+			this.savedUrls.push(url);
+			const result = await postJson('/api/search/save', { name: name.slice(0, 80), url });
+			if (result.ok || result.error.code === 'already_exists') {
+				this.searches = null;
+				showToast(result.ok ? 'Search saved' : 'You already saved this search.');
+				if (result.ok) track('search_save');
+				return;
+			}
+			this.savedUrls = this.savedUrls.filter((item) => item !== url);
+			if (!this.expired(result.error, () => this.saveSearch(name, url))) showToast(SAVE_FAILED);
+		},
+		async loadSearches() {
+			const result = await getResult<{ items: SavedSearch[] }>('/api/search/list');
+			if (result.ok) this.searches = result.data.items ?? [];
+			else this.expired(result.error, () => this.loadSearches());
+			return result.ok;
+		},
+		async removeSearch(searchId: string) {
+			const before = this.searches ?? [];
+			const removed = before.find((item) => item.searchId === searchId);
+			if (!removed) return;
+			this.searches = before.filter((item) => item !== removed);
+			const result = await postJson('/api/search/remove', { searchId });
+			if (result.ok) {
+				this.savedUrls = this.savedUrls.filter((url) => url !== removed.url);
+				return;
+			}
+			this.searches = before;
+			if (!this.expired(result.error, () => this.loadSearches())) showToast(SAVE_FAILED);
+		},
+		/** `null`: already sent or on its way. A retry after a failure keeps the key. */
+		async sendLead(propertyId: string, body: LeadBody) {
+			if (!this.leads[propertyId]) {
+				this.leads[propertyId] = { key: newKey(), sent: false, busy: false };
+			}
+			// Read back: writes to the object just assigned would not reach the UI.
+			const lead = this.leads[propertyId];
+			if (lead.sent || lead.busy) return null;
+			lead.busy = true;
+			const result = await postJson('/api/lead/send', { ...body, propertyId, key: lead.key });
+			lead.busy = false;
+			if (result.ok) {
+				lead.sent = true;
+				track('lead_send', { type: body.type });
+			}
+			return result;
 		},
 	},
 });

@@ -64,7 +64,7 @@ function call(path, { cookie, post, origin = config.postOrigins[0] } = {}) {
 test('anonymous: me is null and pages are untouched', async () => {
 	const me = await call('/api/me');
 	assert.deepEqual(me.body, { user: null });
-	assert.equal(me.cache, 'no-store');
+	assert.equal(me.cache, 'private, no-store');
 	const page = await call('/page');
 	assert.equal(page.body.same, true);
 	assert.equal(page.cache, undefined);

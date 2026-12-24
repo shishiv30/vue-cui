@@ -14,6 +14,19 @@ Takes over DS-43 and DS-44. Details: [REQ-20261201-demo-site §15, §18.3](../..
 - A claim is not proof of ownership. The page only displays data and says so.
 - Login required. `private, no-store`.
 
+## Built
+
+- `GET /api/home/list`, `POST /api/home/claim`, `remove`, `save`; all answer `{ homes }`.
+- Home: `propertyId`, `address`, `value { value, low, high, date }`, `equity`, `loans [{ id, balance, rate, years, startDate, monthlyPayment }]`. All but `propertyId` and the `loans` list may be `null` (`helpers/types/home.ts`).
+- Signed in only; the user id is the session's. `private, no-store`. Each `POST`: origin check and 30 a minute per address; `list` has the same limit.
+- `save` replaces the loans: at most 5, any field may be left out or `null`, unknown fields refused.
+- Route `server/routes/api.home.ts`, adapter `server/soa/homeowner/api.ts`.
+
+## Waits
+
+- The adapter answers `unavailable` until gRPC exists (APP-06).
+- UI (APP-07). No login sets a session user yet, so live calls answer `login_required`.
+
 ## Decide at kickoff
 
 - [ ] Approve the two gRPC packages, or drop this app

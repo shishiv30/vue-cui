@@ -35,7 +35,12 @@
 					@mouseenter="emit('hover.result', [article.id ?? null])"
 					@mouseleave="emit('hover.result', [null])"
 				>
-					<Article :model="{ fallbackImg: '/images/n_a.svg', ...article }" slider />
+					<Article
+						:model="{ fallbackImg: '/images/n_a.svg', ...article }"
+						slider
+						:toggle-status="favoriteIds ? favoriteIds.includes(String(article.id)) : null"
+						@toggle="(on) => emit('favorite', String(article.id), on)"
+					/>
 				</li>
 			</ul>
 		</div>
@@ -72,6 +77,8 @@ const props = withDefaults(
 		pageIndex?: number;
 		pageSize?: number;
 		totalCount?: number;
+		/** Ids with a filled heart. `null`: cards have no heart. */
+		favoriteIds?: string[] | null;
 		/** Link template passed to Pagination. `{0}` is the page number. */
 		hrefTemplate?: string;
 		maxLinks?: number;
@@ -90,6 +97,7 @@ const props = withDefaults(
 		pageSize: 50,
 		totalCount: 0,
 		hrefTemplate: '',
+		favoriteIds: null,
 		maxLinks: undefined,
 		sortOptions: () => [],
 	},
@@ -99,6 +107,8 @@ const emit = defineEmits<{
 	viewSwitch: [];
 	chat: [];
 	page: [pageIndex: number];
+	/** A card heart was clicked: the wanted state. */
+	favorite: [id: string, on: boolean];
 }>();
 
 const pagination = computed<PaginationUiModel>(() => ({

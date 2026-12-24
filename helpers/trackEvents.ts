@@ -10,6 +10,13 @@ export const TRACK_EVENTS: Record<string, string[]> = {
 	workflow_step: WORKFLOW_KEYS,
 	workflow_back: WORKFLOW_KEYS,
 	workflow_done: WORKFLOW_KEYS,
+	lead_send: ['type'],
+	/** `method`: `password`, `code_email`, `code_phone` or `link`. */
+	sign_in: ['method'],
+	sign_up: ['method'],
+	favorite_add: [],
+	favorite_remove: [],
+	search_save: [],
 };
 
 export interface TrackEvent {

@@ -60,7 +60,7 @@ test('no event may carry a private key; unknown events and keys are dropped', ()
 		);
 	}
 	assert.deepEqual(cleanEvent(step(PRIVATE)), step());
-	assert.equal(cleanEvent({ event: 'lead_send', data: PRIVATE }), null);
+	assert.equal(cleanEvent({ event: 'not_listed', data: PRIVATE }), null);
 	assert.equal(cleanEvent({ event: 'toString' }), null);
 	assert.equal(cleanEvent(null), null);
 	// A private value under an allowed key is dropped too.

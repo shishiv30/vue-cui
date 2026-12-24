@@ -1,6 +1,17 @@
 <template>
 	<nav class="nav" aria-label="navigation">
 		<Breadcrumb :geo="geo" prefix="property" />
+		<button
+			v-if="filters.length"
+			type="button"
+			class="btn small search-save"
+			:class="{ saved }"
+			:aria-pressed="saved"
+			aria-label="Save search"
+			@click="emit('save')"
+		>
+			{{ saved ? 'Saved' : 'Save' }}
+		</button>
 		<Filter
 			v-if="filters.length"
 			:model-value="modelValue"
@@ -25,10 +36,13 @@ defineProps<{
 	filters: GroupDropdownField[];
 	modelValue: GroupDropdownValue;
 	filterTip?: string;
+	/** This search is saved. */
+	saved?: boolean;
 }>();
 
 const emit = defineEmits<{
 	'update:modelValue': [value: GroupDropdownValue];
 	change: [];
+	save: [];
 }>();
 </script>

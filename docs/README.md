@@ -42,9 +42,11 @@ Vite builds the Vue app from `client/src/main.ts`. There are no static HTML page
 - `client/scss/` CSS framework
 - `server/index.ts` process entry
 - `data/` content payloads
-- `docs/` guides; geo ids and sync: [geo-data.md](geo-data.md); verified SOA contracts: [api/README.md](api/README.md); local school data, sync API and school search: [api/school.md](api/school.md); geo canvas feedback and admin: [geo-canvas-feedback.md](geo-canvas-feedback.md); local POI service (Overture + PostGIS): [poi-service.md](poi-service.md); plain-language search (200 use cases, parser support, gaps): [How people search for property in plain language 200 use cases.md](How%20people%20search%20for%20property%20in%20plain%20language%20200%20use%20cases.md); open-data sync for geo, school and POI (school id rule): [open-data-sync.md](open-data-sync.md)
+- `docs/` guides; geo ids and sync: [geo-data.md](geo-data.md); verified SOA contracts: [api/README.md](api/README.md); user service (accounts, leads; not verified): [api/user.md](api/user.md); local school data, sync API and school search: [api/school.md](api/school.md); geo canvas feedback and admin: [geo-canvas-feedback.md](geo-canvas-feedback.md); local POI service (Overture + PostGIS): [poi-service.md](poi-service.md); plain-language search (200 use cases, parser support, gaps): [How people search for property in plain language 200 use cases.md](How%20people%20search%20for%20property%20in%20plain%20language%20200%20use%20cases.md); open-data sync for geo, school and POI (school id rule): [open-data-sync.md](open-data-sync.md)
 - [geo-search-mindmap.md](geo-search-mindmap.md): geo search mind maps, one per slide
 - `test/` tests
+
+Every config name and what an empty value does: [config.md](config.md).
 
 Open work is listed in [change-list.md](change-list.md).
 

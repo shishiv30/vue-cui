@@ -123,6 +123,10 @@ const ALLOWED = {
 		words: ['SINGLE_FAMILY_HOUSE', 'MULTI_FAMILY'],
 		why: 'values of `Listing.listingType`: our type, today equal to the upstream values',
 	},
+	'client/src/components/geoCanvas/scene.ts': {
+		words: ['/tokens'],
+		why: "imports the local file './tokens', not an upstream path",
+	},
 	'helpers/geoCanvas/extract.ts': {
 		words: ['MULTI_FAMILY'],
 		why: 'a local constant name, not the upstream enum',
