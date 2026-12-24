@@ -90,3 +90,17 @@ export const GroupButton: Story = {
 	render: Default.render,
 	play: Default.play,
 };
+
+export const Keyboard: Story = {
+	args: Default.args,
+	render: Default.render,
+	play: async ({ canvas, userEvent }) => {
+		const [dance, sing] = canvas.getAllByRole('checkbox');
+		await userEvent.tab();
+		await expect(dance).toHaveFocus();
+		await userEvent.tab();
+		await expect(sing).toHaveFocus();
+		await userEvent.keyboard(' ');
+		await expect(sing).toBeChecked();
+	},
+};

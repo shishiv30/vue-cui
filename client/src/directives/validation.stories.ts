@@ -55,5 +55,6 @@ export const Default: Story = {
 		await userEvent.tab();
 		name.dispatchEvent(new Event('change', { bubbles: true }));
 		await expect(name.parentElement).toHaveClass('has-error');
+		await expect(name).toHaveAttribute('aria-invalid', 'true');
 	},
 };

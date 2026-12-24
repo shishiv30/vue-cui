@@ -69,8 +69,10 @@
 		}
 	}
 
-	input {
-		display: none;
+	// Inside the button: the group clips anything outside it, and a checked button is filled.
+	input:focus-visible + span {
+		outline: 2px solid currentColor;
+		outline-offset: -4px;
 	}
 }
 
