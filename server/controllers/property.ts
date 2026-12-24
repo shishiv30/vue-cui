@@ -32,6 +32,7 @@ import {
 	searchCanonicalPath,
 	splitStatusFromGeoPath,
 } from '../../helpers/routes/propertySpaRoutes.js';
+import { parseLink } from '../../helpers/searchLink.js';
 import { filterFields as buildFilterFields } from '../page/filter.js';
 
 /**
@@ -86,18 +87,22 @@ export default {
 		let geo;
 		const prId = req.query.id || req.query.prId;
 
-		// `/sold` and `/rentals` in the path are the status filter, not part of the geo.
-		const split = splitStatusFromGeoPath(String(req.query.geoPath || ''));
-		const geoPathRaw = split.geoPath;
-		if (split.status) {
-			req.query['propertyStatus[]'] = split.status;
+		// The path of the search link: its place, and `/sold` or `/rentals` as the status filter.
+		const geoPath = String(req.query.geoPath || '').replace(/^\/+|\/+$/g, '');
+		const link = geoPath ? parseLink(`/property/${geoPath}`) : null;
+		// Old and indexed urls that are not a link (`tx/austin/foo`) must not get worse: read loosely.
+		const loose = link ? null : splitStatusFromGeoPath(geoPath);
+		const place = link ? link.geo?.path : loose.geoPath;
+		const pathStatus = link ? link.filter.propertyStatus : loose.status;
+		if (pathStatus) {
+			req.query['propertyStatus[]'] = pathStatus;
 		}
-		if (geoPathRaw && geoPathRaw !== 'search') {
-			geo = getGeoByPath(geoPathRaw);
+		if (place && place !== 'search') {
+			geo = getGeoByPath(place);
 			// A renamed duplicate city (`ca/lakeside-kern`): search by its real name, not the path.
-			const local = geo?.type === 'city' && findGeoByPath(geoPathRaw, getGeoData());
+			const local = geo?.type === 'city' && findGeoByPath(place, getGeoData());
 			if (local?.name && local.city) geo.city = local.city;
-		} else if ((req.query.ip || req.ip) && !prId && !parseMapCoords(req.query)) {
+		} else if (!link?.item && (req.query.ip || req.ip) && !prId && !parseMapCoords(req.query)) {
 			const ip = req.query.ip || req.ip;
 			geo = getGeoCityByIp(ip);
 		}
@@ -107,7 +112,7 @@ export default {
 			geo,
 			prId,
 			filter: getFilterByQuery(req.query),
-			status: split.status || String(req.query['propertyStatus[]'] || ''),
+			status: pathStatus || String(req.query['propertyStatus[]'] || ''),
 			// `?poi[]=<id>`: a POI pack row (a workplace) pinned on the map and named in the heading.
 			poiId: String([req.query['poi[]'] ?? req.query.poi ?? ''].flat()[0] || ''),
 			// `/property/detail_<id>` page: the list beside it is the listing's zip (or city) + status.

@@ -7,11 +7,8 @@ import propertySitemap from '../controllers/propertySitemap.js';
 import propertySitemapState from '../controllers/propertySitemapState.js';
 import propertySitemapCounty from '../controllers/propertySitemapCounty.js';
 import propertySitemapCity from '../controllers/propertySitemapCity.js';
-import {
-	geoPathFromPath,
-	listingSearchFromPath,
-	matchPropertySpaRoute,
-} from '../../helpers/routes/propertySpaRoutes.js';
+import { matchPropertySpaRoute } from '../../helpers/routes/propertySpaRoutes.js';
+import { parseLink } from '../../helpers/searchLink.js';
 
 type PageConfig = {
 	beforeGet?: (req: Request, payload: Request['query']) => Request['query'];
@@ -321,13 +318,15 @@ async function loadClassified(req: Request, classified: ClassifiedPage) {
 		if (classified.spa.id === 'geo') {
 			const tail = String(classified.spa.params.tail || '');
 			// `/detail_<id>[/search][/sold|/rentals]`: the listing plus the search beside it.
-			const listing = listingSearchFromPath(tail);
-			if (listing) {
-				const geoPath = geoPathFromPath(`/property${tail}`).replace(/^\/+/, '');
-				req.query.prId = listing.id;
+			// A place in front is an old form (the page 301s it first); it stays the listing's geo.
+			const at = tail.toLowerCase().lastIndexOf('/detail_');
+			const listing = at < 0 ? null : parseLink(`/property${tail.slice(at)}`);
+			if (listing?.item) {
+				const geoPath = tail.slice(0, at).replace(/^\/+/, '');
+				req.query.prId = listing.item;
 				req.query.geoPath = listing.roam ? 'search' : geoPath;
-				if (listing.status) {
-					req.query['propertyStatus[]'] = listing.status;
+				if (listing.filter.propertyStatus) {
+					req.query['propertyStatus[]'] = listing.filter.propertyStatus;
 				}
 				if (!geoPath && !listing.roam) {
 					req.query.listingCity = 'true';
