@@ -369,11 +369,38 @@ export function getStatePath(state: any) {
 	return stateCode;
 }
 
+/**
+ * The only upstream names whose ` City` is not part of our city name (`New York City` is New York).
+ * Every other `... City` is the name (`Oklahoma City`). A short static list, so the browser needs no
+ * geo data; test/cityName.test.js checks it against the city list.
+ */
+export const CITY_SUFFIX_NAMES = [
+	'fl/everglades-city',
+	'ny/new-york-city',
+	'oh/west-carrollton-city',
+	'ut/heber-city',
+	'ut/marriott-slaterville-city',
+	'ut/west-haven-city',
+	'wa/moxee-city',
+];
+
 export function getCityPath(city: any, state: any) {
 	let stateCode = state.toLowerCase();
-	let cityName = city.trim();
-	let cityCode = geoSlug(cityName);
-	return `${stateCode}/${cityCode}`;
+	let path = `${stateCode}/${geoSlug(city.trim())}`;
+	return CITY_SUFFIX_NAMES.includes(path) ? path.replace(/-city$/, '') : path;
+}
+
+/**
+ * The city name of a path written when ` City` was always dropped (`ok/oklahoma`): `Oklahoma City`
+ * when the data has no city of the short name. Any other name comes back as it is.
+ */
+export function fullCityName(city: string, state: string, data: any): string {
+	const list = data?.city;
+	const path = getCityPath(city, state);
+	if (!Array.isArray(list) || list.some((item: any) => item.path === path)) {
+		return city;
+	}
+	return list.find((item: any) => item.path === `${path}-city`)?.city || city;
 }
 
 export function getCountyPath(county: any, state: any) {
@@ -390,28 +417,15 @@ export function getZipcodePath(zipcode: any, state: any) {
 }
 
 function getAddressPath(address: any, city: any, state: any) {
-	let stateCode = state.toLowerCase();
-	// Remove "City" suffix if present for city
-	let cityName = city.replace(/\s+city$/i, '').trim();
-	let cityCode = geoSlug(cityName);
-	let addressCode = geoSlug(address);
-	return `${stateCode}/${cityCode}/${addressCode}_address`;
+	return `${getCityPath(city, state)}/${geoSlug(address)}_address`;
 }
 
 export function getSchoolPath(schoolId: any, city: any, state: any) {
-	let stateCode = state.toLowerCase();
-	let cityName = city.replace(/\s+city$/i, '').trim();
-	let cityCode = geoSlug(cityName);
-	return `${stateCode}/${cityCode}/${schoolId}_school`;
+	return `${getCityPath(city, state)}/${schoolId}_school`;
 }
 
 export function getNeighborhoodPath(neighborhood: any, city: any, state: any) {
-	let stateCode = state.toLowerCase();
-	// Remove "City" suffix if present for city
-	let cityName = city.replace(/\s+city$/i, '').trim();
-	let cityCode = geoSlug(cityName);
-	let neighborhoodCode = geoSlug(neighborhood);
-	return `${stateCode}/${cityCode}/${neighborhoodCode}_neighborhood`;
+	return `${getCityPath(city, state)}/${geoSlug(neighborhood)}_neighborhood`;
 }
 
 export function getPathByGeo(geo: any) {
