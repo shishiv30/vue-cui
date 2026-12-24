@@ -26,6 +26,7 @@ These are the visual and UX rules that `ui-ux-designer` designs within, and that
 - **States** are designed one by one (default, hover, focus, active, selected, disabled, loading, empty, error) and built as CSS state classes (`global-css.md`).
 - **Motion** uses `--animation-time` and the patterns in `_animation.scss`. It is CSS only, and it is used to guide attention along the data flow: what changed, and what to do next.
   - Animate `transform` and `opacity` only, not layout properties.
+  - One exception: `grid-template-rows` (`0fr` to `1fr`, CSS only) may animate the height of content the user opened or moved to, such as an FAQ answer or a workflow step. Never for content that loads or changes on its own. Under `prefers-reduced-motion: reduce`, no transition.
   - Every animation must have a `prefers-reduced-motion: reduce` fallback. Some partials have this commented out; that is a known gap to fix.
 - **Layout** is mobile first, with breakpoints from `_var.screen.scss` (mirrored in `--screen-*`). Use the existing grid, flex and layout utilities.
 - **Images** use lazy loading (`v-lazyload`) and a fixed aspect ratio, with no layout shift. Only the LCP image is preloaded.
