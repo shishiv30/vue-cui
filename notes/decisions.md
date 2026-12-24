@@ -325,3 +325,11 @@ Entry format:
 - Why: the log is general, not part of the SOA client. The old path is gone.
 - Files: `.claude/rules/dev-logging.md`
 - Approvals: user ☑, docs-maintainer ☐, developer ☐
+
+## 2026-12-23 Skills and agent name the `server/soa/` paths
+
+- Status: approved by the user
+- What: SOA config, client and calls live in `server/soa/` (SOA-05, SOA-06). The old paths are replaced; `create-api` now tells people to add calls there.
+- Why: the old files moved. The old steps would put SOA code back outside the folder.
+- Files: `.claude/skills/local-dev/SKILL.md`, `.claude/skills/create-api/SKILL.md`, `.claude/skills/api-investigation/SKILL.md`, `.claude/agents/api-specialist.md`
+- Approvals: user ☑, docs-maintainer ☐, developer ☐

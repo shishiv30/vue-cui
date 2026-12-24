@@ -25,9 +25,9 @@ SOA-03 is built: `npm run fixtures:soa` records 10 cases (needs the upstream), `
 
 SOA-04 is built: `server/utils/requestLog.ts` holds the log. The SOA client adds its curls with `addSoaCurl`.
 
-SOA-05 is built: `server/soa/config.ts` and `client.ts`. `server/controllers/realestate.ts` only re-exports until SOA-09. Open check: a test image holds no `.env` file.
+SOA-05 is built: `server/soa/config.ts` and `client.ts`. `server/controllers/realestate.ts` only re-exports until SOA-09.
 
-SOA-06 is built: `soa.market`, `soa.boundary` and `soa.listing`. The routes keep only HTTP; local boundary files and their cache are in `server/utils/geoBoundary.ts`. `getFilterByPayloadFilter` and `getPayloadByFilter` (`listing/map.ts`) have no callers: decide on them in SOA-08.
+SOA-06 is built: `soa.market`, `soa.boundary` and `soa.listing`. The routes keep only HTTP; local boundary files and their cache are in `server/utils/geoBoundary.ts`. Two unused filter functions were deleted.
 
 ## Rules while moving
 

@@ -45,10 +45,10 @@ Example: [`server/controllers/property.ts`](../server/controllers/property.ts).
 
 ### Paths
 
-| Path         | Purpose                              | Key files                                                                                                                  |
-| ------------ | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
-| **SSR HTML** | Full property pages                  | `server/index.ts` Vue SSR → `server/controllers/property.ts`                                                               |
-| **JSON API** | SPA detail fetch                     | `GET /api/property/detail/:prId` in `server/routes/api.ts` → same `property.get()` → `toData()`                            |
+| Path         | Purpose                              | Key files                                                                                                                                    |
+| ------------ | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| **SSR HTML** | Full property pages                  | `server/index.ts` Vue SSR → `server/controllers/property.ts`                                                                                 |
+| **JSON API** | SPA detail fetch                     | `GET /api/property/detail/:prId` in `server/routes/api.ts` → same `property.get()` → `toData()`                                              |
 | **HTTP API** | External/tools call named SOA routes | `/api/soa/property/<named>` → `server/routes/api.soa.property.ts` → `server/soa/listing/api.ts` → `fetchFromSoa()` in `server/soa/client.ts` |
 
 ### Property controller SOA calls

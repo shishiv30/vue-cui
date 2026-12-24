@@ -11,8 +11,8 @@ The output is one file, `docs/api/<name>.md`, that an `application-developer` ca
 
 - **Spec:** fetch the OpenAPI document (`/v3/api-docs`, `/swagger.json`, `/api-docs`) and list its paths, methods and schemas. The `create-api` skill has a one-liner for this.
 - **Our side:**
-  - `server/config.ts` (base URL and key env vars)
-  - existing fetchers (`server/controllers/realestate.ts`)
+  - `server/soa/config.ts` (SOA base URLs, key and timeout)
+  - existing calls (`server/soa/client.ts`, `server/soa/<domain>/api.ts`)
   - routes (`server/routes/api*.ts`)
   - mappers (`helpers/`)
   - Swagger JSDoc
@@ -37,7 +37,7 @@ The output is one file, `docs/api/<name>.md`, that an `application-developer` ca
 6. **Mapping table.** Upstream field → our model field → transform → the helper (existing or new).
 7. **Example code.** All of it must run or type-check against this repo's patterns:
    - `curl` for one core call.
-   - A TypeScript fetch through the existing fetch layer (`fetchFromApi` style, using `config.*`).
+   - A TypeScript fetch through the existing fetch layer (`fetchFromSoa`, using `config.*`).
    - A mapper sketch in `helpers/`, using `ensureArray` and the item and response mappers.
    - Our route handler that does fetch → map → `res.json`, plus its Swagger JSDoc block.
    - The downstream client call that uses our route.

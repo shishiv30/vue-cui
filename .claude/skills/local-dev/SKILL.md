@@ -16,7 +16,7 @@ description: Run vue-cui locally — the dev server (Express :3000 + Vite :3001)
 | Docker, prod | `npm run build-docker:prod` (uses `.env.production`) | http://localhost:3002 |
 
 - **Node version:** `>=25.6.0` (see `.nvmrc`). Run `npm install` first.
-- **Secrets and local overrides** go in `.env.local`, which is gitignored. Never commit keys.
+- **Secrets and local overrides** go in `.env.local`. SOA hosts, key and timeout go in `server/soa/.env.local` (names: `server/soa/.env.example`, read by `server/soa/config.ts`). Both are gitignored. Never commit keys.
 - **Ports:** `PORT` (3000), `DEV_SERVER_PORT` (3001, the Vite port; also `DEV_SERVER_HOST`), `DOCKER_PORT` (3002). They are read in `server/config.ts`.
 - **Run long-lived servers in the background** (`run_in_background`) or the Browser pane's `preview_start`, never in the foreground.
 - **Useful pages:**
