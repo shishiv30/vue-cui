@@ -52,6 +52,7 @@ import { headerMock } from '../components/headerModel';
 import vAutocomplete from '../directives/autocomplete';
 import type { AutocompleteOptions } from '../directives/autocomplete';
 import { getPathByGeo } from '../../../helpers/geo';
+import { searchCanonicalPath } from '../../../helpers/routes/propertySpaRoutes.js';
 import text from '../../../data/comps/home.js';
 import LinkGroups from './LinkGroups.vue';
 import PageFooter from './PageFooter.vue';
@@ -77,7 +78,7 @@ const searchSource: AutocompleteOptions = {
 function goToGeo(e: Event) {
 	const path = getPathByGeo((e as CustomEvent<GeoItem>).detail);
 	if (path) {
-		void router.push(`/property/${path}`);
+		void router.push(searchCanonicalPath(path));
 	}
 }
 
