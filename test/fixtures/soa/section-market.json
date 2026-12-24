@@ -1,0 +1,122 @@
+{
+	"now": 1798041682092,
+	"input": {
+		"loader": "market",
+		"query": {
+			"path": "tx/austin"
+		}
+	},
+	"calls": [
+		{
+			"service": "market",
+			"method": "GET",
+			"path": "/dpp-data3/56860/0/0/56859/6",
+			"query": {},
+			"body": null,
+			"response": {
+				"dailyCityStatisticsList": [
+					{
+						"monthYear": "2026/09",
+						"allTypeMedianListPrice": 539000,
+						"allTypeMedianDom": 88,
+						"allTypeMedianPricePerSqftHouse": 290,
+						"allTypeTotalInventory": 7008
+					},
+					{
+						"monthYear": "2026/10",
+						"allTypeMedianListPrice": 526980,
+						"allTypeMedianDom": 92,
+						"allTypeMedianPricePerSqftHouse": 285,
+						"allTypeTotalInventory": 6921
+					},
+					{
+						"monthYear": "2026/11",
+						"allTypeMedianListPrice": 525000,
+						"allTypeMedianDom": 97,
+						"allTypeMedianPricePerSqftHouse": 283,
+						"allTypeTotalInventory": 6547
+					}
+				],
+				"dailyCountyStatisticsList": [
+					{
+						"monthYear": "2026/09",
+						"allTypeMedianListPrice": 474990,
+						"allTypeMedianDom": 99,
+						"allTypeMedianPricePerSqftHouse": 250,
+						"allTypeTotalInventory": 9883
+					},
+					{
+						"monthYear": "2026/10",
+						"allTypeMedianListPrice": 469022,
+						"allTypeMedianDom": 104,
+						"allTypeMedianPricePerSqftHouse": 247,
+						"allTypeTotalInventory": 9786
+					},
+					{
+						"monthYear": "2026/11",
+						"allTypeMedianListPrice": 461748,
+						"allTypeMedianDom": 109,
+						"allTypeMedianPricePerSqftHouse": 242,
+						"allTypeTotalInventory": 9362
+					}
+				],
+				"dailyNeighborhoodStatisticsList": [],
+				"dailyZipcodeStatisticsList": []
+			}
+		}
+	],
+	"output": {
+		"title": "Austin real estate market",
+		"month": "Nov 2026",
+		"tiles": [
+			{
+				"label": "Median list price",
+				"value": "$525,000"
+			},
+			{
+				"label": "Median price / sqft",
+				"value": "$283"
+			},
+			{
+				"label": "Homes for sale",
+				"value": "6,547"
+			},
+			{
+				"label": "Median days on market",
+				"value": "97"
+			}
+		],
+		"priceLinks": [
+			{
+				"text": "Under $390K",
+				"href": "/property/tx/austin?price=_390000"
+			},
+			{
+				"text": "Under $530K",
+				"href": "/property/tx/austin?price=_530000"
+			},
+			{
+				"text": "Under $790K",
+				"href": "/property/tx/austin?price=_790000"
+			}
+		],
+		"faq": [
+			{
+				"q": "How much does a home cost in Austin?",
+				"a": "The median list price in Austin is $525,000 as of Nov 2026, down 3% over the last 6 months."
+			},
+			{
+				"q": "How fast do homes sell in Austin?",
+				"a": "Homes in Austin stay on the market for a median of 97 days."
+			},
+			{
+				"q": "How many homes are for sale in Austin?",
+				"a": "There are 6,547 homes for sale in Austin."
+			},
+			{
+				"q": "What is the price per square foot in Austin?",
+				"a": "The median price per square foot in Austin is $283."
+			}
+		]
+	}
+}

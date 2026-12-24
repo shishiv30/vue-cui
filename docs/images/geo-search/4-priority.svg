@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1199 1346" width="1199" height="1346" role="img" font-family="Arial, Helvetica, sans-serif" font-size="15">
+<title>4. Filter, place, school, workplace or POI: who gets the words</title><desc>Nine rules in the order they run. The first one that claims a word keeps it, except that steps 7 and 8 take over words they cover.</desc>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#534AB7"/></marker></defs>
+<text x="28" y="40" font-size="22" font-weight="700" fill="#26215C">4. Filter, place, school, workplace or POI: who gets the words</text>
+<path d="M333.7 126.0H429.7V101.0H452.7" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M333.7 126.0H429.7V161.0H452.7" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M369.8 252.0H429.7V227.0H452.7" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M369.8 252.0H429.7V277.0H452.7" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M401.8 368.0H429.7V343.0H452.7" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M401.8 368.0H429.7V393.0H452.7" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M351.1 494.0H429.7V469.0H452.7" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M351.1 494.0H429.7V529.0H452.7" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M342.2 620.0H429.7V595.0H452.7" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M342.2 620.0H429.7V645.0H452.7" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M406.7 771.0H429.7V711.0H452.7" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M406.7 771.0H429.7V761.0H452.7" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M406.7 771.0H429.7V821.0H452.7" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M315.5 922.0H429.7V897.0H452.7" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M315.5 922.0H429.7V947.0H452.7" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M406.4 1088.0H429.7V1063.0H452.7" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M594.5 1063.0H843.5V1013.0H866.5" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M594.5 1063.0H843.5V1063.0H866.5" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M594.5 1063.0H843.5V1113.0H866.5" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M406.4 1088.0H429.7V1163.0H452.7" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M301.7 1264.0H429.7V1239.0H452.7" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M301.7 1264.0H429.7V1299.0H452.7" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<rect x="28.0" y="656.0" width="148.0" height="78.0" rx="8" fill="#26215C" stroke="#26215C" stroke-width="1.2"/>
+<text x="42.0" y="680.0" fill="#FFFFFF" font-weight="700">First rule</text>
+<text x="42.0" y="700.0" fill="#FFFFFF" font-weight="700">to claim a word</text>
+<text x="42.0" y="720.0" fill="#FFFFFF" font-weight="700">keeps it</text>
+<rect x="222.0" y="107.0" width="184.7" height="38.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="236.0" y="131.0" fill="#26215C" font-weight="700">1 Numbers</text>
+<rect x="452.7" y="72.0" width="322.6" height="58.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="466.7" y="96.0" fill="#2C2C2C">Number + unit or cue: price, beds, baths,</text>
+<text x="466.7" y="116.0" fill="#2C2C2C">size, lot, year, HOA</text>
+<rect x="452.7" y="142.0" width="333.8" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="466.7" y="166.0" fill="#2C2C2C">3 beds, under 500k, built after 2010 = filter</text>
+<rect x="222.0" y="233.0" width="184.7" height="38.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="236.0" y="257.0" fill="#26215C" font-weight="700">2 Near + school</text>
+<rect x="452.7" y="208.0" width="258.8" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="466.7" y="232.0" fill="#2C2C2C">near austin high school = school</text>
+<rect x="452.7" y="258.0" width="270.6" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="466.7" y="282.0" fill="#2C2C2C">Its words can no longer be a city</text>
+<rect x="222.0" y="349.0" width="184.7" height="38.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="236.0" y="373.0" fill="#26215C" font-weight="700">3 Long place names</text>
+<rect x="452.7" y="324.0" width="319.6" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="466.7" y="348.0" fill="#2C2C2C">Two words or more: salt lake city = geo</text>
+<rect x="452.7" y="374.0" width="289.0" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="466.7" y="398.0" fill="#2C2C2C">Except home types: log cabin = filter</text>
+<rect x="222.0" y="475.0" width="184.7" height="38.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="236.0" y="499.0" fill="#26215C" font-weight="700">4 Vocabulary</text>
+<rect x="452.7" y="440.0" width="314.2" height="58.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="466.7" y="464.0" fill="#2C2C2C">Longest phrase first: home type, status,</text>
+<text x="466.7" y="484.0" fill="#2C2C2C">wishes, metrics</text>
+<rect x="452.7" y="510.0" width="275.4" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="466.7" y="534.0" fill="#2C2C2C">condo, for rent, with a pool = filter</text>
+<rect x="222.0" y="601.0" width="184.7" height="38.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="236.0" y="625.0" fill="#26215C" font-weight="700">5 Household</text>
+<rect x="452.7" y="576.0" width="265.0" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="466.7" y="600.0" fill="#2C2C2C">wife and 2 kids = number of beds</text>
+<rect x="452.7" y="626.0" width="274.8" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="466.7" y="650.0" fill="#2C2C2C">Only when no bed count was typed</text>
+<rect x="222.0" y="752.0" width="184.7" height="38.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="236.0" y="776.0" fill="#26215C" font-weight="700">6 Short place names</text>
+<rect x="452.7" y="692.0" width="193.4" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="466.7" y="716.0" fill="#2C2C2C">One word: austin = geo</text>
+<rect x="452.7" y="742.0" width="323.2" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="466.7" y="766.0" fill="#2C2C2C">A person (my friend Jackson) is dropped</text>
+<rect x="452.7" y="792.0" width="367.8" height="58.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="466.7" y="816.0" fill="#2C2C2C">A common word or small town needs a cue: in,</text>
+<text x="466.7" y="836.0" fill="#2C2C2C">near</text>
+<rect x="222.0" y="903.0" width="184.7" height="38.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="236.0" y="927.0" fill="#26215C" font-weight="700">7 School</text>
+<rect x="452.7" y="878.0" width="344.0" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="466.7" y="902.0" fill="#2C2C2C">A school name takes over the place inside it</text>
+<rect x="452.7" y="928.0" width="293.2" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="466.7" y="952.0" fill="#2C2C2C">Name in capitals, or the word school</text>
+<rect x="222.0" y="1069.0" width="184.7" height="38.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="236.0" y="1093.0" fill="#26215C" font-weight="700">8 Workplace or POI</text>
+<rect x="452.7" y="1044.0" width="141.8" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="466.7" y="1068.0" fill="#2C2C2C">Only one is kept</text>
+<rect x="866.5" y="994.0" width="251.8" height="38.0" rx="8" fill="#FFFFFF" stroke="#C9C9C5" stroke-width="1.2"/>
+<text x="880.5" y="1018.0" fill="#444444">1 Workplace: I work at Google</text>
+<rect x="866.5" y="1044.0" width="304.8" height="38.0" rx="8" fill="#FFFFFF" stroke="#C9C9C5" stroke-width="1.2"/>
+<text x="880.5" y="1068.0" fill="#444444">2 Named place: near Stanford Hospital</text>
+<rect x="866.5" y="1094.0" width="224.0" height="38.0" rx="8" fill="#FFFFFF" stroke="#C9C9C5" stroke-width="1.2"/>
+<text x="880.5" y="1118.0" fill="#444444">3 Kind of place: near a gym</text>
+<rect x="452.7" y="1144.0" width="332.2" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="466.7" y="1168.0" fill="#2C2C2C">Known place names are cut from its name</text>
+<rect x="222.0" y="1245.0" width="184.7" height="38.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="236.0" y="1269.0" fill="#26215C" font-weight="700">9 Area</text>
+<rect x="452.7" y="1210.0" width="336.2" height="58.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="466.7" y="1234.0" fill="#2C2C2C">within 30 minutes of = radius, if there is no</text>
+<text x="466.7" y="1254.0" fill="#2C2C2C">POI</text>
+<rect x="452.7" y="1280.0" width="287.4" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="466.7" y="1304.0" fill="#2C2C2C">halfway between A and B = midpoint</text>
+<path d="M314.3 145.0V231.0" fill="none" stroke="#534AB7" stroke-width="2" marker-end="url(#a)"/>
+<path d="M314.3 271.0V347.0" fill="none" stroke="#534AB7" stroke-width="2" marker-end="url(#a)"/>
+<path d="M314.3 387.0V473.0" fill="none" stroke="#534AB7" stroke-width="2" marker-end="url(#a)"/>
+<path d="M314.3 513.0V599.0" fill="none" stroke="#534AB7" stroke-width="2" marker-end="url(#a)"/>
+<path d="M314.3 639.0V750.0" fill="none" stroke="#534AB7" stroke-width="2" marker-end="url(#a)"/>
+<path d="M314.3 790.0V901.0" fill="none" stroke="#534AB7" stroke-width="2" marker-end="url(#a)"/>
+<path d="M314.3 941.0V1067.0" fill="none" stroke="#534AB7" stroke-width="2" marker-end="url(#a)"/>
+<path d="M314.3 1107.0V1243.0" fill="none" stroke="#534AB7" stroke-width="2" marker-end="url(#a)"/>
+<path d="M176.0 695.0H199.0V126.0H220.0" fill="none" stroke="#534AB7" stroke-width="2" marker-end="url(#a)"/>
+</svg>

@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1207 1466" width="1207" height="1466" role="img" font-family="Arial, Helvetica, sans-serif" font-size="15">
+<title>8. The improvement loop</title><desc>Nine steps in a loop. After release, new votes start it again.</desc>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#534AB7"/></marker></defs>
+<text x="28" y="40" font-size="22" font-weight="700" fill="#26215C">8. The improvement loop</text>
+<path d="M319.6 141.0H447.8V91.0H470.8" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M319.6 141.0H447.8V141.0H470.8" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M319.6 141.0H447.8V191.0H470.8" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M328.5 282.0H447.8V257.0H470.8" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M328.5 282.0H447.8V307.0H470.8" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M337.5 408.0H447.8V383.0H470.8" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M337.5 408.0H447.8V443.0H470.8" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M332.6 559.0H447.8V559.0H470.8" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M719.4 559.0H856.0V509.0H879.0" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M719.4 559.0H856.0V559.0H879.0" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M719.4 559.0H856.0V609.0H879.0" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M424.8 700.0H447.8V675.0H470.8" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M424.8 700.0H447.8V725.0H470.8" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M376.0 841.0H447.8V791.0H470.8" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M376.0 841.0H447.8V841.0H470.8" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M376.0 841.0H447.8V891.0H470.8" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M346.1 992.0H447.8V967.0H470.8" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M346.1 992.0H447.8V1027.0H470.8" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M332.6 1173.0H447.8V1103.0H470.8" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M332.6 1173.0H447.8V1173.0H470.8" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M332.6 1173.0H447.8V1243.0H470.8" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M423.3 1369.0H447.8V1319.0H470.8" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M423.3 1369.0H447.8V1369.0H470.8" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M423.3 1369.0H447.8V1419.0H470.8" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<rect x="72.0" y="696.0" width="125.9" height="118.0" rx="8" fill="#26215C" stroke="#26215C" stroke-width="1.2"/>
+<text x="86.0" y="720.0" fill="#FFFFFF" font-weight="700">Better rules,</text>
+<text x="86.0" y="740.0" fill="#FFFFFF" font-weight="700">word lists</text>
+<text x="86.0" y="760.0" fill="#FFFFFF" font-weight="700">and tests.</text>
+<text x="86.0" y="780.0" fill="#FFFFFF" font-weight="700">No model is</text>
+<text x="86.0" y="800.0" fill="#FFFFFF" font-weight="700">trained.</text>
+<rect x="243.9" y="122.0" width="180.9" height="38.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="257.9" y="146.0" fill="#26215C" font-weight="700">1 Vote</text>
+<rect x="470.8" y="72.0" width="290.6" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="484.8" y="96.0" fill="#2C2C2C">Good or Bad. Can be changed for 5 s</text>
+<rect x="470.8" y="122.0" width="301.6" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="484.8" y="146.0" fill="#2C2C2C">Kept: text, result, parser version, city</text>
+<rect x="470.8" y="172.0" width="313.0" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="484.8" y="196.0" fill="#2C2C2C">Emails, phones and streets are masked</text>
+<rect x="243.9" y="263.0" width="180.9" height="38.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="257.9" y="287.0" fill="#26215C" font-weight="700">2 Store</text>
+<rect x="470.8" y="238.0" width="346.6" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="484.8" y="262.0" fill="#2C2C2C">Daily JSONL file, every 10 min or 100 votes</text>
+<rect x="470.8" y="288.0" width="329.4" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="484.8" y="312.0" fill="#2C2C2C">Admin page shows votes live (WebSocket)</text>
+<rect x="243.9" y="389.0" width="180.9" height="38.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="257.9" y="413.0" fill="#26215C" font-weight="700">3 Replay</text>
+<rect x="470.8" y="354.0" width="361.2" height="58.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="484.8" y="378.0" fill="#2C2C2C">Same text on today&#x27;s parser, same path as the</text>
+<text x="484.8" y="398.0" fill="#2C2C2C">browser</text>
+<rect x="470.8" y="424.0" width="357.6" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="484.8" y="448.0" fill="#2C2C2C">Changed since the vote? Judge the new result</text>
+<rect x="243.9" y="540.0" width="180.9" height="38.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="257.9" y="564.0" fill="#26215C" font-weight="700">4 Judge</text>
+<rect x="470.8" y="540.0" width="248.6" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="484.8" y="564.0" fill="#2C2C2C">AI proposes, a person checks</text>
+<rect x="879.0" y="490.0" width="180.8" height="38.0" rx="8" fill="#FFFFFF" stroke="#C9C9C5" stroke-width="1.2"/>
+<text x="893.0" y="514.0" fill="#444444">False report: close it</text>
+<rect x="879.0" y="540.0" width="300.4" height="38.0" rx="8" fill="#FFFFFF" stroke="#C9C9C5" stroke-width="1.2"/>
+<text x="893.0" y="564.0" fill="#444444">Parser bug: write the expected result</text>
+<rect x="879.0" y="590.0" width="217.4" height="38.0" rx="8" fill="#FFFFFF" stroke="#C9C9C5" stroke-width="1.2"/>
+<text x="893.0" y="614.0" fill="#444444">Unclear: a person decides</text>
+<rect x="243.9" y="681.0" width="180.9" height="38.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="257.9" y="705.0" fill="#26215C" font-weight="700">5 Write a failing test</text>
+<rect x="470.8" y="656.0" width="321.4" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="484.8" y="680.0" fill="#2C2C2C">The report&#x27;s text and the expected result</text>
+<rect x="470.8" y="706.0" width="204.2" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="484.8" y="730.0" fill="#2C2C2C">1 or 2 similar sentences</text>
+<rect x="243.9" y="822.0" width="180.9" height="38.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="257.9" y="846.0" fill="#26215C" font-weight="700">6 Smallest fix</text>
+<rect x="470.8" y="772.0" width="177.0" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="484.8" y="796.0" fill="#2C2C2C">1 New word or alias</text>
+<rect x="470.8" y="822.0" width="172.8" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="484.8" y="846.0" fill="#2C2C2C">2 New cue in a table</text>
+<rect x="470.8" y="872.0" width="112.0" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="484.8" y="896.0" fill="#2C2C2C">3 Code, last</text>
+<rect x="243.9" y="973.0" width="180.9" height="38.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="257.9" y="997.0" fill="#26215C" font-weight="700">7 Multiply</text>
+<rect x="470.8" y="938.0" width="362.2" height="58.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="484.8" y="962.0" fill="#2C2C2C">AI writes about 15 rephrasings: order, typos,</text>
+<text x="484.8" y="982.0" fill="#2C2C2C">slang</text>
+<rect x="470.8" y="1008.0" width="275.6" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="484.8" y="1032.0" fill="#2C2C2C">The ones that fail go back to step 6</text>
+<rect x="243.9" y="1154.0" width="180.9" height="38.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="257.9" y="1178.0" fill="#26215C" font-weight="700">8 Score</text>
+<rect x="470.8" y="1074.0" width="328.0" height="58.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="484.8" y="1098.0" fill="#2C2C2C">All cases: places and filters right, wrong,</text>
+<text x="484.8" y="1118.0" fill="#2C2C2C">missed</text>
+<rect x="470.8" y="1144.0" width="343.0" height="58.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="484.8" y="1168.0" fill="#2C2C2C">80% for fixing. 20% held out, never used for</text>
+<text x="484.8" y="1188.0" fill="#2C2C2C">fixing</text>
+<rect x="470.8" y="1214.0" width="328.8" height="58.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="484.8" y="1238.0" fill="#2C2C2C">A drop fails the test: more than 0.5 points,</text>
+<text x="484.8" y="1258.0" fill="#2C2C2C">held out 1</text>
+<rect x="243.9" y="1350.0" width="180.9" height="38.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="257.9" y="1374.0" fill="#26215C" font-weight="700">9 Close and release</text>
+<rect x="470.8" y="1300.0" width="283.2" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="484.8" y="1324.0" fill="#2C2C2C">The case stays in the tests for good</text>
+<rect x="470.8" y="1350.0" width="235.4" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="484.8" y="1374.0" fill="#2C2C2C">The report is marked solved</text>
+<rect x="470.8" y="1400.0" width="270.2" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="484.8" y="1424.0" fill="#2C2C2C">New votes carry the new version</text>
+<path d="M334.4 160.0V261.0" fill="none" stroke="#534AB7" stroke-width="2" marker-end="url(#a)"/>
+<path d="M334.4 301.0V387.0" fill="none" stroke="#534AB7" stroke-width="2" marker-end="url(#a)"/>
+<path d="M334.4 427.0V538.0" fill="none" stroke="#534AB7" stroke-width="2" marker-end="url(#a)"/>
+<path d="M334.4 578.0V679.0" fill="none" stroke="#534AB7" stroke-width="2" marker-end="url(#a)"/>
+<path d="M334.4 719.0V820.0" fill="none" stroke="#534AB7" stroke-width="2" marker-end="url(#a)"/>
+<path d="M334.4 860.0V971.0" fill="none" stroke="#534AB7" stroke-width="2" marker-end="url(#a)"/>
+<path d="M334.4 1011.0V1152.0" fill="none" stroke="#534AB7" stroke-width="2" marker-end="url(#a)"/>
+<path d="M334.4 1192.0V1348.0" fill="none" stroke="#534AB7" stroke-width="2" marker-end="url(#a)"/>
+<path d="M243.9 1369.0H220.9V141.0H241.9" fill="none" stroke="#534AB7" stroke-width="2" marker-end="url(#a)"/>
+</svg>

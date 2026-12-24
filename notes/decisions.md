@@ -2,6 +2,12 @@
 
 Newest first. Approval rule: team charter §9.
 
+## 2026-12-23: System integration project
+
+- Status: planning (documents only; the user reviews them)
+- What: one SOA folder, one plain browser API, account, workflow engine, apps. Decisions of this project live in [docs/integration/plan/decisions.md](../docs/integration/plan/decisions.md), not here.
+- Team-config edits planned there (motion rule exception, `dev-logging`, `server-data`, skills) still need the charter §9 approvals before editing.
+
 ## 2026-12-19: Remove legacy `client/js/`, rename for consistency, update config
 
 - Status: approved (user approved the cleanup in chat; code changes by application-developer and component-developer)

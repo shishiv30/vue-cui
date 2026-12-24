@@ -1,0 +1,43 @@
+# Links and filters: build guide
+
+| Doc    | Build | Owner                 | Depends on              | Updated    |
+| ------ | ----- | --------------------- | ----------------------- | ---------- |
+| review | todo  | application-developer | [standard](standard.md) | 2026-12-23 |
+
+One step per commit. Run `npm test`, `npm run eval:geo -- --compare` and `npm run build:vite` every time.
+
+| Task   | Do                                                                                             | Check                                                    |
+| ------ | ---------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| LNK-01 | Record today's links: every filter kind, status, box, school, POI, listing tail                | Tests pass on the old code                               |
+| LNK-02 | `formatFilter`, `parseFilter` and the property fields. `helpers/filter.ts` functions call them | LNK-01 unchanged; format, then parse gives the same back |
+| LNK-03 | `buildLink`, `parseLink`                                                                       | Round-trip test for every row of the standard            |
+| LNK-04 | Move all callers (list below)                                                                  | No hand-built search link is left; LNK-01 unchanged      |
+| LNK-05 | `getReferenceLinks`. `GeoCanvas.vue` only fetches, then calls it                               | Same links for all geo canvas test cases                 |
+| LNK-06 | Drill: a small second content type with mock data, in tests only                               | No change in parser, geo or link code                    |
+
+LNK-02 goes before SOA-07: both change the filter values.
+
+## Callers to move
+
+| File                                     | Builds                                                   |
+| ---------------------------------------- | -------------------------------------------------------- |
+| `helpers/geoCanvas/filterLinks.ts`       | Place + filters                                          |
+| `helpers/poiSearch.ts` (`poiHref`)       | Box around a point                                       |
+| `helpers/schoolSearch.ts` (`schoolHref`) | School search, city fallback                             |
+| `helpers/routes/propertySpaRoutes.ts`    | Status path, listing tail, canonical, old-link redirects |
+| `helpers/geo.ts`                         | Nearby, sitemap and breadcrumb links                     |
+| `helpers/market.ts`                      | Price links                                              |
+| `server/utils/propertyGeoRedirect.ts`    | Old geo paths                                            |
+| `server/utils/propertyPageState.ts`      | Reads the listing tail                                   |
+| `client/src/pages/Property.vue`          | Reads and writes the search URL                          |
+| `client/src/router.ts`                   | Search and listing routes                                |
+| `Home.vue`, `PageHeader.vue`             | Search box result                                        |
+
+Search again before starting: `rg "/property" helpers server client/src`.
+
+## Risks
+
+| Risk                                     | Answer                                  |
+| ---------------------------------------- | --------------------------------------- |
+| Links already shared or indexed break    | LNK-01 first; every old form gets a 301 |
+| Client and server read a URL differently | Both use `parseLink`                    |

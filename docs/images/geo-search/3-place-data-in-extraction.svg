@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1168 1282" width="1168" height="1282" role="img" font-family="Arial, Helvetica, sans-serif" font-size="15">
+<title>3. How place data takes part in extraction</title><desc>The place index helps at four moments, not only at the end.</desc>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#534AB7"/></marker></defs>
+<text x="28" y="40" font-size="22" font-weight="700" fill="#26215C">3. How place data takes part in extraction</text>
+<path d="M138.7 680.5H161.7V161.0H184.7" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M322.5 161.0H369.2V101.0H392.2" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M322.5 161.0H369.2V171.0H392.2" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M322.5 161.0H369.2V231.0H392.2" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M138.7 680.5H161.7V322.0H184.7" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M346.2 322.0H369.2V297.0H392.2" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M346.2 322.0H369.2V347.0H392.2" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M138.7 680.5H161.7V548.0H184.7" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M323.6 548.0H369.2V413.0H392.2" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M323.6 548.0H369.2V463.0H392.2" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M323.6 548.0H369.2V513.0H392.2" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M323.6 548.0H369.2V573.0H392.2" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M323.6 548.0H369.2V633.0H392.2" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M323.6 548.0H369.2V683.0H392.2" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M138.7 680.5H161.7V924.0H184.7" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M313.8 924.0H369.2V849.0H392.2" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M464.4 849.0H785.6V749.0H808.6" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M464.4 849.0H785.6V799.0H808.6" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M464.4 849.0H785.6V849.0H808.6" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M464.4 849.0H785.6V899.0H808.6" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M464.4 849.0H785.6V949.0H808.6" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M313.8 924.0H369.2V1049.0H392.2" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M538.6 1049.0H785.6V999.0H808.6" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M538.6 1049.0H785.6V1049.0H808.6" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M538.6 1049.0H785.6V1099.0H808.6" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M138.7 680.5H161.7V1200.0H184.7" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M278.2 1200.0H369.2V1175.0H392.2" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M278.2 1200.0H369.2V1235.0H392.2" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<rect x="28.0" y="651.5" width="110.7" height="58.0" rx="8" fill="#26215C" stroke="#26215C" stroke-width="1.2"/>
+<text x="42.0" y="675.5" fill="#FFFFFF" font-weight="700">Place data</text>
+<text x="42.0" y="695.5" fill="#FFFFFF" font-weight="700">in memory</text>
+<rect x="184.7" y="142.0" width="161.6" height="38.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="198.7" y="166.0" fill="#26215C" font-weight="700">What is loaded</text>
+<rect x="392.2" y="72.0" width="295.6" height="58.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="406.2" y="96.0" fill="#2C2C2C">71,690 places: state, county, city, zip,</text>
+<text x="406.2" y="116.0" fill="#2C2C2C">neighborhood</text>
+<rect x="392.2" y="142.0" width="303.2" height="58.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="406.2" y="166.0" fill="#2C2C2C">From CSV, one pack per state, kept in</text>
+<text x="406.2" y="186.0" fill="#2C2C2C">IndexedDB</text>
+<rect x="392.2" y="212.0" width="317.6" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="406.2" y="236.0" fill="#2C2C2C">Lookup by exact name in a Map, no scan</text>
+<rect x="184.7" y="303.0" width="161.6" height="38.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="198.7" y="327.0" fill="#26215C" font-weight="700">Before extraction</text>
+<rect x="392.2" y="278.0" width="357.0" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="406.2" y="302.0" fill="#2C2C2C">Translation: is the text already a place name?</text>
+<rect x="392.2" y="328.0" width="198.4" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="406.2" y="352.0" fill="#2C2C2C">Spelling: autsin = austin</text>
+<rect x="184.7" y="529.0" width="161.6" height="38.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="198.7" y="553.0" fill="#26215C" font-weight="700">Finding places</text>
+<rect x="392.2" y="394.0" width="263.0" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="406.2" y="418.0" fill="#2C2C2C">Try runs of 4 words, then 3, 2, 1</text>
+<rect x="392.2" y="444.0" width="199.6" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="406.2" y="468.0" fill="#2C2C2C">Full name: salt lake city</text>
+<rect x="392.2" y="494.0" width="102.8" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="406.2" y="518.0" fill="#2C2C2C">Zip: 78701</text>
+<rect x="392.2" y="544.0" width="303.8" height="58.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="406.2" y="568.0" fill="#2C2C2C">State code: tx. Risky ones (or, in) need</text>
+<text x="406.2" y="588.0" fill="#2C2C2C">capitals or a city before them</text>
+<rect x="392.2" y="614.0" width="348.2" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="406.2" y="638.0" fill="#2C2C2C">Alias: H-town = Houston, sf = San Francisco</text>
+<rect x="392.2" y="664.0" width="268.2" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="406.2" y="688.0" fill="#2C2C2C">Short form: st louis = Saint Louis</text>
+<rect x="184.7" y="905.0" width="161.6" height="38.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="198.7" y="929.0" fill="#26215C" font-weight="700">Choosing one</text>
+<rect x="392.2" y="830.0" width="72.2" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="406.2" y="854.0" fill="#2C2C2C">Score</text>
+<rect x="808.6" y="730.0" width="331.8" height="38.0" rx="8" fill="#FFFFFF" stroke="#C9C9C5" stroke-width="1.2"/>
+<text x="822.6" y="754.0" fill="#444444">Population, log scale: 10 times bigger = +1</text>
+<rect x="808.6" y="780.0" width="253.8" height="38.0" rx="8" fill="#FFFFFF" stroke="#C9C9C5" stroke-width="1.2"/>
+<text x="822.6" y="804.0" fill="#444444">State named in the sentence: +3</text>
+<rect x="808.6" y="830.0" width="277.2" height="38.0" rx="8" fill="#FFFFFF" stroke="#C9C9C5" stroke-width="1.2"/>
+<text x="822.6" y="854.0" fill="#444444">Zip +2, city +0.5, capital letter +0.5</text>
+<rect x="808.6" y="880.0" width="154.8" height="38.0" rx="8" fill="#FFFFFF" stroke="#C9C9C5" stroke-width="1.2"/>
+<text x="822.6" y="904.0" fill="#444444">Fixed spelling: -1</text>
+<rect x="808.6" y="930.0" width="274.8" height="38.0" rx="8" fill="#FFFFFF" stroke="#C9C9C5" stroke-width="1.2"/>
+<text x="822.6" y="954.0" fill="#444444">The user picked it before: up to +2</text>
+<rect x="392.2" y="1030.0" width="146.4" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="406.2" y="1054.0" fill="#2C2C2C">Too close to call</text>
+<rect x="808.6" y="980.0" width="305.4" height="38.0" rx="8" fill="#FFFFFF" stroke="#C9C9C5" stroke-width="1.2"/>
+<text x="822.6" y="1004.0" fill="#444444">Same name, other state, gap under 1.0</text>
+<rect x="808.6" y="1030.0" width="284.0" height="38.0" rx="8" fill="#FFFFFF" stroke="#C9C9C5" stroke-width="1.2"/>
+<text x="822.6" y="1054.0" fill="#444444">Use: user&#x27;s state, last search, alias</text>
+<rect x="808.6" y="1080.0" width="269.0" height="38.0" rx="8" fill="#FFFFFF" stroke="#C9C9C5" stroke-width="1.2"/>
+<text x="822.6" y="1104.0" fill="#444444">Else show the choice: Springfield</text>
+<rect x="184.7" y="1181.0" width="161.6" height="38.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="198.7" y="1205.0" fill="#26215C" font-weight="700">Not used</text>
+<rect x="392.2" y="1146.0" width="343.6" height="58.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="406.2" y="1170.0" fill="#2C2C2C">Attributes never find a place, they only rank</text>
+<text x="406.2" y="1190.0" fill="#2C2C2C">it</text>
+<rect x="392.2" y="1216.0" width="370.4" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="406.2" y="1240.0" fill="#2C2C2C">School and POI rows are read after extraction</text>
+</svg>

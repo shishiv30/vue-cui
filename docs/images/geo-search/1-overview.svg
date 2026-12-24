@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 771 984" width="771" height="984" role="img" font-family="Arial, Helvetica, sans-serif" font-size="15">
+<title>1. Geo search: the whole flow</title><desc>Seven steps from input to reply, in order.</desc>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#534AB7"/></marker></defs>
+<text x="28" y="40" font-size="22" font-weight="700" fill="#26215C">1. Geo search: the whole flow</text>
+<path d="M260.2 126.0H344.6V91.0H367.6" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M260.2 126.0H344.6V151.0H367.6" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M321.6 252.0H344.6V227.0H367.6" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M321.6 252.0H344.6V277.0H367.6" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M311.3 368.0H344.6V343.0H367.6" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M311.3 368.0H344.6V393.0H367.6" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M304.7 504.0H344.6V469.0H367.6" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M304.7 504.0H344.6V539.0H367.6" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M287.7 675.0H344.6V625.0H367.6" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M287.7 675.0H344.6V685.0H367.6" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M287.7 675.0H344.6V735.0H367.6" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M297.5 811.0H344.6V811.0H367.6" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M260.2 912.0H344.6V887.0H367.6" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M260.2 912.0H344.6V937.0H367.6" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<rect x="28.0" y="500.0" width="115.3" height="38.0" rx="8" fill="#26215C" stroke="#26215C" stroke-width="1.2"/>
+<text x="42.0" y="524.0" fill="#FFFFFF" font-weight="700">Geo search</text>
+<rect x="189.3" y="107.0" width="132.3" height="38.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="203.3" y="131.0" fill="#26215C" font-weight="700">Input</text>
+<rect x="367.6" y="72.0" width="266.4" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="381.6" y="96.0" fill="#2C2C2C">Text, or voice (Web Speech API)</text>
+<rect x="367.6" y="122.0" width="326.8" height="58.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="381.6" y="146.0" fill="#2C2C2C">Search starts 2 s after the last key, or on</text>
+<text x="381.6" y="166.0" fill="#2C2C2C">Enter</text>
+<rect x="189.3" y="233.0" width="132.3" height="38.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="203.3" y="257.0" fill="#26215C" font-weight="700">Clean English</text>
+<rect x="367.6" y="208.0" width="339.0" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="381.6" y="232.0" fill="#2C2C2C">Translate in the browser (Translator API)</text>
+<rect x="367.6" y="258.0" width="343.6" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="381.6" y="282.0" fill="#2C2C2C">Fix spelling against words and place names</text>
+<rect x="189.3" y="349.0" width="132.3" height="38.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="203.3" y="373.0" fill="#26215C" font-weight="700">Split and tag</text>
+<rect x="367.6" y="324.0" width="305.4" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="381.6" y="348.0" fill="#2C2C2C">Regex: words, numbers, their position</text>
+<rect x="367.6" y="374.0" width="375.6" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="381.6" y="398.0" fill="#2C2C2C">winkNLP: word type, base form, negation, mood</text>
+<rect x="189.3" y="485.0" width="132.3" height="38.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="203.3" y="509.0" fill="#26215C" font-weight="700">Understand</text>
+<rect x="367.6" y="440.0" width="347.8" height="58.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="381.6" y="464.0" fill="#2C2C2C">Each phrase becomes a filter, place, school,</text>
+<text x="381.6" y="484.0" fill="#2C2C2C">workplace or POI</text>
+<rect x="367.6" y="510.0" width="353.2" height="58.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="381.6" y="534.0" fill="#2C2C2C">Conflicts are settled: not, rather, changed my</text>
+<text x="381.6" y="554.0" fill="#2C2C2C">mind</text>
+<rect x="189.3" y="656.0" width="132.3" height="38.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="203.3" y="680.0" fill="#26215C" font-weight="700">Find data</text>
+<rect x="367.6" y="596.0" width="356.6" height="58.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="381.6" y="620.0" fill="#2C2C2C">No place typed: workplace, school name, then</text>
+<text x="381.6" y="640.0" fill="#2C2C2C">user location</text>
+<rect x="367.6" y="666.0" width="283.6" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="381.6" y="690.0" fill="#2C2C2C">Schools and POIs around the place</text>
+<rect x="367.6" y="716.0" width="296.6" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="381.6" y="740.0" fill="#2C2C2C">Place facts, such as the median price</text>
+<rect x="189.3" y="792.0" width="132.3" height="38.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="203.3" y="816.0" fill="#26215C" font-weight="700">Build links</text>
+<rect x="367.6" y="782.0" width="335.6" height="58.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="381.6" y="806.0" fill="#2C2C2C">Place path + filters, or a map box around a</text>
+<text x="381.6" y="826.0" fill="#2C2C2C">point</text>
+<rect x="189.3" y="893.0" width="132.3" height="38.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="203.3" y="917.0" fill="#26215C" font-weight="700">Reply</text>
+<rect x="367.6" y="868.0" width="291.2" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="381.6" y="892.0" fill="#2C2C2C">Short sentence, map nodes and links</text>
+<rect x="367.6" y="918.0" width="230.2" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="381.6" y="942.0" fill="#2C2C2C">The user votes Good or Bad</text>
+<path d="M255.5 145.0V231.0" fill="none" stroke="#534AB7" stroke-width="2" marker-end="url(#a)"/>
+<path d="M255.5 271.0V347.0" fill="none" stroke="#534AB7" stroke-width="2" marker-end="url(#a)"/>
+<path d="M255.5 387.0V483.0" fill="none" stroke="#534AB7" stroke-width="2" marker-end="url(#a)"/>
+<path d="M255.5 523.0V654.0" fill="none" stroke="#534AB7" stroke-width="2" marker-end="url(#a)"/>
+<path d="M255.5 694.0V790.0" fill="none" stroke="#534AB7" stroke-width="2" marker-end="url(#a)"/>
+<path d="M255.5 830.0V891.0" fill="none" stroke="#534AB7" stroke-width="2" marker-end="url(#a)"/>
+<path d="M143.3 519.0H166.3V126.0H187.3" fill="none" stroke="#534AB7" stroke-width="2" marker-end="url(#a)"/>
+</svg>

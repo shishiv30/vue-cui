@@ -1,0 +1,432 @@
+{
+	"now": 1798041682351,
+	"input": {
+		"loader": "forSale",
+		"query": {
+			"lat": "30.2672",
+			"lng": "-97.7431"
+		}
+	},
+	"calls": [
+		{
+			"service": "property",
+			"method": "GET",
+			"path": "/listings/nearbysearch/v2",
+			"query": {
+				"size": "7",
+				"location": "30.2672,-97.7431"
+			},
+			"body": null,
+			"response": {
+				"listings": [
+					{
+						"bathroomsTotal": 3,
+						"bedrooms": 3,
+						"listPrice": 2849000,
+						"closePrice": null,
+						"priceChangeAmount": -146000,
+						"parkingGarageSpace": 3,
+						"sqftTotal": 2689,
+						"lotSizeSqft": 192,
+						"yearBuilt": 2008,
+						"photoCount": 38,
+						"closeDate": null,
+						"soldDate": null,
+						"createdAt": "2026-10-26 20:31:19",
+						"listDate": "2026-10-26 00:00:00",
+						"onMarketDateTime": "2026-10-26 00:00:00",
+						"daysOnMarket": 57,
+						"mlsNumber": "MLS1020",
+						"publicRemarks": "Sample remarks for home 20. Three rooms and a yard.",
+						"officeListName": "Sample Realty",
+						"agentListFullName": "Sample Agent",
+						"officeListPhone": "555-010-0100",
+						"agentLicenses": null,
+						"listingUrl": "austin-tx/120-sample-st-austin-tx-78701/pid_sample20/",
+						"id": "00000000-0000-4000-8000-000000000029",
+						"mlsPublicRecordAssociation": {
+							"id": "00000000-0000-4000-8000-000000000030"
+						},
+						"address": {
+							"city": "Austin",
+							"county": "Travis County",
+							"state": "TX",
+							"zipCode": "78701",
+							"addressInfo": "120 Sample St",
+							"latitude": 30.26,
+							"longitude": -97.74
+						},
+						"listingStatus": {
+							"name": "ACTIVE",
+							"displayName": "Active"
+						},
+						"listingType": {
+							"name": "CONDO"
+						},
+						"mls": {
+							"id": 1
+						},
+						"rentalDetails": null,
+						"attributesTags": [
+							"Tag 1",
+							"Tag 2",
+							"Tag 3"
+						],
+						"currentOpenHouses": [],
+						"photos": [
+							{
+								"url": "https://photos.example.test/p/20_0.webp"
+							},
+							{
+								"url": "https://photos.example.test/p/20_1.webp"
+							},
+							{
+								"url": "https://photos.example.test/p/20_2.webp"
+							}
+						],
+						"groupedFeatures": null
+					},
+					{
+						"bathroomsTotal": 2,
+						"bedrooms": 2,
+						"listPrice": 1499000,
+						"closePrice": null,
+						"priceChangeAmount": null,
+						"parkingGarageSpace": 2,
+						"sqftTotal": 1464,
+						"lotSizeSqft": 105,
+						"yearBuilt": 2008,
+						"photoCount": 31,
+						"closeDate": null,
+						"soldDate": null,
+						"createdAt": "2026-10-22 21:59:20",
+						"listDate": "2026-10-22 00:00:00",
+						"onMarketDateTime": "2026-10-22 00:00:00",
+						"daysOnMarket": 61,
+						"mlsNumber": "MLS1021",
+						"publicRemarks": "Sample remarks for home 21. Three rooms and a yard.",
+						"officeListName": "Sample Realty",
+						"agentListFullName": "Sample Agent",
+						"officeListPhone": "555-010-0100",
+						"agentLicenses": null,
+						"listingUrl": "austin-tx/121-sample-st-austin-tx-78701/pid_sample21/",
+						"id": "00000000-0000-4000-8000-000000000031",
+						"mlsPublicRecordAssociation": {
+							"id": "00000000-0000-4000-8000-000000000032"
+						},
+						"address": {
+							"city": "Austin",
+							"county": "Travis County",
+							"state": "TX",
+							"zipCode": "78701",
+							"addressInfo": "121 Sample St",
+							"latitude": 30.26,
+							"longitude": -97.74
+						},
+						"listingStatus": {
+							"name": "ACTIVE",
+							"displayName": "Active"
+						},
+						"listingType": {
+							"name": "CONDO"
+						},
+						"mls": {
+							"id": 1
+						},
+						"rentalDetails": null,
+						"attributesTags": [
+							"Tag 1",
+							"Tag 2",
+							"Tag 3"
+						],
+						"currentOpenHouses": [],
+						"photos": [
+							{
+								"url": "https://photos.example.test/p/21_0.webp"
+							},
+							{
+								"url": "https://photos.example.test/p/21_1.webp"
+							},
+							{
+								"url": "https://photos.example.test/p/21_2.webp"
+							}
+						],
+						"groupedFeatures": null
+					},
+					{
+						"bathroomsTotal": 8,
+						"bedrooms": 5,
+						"listPrice": 14950000,
+						"closePrice": null,
+						"priceChangeAmount": null,
+						"parkingGarageSpace": 3,
+						"sqftTotal": 8803,
+						"lotSizeSqft": 3681,
+						"yearBuilt": 1930,
+						"photoCount": 40,
+						"closeDate": null,
+						"soldDate": null,
+						"createdAt": "2026-07-09 22:27:19",
+						"listDate": "2026-07-09 00:00:00",
+						"onMarketDateTime": "2026-07-09 00:00:00",
+						"daysOnMarket": 166,
+						"mlsNumber": "MLS1022",
+						"publicRemarks": "Sample remarks for home 22. Three rooms and a yard.",
+						"officeListName": "Sample Realty",
+						"agentListFullName": "Sample Agent",
+						"officeListPhone": "555-010-0100",
+						"agentLicenses": null,
+						"listingUrl": "austin-tx/122-sample-st-austin-tx-78701/pid_sample22/",
+						"id": "00000000-0000-4000-8000-000000000033",
+						"mlsPublicRecordAssociation": {
+							"id": "00000000-0000-4000-8000-000000000034"
+						},
+						"address": {
+							"city": "Austin",
+							"county": "Travis County",
+							"state": "TX",
+							"zipCode": "78701",
+							"addressInfo": "122 Sample St",
+							"latitude": 30.27,
+							"longitude": -97.74
+						},
+						"listingStatus": {
+							"name": "ACTIVE",
+							"displayName": "Active"
+						},
+						"listingType": {
+							"name": "CONDO"
+						},
+						"mls": {
+							"id": 1
+						},
+						"rentalDetails": null,
+						"attributesTags": [
+							"Tag 1",
+							"Tag 2",
+							"Tag 3"
+						],
+						"currentOpenHouses": [],
+						"photos": [
+							{
+								"url": "https://photos.example.test/p/22_0.webp"
+							},
+							{
+								"url": "https://photos.example.test/p/22_1.webp"
+							},
+							{
+								"url": "https://photos.example.test/p/22_2.webp"
+							}
+						],
+						"groupedFeatures": null
+					}
+				]
+			}
+		}
+	],
+	"output": [
+		{
+			"id": "00000000-0000-4000-8000-000000000030",
+			"img": "https://photos.example.test/p/20_0_p.webp",
+			"images": [
+				"https://photos.example.test/p/20_0_p.webp",
+				"https://photos.example.test/p/20_1_p.webp",
+				"https://photos.example.test/p/20_2_p.webp"
+			],
+			"imgTag": "Sample Realty",
+			"imgAlt": "120 Sample St, Austin, Travis County, TX 78701",
+			"title": "120 Sample St, Austin, Travis County, TX 78701",
+			"path": "/property/",
+			"attrs": [
+				{
+					"className": "danger active",
+					"icon": "icon-level-down",
+					"text": "$146K"
+				},
+				{
+					"className": "major",
+					"text": "For Sale"
+				}
+			],
+			"fields": [
+				{
+					"key": "Est",
+					"value": "$2,849,000",
+					"desc": "Estimate Price"
+				},
+				{
+					"key": "Bd",
+					"value": 3,
+					"desc": "Bedrooms"
+				},
+				{
+					"key": "Ba",
+					"value": 3,
+					"desc": "Bathrooms"
+				},
+				{
+					"key": "Sqft",
+					"value": "2,689 sqft",
+					"desc": "Lot Size"
+				},
+				{
+					"key": "/Sqft",
+					"value": "1,060",
+					"desc": "Price Per Sqft"
+				},
+				{
+					"key": "Yr",
+					"value": 2008,
+					"desc": "Year Built"
+				}
+			],
+			"pin": {
+				"lat": 30.26,
+				"lng": -97.74,
+				"price": 2849000,
+				"status": {
+					"theme": "major",
+					"text": "For Sale",
+					"pinTheme": "danger active",
+					"icon": "icon-level-down",
+					"iconTheme": "danger active",
+					"iconText": "$146K",
+					"sub": "",
+					"subTheme": "safe"
+				}
+			}
+		},
+		{
+			"id": "00000000-0000-4000-8000-000000000032",
+			"img": "https://photos.example.test/p/21_0_p.webp",
+			"images": [
+				"https://photos.example.test/p/21_0_p.webp",
+				"https://photos.example.test/p/21_1_p.webp",
+				"https://photos.example.test/p/21_2_p.webp"
+			],
+			"imgTag": "Sample Realty",
+			"imgAlt": "121 Sample St, Austin, Travis County, TX 78701",
+			"title": "121 Sample St, Austin, Travis County, TX 78701",
+			"path": "/property/",
+			"attrs": [
+				{
+					"className": "major",
+					"text": "For Sale"
+				}
+			],
+			"fields": [
+				{
+					"key": "Est",
+					"value": "$1,499,000",
+					"desc": "Estimate Price"
+				},
+				{
+					"key": "Bd",
+					"value": 2,
+					"desc": "Bedrooms"
+				},
+				{
+					"key": "Ba",
+					"value": 2,
+					"desc": "Bathrooms"
+				},
+				{
+					"key": "Sqft",
+					"value": "1,464 sqft",
+					"desc": "Lot Size"
+				},
+				{
+					"key": "/Sqft",
+					"value": "1,024",
+					"desc": "Price Per Sqft"
+				},
+				{
+					"key": "Yr",
+					"value": 2008,
+					"desc": "Year Built"
+				}
+			],
+			"pin": {
+				"lat": 30.26,
+				"lng": -97.74,
+				"price": 1499000,
+				"status": {
+					"theme": "major",
+					"text": "For Sale",
+					"pinTheme": "major",
+					"icon": "",
+					"iconTheme": "major",
+					"iconText": "",
+					"sub": "",
+					"subTheme": "safe"
+				}
+			}
+		},
+		{
+			"id": "00000000-0000-4000-8000-000000000034",
+			"img": "https://photos.example.test/p/22_0_p.webp",
+			"images": [
+				"https://photos.example.test/p/22_0_p.webp",
+				"https://photos.example.test/p/22_1_p.webp",
+				"https://photos.example.test/p/22_2_p.webp"
+			],
+			"imgTag": "Sample Realty",
+			"imgAlt": "122 Sample St, Austin, Travis County, TX 78701",
+			"title": "122 Sample St, Austin, Travis County, TX 78701",
+			"path": "/property/",
+			"attrs": [
+				{
+					"className": "major",
+					"text": "For Sale"
+				}
+			],
+			"fields": [
+				{
+					"key": "Est",
+					"value": "$14,950,000",
+					"desc": "Estimate Price"
+				},
+				{
+					"key": "Bd",
+					"value": 5,
+					"desc": "Bedrooms"
+				},
+				{
+					"key": "Ba",
+					"value": 8,
+					"desc": "Bathrooms"
+				},
+				{
+					"key": "Sqft",
+					"value": "8,803 sqft",
+					"desc": "Lot Size"
+				},
+				{
+					"key": "/Sqft",
+					"value": "1,698",
+					"desc": "Price Per Sqft"
+				},
+				{
+					"key": "Yr",
+					"value": 1930,
+					"desc": "Year Built"
+				}
+			],
+			"pin": {
+				"lat": 30.27,
+				"lng": -97.74,
+				"price": 14950000,
+				"status": {
+					"theme": "major",
+					"text": "For Sale",
+					"pinTheme": "major",
+					"icon": "",
+					"iconTheme": "major",
+					"iconText": "",
+					"sub": "",
+					"subTheme": "safe"
+				}
+			}
+		}
+	]
+}
