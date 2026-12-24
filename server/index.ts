@@ -19,8 +19,9 @@ const DOCUMENT_PAGES: Record<string, string> = {
 /** Never indexed. */
 const PRIVATE_PATHS = ['/account', '/geo/console'];
 import session from './middleware/session.js';
-import linkToken, { withLinkQuery } from './middleware/linkToken.js';
+import linkToken from './middleware/linkToken.js';
 import geo from './middleware/geo.js';
+import { warm as warmAddresses } from './utils/addressMatch.js';
 import { searchGeoByPoint } from './utils/searchGeoByPoint.js';
 import router from './routes/index.js';
 import { packVersion } from './routes/api.js';
@@ -62,10 +63,7 @@ app.use(linkToken);
 session(app);
 app.use(cors({ origin: config.corsOrigins }));
 app.use((req, res, next) => {
-	// `linkToken` may have set a stricter one.
-	if (!res.getHeader('Referrer-Policy')) {
-		res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
-	}
+	res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
 	res.append('Link', '</llms.txt>; rel="describedby"');
 	next();
 });
@@ -111,8 +109,7 @@ app.get('/document.html', (_req, res) => {
 app.use(async (req, res, next) => {
 	const canonical = canonicalPropertyUrl(req.originalUrl || req.url);
 	if (canonical !== (req.originalUrl || req.url)) {
-		// 302 with a one-time value: no browser may remember that address.
-		res.redirect(res.locals.linkQuery ? 302 : 301, withLinkQuery(res, canonical));
+		res.redirect(301, canonical);
 		return;
 	}
 	const pagePath = req.path.replace(/\/+$/, '') || '/';
@@ -145,7 +142,7 @@ app.use(async (req, res, next) => {
 		return;
 	}
 	if (propertyPage && propertyPage.action === 'redirect') {
-		res.redirect(res.locals.linkQuery ? 302 : 301, withLinkQuery(res, '/property/sitemap'));
+		res.redirect(301, '/property/sitemap');
 		return;
 	}
 	try {
@@ -224,6 +221,7 @@ const server = app.listen(config.port, () => {
 	console.log(`Document page at ${config.appHost}/document`);
 	// In the background, so the first location lookup does not wait.
 	void searchGeoByPoint.warm();
+	void warmAddresses().catch((error) => console.error('[address] warm failed:', error));
 	split.warm();
 	const off = searchEmptySettings();
 	if (off.length) console.log(`[config] off, empty value: ${off.join(', ')}`);

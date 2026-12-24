@@ -43,6 +43,15 @@ export interface GuardOptions {
 	maxBody?: string;
 }
 
+/** The rate limit of a GET, by client IP (`guard` is for POST). Own counters, as `guard`. */
+export function limit(rate: LimiterOptions): RequestHandler {
+	const limited = createLimiter(rate);
+	return (req, res, next) => {
+		if (limited(req.ip || '-')) sendResult(res, fail('too_many'));
+		else next();
+	};
+}
+
 /** Each call has its own counters, so call it once per route. */
 export function guard({ rate, key = (req) => req.ip || '-', maxBody = '8kb' }: GuardOptions = {}) {
 	const limited = rate && createLimiter(rate);

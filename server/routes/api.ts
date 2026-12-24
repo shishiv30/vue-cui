@@ -134,13 +134,13 @@ router.get('/geo/states', (_req, res) => {
 });
 
 /** All state boundaries in one body (state info + encoded rings); cached by the client in IndexedDB. */
-let stateBoundaries: Promise<string> | null = null;
+let stateBoundaries: Promise<{ body: string; empty: boolean }> | null = null;
 router.get('/geo/state-boundaries', async (_req, res) => {
 	stateBoundaries ||= searchStateBoundaryRows(getGeoData()?.state || [], searchBoundaryByKey).then(
-		(states) => JSON.stringify({ states }),
+		(states) => ({ body: JSON.stringify({ states }), empty: !states.length }),
 	);
-	const body = await stateBoundaries;
-	if (!JSON.parse(body).states.length) {
+	const { body, empty } = await stateBoundaries;
+	if (empty) {
 		stateBoundaries = null; // nothing yet (no boundary files): retry on the next request
 		res.set('Cache-Control', CACHE_CONTROL.NO_STORE);
 	} else {

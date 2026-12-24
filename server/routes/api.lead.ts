@@ -1,35 +1,30 @@
 /** `/api/lead/send` (docs/integration/apps/lead.md). Never log name, email or phone. */
-import express, { type Request, type Response, type NextFunction } from 'express';
+import express, { type Request, type RequestHandler } from 'express';
 import config from '../config.js';
 import { guard } from '../middleware/guard.js';
 import { checkBody, privately } from '../middleware/private.js';
 import { soa } from '../soa/index.js';
-import { logStep } from '../utils/requestLog.js';
-import { sendResult } from '../utils/sendResult.js';
+import { answer, sendResult } from '../utils/sendResult.js';
 import { runOnce } from '../utils/workflowStore.js';
 import { getGeoData } from '../../data/index.js';
 import leadText from '../../data/comps/lead.js';
 import { getGeoByPath, searchZipcodeByPath, titleCase } from '../../helpers/geo.js';
 import { fail, ok, type Result } from '../../helpers/types/result.js';
 import type { LeadType } from '../../helpers/types/lead.js';
-import { isEmail, isPhoneNumber, isPropertyId } from '../../helpers/validate.js';
+import {
+	isEmailField,
+	isPhoneNumber,
+	isPropertyId,
+	isText,
+	phoneDigits,
+} from '../../helpers/validate.js';
 
 const RATE = { max: 5 };
-
-/** A US number as typed → its 10 digits. */
-const phoneDigits = (value: unknown) =>
-	String(value)
-		.replace(/[\s().+-]/g, '')
-		.replace(/^1(?=\d{10}$)/, '');
-const isText =
-	(max: number) =>
-	(value: unknown): value is string =>
-		typeof value === 'string' && value.trim().length > 0 && value.length <= max;
 
 const RULES = {
 	type: (value: unknown) => typeof value === 'string' && Object.hasOwn(leadText.cta, value),
 	name: isText(100),
-	email: (value: unknown) => isText(200)(value) && isEmail(value),
+	email: isEmailField,
 	phone: (value: unknown) => isText(30)(value) && isPhoneNumber(phoneDigits(value)),
 	propertyId: isPropertyId,
 	geoPath: (value: unknown) => isText(200)(value) && /^[\w/-]+$/.test(value as string),
@@ -74,6 +69,8 @@ async function searchPlaceByBody(
 	return ok({ zipcode, state, ...(city && { cityName: titleCase(city) }) });
 }
 
+type LeadRequest = Request & { session?: { landingUrl?: string }; sessionID: string };
+
 /** The page that sent the form: ours only, without its query. */
 function pageUrlOf(req: Request) {
 	const url = req.get('referer')?.split(/[?#]/)[0];
@@ -88,6 +85,12 @@ export function createLeadRouter({ geoData = getGeoData } = {}) {
 	if (blocked()) {
 		console.warn('[lead] off: the consent text in data/comps/lead.js is a placeholder');
 	}
+
+	const open: RequestHandler = (req, res, next) => {
+		if (blocked()) sendResult(res, fail('unavailable'));
+		else if (!(req as LeadRequest).session) sendResult(res, fail('not_allowed'));
+		else next();
+	};
 
 	/**
 	 * @openapi
@@ -122,49 +125,42 @@ export function createLeadRouter({ geoData = getGeoData } = {}) {
 		privately,
 		guard({ rate: RATE }),
 		checkBody(RULES, ['propertyId', 'geoPath']),
-		async (req: Request, res: Response, next: NextFunction) => {
-			const { session, sessionID } = req as Request & {
-				session?: { landingUrl?: string };
-				sessionID: string;
-			};
-			if (blocked()) return sendResult(res, fail('unavailable'));
-			if (!session) return sendResult(res, fail('not_allowed'));
-			const body = req.body as Body & { key: string };
-			const send = async () => {
-				const place = await searchPlaceByBody(body, geoData);
-				if (!place.ok) return place;
-				const [firstName, ...others] = body.name.trim().split(/\s+/);
-				const lastName = others.join(' ');
-				// Without the query: it may hold a one-time token.
-				const landingPage = session.landingUrl?.split('?')[0];
-				const pageUrl = pageUrlOf(req);
-				const onHome = body.propertyId && pageUrl?.includes(`detail_${body.propertyId}`);
-				return soa.lead.sendLead({
-					type: body.type,
-					firstName,
-					...(lastName && { lastName }),
-					email: body.email.trim(),
-					phone: phoneDigits(body.phone),
-					...place.data,
-					...(body.propertyId && { propertyId: body.propertyId }),
-					...(landingPage && { landingPage }),
-					...(pageUrl && { pageUrl }),
-					...(onHome && { propertyUrl: pageUrl }),
-					cta: leadText.cta[body.type],
-					consent: leadText.consent,
-				});
-			};
-			try {
-				const result = await runOnce(sessionID, `lead:${body.key}`, send, { again: true });
-				logStep('lead.send', {
-					done: result.ok,
-					textVersion: leadText.consent.textVersion,
-				});
-				sendResult(res, result);
-			} catch (error) {
-				next(error);
-			}
-		},
+		open,
+		answer(
+			'lead.send',
+			(req: LeadRequest) => {
+				const { session, sessionID } = req;
+				const body = req.body as Body & { key: string };
+				const send = async () => {
+					const place = await searchPlaceByBody(body, geoData);
+					if (!place.ok) return place;
+					const [firstName, ...others] = body.name.trim().split(/\s+/);
+					const lastName = others.join(' ');
+					// Without the query: it may hold a one-time token.
+					const landingPage = session!.landingUrl?.split('?')[0];
+					const pageUrl = pageUrlOf(req);
+					// The whole id (`[\w-]` only): `detail_p-1` is not the page of `p-12`.
+					const onHome =
+						body.propertyId && new RegExp(`/detail_${body.propertyId}(/|$)`).test(pageUrl ?? '');
+					return soa.lead.sendLead({
+						type: body.type,
+						firstName,
+						...(lastName && { lastName }),
+						email: body.email.trim(),
+						phone: phoneDigits(body.phone),
+						...place.data,
+						...(body.propertyId && { propertyId: body.propertyId }),
+						...(landingPage && { landingPage }),
+						...(pageUrl && { pageUrl }),
+						...(onHome && { propertyUrl: pageUrl }),
+						cta: leadText.cta[body.type],
+						consent: leadText.consent,
+					});
+				};
+				return runOnce(sessionID, `lead:${body.key}`, send, { again: true });
+			},
+			({ ok }) => ({ done: ok, textVersion: leadText.consent.textVersion }),
+		),
 	);
 
 	return router;

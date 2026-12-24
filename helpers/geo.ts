@@ -104,7 +104,7 @@ export function searchGeoIdsByGeo(geo: any, data: any) {
 		return null;
 	}
 	const nbhdPath = isNbhd ? getNeighborhoodPath(geo.neighborhood, geo.city, geo.state) : '';
-	const nbhd = (isNbhd && data.neighborhood?.find((item: any) => item.path === nbhdPath)) || null;
+	const nbhd = (isNbhd && getRecordsByPath(data.neighborhood)?.get(nbhdPath)) || null;
 	const ids = { ...place, ...nbhd };
 	const named: Record<string, any> = { ...geo, state: geo.state.toUpperCase() };
 	named.city = ids.city || named.city;
@@ -274,12 +274,34 @@ export function searchGeoByPath(path: string, data: any) {
 		return null;
 	}
 	for (const key of ['city', 'zipcode', 'neighborhood', 'county', 'state']) {
-		const found = Array.isArray(data[key]) && data[key].find((item: any) => item.path === path);
+		const found = getRecordsByPath(data[key])?.get(path);
 		if (found) {
 			return found;
 		}
 	}
 	return null;
+}
+
+const pathIndexes = new WeakMap<any[], { size: number; records: Map<string, any> }>();
+
+/**
+ * A list's records by `path` (the first of each), built on first use. Kept per list: a replaced or
+ * grown list is read again.
+ */
+function getRecordsByPath(list: any): Map<string, any> | null {
+	if (!Array.isArray(list)) {
+		return null;
+	}
+	let index = pathIndexes.get(list);
+	if (index?.size !== list.length) {
+		const records = new Map<string, any>();
+		for (const item of list) {
+			if (!records.has(item.path)) records.set(item.path, item);
+		}
+		index = { size: list.length, records };
+		pathIndexes.set(list, index);
+	}
+	return index.records;
 }
 
 export function getGeoCityByCityState(city: any, state: any) {
@@ -410,12 +432,12 @@ export function getCityPath(city: any, state: any) {
  * when the data has no city of the short name. Any other name comes back as it is.
  */
 export function searchCityNameByPath(city: string, state: string, data: any): string {
-	const list = data?.city;
 	const path = getCityPath(city, state);
-	if (!Array.isArray(list) || list.some((item: any) => item.path === path)) {
+	const records = getRecordsByPath(data?.city);
+	if (!records || records.has(path)) {
 		return city;
 	}
-	return list.find((item: any) => item.path === `${path}-city`)?.city || city;
+	return records.get(`${path}-city`)?.city || city;
 }
 
 export function getCountyPath(county: any, state: any) {

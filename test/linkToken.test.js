@@ -2,9 +2,10 @@
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import http from 'node:http';
 import express from 'express';
 import config from '../server/config.ts';
-import linkToken, { withLinkQuery } from '../server/middleware/linkToken.ts';
+import linkToken from '../server/middleware/linkToken.ts';
 import session from '../server/middleware/session.ts';
 
 const TOKEN = 'tok1-secret-abc';
@@ -28,44 +29,55 @@ before(async () => {
 });
 after(() => server.close());
 
-test('cut before anything reads the url; private and no referrer', async () => {
-	const response = await fetch(`http://127.0.0.1:${server.address().port}/?a=1&token=${TOKEN}`, {
-		headers: { 'User-Agent': 'Mozilla/5.0 Chrome/140.0 Safari/537.36' },
+const AGENT = { 'User-Agent': 'Mozilla/5.0 Chrome/140.0 Safari/537.36' };
+
+/** The path goes on the wire as written; redirects are not followed. */
+const get = (path) =>
+	new Promise((resolve, reject) => {
+		const { port } = server.address();
+		http
+			.get({ port, path, headers: AGENT }, (res) => {
+				let text = '';
+				res.on('data', (chunk) => (text += chunk));
+				res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, text }));
+			})
+			.on('error', reject);
 	});
-	const text = await response.text();
-	assert.equal(text.includes(TOKEN), false);
-	const body = JSON.parse(text);
-	assert.equal(body.originalUrl, '/?a=1');
-	assert.deepEqual(body.query, { a: '1' });
-	assert.equal(body.session.landingUrl.endsWith('/?a=1'), true);
-	assert.equal(response.headers.get('cache-control'), 'private, no-store');
-	assert.equal(response.headers.get('referrer-policy'), 'no-referrer');
+
+test('one 302 moves the values into the hash; private, no referrer, no session', async () => {
+	for (const name of ['token', 'reset', 'active']) {
+		const { status, headers } = await get(`/property?a=1&${name}=${TOKEN}`);
+		assert.equal(status, 302);
+		assert.equal(headers.location, `/property?a=1#${name}=${TOKEN}`);
+		assert.equal(headers['cache-control'], 'private, no-store');
+		assert.equal(headers['referrer-policy'], 'no-referrer');
+		assert.equal(headers['set-cookie'], undefined);
+	}
 });
 
-test('`reset` is cut like `token`', async () => {
-	const response = await fetch(`http://127.0.0.1:${server.address().port}/?reset=${TOKEN}`, {
-		headers: { 'User-Agent': 'Mozilla/5.0 Chrome/140.0 Safari/537.36' },
-	});
-	const text = await response.text();
-	assert.equal(text.includes(TOKEN), false);
-	assert.deepEqual(JSON.parse(text).query, {});
-	assert.equal(response.headers.get('referrer-policy'), 'no-referrer');
+test('`returnUrl` moves with them, and stays in the query without them', async () => {
+	const { headers } = await get(`/?active=${TOKEN}&returnUrl=%2Fproperty%3Fa%3D1`);
+	const [path, hash] = headers.location.split('#');
+	assert.equal(path, '/');
+	assert.equal(new URLSearchParams(hash).get('returnUrl'), '/property?a=1');
+	assert.equal((await get('/?returnUrl=%2Fx')).status, 200);
 });
 
-test('`active` too, and a server redirect keeps what was cut', async () => {
-	const response = await fetch(`http://127.0.0.1:${server.address().port}/?active=${TOKEN}&b=2`, {
-		headers: { 'User-Agent': 'Mozilla/5.0 Chrome/140.0 Safari/537.36' },
-	});
-	const body = await response.json();
-	assert.deepEqual(body.query, { b: '2' });
-	const res = { locals: { linkQuery: 'active=x1' } };
-	assert.equal(withLinkQuery(res, '/property'), '/property?active=x1');
-	assert.equal(withLinkQuery(res, '/property?a=1'), '/property?a=1&active=x1');
-	assert.equal(withLinkQuery({ locals: {} }, '/property'), '/property');
+test('the redirect never leaves this site', async () => {
+	for (const path of ['//evil.com', '///evil.com', '/\\evil.com', 'http://evil.com//evil.com']) {
+		const { headers } = await get(`${path}?token=${TOKEN}`);
+		assert.match(headers.location, /^\/(?![/\\])/, path);
+		assert.equal(new URL(headers.location, 'http://here.test').host, 'here.test', path);
+	}
 });
 
-test('the app mounts it before the session, and keeps its referrer policy', () => {
+test('`/api` is left alone', async () => {
+	const { status, text } = await get(`/api/x?token=${TOKEN}`);
+	assert.equal(status, 200);
+	assert.deepEqual(JSON.parse(text).query, { token: TOKEN });
+});
+
+test('the app mounts it before the session', () => {
 	const source = readFileSync(new URL('../server/index.ts', import.meta.url), 'utf8');
 	assert.ok(source.indexOf('app.use(linkToken)') < source.indexOf('session(app)'));
-	assert.ok(source.includes("if (!res.getHeader('Referrer-Policy'))"));
 });

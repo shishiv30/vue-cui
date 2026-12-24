@@ -28,14 +28,24 @@
 			<ul class="header-menu-list">
 				<li
 					v-for="(item, index) in model.menu"
-					:key="item.href + item.text"
+					:key="(item.action ?? item.href) + item.text"
 					:class="{ list: item.children && item.children.length }"
 					:ref="(el) => setItemRef(el, index)"
 				>
-					<a :href="item.href">{{ item.text }}</a>
+					<component
+						:is="item.action ? 'button' : 'a'"
+						v-bind="linkAttrs(item)"
+						@click="runAction(item)"
+						>{{ item.text }}</component
+					>
 					<ul v-if="item.children && item.children.length">
-						<li v-for="child in item.children" :key="child.href + child.text">
-							<a :href="child.href">{{ child.text }}</a>
+						<li v-for="child in item.children" :key="(child.action ?? child.href) + child.text">
+							<component
+								:is="child.action ? 'button' : 'a'"
+								v-bind="linkAttrs(child)"
+								@click="runAction(child)"
+								>{{ child.text }}</component
+							>
 						</li>
 					</ul>
 					<button
@@ -64,7 +74,8 @@
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
-import type { HeaderUiModel } from './headerModel';
+import type { HeaderMenuItem, HeaderUiModel } from './headerModel';
+import { emit } from '../utils/event';
 import { emitPhase } from './emitPhase';
 import vAutocomplete from '../directives/autocomplete';
 import vTheme from '../directives/theme';
@@ -131,6 +142,15 @@ function hideMenu() {
 		el.classList.remove('hover');
 		el.style.height = '';
 	});
+}
+
+const linkAttrs = (item: HeaderMenuItem) =>
+	item.action ? { type: 'button', class: 'header-action' } : { href: item.href };
+
+function runAction(item: HeaderMenuItem) {
+	if (!item.action) return;
+	hideMenu();
+	emit('action.header', [rootEl.value, item.action]);
 }
 
 function showMenu() {

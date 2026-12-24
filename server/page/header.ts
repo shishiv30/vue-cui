@@ -49,7 +49,7 @@ export function headerData(linkTableOverride) {
 }
 
 /**
- * First paint for a signed-in user: `user` and `header.user` (first name only) in the page state,
+ * First paint for a signed-in user: `user` (first name only) in the page state,
  * the favorite ids when the session has them, and no shared copy of the page. Anonymous: the state is returned as is.
  */
 export function withPageUser(req, res, state) {
@@ -61,6 +61,5 @@ export function withPageUser(req, res, state) {
 		...state,
 		user,
 		...(favoriteIds && { favoriteIds }),
-		...(state?.header && { header: { ...state.header, user } }),
 	};
 }

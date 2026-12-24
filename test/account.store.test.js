@@ -86,6 +86,26 @@ test('an ended session asks to sign in again', async () => {
 	assert.deepEqual(account.favoriteIds, []);
 });
 
+test('a background read with an ended session signs out without the dialog', async () => {
+	store.user = { firstName: 'Ann' };
+	answers['/api/favorite/list'] = () => reply(401, { error: { code: 'login_required' } });
+	await account.loadFavorites();
+	assert.equal(store.user, null);
+	assert.equal(account.signInOpen, false);
+	assert.equal(account.favoritesState, 'idle');
+});
+
+test('a background read does not close the dialog an action opened', async () => {
+	store.user = { firstName: 'Ann' };
+	const ended = () => reply(401, { error: { code: 'login_required' } });
+	answers['/api/favorite/list'] = ended;
+	answers['/api/search/save'] = ended;
+	const saving = account.saveSearch('Austin', '/property/tx/austin');
+	await Promise.all([saving, account.loadFavorites()]);
+	assert.equal(account.signInOpen, true);
+	assert.equal(typeof account.pending, 'function');
+});
+
 test('a lead keeps its key for a retry and is sent once, also over a sign-in', async () => {
 	const body = { type: 'contact', name: 'Ann B', email: 'a@b.co', phone: '5125551234' };
 	answers['/api/lead/send'] = down;

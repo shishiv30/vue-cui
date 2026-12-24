@@ -126,22 +126,15 @@
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import type { HeaderUser } from '../components/headerModel';
-import { isCode, isEmail, isPassword, isPhoneNumber } from '../../../helpers/validate';
+import { isCode, isEmail, isPassword, isPhoneNumber, phoneDigits } from '../../../helpers/validate';
 import { showToast } from '../components/toastModel';
 import { getReturnPathByUrl } from '../../../helpers/url';
 import { useAccountStore, usePropertyStore } from '../store';
-import { emit } from '../utils/event';
+import { emit, off, on } from '../utils/event';
 import { postJson } from '../utils/fetchJson';
+import type { ResultError } from '../../../helpers/types/result';
 import FormField from './FormField.vue';
-import {
-	ERROR_TEXT,
-	FIELD_TEXT,
-	failed,
-	fieldErrors,
-	focusError,
-	phoneDigits,
-	type FieldErrors,
-} from './formText';
+import { ERROR_TEXT, FIELD_TEXT, useFormErrors } from './formText';
 
 /**
  * The one sign-in dialog of the app (docs/integration/account/design.md). Password, code and link
@@ -199,8 +192,7 @@ const code = ref('');
 const firstName = ref('');
 const lastName = ref('');
 const phone = ref('');
-const errors = ref<FieldErrors>({});
-const error = ref('');
+const { errors, error, check, showFailure } = useFormErrors(dialogEl);
 const note = ref('');
 const busy = ref(false);
 /** The reset link is too old: a new one is offered. */
@@ -266,22 +258,11 @@ watch(
 	},
 );
 
-function fail(result: { code: keyof typeof ERROR_TEXT; fields?: Record<string, string> }) {
+function fail(failure: ResultError) {
 	// Not a failure to show: the account waits for its email.
-	if (result.code === 'not_activated') return go('activate');
-	expired.value = result.code === 'code_expired';
-	errors.value = fieldErrors(result.fields);
-	error.value = ERROR_TEXT[result.code];
-	void focusError(dialogEl.value);
-}
-
-/** `false`: a field is wrong, shown under it. */
-function check(checks: Record<string, string | false>) {
-	errors.value = failed(checks);
-	error.value = '';
-	if (!Object.keys(errors.value).length) return true;
-	void focusError(dialogEl.value);
-	return false;
+	if (failure.code === 'not_activated') return go('activate');
+	expired.value = failure.code === 'code_expired';
+	showFailure(failure);
 }
 
 const emailCheck = () => !isEmail(email.value.trim()) && FIELD_TEXT.email;
@@ -400,17 +381,13 @@ function submit() {
 watch(code, (value) => {
 	if (step.value === 'code' && isCode(value)) submit();
 });
-/** The header's `#signin` and `#signout` links, before the router sees the click. */
-function onHeaderLink(event: MouseEvent) {
-	const link = (event.target as Element).closest?.('a[href="#signin"], a[href="#signout"]');
-	if (!link) return;
-	event.preventDefault();
-	// The phone menu closes by its overlay.
-	document.querySelector<HTMLElement>('.header-overlay')?.click();
-	if (link.getAttribute('href') === '#signin') {
+/** The header's `signin` and `signout` items. */
+function onHeaderAction(_header: unknown, action: string) {
+	if (action === 'signin') {
 		account.openSignIn();
 		return;
 	}
+	if (action !== 'signout') return;
 	void account.signOut().then((done) => {
 		if (done && route.path === '/account') void router.push('/');
 	});
@@ -467,10 +444,10 @@ async function openFromLink() {
 }
 
 onMounted(() => {
-	document.addEventListener('click', onHeaderLink, true);
+	on('action.header', onHeaderAction);
 	void openFromLink();
 	// A page asked while this dialog was not in the DOM yet (the account page).
 	if (account.signInOpen && !dialogEl.value?.open) open('email');
 });
-onBeforeUnmount(() => document.removeEventListener('click', onHeaderLink, true));
+onBeforeUnmount(() => off('action.header'));
 </script>

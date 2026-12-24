@@ -1,25 +1,11 @@
 /**
  * GA4: a second `track` listener beside the collector, and the only file that knows GA
  * (docs/integration/platform/tracking.md). No id: nothing loads and nothing listens.
- * Sent: the keys helpers/trackEvents.ts allows, and page paths without query or hash.
+ * Sent: the GA name and keys helpers/trackEvents.ts lists, and page paths without query or hash.
  */
 import type { Router } from 'vue-router';
 import { on } from './event';
-import { cleanEvent } from '../../../helpers/trackEvents';
-
-/** Our event -> GA event. An event not listed here is not sent to GA. */
-export const GA_EVENTS: Record<string, string> = {
-	workflow_start: 'workflow_start',
-	workflow_step: 'workflow_step',
-	workflow_back: 'workflow_back',
-	workflow_done: 'workflow_done',
-	lead_send: 'generate_lead',
-	sign_in: 'login',
-	sign_up: 'sign_up',
-	favorite_add: 'add_to_wishlist',
-	favorite_remove: 'favorite_remove',
-	search_save: 'search_save',
-};
+import { cleanEvent, TRACK_EVENTS } from '../../../helpers/trackEvents';
 
 const SRC = 'https://www.googletagmanager.com/gtag/js';
 
@@ -92,8 +78,7 @@ export function installGa(id: string, router: Router) {
 
 	on('track.ga', (payload) => {
 		const event = cleanEvent(payload);
-		const name = event && GA_EVENTS[event.event];
-		if (name) gtag('event', name, event.data);
+		if (event) gtag('event', TRACK_EVENTS[event.event].ga, event.data);
 	});
 
 	whenIdle(() => {

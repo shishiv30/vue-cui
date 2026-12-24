@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
 	searchNearestCityByPoint,
-	searchCityByIp,
+	searchCityByIpInfo,
+	searchIpInfoByIp,
 	normalizeClientIp,
 	searchUnknownCityPointByIpInfo,
 } from '../helpers/ip.js';
@@ -54,8 +55,8 @@ test('searchNearestCityByPoint returns null when nothing is nearby', () => {
 	assert.equal(searchNearestCityByPoint(0, 0, index), null);
 });
 
-test('searchCityByIp falls back to latlng when lookup has no city', () => {
-	const geo = searchCityByIp('8.8.8.8', index);
+test('searchCityByIpInfo falls back to latlng when lookup has no city', () => {
+	const geo = searchCityByIpInfo(searchIpInfoByIp('8.8.8.8'), index);
 	assert.ok(geo);
 	assert.equal(typeof geo.lat, 'number');
 	assert.equal(typeof geo.lng, 'number');

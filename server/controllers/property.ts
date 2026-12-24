@@ -17,7 +17,11 @@ import {
 	getZipcodesForSitemap,
 } from '../../helpers/geo.js';
 import { getGeoData } from '../../data/index.js';
-import { searchCityByIp, searchUnknownCityPointByIp } from '../../helpers/ip.js';
+import {
+	searchCityByIpInfo,
+	searchIpInfoByIp,
+	searchUnknownCityPointByIpInfo,
+} from '../../helpers/ip.js';
 import { searchGeoByPoint } from '../utils/searchGeoByPoint.js';
 import { formatAddress } from '../../helpers/format.js';
 import { buildDetailSeo } from '../../helpers/article.js';
@@ -108,9 +112,9 @@ export default {
 			// Links made before `City` was kept (`ok/oklahoma`) still open Oklahoma City.
 			if (geo?.city) geo.city = searchCityNameByPath(geo.city, geo.state, getGeoData());
 		} else if (!link?.item && (req.query.ip || req.ip) && !prId && !parseMapCoords(req.query)) {
-			const ip = req.query.ip || req.ip;
-			geo = searchCityByIp(ip);
-			ipPoint = searchUnknownCityPointByIp(ip);
+			const info = searchIpInfoByIp(req.query.ip || req.ip);
+			geo = searchCityByIpInfo(info);
+			ipPoint = searchUnknownCityPointByIpInfo(info);
 		}
 
 		return {

@@ -1,7 +1,6 @@
 /**
  * URL helpers: attach hosts to path-only values (no path-format conversion).
  * Use appHost/cdnHost + stored path to build href/src for components.
- * For converting between path formats (e.g. geo slug vs SOA), use helpers/path.js.
  *
  * Definitions (DB + data files use path; render time builds href/src):
  * - path: path-only, no domain, always starts with "/" (e.g. /welcome/point0.jpeg, /property/ny/new-york).

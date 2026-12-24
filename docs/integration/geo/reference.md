@@ -190,13 +190,13 @@ Every search link is written by `buildLink` and read by `parseLink` ([links stan
 | `toPoint`                        | `server/utils/searchGeoByPoint.ts` | `{ lat, lng }` query              | Point at 3 decimals, or `null`        |
 | `searchAddressByStreet`          | `server/utils/addressMatch.ts`     | `{ street, zip?, city?, state? }` | `address` geo, or `null`              |
 | `searchBoundaryByKey`            | `server/utils/geoBoundary.ts`      | `key`                             | Promise: encoded shapes, or `null`    |
-| `searchCityByIp`                 | `helpers/ip.ts`                    | `ip`, `index?`                    | City geo, or `null`                   |
+| `searchCityByIpInfo`             | `helpers/ip.ts`                    | geoip `info`, `index?`            | City geo, or `null`                   |
 | `searchNearestCityByPoint`       | `helpers/ip.ts`                    | `lat`, `lng`, `index?`            | City geo, or `null`                   |
 | `searchUnknownCityPointByIpInfo` | `helpers/ip.ts`                    | geoip `info`                      | Its point when the city is not ours   |
-| `searchUnknownCityPointByIp`     | `helpers/ip.ts`                    | `ip`                              | The same, from an IP                  |
+| `searchIpInfoByIp`               | `helpers/ip.ts`                    | `ip`                              | geoip `info`, or `null`               |
 | `normalizeClientIp`              | `helpers/ip.ts`                    | `ip`                              | Clean IP                              |
 
 ## Vendor ids and old SOA paths
 
 - `vendorGeoIds(place)` (`server/soa/ids/geo.ts`): the vendor ids of a local record or a `searchGeoIdsByGeo` answer.
-- `mapGeoToSOAPath` (`helpers/geo.ts`, used only by `test/test-auto-detection.js`) and `mapSOAToGeoPath` (`helpers/path.ts`, no caller): left over, not for new code.
+- `mapGeoToSOAPath` (`helpers/geo.ts`, used only by `test/test-auto-detection.js`): left over, not for new code.

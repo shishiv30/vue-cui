@@ -57,13 +57,13 @@ export function regenerateSession(req): Promise<string> {
 			return;
 		}
 		const oldId = req.sessionID;
-		const { history, landingPage, landingUrl, anonymousId } = req.session;
+		const { landingPage, landingUrl, anonymousId } = req.session;
 		req.session.regenerate((error) => {
 			if (error) {
 				reject(error);
 				return;
 			}
-			Object.assign(req.session, { history, landingPage, landingUrl, anonymousId });
+			Object.assign(req.session, { landingPage, landingUrl, anonymousId });
 			resolve(oldId);
 		});
 	});
@@ -124,40 +124,10 @@ export default function (app) {
 	const withSession = session(sess);
 	app.use((req, res, next) => (isBot(req) ? next() : withSession(req, res, next)));
 
-	//session middleware of history
-	app.use(function (req, res, next) {
-		const MAX_VIEW_COUNT = 10;
-		// These carry the user's point or street: keep their urls out of the session.
-		if (!req.session || req.path === '/api/geo/locate' || req.path === '/api/geo/address') {
-			next();
-			return;
-		}
-		if (!req.session.history) {
-			req.session.history = [];
-		}
-
-		let pathname = req.path;
-		//if views more than MAX_VIEW_COUNT
-		let views = req.session.history;
-		let index = views.findIndex((e) => e.pathname === pathname);
-		if (index === -1) {
-			if (views.length >= MAX_VIEW_COUNT) {
-				views.shift();
-			}
-			views.push({ pathname: pathname, count: 1 });
-		} else {
-			//move to index item to end of the queue as it is the most recent
-			let temp = views.splice(index, 1)[0];
-			temp.count++;
-			views.push(temp);
-		}
-		req.session.history = views;
-		if (req.session.viewCount) {
-			req.session.viewCount++;
-		} else {
-			req.session.viewCount = 1;
-		}
-		if (!req.session.landingPage) {
+	// Where the visit began: the first page asked, not an API call. Sent with a lead.
+	app.use((req, _res, next) => {
+		const page = req.method === 'GET' && !/^\/api(\/|$)/i.test(req.path);
+		if (page && req.session && !req.session.landingPage) {
 			req.session.landingPage = req.path;
 			req.session.landingUrl = req.protocol + '://' + req.get('host') + req.originalUrl;
 		}

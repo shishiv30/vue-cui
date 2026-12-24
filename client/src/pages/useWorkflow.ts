@@ -15,6 +15,7 @@ import {
 } from '../../../helpers/workflow';
 import type { Result } from '../../../helpers/types/result';
 import { getResult, postJson } from '../utils/fetchJson';
+import { newId } from '../utils/newId';
 
 export interface WorkflowApi {
 	get: (id: string) => Promise<Result<{ state: WorkflowState | null }>>;
@@ -49,9 +50,6 @@ const serverApi: WorkflowApi = {
 
 const noUrl: WorkflowUrl = { push() {}, replace() {}, back() {} };
 
-const newRunId = () =>
-	Array.from(crypto.getRandomValues(new Uint32Array(3)), (n) => n.toString(36)).join('-');
-
 export function useWorkflow(
 	definition: WorkflowDefinition,
 	{ rules, submits }: { rules?: Record<string, Rule>; submits?: Record<string, Submit> },
@@ -60,7 +58,7 @@ export function useWorkflow(
 	const { id, version, start } = definition;
 	const known = (state: WorkflowState) => state.path.every((step) => definition.steps[step]);
 	const usable = !!saved && saved.version === version && known(saved);
-	const state = shallowRef(usable ? saved : startState(definition, newRunId()));
+	const state = shallowRef(usable ? saved : startState(definition, newId()));
 	const busy = ref(false);
 	/** '' | 'unavailable' (retry) | 'maybe' (sent or not: the user decides). */
 	const error = ref<'' | 'unavailable' | 'maybe'>('');
@@ -111,7 +109,7 @@ export function useWorkflow(
 			blocked.value = !replayed;
 			if (replayed) next = replayed;
 			else {
-				state.value = { ...startState(definition, newRunId()), revision: next.revision };
+				state.value = { ...startState(definition, newId()), revision: next.revision };
 				note.value = 'changed';
 				loads.value += 1;
 				return;
@@ -122,7 +120,7 @@ export function useWorkflow(
 			state.value = next;
 			note.value = reason;
 		} else {
-			state.value = startState(definition, newRunId());
+			state.value = startState(definition, newId());
 			// Something is stored but unreadable, or gone: delete it so that saving works.
 			wipe ||= !!loaded;
 			note.value = loaded || reason ? 'expired' : '';
@@ -218,7 +216,7 @@ export function useWorkflow(
 		back: () => moved(nav.back(), url.back),
 		goTo: (step: string) => moved(nav.goTo(step), url.push),
 		reset() {
-			nav.reset(newRunId());
+			nav.reset(newId());
 			clearMessages();
 			blocked.value = false;
 			wipe = true;

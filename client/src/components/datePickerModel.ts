@@ -1,3 +1,4 @@
+import { isDay } from '../../../helpers/validate';
 import { DAY_MS } from '../../../helpers/time';
 
 /**
@@ -60,10 +61,9 @@ function fromMs(ms: number) {
 
 /** Parts of a real `YYYY-MM-DD` day, else null (`2026-02-30` is null). */
 export function parseDate(text: string | undefined): DateParts | null {
-	const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text ?? '');
-	if (!match) return null;
-	const [year, month, day] = match.slice(1).map(Number);
-	return fromMs(toMs(year, month, day)) === text ? { year, month, day } : null;
+	if (!isDay(text)) return null;
+	const [year, month, day] = text!.split('-').map(Number);
+	return { year, month, day };
 }
 
 export function addDays(date: string, days: number): string {

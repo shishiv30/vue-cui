@@ -1,8 +1,7 @@
 /** One call to the user service (users and leads): nothing of the request is logged. */
-import { fail, ok, type ErrorCode, type Result } from '../../../helpers/types/result.js';
-import { fetchFromSoa } from '../client.js';
+import { fail, type ErrorCode, type Result } from '../../../helpers/types/result.js';
+import { requestSoa } from '../client.js';
 import config from '../config.js';
-import { upstreamFailure } from '../errors.js';
 
 export type CallOptions = {
 	body?: object;
@@ -18,12 +17,10 @@ export async function callUserService(
 	{ body, query, statuses }: CallOptions = {},
 ): Promise<Result<any>> {
 	if (!config.userApiDomain) return fail('unavailable');
-	let failed: { status?: number } | null = null;
-	const data = await fetchFromSoa(config.userApiDomain, method, path, {
+	return requestSoa(config.userApiDomain, method, path, {
 		body,
 		query,
+		statuses,
 		isPrivate: true,
-		onFail: (status?: number) => (failed = { status }),
 	});
-	return failed ? upstreamFailure((failed as { status?: number }).status, statuses) : ok(data);
 }

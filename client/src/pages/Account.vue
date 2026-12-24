@@ -127,22 +127,14 @@ import Article from '../components/Article.vue';
 import PageHeader from '../components/PageHeader.vue';
 import type { ArticleUiModel } from '../components/articleModel';
 import { mapPropertyToArticle } from '../../../helpers/article';
-import { isPhoneNumber } from '../../../helpers/validate';
+import { isPhoneNumber, phoneDigits } from '../../../helpers/validate';
 import type { Profile } from '../../../helpers/types/user';
 import { useAccountStore, usePropertyStore } from '../store';
 import { getResult, postJson } from '../utils/fetchJson';
 import FormField from './FormField.vue';
 import PageFooter from './PageFooter.vue';
 import { usePageHeader } from './usePageHeader';
-import {
-	ERROR_TEXT,
-	FIELD_TEXT,
-	failed,
-	fieldErrors,
-	focusError,
-	phoneDigits,
-	type FieldErrors,
-} from './formText';
+import { ERROR_TEXT, FIELD_TEXT, useFormErrors } from './formText';
 
 const store = usePropertyStore();
 const account = useAccountStore();
@@ -150,15 +142,14 @@ const header = usePageHeader();
 
 const profile = ref<Profile | null>(null);
 const profileState = ref<'idle' | 'saving' | 'error'>('idle');
-const profileError = ref('');
 const profileNote = ref('');
 const form = reactive({ firstName: '', lastName: '', phone: '' });
-const errors = ref<FieldErrors>({});
 const passwordBusy = ref(false);
 const passwordError = ref('');
 const passwordNote = ref('');
 const searchesFailed = ref(false);
 const profileEl = ref<HTMLElement | null>(null);
+const { errors, error: profileError, check, showFailure } = useFormErrors(profileEl);
 
 /** Favorites still hearted; a home without a listing keeps its card so it can be removed. */
 const cards = computed<ArticleUiModel[]>(() =>
@@ -181,12 +172,15 @@ function fill(next: Profile) {
 async function loadProfile() {
 	profileState.value = 'idle';
 	profileError.value = '';
-	const result = await getResult<{ profile: Profile }>('/api/profile/get');
+	const result = await account.callSignedIn(
+		getResult<{ profile: Profile }>('/api/profile/get'),
+		loadProfile,
+	);
+	if (!result) return;
 	if (result.ok) {
 		fill(result.data.profile);
 		return;
 	}
-	if (account.expired(result.error, loadProfile)) return;
 	profileState.value = 'error';
 	profileError.value = ERROR_TEXT[result.error.code];
 }
@@ -202,12 +196,8 @@ async function saveProfile() {
 		lastName: form.lastName.trim(),
 		phone: phoneDigits(form.phone),
 	};
-	profileError.value = '';
 	profileNote.value = '';
-	errors.value = failed({
-		phone: !!next.phone && !isPhoneNumber(next.phone) && FIELD_TEXT.phone,
-	});
-	if (Object.keys(errors.value).length) return void focusError(profileEl.value);
+	if (!check({ phone: !!next.phone && !isPhoneNumber(next.phone) && FIELD_TEXT.phone })) return;
 	// Changed fields only; the service has no way to clear one.
 	const changes = Object.fromEntries(
 		Object.entries(next).filter(
@@ -219,31 +209,32 @@ async function saveProfile() {
 		return;
 	}
 	profileState.value = 'saving';
-	const result = await postJson<{ profile: Profile }>('/api/profile/save', changes);
+	const result = await account.callSignedIn(
+		postJson<{ profile: Profile }>('/api/profile/save', changes),
+		loadProfile,
+	);
 	profileState.value = 'idle';
+	if (!result) return;
 	if (result.ok) {
 		fill(result.data.profile);
 		if (changes.firstName && store.user) store.user = { firstName: changes.firstName };
 		profileNote.value = 'Saved.';
 		return;
 	}
-	if (account.expired(result.error, loadProfile)) return;
-	errors.value = fieldErrors(result.error.fields);
-	profileError.value = ERROR_TEXT[result.error.code];
-	void focusError(profileEl.value);
+	showFailure(result.error);
 }
 
 async function changePassword() {
 	passwordError.value = '';
 	passwordNote.value = '';
 	passwordBusy.value = true;
-	const result = await postJson('/api/password/change');
+	const result = await account.callSignedIn(postJson('/api/password/change'), () => {});
 	passwordBusy.value = false;
+	if (!result) return;
 	if (result.ok) {
 		passwordNote.value = 'Sent. Check your email for the link.';
 		return;
 	}
-	if (account.expired(result.error, () => {})) return;
 	passwordError.value = ERROR_TEXT[result.error.code];
 }
 

@@ -71,7 +71,7 @@ Inside `server/soa/listing/`, `searchHousesByGeo` (`api.ts`) posts to `POST /lis
 | 4     | county + state              | `{county} {state}`              |
 | 5     | state                       | `{state}`                       |
 
-`/property/search` has no geo path. `property.beforeGet` uses `searchCityByIp`: geoip city+state when present, otherwise nearest `uscities` lat/lng from the Fuse city cache, otherwise search by IP lat/lng via `GET /listings/nearbysearch/v2`. Fuse city search is name-only; nearest-city uses the `lat`/`lng` fields on that same city list.
+`/property/search` has no geo path. `property.beforeGet` uses `searchCityByIpInfo`: geoip city+state when present, otherwise nearest `uscities` lat/lng from the Fuse city cache, otherwise search by IP lat/lng via `GET /listings/nearbysearch/v2`. Fuse city search is name-only; nearest-city uses the `lat`/`lng` fields on that same city list.
 
 `searchType` is `geo.type` uppercased. App types in `helpers/geo.ts` are `state`, `city`, `county`, `zipcode`, `neighborhood`, `address`, and `school`. There is no address branch in `getSearchInputByGeo`; an address geo falls through the table above or sends an empty `input`.
 

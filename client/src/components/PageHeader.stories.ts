@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import { expect, waitFor, within } from 'storybook/test';
 import { computed } from 'vue';
 import PageHeader from './PageHeader.vue';
+import { off, on } from '../utils/event';
 import {
 	headerMock,
 	type HeaderMenuItem,
@@ -98,7 +99,8 @@ const meta = {
 		},
 		menu: {
 			control: 'object',
-			description: 'Nav items. A children list renders a submenu.',
+			description:
+				'Nav items. A children list renders a submenu. An item with `action` is a button: the header closes its menu and emits `action.header` with `[root, action]` on the event bus.',
 			table: { category: 'props', type: { summary: 'HeaderMenuItem[]' } },
 		},
 		user: {
@@ -169,5 +171,17 @@ export const SignedIn: Story = {
 	render: Default.render,
 	play: async ({ canvas }) => {
 		await expect(canvas.getByText('Ann')).toHaveClass('header-user');
+	},
+};
+
+export const ActionItem: Story = {
+	args: { ...Default.args, menu: [{ text: 'Open panel', action: 'panel' }] },
+	render: Default.render,
+	play: async ({ canvas, userEvent }) => {
+		const sent: unknown[] = [];
+		on('action.header', (_root, action) => sent.push(action));
+		await userEvent.click(canvas.getByRole('button', { name: 'Open panel' }));
+		off('action.header');
+		await expect(sent).toEqual(['panel']);
 	},
 };

@@ -10,11 +10,13 @@
 | -------------------------------------------- | ---------------------------------------------------- |
 | `helpers/workflow.ts`                        | Types, moving logic, definition check. Pure          |
 | `data/workflows/<id>.json`                   | Definitions                                          |
-| `client/src/pages/Workflow.vue`              | Host: shows the step, actions, animation             |
+| `client/src/pages/Workflow.vue`              | Host: header, footer, which flow                     |
+| `client/src/pages/WorkflowRun.vue`           | Running flow: the step, actions, animation           |
 | `client/src/pages/useWorkflow.ts`            | Vue state, URL, saving                               |
 | `client/src/pages/workflows/<id>.ts`         | Components, rules and submit actions of one workflow |
 | `client/src/components/WorkflowProgress.vue` | Library component, with model, story and SCSS        |
 | `server/routes/api.workflow.ts`              | get, save, clear                                     |
+| `server/utils/workflowDefinition.ts`         | `data/workflows/<id>.json` by id                     |
 | `server/utils/workflowStore.ts`              | Session store, or `soa.workflow`                     |
 
 ```ts

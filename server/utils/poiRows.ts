@@ -8,29 +8,38 @@ import { logStep } from './requestLog.js';
 
 export type StatePoiRow = PoiRow & { state: string };
 
+const ROOT = path.join(process.cwd(), 'data/poi');
+const byFile = new Map<string, StatePoiRow[]>();
 let rows: StatePoiRow[] | null = null;
 let byId: Map<string, StatePoiRow> | null = null;
 
-/** Every row of the state POI packs (`data/poi/*.csv`) with its `state`, loaded once. */
+export const searchPoiFiles = () => readdirSync(ROOT).filter((f) => f.endsWith('.csv'));
+
+/** Rows of one state pack with its `state`, loaded once. */
+export function searchPoisByFile(file: string): StatePoiRow[] {
+	let found = byFile.get(file);
+	if (!found) {
+		const table = new CsvTable(readFileSync(path.join(ROOT, file), 'utf8'));
+		const state = file.slice(0, 2).toUpperCase();
+		// Sidecar aliases (data/poi-enrich, scripts/enrich.mjs), when there are any.
+		const aka = akaById(parseEnrich(readEnrichText('poi', state)));
+		found = table.rows.map(
+			(r) =>
+				({
+					...Object.fromEntries(POI_COLUMNS.map((c) => [c, readCell(table.get(r, c))])),
+					state,
+					aka: aka.get(readCell(table.get(r, 'id'))) || '',
+				}) as StatePoiRow,
+		);
+		byFile.set(file, found);
+	}
+	return found;
+}
+
+/** Every row of the state POI packs (`data/poi/*.csv`), loaded once. */
 export function allPoiRows(): StatePoiRow[] {
 	if (rows) return rows;
-	const root = path.join(process.cwd(), 'data/poi');
-	rows = readdirSync(root)
-		.filter((f) => f.endsWith('.csv'))
-		.flatMap((f) => {
-			const table = new CsvTable(readFileSync(path.join(root, f), 'utf8'));
-			const state = f.slice(0, 2).toUpperCase();
-			// Sidecar aliases (data/poi-enrich, scripts/enrich.mjs), when there are any.
-			const aka = akaById(parseEnrich(readEnrichText('poi', state)));
-			return table.rows.map(
-				(r) =>
-					({
-						...Object.fromEntries(POI_COLUMNS.map((c) => [c, readCell(table.get(r, c))])),
-						state,
-						aka: aka.get(readCell(table.get(r, 'id'))) || '',
-					}) as StatePoiRow,
-			);
-		});
+	rows = searchPoiFiles().flatMap(searchPoisByFile);
 	logStep('poi.rows.load', { rows: rows.length });
 	return rows;
 }
