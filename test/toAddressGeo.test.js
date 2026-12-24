@@ -99,11 +99,11 @@ test('no street: the zip geo, else the city geo, nothing invented', () => {
 
 test('listing row goes through mapAddressToGeo', () => {
 	const geo = mapAddressToGeo({
-		addressInfo: '101 Mel St',
+		street: '101 Mel St',
 		city: 'Winters',
 		state: 'TX',
 		county: 'Runnels County',
-		zipCode: '79567',
+		zipcode: '79567',
 	});
 	assert.deepEqual(geo, {
 		type: 'address',

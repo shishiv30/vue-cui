@@ -1,10 +1,5 @@
-import {
-	buildGeoIndex,
-	buildGeoPacks,
-	unpackGeoRows,
-	type GeoIndex,
-} from '../../helpers/geoQuery.js';
-import { getGeoData } from '../../data/index.js';
+import { buildGeoIndex, buildGeoPacks, unpackGeoRows, type GeoIndex } from './geoQuery.js';
+import { getGeoData } from '../data/index.js';
 
 let geoIndex: GeoIndex | null = null;
 

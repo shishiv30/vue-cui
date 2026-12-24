@@ -1,7 +1,8 @@
 /**
  * Shared by scripts/soa-fixtures.mjs (record) and test/soa.fixtures.test.js (replay).
  *
- * A fixture is `{ now, input, calls: [{ service, method, path, query, body, response }], output }`.
+ * A fixture is `{ now, input, calls: [{ service, method, path, query, body, response }], output }`;
+ * a call answered 404 also has `status`.
  * Upstream calls are matched by service + method + path + query + body, never by host.
  *
  * For stable output:
@@ -22,7 +23,7 @@ const POINT = { lat: '30.2672', lng: '-97.7431' };
 
 const page = (loader, path, query = {}) => ({ loader, path, query });
 
-/** `detail` and `boundary` get their ids from upstream data at record time (stored in `input`). */
+/** `detail*` and `boundary` get their ids from upstream data at record time (stored in `input`). */
 export const CASES = {
 	'search-city': page('search', '/property/tx/austin'),
 	'search-sold': page('search', '/property/tx/austin/sold'),
@@ -32,7 +33,11 @@ export const CASES = {
 		zoom: '13',
 	}),
 	'search-school': page('search', '/property/tx/austin/4820392_school'),
+	'search-rental': page('search', '/property/tx/austin/rentals'),
+	'search-open-house': page('search', '/property/tx/austin', { openhouse: 'true' }),
 	detail: page('detail', ''),
+	'detail-rental': page('detail', ''),
+	'detail-open-house': page('detail', ''),
 	trends: page('trends', '/property/trends/tx/austin'),
 	'section-market': { loader: 'market', query: { path: 'tx/austin' } },
 	'section-for-sale': { loader: 'forSale', query: POINT },

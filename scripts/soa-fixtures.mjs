@@ -18,6 +18,8 @@ import {
 
 const OUT = path.join(process.cwd(), 'test/fixtures/soa');
 const ITEMS = 3;
+/** Listings a detail case may try. */
+const SEEDS = 10;
 
 /* ---------- anonymise ---------- */
 
@@ -223,6 +225,11 @@ global.fetch = async (url, init) => {
 			...init,
 			...(init.body && { body: toReal(init.body) }),
 		});
+		// "Nothing there" is a real answer (a rental has no history): recorded as its status.
+		if (res.status === 404) {
+			calls.push({ ...call, status: 404, response: null });
+			return new Response('', { status: 404 });
+		}
 		if (!res.ok) throw new Error(`HTTP ${res.status}`);
 		const { parseSoaText } = await import('../server/soa/client.js');
 		const response = clean(call, parseSoaText(await res.text()));
@@ -230,22 +237,34 @@ global.fetch = async (url, init) => {
 		return new Response(JSON.stringify(response));
 	} catch (error) {
 		const reason = error.cause?.code || (/^HTTP \d+$/.test(error.message) ? error.message : '');
-		failures.push(`${call.service} ${call.method}: ${reason || error.name}`);
+		failures.push(
+			`${call.service} ${call.method} ${call.path.replace(/[0-9a-f-]{8,}/g, ':id')}: ${reason || error.name}`,
+		);
 		throw error;
 	}
 };
 
-/** Ids read from upstream data: the first Austin listing, and Austin's page boundary key. */
+/** Each detail case reads the first Austin listing of its search. */
+const DETAIL_SEEDS = {
+	detail: {},
+	'detail-rental': { propertyStatus: 'rental' },
+	'detail-open-house': { openhouse: true },
+};
+
+/**
+ * The inputs to try for a case, ids read from upstream data: listings for a detail case (some
+ * answer 404), and Austin's page boundary key.
+ */
 async function seed(name, input) {
-	if (name === 'detail') {
+	if (DETAIL_SEEDS[name]) {
 		const { soa } = await import('../server/soa/index.js');
-		const found = await soa.listing.searchHouse(
+		const found = await soa.listing.search(
 			{ type: 'city', city: 'austin', state: 'TX' },
-			{ size: ITEMS, index: 1 },
+			{ ...DETAIL_SEEDS[name], size: SEEDS, index: 1 },
 		);
-		const id = found?.listings?.[0]?.mlsPublicRecordAssociation?.id;
-		if (!id) throw new Error('no seed listing');
-		return { ...input, path: `/property/detail_${id}` };
+		const ids = (found?.listings ?? []).map((listing) => listing.propertyId);
+		if (!ids.length) throw new Error('no seed listing');
+		return ids.map((id) => ({ ...input, path: `/property/detail_${id}` }));
 	}
 	if (name === 'boundary') {
 		const result = await runCase(
@@ -258,9 +277,22 @@ async function seed(name, input) {
 		const key =
 			result?.state?.boundaryKey ?? getBoundaryKey(getGeoIds(geo, getGeoData())?.geo ?? geo);
 		if (!key) throw new Error('no boundary key');
-		return { ...input, key };
+		return [{ ...input, key }];
 	}
-	return input;
+	return [input];
+}
+
+async function record(name, input) {
+	calls = [];
+	failures = [];
+	const now = Date.now();
+	const output = await runCase(input, now);
+	if (failures.length) throw new Error(failures.join('; '));
+	if (!calls.length) throw new Error('no upstream call');
+	if (!output) throw new Error('empty output');
+	const text = `${JSON.stringify({ now, input, calls, output }, null, '\t')}\n`;
+	writeFileSync(path.join(OUT, `${name}.json`), text);
+	return `ok   ${name}: ${calls.length} call(s), ${Math.round(text.length / 1024)} KB`;
 }
 
 mkdirSync(OUT, { recursive: true });
@@ -268,17 +300,18 @@ const names = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys
 const report = [];
 for (const name of names) {
 	try {
-		const input = await seed(name, CASES[name]);
-		calls = [];
-		failures = [];
-		const now = Date.now();
-		const output = await runCase(input, now);
-		if (failures.length) throw new Error(failures.join('; '));
-		if (!calls.length) throw new Error('no upstream call');
-		if (!output) throw new Error('empty output');
-		const text = `${JSON.stringify({ now, input, calls, output }, null, '\t')}\n`;
-		writeFileSync(path.join(OUT, `${name}.json`), text);
-		report.push(`ok   ${name}: ${calls.length} call(s), ${Math.round(text.length / 1024)} KB`);
+		let error;
+		let line;
+		for (const input of await seed(name, CASES[name])) {
+			try {
+				line = await record(name, input);
+				break;
+			} catch (e) {
+				error = e;
+			}
+		}
+		if (!line) throw error;
+		report.push(line);
 	} catch (error) {
 		report.push(`FAIL ${name}: ${failures.join('; ') || error.message}`);
 		process.exitCode = 1;

@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import propertyConfig from '../server/controllers/property.js';
 import propertySitemap from '../server/controllers/propertySitemap.js';
 import { mapPropertyDetailToArticle } from '../helpers/article.js';
+import { toListing } from '../server/soa/listing/map.js';
 
 try {
 	process.loadEnvFile('.env.local');
@@ -68,7 +69,7 @@ describe('property.get', () => {
 	});
 
 	test('mapPropertyDetailToArticle keys align with Detail.vue sections', () => {
-		const detail = mapPropertyDetailToArticle(soaPureListing, { histories: [] });
+		const detail = mapPropertyDetailToArticle(toListing(soaPureListing), []);
 		assert.ok(detail);
 
 		for (const key of DETAIL_COMP_KEYS) {

@@ -41,6 +41,7 @@ import { loadPropertySearchPageState } from '../server/utils/propertyPageState.t
 import property from '../server/controllers/property.ts';
 import { sitemapBreadcrumb } from '../server/page/sitemapUi.ts';
 import { fromSoaFilter, toSoaFilter } from '../server/soa/listing/map.ts';
+import { toMarket } from '../server/soa/market/map.ts';
 
 const FIXTURE = new URL('./fixtures/links.json', import.meta.url);
 const UPDATE = process.env.UPDATE_LINKS === '1';
@@ -369,7 +370,9 @@ const PLACE = {
 addAll(
 	'market price links',
 	([list, geo]) =>
-		mapMarket({ [list]: STATS }, geo, '/property/tx/austin').priceLinks.map((link) => link.href),
+		mapMarket(toMarket({ [list]: STATS }), geo, '/property/tx/austin').priceLinks.map(
+			(link) => link.href,
+		),
 	{
 		city: ['dailyCityStatisticsList', PLACE],
 		zip: ['dailyZipcodeStatisticsList', PLACE],

@@ -3,7 +3,11 @@
  */
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mapMarket, mapTrends } from '../helpers/market.js';
+import * as ui from '../helpers/market.js';
+import { toMarket } from '../server/soa/market/map.js';
+
+const mapMarket = (raw, geo, path) => ui.mapMarket(toMarket(raw), geo, path);
+const mapTrends = (raw, geo) => ui.mapTrends(toMarket(raw), geo);
 
 function stat(monthYear, listPrice, extra = {}) {
 	return {

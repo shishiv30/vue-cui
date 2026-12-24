@@ -6,14 +6,10 @@ import marketText from '../data/comps/market.js';
 import { formatNumber, formatShortNumber } from './format';
 import { getPathByGeo } from './geo.js';
 import { buildLink } from './searchLink';
+import type { Market, MarketMonth } from './types/market';
 
 /** Most local geo first: the section describes the first geo that has data. */
-const LISTS = [
-	['dailyNeighborhoodStatisticsList', 'neighborhood'],
-	['dailyZipcodeStatisticsList', 'zipcode'],
-	['dailyCityStatisticsList', 'city'],
-	['dailyCountyStatisticsList', 'county'],
-];
+const AREAS = ['neighborhood', 'zipcode', 'city', 'county'] as const;
 
 const MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 
@@ -43,37 +39,35 @@ function fill(template: string, values: Record<string, string>) {
 }
 
 /**
- * @param raw - dpp-data3 response
+ * @param data - months by area (`soa.market.getMarketData`)
  * @param geo - standard geo object; its neighborhood / zipcode / city / county are the names
  * @param path - search page path for the price links, e.g. `/property/tx/austin`
  * @returns `{ title, month, tiles, priceLinks, faq }`, or null when no geo has data.
  */
-export function mapMarket(raw: any, geo: Record<string, any>, path: string) {
-	const found = LISTS.map(([key, field]) => ({ list: raw?.[key], field, name: geo?.[field] })).find(
-		(item) => Array.isArray(item.list) && item.list.length > 0 && item.name,
+export function mapMarket(data: Market | null, geo: Record<string, any>, path: string) {
+	const found = AREAS.map((field) => ({ list: data?.[field], field, name: geo?.[field] })).find(
+		(item) => item.list?.length && item.name,
 	);
 	if (!found) {
 		return null;
 	}
-	const first = found.list[0];
-	const last = found.list[found.list.length - 1];
-	const listPrice = last.allTypeMedianListPrice;
+	const list = found.list as MarketMonth[];
+	const first = list[0];
+	const last = list[list.length - 1];
+	const listPrice = last.listPrice as number;
 	if (!(listPrice > 0)) {
 		return null;
 	}
-	const change = first.allTypeMedianListPrice
-		? Math.round((listPrice / first.allTypeMedianListPrice - 1) * 100)
-		: 0;
+	const change = first.listPrice ? Math.round((listPrice / first.listPrice - 1) * 100) : 0;
 	// A missing or zero upstream number is left out: its tile and FAQ entry are dropped.
-	const count = (value: number) => (value > 0 ? formatNumber(Math.round(value)) : '');
+	const count = (value = 0) => (value > 0 ? formatNumber(Math.round(value)) : '');
 	const values: Record<string, string> = {
 		name: found.name,
-		month: monthText(last.monthYear),
+		month: monthText(last.month),
 		listPrice: money(listPrice),
-		pricePerSqft:
-			last.allTypeMedianPricePerSqftHouse > 0 ? money(last.allTypeMedianPricePerSqftHouse) : '',
-		dom: count(last.allTypeMedianDom),
-		inventory: count(last.allTypeTotalInventory),
+		pricePerSqft: last.pricePerSqft! > 0 ? money(last.pricePerSqft!) : '',
+		dom: count(last.daysOnMarket),
+		inventory: count(last.inventory),
 		change: change === 0 ? 'unchanged' : `${change > 0 ? 'up' : 'down'} ${Math.abs(change)}%`,
 	};
 	const complete = (text: string) =>
@@ -104,30 +98,30 @@ export function mapMarket(raw: any, geo: Record<string, any>, path: string) {
 }
 
 const TREND_METRICS = [
-	{ title: 'Median list price', key: 'allTypeMedianListPrice', money: true },
-	{ title: 'Days on market', key: 'allTypeMedianDom', money: false },
-	{ title: 'Price per sq ft', key: 'allTypeMedianPricePerSqftHouse', money: true },
-	{ title: 'Inventory', key: 'allTypeTotalInventory', money: false },
+	{ title: 'Median list price', key: 'listPrice' as const, money: true },
+	{ title: 'Days on market', key: 'daysOnMarket' as const, money: false },
+	{ title: 'Price per sq ft', key: 'pricePerSqft' as const, money: true },
+	{ title: 'Inventory', key: 'inventory' as const, money: false },
 ];
 
 /**
- * dpp-data3 → trend bars: one block per metric, one line per geo that has data (neighborhood,
+ * Market months → trend bars: one block per metric, one line per geo that has data (neighborhood,
  * zip, city, county), up to 6 months each. `percent` is the bar width against the metric's
  * largest value. Months with no value are left out; a metric with no rows is dropped.
  * @returns blocks `{ title, lines: [{ label, rows: [{ month, value, percent }] }] }`, or null.
  */
-export function mapTrends(raw: any, geo: Record<string, any>) {
-	const geoLines = LISTS.map(([key, field]) => ({ list: raw?.[key], name: geo?.[field] })).filter(
-		(item) => Array.isArray(item.list) && item.list.length > 0 && item.name,
+export function mapTrends(data: Market | null, geo: Record<string, any>) {
+	const geoLines = AREAS.map((field) => ({ list: data?.[field], name: geo?.[field] })).filter(
+		(item) => item.list?.length && item.name,
 	);
 	const blocks = TREND_METRICS.map((metric) => {
 		const lines = geoLines.map((item) => ({
 			label: item.name,
-			points: item.list
+			points: (item.list as MarketMonth[])
 				.slice(-6)
-				.filter((stat: any) => stat[metric.key] > 0)
-				.map((stat: any) => ({
-					month: monthText(stat.monthYear).split(' ')[0],
+				.filter((stat) => stat[metric.key]! > 0)
+				.map((stat) => ({
+					month: monthText(stat.month).split(' ')[0],
 					number: stat[metric.key] as number,
 				})),
 		}));

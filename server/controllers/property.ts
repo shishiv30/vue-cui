@@ -141,15 +141,15 @@ export default {
 			const found = await locateGeo(payload.ipPoint.lat, payload.ipPoint.lng);
 			geo = (found?.exact && found.city) || geo;
 		}
-		let listingRaw = null;
-		let historiesRaw = null;
+		let listing = null;
+		let history = null;
 		if (payload.listingCity) {
 			// Listing first: its address decides the search geo (one extra upstream round trip).
-			[listingRaw, historiesRaw] = await Promise.all([
-				soa.listing.getPropertyListingInfoById(prId),
-				soa.listing.getPropertyHistoryById(prId),
+			[listing, history] = await Promise.all([
+				soa.listing.getListing(prId),
+				soa.listing.getHistory(prId),
 			]);
-			const meta = apiDataToUiData(listingRaw, historiesRaw, null).detail?.metadata;
+			const meta = apiDataToUiData(listing, history, null).detail?.metadata;
 			// Zip search (smaller area, more likely to hold the listing); city when there is no zip.
 			const listGeoPath = meta?.geo?.zipcode
 				? getZipcodePath(meta.geo.zipcode, meta.geo.state)
@@ -171,7 +171,7 @@ export default {
 		// prId is the propertyId from `detail_<propertyId>`.
 		const geoIds = getGeoIds(geo, getGeoData());
 		const sections = getGeoSections(geo, geoIds);
-		const fetchListing = prId && !listingRaw;
+		const fetchListing = prId && !listing;
 		// `?poi[]=`: a POI has no boundary (a school has one), so the geo or map search stays and
 		// the POI is a pin + heading. A school search sets geo.poi itself.
 		const poiRow = geo?.type !== 'school' && payload.poiId ? poiById(payload.poiId) : null;
@@ -186,18 +186,14 @@ export default {
 					type: 'poi',
 				}
 			: null;
-		let nearbyRaw;
-		[nearbyRaw, listingRaw, historiesRaw] = await Promise.all([
-			geo || roam ? soa.listing.searchHouse(geo, filter) : Promise.resolve(null),
-			fetchListing ? soa.listing.getPropertyListingInfoById(prId) : Promise.resolve(listingRaw),
-			fetchListing ? soa.listing.getPropertyHistoryById(prId) : Promise.resolve(historiesRaw),
+		let nearby;
+		[nearby, listing, history] = await Promise.all([
+			geo || roam ? soa.listing.search(geo, filter) : Promise.resolve(null),
+			fetchListing ? soa.listing.getListing(prId) : Promise.resolve(listing),
+			fetchListing ? soa.listing.getHistory(prId) : Promise.resolve(history),
 		]);
 
-		const { detail, articles, articleTotalCount } = apiDataToUiData(
-			listingRaw,
-			historiesRaw,
-			nearbyRaw,
-		);
+		const { detail, articles, articleTotalCount } = apiDataToUiData(listing, history, nearby);
 
 		const filterFields = buildFilterFields(filter);
 		const header = headerData();

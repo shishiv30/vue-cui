@@ -21,13 +21,17 @@ One step per commit. The app works after each step. Run `npm test` and `npm run 
 
 SOA-01 is built: every user or lead call passes `isPrivate: true` to `fetchFromSoa`. Its curl then hides the body, query values and ids. All other calls hide secret and personal fields by name.
 
-SOA-03 is built: `npm run fixtures:soa` records 10 cases (needs the upstream), `test/soa.fixtures.test.js` replays them offline. The output also uses local school and geo data: record again after a data sync, never to hide a failing refactor. Not covered yet: rentals and open houses. Add them before SOA-08.
+SOA-03 is built: `npm run fixtures:soa` records 10 cases (needs the upstream), `test/soa.fixtures.test.js` replays them offline. The output also uses local school and geo data: record again after a data sync, never to hide a failing refactor. Rentals and open houses are covered (14 cases).
 
 SOA-04 is built: `server/utils/requestLog.ts` holds the log. The SOA client adds its curls with `addSoaCurl`.
 
-SOA-05 is built: `server/soa/config.ts` and `client.ts`. `server/controllers/realestate.ts` only re-exports until SOA-09.
+SOA-05 is built: `server/soa/config.ts` and `client.ts`.
 
 SOA-06 is built: `soa.market`, `soa.boundary` and `soa.listing`. The routes keep only HTTP; local boundary files and their cache are in `server/utils/geoBoundary.ts`. Two unused filter functions were deleted.
+
+SOA-08 is built: `listing/map.ts` returns `Listing`, `market/map.ts` returns `Market` (`helpers/types/`). The app calls `soa.listing.search`, `getListing`, `getHistory`, `getNearby`, `getNearbySold`; the raw calls serve `/api/soa/property/*` only.
+
+SOA-09 is built: `test/soa.boundary.test.js` (words, imports, allow-list) runs with `npm test`; CI is `.github/workflows/test.yml`.
 
 ## Rules while moving
 

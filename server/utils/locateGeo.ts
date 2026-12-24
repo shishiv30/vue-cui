@@ -19,7 +19,7 @@ import { inRing } from '../../helpers/stateBoundary.js';
 import type { Geo } from '../../helpers/types/geo.js';
 import { getGeoData } from '../../data/index.js';
 import config from '../config.js';
-import { getGeoIndex } from './geoIndex.js';
+import { getGeoIndex } from '../../helpers/geoIndex.js';
 import { logStep } from './requestLog.js';
 
 const KINDS = ['state', 'county', 'city', 'zipcode', 'neighborhood'] as const;

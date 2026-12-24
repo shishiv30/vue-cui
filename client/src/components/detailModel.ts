@@ -67,7 +67,7 @@ export interface DetailSummary {
 export interface PropertyDetailModel {
 	/** Property id and listing geo (`mapAddressToGeo`); the geo point feeds the geo sections below the fold. */
 	metadata?: {
-		/** Property record id (`mlsPublicRecordAssociation.id`), also the `detail_<id>` URL segment. */
+		/** Property record id (`Listing.propertyId`), also the `detail_<id>` URL segment. */
 		propertyId?: string;
 		geo?: { lat?: number; lng?: number; zipcode?: string; state?: string } | null;
 	};

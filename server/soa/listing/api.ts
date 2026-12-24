@@ -6,7 +6,16 @@ import { logStep } from '../../utils/requestLog.js';
 import { getLocalSchool } from '../../utils/schoolRows.js';
 import { fetchFromSoa } from '../client.js';
 import config from '../config.js';
-import { fromSoaFilter, getSearchHousePayload, toSoaFilter, withLocation } from './map.js';
+import {
+	fromSoaFilter,
+	getSearchHousePayload,
+	toHistory,
+	toListing,
+	toListings,
+	toListingSearch,
+	toSoaFilter,
+	withLocation,
+} from './map.js';
 
 export { fromSoaFilter };
 
@@ -53,12 +62,32 @@ export async function getPropertyListingInfoById(propertyId, queryParams = {}) {
 
 const SCHOOL_NEARBY_MILES = 5;
 
+/* What the app calls: our words in, `helpers/types/listing.ts` out. null = the call failed. */
+
 /** Listings of a geo. `filter`: our words (helpers/filter.ts). */
-export async function searchHouse(geo, filter = null, query = {}) {
-	return searchHouseBySoa(geo, filter && toSoaFilter(filter), query);
+export async function search(geo, filter = null) {
+	return toListingSearch(await searchHouseBySoa(geo, filter && toSoaFilter(filter)));
 }
 
-/** The same with upstream fields: only for the public `/api/soa/property/searchHouse` route. */
+export async function getListing(propertyId) {
+	return toListing(await getPropertyListingInfoById(propertyId));
+}
+
+export async function getHistory(propertyId) {
+	return toHistory(await getPropertyHistoryById(propertyId));
+}
+
+/** Homes for sale around a point (`lat`, `lng`, `size`). */
+export async function getNearby(point) {
+	return toListings((await getNearbyForSaleHouseByLocation(point))?.listings);
+}
+
+export async function getNearbySold(point) {
+	return toListings(await getNearbySoldHouseByLocation(point));
+}
+
+/* Upstream fields in and out: for the public `/api/soa/property/*` routes. */
+
 export async function searchHouseBySoa(geo, filter = null, query = {}) {
 	if (geo?.type === 'school' && geo.schoolId) {
 		// Our school ids are 7 digits (helpers/schoolId.ts); anything else matches no school.

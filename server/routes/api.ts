@@ -13,7 +13,7 @@ import { findGeoByPath, getGeoByPath, getStatesForSitemap } from '../../helpers/
 import { findGeoImage, toGeoPhoto } from '../../helpers/geoImage.js';
 import config from '../config.js';
 import { buildGeoPacks, GEO_PACK_FORMAT } from '../../helpers/geoQuery.js';
-import { getGeoIndex } from '../utils/geoIndex.js';
+import { getGeoIndex } from '../../helpers/geoIndex.js';
 import { locateGeo, toPoint } from '../utils/locateGeo.js';
 import { sendResult } from '../utils/sendResult.js';
 import { fail, ok } from '../../helpers/types/result.js';
@@ -466,7 +466,7 @@ router.get('/property/detail/:prId', async (req, res) => {
  *     summary: Property search by geo path (JSON)
  *     description: |
  *       Resolves a Pure geo path via `getGeoByPath`, searches nearby listings through SOA
- *       (`searchHouse` with the request query via `getFilterByQuery`), and returns article cards for the property SPA (`mapSOADataListToArticles`).
+ *       (`soa.listing.search` with the request query via `getFilterByQuery`), and returns article cards for the property SPA (`mapListingsToArticles`).
  *       Same listing data as the property HTML search page; path uses our geo format (not SOA slugs).
  *     parameters:
  *       - in: path
@@ -507,7 +507,7 @@ router.get('/property/detail/:prId', async (req, res) => {
  *                     properties:
  *                       metadata:
  *                         type: object
- *                         description: SOA Pure metadata from `mapSOADataToMetadata`
+ *                         description: Listing metadata (helpers/types/listing.ts)
  *                       img:
  *                         type: string
  *                         description: First listing photo URL (preview)

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { apiDataToUiData, uiPayloadToPayload } from '../server/page/mapProperty.ts';
 import { propertySearchUi } from '../server/routes/api.ts';
 import { loadPropertySitemapPageState } from '../server/utils/propertyPageState.ts';
+import { toListing, toListingSearch } from '../server/soa/listing/map.ts';
 
 const listing = {
 	address: {
@@ -27,7 +28,7 @@ const listing = {
 
 describe('property uiData mappers', () => {
 	test('uiPayloadToPayload keeps geo, prId, and filter', () => {
-		const filter = { minBed: 2 };
+		const filter = { bed: { min: 2 } };
 		const mapped = uiPayloadToPayload({ geo: { type: 'city' }, prId: 'abc', filter });
 		assert.equal(mapped.prId, 'abc');
 		assert.equal(mapped.filter, filter);
@@ -36,12 +37,9 @@ describe('property uiData mappers', () => {
 
 	test('apiDataToUiData maps a listing and nearby rows without the network', () => {
 		const ui = apiDataToUiData(
-			listing,
-			{ histories: [] },
-			{
-				listings: [listing],
-				totalCount: 1,
-			},
+			toListing(listing),
+			[],
+			toListingSearch({ listings: [listing], totalCount: 1 }),
 		);
 		assert.ok(ui.detail);
 		assert.ok(ui.detail.metadata);

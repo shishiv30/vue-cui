@@ -74,10 +74,10 @@ test('vue ssr search map toggle and map view (DS-18)', async () => {
 		const geo = mapAddressToGeo({
 			state: 'TX',
 			city: 'Austin',
-			zipCode: '78701',
-			addressInfo: '1 Main St',
-			latitude: 30.3,
-			longitude: -97.7,
+			zipcode: '78701',
+			street: '1 Main St',
+			lat: 30.3,
+			lng: -97.7,
 		});
 		assert.equal(geo.lat, 30.3);
 		assert.equal(geo.lng, -97.7);

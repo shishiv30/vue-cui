@@ -7,7 +7,7 @@ import {
 	getGeoCityByCityState,
 } from '../helpers/geo.js';
 import { nearestGeo, type GeoIndex } from './geoQuery.js';
-import { getGeoIndex } from '../server/utils/geoIndex.js';
+import { getGeoIndex } from './geoIndex.js';
 import { getGeoData } from '../data/index.js';
 
 /** Skip cities farther than this (degrees, ~50 miles at mid-latitudes). */

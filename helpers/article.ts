@@ -7,11 +7,12 @@ import { parseFilter } from './filterFormat';
 import { gradesLabel, schoolHref } from './schoolSearch';
 import type { SchoolRow } from './schoolSync';
 import {
+	mapHistoriesToDatelist,
 	mapHistoryRowsToTimelineComp,
 	mapOpenHousesToComp,
-	mapSOADataToMetadata,
 	normalizeGroupedFeatures,
 } from './property.js';
+import type { HistoryEntry, Listing } from './types/listing';
 
 /** A pin farther than this (degrees, ~55 km) from the page's median pin is bad position data. */
 const PIN_OUTLIER_DEGREES = 0.5;
@@ -73,26 +74,16 @@ export function mapGroupedFeaturesToFields(groupedFeatures: any) {
 	return fields;
 }
 
-/**
- * @param {unknown} soaListings
- * @returns {object[]}
- */
-export function mapSOADataListToArticles(soaListings: any) {
-	if (!Array.isArray(soaListings)) {
-		return [];
-	}
-	return soaListings
-		.map(mapSOADataToMetadata)
-		.filter(Boolean)
-		.map((meta) => mapPropertyToArticle(meta));
+export function mapListingsToArticles(listings: Listing[] | null | undefined) {
+	return (listings ?? []).map((meta) => mapPropertyToArticle(meta));
 }
 
 /**
  * Listing cards for the client: the card fields plus `pin` (map position and price). The raw
  * `metadata` (photos, attributes, agent fields; ~2.5 KB a card) stays on the server.
  */
-export function mapSOADataListToCards(soaListings: any) {
-	const cards = mapSOADataListToArticles(soaListings).map(({ metadata, ...card }) => {
+export function mapListingsToCards(listings: Listing[] | null | undefined) {
+	const cards = mapListingsToArticles(listings).map(({ metadata, ...card }) => {
 		const geo = metadata?.geo;
 		const pin =
 			typeof geo?.lat === 'number' && typeof geo?.lng === 'number'
@@ -262,7 +253,7 @@ function getStatusAttrs(property: any) {
 /**
  * Map normalized property metadata to the article card shape used by the `Article` component.
  *
- * @param {object} property — metadata from `mapSOADataToMetadata`
+ * @param {object} property — a `Listing`
  * @returns {object}
  */
 export function mapPropertyToArticle(property: any, isFull = false) {
@@ -345,11 +336,9 @@ export function mapRecordToComp(fields: any, heading = 'Facts') {
 }
 
 /**
- * Map SOA listing (+ optional histories) to the detail models rendered by `Detail.vue`.
+ * A listing (+ optional history) to the detail models rendered by `Detail.vue`.
  *
  * @see docs/listing-data-pipeline.md (map: listing-pipeline)
- * @param {object|null|undefined} soaListing — raw SOA listing
- * @param {unknown} [historiesRaw]
  * @returns {object|null}
  */
 const NA = '-';
@@ -396,11 +385,16 @@ export function mapDetailSummary(metadata: any) {
 	};
 }
 
-export function mapPropertyDetailToArticle(soaListing: any, historiesRaw: any = null) {
-	const metadata = mapSOADataToMetadata(soaListing, historiesRaw);
-	if (!metadata || !metadata.listingUrl) {
+export function mapPropertyDetailToArticle(
+	listing: Listing | null | undefined,
+	history: HistoryEntry[] | null = null,
+) {
+	if (!listing?.listingUrl) {
 		return null;
 	}
+	const metadata: Listing = history
+		? { ...listing, histories: mapHistoriesToDatelist(history) }
+		: listing;
 	const card = mapPropertyToArticle(metadata, true);
 	const attrs = Array.isArray(card.attrs) ? card.attrs.slice() : [];
 	const geo = metadata.geo;
@@ -431,7 +425,7 @@ export function mapPropertyDetailToArticle(soaListing: any, historiesRaw: any = 
 }
 
 /**
- * SEO fields for a property detail page from metadata + comp models (no raw SOA listing).
+ * SEO fields for a property detail page from metadata + comp models (no upstream listing).
  *
  * @param {object} detail — result of `mapPropertyDetailToArticle`
  * @returns {{ title: string, description: string, desc: string, keywords: string }|null}
