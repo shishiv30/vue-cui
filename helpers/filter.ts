@@ -62,6 +62,8 @@ const ON_MARKET_FLAGS = ['construction', 'openhouse'];
 
 /** Property search filters in our words, in the order they are written. */
 export const PROPERTY_FIELDS: FilterField[] = [
+	// first: POI links write it right after the map box
+	{ key: 'poi', kind: 'ids' },
 	...RANGES.map(({ key }): FilterField => ({ key, kind: 'range' })),
 	{ key: 'propertyType', kind: 'many', values: [...PROPERTY_TYPES, 'townhouse'] },
 	{
@@ -76,7 +78,6 @@ export const PROPERTY_FIELDS: FilterField[] = [
 	{ key: 'order', kind: 'one', values: ['asc', 'desc'], exact: true },
 	{ key: 'size', kind: 'number' },
 	{ key: 'index', kind: 'number' },
-	{ key: 'poi', kind: 'ids' },
 ];
 
 function isOffMarket(status: any) {
