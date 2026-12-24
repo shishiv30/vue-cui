@@ -9,6 +9,7 @@ export const ERROR_STATUS = {
 	wrong_login: 401,
 	login_required: 401,
 	not_allowed: 403,
+	not_activated: 403,
 	not_found: 404,
 	already_exists: 409,
 	use_google: 409,

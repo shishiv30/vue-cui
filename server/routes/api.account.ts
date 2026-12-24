@@ -17,7 +17,7 @@ import { sendResult } from '../utils/sendResult.js';
 import { logStep } from '../utils/requestLog.js';
 import { moveWorkflows } from '../utils/workflowStore.js';
 import { fail, ok, type Result } from '../../helpers/types/result.js';
-import type { SessionUser } from '../../helpers/types/user.js';
+import type { PendingActivation, SessionUser } from '../../helpers/types/user.js';
 import {
 	isCode,
 	isEmail,
@@ -31,6 +31,8 @@ type AccountSession = {
 	user?: SessionUser;
 	/** The code or link this session asked for: only it may finish. */
 	codeRequest?: { email: string };
+	/** An account of this session that waits for activation: for the email only. */
+	activationId?: string;
 };
 type AccountRequest = Request & { session?: AccountSession; sessionID: string };
 
@@ -86,15 +88,22 @@ export function createAccountRouter() {
 		};
 	}
 
-	/** Every way in ends here: a new session id, then the user. */
+	/**
+	 * Every way in ends here: a new session id, then the user. An account that is not activated
+	 * signs nobody in.
+	 */
 	async function signIn(
 		req: AccountRequest,
-		search: () => Promise<Result<SessionUser>>,
+		search: () => Promise<Result<SessionUser | PendingActivation>>,
 	): Promise<Result<unknown>> {
 		// Bots have no session: nothing is asked upstream for them.
 		if (!req.session) return fail('not_allowed');
 		const result = await search();
 		if (!result.ok) return result;
+		if ('activationId' in result.data) {
+			req.session.activationId = result.data.activationId;
+			return fail('not_activated');
+		}
 		const oldId = await regenerateSession(req);
 		moveWorkflows(oldId, req.sessionID);
 		req.session!.user = result.data;
@@ -143,6 +152,7 @@ export function createAccountRouter() {
 	 *     responses:
 	 *       200: { description: "`{ user }`" }
 	 *       401: { description: wrong_login }
+	 *       403: { description: "not_activated: check the email" }
 	 *       409: { description: use_google }
 	 *       429: { description: too_many }
 	 *       503: { description: unavailable }
@@ -262,20 +272,60 @@ export function createAccountRouter() {
 	 * @openapi
 	 * /password/change:
 	 *   post:
-	 *     summary: Change the password (`oldPassword, password`). Upstream not known yet.
+	 *     summary: Email the signed-in user a link to set a new password. Send `{}` as JSON.
 	 *     responses:
+	 *       200: { description: "`{ ok: true }`" }
 	 *       401: { description: login_required }
+	 *       429: { description: too_many }
 	 *       503: { description: unavailable }
 	 *     tags: [Account]
 	 */
 	post(
 		'/password/change',
 		'passwordChange',
-		5,
-		{ oldPassword: password, password: newPassword },
-		(req) => soa.user.changePassword(sessionUserId(req)!, req.body.oldPassword, req.body.password),
+		3,
+		{},
+		async (req) => {
+			const address = req.session!.user!.email;
+			return address ? soa.user.sendOwnPasswordReset(address) : fail('unavailable');
+		},
 		{ signed: true },
 	);
+
+	/**
+	 * @openapi
+	 * /account/activate:
+	 *   post:
+	 *     summary: Activate an account with the emailed `token`. Signs nobody in.
+	 *     responses:
+	 *       200: { description: "`{ ok: true }`" }
+	 *       400: { description: code_expired }
+	 *       403: { description: "not_activated: failed, this session can ask for a new email" }
+	 *     tags: [Account]
+	 */
+	post('/account/activate', 'activate', 10, { token }, async (req) => {
+		const result = await soa.user.activateByToken(req.body.token);
+		if (result.ok) delete req.session?.activationId;
+		else if (result.error.code === 'code_expired' && req.session?.activationId) {
+			return fail('not_activated');
+		}
+		return result;
+	});
+
+	/**
+	 * @openapi
+	 * /activation/send:
+	 *   post:
+	 *     summary: Send the activation email again. Send `{}` as JSON.
+	 *     responses:
+	 *       200: { description: "`{ ok: true }`, also when this session waits for none" }
+	 *       429: { description: too_many }
+	 *     tags: [Account]
+	 */
+	post('/activation/send', 'activationSend', 3, {}, async (req) => {
+		const userId = req.session?.activationId;
+		return userId ? soa.user.sendActivation(userId) : ok(undefined);
+	});
 
 	/**
 	 * @openapi

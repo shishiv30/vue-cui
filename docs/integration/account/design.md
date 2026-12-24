@@ -10,8 +10,23 @@ Built, not tested against the real service. Contract and points to confirm: [doc
 
 - Routes: `server/routes/api.account.ts` (sign in, password, code, profile), `server/routes/api.saved.ts` (favorites, saved searches). Adapter `server/soa/user/`.
 - Every POST: `guard()`; every answer `private, no-store`. Login: new session id, workflows move along.
-- A code or link finishes only in the session that asked. The link page is `/?token=...`: the UI must post it to `/api/code/link` (or `/api/password/reset`), remove it from the address bar and send no referrer.
-- Waits: all UI, Google, password change (no known upstream call), favorite ids in page state.
+- A code or sign-in link finishes only in the session that asked.
+- Change password = an email with a link, to the session's address (`/account` has one button).
+- Not activated (sign-up or login): "Check your email", "Send again". The account id for that mail stays in the session.
+- Favorites: ids for every heart; listings for the first 24, loaded from the property service.
+- Waits: Google, favorite listings past 24.
+
+## Email links
+
+The user service must send these shapes. Any page path of the site works.
+
+| Link                                           | What the page does                                                |
+| ---------------------------------------------- | ----------------------------------------------------------------- |
+| `{site}/any-path?reset=TOKEN`                  | Opens "new password"; the user submits; stays on the page         |
+| `{site}/any-path?active=TOKEN&returnUrl=/path` | Activates at once (a `POST` by the page), toast, then `returnUrl` |
+| `{site}/?token=TOKEN`                          | Sign-in link; one click signs in                                  |
+
+The server cuts `token`, `reset` and `active` off every page request (`server/middleware/linkToken.ts`); the page removes them from the address bar. `returnUrl` only leads to this site (`getReturnPathByUrl`, `helpers/url.ts`). Activation signs nobody in.
 
 ## Pieces
 

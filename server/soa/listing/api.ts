@@ -77,8 +77,8 @@ export async function searchListingById(propertyId) {
 	return toListing(await searchPropertyListingInfoById(propertyId));
 }
 
-/** The zipcode of a listing, `ok(null)` when it has none; a failure when the service is down. */
-export async function searchZipcodeById(propertyId) {
+/** Where a listing is, `ok(null)` without a zipcode; a failure when the service is down. */
+export async function searchPlaceById(propertyId) {
 	let failed = null;
 	const onFail = (status) => (failed = { status });
 	const raw = await searchPropertyListingInfoById(propertyId, {}, { onFail }).catch(() => {
@@ -86,8 +86,11 @@ export async function searchZipcodeById(propertyId) {
 		return null;
 	});
 	if (failed) return failed.status === 404 ? ok(null) : upstreamFailure(failed.status);
-	const zipcode = String(toAddress(raw?.address)?.zipcode ?? '');
-	return /^\d{5}$/.test(zipcode) ? ok(zipcode) : ok(null);
+	const address = toAddress(raw?.address);
+	const zipcode = String(address?.zipcode ?? '');
+	return /^\d{5}$/.test(zipcode)
+		? ok({ zipcode, state: address.state, city: address.city, street: address.street })
+		: ok(null);
 }
 
 export async function searchHistoryById(propertyId) {

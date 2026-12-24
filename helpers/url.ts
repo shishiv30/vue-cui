@@ -113,3 +113,45 @@ export function mapCoordsQuery(
 	const point = (p: MapPoint) => `${p.lat.toFixed(4)},${p.lng.toFixed(4)}`;
 	return { ne: point(bounds.ne), sw: point(bounds.sw), zoom: String(Math.round(zoom)) };
 }
+
+/** A path of this site: one leading slash, no backslash or control character. */
+const isLocalPath = (path: string) =>
+	// eslint-disable-next-line no-control-regex
+	/^\/(?!\/)/.test(path) && !/[\u0000-\u001F\u007F\\]/.test(path);
+
+function decode(text: string) {
+	try {
+		return decodeURIComponent(text);
+	} catch {
+		return null;
+	}
+}
+
+/**
+ * Where a `returnUrl` may lead: a relative path, or a url of `appHost` reduced to its path.
+ * Also checked as decoded. Anything else → null.
+ */
+export function getReturnPathByUrl(url: unknown, appHost: string): string | null {
+	if (typeof url !== 'string' || url.length > 2000) return null;
+	try {
+		const host = new URL(appHost);
+		let path = url;
+		if (/^https?:\/\//i.test(url)) {
+			const absolute = new URL(url);
+			if (absolute.origin !== host.origin) return null;
+			path = absolute.pathname + absolute.search + absolute.hash;
+		}
+		let text: string | null = path;
+		for (let round = 0; round < 3; round++) {
+			// Dot segments can leave a `//` path, so the resolved path is checked too.
+			if (!isLocalPath(text) || new URL(text, host).pathname.startsWith('//')) return null;
+			const next: string | null = decode(text);
+			if (next === null) return null;
+			if (next === text) return path;
+			text = next;
+		}
+	} catch {
+		// not a url
+	}
+	return null;
+}

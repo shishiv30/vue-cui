@@ -48,42 +48,21 @@
 						</button>
 					</form>
 				</section>
-				<section ref="passwordEl" aria-labelledby="accountPassword">
+				<section aria-labelledby="accountPassword">
 					<h2 id="accountPassword" class="f4 text-bold">Change password</h2>
-					<form class="form account-form" novalidate @submit.prevent="changePassword">
-						<input
-							type="email"
-							name="username"
-							autocomplete="username"
-							:value="profile?.email ?? ''"
-							hidden
-							readonly
-						/>
-						<FormField
-							v-model="oldPassword"
-							label="Current password"
-							type="password"
-							autocomplete="current-password"
-							:error="errors.oldPassword"
-						/>
-						<FormField
-							v-model="newPassword"
-							label="New password"
-							type="password"
-							autocomplete="new-password"
-							:error="errors.password"
-						/>
+					<div class="form account-form">
 						<p v-if="passwordError" class="form-error" role="alert">{{ passwordError }}</p>
 						<p v-if="passwordNote" role="status">{{ passwordNote }}</p>
 						<button
-							type="submit"
+							type="button"
 							class="btn default"
 							:class="{ loading: passwordBusy }"
 							:disabled="passwordBusy"
+							@click="changePassword"
 						>
-							Change password
+							Email me a link to change my password
 						</button>
-					</form>
+					</div>
 				</section>
 				<section aria-labelledby="accountFavorites">
 					<h2 id="accountFavorites" class="f4 text-bold">Favorites</h2>
@@ -148,7 +127,7 @@ import Article from '../components/Article.vue';
 import PageHeader from '../components/PageHeader.vue';
 import type { ArticleUiModel } from '../components/articleModel';
 import { mapPropertyToArticle } from '../../../helpers/article';
-import { isPassword, isPhoneNumber } from '../../../helpers/validate';
+import { isPhoneNumber } from '../../../helpers/validate';
 import type { Profile } from '../../../helpers/types/user';
 import { useAccountStore, usePropertyStore } from '../store';
 import { getResult, postJson } from '../utils/fetchJson';
@@ -175,14 +154,11 @@ const profileError = ref('');
 const profileNote = ref('');
 const form = reactive({ firstName: '', lastName: '', phone: '' });
 const errors = ref<FieldErrors>({});
-const oldPassword = ref('');
-const newPassword = ref('');
 const passwordBusy = ref(false);
 const passwordError = ref('');
 const passwordNote = ref('');
 const searchesFailed = ref(false);
 const profileEl = ref<HTMLElement | null>(null);
-const passwordEl = ref<HTMLElement | null>(null);
 
 /** Favorites still hearted; a home without a listing keeps its card so it can be removed. */
 const cards = computed<ArticleUiModel[]>(() =>
@@ -191,7 +167,7 @@ const cards = computed<ArticleUiModel[]>(() =>
 		.map((item) =>
 			item.listing
 				? (mapPropertyToArticle(item.listing) as ArticleUiModel)
-				: { id: item.propertyId, title: 'This home is no longer listed' },
+				: { id: item.propertyId, title: 'Favorite home', sub: 'Details not available now' },
 		),
 );
 
@@ -260,26 +236,15 @@ async function saveProfile() {
 async function changePassword() {
 	passwordError.value = '';
 	passwordNote.value = '';
-	errors.value = failed({
-		oldPassword: !oldPassword.value && FIELD_TEXT.required,
-		password: !isPassword(newPassword.value) && FIELD_TEXT.password,
-	});
-	if (Object.keys(errors.value).length) return void focusError(passwordEl.value);
 	passwordBusy.value = true;
-	const result = await postJson('/api/password/change', {
-		oldPassword: oldPassword.value,
-		password: newPassword.value,
-	});
+	const result = await postJson('/api/password/change');
 	passwordBusy.value = false;
 	if (result.ok) {
-		oldPassword.value = newPassword.value = '';
-		passwordNote.value = 'Password changed.';
+		passwordNote.value = 'Sent. Check your email for the link.';
 		return;
 	}
 	if (account.expired(result.error, () => {})) return;
-	errors.value = fieldErrors(result.error.fields);
 	passwordError.value = ERROR_TEXT[result.error.code];
-	void focusError(passwordEl.value);
 }
 
 onMounted(() => {
@@ -289,7 +254,6 @@ onMounted(() => {
 		(signedIn) => {
 			if (!signedIn) {
 				profile.value = null;
-				oldPassword.value = newPassword.value = '';
 				return;
 			}
 			void loadProfile();

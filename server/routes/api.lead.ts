@@ -9,8 +9,8 @@ import { sendResult } from '../utils/sendResult.js';
 import { runOnce } from '../utils/workflowStore.js';
 import { getGeoData } from '../../data/index.js';
 import leadText from '../../data/comps/lead.js';
-import { searchZipcodeByPath } from '../../helpers/geo.js';
-import { fail, type Result } from '../../helpers/types/result.js';
+import { getGeoByPath, searchZipcodeByPath, titleCase } from '../../helpers/geo.js';
+import { fail, ok, type Result } from '../../helpers/types/result.js';
 import type { LeadType } from '../../helpers/types/lead.js';
 import { isEmail, isPhoneNumber, isPropertyId } from '../../helpers/validate.js';
 
@@ -46,19 +46,38 @@ type Body = {
 	geoPath?: string;
 };
 
-/** The zipcode of the home, else of the place. */
-async function searchZipcodeByBody(
+type Place = { zipcode: string; state?: string; cityName?: string; address?: string };
+
+/** The place of the home, else of the geo path. Only what has a value. */
+async function searchPlaceByBody(
 	{ propertyId, geoPath }: Body,
 	geoData: typeof getGeoData,
-): Promise<Result<string>> {
+): Promise<Result<Place>> {
 	if (propertyId) {
-		const listing = await soa.listing.searchZipcodeById(propertyId);
+		const listing = await soa.listing.searchPlaceById(propertyId);
 		if (!listing.ok) return listing;
-		if (listing.data) return { ok: true, data: listing.data };
+		if (listing.data) {
+			const { zipcode, state, city, street } = listing.data;
+			return ok({
+				zipcode,
+				...(state && { state }),
+				...(city && { cityName: city }),
+				...(street && { address: street }),
+			});
+		}
 	}
 	const zipcode = geoPath ? searchZipcodeByPath(geoPath, geoData()) : null;
-	if (zipcode) return { ok: true, data: zipcode };
-	return fail('invalid_input', { [geoPath ? 'geoPath' : 'propertyId']: 'no_zipcode' });
+	if (!zipcode) {
+		return fail('invalid_input', { [geoPath ? 'geoPath' : 'propertyId']: 'no_zipcode' });
+	}
+	const { state, city } = getGeoByPath(geoPath!)!;
+	return ok({ zipcode, state, ...(city && { cityName: titleCase(city) }) });
+}
+
+/** The page that sent the form: ours only, without its query. */
+function pageUrlOf(req: Request) {
+	const url = req.get('referer')?.split(/[?#]/)[0];
+	return url?.startsWith(`${config.appHost}/`) ? url : undefined;
 }
 
 export function createLeadRouter({ geoData = getGeoData } = {}) {
@@ -112,21 +131,25 @@ export function createLeadRouter({ geoData = getGeoData } = {}) {
 			if (!session) return sendResult(res, fail('not_allowed'));
 			const body = req.body as Body & { key: string };
 			const send = async () => {
-				const zipcode = await searchZipcodeByBody(body, geoData);
-				if (!zipcode.ok) return zipcode;
+				const place = await searchPlaceByBody(body, geoData);
+				if (!place.ok) return place;
 				const [firstName, ...others] = body.name.trim().split(/\s+/);
 				const lastName = others.join(' ');
 				// Without the query: it may hold a one-time token.
-				const landingUrl = session.landingUrl?.split('?')[0];
+				const landingPage = session.landingUrl?.split('?')[0];
+				const pageUrl = pageUrlOf(req);
+				const onHome = body.propertyId && pageUrl?.includes(`detail_${body.propertyId}`);
 				return soa.lead.sendLead({
 					type: body.type,
 					firstName,
 					...(lastName && { lastName }),
 					email: body.email.trim(),
 					phone: phoneDigits(body.phone),
-					zipcode: zipcode.data,
+					...place.data,
 					...(body.propertyId && { propertyId: body.propertyId }),
-					...(landingUrl && { landingUrl }),
+					...(landingPage && { landingPage }),
+					...(pageUrl && { pageUrl }),
+					...(onHome && { propertyUrl: pageUrl }),
 					cta: leadText.cta[body.type],
 					consent: leadText.consent,
 				});
