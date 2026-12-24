@@ -53,6 +53,8 @@ export default defineConfig({
 				'client/src/components/ValueSlider.vue',
 				'client/src/components/Welcome.vue',
 				'client/src/components/welcomeModel.ts',
+				'client/src/components/WorkflowProgress.vue',
+				'client/src/components/workflowProgressModel.ts',
 				'client/src/directives/autocomplete.ts',
 				'client/src/directives/collapse.ts',
 				'client/src/directives/dialog.ts',

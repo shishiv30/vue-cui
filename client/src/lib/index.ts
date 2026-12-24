@@ -23,6 +23,7 @@ import Textbox from '../components/Textbox.vue';
 import Toast from '../components/Toast.vue';
 import ValueSlider from '../components/ValueSlider.vue';
 import Welcome from '../components/Welcome.vue';
+import WorkflowProgress from '../components/WorkflowProgress.vue';
 import autocomplete from '../directives/autocomplete';
 import collapse from '../directives/collapse';
 import dialog from '../directives/dialog';
@@ -58,6 +59,7 @@ export {
 	Toast,
 	ValueSlider,
 	Welcome,
+	WorkflowProgress,
 	autocomplete,
 	collapse,
 	dialog,
@@ -104,6 +106,11 @@ export type {
 	WelcomeAnimationMode,
 } from '../components/welcomeModel';
 export type {
+	WorkflowProgressUiModel,
+	WorkflowProgressStep,
+	WorkflowProgressState,
+} from '../components/workflowProgressModel';
+export type {
 	AutocompleteItem,
 	AutocompleteFetcher,
 	AutocompleteSource,
@@ -141,6 +148,7 @@ const components = {
 	Textbox,
 	ValueSlider,
 	Welcome,
+	WorkflowProgress,
 };
 
 const directives: Record<string, Directive> = {

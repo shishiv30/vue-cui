@@ -42,7 +42,7 @@ Runs beside Phase 1. Independent of login and workflow.
 | LNK-01 | Record today's links                        | —                      | done   |
 | LNK-02 | One filter format code                      | LNK-01                 | done   |
 | LNK-03 | `buildLink`, `parseLink`                    | LNK-02                 | done   |
-| LNK-04 | Move all callers                            | LNK-03                 | todo   |
+| LNK-04 | Move all callers                            | LNK-03                 | doing  |
 | GEO-01 | Address geo from POI, school, workplace     | —                      | todo   |
 | GEO-02 | Address to zip, city, county, state         | GEO-01                 | todo   |
 | GEO-03 | Point to places by boundary                 | boundary files shipped | todo   |
@@ -85,11 +85,11 @@ Runs beside Phase 1. Independent of login and workflow.
 | Task  | What                                 | Needs                 | Status |
 | ----- | ------------------------------------ | --------------------- | ------ |
 | WF-01 | Moving logic                         | —                     | done   |
-| WF-02 | Definition check                     | WF-01                 | todo   |
+| WF-02 | Definition check                     | WF-01                 | done   |
 | WF-03 | Store and API                        | API-01 to API-03      | todo   |
 | WF-04 | `useWorkflow`                        | WF-01, WF-03          | todo   |
 | WF-05 | Host component                       | WF-04                 | todo   |
-| WF-06 | Progress component                   | —                     | todo   |
+| WF-06 | Progress component                   | —                     | done   |
 | WF-07 | Animation and rule exception         | WF-05                 | todo   |
 | WF-08 | Keyboard, error text, loading button | —                     | todo   |
 | WF-09 | Demo with mock data                  | WF-02, WF-05 to WF-08 | todo   |

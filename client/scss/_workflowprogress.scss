@@ -1,0 +1,168 @@
+@use './_var.screen.scss' as *;
+
+.workflow-progress {
+	display: flex;
+	flex-direction: column;
+	gap: var(--g1);
+
+	.workflow-progress-count {
+		margin: 0;
+		color: var(--color-root-l1);
+		font-size: var(--font-size-5);
+	}
+
+	.workflow-progress-bar {
+		appearance: none;
+		display: block;
+		width: 100%;
+		height: var(--g1);
+		border: 0;
+		border-radius: var(--radius-0);
+		overflow: hidden;
+		background: var(--color-root-bg-l1);
+
+		&::-webkit-progress-bar {
+			background: var(--color-root-bg-l1);
+		}
+
+		&::-webkit-progress-value {
+			background: var(--color-major);
+		}
+
+		&::-moz-progress-bar {
+			background: var(--color-major);
+		}
+	}
+
+	.workflow-progress-list {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--g2);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.workflow-progress-step {
+		flex: 1 1 0;
+		min-width: 0;
+		margin: 0;
+		color: var(--color-root-l1);
+	}
+
+	.workflow-progress-item {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: var(--g1);
+		width: 100%;
+		min-height: var(--comp-size-3);
+		margin: 0;
+		padding: var(--g1);
+		border: 0;
+		border-radius: var(--radius-1);
+		background: transparent;
+		color: inherit;
+		font: inherit;
+		font-size: var(--font-size-5);
+		line-height: var(--line-height-2);
+		text-align: center;
+		overflow-wrap: anywhere;
+	}
+
+	button.workflow-progress-item {
+		cursor: pointer;
+
+		&:hover {
+			background: var(--color-root-bg-l1);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--color-major);
+			outline-offset: 2px;
+		}
+	}
+
+	.workflow-progress-marker {
+		display: inline-flex;
+		flex-shrink: 0;
+		align-items: center;
+		justify-content: center;
+		width: var(--comp-size-1);
+		height: var(--comp-size-1);
+		border: 2px solid var(--color-root-border);
+		border-radius: 50%;
+	}
+
+	.workflow-progress-note,
+	.workflow-progress-text {
+		color: var(--color-root-l1);
+	}
+
+	.workflow-progress-sr {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	.workflow-progress-step.done {
+		color: var(--color-root);
+
+		.workflow-progress-marker {
+			border-color: var(--color-major);
+			color: var(--color-major);
+		}
+	}
+
+	.workflow-progress-step.active {
+		color: var(--color-root);
+		font-weight: var(--font-weight-bold);
+
+		.workflow-progress-marker {
+			border-color: var(--color-major);
+			background: var(--color-major);
+			color: var(--color-bg);
+		}
+	}
+
+	.workflow-progress-step.error {
+		color: var(--color-root);
+
+		.workflow-progress-marker {
+			border-color: var(--color-danger);
+			color: var(--color-danger);
+		}
+	}
+
+	.workflow-progress-step.disabled {
+		color: var(--color-root-l1);
+
+		.workflow-progress-marker {
+			border-color: var(--color-root-border);
+			color: var(--color-root-l1);
+		}
+	}
+}
+
+/* Narrow screens: the current step and a thin bar. */
+@media (max-width: $screen-xs-max) {
+	.workflow-progress {
+		.workflow-progress-step:not(.current) {
+			display: none;
+		}
+
+		.workflow-progress-item {
+			flex-flow: row wrap;
+			text-align: left;
+		}
+	}
+}
+
+@media (min-width: $screen-sm-min) {
+	.workflow-progress:not(.measured) .workflow-progress-bar {
+		display: none;
+	}
+}
