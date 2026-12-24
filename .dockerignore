@@ -13,3 +13,6 @@ README.md
 **/.env.*
 !**/.env.example
 .claude/settings.local.json
+
+# Raw school downloads (npm run sync:nces); only the sync scripts read them
+data/nces-raw/
