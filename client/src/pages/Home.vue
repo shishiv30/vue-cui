@@ -48,7 +48,7 @@ import { computed, onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { usePropertyStore } from '../store';
 import PageHeader from '../components/PageHeader.vue';
-import { headerMock } from '../components/headerModel';
+import { usePageHeader } from './usePageHeader';
 import vAutocomplete from '../directives/autocomplete';
 import type { AutocompleteOptions } from '../directives/autocomplete';
 import { getPathByGeo } from '../../../helpers/geo';
@@ -59,7 +59,7 @@ import PageFooter from './PageFooter.vue';
 
 const store = usePropertyStore();
 const router = useRouter();
-const header = headerMock;
+const header = usePageHeader();
 const footer = computed(() => store.footer);
 const groups = computed(() => store.groups);
 const search = ref('');

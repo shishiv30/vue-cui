@@ -546,7 +546,7 @@ import Radio from '../components/Radio.vue';
 import Checkbox from '../components/Checkbox.vue';
 import Select from '../components/Select.vue';
 import Textbox from '../components/Textbox.vue';
-import { headerMock } from '../components/headerModel';
+import { usePageHeader } from './usePageHeader';
 import { playerMock } from '../components/playerModel';
 import { sliderMock } from '../components/sliderModel';
 import { sharelinkMock } from '../components/sharelinkModel';
@@ -554,7 +554,7 @@ import { shifterMock } from '../components/shifterModel';
 import { radioMock, checkboxMock, selectMock } from '../components/formEnumOption';
 import { documentIcons } from './documentIcons';
 
-const header = headerMock;
+const header = usePageHeader();
 const player = playerMock;
 const slider = sliderMock;
 const shifter = shifterMock;
