@@ -23,6 +23,8 @@ SOA-01 is built: every user or lead call passes `isPrivate: true` to `fetchFromS
 
 SOA-03 is built: `npm run fixtures:soa` records 10 cases (needs the upstream), `test/soa.fixtures.test.js` replays them offline. The output also uses local school and geo data: record again after a data sync, never to hide a failing refactor. Not covered yet: rentals and open houses. Add them before SOA-08.
 
+SOA-04 is built: `server/utils/requestLog.ts` holds the log. The SOA client adds its curls with `addSoaCurl`.
+
 ## Rules while moving
 
 - Move first, improve later. No behavior change in SOA-04 to SOA-08.

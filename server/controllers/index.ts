@@ -10,7 +10,7 @@ import propertySitemap from './propertySitemap.js';
 import propertySitemapState from './propertySitemapState.js';
 import propertySitemapCounty from './propertySitemapCounty.js';
 import propertySitemapCity from './propertySitemapCity.js';
-import { getSoaLogs } from './realestate.js';
+import { getSoaLogs } from '../utils/requestLog.js';
 const queryGroupKey = ['utm', 'hack'];
 
 const routeConfigs = [

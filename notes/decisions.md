@@ -317,3 +317,11 @@ Entry format:
 - Why: ~20 rated queries are too few to train a model; rephrasings find missing vocab at scale with no runtime cost.
 - Files: `scripts/paraphrase-check.mjs`, `scripts/feedback-open.mjs`, `scripts/geo-eval.mjs`, `package.json`, `test/geoCanvas.paraphrase.test.js`, `test/geoCanvas.feedback.cases.test.js`, `.claude/skills/geo-vocab-evolve/SKILL.md`
 - Approvals: user ☑, docs-maintainer ☐, developer ☐
+
+## 2026-12-23 `dev-logging` rule names the new log file
+
+- Status: approved by the user
+- What: `runWithSoaLogs` and `logStep` moved to `server/utils/requestLog.ts` (SOA-04). The rule names the new path; nothing else changes.
+- Why: the log is general, not part of the SOA client. The old path is gone.
+- Files: `.claude/rules/dev-logging.md`
+- Approvals: user ☑, docs-maintainer ☐, developer ☐

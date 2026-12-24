@@ -2,7 +2,7 @@
 import { EventEmitter } from 'node:events';
 import { appendFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
-import { logStep } from '../controllers/realestate.js';
+import { logStep } from '../utils/requestLog.js';
 import { FEEDBACK_FLUSH_MS } from '../../helpers/geoCanvas/adminStats.js';
 
 export const FLUSH_MS = FEEDBACK_FLUSH_MS;

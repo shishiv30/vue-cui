@@ -74,7 +74,7 @@ type Result<T> = { ok: true; data: T } | { ok: false; code: ErrorCode; retryAfte
 
 ## Logging
 
-Keep one log system. `logStep` and `runWithSoaLogs` are general, so they move to `server/utils/`. The curl recorder stays in `client.ts` and masks keys, tokens, ids in paths and the whole body of user and lead calls. Curls also go to the browser in the `logs` field, by design ([decision 15](../plan/decisions.md)), so masking is what protects them.
+Keep one log system. `logStep` and `runWithSoaLogs` are general, so they live in `server/utils/requestLog.ts`. The curl recorder stays in `client.ts` and masks keys, tokens, ids in paths and the whole body of user and lead calls. Curls also go to the browser in the `logs` field, by design ([decision 15](../plan/decisions.md)), so masking is what protects them.
 
 ## Boundary check
 

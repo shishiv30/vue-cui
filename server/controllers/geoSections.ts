@@ -6,7 +6,7 @@
  * that has none for the path's geo type returns null (the geo's default point is never used).
  * Contract: docs/api/geo-sections.md.
  */
-import { logStep } from './realestate.js';
+import { logStep } from '../utils/requestLog.js';
 import { findGeoByPath, geoType, MARKET_GEO_TYPES, milesBetween } from '../../helpers/geo.js';
 import { mapMarket } from '../../helpers/market.js';
 import { mapSOADataListToCards } from '../../helpers/article.js';

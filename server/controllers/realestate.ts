@@ -1,29 +1,6 @@
 // @ts-nocheck
-import { AsyncLocalStorage } from 'node:async_hooks';
-import { randomUUID } from 'node:crypto';
 import config from '../config.js';
-
-const soaRequestStore = new AsyncLocalStorage();
-
-export function runWithSoaLogs(next) {
-	soaRequestStore.run({ curls: [], requestId: randomUUID(), steps: [] }, next);
-}
-
-export function logStep(name, detail) {
-	const store = soaRequestStore.getStore();
-	const requestId = store?.requestId || '-';
-	if (store) {
-		store.steps.push({ name, at: new Date().toISOString() });
-	}
-	const quiet = config.mode === 'production' || config.mode === 'stage';
-	const line = quiet ? { requestId, step: name } : { requestId, step: name, detail };
-	console.log(JSON.stringify(line));
-}
-
-export function getSoaLogs() {
-	const store = soaRequestStore.getStore();
-	return { curls: store ? store.curls.slice() : [] };
-}
+import { addSoaCurl } from '../utils/requestLog.js';
 
 /**
  * Parse an SOA response body. Some upstreams send raw control characters inside JSON strings;
@@ -84,10 +61,7 @@ function curlForSoa(urlStr, init, isPrivate) {
 }
 
 function recordSoaCurl(curl) {
-	const store = soaRequestStore.getStore();
-	if (store) {
-		store.curls.push(curl);
-	}
+	addSoaCurl(curl);
 	if (process.env.NODE_ENV === 'development') {
 		console.info(curl);
 	}

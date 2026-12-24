@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { poiById } from '../utils/poiRows.js';
-import { logStep } from './realestate.js';
+import { logStep } from '../utils/requestLog.js';
 import {
 	getGeoPlaceName,
 	getGeoByPath,

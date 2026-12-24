@@ -43,7 +43,7 @@ Raw half -> `server/soa/<domain>/map.ts`. Display half stays in `helpers/`.
 
 ## Stay outside
 
-`logStep` and `runWithSoaLogs` (general logging), local boundary files, school packs, NCES sync, `poi-service/`.
+`server/utils/requestLog.ts` (`logStep`, `runWithSoaLogs`: general logging), local boundary files, school packs, NCES sync, `poi-service/`.
 
 ## Problems found on the way
 

@@ -4,7 +4,7 @@ import { CsvTable, readCell } from '../../helpers/geoSync.js';
 import { POI_COLUMNS, type PoiRow } from '../../helpers/poiSync.js';
 import { akaById, parseEnrich } from '../../helpers/enrichSchema.js';
 import { readEnrichText } from './enrichText.js';
-import { logStep } from '../controllers/realestate.js';
+import { logStep } from './requestLog.js';
 
 export type StatePoiRow = PoiRow & { state: string };
 
