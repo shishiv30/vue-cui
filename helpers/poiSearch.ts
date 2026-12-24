@@ -11,7 +11,14 @@ import type { PoiRow } from './poiSync';
 import { PROPERTY_FIELDS } from './filter';
 import { parseFilter } from './filterFormat';
 import { buildLink } from './searchLink';
-import { KM_PER_MILE, foldGeoText, geoDistance, milesBetween, titleCase } from './geo';
+import {
+	KM_PER_MILE,
+	foldGeoText,
+	geoDistance,
+	milesBetween,
+	titleCase,
+	toAddressGeo,
+} from './geo';
 import { WORD_NUMBERS, TRAVEL_CUES } from '../data/comps/geoCanvasVocab.js';
 import { proximityHits, type ProxHit } from './geoCanvas/proximity';
 import { alt } from './geoCanvas/regex';
@@ -550,4 +557,13 @@ export function midpointOf(a: { lat: number; lng: number }, b: { lat: number; ln
 		lng: (Number(a.lng) + Number(b.lng)) / 2,
 		miles: Math.max(3, Math.round(miles / 4)),
 	};
+}
+
+/**
+ * POI or workplace row → geo (`toAddressGeo`). `Near …` is a neighbor's street, not this place's;
+ * pack rows carry no address. State pack rows have no `state` column: pass the pack's state.
+ */
+export function poiAddressGeo(row: Partial<PoiRow> & { state?: string }, state = row.state) {
+	const street = row.address?.startsWith('Near ') ? '' : row.address;
+	return toAddressGeo({ ...row, state, street });
 }
