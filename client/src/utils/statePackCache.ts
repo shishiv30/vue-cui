@@ -113,8 +113,8 @@ export function statePackCache<Row, Raw = string[][]>(
 		return count();
 	}
 
-	const rowsOf = (state?: string) =>
+	const searchRowsByState = (state?: string) =>
 		state ? byState.get(state.toUpperCase()) || [] : [...byState.values()].flat();
 
-	return { load, sync, rowsOf };
+	return { load, sync, searchRowsByState };
 }

@@ -1,7 +1,7 @@
 // @ts-nocheck
 import {
-	findLocalGeo,
-	getGeoIds,
+	searchCenterByGeo,
+	searchGeoIdsByGeo,
 	getPropertyBreadcrumb,
 	toPageGeo,
 	getGeoByPath,
@@ -18,7 +18,7 @@ import { logStep } from '../utils/requestLog.js';
 /** Nearby cities from local geo data only (never by id). Not in local data → []. */
 function nearbyGroups(geo) {
 	const data = getGeoData();
-	const center = findLocalGeo(geo, data);
+	const center = searchCenterByGeo(geo, data);
 	const links = center ? getNearbyCityLinks(center, data.city, '/property/trends') : [];
 	return links.length ? [{ title: 'Nearby cities', links }] : [];
 }
@@ -36,8 +36,8 @@ export default {
 	},
 	get: async function (payload) {
 		const geo = getGeoByPath(String(payload.geoPath || ''));
-		const geoIds = geo ? getGeoIds(geo, getGeoData()) : null;
-		const data = geoIds ? await soa.market.getMarketData(geoIds) : null;
+		const geoIds = geo ? searchGeoIdsByGeo(geo, getGeoData()) : null;
+		const data = geoIds ? await soa.market.searchMarketByGeo(geoIds) : null;
 		const pageGeo = toPageGeo(geo, getGeoData());
 		const geoPath = pageGeo?.path ?? '';
 		const market = data ? mapMarket(data, pageGeo, `/property/${geoPath}`) : null;

@@ -26,7 +26,7 @@ function getPropertyApiDomain() {
 	return config.propertyApiDomain;
 }
 
-export async function getPropertyByPath(queryParams = {}) {
+export async function searchPropertyByPath(queryParams = {}) {
 	// Remap: path -> url for SOA /mlsPublicRecordAssociations/url
 	const query = { ...queryParams };
 	if (query.path !== undefined && query.url === undefined) {
@@ -36,7 +36,7 @@ export async function getPropertyByPath(queryParams = {}) {
 	return proxyToPropertyPath('GET', '/mlsPublicRecordAssociations/url', { query });
 }
 
-export async function getPropertyHistoryById(prId, queryParams = {}) {
+export async function searchPropertyHistoryById(prId, queryParams = {}) {
 	if (!prId) {
 		throw new Error('prId is required');
 	}
@@ -45,7 +45,7 @@ export async function getPropertyHistoryById(prId, queryParams = {}) {
 	return proxyToPropertyPath('GET', `/properties/${encodeURIComponent(prId)}/histories`, { query });
 }
 
-export async function getPropertyListingInfoById(propertyId, queryParams = {}, options = {}) {
+export async function searchPropertyListingInfoById(propertyId, queryParams = {}, options = {}) {
 	if (!propertyId) {
 		throw new Error('propertyId is required');
 	}
@@ -66,30 +66,30 @@ const SCHOOL_NEARBY_MILES = 5;
 /* What the app calls: our words in, `helpers/types/listing.ts` out. null = the call failed. */
 
 /** Listings of a geo. `filter`: our words (helpers/filter.ts). */
-export async function search(geo, filter = null) {
-	return toListingSearch(await searchHouseBySoa(geo, filter && toSoaFilter(filter)));
+export async function searchListingsByGeo(geo, filter = null) {
+	return toListingSearch(await searchHousesByGeo(geo, filter && toSoaFilter(filter)));
 }
 
-export async function getListing(propertyId) {
-	return toListing(await getPropertyListingInfoById(propertyId));
+export async function searchListingById(propertyId) {
+	return toListing(await searchPropertyListingInfoById(propertyId));
 }
 
-export async function getHistory(propertyId) {
-	return toHistory(await getPropertyHistoryById(propertyId));
+export async function searchHistoryById(propertyId) {
+	return toHistory(await searchPropertyHistoryById(propertyId));
 }
 
 /** Homes for sale around a point (`lat`, `lng`, `size`). */
-export async function getNearby(point) {
-	return toListings((await getNearbyForSaleHouseByLocation(point))?.listings);
+export async function searchNearbyByPoint(point) {
+	return toListings((await searchNearbyHousesByPoint(point))?.listings);
 }
 
-export async function getNearbySold(point) {
-	return toListings(await getNearbySoldHouseByLocation(point));
+export async function searchNearbySoldByPoint(point) {
+	return toListings(await searchNearbySoldHousesByPoint(point));
 }
 
 /* Upstream fields in and out: for the public `/api/soa/property/*` routes. */
 
-export async function searchHouseBySoa(geo, filter = null, query = {}) {
+export async function searchHousesByGeo(geo, filter = null, query = {}) {
 	if (geo?.type === 'school' && geo.schoolId) {
 		const school = withSchool(geo);
 		if (!school) {
@@ -139,7 +139,7 @@ export async function searchHouseBySoa(geo, filter = null, query = {}) {
 	const lat = Number(geo?.lat);
 	const lng = Number(geo?.lng);
 	if (!body.input && Number.isFinite(lat) && Number.isFinite(lng)) {
-		return getNearbyForSaleHouseByLocation({
+		return searchNearbyHousesByPoint({
 			lat,
 			lng,
 			...(filter && typeof filter === 'object' ? filter : {}),
@@ -152,11 +152,11 @@ export async function searchHouseBySoa(geo, filter = null, query = {}) {
 	});
 }
 
-export async function getNearbyForSaleHouseByLocation(query = {}) {
+export async function searchNearbyHousesByPoint(query = {}) {
 	return proxyToPropertyPath('GET', '/listings/nearbysearch/v2', { query: withLocation(query) });
 }
 
-export async function getNearbySoldHouseByLocation(query = {}) {
+export async function searchNearbySoldHousesByPoint(query = {}) {
 	return proxyToPropertyPath('GET', '/listings/nearbysoldsearch', { query: withLocation(query) });
 }
 

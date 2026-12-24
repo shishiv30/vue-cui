@@ -39,7 +39,7 @@ function fill(template: string, values: Record<string, string>) {
 }
 
 /**
- * @param data - months by area (`soa.market.getMarketData`)
+ * @param data - months by area (`soa.market.searchMarketByGeo`)
  * @param geo - standard geo object; its neighborhood / zipcode / city / county are the names
  * @param path - search page path for the price links, e.g. `/property/tx/austin`
  * @returns `{ title, month, tiles, priceLinks, faq }`, or null when no geo has data.

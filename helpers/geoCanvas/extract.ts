@@ -30,7 +30,7 @@ import { CLAUSE } from './spans';
 import { editDistance } from '../editDistance';
 import { parsePoiQuery, poiLabel, travelMatch, type PoiQuery } from '../poiSearch';
 import {
-	geoCandidates,
+	searchGeoCandidatesByWords,
 	pickGeoMentions,
 	NOISE_BOOST,
 	type GeoCandidate,
@@ -1111,7 +1111,7 @@ export function extractQuery(
 		(!SKIP_POS.has(w.pos) || !!geoWords?.has(w.norm)) &&
 		(!/\d/.test(w.norm) || /^\d{5}$/.test(w.norm));
 	// Stop words stay, marked, so a name with one inside matches ("valley of the sun",
-	// "the woodlands"); geoCandidates never takes one on its own.
+	// "the woodlands"); searchGeoCandidatesByWords never takes one on its own.
 	const mentionWords = (): MentionWord[] =>
 		words.map((w, i) =>
 			isContent(w, i)
@@ -1121,7 +1121,9 @@ export function extractQuery(
 					: null,
 		);
 	// A town named like a vocabulary phrase ("log cabin") is the property type, not the town.
-	const cands: GeoCandidate[] = (geo ? geoCandidates(geo, mentionWords(), 2) : []).filter(
+	const cands: GeoCandidate[] = (
+		geo ? searchGeoCandidatesByWords(geo, mentionWords(), 2) : []
+	).filter(
 		(c) =>
 			c.from === c.to ||
 			!ENTRIES.some(
@@ -1248,7 +1250,7 @@ export function extractQuery(
 	// 5. Places.
 	if (geo) {
 		cands.forEach((c) => claim(c, false));
-		const single = geoCandidates(
+		const single = searchGeoCandidatesByWords(
 			geo,
 			mentionWords().map((w, i) => (cands.some((c) => i >= c.from && i <= c.to) ? null : w)),
 		);

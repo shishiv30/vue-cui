@@ -180,7 +180,7 @@ import config from '../config.js';
 import { fetchFromSoa } from '../soa/client.js';
 
 /** zipcode = 5-digit postal code or 0; nbhdId = geoarea id or 0. Returns null on error. */
-export function getMarketData(
+export function searchMarketByGeo(
 	cityId: number,
 	zipcode: string | 0,
 	nbhdId: number,

@@ -17,7 +17,7 @@ const DOCUMENT_PAGES: Record<string, string> = {
 };
 import session from './middleware/session.js';
 import geo from './middleware/geo.js';
-import { locateGeo } from './utils/locateGeo.js';
+import { searchGeoByPoint } from './utils/searchGeoByPoint.js';
 import router from './routes/index.js';
 import { packVersion } from './routes/api.js';
 import { withPageUser } from './page/header.js';
@@ -205,6 +205,6 @@ const server = app.listen(config.port, () => {
 	console.log(`Home page at ${config.appHost}/`);
 	console.log(`Document page at ${config.appHost}/document`);
 	// In the background, so the first location lookup does not wait.
-	void locateGeo.warm();
+	void searchGeoByPoint.warm();
 });
 attachAdminSocket(server, { engine: FEEDBACK_ENGINE });

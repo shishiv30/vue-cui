@@ -1,7 +1,12 @@
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 import { initialGeoData, getGeoData } from '../data/index.js';
-import { buildGeoPacks, unpackGeoRows, buildGeoIndex, nearestGeo } from '../helpers/geoQuery.ts';
+import {
+	buildGeoPacks,
+	unpackGeoRows,
+	buildGeoIndex,
+	searchNearestGeoByPoint,
+} from '../helpers/geoQuery.ts';
 
 let index;
 before(async () => {
@@ -18,8 +23,8 @@ const cases = [
 ];
 
 for (const c of cases) {
-	test(`nearestGeo ${c.at}`, () => {
-		const got = nearestGeo(index, c.at[0], c.at[1]);
+	test(`searchNearestGeoByPoint ${c.at}`, () => {
+		const got = searchNearestGeoByPoint(index, c.at[0], c.at[1]);
 		assert.ok(got.city, 'a city');
 		assert.ok(got.state, 'a state');
 		if (c.city) assert.equal(got.city.path, c.city);
@@ -28,7 +33,7 @@ for (const c of cases) {
 	});
 }
 
-test('nearestGeo: off the map is null', () => {
-	assert.equal(nearestGeo(index, 0, 0), null);
-	assert.equal(nearestGeo(index, Number.NaN, 1), null);
+test('searchNearestGeoByPoint: off the map is null', () => {
+	assert.equal(searchNearestGeoByPoint(index, 0, 0), null);
+	assert.equal(searchNearestGeoByPoint(index, Number.NaN, 1), null);
 });

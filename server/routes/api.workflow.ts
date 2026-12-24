@@ -34,7 +34,7 @@ const loadFile: LoadDefinition = (id) => {
 };
 
 /** The definition of a workflow id from a URL or body, if there is one. */
-export function findDefinition(id: unknown, load: LoadDefinition = loadFile) {
+export function searchDefinitionById(id: unknown, load: LoadDefinition = loadFile) {
 	return typeof id === 'string' && ID.test(id) ? load(id) : undefined;
 }
 
@@ -83,7 +83,7 @@ export function createWorkflowRouter({ load = loadFile, store = workflowStore } 
 		next();
 	});
 	const post = guard({ maxBody: '20kb' });
-	const find = (id: unknown) => findDefinition(id, load);
+	const find = (id: unknown) => searchDefinitionById(id, load);
 
 	/**
 	 * @openapi

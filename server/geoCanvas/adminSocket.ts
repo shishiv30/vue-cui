@@ -3,7 +3,7 @@ import { WebSocketServer } from 'ws';
 import { logStep } from '../utils/requestLog.js';
 import { isAdmin } from './adminAuth.js';
 import { feedbackBuffer } from './feedbackBuffer.js';
-import { readRecords, summarize } from './feedbackStore.js';
+import { searchRecordsByDay, summarize } from './feedbackStore.js';
 
 export const WS_PATH = '/ws/admin/geo-canvas';
 export const STATS_MS = 10_000;
@@ -21,7 +21,7 @@ export function broadcast(type: string, data: unknown) {
 }
 
 async function stats() {
-	return { ...summarize(await readRecords(today())), engine };
+	return { ...summarize(await searchRecordsByDay(today())), engine };
 }
 
 /** Attach the admin WebSocket to an http server. Upgrades need the admin cookie, else 401. */
@@ -40,7 +40,7 @@ export function attachAdminSocket(server, opts = {}) {
 		}
 		wss.handleUpgrade(req, socket, head, async (ws) => {
 			logStep('geoCanvasAdmin.wsOpen', { clients: wss.clients.size });
-			const records = await readRecords(today());
+			const records = await searchRecordsByDay(today());
 			ws.send(
 				JSON.stringify({
 					type: 'hello',

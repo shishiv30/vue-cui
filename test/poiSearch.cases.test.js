@@ -17,7 +17,7 @@ for (const c of cases) {
 }
 
 import { placeCases } from './fixtures/poiSearchCases.js';
-import { findAnchors } from '../helpers/poiSearch.ts';
+import { searchPoisByName } from '../helpers/poiSearch.ts';
 
 for (const c of placeCases) {
 	test(`poi with places: ${c.q}`, () => {
@@ -27,7 +27,7 @@ for (const c of placeCases) {
 	});
 }
 
-test('findAnchors: exact name first, then nearest', () => {
+test('searchPoisByName: exact name first, then nearest', () => {
 	const rows = [
 		{
 			id: '1',
@@ -43,22 +43,22 @@ test('findAnchors: exact name first, then nearest', () => {
 		{ id: '4', name: 'Googly Toys', category: 'x', lat: '37.4', lng: '-122.08', city: '', zip: '' },
 	];
 	assert.deepEqual(
-		findAnchors(rows, 'google', { lat: 37.39, lng: -122.08, km: 5000 }).map((r) => r.id),
+		searchPoisByName(rows, 'google', { lat: 37.39, lng: -122.08, km: 5000 }).map((r) => r.id),
 		['2', '3', '1'],
 	);
 	assert.deepEqual(
-		findAnchors(rows, 'google', { lat: 37.39, lng: -122.08 }).map((r) => r.id),
+		searchPoisByName(rows, 'google', { lat: 37.39, lng: -122.08 }).map((r) => r.id),
 		['2', '1'],
 	);
 });
 
-test('findAnchors: no name keeps the nearest rows', () => {
+test('searchPoisByName: no name keeps the nearest rows', () => {
 	const rows = [
 		{ id: 'far', name: 'Gym', category: 'gym', lat: '30.5', lng: '-97.7', city: '', zip: '' },
 		{ id: 'near', name: 'Gym B', category: 'gym', lat: '30.27', lng: '-97.74', city: '', zip: '' },
 	];
 	assert.deepEqual(
-		findAnchors(rows, '', { lat: 30.27, lng: -97.74 }).map((r) => r.id),
+		searchPoisByName(rows, '', { lat: 30.27, lng: -97.74 }).map((r) => r.id),
 		['near', 'far'],
 	);
 });

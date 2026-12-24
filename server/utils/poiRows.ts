@@ -36,7 +36,7 @@ export function allPoiRows(): StatePoiRow[] {
 }
 
 /** One POI pack row by its id (`?poi[]=<id>` on the search page), or null. */
-export function poiById(id: string): StatePoiRow | null {
+export function searchPoiById(id: string): StatePoiRow | null {
 	if (!byId) byId = new Map(allPoiRows().map((r) => [String(r.id), r]));
 	return byId.get(id) ?? null;
 }

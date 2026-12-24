@@ -11,8 +11,8 @@ import { extractQuery } from '../helpers/geoCanvas/extract.ts';
 import { addRuntimePlace } from '../helpers/geoCanvas/runtimePlace.ts';
 import { buildFilterLinks } from '../helpers/geoCanvas/filterLinks.ts';
 import { segmentHref } from '../helpers/geoCanvas/replyLinks.ts';
-import { findByCategory, poiCenter, poiHref } from '../helpers/poiSearch.ts';
-import { matchSchoolName, pickSchool, schoolHref } from '../helpers/schoolSearch.ts';
+import { searchPoisByCategory, poiCenter, poiHref } from '../helpers/poiSearch.ts';
+import { searchSchoolsByName, pickSchool, schoolHref } from '../helpers/schoolSearch.ts';
 import { getFilterByQuery } from '../helpers/filter.ts';
 import { milesBetween } from '../helpers/geo.ts';
 
@@ -22,7 +22,7 @@ let austin;
 before(async () => {
 	index = await loadIndex();
 	lookups = loadLookups(index);
-	austin = lookups.findGeo('Austin TX');
+	austin = lookups.searchGeoByText('Austin TX');
 });
 
 /** `user`: the city the browser gives, null = denied. */
@@ -31,7 +31,7 @@ async function run(q, user) {
 	const result = extractQuery(q, null, index);
 	const source = await addRuntimePlace(result, q, null, {
 		...lookups,
-		locate: async () => (asked.count++, user),
+		searchUserGeo: async () => (asked.count++, user),
 	});
 	const live = result.chips.filter((c) => !c.supersededBy);
 	return {
@@ -61,7 +61,7 @@ test('GEO + POI: nearest the typed city, not the user; the link keeps the filter
 	const center = poiCenter(r.geo, true, austin, austin);
 	assert.equal(center, r.geo);
 	const tx = allPoiRows().filter((p) => p.state === 'TX');
-	const [first] = findByCategory(tx, r.poi.categoryIds, center, 10);
+	const [first] = searchPoisByCategory(tx, r.poi.categoryIds, center, 10);
 	assert.ok(milesBetween(r.geo, first) < 10);
 	const url = new URL(poiHref(first, 1, geoHref(r).split('?')[1]), 'http://x');
 	assert.equal(url.pathname, '/property/search');
@@ -92,7 +92,7 @@ test('school: search by its id; denied works only for a unique name', async () =
 	const r = await run('homes near Elsa England Elementary School', null);
 	assert.deepEqual([r.source, r.geo.path], ['school', 'tx/austin']);
 	const name = ['elsa', 'england'];
-	const { school } = pickSchool(matchSchoolName(allSchoolRows(), { name }), name);
+	const { school } = pickSchool(searchSchoolsByName(allSchoolRows(), { name }), name);
 	assert.match(schoolHref(school), /^\/property\/tx\/austin\/\d+_school$/);
 	assert.equal((await run('homes near Washington Elementary School', null)).source, 'locate');
 });
@@ -101,7 +101,7 @@ test('a state has no center: the user in that state, else null', async () => {
 	const { geo } = await run('hospital in Texas', austin);
 	assert.equal(geo.type, 'state');
 	assert.equal(poiCenter(geo, true, austin, null), austin);
-	assert.equal(poiCenter(geo, true, lookups.findGeo('Columbus OH'), null), null);
+	assert.equal(poiCenter(geo, true, lookups.searchGeoByText('Columbus OH'), null), null);
 	assert.equal(poiCenter(geo, true, null, null), null);
 });
 

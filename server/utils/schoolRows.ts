@@ -11,7 +11,7 @@ const byState = new Map<string, SchoolRow[]>();
 let byId: Map<string, SchoolRow> | null = null;
 
 /** Rows of one state pack (`data/schools/<st>.csv`), loaded once; unknown state → []. */
-export function schoolsOfState(state: string): SchoolRow[] {
+export function searchSchoolsByState(state: string): SchoolRow[] {
 	const st = String(state || '').toLowerCase();
 	if (!/^[a-z]{2}$/.test(st)) return [];
 	let rows = byState.get(st);
@@ -45,12 +45,12 @@ const cellKey = (lat: number, lng: number) => `${Math.floor(lat)},${Math.floor(l
 export function allSchoolRows(): SchoolRow[] {
 	all ||= readdirSync(ROOT)
 		.filter((f) => /^[a-z]{2}\.csv$/.test(f))
-		.flatMap((f) => schoolsOfState(f.slice(0, 2)));
+		.flatMap((f) => searchSchoolsByState(f.slice(0, 2)));
 	return all;
 }
 
 /** Rows in the 3×3 one-degree cells around a point (covers any box under ~0.5°). */
-export function schoolsNear(lat: number, lng: number): SchoolRow[] {
+export function searchSchoolsByPoint(lat: number, lng: number): SchoolRow[] {
 	if (!grid) {
 		grid = new Map();
 		for (const r of allSchoolRows()) {
@@ -65,9 +65,9 @@ export function schoolsNear(lat: number, lng: number): SchoolRow[] {
 }
 
 /** One school by id, in the old `/baseInfo` shape (no boundaryId), or null. */
-export function getLocalSchool(schoolId: unknown, state?: string) {
+export function searchSchoolById(schoolId: unknown, state?: string) {
 	const id = String(schoolId ?? '');
-	let r = state ? schoolsOfState(state).find((s) => s.id === id) : undefined;
+	let r = state ? searchSchoolsByState(state).find((s) => s.id === id) : undefined;
 	if (!r) {
 		if (!byId) byId = new Map(allSchoolRows().map((s) => [s.id, s]));
 		r = byId.get(id);

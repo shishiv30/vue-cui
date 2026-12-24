@@ -10,21 +10,21 @@ One list of everything about geo. Every row is in the code. Checked against it o
 
 ## Which one do I need?
 
-| I have                   | I want                | Use                                                 |
-| ------------------------ | --------------------- | --------------------------------------------------- |
-| A path                   | A geo                 | `getGeoByPath`, with position: `findGeoByPath`      |
-| A geo                    | A path                | `getPathByGeo`                                      |
-| A geo                    | Its name              | `getGeoPlaceName`                                   |
-| Text                     | The best geo          | `findGeoAnchor`, in the browser `findGeoOffline`    |
-| Text                     | A list of suggestions | `searchGeoItems`, in the browser `searchGeoOffline` |
-| A point                  | Its state             | `getStateByLatLng` (browser)                        |
-| A point                  | Everything it lies in | `locateGeo` (server), `locatePoint` (browser)       |
-| A geo                    | Its parents           | `geoAt`; in the search index `geoParents`           |
-| A POI, school, workplace | A geo                 | `poiAddressGeo` (POI, workplace), `toAddressGeo`    |
-| A typed street           | A geo                 | `findAddress` (server), `GET /api/geo/address`      |
-| A geo                    | Its search links      | `getReferenceLinks`                                 |
-| A listing address        | A geo                 | `mapAddressToGeo`                                   |
-| A geo                    | Its map shape         | `getBoundaryKey`, then `GET /api/geo-boundary/:key` |
+| I have                   | I want                | Use                                                           |
+| ------------------------ | --------------------- | ------------------------------------------------------------- |
+| A path                   | A geo                 | `getGeoByPath`, with position: `searchGeoByPath`              |
+| A geo                    | A path                | `getPathByGeo`                                                |
+| A geo                    | Its name              | `getGeoPlaceName`                                             |
+| Text                     | The best geo          | `searchGeoByText`, in the browser `searchGeoByTextOffline`    |
+| Text                     | A list of suggestions | `searchGeosByText`, in the browser `searchGeosByTextOffline`  |
+| A point                  | Its state             | `searchStateByPoint` (browser)                                |
+| A point                  | Everything it lies in | `searchGeoByPoint` (server), `searchGeoItemByPoint` (browser) |
+| A geo                    | Its parents           | `searchParentByGeo`; in the search index `searchParentsByGeo` |
+| A POI, school, workplace | A geo                 | `poiAddressGeo` (POI, workplace), `toAddressGeo`              |
+| A typed street           | A geo                 | `searchAddressByStreet` (server), `GET /api/geo/address`      |
+| A geo                    | Its search links      | `getReferenceLinks`                                           |
+| A listing address        | A geo                 | `mapAddressToGeo`                                             |
+| A geo                    | Its map shape         | `getBoundaryKey`, then `GET /api/geo-boundary/:key`           |
 
 ## HTTP APIs
 
@@ -50,19 +50,19 @@ All `GET`. `locate` and `address` answer `no-store`, keep their URL out of the s
 
 ## Address and parents (pure)
 
-| Function        | File                   | Arguments                                             | Returns                                                                           |
-| --------------- | ---------------------- | ----------------------------------------------------- | --------------------------------------------------------------------------------- |
-| `toAddressGeo`  | `helpers/geo.ts`       | `{ street?, city?, state?, zip?, lat?, lng?, name? }` | `Geo` of kind `address`; no street: zip, else city geo; no state or place: `null` |
-| `poiAddressGeo` | `helpers/poiSearch.ts` | `row`, `state?`                                       | `toAddressGeo` of a POI row; a `Near …` street is dropped                         |
-| `geoAt`         | `helpers/geo.ts`       | `geo`, `kind`, `data?`                                | The parent `Geo` of that kind, or `null` (also for the same or a lower kind)      |
+| Function            | File                   | Arguments                                             | Returns                                                                           |
+| ------------------- | ---------------------- | ----------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `toAddressGeo`      | `helpers/geo.ts`       | `{ street?, city?, state?, zip?, lat?, lng?, name? }` | `Geo` of kind `address`; no street: zip, else city geo; no state or place: `null` |
+| `poiAddressGeo`     | `helpers/poiSearch.ts` | `row`, `state?`                                       | `toAddressGeo` of a POI row; a `Near …` street is dropped                         |
+| `searchParentByGeo` | `helpers/geo.ts`       | `geo`, `kind`, `data?`                                | The parent `Geo` of that kind, or `null` (also for the same or a lower kind)      |
 
 ## Path and geo (`helpers/geo.ts`, pure)
 
 | Function                | Arguments                       | Returns                                                                               |
 | ----------------------- | ------------------------------- | ------------------------------------------------------------------------------------- |
 | `getGeoByPath`          | `path`                          | Raw geo from the words of the path, or `null`. No position                            |
-| `findGeoByPath`         | `path`, `data`                  | The local record with `lat`, `lng` and ids, or `null`                                 |
-| `findLocalGeo`          | `geo`, `data`                   | The record of the zip, else of its city, or `null`                                    |
+| `searchGeoByPath`       | `path`, `data`                  | The local record with `lat`, `lng` and ids, or `null`                                 |
+| `searchCenterByGeo`     | `geo`, `data`                   | The record of the zip, else of its city, or `null`                                    |
 | `toPageGeo`             | `raw`, `data?`                  | The clean `Geo` for a page, or `null`                                                 |
 | `getPathByGeo`          | `geo`                           | `tx/austin`, or `null`                                                                |
 | `getStatePath`          | `state`                         | `tx`                                                                                  |
@@ -75,10 +75,10 @@ All `GET`. `locate` and `address` answer `no-store`, keep their URL out of the s
 | `geoSlug`               | `name`                          | `St. Louis` -> `st-louis`                                                             |
 | `foldGeoText`           | `text`                          | Lowercase, no accents                                                                 |
 | `mapAddressToGeo`       | listing `address`               | Geo with position, kind `address`, `city` or `state`, or `null`                       |
-| `fullCityName`          | `city`, `state`, `data`         | The local name: `oklahoma` -> `Oklahoma City`                                         |
+| `searchCityNameByPath`  | `city`, `state`, `data`         | The local name: `oklahoma` -> `Oklahoma City`                                         |
 | `boundarySlug`          | `text`                          | The name as written in a boundary key                                                 |
 | `getGeoCityByCityState` | `city`, `state`                 | Raw city geo, or `null`                                                               |
-| `getGeoIds`             | `geo`, `data`                   | `{ cityId, countyId, zipcode, nbhdId, geo }`, or `null`. City, zip, neighborhood only |
+| `searchGeoIdsByGeo`     | `geo`, `data`                   | `{ cityId, countyId, zipcode, nbhdId, geo }`, or `null`. City, zip, neighborhood only |
 
 ## Names and states (`helpers/geo.ts`, pure)
 
@@ -95,37 +95,37 @@ Constants in the same file: `stateDict`, `geoType`, `SCHOOLS_GEO_TYPES`, `MARKET
 
 ## Distance and shapes (pure)
 
-| Function           | File                       | Arguments                                  | Returns                                            |
-| ------------------ | -------------------------- | ------------------------------------------ | -------------------------------------------------- |
-| `metersBetween`    | `helpers/geo.ts`           | `a`, `b` with `lat`, `lng`                 | Meters                                             |
-| `milesBetween`     | `helpers/geo.ts`           | `a`, `b`                                   | Miles                                              |
-| `geoDistance`      | `helpers/geo.ts`           | `a`, `b`                                   | Rough degrees, for sorting only                    |
-| `getBoundaryKey`   | `helpers/geo.ts`           | `geo`; city and neighborhood need `county` | A key such as `county-travis-county-tx`, or `null` |
-| `isBoundaryRings`  | `helpers/geo.ts`           | `raw`                                      | `boolean`                                          |
-| `decodePolyline`   | `helpers/polyline.ts`      | `encoded`                                  | `{ lat, lng }[]`                                   |
-| `decodePolylines`  | `helpers/polyline.ts`      | `encoded[]`                                | One point list per shape                           |
-| `buildStateIndex`  | `helpers/stateBoundary.ts` | `rows` from `/api/geo/state-boundaries`    | List for `findStateInIndex`                        |
-| `findStateInIndex` | `helpers/stateBoundary.ts` | `index`, `lat`, `lng`                      | State info, or `null`                              |
-| `inRing`           | `helpers/stateBoundary.ts` | `ring`, `lat`, `lng`                       | `boolean`: the point is inside                     |
-| `boundsAround`     | `helpers/schoolSearch.ts`  | `lat`, `lng`, `km`                         | `[south, west, north, east]`                       |
-| `midpointOf`       | `helpers/poiSearch.ts`     | `a`, `b`                                   | `{ lat, lng, miles }`                              |
-| `poiCenter`        | `helpers/poiSearch.ts`     | `geo`, `isTyped`, `userGeo`, `userPoint`   | The point to measure from, or `null`               |
+| Function                    | File                       | Arguments                                  | Returns                                            |
+| --------------------------- | -------------------------- | ------------------------------------------ | -------------------------------------------------- |
+| `metersBetween`             | `helpers/geo.ts`           | `a`, `b` with `lat`, `lng`                 | Meters                                             |
+| `milesBetween`              | `helpers/geo.ts`           | `a`, `b`                                   | Miles                                              |
+| `geoDistance`               | `helpers/geo.ts`           | `a`, `b`                                   | Rough degrees, for sorting only                    |
+| `getBoundaryKey`            | `helpers/geo.ts`           | `geo`; city and neighborhood need `county` | A key such as `county-travis-county-tx`, or `null` |
+| `isBoundaryRings`           | `helpers/geo.ts`           | `raw`                                      | `boolean`                                          |
+| `decodePolyline`            | `helpers/polyline.ts`      | `encoded`                                  | `{ lat, lng }[]`                                   |
+| `decodePolylines`           | `helpers/polyline.ts`      | `encoded[]`                                | One point list per shape                           |
+| `buildStateIndex`           | `helpers/stateBoundary.ts` | `rows` from `/api/geo/state-boundaries`    | List for `searchIndexedStateByPoint`               |
+| `searchIndexedStateByPoint` | `helpers/stateBoundary.ts` | `index`, `lat`, `lng`                      | State info, or `null`                              |
+| `inRing`                    | `helpers/stateBoundary.ts` | `ring`, `lat`, `lng`                       | `boolean`: the point is inside                     |
+| `boundsAround`              | `helpers/schoolSearch.ts`  | `lat`, `lng`, `km`                         | `[south, west, north, east]`                       |
+| `midpointOf`                | `helpers/poiSearch.ts`     | `a`, `b`                                   | `{ lat, lng, miles }`                              |
+| `poiCenter`                 | `helpers/poiSearch.ts`     | `geo`, `isTyped`, `userGeo`, `userPoint`   | The point to measure from, or `null`               |
 
 ## Search (`helpers/geoQuery.ts`, pure)
 
-| Function           | Arguments                                           | Returns                                                  |
-| ------------------ | --------------------------------------------------- | -------------------------------------------------------- |
-| `buildGeoPacks`    | `data`                                              | Compact rows per state                                   |
-| `unpackGeoRows`    | `state`, `rows`                                     | `GeoItem[]`                                              |
-| `buildGeoIndex`    | `items`                                             | `GeoIndex`                                               |
-| `findGeoAnchor`    | `index`, `text`                                     | Best `GeoItem`, or `null`                                |
-| `searchGeoItems`   | `index`, `text`, `size?`                            | `[{ type, items }]`                                      |
-| `geoParents`       | `index`, `item`                                     | Parents, nearest first                                   |
-| `nearestGeo`       | `index`, `lat`, `lng`                               | Nearest center of each kind, or `null`                   |
-| `normalizeGeoText` | `text`                                              | Clean lowercase text                                     |
-| `parseGeoQuery`    | `text`                                              | `{ words, partial, zip, state }`                         |
-| `geoCandidates`    | `index`, `words`, `minWords?`                       | Word runs that name a place                              |
-| `pickGeoMentions`  | `cands`, `prior?`, `dropped?`, `boost?`, `resolve?` | The places the sentence means, with `choices` when close |
+| Function                     | Arguments                                           | Returns                                                  |
+| ---------------------------- | --------------------------------------------------- | -------------------------------------------------------- |
+| `buildGeoPacks`              | `data`                                              | Compact rows per state                                   |
+| `unpackGeoRows`              | `state`, `rows`                                     | `GeoItem[]`                                              |
+| `buildGeoIndex`              | `items`                                             | `GeoIndex`                                               |
+| `searchGeoByText`            | `index`, `text`                                     | Best `GeoItem`, or `null`                                |
+| `searchGeosByText`           | `index`, `text`, `size?`                            | `[{ type, items }]`                                      |
+| `searchParentsByGeo`         | `index`, `item`                                     | Parents, nearest first                                   |
+| `searchNearestGeoByPoint`    | `index`, `lat`, `lng`                               | Nearest center of each kind, or `null`                   |
+| `normalizeGeoText`           | `text`                                              | Clean lowercase text                                     |
+| `parseGeoQuery`              | `text`                                              | `{ words, partial, zip, state }`                         |
+| `searchGeoCandidatesByWords` | `index`, `words`, `minWords?`                       | Word runs that name a place                              |
+| `pickGeoMentions`            | `cands`, `prior?`, `dropped?`, `boost?`, `resolve?` | The places the sentence means, with `choices` when close |
 
 ## Links (pure)
 
@@ -160,43 +160,43 @@ Every search link is written by `buildLink` and read by `parseLink` ([links stan
 
 ## Browser only (`client/src/utils/`)
 
-| Function              | Arguments             | Returns                                                       |
-| --------------------- | --------------------- | ------------------------------------------------------------- |
-| `loadGeo`             | —                     | Promise: number of places read from the browser store         |
-| `syncGeo`             | `onProgress?`         | Promise: number of places after downloading changed states    |
-| `geoIndexOffline`     | —                     | The current `GeoIndex`                                        |
-| `findGeoOffline`      | `text`                | Best `GeoItem`, or `null`                                     |
-| `searchGeoOffline`    | `text`, `size?`       | `[{ type, items }]`                                           |
-| `geoParentsOffline`   | `item`                | Parents, nearest first                                        |
-| `hasGeoProfile`       | `path`                | `boolean`                                                     |
-| `loadStateBoundaries` | —                     | Promise: number of states; downloads only when missing or old |
-| `syncStateBoundaries` | —                     | Promise: number of states; always downloads                   |
-| `getStateByLatLng`    | `lat`, `lng`          | State info, or `null`. Load the boundaries first              |
-| `locateUser`          | `index`               | Promise: nearest city to the user. Asks for permission        |
-| `locatePoint`         | `index`, `lat`, `lng` | Promise: `/api/geo/locate`, offline the nearest center        |
-| `userPoint`           | —                     | `{ lat, lng }` of this page view, or `null`                   |
-| `storedUserCity`      | —                     | `Austin TX`, or an empty text                                 |
+| Function                    | Arguments             | Returns                                                       |
+| --------------------------- | --------------------- | ------------------------------------------------------------- |
+| `loadGeo`                   | —                     | Promise: number of places read from the browser store         |
+| `syncGeo`                   | `onProgress?`         | Promise: number of places after downloading changed states    |
+| `geoIndexOffline`           | —                     | The current `GeoIndex`                                        |
+| `searchGeoByTextOffline`    | `text`                | Best `GeoItem`, or `null`                                     |
+| `searchGeosByTextOffline`   | `text`, `size?`       | `[{ type, items }]`                                           |
+| `searchParentsByGeoOffline` | `item`                | Parents, nearest first                                        |
+| `hasGeoProfile`             | `path`                | `boolean`                                                     |
+| `loadStateBoundaries`       | —                     | Promise: number of states; downloads only when missing or old |
+| `syncStateBoundaries`       | —                     | Promise: number of states; always downloads                   |
+| `searchStateByPoint`        | `lat`, `lng`          | State info, or `null`. Load the boundaries first              |
+| `searchUserCity`            | `index`               | Promise: nearest city to the user. Asks for permission        |
+| `searchGeoItemByPoint`      | `index`, `lat`, `lng` | Promise: `/api/geo/locate`, offline the nearest center        |
+| `userPoint`                 | —                     | `{ lat, lng }` of this page view, or `null`                   |
+| `storedUserCity`            | —                     | `Austin TX`, or an empty text                                 |
 
 ## Server only
 
-| Function                 | File                           | Arguments                         | Returns                             |
-| ------------------------ | ------------------------------ | --------------------------------- | ----------------------------------- |
-| `getGeoData`             | `data/index.js`                | —                                 | All local places by kind            |
-| `getGeoIndex`            | `helpers/geoIndex.ts`          | —                                 | The server's `GeoIndex`, or `null`  |
-| `locateGeo`              | `server/utils/locateGeo.ts`    | `lat`, `lng`                      | Promise: `Located`, or `null`       |
-| `locateGeo.warm`         | `server/utils/locateGeo.ts`    | —                                 | Promise: the box index is built     |
-| `createLocator`          | `server/utils/locateGeo.ts`    | `dir`                             | A `locateGeo` over that folder      |
-| `matchKeys`              | `server/utils/locateGeo.ts`    | `files`, `data`                   | Boundary key -> local record        |
-| `toPoint`                | `server/utils/locateGeo.ts`    | `{ lat, lng }` query              | Point at 3 decimals, or `null`      |
-| `findAddress`            | `server/utils/addressMatch.ts` | `{ street, zip?, city?, state? }` | `address` geo, or `null`            |
-| `getGeoBoundary`         | `server/utils/geoBoundary.ts`  | `key`                             | Promise: encoded shapes, or `null`  |
-| `getGeoCityByIp`         | `helpers/ip.ts`                | `ip`, `index?`                    | City geo, or `null`                 |
-| `getNearestCityByLatLng` | `helpers/ip.ts`                | `lat`, `lng`, `index?`            | City geo, or `null`                 |
-| `unknownCityPoint`       | `helpers/ip.ts`                | geoip `info`                      | Its point when the city is not ours |
-| `getIpCityPoint`         | `helpers/ip.ts`                | `ip`                              | The same, from an IP                |
-| `normalizeClientIp`      | `helpers/ip.ts`                | `ip`                              | Clean IP                            |
+| Function                         | File                               | Arguments                         | Returns                               |
+| -------------------------------- | ---------------------------------- | --------------------------------- | ------------------------------------- |
+| `getGeoData`                     | `data/index.js`                    | —                                 | All local places by kind              |
+| `getGeoIndex`                    | `helpers/geoIndex.ts`              | —                                 | The server's `GeoIndex`, or `null`    |
+| `searchGeoByPoint`               | `server/utils/searchGeoByPoint.ts` | `lat`, `lng`                      | Promise: `Located`, or `null`         |
+| `searchGeoByPoint.warm`          | `server/utils/searchGeoByPoint.ts` | —                                 | Promise: the box index is built       |
+| `createLocator`                  | `server/utils/searchGeoByPoint.ts` | `dir`                             | A `searchGeoByPoint` over that folder |
+| `matchKeys`                      | `server/utils/searchGeoByPoint.ts` | `files`, `data`                   | Boundary key -> local record          |
+| `toPoint`                        | `server/utils/searchGeoByPoint.ts` | `{ lat, lng }` query              | Point at 3 decimals, or `null`        |
+| `searchAddressByStreet`          | `server/utils/addressMatch.ts`     | `{ street, zip?, city?, state? }` | `address` geo, or `null`              |
+| `searchBoundaryByKey`            | `server/utils/geoBoundary.ts`      | `key`                             | Promise: encoded shapes, or `null`    |
+| `searchCityByIp`                 | `helpers/ip.ts`                    | `ip`, `index?`                    | City geo, or `null`                   |
+| `searchNearestCityByPoint`       | `helpers/ip.ts`                    | `lat`, `lng`, `index?`            | City geo, or `null`                   |
+| `searchUnknownCityPointByIpInfo` | `helpers/ip.ts`                    | geoip `info`                      | Its point when the city is not ours   |
+| `searchUnknownCityPointByIp`     | `helpers/ip.ts`                    | `ip`                              | The same, from an IP                  |
+| `normalizeClientIp`              | `helpers/ip.ts`                    | `ip`                              | Clean IP                              |
 
 ## Vendor ids and old SOA paths
 
-- `vendorGeoIds(place)` (`server/soa/ids/geo.ts`): the vendor ids of a local record or a `getGeoIds` answer.
+- `vendorGeoIds(place)` (`server/soa/ids/geo.ts`): the vendor ids of a local record or a `searchGeoIdsByGeo` answer.
 - `mapGeoToSOAPath` (`helpers/geo.ts`, used only by `test/test-auto-detection.js`) and `mapSOAToGeoPath` (`helpers/path.ts`, no caller): left over, not for new code.

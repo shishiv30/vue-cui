@@ -20,7 +20,7 @@ export type GeoImageRow = {
  * @param index - photo rows by geo path (`getGeoImages()`)
  * @param data - local geo data (`getGeoData()`)
  */
-export function findGeoImage(
+export function searchGeoImageByGeo(
 	geo: any,
 	index: Map<string, GeoImageRow>,
 	data: any,

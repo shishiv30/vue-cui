@@ -14,7 +14,7 @@ Key (lowercase, spaces to `-`; built by `getBoundaryKey` in `helpers/geo.ts`):
 | neighborhood | `neighborhood-north-central-san-mateo-san-mateo-san-mateo-county-ca` |
 | zipcode      | `zipcode-95121`                                                      |
 
-City and neighborhood need the county from local geo data (`getGeoIds`); missing county gives no key and no boundary.
+City and neighborhood need the county from local geo data (`searchGeoIdsByGeo`); missing county gives no key and no boundary.
 
 ## Sources
 
@@ -54,10 +54,10 @@ Lazy load: page state carries only `boundaryKey`. When the search map is shown, 
 
 `client/src/utils/stateBoundary.ts` keeps it in IndexedDB (`storage.ts`, key `geo:state-boundaries:1`, 7 days):
 
-| Function                     | Use                                                                              |
-| ---------------------------- | -------------------------------------------------------------------------------- |
-| `loadStateBoundaries()`      | local copy first, download only when missing or stale; returns the state count   |
-| `syncStateBoundaries()`      | always download and store                                                        |
-| `getStateByLatLng(lat, lng)` | sync `StateInfo` (`state`, `name`, `path`, `lat`, `lng`, `population`) or `null` |
+| Function                       | Use                                                                              |
+| ------------------------------ | -------------------------------------------------------------------------------- |
+| `loadStateBoundaries()`        | local copy first, download only when missing or stale; returns the state count   |
+| `syncStateBoundaries()`        | always download and store                                                        |
+| `searchStateByPoint(lat, lng)` | sync `StateInfo` (`state`, `name`, `path`, `lat`, `lng`, `population`) or `null` |
 
-`getStateByLatLng` returns `null` until a load has finished and outside every state (boundaries are simplified, so a point right on the coast can miss). Tests: `test/stateBoundary.test.js`.
+`searchStateByPoint` returns `null` until a load has finished and outside every state (boundaries are simplified, so a point right on the coast can miss). Tests: `test/stateBoundary.test.js`.

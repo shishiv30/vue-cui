@@ -1,6 +1,6 @@
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { findGeoImage, toGeoPhoto } from '../helpers/geoImage.js';
+import { searchGeoImageByGeo, toGeoPhoto } from '../helpers/geoImage.js';
 import { getGeoByPath } from '../helpers/geo.js';
 
 const data = {
@@ -33,9 +33,9 @@ const index = new Map(
 	].map((path) => [path, { path, file: `/geo/${path}.webp` }]),
 );
 const pick = (path, more) =>
-	findGeoImage({ ...getGeoByPath(path), ...more }, index, data)?.path ?? null;
+	searchGeoImageByGeo({ ...getGeoByPath(path), ...more }, index, data)?.path ?? null;
 
-describe('findGeoImage', () => {
+describe('searchGeoImageByGeo', () => {
 	test('state, county and city use their own photo', () => {
 		assert.equal(pick('tx'), 'tx');
 		assert.equal(pick('tx/travis_county'), 'tx/travis_county');
@@ -53,7 +53,7 @@ describe('findGeoImage', () => {
 		assert.equal(pick('la/new-orleans'), 'la/orleans_county');
 		assert.equal(pick('tx/loving_county'), 'tx');
 		assert.equal(pick('ny/albany'), null);
-		assert.equal(findGeoImage(null, index, data), null);
+		assert.equal(searchGeoImageByGeo(null, index, data), null);
 	});
 
 	test('a renamed duplicate city never gets the bigger city photo', () => {

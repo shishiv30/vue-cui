@@ -8,11 +8,16 @@ import config from '../server/soa/config.js';
 import { fetchFromSoa, parseSoaText } from '../server/soa/client.js';
 import { getSoaLogs, runWithSoaLogs } from '../server/utils/requestLog.js';
 import {
-	getNearbyForSaleHouseByLocation,
-	getNearbySoldHouseByLocation,
+	searchNearbyHousesByPoint,
+	searchNearbySoldHousesByPoint,
 } from '../server/soa/listing/api.js';
 import { withLocation } from '../server/soa/listing/map.js';
-import { findLocalGeo, getGeoByPath, getGeoIds, getNearbyCityLinks } from '../helpers/geo.js';
+import {
+	searchCenterByGeo,
+	getGeoByPath,
+	searchGeoIdsByGeo,
+	getNearbyCityLinks,
+} from '../helpers/geo.js';
 
 const realFetch = global.fetch;
 const realTimeout = config.soaTimeout;
@@ -152,8 +157,8 @@ describe('nearby searches send location=lat,lng', () => {
 	});
 
 	for (const [name, fn, path] of [
-		['for sale', getNearbyForSaleHouseByLocation, '/listings/nearbysearch/v2'],
-		['sold', getNearbySoldHouseByLocation, '/listings/nearbysoldsearch'],
+		['for sale', searchNearbyHousesByPoint, '/listings/nearbysearch/v2'],
+		['sold', searchNearbySoldHousesByPoint, '/listings/nearbysoldsearch'],
 	]) {
 		test(`${name} request URL`, async () => {
 			config.propertyApiDomain = 'https://property.example.com';
@@ -173,7 +178,7 @@ describe('nearby searches send location=lat,lng', () => {
 });
 
 describe('geo ids', () => {
-	test('getGeoIds: local data only; city, zip, nbhd; missing → 0', () => {
+	test('searchGeoIdsByGeo: local data only; city, zip, nbhd; missing → 0', () => {
 		const data = {
 			city: [
 				{
@@ -217,14 +222,14 @@ describe('geo ids', () => {
 			county: 'Travis County',
 			path: 'tx/austin',
 		};
-		assert.deepEqual(getGeoIds(getGeoByPath('tx/austin'), data), {
+		assert.deepEqual(searchGeoIdsByGeo(getGeoByPath('tx/austin'), data), {
 			cityId: 1,
 			countyId: 2,
 			zipcode: 0,
 			nbhdId: 0,
 			geo: city,
 		});
-		assert.deepEqual(getGeoIds(getGeoByPath('tx/78744'), data), {
+		assert.deepEqual(searchGeoIdsByGeo(getGeoByPath('tx/78744'), data), {
 			cityId: 1,
 			countyId: 2,
 			zipcode: '78744',
@@ -238,16 +243,16 @@ describe('geo ids', () => {
 				path: 'tx/78744',
 			},
 		});
-		const nbhd = getGeoIds(getGeoByPath('tx/austin/southeast-austin_neighborhood'), data);
+		const nbhd = searchGeoIdsByGeo(getGeoByPath('tx/austin/southeast-austin_neighborhood'), data);
 		assert.equal(nbhd.nbhdId, 3);
 		assert.equal(nbhd.cityId, 1);
 		assert.equal(nbhd.countyId, 2, 'county from the city record');
 		assert.equal(nbhd.geo.neighborhood, 'Southeast Austin');
 		assert.equal(nbhd.geo.path, 'tx/austin/southeast-austin_neighborhood');
-		const noNbhd = getGeoIds(getGeoByPath('tx/austin/other_neighborhood'), data);
+		const noNbhd = searchGeoIdsByGeo(getGeoByPath('tx/austin/other_neighborhood'), data);
 		assert.deepEqual([noNbhd.cityId, noNbhd.nbhdId], [1, 0], 'falls back to the city');
 		assert.equal(
-			getGeoIds(getGeoByPath('tx/austin'), {
+			searchGeoIdsByGeo(getGeoByPath('tx/austin'), {
 				...data,
 				city: [{ ...data.city[0], cityId: undefined, countyId: undefined }],
 			}).cityId,
@@ -281,28 +286,28 @@ describe('geo ids', () => {
 		assert.deepEqual(getNearbyCityLinks(null, cities, '/property'), []);
 	});
 
-	test('findLocalGeo: zip page → zip record, city / nbhd page → city record', () => {
+	test('searchCenterByGeo: zip page → zip record, city / nbhd page → city record', () => {
 		const data = {
 			city: [{ city: 'Austin', state: 'TX', path: 'tx/austin', lat: '30.3', lng: '-97.75' }],
 			zipcode: [{ zipcode: '78744', city: 'Austin', state: 'TX', path: 'tx/78744' }],
 		};
-		assert.equal(findLocalGeo(getGeoByPath('tx/78744'), data).path, 'tx/78744');
-		assert.equal(findLocalGeo(getGeoByPath('tx/austin'), data).path, 'tx/austin');
+		assert.equal(searchCenterByGeo(getGeoByPath('tx/78744'), data).path, 'tx/78744');
+		assert.equal(searchCenterByGeo(getGeoByPath('tx/austin'), data).path, 'tx/austin');
 		assert.equal(
-			findLocalGeo(getGeoByPath('tx/austin/southeast-austin_neighborhood'), data).path,
+			searchCenterByGeo(getGeoByPath('tx/austin/southeast-austin_neighborhood'), data).path,
 			'tx/austin',
 		);
-		assert.equal(findLocalGeo(getGeoByPath('tx/travis_county'), data), null);
-		assert.equal(findLocalGeo(getGeoByPath('tx/nowhere'), data), null);
+		assert.equal(searchCenterByGeo(getGeoByPath('tx/travis_county'), data), null);
+		assert.equal(searchCenterByGeo(getGeoByPath('tx/nowhere'), data), null);
 	});
 
 	test('state / county / unknown / no geo / no data → null', () => {
 		const data = { city: [], zipcode: [], neighborhood: [] };
-		assert.equal(getGeoIds(null, data), null);
-		assert.equal(getGeoIds(getGeoByPath('tx'), data), null);
-		assert.equal(getGeoIds(getGeoByPath('tx/travis_county'), data), null);
-		assert.equal(getGeoIds(getGeoByPath('tx/nowhere-town'), data), null);
-		assert.equal(getGeoIds(getGeoByPath('tx/austin'), null), null);
+		assert.equal(searchGeoIdsByGeo(null, data), null);
+		assert.equal(searchGeoIdsByGeo(getGeoByPath('tx'), data), null);
+		assert.equal(searchGeoIdsByGeo(getGeoByPath('tx/travis_county'), data), null);
+		assert.equal(searchGeoIdsByGeo(getGeoByPath('tx/nowhere-town'), data), null);
+		assert.equal(searchGeoIdsByGeo(getGeoByPath('tx/austin'), null), null);
 	});
 });
 

@@ -29,7 +29,7 @@ Short reference for the SOA APIs (Geoarea, Property, School, User, POI). Full sp
 
 ## 1. Geoarea
 
-Offline only: the server never calls it at runtime (DS-62, DS-63). Ids come from local data (`getGeoIds` in `helpers/geo.ts`); `scripts/sync-geo.mjs` fills them.
+Offline only: the server never calls it at runtime (DS-62, DS-63). Ids come from local data (`searchGeoIdsByGeo` in `helpers/geo.ts`); `scripts/sync-geo.mjs` fills them.
 
 | Item         | Value                |
 | ------------ | -------------------- |

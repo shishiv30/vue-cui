@@ -93,13 +93,13 @@ export const geoType = {
  * @param geo - page geo from `getGeoByPath`
  * @param data - local geo data (`getGeoData()`)
  */
-export function getGeoIds(geo: any, data: any) {
+export function searchGeoIdsByGeo(geo: any, data: any) {
 	const isNbhd = geo?.type === geoType.neighborhood;
 	const isZip = geo?.type === geoType.zipcode;
 	if (!geo?.state || !data || !(isNbhd || isZip || geo.type === geoType.city)) {
 		return null;
 	}
-	const place = findLocalGeo(geo, data);
+	const place = searchCenterByGeo(geo, data);
 	if (!place) {
 		return null;
 	}
@@ -131,7 +131,7 @@ export const boundarySlug = (text: any) =>
 
 /**
  * Boundary lookup key for a page geo (docs/api/geo-boundary.md), or null when a part is missing.
- * City and neighborhood need `geo.county` (pass the geo from `getGeoIds`).
+ * City and neighborhood need `geo.county` (pass the geo from `searchGeoIdsByGeo`).
  */
 /** Keys the boundary route and files accept (no `/`, `.` or `..`, so safe as file names). */
 export const BOUNDARY_KEY_RE = /^[a-z0-9-]{3,160}$/;
@@ -229,17 +229,13 @@ export function getNearbyCityLinks(
  * Local geo record (with lat / lng) for a page geo: the zip itself on a zip page, else its city
  * (a neighborhood uses its city). Null when not in the local data.
  */
-export function findLocalGeo(geo: any, data: any) {
-	if (!geo?.state || !data) {
-		return null;
-	}
-	const isZip = geo.type === geoType.zipcode;
-	if (!isZip && !geo.city) {
+export function searchCenterByGeo(geo: any, data: any) {
+	const isZip = geo?.type === geoType.zipcode;
+	if (!geo?.state || !(isZip || geo.city)) {
 		return null;
 	}
 	const path = isZip ? getZipcodePath(geo.zipcode, geo.state) : getCityPath(geo.city, geo.state);
-	const list = isZip ? data.zipcode : data.city;
-	return (Array.isArray(list) && list.find((item: any) => item.path === path)) || null;
+	return searchGeoByPath(path, data);
 }
 
 /** Geo types with a native schools input upstream (top-rated by geo; docs/api/geo-sections.md). */
@@ -256,7 +252,7 @@ export const MARKET_GEO_TYPES = [
  * Local geo record (state, county, city, neighborhood or zipcode) whose `path` matches, or null.
  * Records carry `lat` / `lng` (the geo's default point) and the upstream ids (`data/index.js`).
  */
-export function findGeoByPath(path: string, data: any) {
+export function searchGeoByPath(path: string, data: any) {
 	if (!path || !data) {
 		return null;
 	}
@@ -396,7 +392,7 @@ export function getCityPath(city: any, state: any) {
  * The city name of a path written when ` City` was always dropped (`ok/oklahoma`): `Oklahoma City`
  * when the data has no city of the short name. Any other name comes back as it is.
  */
-export function fullCityName(city: string, state: string, data: any): string {
+export function searchCityNameByPath(city: string, state: string, data: any): string {
 	const list = data?.city;
 	const path = getCityPath(city, state);
 	if (!Array.isArray(list) || list.some((item: any) => item.path === path)) {
@@ -696,7 +692,7 @@ export function getPropertyBreadcrumb(geo: any, data: any, lastText?: string) {
 	} else {
 		const listing = geo.type === geoType.address;
 		const key = listing ? { ...geo, type: geoType.city } : geo;
-		const ids = listing ? getGeoIds(key, data) : getGeoIds(geo, data);
+		const ids = listing ? searchGeoIdsByGeo(key, data) : searchGeoIdsByGeo(geo, data);
 		if (ids?.geo) {
 			named = { ...ids.geo, state };
 			// A listing keeps its own zip; a city page has none.
@@ -718,14 +714,14 @@ export function getPropertyBreadcrumb(geo: any, data: any, lastText?: string) {
 
 /**
  * The one page geo (`Geo`, helpers/types/geo.ts) from a raw geo: `getGeoByPath`, a local record
- * (`findGeoByPath`), a listing geo (`mapAddressToGeo`) or `getGeoIds().geo`. With local `data`,
+ * (`searchGeoByPath`), a listing geo (`mapAddressToGeo`) or `searchGeoIdsByGeo().geo`. With local `data`,
  * city / zip / neighborhood pages get their upstream display names. Null without a state.
  */
 export function toPageGeo(raw: any, data?: any): Geo | null {
 	if (!raw?.state) {
 		return null;
 	}
-	const named = (data && getGeoIds(raw, data)?.geo) || raw;
+	const named = (data && searchGeoIdsByGeo(raw, data)?.geo) || raw;
 	const geo: Record<string, any> = { type: named.type, state: String(named.state).toUpperCase() };
 	for (const key of [
 		'county',
@@ -859,7 +855,7 @@ export function toAddressGeo(row: AddressRow): Geo | null {
 const toCoord = (value: unknown) =>
 	value == null || value === '' || !isFinite(Number(value)) ? undefined : Number(value);
 
-/** How high a geo kind is; `geoAt` only goes up, so zip and neighborhood are not parents of each other. */
+/** How high a geo kind is; `searchParentByGeo` only goes up, so zip and neighborhood are not parents of each other. */
 const GEO_RANK: Record<GeoKind, number> = {
 	address: 0,
 	school: 0,
@@ -871,7 +867,7 @@ const GEO_RANK: Record<GeoKind, number> = {
 };
 
 /** City record by name (`salt lake` from a path → `Salt Lake City`); the county picks between twins. */
-function findCity(data: any, state: string, name: string, county?: string) {
+function searchCityByName(data: any, state: string, name: string, county?: string) {
 	const inState = data?.city?.filter((item: any) => item.state === state) ?? [];
 	const named = (want: string) => inState.filter((item: any) => geoSlug(item.city) === want);
 	let found = named(geoSlug(name));
@@ -885,7 +881,7 @@ function findCity(data: any, state: string, name: string, county?: string) {
 }
 
 /** County record by upstream id, else by name; a short name means the county, not the city. */
-function findCounty(data: any, state: string, name?: string, id?: number) {
+function searchCountyByName(data: any, state: string, name?: string, id?: number) {
 	const inState = data?.county?.filter((item: any) => item.state === state) ?? [];
 	const byId = id && inState.find((item: any) => item.countyId === id);
 	if (byId || !name) {
@@ -905,7 +901,11 @@ function findCounty(data: any, state: string, name?: string, id?: number) {
  * the geo's own fields, then from `data` (`getGeoData()`), which also gives the parent's position.
  * The city is the geo's own, not the zip's main city.
  */
-export function geoAt(geo: Geo | null | undefined, kind: GeoKind, data?: any): Geo | null {
+export function searchParentByGeo(
+	geo: Geo | null | undefined,
+	kind: GeoKind,
+	data?: any,
+): Geo | null {
 	if (!geo?.state || !(GEO_RANK[kind] > GEO_RANK[geo.type])) {
 		return null;
 	}
@@ -914,10 +914,17 @@ export function geoAt(geo: Geo | null | undefined, kind: GeoKind, data?: any): G
 		geo.zipcode &&
 		data?.zipcode?.find((item: any) => item.state === state && item.zipcode === geo.zipcode);
 	const cityName: string | undefined = geo.city || zip?.city;
-	const city = cityName ? findCity(data, state, cityName, geo.county || zip?.county) : undefined;
+	const city = cityName
+		? searchCityByName(data, state, cityName, geo.county || zip?.county)
+		: undefined;
 	// GEO-03: a name still missing here is read from the boundaries holding `geo.lat` / `geo.lng`.
 	const countyName: string | undefined = geo.county || zip?.county || city?.county;
-	const county = findCounty(data, state, countyName, geo.county ? undefined : zip?.countyId);
+	const county = searchCountyByName(
+		data,
+		state,
+		countyName,
+		geo.county ? undefined : zip?.countyId,
+	);
 
 	let record: any;
 	let fields: Record<string, any> | null = null;
@@ -932,7 +939,7 @@ export function geoAt(geo: Geo | null | undefined, kind: GeoKind, data?: any): G
 		fields = { city: city?.city || cityName, county: city?.county || geo.county };
 	} else if (kind === geoType.zipcode && geo.zipcode) {
 		record = zip;
-		const zipCounty = zip && findCounty(data, state, zip.county, zip.countyId)?.county;
+		const zipCounty = zip && searchCountyByName(data, state, zip.county, zip.countyId)?.county;
 		fields = { zipcode: geo.zipcode, city: cityName, county: zipCounty || geo.county };
 	} else if (kind === geoType.neighborhood && geo.neighborhood && cityName) {
 		const path = getNeighborhoodPath(geo.neighborhood, city?.city || cityName, state);

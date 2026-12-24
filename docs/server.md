@@ -30,7 +30,7 @@ At startup it wires:
 - Geo Fuse warmup
 - Boundary box index for `/api/geo/locate` (background, after listen)
 
-Geo is local: `getGeoData()` (`data/index.js`, CSV → `dist/*.json`) is the only geo source at runtime. Records carry upstream ids (`cityId`, `countyId`, `nbhdId`), read by `getGeoIds` (`helpers/geo.ts`) with no upstream call. Details: [geo-data.md](geo-data.md).
+Geo is local: `getGeoData()` (`data/index.js`, CSV → `dist/*.json`) is the only geo source at runtime. Records carry upstream ids (`cityId`, `countyId`, `nbhdId`), read by `searchGeoIdsByGeo` (`helpers/geo.ts`) with no upstream call. Details: [geo-data.md](geo-data.md).
 
 ## Route Topology
 

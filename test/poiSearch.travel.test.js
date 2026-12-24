@@ -1,6 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { travelMatch, midpointOf, findByCategory, parsePoiQuery } from '../helpers/poiSearch.ts';
+import {
+	travelMatch,
+	midpointOf,
+	searchPoisByCategory,
+	parsePoiQuery,
+} from '../helpers/poiSearch.ts';
 
 test('travel time → miles by mode', () => {
 	assert.equal(travelMatch('within a 30 minute drive of Google')?.miles, 15);
@@ -35,7 +40,7 @@ test('kinds of places in a radius, nearest first', () => {
 		row('mall', 'shopping_mall', 0),
 	];
 	assert.deepEqual(
-		findByCategory(rows, ['hospital'], { lat: 0, lng: 0 }, 10).map((r) => r.id),
+		searchPoisByCategory(rows, ['hospital'], { lat: 0, lng: 0 }, 10).map((r) => r.id),
 		['near'],
 	);
 });

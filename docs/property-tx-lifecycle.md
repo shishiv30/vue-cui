@@ -96,9 +96,9 @@ Contract: [`server/controllers/configBase.ts`](../server/controllers/configBase.
 ```text
 Promise.all([
   searchHouse(geo),                    // runs
-  getPropertyListingInfoById(prId),    // skipped (no prId)
-  getPropertyHistoryById(prId),        // skipped
-  getGeoIds(geo) → getGeoSections,     // state page: no ids, no sections
+  searchPropertyListingInfoById(prId),    // skipped (no prId)
+  searchPropertyHistoryById(prId),        // skipped
+  searchGeoIdsByGeo(geo) → getGeoSections,     // state page: no ids, no sections
 ])
 → detail = null
 → articles = mapListingsToArticles(nearby.listings) or []
@@ -219,11 +219,11 @@ Same `property.get()` + `toData` envelope as detail. Exists for JSON consumers; 
 
 ### Server-only SOA (not `/api/property/*` from the browser)
 
-| Function                     | SOA target (approx.)                                                                                                                                                                 | On `/property/tx` SSR |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------- |
-| `searchHouse(geo)`           | `POST …/listings/nearbysearch/v2` — geo `input` only; no filter. Five input methods and the 33 optional filter fields are in [`listing-data-pipeline.md`](listing-data-pipeline.md). | Yes                   |
-| `getPropertyListingInfoById` | `GET …/properties/{id}/primary-listing`                                                                                                                                              | No                    |
-| `getPropertyHistoryById`     | `GET …/properties/{id}/histories`                                                                                                                                                    | No                    |
+| Function                        | SOA target (approx.)                                                                                                                                                                 | On `/property/tx` SSR |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------- |
+| `searchHouse(geo)`              | `POST …/listings/nearbysearch/v2` — geo `input` only; no filter. Five input methods and the 33 optional filter fields are in [`listing-data-pipeline.md`](listing-data-pipeline.md). | Yes                   |
+| `searchPropertyListingInfoById` | `GET …/properties/{id}/primary-listing`                                                                                                                                              | No                    |
+| `searchPropertyHistoryById`     | `GET …/properties/{id}/histories`                                                                                                                                                    | No                    |
 
 Failures are swallowed to `null` → empty UI, still 200 HTML/JSON when `get()` does not throw.
 

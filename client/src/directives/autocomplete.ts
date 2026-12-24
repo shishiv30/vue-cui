@@ -314,7 +314,7 @@ function search(el: HTMLInputElement, state: AutocompleteState) {
 		const abort = new AbortController();
 		state.abort = abort;
 		try {
-			const items = await fetchItems(source, query, abort.signal, state.opts);
+			const items = await searchItemsByText(source, query, abort.signal, state.opts);
 			if (!abort.signal.aborted && state.query === query) {
 				show(el, state, items.slice(0, limit));
 			}
@@ -327,7 +327,7 @@ function search(el: HTMLInputElement, state: AutocompleteState) {
 	}, delay);
 }
 
-async function fetchItems(
+async function searchItemsByText(
 	source: string | AutocompleteFetcher,
 	query: string,
 	signal: AbortSignal,

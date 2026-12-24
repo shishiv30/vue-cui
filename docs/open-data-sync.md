@@ -6,18 +6,18 @@ Goal: build the local dataset from open sources only. SOA is needed only for a o
 
 ## 1. Sources
 
-| Data                                           | Source                                   | Script / command                                          | Key or VPN |
-| ---------------------------------------------- | ---------------------------------------- | --------------------------------------------------------- | ---------- |
-| Geo (state, county, city, zip, neighborhood)   | `data/csv/*.csv` (ids frozen)            | none (`sync:geo` removed 2026-12-14)                      | none       |
-| Geo profile                                    | Geoarea profile                          | `npm run sync:profile`                                    | VPN        |
-| School directory (public)                      | NCES CCD (`npm run sync:nces`)           | `scripts/nces-download.mjs`, `scripts/nces-build.mjs`     | none       |
-| School directory (private)                     | NCES PSS                                 | `scripts/nces-download.mjs`, `scripts/nces-build.mjs`     | none       |
-| School coordinates                             | NCES EDGE geocodes                       | `scripts/nces-download.mjs`                               | none       |
-| School merge                                   | NCES + our CSV                           | `npm run diff:schools`, `npm run merge:schools`           | none       |
-| School sync                                    | NCES → id map → CSV                      | `npm run sync:schools`                                    | none       |
-| POI (workplace, category)                      | Overture Maps                            | `npm run poi:sync` (`poi-service/sync.sh`)                | none       |
-| POI anchor packs                               | local `poi` table + `data/poi-curated`   | `npm run sync:poi` (`scripts/sync-poi-anchors.mjs`)       | none       |
-| Geo photos (state, top 500 cities) | Wikimedia (Wikipedia, Commons, Wikidata) | `npm run sync:geo-images` (`scripts/sync-geo-images.mjs`) | none       |
+| Data                                         | Source                                   | Script / command                                          | Key or VPN |
+| -------------------------------------------- | ---------------------------------------- | --------------------------------------------------------- | ---------- |
+| Geo (state, county, city, zip, neighborhood) | `data/csv/*.csv` (ids frozen)            | none (`sync:geo` removed 2026-12-14)                      | none       |
+| Geo profile                                  | Geoarea profile                          | `npm run sync:profile`                                    | VPN        |
+| School directory (public)                    | NCES CCD (`npm run sync:nces`)           | `scripts/nces-download.mjs`, `scripts/nces-build.mjs`     | none       |
+| School directory (private)                   | NCES PSS                                 | `scripts/nces-download.mjs`, `scripts/nces-build.mjs`     | none       |
+| School coordinates                           | NCES EDGE geocodes                       | `scripts/nces-download.mjs`                               | none       |
+| School merge                                 | NCES + our CSV                           | `npm run diff:schools`, `npm run merge:schools`           | none       |
+| School sync                                  | NCES → id map → CSV                      | `npm run sync:schools`                                    | none       |
+| POI (workplace, category)                    | Overture Maps                            | `npm run poi:sync` (`poi-service/sync.sh`)                | none       |
+| POI anchor packs                             | local `poi` table + `data/poi-curated`   | `npm run sync:poi` (`scripts/sync-poi-anchors.mjs`)       | none       |
+| Geo photos (state, top 500 cities)           | Wikimedia (Wikipedia, Commons, Wikidata) | `npm run sync:geo-images` (`scripts/sync-geo-images.mjs`) | none       |
 
 Note: `npm run sync:nces` runs `scripts/nces-download.mjs`. `npm run build:nces` runs `scripts/nces-build.mjs`.
 
@@ -124,4 +124,4 @@ Example: NCES public `ncessch` for an Austin school is mapped to a 7-digit id on
 
 ## School page fallback
 
-`searchHouse` (`server/soa/listing/api.ts`) reads the school with `getLocalSchool` (`server/utils/schoolRows.ts`) from `data/schools/<st>.csv`; the boundary key is guessed from the name.
+`searchHouse` (`server/soa/listing/api.ts`) reads the school with `searchSchoolById` (`server/utils/schoolRows.ts`) from `data/schools/<st>.csv`; the boundary key is guessed from the name.

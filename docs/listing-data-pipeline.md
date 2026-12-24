@@ -55,13 +55,13 @@ Example: [`server/controllers/property.ts`](../server/controllers/property.ts).
 
 `property.get()` runs in parallel:
 
-- `soa.listing.search(geo, filter)` — nearby listings (grid). `filter` is the page query in our words (`getFilterByQuery`, `helpers/filter.ts`).
-- `soa.listing.getListing(prId)` and `soa.listing.getHistory(prId)` — detail, in parallel. `prId` is the **propertyId** (property record id, `mlsPublicRecordAssociation.id`) from `detail_<propertyId>`; it is the only id for URLs, tracking and property API calls (no listing-id fallback)
-- `getGeoIds(geo, getGeoData())` → `getGeoSections` — market and nearby links (DS-14). Ids come from local geo records (no upstream call); nearby cities from local lat / lng ([geo-data.md](geo-data.md)).
+- `soa.listing.searchListingsByGeo(geo, filter)` — nearby listings (grid). `filter` is the page query in our words (`getFilterByQuery`, `helpers/filter.ts`).
+- `soa.listing.searchListingById(prId)` and `soa.listing.searchHistoryById(prId)` — detail, in parallel. `prId` is the **propertyId** (property record id, `mlsPublicRecordAssociation.id`) from `detail_<propertyId>`; it is the only id for URLs, tracking and property API calls (no listing-id fallback)
+- `searchGeoIdsByGeo(geo, getGeoData())` → `getGeoSections` — market and nearby links (DS-14). Ids come from local geo records (no upstream call); nearby cities from local lat / lng ([geo-data.md](geo-data.md)).
 
 Called through `soa.listing` (`server/soa/listing/api.ts`) (not an internal HTTP hop to `/api/soa`).
 
-Inside `server/soa/listing/`, `searchHouseBySoa` (`api.ts`) posts to `POST /listings/nearbysearch/v2`. `getSearchInputByGeo` (`map.ts`) picks the first matching method (5):
+Inside `server/soa/listing/`, `searchHousesByGeo` (`api.ts`) posts to `POST /listings/nearbysearch/v2`. `getSearchInputByGeo` (`map.ts`) picks the first matching method (5):
 
 | Order | Required geo fields         | `input`                         |
 | ----- | --------------------------- | ------------------------------- |
@@ -71,7 +71,7 @@ Inside `server/soa/listing/`, `searchHouseBySoa` (`api.ts`) posts to `POST /list
 | 4     | county + state              | `{county} {state}`              |
 | 5     | state                       | `{state}`                       |
 
-`/property/search` has no geo path. `property.beforeGet` uses `getGeoCityByIp`: geoip city+state when present, otherwise nearest `uscities` lat/lng from the Fuse city cache, otherwise search by IP lat/lng via `GET /listings/nearbysearch/v2`. Fuse city search is name-only; nearest-city uses the `lat`/`lng` fields on that same city list.
+`/property/search` has no geo path. `property.beforeGet` uses `searchCityByIp`: geoip city+state when present, otherwise nearest `uscities` lat/lng from the Fuse city cache, otherwise search by IP lat/lng via `GET /listings/nearbysearch/v2`. Fuse city search is name-only; nearest-city uses the `lat`/`lng` fields on that same city list.
 
 `searchType` is `geo.type` uppercased. App types in `helpers/geo.ts` are `state`, `city`, `county`, `zipcode`, `neighborhood`, `address`, and `school`. There is no address branch in `getSearchInputByGeo`; an address geo falls through the table above or sends an empty `input`.
 

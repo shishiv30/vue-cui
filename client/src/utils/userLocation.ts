@@ -1,4 +1,4 @@
-import { nearestGeo, type GeoIndex, type GeoItem } from '../../../helpers/geoQuery';
+import { searchNearestGeoByPoint, type GeoIndex, type GeoItem } from '../../../helpers/geoQuery';
 import type { Geo } from '../../../helpers/types/geo';
 import { getJson } from './fetchJson';
 
@@ -12,7 +12,7 @@ import { getJson } from './fetchJson';
 const KEY = 'geo-canvas-user-city';
 let point: { lat: number; lng: number } | null = null;
 
-/** The user's point from the last `locateUser` on this page, or null. Memory only. */
+/** The user's point from the last `searchUserCity` on this page, or null. Memory only. */
 export const userPoint = () => point;
 
 function position(): Promise<GeolocationPosition> {
@@ -43,7 +43,7 @@ function toItem(geo: Geo): GeoItem {
  * The place around a point: `/api/geo/locate` (3 decimals), or offline the nearest center of the
  * local index.
  */
-export async function locatePoint(index: GeoIndex, lat: number, lng: number) {
+export async function searchGeoItemByPoint(index: GeoIndex, lat: number, lng: number) {
 	const found = await getJson<{ city: Geo | null; best: Geo }>(
 		`/api/geo/locate?lat=${lat.toFixed(3)}&lng=${lng.toFixed(3)}`,
 	);
@@ -51,22 +51,22 @@ export async function locatePoint(index: GeoIndex, lat: number, lng: number) {
 		const place = toItem(found.city ?? found.best);
 		return index.items.find((item) => item.path === place.path) || place;
 	}
-	return (index.items.length && nearestGeo(index, lat, lng)?.city) || null;
+	return (index.items.length && searchNearestGeoByPoint(index, lat, lng)?.city) || null;
 }
 
-export async function locateUser(
+export async function searchUserCity(
 	index: GeoIndex,
 ): Promise<{ state: string; city: GeoItem } | null> {
 	if (typeof navigator === 'undefined' || !navigator.geolocation) return null;
 	const { latitude: lat, longitude: lng } = (await position()).coords;
 	point = { lat, lng };
-	const city = await locatePoint(index, lat, lng);
+	const city = await searchGeoItemByPoint(index, lat, lng);
 	const near = city && { state: city.state, city };
 	if (near) sessionStorage.setItem(KEY, `${near.city.name} ${near.state}`);
 	return near;
 }
 
-/** The city found by the last `locateUser` in this tab ("Austin TX"), for `findGeoOffline`. */
+/** The city found by the last `searchUserCity` in this tab ("Austin TX"), for `searchGeoByTextOffline`. */
 export function storedUserCity(): string {
 	return (typeof sessionStorage !== 'undefined' && sessionStorage.getItem(KEY)) || '';
 }

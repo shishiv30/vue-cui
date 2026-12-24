@@ -12,8 +12,8 @@ import {
 	buildGeoPacks,
 	unpackGeoRows,
 	buildGeoIndex,
-	nearestGeo,
-	findGeoAnchor,
+	searchNearestGeoByPoint,
+	searchGeoByText,
 } from '../helpers/geoQuery.ts';
 import { geoDistance } from '../helpers/geo.ts';
 import { CsvTable, readCell } from '../helpers/geoSync.ts';
@@ -39,9 +39,9 @@ for (const r of table.rows) {
 	if (!POI_EMPLOYERS[employer]) why.push('employer');
 	if (!/^https?:\/\//.test(source)) why.push('source');
 	// 0.27 degrees: about 30 km
-	const own = findGeoAnchor(index, `${get('city')} ${state}`);
+	const own = searchGeoByText(index, `${get('city')} ${state}`);
 	if (own?.state !== state || geoDistance({ lat, lng }, own) > 0.27) {
-		const near = nearestGeo(index, lat, lng);
+		const near = searchNearestGeoByPoint(index, lat, lng);
 		if (!near || near.state !== state)
 			why.push(`state (nearest ${near?.city.name} ${near?.state})`);
 		else if (geoDistance({ lat, lng }, near.city) > 0.27) why.push('far from any city');

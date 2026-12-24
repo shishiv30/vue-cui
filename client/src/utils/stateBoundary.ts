@@ -1,6 +1,6 @@
 import {
 	buildStateIndex,
-	findStateInIndex,
+	searchIndexedStateByPoint,
 	type StateBoundaryRow,
 	type StateIndexEntry,
 	type StateInfo,
@@ -12,7 +12,7 @@ import { getJson } from './fetchJson';
  * State boundaries cached in the browser (IndexedDB via storage.ts), for a sync lookup by lat/lng.
  * Source: GET /api/geo/state-boundaries (one small JSON, about 250 KB: state info + encoded rings).
  * `loadStateBoundaries` reads the local copy and downloads only when it is missing or older than
- * 7 days; `syncStateBoundaries` always downloads. After either one, `getStateByLatLng` is sync.
+ * 7 days; `syncStateBoundaries` always downloads. After either one, `searchStateByPoint` is sync.
  */
 const STORE_KEY = 'geo:state-boundaries:1';
 let entries: StateIndexEntry[] = [];
@@ -48,6 +48,6 @@ export function loadStateBoundaries(): Promise<number> {
 /** State info for a point. Sync: null until `loadStateBoundaries` has finished, or outside any state. */
 export type { StateInfo };
 
-export function getStateByLatLng(lat: number, lng: number): StateInfo | null {
-	return findStateInIndex(entries, lat, lng);
+export function searchStateByPoint(lat: number, lng: number): StateInfo | null {
+	return searchIndexedStateByPoint(entries, lat, lng);
 }

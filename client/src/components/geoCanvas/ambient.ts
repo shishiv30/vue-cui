@@ -58,7 +58,7 @@ export function createAmbient(ctx: CanvasRenderingContext2D, reducedMotion: bool
 	}
 
 	/** Nearest word within reach of star s, or null. */
-	function nearestAnchor(s: Star, anchors: Anchor[]) {
+	function searchNearestAnchorByStar(s: Star, anchors: Anchor[]) {
 		let best: Anchor | null = null;
 		let bd = C.reach * C.reach;
 		for (const p of anchors) {
@@ -182,7 +182,7 @@ export function createAmbient(ctx: CanvasRenderingContext2D, reducedMotion: bool
 			s.vy += Math.sin(a) * C.flow * f;
 			// Typing: orbit the nearest word, inside its reach.
 			if (pull > 0.01 && anchors.length) {
-				const near = nearestAnchor(s, anchors);
+				const near = searchNearestAnchorByStar(s, anchors);
 				if (near) {
 					const d = near.d || 1;
 					const dx = (near.a.x - s.x) / d;
@@ -310,7 +310,7 @@ export function createAmbient(ctx: CanvasRenderingContext2D, reducedMotion: bool
 		// Typing: beams from the swarm into each word, packets streaming along them.
 		if (pull > 0.01 && anchors.length) {
 			for (const s of stars) {
-				const near = nearestAnchor(s, anchors);
+				const near = searchNearestAnchorByStar(s, anchors);
 				if (!near) continue;
 				const { a: best, d } = near;
 				const fade = (1 - d / C.reach) * pull * L * s.z * born(s);

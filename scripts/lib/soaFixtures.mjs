@@ -106,7 +106,7 @@ function normalize(result) {
 export async function runCase(input, now) {
 	const pages = await import('../../server/utils/propertyPageState.js');
 	const sections = await import('../../server/controllers/geoSections.js');
-	const { getGeoBoundary } = await import('../../server/utils/geoBoundary.js');
+	const { searchBoundaryByKey } = await import('../../server/utils/geoBoundary.js');
 	const { runWithSoaLogs } = await import('../../server/utils/requestLog.js');
 	const { initialGeoData } = await import('../../data/index.js');
 	await initialGeoData();
@@ -118,10 +118,10 @@ export async function runCase(input, now) {
 	const run = () => {
 		const { loader, path, query, key } = input;
 		if (loaders[loader]) return loaders[loader]({ path, query: { ...query } });
-		if (loader === 'market') return sections.getMarketSection(query);
-		if (loader === 'forSale') return sections.getHomesSection(query, 'sale');
-		if (loader === 'sold') return sections.getHomesSection(query, 'sold');
-		return getGeoBoundary(key);
+		if (loader === 'market') return sections.searchMarketSectionByGeo(query);
+		if (loader === 'forSale') return sections.searchHomesSectionByGeo(query, 'sale');
+		if (loader === 'sold') return sections.searchHomesSectionByGeo(query, 'sold');
+		return searchBoundaryByKey(key);
 	};
 	mock.timers.enable({ apis: ['Date'], now });
 	try {

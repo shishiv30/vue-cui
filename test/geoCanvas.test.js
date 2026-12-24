@@ -6,7 +6,12 @@ import { createQueryMachine } from '../client/src/components/geoCanvas/queryMach
 import { orderLayout } from '../client/src/components/geoCanvas/projection.ts';
 import { buildFilterLinks } from '../helpers/geoCanvas/filterLinks.ts';
 import { getFilterByQuery, mergeFilter } from '../helpers/filter.ts';
-import { buildGeoIndex, findGeoAnchor, geoParents, unpackGeoRows } from '../helpers/geoQuery.ts';
+import {
+	buildGeoIndex,
+	searchGeoByText,
+	searchParentsByGeo,
+	unpackGeoRows,
+} from '../helpers/geoQuery.ts';
 
 // A tiny offline index: the extractor resolves places in it.
 const geoIndex = buildGeoIndex([
@@ -153,10 +158,10 @@ test('geo anchor and parents', () => {
 			[2, 'Austin', 'tx/austin', 30.27, -97.74, 961855, 'Travis County'],
 		]),
 	]);
-	const austin = findGeoAnchor(index, 'austin');
+	const austin = searchGeoByText(index, 'austin');
 	assert.equal(austin.path, 'tx/austin');
 	assert.deepEqual(
-		geoParents(index, austin).map((g) => g.path),
+		searchParentsByGeo(index, austin).map((g) => g.path),
 		['tx/travis-county', 'tx'],
 	);
 });

@@ -1,6 +1,6 @@
 // @ts-nocheck
 /** Listing mapping: our input -> upstream body and query. Pure. */
-import { getNearestCityByLatLng } from '../../../helpers/ip.js';
+import { searchNearestCityByPoint } from '../../../helpers/ip.js';
 import { buildListing } from '../../../helpers/listing.js';
 import {
 	FLAG_TO_SOA,
@@ -129,7 +129,7 @@ export function getSearchHousePayload(geo, filter = { pageSize: 50, pageIndex: 1
 			// nearbysearch/v2 needs an input and a type: a roam is a STATE box search in the state
 			// of the viewport center (verified).
 			if (!body.input) {
-				const state = getNearestCityByLatLng(
+				const state = searchNearestCityByPoint(
 					(body.maxLat + body.minLat) / 2,
 					(body.maxLng + body.minLng) / 2,
 					null,

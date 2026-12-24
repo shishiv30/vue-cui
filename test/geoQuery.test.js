@@ -4,7 +4,7 @@ import {
 	buildGeoPacks,
 	buildGeoIndex,
 	unpackGeoRows,
-	searchGeoItems,
+	searchGeosByText,
 	parseGeoQuery,
 } from '../helpers/geoQuery.js';
 
@@ -47,7 +47,7 @@ test('noisy query keeps place words, zip and state', () => {
 });
 
 test('noisy query finds zip, city and county', () => {
-	const groups = searchGeoItems(items, '2br homes for sale near san luis obispo ca 93401 cheap');
+	const groups = searchGeosByText(items, '2br homes for sale near san luis obispo ca 93401 cheap');
 	const first = Object.fromEntries(groups.map((g) => [g.type, g.items[0].name]));
 	assert.equal(first.zipcode, '93401');
 	assert.equal(first.city, 'San Luis Obispo');
@@ -55,11 +55,11 @@ test('noisy query finds zip, city and county', () => {
 });
 
 test('prefix on last word', () => {
-	const city = searchGeoItems(items, 'san lu').find((g) => g.type === 'city');
+	const city = searchGeosByText(items, 'san lu').find((g) => g.type === 'city');
 	assert.equal(city.items[0].name, 'San Luis Obispo');
 });
 
-test('junk returns nothing', () => assert.deepEqual(searchGeoItems(items, 'asdf qwer'), []));
+test('junk returns nothing', () => assert.deepEqual(searchGeosByText(items, 'asdf qwer'), []));
 
 const tx = {
 	state: [{ state: 'TX', name: 'Texas', path: 'tx', population: '29000000', lat: 31, lng: -97 }],
@@ -145,7 +145,7 @@ const txIndex = buildGeoIndex(unpackGeoRows('TX', buildGeoPacks(tx).TX));
 const group = (groups, type) => groups.find((g) => g.type === type)?.items || [];
 
 test("state query prefills the state's biggest places", () => {
-	const groups = searchGeoItems(txIndex, 'texas');
+	const groups = searchGeosByText(txIndex, 'texas');
 	assert.equal(group(groups, 'state')[0].name, 'Texas');
 	const cities = group(groups, 'city').map((i) => i.name);
 	assert.equal(cities[0], 'Texas City'); // direct name match first
@@ -162,7 +162,7 @@ test("state query prefills the state's biggest places", () => {
 });
 
 test('city query prefills its zips, county and state', () => {
-	const groups = searchGeoItems(txIndex, 'austin tx');
+	const groups = searchGeosByText(txIndex, 'austin tx');
 	assert.equal(group(groups, 'city')[0].name, 'Austin');
 	assert.deepEqual(
 		group(groups, 'zipcode')
@@ -175,7 +175,7 @@ test('city query prefills its zips, county and state', () => {
 });
 
 test('zip query prefills its city and county', () => {
-	const groups = searchGeoItems(txIndex, '78701');
+	const groups = searchGeosByText(txIndex, '78701');
 	assert.equal(group(groups, 'zipcode')[0].name, '78701');
 	assert.equal(group(groups, 'city')[0].name, 'Austin');
 	assert.equal(group(groups, 'county')[0].name, 'Travis County');
@@ -219,13 +219,13 @@ test('a match in the typed state wins over a bigger one elsewhere', () => {
 	};
 	const packs = buildGeoPacks(data);
 	const index = buildGeoIndex(Object.entries(packs).flatMap(([s, rows]) => unpackGeoRows(s, rows)));
-	const groups = searchGeoItems(index, 'stanta clara fl');
+	const groups = searchGeosByText(index, 'stanta clara fl');
 	assert.equal(group(groups, 'state')[0].name, 'Florida');
 	assert.equal(group(groups, 'city')[0].name, 'Miami'); // tiny fixture: nearest filler may add Clara MS after
 });
 
 test('an exact zip beats a wrong typed state', () => {
-	const groups = searchGeoItems(txIndex, '78701 ca');
+	const groups = searchGeosByText(txIndex, '78701 ca');
 	assert.equal(group(groups, 'zipcode')[0].name, '78701');
 	assert.equal(group(groups, 'state')[0].name, 'Texas');
 	assert.equal(group(groups, 'city')[0].name, 'Austin');

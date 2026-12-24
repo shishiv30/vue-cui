@@ -2,7 +2,7 @@
 
 > **Retired (2026-12-14):** `scripts/sync-geo.mjs` and `npm run sync:geo` are removed; `GEOAREA_API_DOMAIN` is no longer used. The upstream ids in `data/csv/*.csv` are frozen. This doc is historical.
 
-> **Runtime status (DS-62):** the server no longer calls these endpoints. `getGeoIds(geo, getGeoData())` in `helpers/geo.ts` reads the ids from local data (`cityId`, `countyId`, `nbhdId` filled by `npm run sync:geo`, see [../geo-data.md](../geo-data.md)). Same return shape; missing id → 0; no cache needed. Sections 2 to 7 are the upstream reference used by the sync only.
+> **Runtime status (DS-62):** the server no longer calls these endpoints. `searchGeoIdsByGeo(geo, getGeoData())` in `helpers/geo.ts` reads the ids from local data (`cityId`, `countyId`, `nbhdId` filled by `npm run sync:geo`, see [../geo-data.md](../geo-data.md)). Same return shape; missing id → 0; no cache needed. Sections 2 to 7 are the upstream reference used by the sync only.
 
 Verified 2026-12-01 on the geoarea **stage** host (DS-02). Sample: Austin TX, zip `78744`, nbhd "Southeast Austin".
 
@@ -15,11 +15,11 @@ Verified 2026-12-01 on the geoarea **stage** host (DS-02). Sample: Austin TX, zi
 
 ## 2. Auth and config
 
-| Item   | Value                                                                        |
-| ------ | ---------------------------------------------------------------------------- |
-| Header | `X-MData-Key: <SOA_API_KEY>`                                                 |
-| Env    | `GEOAREA_API_DOMAIN`, `SOA_API_KEY`                                          |
-| Config | none in the server; `scripts/sync-geo.mjs` reads the env vars               |
+| Item   | Value                                                         |
+| ------ | ------------------------------------------------------------- |
+| Header | `X-MData-Key: <SOA_API_KEY>`                                  |
+| Env    | `GEOAREA_API_DOMAIN`, `SOA_API_KEY`                           |
+| Config | none in the server; `scripts/sync-geo.mjs` reads the env vars |
 
 ## 3. Endpoints
 
@@ -151,7 +151,8 @@ export function getNeighborhoodMatch(city: string, state: string, nbhd: string) 
 
 ```ts
 // helpers/geo.ts — geo = page geo from getGeoByPath (type, state, zipcode)
-export function mapGeoIds(raw: any, geo: any) { // replaced by getGeoIds(geo, data)
+export function mapGeoIds(raw: any, geo: any) {
+	// replaced by searchGeoIdsByGeo(geo, data)
 	if (!raw?.type) return null;
 	const isCity = raw.type === 'CITY';
 	const isNbhd = /NEIGHBORHOOD$/.test(raw.type);

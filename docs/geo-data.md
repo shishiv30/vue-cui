@@ -142,7 +142,7 @@ npm run sync:geo                          # all states (~3 min, ~600 MB)
 ## 8. Risks and quirks
 
 - Local path rule keeps ` city` (`getCityPath`): `Culver City` is `ca/culver-city`. Fixed.
-- Duplicate local city slugs in one state (`liberty`, `lakeside`, `palmer`, ...): two local rows can map to one upstream id (TX 3, CA 7). `findLocalGeo` returns the first (highest population). Sync gives both rows the same id; flag in report.
+- Duplicate local city slugs in one state (`liberty`, `lakeside`, `palmer`, ...): two local rows can map to one upstream id (TX 3, CA 7). `searchCenterByGeo` returns the first (highest population). Sync gives both rows the same id; flag in report.
 - `/state/{ST}/postalcodes` has several rows per zip. Taking the first row gives a wrong city (e.g. `75001`: `Addison` preferred, `Northeast Dallas` acceptable).
 - Payloads are big (up to 8 MB per call). Never call at runtime.
 - 4.4 neighborhood match is only ~71 to 78%. Pages for unmatched nbhds keep `nbhdId` empty (`0`).
@@ -176,7 +176,7 @@ npm run sync:profile -- --state TX --city Austin
 - `GET /api/geo/pack/:state?v=<version>` (the version in the URL keeps the 1-day browser cache correct) → `{ format, state, version, rows }`. Row: `[typeIndex, name, path, lat, lng, population, parent]`.
 - Client: `client/src/utils/geoCache.ts` stores each state pack in IndexedDB via localforage (`vue-cui` / `geo`, key = state code).
   `loadGeo()` reads the stored packs into memory; `syncGeo()` downloads only states whose version changed (4 in parallel) and drops removed states.
-- Search: `helpers/geoQuery.ts` (`searchGeoItems`), shared code. The `/geo` page always searches the local copy; it calls `/api/geo` only while nothing is stored yet.
+- Search: `helpers/geoQuery.ts` (`searchGeosByText`), shared code. The `/geo` page always searches the local copy; it calls `/api/geo` only while nothing is stored yet.
 - Noisy input: numbers other than a 3–5 digit zip, and words like "homes", "for sale", "near" are dropped. A 2-letter state code counts only as the last place word or after a comma, and only boosts the score.
 - Bump `GEO_PACK_FORMAT` when the row shape changes; clients then ignore and re-download old packs.
 
@@ -191,7 +191,7 @@ School data (`data/schools/<st>.csv`, `npm run sync:schools`), its `/api/school/
 | L2 anchors  | `data/poi/<st>.csv`                             | CA 1.9 MB       | per state (`syncPois`)          |
 
 - All POIs (Overture, 17.6M rows) stay server-side in PostGIS; L2 only takes slices near the user's geo.
-- **User location** (no button; asked when a query needs the user's place, `client/src/utils/userLocation.ts`): Geolocation API (lat/lng only) → `locatePoint`: `GET /api/geo/locate?lat&lng` (3 decimals, by boundary), else `nearestGeo` on the local index. It then syncs that state's school + anchor packs. The located city is the place of a query that names none. Only the city name is kept (sessionStorage); the point stays in memory for the page (`userPoint()`). A "near me" query adds a "Near you · N mi" link (homes within 2 mi of the point, or the typed radius). Denied / unavailable: a notice asks to allow location.
+- **User location** (no button; asked when a query needs the user's place, `client/src/utils/userLocation.ts`): Geolocation API (lat/lng only) → `searchGeoItemByPoint`: `GET /api/geo/locate?lat&lng` (3 decimals, by boundary), else `searchNearestGeoByPoint` on the local index. It then syncs that state's school + anchor packs. The located city is the place of a query that names none. Only the city name is kept (sessionStorage); the point stays in memory for the page (`userPoint()`). A "near me" query adds a "Near you · N mi" link (homes within 2 mi of the point, or the typed radius). Denied / unavailable: a notice asks to allow location.
 - **Prefetch:** `/property/<st>/…` pages add `<link rel="prefetch">` for that state's school and anchor packs (`packVersion` in `server/routes/api.ts`).
 - **Query animation:** a query's parse + results animation fits `SCENE_CONFIG.queryBudgetMs` (2000 ms); the real work runs during it.
 - **Idle globe:** the background dots form a slowly turning globe only while the input is empty and no result is shown (`ambient.ts`, `gather`). Once the user types or a search ran, they stay scattered.
@@ -201,7 +201,7 @@ School data (`data/schools/<st>.csv`, `npm run sync:schools`), its `/api/school/
 
 - Layout: landscape → canvas left, result cards right (max 460px); portrait → canvas full width, cards in a horizontal carousel on top (max 200px, hidden while empty).
 - Canvas look (2026-12-08): no row labels (`01 ACTIVE` ...), no row rules, no graph box outline; label gutter 28px. School results: group in the results plus the top 3 schools as link nodes ([api/school.md](api/school.md)).
-- Cards are `searchGeoOffline` results for each resolved place; final geos are outlined, a click opens the detail panel.
+- Cards are `searchGeosByTextOffline` results for each resolved place; final geos are outlined, a click opens the detail panel.
 
 A full-screen canvas report for one free-text query (REQ-20261207-geo-canvas). The old `/geo` page is unchanged.
 
@@ -211,7 +211,7 @@ A full-screen canvas report for one free-text query (REQ-20261207-geo-canvas). T
   1. Enter, or 2 s with no typing, starts the run.
   2. `nlpWorker.ts` adds part-of-speech tags with winkNLP. It runs lazily in a Web Worker and is the only chunk with wink in it.
   3. `extract.ts` builds the chips: metrics, dimensions, ranges and corrections against the vocabulary and geo name words. Only corrections that became a keyword are shown, and the raw text is never changed.
-  4. Places come from the geo index (`geoCandidates` and `pickGeoMentions` in `helpers/geoQuery.ts`), never from word shape. Any run of words that is a full geo name is a candidate. Each candidate is scored by population, plus 3 when its state is also named, plus 0.5 for a city; a neighborhood counts as small. Mentions below 4, or more than 1.5 behind the best, are dropped, and state mentions join the place they locate. So in "so happy … tx … austin … teaxs" the result is Austin, TX, and Happy, TX is dropped. The 20 noisy sentences in `test/fixtures/geoCanvasSentences.js` pin this down.
+  4. Places come from the geo index (`searchGeoCandidatesByWords` and `pickGeoMentions` in `helpers/geoQuery.ts`), never from word shape. Any run of words that is a full geo name is a candidate. Each candidate is scored by population, plus 3 when its state is also named, plus 0.5 for a city; a neighborhood counts as small. Mentions below 4, or more than 1.5 behind the best, are dropped, and state mentions join the place they locate. So in "so happy … tx … austin … teaxs" the result is Austin, TX, and Happy, TX is dropped. The 20 noisy sentences in `test/fixtures/geoCanvasSentences.js` pin this down.
   5. A result is clickable when the manifest lists its profile.
 - **Graph:** query chips are the top row. Geo nodes sit on a centered grid with even gaps (`orderLayout` in `projection.ts`): lat orders the rows (north on top), lng orders each row (west on the left); real distance is ignored. Dots run from chip to geo to parents.
 - **Filters:** `filterLinks.ts` uses `helpers/filter.ts` query strings. A metric links only when the profile has the number to compare with.
@@ -332,7 +332,7 @@ Props: `query` (run on mount), `autofocus` (default `true`), `showResults` (defa
 
 ## Photo of a geo
 
-`findGeoImage` (`helpers/geoImage.ts`) picks the photo of a geo from `data/geo-images.csv`:
+`searchGeoImageByGeo` (`helpers/geoImage.ts`) picks the photo of a geo from `data/geo-images.csv`:
 
 - State, top 500 city: their own photo. County: its state's, unless one was added by hand.
 - Zip, neighborhood, address, school: the photo of their city.

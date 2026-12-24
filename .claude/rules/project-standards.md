@@ -17,6 +17,21 @@ Prettier formats, ESLint corrects (js only). `scripts/fix-files.mjs` (`npm run f
 | **Class Name** | ^[A-Z][a-zA-Z0-9]*$ | AppleTree |
 | **Constant** | ^[A-Z][A-Z0-9_]*$ | APPLE_TREE |
 
+### Function names
+
+`YYY` is the output, `XXX` is the input.
+
+| The function | Name | Example |
+|------|---------|---------|
+| Queries data (local records, a store, an upstream) for one or more results | `searchYYYByXXX` | `searchGeoByPath` |
+| Maps its input to an output, pure, no data behind it | `getYYYByXXX` | `getGeoByPath` |
+
+- Old mappings with other verbs (`toX`, `mapX`, `parseX`, `buildX`): rename them when you change their file for another reason. New code follows the rule.
+- API paths use the same word: `/api/<thing>/search`.
+- Many results: plural output (`searchSchoolsByName`).
+- Two functions want the same name: ask why there are two definitions, and merge them if one is redundant.
+- Never `find`, `lookup`, `match`, `locate` or `nearest` as the verb of a query.
+
 ## Coding style
 
 **Default: simple over clever.** The most important rule: do not make code complex—especially for hotfixes, naming, and templates.

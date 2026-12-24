@@ -307,17 +307,17 @@ import { mapSchoolToArticle } from '../../../helpers/article';
 import {
 	loadGeo,
 	syncGeo,
-	findGeoOffline,
-	searchGeoOffline,
-	geoParentsOffline,
+	searchGeoByTextOffline,
+	searchGeosByTextOffline,
+	searchParentsByGeoOffline,
 	hasGeoProfile,
 	geoIndexOffline,
 } from '../utils/geoCache';
 import {
 	loadSchools,
 	syncSchools,
-	filterSchoolsOffline,
-	searchSchoolsOffline,
+	searchSchoolsByQueryOffline,
+	searchSchoolsByAreaOffline,
 } from '../utils/schoolCache';
 import {
 	parseSchoolQuery,
@@ -325,8 +325,13 @@ import {
 	schoolNameWords,
 	type SchoolQuery,
 } from '../../../helpers/schoolSearch';
-import { syncPois, findAnchorsOffline, findByCategoryOffline } from '../utils/poiCache';
-import { locatePoint, locateUser, storedUserCity, userPoint } from '../utils/userLocation';
+import { syncPois, searchPoisByNameOffline, searchPoisByCategoryOffline } from '../utils/poiCache';
+import {
+	searchGeoItemByPoint,
+	searchUserCity,
+	storedUserCity,
+	userPoint,
+} from '../utils/userLocation';
 import { getJson } from '../utils/fetchJson';
 import type { Geo } from '../../../helpers/types/geo';
 import {
@@ -397,7 +402,7 @@ const userGeo = ref<GeoItem | null>(null);
 /** Locate (a query needs the user's place), then sync that state's schools and anchors so nearby search works offline. */
 async function useMyLocation() {
 	try {
-		const near = await locateUser(geoIndexOffline());
+		const near = await searchUserCity(geoIndexOffline());
 		if (!near) return;
 		userGeo.value = near.city;
 		await Promise.allSettled([syncSchools([near.state]), syncPois([near.state])]);
@@ -448,7 +453,7 @@ watch(lang, () => {
 /** The whole text is a known place ("Cañon City"): its accents do not make it foreign. */
 function isPlaceName(text: string) {
 	const name = normalizeGeoText(text.split(',')[0]);
-	return !!name && normalizeGeoText(findGeoOffline(text)?.name || '') === name;
+	return !!name && normalizeGeoText(searchGeoByTextOffline(text)?.name || '') === name;
 }
 const parsed = shallowRef<Parsed | null>(null);
 /** Places of the last search (parser signal after user location) and the user's pick from a choice. */
@@ -636,7 +641,7 @@ const RESULTS_PER_TYPE = 5;
 const groups = computed(() => {
 	const byType = new Map<string, GeoItem[]>();
 	for (const m of matches.value) {
-		for (const g of searchGeoOffline(`${m.geo.name} ${m.geo.state}`, RESULTS_PER_TYPE)) {
+		for (const g of searchGeosByTextOffline(`${m.geo.name} ${m.geo.state}`, RESULTS_PER_TYPE)) {
 			const list = byType.get(g.type) || [];
 			for (const item of g.items as GeoItem[]) {
 				if (list.length < RESULTS_PER_TYPE && !list.some((x) => x.path === item.path))
@@ -876,12 +881,12 @@ const machine = createQueryMachine({
 		const geos = new Map<string, GeoNodeInput>();
 		const found: Match[] = [];
 		for (const chip of result.chips.filter((c) => c.kind === 'place' && !c.supersededBy)) {
-			const geo = chip.geo || findGeoOffline(chip.label);
+			const geo = chip.geo || searchGeoByTextOffline(chip.label);
 			if (!geo) {
 				list.push({ chipId: chip.id, label: chip.label, state: 'none', chain: [] });
 				continue;
 			}
-			const parents = geoParentsOffline(geo);
+			const parents = searchParentsByGeoOffline(geo);
 			for (const g of [geo, ...parents]) {
 				geos.set(g.path, { id: g.path, label: g.name, geoType: g.type, lat: g.lat, lng: g.lng });
 			}
@@ -899,11 +904,16 @@ const machine = createQueryMachine({
 		// download) and the profiles for filtered listing links (median for budget / luxury).
 		const work = Promise.all([
 			schoolQuery && found.length
-				? findSchools(words, schoolQuery, found, at.spot || source === 'user' ? centerOf : null)
+				? searchSchoolsByPlaces(
+						words,
+						schoolQuery,
+						found,
+						at.spot || source === 'user' ? centerOf : null,
+					)
 				: new Map<string, SchoolRow[]>(),
 			Promise.all(found.map((m) => (m.detail ? profileOf(m.geo.path) : null))),
 			poiQuery && found.length
-				? findPois(poiQuery, found, centerOf)
+				? searchPoisByPlaces(poiQuery, found, centerOf)
 				: new Map<string, CanvasPoi[]>(),
 		]);
 		if (!(await ctx.wait(parseShown))) return;
@@ -960,7 +970,7 @@ type CenterOf = (geo: GeoItem) => { lat: number; lng: number } | null;
  * Sync the matched states' schools, then recommend the best schools of each place. `centerOf`: search
  * around that point (the user's) instead of the place center.
  */
-async function findSchools(
+async function searchSchoolsByPlaces(
 	text: string,
 	q: SchoolQuery,
 	found: Match[],
@@ -981,7 +991,7 @@ async function findSchools(
 		new Map(
 			found.map((m) => [
 				m.geo.path,
-				searchSchoolsOffline({ ...m.geo, ...centerOf?.(m.geo) }, query, size),
+				searchSchoolsByAreaOffline({ ...m.geo, ...centerOf?.(m.geo) }, query, size),
 			]),
 		);
 	// Leftover words may be a school name; drop them when nothing matches.
@@ -1002,11 +1012,11 @@ async function findSchools(
  * nearest the user's city ("I work at NVIDIA" in Texas → its Austin office).
  */
 const placeLookups: PlaceLookups = {
-	findGeo: findGeoOffline,
-	async findSchool(q) {
+	searchGeoByText: searchGeoByTextOffline,
+	async searchSchoolByName(q) {
 		await loadSchools();
 		const name = q.name ?? [];
-		const stored = pickSchool(filterSchoolsOffline({ ...q, fuzzy: true }), name);
+		const stored = pickSchool(searchSchoolsByQueryOffline({ ...q, fuzzy: true }), name);
 		// The server knows every state: which match is nearest, and whether the name is unique.
 		if (!name.length) return stored;
 		// Ask the server (all states), then store that state.
@@ -1024,19 +1034,19 @@ const placeLookups: PlaceLookups = {
 		await syncSchools([match.school.state]).catch(() => {});
 		return match;
 	},
-	anchorPlace,
-	async locate() {
+	searchGeoByPoiName,
+	async searchUserGeo() {
 		await useMyLocation();
 		return userGeo.value;
 	},
 };
 
 const typedLookups: TypedLookups = {
-	locate: (lat, lng) => locatePoint(geoIndexOffline(), lat, lng),
-	address: (query) => getJson<Geo>(`/api/geo/address?${new URLSearchParams(query)}`),
+	searchGeoByPoint: (lat, lng) => searchGeoItemByPoint(geoIndexOffline(), lat, lng),
+	searchAddressByStreet: (query) => getJson<Geo>(`/api/geo/address?${new URLSearchParams(query)}`),
 };
 
-async function anchorPlace(name: string, near: GeoItem): Promise<GeoItem | null> {
+async function searchGeoByPoiName(name: string, near: GeoItem): Promise<GeoItem | null> {
 	const query = new URLSearchParams({
 		name,
 		lat: near.lat.toFixed(3),
@@ -1046,7 +1056,7 @@ async function anchorPlace(name: string, near: GeoItem): Promise<GeoItem | null>
 		.then((r) => (r.ok ? r.json() : null))
 		.catch(failedFetch);
 	const row = data?.rows?.[0];
-	return row ? findGeoOffline(`${row.city} ${row.state}`) || null : null;
+	return row ? searchGeoByTextOffline(`${row.city} ${row.state}`) || null : null;
 }
 
 /**
@@ -1054,7 +1064,7 @@ async function anchorPlace(name: string, near: GeoItem): Promise<GeoItem | null>
  * school of that name: "like Harker"), or the places of a kind, nearest `centerOf` the place first.
  * Kinds the pack does not carry (cafes, parks) give none.
  */
-async function findPois(q: PoiQuery, found: Match[], centerOf: CenterOf) {
+async function searchPoisByPlaces(q: PoiQuery, found: Match[], centerOf: CenterOf) {
 	const toPoiPick = (id: string, name: string, lat: unknown, lng: unknown): CanvasPoi => ({
 		id,
 		name,
@@ -1073,16 +1083,23 @@ async function findPois(q: PoiQuery, found: Match[], centerOf: CenterOf) {
 		const isState = m.geo.type === 'state';
 		const name = q.kind === 'anchor' ? q.name : undefined;
 		let rows: { id: string; name: string; lat: string; lng: string; city?: string }[] = [];
-		if (name) rows = findAnchorsOffline(name, m.geo.state, isState ? undefined : m.geo, NAMED_MAX);
+		if (name)
+			rows = searchPoisByNameOffline(name, m.geo.state, isState ? undefined : m.geo, NAMED_MAX);
 		else if (center)
-			rows = findByCategoryOffline(q.categoryIds, m.geo.state, center, CATEGORY_MILES, POI_NODES);
+			rows = searchPoisByCategoryOffline(
+				q.categoryIds,
+				m.geo.state,
+				center,
+				CATEGORY_MILES,
+				POI_NODES,
+			);
 		// Named: researched office, then name match, then nearest. A kind of place: nearest only.
 		rows = nearestFirst(rows, center, name);
 		// A named place lists all its sites in the best one's city; in a state, all of them.
 		if (name && !isState) rows = rows.filter((r) => r.city === rows[0]?.city);
 		if (!rows.length && schools) {
 			await schools;
-			rows = filterSchoolsOffline({ name: q.name!.split(' ') }, m.geo.state)
+			rows = searchSchoolsByQueryOffline({ name: q.name!.split(' ') }, m.geo.state)
 				.slice(0, POI_NODES)
 				.map((r) => ({ ...r, id: `school:${r.id}` }));
 		}
@@ -1313,7 +1330,7 @@ onMounted(async () => {
 	speechSupported.value = !!speechCtor();
 	await loadGeo();
 	geoReady.value = true;
-	userGeo.value = (storedUserCity() && findGeoOffline(storedUserCity())) || null;
+	userGeo.value = (storedUserCity() && searchGeoByTextOffline(storedUserCity())) || null;
 	try {
 		await syncGeo();
 	} catch {

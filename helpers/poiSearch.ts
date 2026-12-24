@@ -27,7 +27,7 @@ import { STOP } from './geoCanvas/spans';
 /**
  * POI intent in a search phrase: a named place ("near Google", workplace) or a kind of place
  * ("near a gym"). Pure. The geo canvas parser (extract.ts) confirms an anchor against the cached
- * anchors (`findAnchors`) and drops names that are places. Cases: test/fixtures/poiSearchCases.js.
+ * anchors (`searchPoisByName`) and drops names that are places. Cases: test/fixtures/poiSearchCases.js.
  */
 export type PoiQuery = {
 	kind: 'anchor' | 'category';
@@ -325,12 +325,12 @@ function nameRank(raw: string, key: string, want: string): number {
  * Austin, not the HQ in San Jose).
  */
 const LOCAL_KM = 80;
-export function nearestAnchorSite<T extends PoiRow>(
+export function searchNearestPoiByName<T extends PoiRow>(
 	rows: T[],
 	name: string,
 	near?: { lat: number; lng: number },
 ): T | undefined {
-	const top = findAnchors(rows, name, undefined, 300) as T[];
+	const top = searchPoisByName(rows, name, undefined, 300) as T[];
 	if (!near || !top.length) return top[0];
 	const want = anchorName(name);
 	const curated = top.filter((r) => r.id.startsWith('curated:'));
@@ -360,7 +360,7 @@ const nameKeys = new WeakMap<
 	{ list: string[]; set: Set<string>; aka: Map<string, Set<number>> }
 >();
 
-export function findAnchors(
+export function searchPoisByName(
 	rows: PoiRow[],
 	name: string,
 	center?: { lat: number; lng: number; km?: number },
@@ -523,7 +523,7 @@ export function poiLabel(q: PoiQuery): string {
  * Rows of the kinds `keys` (helpers/poiCategories.ts types) in the box of `miles` around
  * `center`, nearest first. Rows come from the client anchor cache (one state).
  */
-export function findByCategory(
+export function searchPoisByCategory(
 	rows: PoiRow[],
 	keys: string[],
 	center: { lat: number; lng: number },

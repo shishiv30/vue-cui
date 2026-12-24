@@ -8,7 +8,7 @@ import { allSchoolRows } from './schoolRows.js';
 export type StreetQuery = { street: string; zip?: string; city?: string; state?: string };
 
 /** The `address` geo of the school or POI at that street, in that zip or city; else null. */
-export function findAddress({ street, zip, city, state }: StreetQuery) {
+export function searchAddressByStreet({ street, zip, city, state }: StreetQuery) {
 	const key = streetKey(street);
 	const town = city?.trim().toLowerCase();
 	const inPlace = (row: { zip?: string; city?: string }, rowState?: string) =>

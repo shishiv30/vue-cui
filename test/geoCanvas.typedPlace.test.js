@@ -5,9 +5,14 @@ import { blankTyped, findTypedPlace, resolveTyped } from '../helpers/geoCanvas/t
 import { validateFeedback } from '../helpers/geoCanvas/feedback.ts';
 import { extractQuery } from '../helpers/geoCanvas/extract.ts';
 import { getCanvasLinks } from '../helpers/canvasLinks.ts';
-import { buildGeoIndex, buildGeoPacks, nearestGeo, unpackGeoRows } from '../helpers/geoQuery.ts';
+import {
+	buildGeoIndex,
+	buildGeoPacks,
+	searchNearestGeoByPoint,
+	unpackGeoRows,
+} from '../helpers/geoQuery.ts';
 import { initialGeoData, getGeoData } from '../data/index.js';
-import { findAddress } from '../server/utils/addressMatch.ts';
+import { searchAddressByStreet } from '../server/utils/addressMatch.ts';
 
 let index;
 before(async () => {
@@ -16,8 +21,8 @@ before(async () => {
 	index = buildGeoIndex(packs.flatMap(([state, rows]) => unpackGeoRows(state, rows)));
 });
 const lookups = {
-	locate: async (lat, lng) => nearestGeo(index, lat, lng)?.city || null,
-	address: async (query) => findAddress(query),
+	searchGeoByPoint: async (lat, lng) => searchNearestGeoByPoint(index, lat, lng)?.city || null,
+	searchAddressByStreet: async (query) => searchAddressByStreet(query),
 };
 const search = async (q) => {
 	const typed = findTypedPlace(q);

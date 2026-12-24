@@ -1,9 +1,9 @@
 import {
 	GEO_PACK_FORMAT,
 	buildGeoIndex,
-	findGeoAnchor,
-	geoParents,
-	searchGeoItems,
+	searchGeoByText,
+	searchParentsByGeo,
+	searchGeosByText,
 	unpackGeoRows,
 	type GeoIndex,
 	type GeoItem,
@@ -33,7 +33,7 @@ const cache = statePackCache<GeoItem, GeoRow[]>('geo', {
 	onChange: (done) => {
 		if (!done && Date.now() - builtAt < REBUILD_THROTTLE_MS) return;
 		builtAt = Date.now();
-		index = buildGeoIndex(cache.rowsOf());
+		index = buildGeoIndex(cache.searchRowsByState());
 	},
 });
 
@@ -44,18 +44,18 @@ export const loadGeo = () => cache.load().then(() => index.items.length);
 export const syncGeo = (onProgress?: (done: number, total: number) => void) =>
 	cache.sync(undefined, onProgress).then(() => index.items.length);
 
-export function searchGeoOffline(text: string, size = 5) {
-	return searchGeoItems(index, text, size);
+export function searchGeosByTextOffline(text: string, size = 5) {
+	return searchGeosByText(index, text, size);
 }
 
 /** The best geo match for a text, or null. */
-export function findGeoOffline(text: string) {
-	return findGeoAnchor(index, text);
+export function searchGeoByTextOffline(text: string) {
+	return searchGeoByText(index, text);
 }
 
 /** County and state of a geo, nearest first. */
-export function geoParentsOffline(item: GeoItem) {
-	return geoParents(index, item);
+export function searchParentsByGeoOffline(item: GeoItem) {
+	return searchParentsByGeo(index, item);
 }
 
 /** True when the geo has a detail record (GET /api/geo/profile/<path>). */
