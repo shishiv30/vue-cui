@@ -19,6 +19,8 @@ LNK-02 goes before SOA-07: both change the filter values.
 
 LNK-01 is built: `test/links.baseline.test.js` checks 227 links in `test/fixtures/links.json`. Change them only on purpose: `UPDATE_LINKS=1 npx tsx --test test/links.baseline.test.js`, then read the diff. Not covered, because the link is built inside a page file or needs the upstream: `Property.vue`, `GeoCanvas.vue`, `Home.vue`, `PageHeader.vue`, `router.ts`, `server/routes/api.ts`, `server/controllers/property.ts`. Check these by hand in LNK-04.
 
+LNK-02 is built: `helpers/filterFormat.ts` reads and writes every filter kind. `PROPERTY_FIELDS` in `helpers/filter.ts` lists the property filters. SOA words stay in `filter.ts` until SOA-07. `inPath` is declared there; LNK-03 uses it.
+
 ## Found while recording (kept as they are today)
 
 | Today                                                                                  | Fix in |

@@ -2,7 +2,7 @@
 
 | Doc      | Build | Owner                 | Depends on                     | Updated    |
 | -------- | ----- | --------------------- | ------------------------------ | ---------- |
-| approved | todo  | application-developer | [geo design](../geo/design.md) | 2026-12-23 |
+| approved | doing | application-developer | [geo design](../geo/design.md) | 2026-12-23 |
 
 One rule for every search link, for every content type. Tasks: LNK-* in the [roadmap](../plan/roadmap.md). Steps: [guide](guide.md).
 
@@ -89,6 +89,10 @@ type FilterField = {
 	values?: string[];
 	/** Value -> path word. At most one field per type. */
 	inPath?: Record<string, string>;
+	/** Written as `key[]`, for a single value too (`propertyStatus[]`). */
+	brackets?: boolean;
+	/** `one`: matched as it is, no trim or lowercase (`sort`). */
+	exact?: boolean;
 };
 type ContentType = { type: string; fields: FilterField[] };
 type Search = { type: string; geo?: Geo; filter: Filter; box?: MapCoords; roam?: boolean };

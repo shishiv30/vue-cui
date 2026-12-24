@@ -40,7 +40,7 @@ Runs beside Phase 1. Independent of login and workflow.
 | Task   | What                                        | Needs                  | Status |
 | ------ | ------------------------------------------- | ---------------------- | ------ |
 | LNK-01 | Record today's links                        | —                      | done   |
-| LNK-02 | One filter format code                      | LNK-01                 | todo   |
+| LNK-02 | One filter format code                      | LNK-01                 | done   |
 | LNK-03 | `buildLink`, `parseLink`                    | LNK-02                 | todo   |
 | LNK-04 | Move all callers                            | LNK-03                 | todo   |
 | GEO-01 | Address geo from POI, school, workplace     | —                      | todo   |
