@@ -59,20 +59,3 @@ export const FLAG_TO_SOA: Record<string, string> = {
 	construction: 'isNewConstruction',
 	openhouse: 'isOpenHousesOnly',
 };
-
-/**
- * `listingType.name` → our short label. Unknown → "Other".
- */
-export const LISTING_TYPE_DISPLAY: Record<string, string> = {
-	SINGLE_FAMILY_HOUSE: 'House',
-	MULTI_FAMILY: 'Multi-family',
-	COMMERCIAL: 'Commercial',
-	LAND: 'Lot/Land',
-	MOBILE: 'Mobile',
-	CONDO: 'Condo/Townhouse',
-};
-/** Rentals: units read as apartments. Falls back to LISTING_TYPE_DISPLAY. */
-export const RENTAL_TYPE_DISPLAY: Record<string, string> = {
-	CONDO: 'Apartment',
-	MULTI_FAMILY: 'Apartment',
-};

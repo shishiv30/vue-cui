@@ -1,16 +1,11 @@
 // @ts-nocheck
 /** Listing mapping: our input -> upstream body and query. Pure. */
 import { getNearestCityByLatLng } from '../../../helpers/ip.js';
-import { formatSqft } from '../../../helpers/format.js';
-import { mapAddressToGeo } from '../../../helpers/geo.js';
-import { stringToDate } from '../../../helpers/datetime.js';
-import { normalizeGroupedFeatures } from '../../../helpers/property.js';
+import { buildListing } from '../../../helpers/listing.js';
 import {
 	FLAG_TO_SOA,
-	LISTING_TYPE_DISPLAY,
 	NEARBY_NUMERIC_FLAGS,
 	PROPERTY_TYPE_TO_SOA,
-	RENTAL_TYPE_DISPLAY,
 	SOA_SORT,
 	SORT_COLUMNS,
 	STATUS_TO_SOA,
@@ -221,53 +216,34 @@ export function toListing(soaListing) {
 	}
 	const address = L.address && typeof L.address === 'object' ? L.address : null;
 
-	const sqftTotal = L.sqftTotal;
-	const lotSizeSqft = L.lotSizeSqft;
-	const price = listingPrice(L);
-	const area = Number(sqftTotal || lotSizeSqft);
-	const areaUnit = 'Sqft';
-	const areaDisplay = area > 0 ? formatSqft(Number(area)) : '';
-	const pricePerArea = area > 0 && price > 0 ? price / area : null;
-	// consumer-web `isRentals`: FOR_RENT status or rental details on the listing.
-	const isRental = L.listingStatus?.name === 'FOR_RENT' || !!L.rentalDetails;
-	const listingType = L.listingType?.name;
-
-	return {
+	return buildListing({
 		propertyId,
-		geo: mapAddressToGeo(toAddress(address)),
+		address: toAddress(address),
 		bed: L.bedrooms,
 		bath: L.bathroomsTotal,
 		attributes: L.attributesTags,
-		price,
+		price: listingPrice(L),
 		listingStatus: L.listingStatus,
-		isRental,
+		// consumer-web `isRentals`: FOR_RENT status or rental details on the listing.
+		isRental: L.listingStatus?.name === 'FOR_RENT' || !!L.rentalDetails,
 		openHouses: L.currentOpenHouses,
 		priceChange: L.priceChangeAmount,
 		grage: L.parkingGarageSpace,
 		mlsNumber: L.mlsNumber,
 		mlsId: L?.mls?.id,
 		mlsName: L?.mls?.name,
-		sqftTotal,
-		lotSizeSqft,
-		area,
-		areaUnit,
-		areaDisplay,
-		pricePerArea,
+		sqftTotal: L.sqftTotal,
+		lotSizeSqft: L.lotSizeSqft,
 		yearBuilt: L.yearBuilt,
-		photos: L?.photos?.length > 0 ? toPhotoUrls(L.photos) : null,
-		photoCount: L?.photoCount ?? 0,
-		closeDate: L.closeDate ? stringToDate(L.closeDate) : null,
-		soldDate: L.soldDate ? stringToDate(L.soldDate) : null,
-		createDate: L.createdAt ? stringToDate(L.createdAt) : null,
-		listDate: L.listDate ? stringToDate(L.listDate) : null,
+		photos: L.photos?.length > 0 ? toPhotoUrls(L.photos) : null,
+		photoCount: L.photoCount,
+		closeDate: L.closeDate,
+		soldDate: L.soldDate,
+		createDate: L.createdAt,
+		listDate: L.listDate,
 		// On-market time (to the second): "for sale 7 minutes", "sold after 21 hours".
-		onMarketDate: L.onMarketDateTime ? stringToDate(L.onMarketDateTime) : null,
-		// Our own simple type from the enum: SINGLE_FAMILY_HOUSE → "Single Family", CONDO → "Condo".
-		listingType,
-		listingTypeDisplay:
-			(isRental && RENTAL_TYPE_DISPLAY[listingType]) ||
-			LISTING_TYPE_DISPLAY[listingType] ||
-			'Other',
+		onMarketDate: L.onMarketDateTime,
+		listingType: L.listingType?.name,
 		officeListName: L.officeListName,
 		daysOnMarket: L.daysOnMarket,
 		listingUrl: L.listingUrl,
@@ -275,8 +251,8 @@ export function toListing(soaListing) {
 		agentLicenses: L.agentLicenses,
 		agentListFullName: L.agentListFullName,
 		officeListPhone: L.officeListPhone,
-		groupedFeatures: normalizeGroupedFeatures(L.groupedFeatures),
-	};
+		groupedFeatures: L.groupedFeatures,
+	});
 }
 
 /** Upstream listing rows → listings; rows without a property id are dropped. */

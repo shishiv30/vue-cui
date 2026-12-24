@@ -14,6 +14,59 @@ export type ListingAddress = {
 /** `name`: `ACTIVE`, `PENDING`, `SOLD`, …; `displayName`: the label of a sub-status. */
 export type ListingStatus = { name?: string; displayName?: string };
 
+export type OpenHouse = {
+	startDate?: string;
+	startTime?: string;
+	endDate?: string;
+	endTime?: string;
+};
+
+/**
+ * What an SOA says about one listing, in our words. `helpers/listing.ts` `buildListing` turns it
+ * into a `Listing`.
+ */
+export type ListingFacts = {
+	/** Property record id: the only id (urls, tracking, property calls). */
+	propertyId: string;
+	address: ListingAddress | null;
+	price?: number;
+	/** `name`: `ACTIVE`, `PENDING`, `SOLD`. */
+	listingStatus?: ListingStatus;
+	isRental: boolean;
+	/** `SINGLE_FAMILY_HOUSE`, `CONDO`, `MULTI_FAMILY`, `MOBILE`, `LAND`, `COMMERCIAL`. */
+	listingType?: string;
+	/** Preview-size urls; null when it has none. */
+	photos: string[] | null;
+	photoCount?: number;
+	openHouses?: OpenHouse[];
+	/** Feature group → values; an object or its JSON text. */
+	groupedFeatures?: unknown;
+	/** Dates come as text. `onMarketDate` is to the second. */
+	closeDate?: string;
+	soldDate?: string;
+	createDate?: string;
+	listDate?: string;
+	onMarketDate?: string;
+	sqftTotal?: number;
+	lotSizeSqft?: number;
+	bed?: number;
+	bath?: number;
+	yearBuilt?: number;
+	daysOnMarket?: number;
+	priceChange?: number;
+	grage?: number;
+	listingUrl?: string;
+	description?: string;
+	attributes?: unknown;
+	mlsNumber?: string;
+	mlsId?: unknown;
+	mlsName?: string;
+	officeListName?: string;
+	officeListPhone?: string;
+	agentListFullName?: string;
+	agentLicenses?: unknown;
+};
+
 export type Listing = {
 	/** Property record id: the only id (urls, tracking, property calls). */
 	propertyId: string;
@@ -24,7 +77,7 @@ export type Listing = {
 	price?: number;
 	listingStatus?: ListingStatus;
 	isRental: boolean;
-	openHouses?: Record<string, unknown>[];
+	openHouses?: OpenHouse[];
 	photos: string[] | null;
 	listingTypeDisplay: string;
 	histories?: HistoryRow[];
