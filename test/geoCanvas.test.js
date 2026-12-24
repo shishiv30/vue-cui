@@ -1,16 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import {
-	benchChips,
-	extractQuery,
-	parseAmount,
-	hasSignal,
-} from '../helpers/geoCanvas/extract.ts';
+import { benchChips, extractQuery, parseAmount, hasSignal } from '../helpers/geoCanvas/extract.ts';
 import { editDistance } from '../helpers/editDistance.ts';
 import { createQueryMachine } from '../client/src/components/geoCanvas/queryMachine.ts';
 import { orderLayout } from '../client/src/components/geoCanvas/projection.ts';
 import { buildFilterLinks } from '../helpers/geoCanvas/filterLinks.ts';
-import { getFilterByQuery } from '../helpers/filter.ts';
+import { getFilterByQuery, mergeFilter } from '../helpers/filter.ts';
 import { buildGeoIndex, findGeoAnchor, geoParents, unpackGeoRows } from '../helpers/geoQuery.ts';
 
 // A tiny offline index: the extractor resolves places in it.
@@ -57,7 +52,7 @@ test('extract: ranges, property types and multi-word places', () => {
 	const p = extractQuery('condos under 500k in san luis obispo, ca', null, geoIndex);
 	assert.deepEqual(
 		p.dimensions.map((d) => d.filter),
-		[{ propertyTypes: ['condo'] }, { maxPrice: 500000 }],
+		[{ propertyType: ['condo'] }, { price: { max: 500000 } }],
 	);
 	assert.deepEqual(
 		p.entities.map((e) => e.value),
@@ -66,7 +61,7 @@ test('extract: ranges, property types and multi-word places', () => {
 	const beds = extractQuery('3 beds dallas for rent', null, geoIndex);
 	assert.deepEqual(
 		beds.dimensions.map((d) => d.filter),
-		[{ minBed: 3 }, { searchPropertyStatus: 'FOR_RENT' }],
+		[{ bed: { min: 3 } }, { propertyStatus: 'rental' }],
 	);
 	assert.equal(parseAmount('$1.2m'), 1200000);
 	assert.equal(editDistance('austn', 'austin'), 1);
@@ -146,8 +141,8 @@ test('filter links: only real filters link; median from profile', () => {
 	for (const [k, v] of all.searchParams) query[k] = query[k] ? [].concat(query[k], v) : v;
 	const filter = getFilterByQuery(query);
 	assert.equal(all.pathname, '/property/tx/austin');
-	assert.deepEqual(filter.propertyTypes, ['CONDO']);
-	assert.equal(filter.minPrice, 555300);
+	assert.deepEqual(filter.propertyType, ['condo']);
+	assert.equal(filter.price.min, 555300);
 });
 
 test('geo anchor and parents', () => {
@@ -207,18 +202,18 @@ test('filters: shorthand rooms and price spans from the whitelist', () => {
 			.filter((c) => c.kind === 'dimension')
 			.map((c) => c.dimension.filter);
 	assert.deepEqual(filters('2b 2b condo in austin'), [
-		{ minBed: 2 },
-		{ minBath: 2 },
-		{ propertyTypes: ['condo'] },
+		{ bed: { min: 2 } },
+		{ bath: { min: 2 } },
+		{ propertyType: ['condo'] },
 	]);
-	assert.deepEqual(filters('austin 3bd2ba'), [{ minBed: 3, minBath: 2 }]);
+	assert.deepEqual(filters('austin 3bd2ba'), [{ bed: { min: 3 }, bath: { min: 2 } }]);
 	assert.deepEqual(filters('austin 3x2 300k-500k'), [
-		{ minBed: 3, minBath: 2 },
-		{ minPrice: 300000, maxPrice: 500000 },
+		{ bed: { min: 3 }, bath: { min: 2 } },
+		{ price: { min: 300000, max: 500000 } },
 	]);
 	assert.deepEqual(filters('4br duplex near austin'), [
-		{ minBed: 4 },
-		{ propertyTypes: ['multi_family'] },
+		{ bed: { min: 4 } },
+		{ propertyType: ['multi_family'] },
 	]);
 });
 
@@ -237,10 +232,7 @@ test('filters: keyword → filter cases (fixture table)', async () => {
 			.filter((x) => x.kind === 'dimension' && !x.supersededBy)
 			.map((x) => x.dimension);
 		// sort rides on some intents; test/geoCanvas.sort.test.js covers it
-		const { sortColumn, sortOrder, ...filter } = Object.assign(
-			{},
-			...dims.map((d) => d.filter || {}),
-		);
+		const { sort, order, ...filter } = mergeFilter({}, ...dims.map((d) => d.filter || {}));
 		const intents = dims.filter((d) => d.type === 'intent').map((d) => d.value);
 		try {
 			assert.deepEqual(filter, c.filter);

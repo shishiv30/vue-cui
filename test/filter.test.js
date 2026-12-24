@@ -1,6 +1,7 @@
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { getFilterByQuery, getQueryByFilter, getQueryStringByFilter } from '../helpers/filter.js';
+import { fromSoaFilter, toSoaFilter } from '../server/soa/listing/map.js';
 
 describe('getFilterByQuery', () => {
 	test('parses ranges with an open side', () => {
@@ -10,6 +11,11 @@ describe('getFilterByQuery', () => {
 			bath: '1_',
 		});
 		assert.deepEqual(filter, {
+			price: { min: 222, max: 3333 },
+			bed: { max: 3 },
+			bath: { min: 1 },
+		});
+		assert.deepEqual(toSoaFilter(filter), {
 			minPrice: 222,
 			maxPrice: 3333,
 			maxBed: 3,
@@ -17,13 +23,17 @@ describe('getFilterByQuery', () => {
 		});
 	});
 
-	test('maps lowercase multi and status enums to SOA values', () => {
+	test('reads lowercase multi and status values', () => {
 		const filter = getFilterByQuery({
 			'propertyType[]': ['single_family', 'condo'],
 			'propertyStatus[]': 'sold',
 		});
-		assert.deepEqual(filter.propertyTypes, ['SINGLE_FAMILY_HOUSE', 'CONDO']);
-		assert.equal(filter.searchPropertyStatus, 'INACTIVE');
+		assert.deepEqual(filter.propertyType, ['single_family', 'condo']);
+		assert.equal(filter.propertyStatus, 'sold');
+		assert.deepEqual(toSoaFilter(filter), {
+			propertyTypes: ['SINGLE_FAMILY_HOUSE', 'CONDO'],
+			searchPropertyStatus: 'INACTIVE',
+		});
 	});
 
 	test('omits status for for-sale and ignores unknown types', () => {
@@ -31,25 +41,21 @@ describe('getFilterByQuery', () => {
 			propertyType: ['land', 'castle'],
 			propertyStatus: '',
 		});
-		assert.deepEqual(filter.propertyTypes, ['LAND']);
-		assert.equal(filter.searchPropertyStatus, undefined);
+		assert.deepEqual(filter, { propertyType: ['land'] });
 	});
 
 	test('omits false flags and resets construction when sold or rental', () => {
-		const sold = getFilterByQuery({
+		const rental = getFilterByQuery({
 			photo: 'false',
 			construction: 'true',
 			openhouse: 'true',
 			'propertyStatus[]': 'rental',
 		});
-		assert.equal(sold.hasPhoto, undefined);
-		assert.equal(sold.isNewConstruction, undefined);
-		assert.equal(sold.isOpenHousesOnly, undefined);
-		assert.equal(sold.searchPropertyStatus, 'FOR_RENT');
+		assert.deepEqual(rental, { propertyStatus: 'rental' });
+		assert.deepEqual(toSoaFilter(rental), { searchPropertyStatus: 'FOR_RENT' });
 
 		const active = getFilterByQuery({ photo: 'true', construction: 'true' });
-		assert.equal(active.hasPhoto, true);
-		assert.equal(active.isNewConstruction, true);
+		assert.deepEqual(toSoaFilter(active), { hasPhoto: true, isNewConstruction: true });
 	});
 
 	test('reads size and index', () => {
@@ -57,25 +63,24 @@ describe('getFilterByQuery', () => {
 			size: '12',
 			index: '2',
 		});
-		assert.equal(filter.maxCountPerPage, 12);
-		assert.equal(filter.pageIndex, 2);
+		assert.deepEqual(filter, { size: 12, index: 2 });
+		assert.deepEqual(toSoaFilter(filter), { maxCountPerPage: 12, pageIndex: 2 });
 	});
 });
 
 describe('getQueryByFilter', () => {
-	test('writes lowercase enums and drops off-market construction flags', () => {
+	test('writes lowercase values and drops off-market construction flags', () => {
 		const query = getQueryByFilter({
-			minPrice: 222,
-			maxPrice: 3333,
-			maxBed: 3,
-			minBath: 1,
-			propertyTypes: ['SINGLE_FAMILY_HOUSE', 'CONDO'],
-			searchPropertyStatus: 'INACTIVE',
-			hasPhoto: true,
-			isNewConstruction: true,
-			isOpenHousesOnly: true,
-			maxCountPerPage: 12,
-			pageIndex: 2,
+			price: { min: 222, max: 3333 },
+			bed: { max: 3 },
+			bath: { min: 1 },
+			propertyType: ['single_family', 'townhouse'],
+			propertyStatus: 'sold',
+			photo: true,
+			construction: true,
+			openhouse: true,
+			size: 12,
+			index: 2,
 		});
 		assert.equal(query.price, '222_3333');
 		assert.equal(query.bed, '_3');
@@ -91,7 +96,7 @@ describe('getQueryByFilter', () => {
 
 	test('query string repeats multi-select keys', () => {
 		const text = getQueryStringByFilter({
-			propertyTypes: ['CONDO', 'LAND'],
+			propertyType: ['condo', 'land'],
 		});
 		assert.match(text, /propertyType(?:%5B%5D|\[\])=condo/);
 		assert.match(text, /propertyType(?:%5B%5D|\[\])=land/);
@@ -99,7 +104,7 @@ describe('getQueryByFilter', () => {
 });
 
 test('property types map to the SOA enum (no SINGLE_FAMILY / TOWNHOUSE upstream)', () => {
-	const types = (q) => getFilterByQuery({ 'propertyType[]': q }).propertyTypes;
+	const types = (q) => toSoaFilter(getFilterByQuery({ 'propertyType[]': q })).propertyTypes;
 	assert.deepEqual(types(['single_family']), ['SINGLE_FAMILY_HOUSE']);
 	assert.deepEqual(types(['townhouse', 'condo']), ['CONDO']);
 	assert.deepEqual(types(['multi_family', 'mobile', 'land', 'other']), [
@@ -108,7 +113,19 @@ test('property types map to the SOA enum (no SINGLE_FAMILY / TOWNHOUSE upstream)
 		'LAND',
 		'OTHER',
 	]);
-	assert.deepEqual(getQueryByFilter({ propertyTypes: ['SINGLE_FAMILY_HOUSE'] })['propertyType[]'], [
-		'single_family',
-	]);
+});
+
+test('a filter stored with upstream words is read back in our words', () => {
+	const filter = getFilterByQuery({
+		price: '1_2',
+		hoa: '_0',
+		'propertyType[]': ['condo'],
+		'propertyStatus[]': 'rental',
+		photo: 'true',
+		sort: 'new',
+		size: '5',
+		index: '2',
+	});
+	assert.deepEqual(fromSoaFilter({ ...toSoaFilter(filter), propertyTypes: ['condo'] }), filter);
+	assert.deepEqual(fromSoaFilter(filter), filter);
 });

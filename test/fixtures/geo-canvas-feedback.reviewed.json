@@ -12,18 +12,12 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": null,
-					"span": [
-						31,
-						61
-					]
+					"span": [31, 61]
 				}
 			],
 			"filters": {},
 			"metrics": [],
-			"dims": [
-				"proximity",
-				"school"
-			]
+			"dims": ["proximity", "school"]
 		},
 		"approved": true,
 		"reviewedBy": "claude"
@@ -41,18 +35,12 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": null,
-					"span": [
-						29,
-						59
-					]
+					"span": [29, 59]
 				}
 			],
 			"filters": {},
 			"metrics": [],
-			"dims": [
-				"proximity",
-				"school"
-			]
+			"dims": ["proximity", "school"]
 		},
 		"approved": true,
 		"reviewedBy": "claude"
@@ -67,15 +55,10 @@
 		"expected": {
 			"places": [],
 			"filters": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			},
 			"metrics": [],
-			"dims": [
-				"propertyType",
-				"intent"
-			]
+			"dims": ["propertyType", "intent"]
 		},
 		"approved": true,
 		"reviewedBy": "claude"
@@ -93,23 +76,14 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": null,
-					"span": [
-						22,
-						44
-					]
+					"span": [22, 44]
 				}
 			],
 			"filters": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			},
 			"metrics": [],
-			"dims": [
-				"propertyType",
-				"proximity",
-				"school"
-			]
+			"dims": ["propertyType", "proximity", "school"]
 		},
 		"approved": true,
 		"reviewedBy": "claude"
@@ -127,22 +101,14 @@
 					"path": "ca/cupertino",
 					"live": true,
 					"stance": null,
-					"span": [
-						11,
-						33
-					]
+					"span": [11, 33]
 				}
 			],
 			"filters": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			},
 			"metrics": [],
-			"dims": [
-				"propertyType",
-				"poi"
-			]
+			"dims": ["propertyType", "poi"]
 		},
 		"approved": true,
 		"reviewedBy": "claude"
@@ -171,24 +137,15 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": null,
-					"span": [
-						44,
-						50
-					]
+					"span": [44, 50]
 				}
 			],
 			"filters": {
-				"searchPropertyStatus": "FOR_RENT",
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyStatus": "rental",
+				"propertyType": ["single_family"]
 			},
 			"metrics": [],
-			"dims": [
-				"status",
-				"propertyType",
-				"poi"
-			]
+			"dims": ["status", "propertyType", "poi"]
 		},
 		"approved": true,
 		"reviewedBy": "claude"
@@ -206,24 +163,15 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": null,
-					"span": [
-						44,
-						50
-					]
+					"span": [44, 50]
 				}
 			],
 			"filters": {
-				"searchPropertyStatus": "FOR_RENT",
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyStatus": "rental",
+				"propertyType": ["single_family"]
 			},
 			"metrics": [],
-			"dims": [
-				"status",
-				"propertyType",
-				"poi"
-			]
+			"dims": ["status", "propertyType", "poi"]
 		},
 		"approved": true,
 		"reviewedBy": "claude"
@@ -241,28 +189,23 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": null,
-					"span": [
-						37,
-						43
-					]
+					"span": [37, 43]
 				}
 			],
 			"filters": {
-				"minBed": 3,
-				"minBath": 2,
-				"propertyTypes": [
-					"single_family"
-				],
-				"minYear": 2025
+				"bed": {
+					"min": 3
+				},
+				"bath": {
+					"min": 2
+				},
+				"propertyType": ["single_family"],
+				"year": {
+					"min": 2025
+				}
 			},
 			"metrics": [],
-			"dims": [
-				"range",
-				"range",
-				"propertyType",
-				"status",
-				"range"
-			]
+			"dims": ["range", "range", "propertyType", "status", "range"]
 		},
 		"approved": true,
 		"reviewedBy": "claude"
@@ -280,23 +223,14 @@
 					"path": "oh/columbus",
 					"live": true,
 					"stance": null,
-					"span": [
-						35,
-						57
-					]
+					"span": [35, 57]
 				}
 			],
 			"filters": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			},
 			"metrics": [],
-			"dims": [
-				"propertyType",
-				"status",
-				"poi"
-			]
+			"dims": ["propertyType", "status", "poi"]
 		},
 		"approved": true,
 		"reviewedBy": "claude"
@@ -314,18 +248,12 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": null,
-					"span": [
-						23,
-						53
-					]
+					"span": [23, 53]
 				}
 			],
 			"filters": {},
 			"metrics": [],
-			"dims": [
-				"proximity",
-				"school"
-			]
+			"dims": ["proximity", "school"]
 		},
 		"approved": true,
 		"reviewedBy": "claude"
@@ -343,26 +271,20 @@
 					"path": "ny",
 					"live": true,
 					"stance": null,
-					"span": [
-						33,
-						35
-					]
+					"span": [33, 35]
 				}
 			],
 			"filters": {
-				"propertyTypes": [
-					"condo"
-				],
-				"minBed": 2,
-				"minBath": 2
+				"propertyType": ["condo"],
+				"bed": {
+					"min": 2
+				},
+				"bath": {
+					"min": 2
+				}
 			},
 			"metrics": [],
-			"dims": [
-				"status",
-				"propertyType",
-				"range",
-				"range"
-			]
+			"dims": ["status", "propertyType", "range", "range"]
 		},
 		"approved": true,
 		"reviewedBy": "claude"
@@ -380,17 +302,12 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": null,
-					"span": [
-						27,
-						33
-					]
+					"span": [27, 33]
 				}
 			],
 			"filters": {},
 			"metrics": [],
-			"dims": [
-				"proximity"
-			]
+			"dims": ["proximity"]
 		},
 		"reviewedBy": "claude"
 	}

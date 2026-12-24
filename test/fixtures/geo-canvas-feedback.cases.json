@@ -2,24 +2,20 @@
 	{
 		"q": "help me find 3b 2b house for sale in austin tax new build after 2025",
 		"filter": {
-			"minBed": 3,
-			"minBath": 2,
-			"propertyTypes": [
-				"single_family"
-			],
-			"minYear": 2025
+			"bed": {
+				"min": 3
+			},
+			"bath": {
+				"min": 2
+			},
+			"propertyType": ["single_family"],
+			"year": {
+				"min": 2025
+			}
 		},
 		"metrics": [],
-		"dims": [
-			"range",
-			"range",
-			"propertyType",
-			"status",
-			"range"
-		],
-		"places": [
-			"tx/austin"
-		],
+		"dims": ["range", "range", "propertyType", "status", "range"],
+		"places": ["tx/austin"],
 		"stances": {},
 		"expected": {
 			"places": [
@@ -27,28 +23,23 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": null,
-					"span": [
-						37,
-						43
-					]
+					"span": [37, 43]
 				}
 			],
 			"filters": {
-				"minBed": 3,
-				"minBath": 2,
-				"propertyTypes": [
-					"single_family"
-				],
-				"minYear": 2025
+				"bed": {
+					"min": 3
+				},
+				"bath": {
+					"min": 2
+				},
+				"propertyType": ["single_family"],
+				"year": {
+					"min": 2025
+				}
 			},
 			"metrics": [],
-			"dims": [
-				"range",
-				"range",
-				"propertyType",
-				"status",
-				"range"
-			]
+			"dims": ["range", "range", "propertyType", "status", "range"]
 		},
 		"source": "fixed",
 		"id": "547d9d21-5957-4cae-98a1-e6ba2854086e"
@@ -56,20 +47,19 @@
 	{
 		"q": "search new build after 2025 nearby austin 3b 2b",
 		"filter": {
-			"minYear": 2025,
-			"minBed": 3,
-			"minBath": 2
+			"year": {
+				"min": 2025
+			},
+			"bed": {
+				"min": 3
+			},
+			"bath": {
+				"min": 2
+			}
 		},
 		"metrics": [],
-		"dims": [
-			"range",
-			"proximity",
-			"range",
-			"range"
-		],
-		"places": [
-			"tx/austin"
-		],
+		"dims": ["range", "proximity", "range", "range"],
+		"places": ["tx/austin"],
 		"stances": {},
 		"expected": {
 			"places": [
@@ -77,24 +67,22 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": null,
-					"span": [
-						35,
-						41
-					]
+					"span": [35, 41]
 				}
 			],
 			"filters": {
-				"minYear": 2025,
-				"minBed": 3,
-				"minBath": 2
+				"year": {
+					"min": 2025
+				},
+				"bed": {
+					"min": 3
+				},
+				"bath": {
+					"min": 2
+				}
 			},
 			"metrics": [],
-			"dims": [
-				"range",
-				"proximity",
-				"range",
-				"range"
-			]
+			"dims": ["range", "proximity", "range", "range"]
 		},
 		"source": "fixed",
 		"id": "db7caa8e-ad22-47d5-8d27-8786799cbda0"
@@ -103,13 +91,8 @@
 		"q": "find the property close to the Elsa England Elementary School",
 		"filter": {},
 		"metrics": [],
-		"dims": [
-			"proximity",
-			"school"
-		],
-		"places": [
-			"tx/austin"
-		],
+		"dims": ["proximity", "school"],
+		"places": ["tx/austin"],
 		"stances": {},
 		"expected": {
 			"places": [
@@ -117,18 +100,12 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": null,
-					"span": [
-						31,
-						61
-					]
+					"span": [31, 61]
 				}
 			],
 			"filters": {},
 			"metrics": [],
-			"dims": [
-				"proximity",
-				"school"
-			]
+			"dims": ["proximity", "school"]
 		},
 		"source": "parser-bug",
 		"id": "633d8308-7a5c-44ee-81ed-9266cd3a8b6d"
@@ -137,13 +114,8 @@
 		"q": "I want to buy a house nearby Elsa England Elementary School",
 		"filter": {},
 		"metrics": [],
-		"dims": [
-			"proximity",
-			"school"
-		],
-		"places": [
-			"tx/austin"
-		],
+		"dims": ["proximity", "school"],
+		"places": ["tx/austin"],
 		"stances": {},
 		"expected": {
 			"places": [
@@ -151,18 +123,12 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": null,
-					"span": [
-						29,
-						59
-					]
+					"span": [29, 59]
 				}
 			],
 			"filters": {},
 			"metrics": [],
-			"dims": [
-				"proximity",
-				"school"
-			]
+			"dims": ["proximity", "school"]
 		},
 		"source": "parser-bug",
 		"id": "a9eb35b6-b6e3-48d2-b9ce-27165b41b5c1"
@@ -170,18 +136,11 @@
 	{
 		"q": "find house closer to apple office",
 		"filter": {
-			"propertyTypes": [
-				"single_family"
-			]
+			"propertyType": ["single_family"]
 		},
 		"metrics": [],
-		"dims": [
-			"propertyType",
-			"poi"
-		],
-		"places": [
-			"ca/cupertino"
-		],
+		"dims": ["propertyType", "poi"],
+		"places": ["ca/cupertino"],
 		"stances": {},
 		"expected": {
 			"places": [
@@ -189,22 +148,14 @@
 					"path": "ca/cupertino",
 					"live": true,
 					"stance": null,
-					"span": [
-						11,
-						33
-					]
+					"span": [11, 33]
 				}
 			],
 			"filters": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			},
 			"metrics": [],
-			"dims": [
-				"propertyType",
-				"poi"
-			]
+			"dims": ["propertyType", "poi"]
 		},
 		"source": "parser-bug",
 		"id": "032b5c10-e1f6-4d7f-ad06-0f7fafb82c30",
@@ -213,20 +164,12 @@
 	{
 		"q": "show some rent house closer to hospitial in austin tx",
 		"filter": {
-			"searchPropertyStatus": "FOR_RENT",
-			"propertyTypes": [
-				"single_family"
-			]
+			"propertyStatus": "rental",
+			"propertyType": ["single_family"]
 		},
 		"metrics": [],
-		"dims": [
-			"status",
-			"propertyType",
-			"poi"
-		],
-		"places": [
-			"tx/austin"
-		],
+		"dims": ["status", "propertyType", "poi"],
+		"places": ["tx/austin"],
 		"stances": {},
 		"expected": {
 			"places": [
@@ -234,24 +177,15 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": null,
-					"span": [
-						44,
-						50
-					]
+					"span": [44, 50]
 				}
 			],
 			"filters": {
-				"searchPropertyStatus": "FOR_RENT",
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyStatus": "rental",
+				"propertyType": ["single_family"]
 			},
 			"metrics": [],
-			"dims": [
-				"status",
-				"propertyType",
-				"poi"
-			]
+			"dims": ["status", "propertyType", "poi"]
 		},
 		"source": "parser-bug",
 		"id": "a127e9c0-1a27-4957-96ac-bf52f7ceab00"
@@ -259,18 +193,11 @@
 	{
 		"q": "I want to buy house in austin",
 		"filter": {
-			"propertyTypes": [
-				"single_family"
-			]
+			"propertyType": ["single_family"]
 		},
 		"metrics": [],
-		"dims": [
-			"status",
-			"propertyType"
-		],
-		"places": [
-			"tx/austin"
-		],
+		"dims": ["status", "propertyType"],
+		"places": ["tx/austin"],
 		"stances": {},
 		"expected": {
 			"places": [
@@ -278,22 +205,14 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": null,
-					"span": [
-						23,
-						29
-					]
+					"span": [23, 29]
 				}
 			],
 			"filters": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			},
 			"metrics": [],
-			"dims": [
-				"status",
-				"propertyType"
-			]
+			"dims": ["status", "propertyType"]
 		},
 		"source": "good",
 		"id": "6dfeb8e5-872c-41e6-9fc8-a9ece289a0c5"
@@ -302,12 +221,8 @@
 		"q": "Elsa England Elementary School",
 		"filter": {},
 		"metrics": [],
-		"dims": [
-			"school"
-		],
-		"places": [
-			"tx/austin"
-		],
+		"dims": ["school"],
+		"places": ["tx/austin"],
 		"stances": {},
 		"expected": {
 			"places": [
@@ -315,17 +230,12 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": null,
-					"span": [
-						0,
-						30
-					]
+					"span": [0, 30]
 				}
 			],
 			"filters": {},
 			"metrics": [],
-			"dims": [
-				"school"
-			]
+			"dims": ["school"]
 		},
 		"source": "good",
 		"id": "b1a604c6-e46b-49d9-ba5c-32f56ac7fa1e"
@@ -333,19 +243,12 @@
 	{
 		"q": "I want to rent a house closer to Round rock with preschool support",
 		"filter": {
-			"searchPropertyStatus": "FOR_RENT",
-			"propertyTypes": [
-				"single_family"
-			]
+			"propertyStatus": "rental",
+			"propertyType": ["single_family"]
 		},
 		"metrics": [],
-		"dims": [
-			"status",
-			"propertyType"
-		],
-		"places": [
-			"tx/round-rock"
-		],
+		"dims": ["status", "propertyType"],
+		"places": ["tx/round-rock"],
 		"stances": {
 			"tx/round-rock": "prefer"
 		},
@@ -355,23 +258,15 @@
 					"path": "tx/round-rock",
 					"live": true,
 					"stance": "prefer",
-					"span": [
-						33,
-						43
-					]
+					"span": [33, 43]
 				}
 			],
 			"filters": {
-				"searchPropertyStatus": "FOR_RENT",
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyStatus": "rental",
+				"propertyType": ["single_family"]
 			},
 			"metrics": [],
-			"dims": [
-				"status",
-				"propertyType"
-			]
+			"dims": ["status", "propertyType"]
 		},
 		"source": "good",
 		"id": "f5e0bd5a-52d4-428a-bae8-532bdea73ef3"
@@ -380,12 +275,8 @@
 		"q": "I work for movoto I want to buy a house closer to my workplace",
 		"filter": {},
 		"metrics": [],
-		"dims": [
-			"poi"
-		],
-		"places": [
-			"tx/austin"
-		],
+		"dims": ["poi"],
+		"places": ["tx/austin"],
 		"stances": {},
 		"expected": {
 			"places": [
@@ -393,17 +284,12 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": null,
-					"span": [
-						0,
-						17
-					]
+					"span": [0, 17]
 				}
 			],
 			"filters": {},
 			"metrics": [],
-			"dims": [
-				"poi"
-			]
+			"dims": ["poi"]
 		},
 		"source": "good",
 		"id": "0c05e55f-75ad-4aa3-a56a-e0e5e0b07664"
@@ -412,12 +298,8 @@
 		"q": "I work for movoto want to buy a house closer to movoto",
 		"filter": {},
 		"metrics": [],
-		"dims": [
-			"poi"
-		],
-		"places": [
-			"tx/austin"
-		],
+		"dims": ["poi"],
+		"places": ["tx/austin"],
 		"stances": {},
 		"expected": {
 			"places": [
@@ -425,17 +307,12 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": null,
-					"span": [
-						38,
-						54
-					]
+					"span": [38, 54]
 				}
 			],
 			"filters": {},
 			"metrics": [],
-			"dims": [
-				"poi"
-			]
+			"dims": ["poi"]
 		},
 		"source": "good",
 		"id": "e9e9cbc3-3d26-4be8-9f20-dbdbf1923377"
@@ -444,12 +321,8 @@
 		"q": "I want to buy a house close to Austin",
 		"filter": {},
 		"metrics": [],
-		"dims": [
-			"proximity"
-		],
-		"places": [
-			"tx/austin"
-		],
+		"dims": ["proximity"],
+		"places": ["tx/austin"],
 		"stances": {},
 		"expected": {
 			"places": [
@@ -457,17 +330,12 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": null,
-					"span": [
-						31,
-						37
-					]
+					"span": [31, 37]
 				}
 			],
 			"filters": {},
 			"metrics": [],
-			"dims": [
-				"proximity"
-			]
+			"dims": ["proximity"]
 		},
 		"source": "good",
 		"id": "82d59bb5-8477-4798-820d-9e3c3be127bd"
@@ -475,15 +343,13 @@
 	{
 		"q": "San Francisco two bedroom",
 		"filter": {
-			"minBed": 2
+			"bed": {
+				"min": 2
+			}
 		},
 		"metrics": [],
-		"dims": [
-			"range"
-		],
-		"places": [
-			"ca/san-francisco"
-		],
+		"dims": ["range"],
+		"places": ["ca/san-francisco"],
 		"stances": {},
 		"expected": {
 			"places": [
@@ -491,19 +357,16 @@
 					"path": "ca/san-francisco",
 					"live": true,
 					"stance": null,
-					"span": [
-						0,
-						13
-					]
+					"span": [0, 13]
 				}
 			],
 			"filters": {
-				"minBed": 2
+				"bed": {
+					"min": 2
+				}
 			},
 			"metrics": [],
-			"dims": [
-				"range"
-			]
+			"dims": ["range"]
 		},
 		"source": "good",
 		"id": "a91c22bb-8b8c-4fea-83fc-e2b0e9cd2c19"
@@ -513,9 +376,7 @@
 		"filter": {},
 		"metrics": [],
 		"dims": [],
-		"places": [
-			"tx/austin"
-		],
+		"places": ["tx/austin"],
 		"stances": {},
 		"expected": {
 			"places": [
@@ -523,10 +384,7 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": null,
-					"span": [
-						25,
-						31
-					]
+					"span": [25, 31]
 				}
 			],
 			"filters": {},
@@ -539,29 +397,19 @@
 	{
 		"q": "find a house close to here",
 		"filter": {
-			"propertyTypes": [
-				"single_family"
-			]
+			"propertyType": ["single_family"]
 		},
 		"metrics": [],
-		"dims": [
-			"propertyType",
-			"intent"
-		],
+		"dims": ["propertyType", "intent"],
 		"places": [],
 		"stances": {},
 		"expected": {
 			"places": [],
 			"filters": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			},
 			"metrics": [],
-			"dims": [
-				"propertyType",
-				"intent"
-			]
+			"dims": ["propertyType", "intent"]
 		},
 		"source": "parser-bug",
 		"id": "0618547e-7baa-4418-b96c-0dd1b6a5f640"
@@ -569,20 +417,12 @@
 	{
 		"q": "show rent room house closer to hospitial in austin tx",
 		"filter": {
-			"searchPropertyStatus": "FOR_RENT",
-			"propertyTypes": [
-				"single_family"
-			]
+			"propertyStatus": "rental",
+			"propertyType": ["single_family"]
 		},
 		"metrics": [],
-		"dims": [
-			"status",
-			"propertyType",
-			"poi"
-		],
-		"places": [
-			"tx/austin"
-		],
+		"dims": ["status", "propertyType", "poi"],
+		"places": ["tx/austin"],
 		"stances": {},
 		"expected": {
 			"places": [
@@ -590,24 +430,15 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": null,
-					"span": [
-						44,
-						50
-					]
+					"span": [44, 50]
 				}
 			],
 			"filters": {
-				"searchPropertyStatus": "FOR_RENT",
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyStatus": "rental",
+				"propertyType": ["single_family"]
 			},
 			"metrics": [],
-			"dims": [
-				"status",
-				"propertyType",
-				"poi"
-			]
+			"dims": ["status", "propertyType", "poi"]
 		},
 		"source": "parser-bug",
 		"id": "ccaf809a-5302-4e97-a5c4-52124a2608ce"
@@ -615,19 +446,11 @@
 	{
 		"q": "I would like to see house for sale closer to lower office",
 		"filter": {
-			"propertyTypes": [
-				"single_family"
-			]
+			"propertyType": ["single_family"]
 		},
 		"metrics": [],
-		"dims": [
-			"propertyType",
-			"status",
-			"poi"
-		],
-		"places": [
-			"oh/columbus"
-		],
+		"dims": ["propertyType", "status", "poi"],
+		"places": ["oh/columbus"],
 		"stances": {},
 		"expected": {
 			"places": [
@@ -635,23 +458,14 @@
 					"path": "oh/columbus",
 					"live": true,
 					"stance": null,
-					"span": [
-						35,
-						57
-					]
+					"span": [35, 57]
 				}
 			],
 			"filters": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			},
 			"metrics": [],
-			"dims": [
-				"propertyType",
-				"status",
-				"poi"
-			]
+			"dims": ["propertyType", "status", "poi"]
 		},
 		"source": "parser-bug",
 		"id": "4954290e-2261-4e1e-be40-221374585704",
@@ -661,12 +475,8 @@
 		"q": "I want to buy a house closer to ea sport company",
 		"filter": {},
 		"metrics": [],
-		"dims": [
-			"poi"
-		],
-		"places": [
-			"ca/redwood-city"
-		],
+		"dims": ["poi"],
+		"places": ["ca/redwood-city"],
 		"stances": {},
 		"expected": {
 			"places": [
@@ -674,17 +484,12 @@
 					"path": "ca/redwood-city",
 					"live": true,
 					"stance": null,
-					"span": [
-						22,
-						48
-					]
+					"span": [22, 48]
 				}
 			],
 			"filters": {},
 			"metrics": [],
-			"dims": [
-				"poi"
-			]
+			"dims": ["poi"]
 		},
 		"source": "fixed",
 		"id": "368badaa-aa26-44df-a249-2cb04b89ecb5",
@@ -694,12 +499,8 @@
 		"q": "I want to buy a house close to apple inc",
 		"filter": {},
 		"metrics": [],
-		"dims": [
-			"poi"
-		],
-		"places": [
-			"ca/cupertino"
-		],
+		"dims": ["poi"],
+		"places": ["ca/cupertino"],
 		"stances": {},
 		"expected": {
 			"places": [
@@ -707,17 +508,12 @@
 					"path": "ca/cupertino",
 					"live": true,
 					"stance": null,
-					"span": [
-						22,
-						40
-					]
+					"span": [22, 40]
 				}
 			],
 			"filters": {},
 			"metrics": [],
-			"dims": [
-				"poi"
-			]
+			"dims": ["poi"]
 		},
 		"source": "fixed",
 		"id": "39a93a1f-2148-4528-8ee9-b63414ecdcb0",
@@ -727,13 +523,8 @@
 		"q": "I work at ebay, I want to buy a house closer to my office",
 		"filter": {},
 		"metrics": [],
-		"dims": [
-			"poi",
-			"intent"
-		],
-		"places": [
-			"ca/san-jose"
-		],
+		"dims": ["poi", "intent"],
+		"places": ["ca/san-jose"],
 		"stances": {},
 		"expected": {
 			"places": [
@@ -741,18 +532,12 @@
 					"path": "ca/san-jose",
 					"live": true,
 					"stance": null,
-					"span": [
-						0,
-						14
-					]
+					"span": [0, 14]
 				}
 			],
 			"filters": {},
 			"metrics": [],
-			"dims": [
-				"poi",
-				"intent"
-			]
+			"dims": ["poi", "intent"]
 		},
 		"source": "fixed",
 		"id": "9ddb88e9-5ec6-416b-b675-089c86ca9e08",
@@ -762,13 +547,8 @@
 		"q": "how is property around elsa england elementray school",
 		"filter": {},
 		"metrics": [],
-		"dims": [
-			"proximity",
-			"school"
-		],
-		"places": [
-			"tx/austin"
-		],
+		"dims": ["proximity", "school"],
+		"places": ["tx/austin"],
 		"stances": {},
 		"expected": {
 			"places": [
@@ -776,18 +556,12 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": null,
-					"span": [
-						23,
-						53
-					]
+					"span": [23, 53]
 				}
 			],
 			"filters": {},
 			"metrics": [],
-			"dims": [
-				"proximity",
-				"school"
-			]
+			"dims": ["proximity", "school"]
 		},
 		"source": "parser-bug",
 		"id": "f02ccf34-861c-44eb-9736-e3b770bdf2ef"
@@ -795,22 +569,17 @@
 	{
 		"q": "I want to buy an apt in new york ny with 2b 2b",
 		"filter": {
-			"propertyTypes": [
-				"condo"
-			],
-			"minBed": 2,
-			"minBath": 2
+			"propertyType": ["condo"],
+			"bed": {
+				"min": 2
+			},
+			"bath": {
+				"min": 2
+			}
 		},
 		"metrics": [],
-		"dims": [
-			"status",
-			"propertyType",
-			"range",
-			"range"
-		],
-		"places": [
-			"ny"
-		],
+		"dims": ["status", "propertyType", "range", "range"],
+		"places": ["ny"],
 		"stances": {},
 		"expected": {
 			"places": [
@@ -818,26 +587,20 @@
 					"path": "ny",
 					"live": true,
 					"stance": null,
-					"span": [
-						33,
-						35
-					]
+					"span": [33, 35]
 				}
 			],
 			"filters": {
-				"propertyTypes": [
-					"condo"
-				],
-				"minBed": 2,
-				"minBath": 2
+				"propertyType": ["condo"],
+				"bed": {
+					"min": 2
+				},
+				"bath": {
+					"min": 2
+				}
 			},
 			"metrics": [],
-			"dims": [
-				"status",
-				"propertyType",
-				"range",
-				"range"
-			]
+			"dims": ["status", "propertyType", "range", "range"]
 		},
 		"source": "parser-bug",
 		"id": "f4fbfee7-bde9-4b44-8f17-cd6d9759ce8c",
@@ -846,19 +609,11 @@
 	{
 		"q": "find the House nearby Elsa Elementary School",
 		"filter": {
-			"propertyTypes": [
-				"single_family"
-			]
+			"propertyType": ["single_family"]
 		},
 		"metrics": [],
-		"dims": [
-			"propertyType",
-			"proximity",
-			"school"
-		],
-		"places": [
-			"tx/austin"
-		],
+		"dims": ["propertyType", "proximity", "school"],
+		"places": ["tx/austin"],
 		"stances": {},
 		"expected": {
 			"places": [
@@ -866,23 +621,14 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": null,
-					"span": [
-						22,
-						44
-					]
+					"span": [22, 44]
 				}
 			],
 			"filters": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			},
 			"metrics": [],
-			"dims": [
-				"propertyType",
-				"proximity",
-				"school"
-			]
+			"dims": ["propertyType", "proximity", "school"]
 		},
 		"source": "parser-bug",
 		"id": "9f290a60-20d1-4eb6-8c11-42af567d3859"
@@ -891,12 +637,8 @@
 		"q": "Is there a house closer to Austin?",
 		"filter": {},
 		"metrics": [],
-		"dims": [
-			"proximity"
-		],
-		"places": [
-			"tx/austin"
-		],
+		"dims": ["proximity"],
+		"places": ["tx/austin"],
 		"stances": {},
 		"expected": {
 			"places": [
@@ -904,17 +646,12 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": null,
-					"span": [
-						27,
-						33
-					]
+					"span": [27, 33]
 				}
 			],
 			"filters": {},
 			"metrics": [],
-			"dims": [
-				"proximity"
-			]
+			"dims": ["proximity"]
 		},
 		"source": "parser-bug",
 		"id": "6d3f0b79-e4d5-4282-add9-a7b8c6aaf47b"

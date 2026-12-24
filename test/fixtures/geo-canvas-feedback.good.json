@@ -16,22 +16,14 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": null,
-					"span": [
-						23,
-						29
-					]
+					"span": [23, 29]
 				}
 			],
 			"filters": {
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyType": ["single_family"]
 			},
 			"metrics": [],
-			"dims": [
-				"status",
-				"propertyType"
-			]
+			"dims": ["status", "propertyType"]
 		},
 		"engine": {
 			"extract": "v0.1.0",
@@ -62,17 +54,12 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": null,
-					"span": [
-						0,
-						30
-					]
+					"span": [0, 30]
 				}
 			],
 			"filters": {},
 			"metrics": [],
-			"dims": [
-				"school"
-			]
+			"dims": ["school"]
 		},
 		"engine": {
 			"extract": "v0.1.0",
@@ -103,23 +90,15 @@
 					"path": "tx/round-rock",
 					"live": true,
 					"stance": "prefer",
-					"span": [
-						33,
-						43
-					]
+					"span": [33, 43]
 				}
 			],
 			"filters": {
-				"searchPropertyStatus": "FOR_RENT",
-				"propertyTypes": [
-					"single_family"
-				]
+				"propertyStatus": "rental",
+				"propertyType": ["single_family"]
 			},
 			"metrics": [],
-			"dims": [
-				"status",
-				"propertyType"
-			]
+			"dims": ["status", "propertyType"]
 		},
 		"engine": {
 			"extract": "v0.1.0",
@@ -150,17 +129,12 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": null,
-					"span": [
-						0,
-						17
-					]
+					"span": [0, 17]
 				}
 			],
 			"filters": {},
 			"metrics": [],
-			"dims": [
-				"poi"
-			]
+			"dims": ["poi"]
 		},
 		"engine": {
 			"extract": "v0.1.0",
@@ -191,17 +165,12 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": null,
-					"span": [
-						38,
-						54
-					]
+					"span": [38, 54]
 				}
 			],
 			"filters": {},
 			"metrics": [],
-			"dims": [
-				"poi"
-			]
+			"dims": ["poi"]
 		},
 		"engine": {
 			"extract": "v0.1.0",
@@ -232,17 +201,12 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": null,
-					"span": [
-						31,
-						37
-					]
+					"span": [31, 37]
 				}
 			],
 			"filters": {},
 			"metrics": [],
-			"dims": [
-				"proximity"
-			]
+			"dims": ["proximity"]
 		},
 		"engine": {
 			"extract": "v0.1.0",
@@ -273,19 +237,16 @@
 					"path": "ca/san-francisco",
 					"live": true,
 					"stance": null,
-					"span": [
-						0,
-						13
-					]
+					"span": [0, 13]
 				}
 			],
 			"filters": {
-				"minBed": 2
+				"bed": {
+					"min": 2
+				}
 			},
 			"metrics": [],
-			"dims": [
-				"range"
-			]
+			"dims": ["range"]
 		},
 		"engine": {
 			"extract": "v0.1.0",
@@ -325,10 +286,7 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": null,
-					"span": [
-						25,
-						31
-					]
+					"span": [25, 31]
 				}
 			],
 			"filters": {},
@@ -365,24 +323,22 @@
 					"path": "tx/austin",
 					"live": true,
 					"stance": null,
-					"span": [
-						35,
-						41
-					]
+					"span": [35, 41]
 				}
 			],
 			"filters": {
-				"minYear": 2025,
-				"minBed": 3,
-				"minBath": 2
+				"year": {
+					"min": 2025
+				},
+				"bed": {
+					"min": 3
+				},
+				"bath": {
+					"min": 2
+				}
 			},
 			"metrics": [],
-			"dims": [
-				"range",
-				"proximity",
-				"range",
-				"range"
-			]
+			"dims": ["range", "proximity", "range", "range"]
 		},
 		"userRating": "good",
 		"goodVotes": 1,

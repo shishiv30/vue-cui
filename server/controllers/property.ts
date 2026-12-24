@@ -154,7 +154,7 @@ export default {
 		}
 		// `/property/search?ne=..&sw=..&zoom=..`: no geo, the map viewport is the search.
 		// A listing's `/search` tail is the same viewport search.
-		const roam = !geo && filter?.maxLat !== undefined;
+		const roam = !geo && !!filter?.box;
 		const context = pageContext(geo ?? null);
 		const welcomeImage = getImgCdnUrl(context.metadata.cdnHost, '/welcome.webp');
 
@@ -224,7 +224,7 @@ export default {
 				heading: searchHeading({
 					place,
 					poi: (geo?.poi ?? poiPin)?.name,
-					propertyTypes: filter?.propertyTypes,
+					propertyTypes: filter?.propertyType,
 					status,
 				}),
 				// the map fetches the boundary itself (GET /api/geo-boundary/:key), only when shown
@@ -237,7 +237,7 @@ export default {
 				status,
 				canonical,
 				// one field for every case that must stay out of the index (map viewport urls so far)
-				robots: filter?.maxLat !== undefined ? 'noindex' : null,
+				robots: filter?.box ? 'noindex' : null,
 				groups:
 					!geo && !prId && !roam
 						? [{ title: 'Browse by state', links: getStatesForSitemap('/property') }]

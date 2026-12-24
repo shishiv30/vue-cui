@@ -290,13 +290,13 @@ test('filterQueryOf: a filter link keeps its status on the POI and school links'
 		}));
 		return buildFilterLinks({ chips }, austin)[0].href;
 	};
-	const sold = { searchPropertyStatus: 'INACTIVE' };
+	const sold = { propertyStatus: 'sold' };
 	const school = { id: '11', name: 'Elsa', city: 'Austin', state: 'TX' };
 	for (const [href, word, filter] of [
 		[link(sold), 'sold', { propertyStatus: 'sold' }],
-		[link({ searchPropertyStatus: 'FOR_RENT' }), 'rentals', { propertyStatus: 'rental' }],
+		[link({ propertyStatus: 'rental' }), 'rentals', { propertyStatus: 'rental' }],
 		[
-			link(sold, { minBed: 3 }, { maxPrice: 500000 }),
+			link(sold, { bed: { min: 3 } }, { price: { max: 500000 } }),
 			'sold',
 			{ propertyStatus: 'sold', bed: { min: 3 }, price: { max: 500000 } },
 		],

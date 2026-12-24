@@ -67,8 +67,8 @@ test('GEO + POI: nearest the typed city, not the user; the link keeps the filter
 	assert.equal(url.pathname, '/property/search');
 	assert.equal(url.searchParams.get('poi[]'), first.id);
 	const filter = getFilterByQuery(Object.fromEntries(url.searchParams));
-	assert.equal(filter.minBed, 3);
-	assert.ok(filter.maxLat > filter.minLat);
+	assert.equal(filter.bed.min, 3);
+	assert.ok(filter.box.ne.lat > filter.box.sw.lat);
 });
 
 test('only POI: the location is asked; from the user', async () => {

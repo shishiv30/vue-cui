@@ -41,12 +41,12 @@ const PLACES = [
 // [filter, ways to write it]
 const TYPES = [
 	[{}, ['homes', 'properties', 'real estate']],
-	[{ propertyTypes: ['single_family'] }, ['house', 'houses', 'single family homes']],
-	[{ propertyTypes: ['condo'] }, ['condo', 'condos', 'apartment', 'apartments']],
-	[{ propertyTypes: ['townhouse'] }, ['townhouse', 'townhouses', 'townhomes']],
-	[{ propertyTypes: ['land'] }, ['land', 'lots']],
-	[{ propertyTypes: ['multi_family'] }, ['duplex', 'multi family homes']],
-	[{ propertyTypes: ['mobile'] }, ['mobile homes', 'manufactured homes']],
+	[{ propertyType: ['single_family'] }, ['house', 'houses', 'single family homes']],
+	[{ propertyType: ['condo'] }, ['condo', 'condos', 'apartment', 'apartments']],
+	[{ propertyType: ['townhouse'] }, ['townhouse', 'townhouses', 'townhomes']],
+	[{ propertyType: ['land'] }, ['land', 'lots']],
+	[{ propertyType: ['multi_family'] }, ['duplex', 'multi family homes']],
+	[{ propertyType: ['mobile'] }, ['mobile homes', 'manufactured homes']],
 ];
 const SALE = ['for sale', '', 'to buy'];
 const RENT = ['for rent', 'rentals', 'to rent', 'for lease'];
@@ -81,33 +81,33 @@ function makeCase() {
 	const filter = { ...typeFilter };
 	const parts = { type: pick(typeWays), place: pick(placeWays) };
 	if (status === 'rent') {
-		filter.searchPropertyStatus = 'FOR_RENT';
+		filter.propertyStatus = 'rental';
 		parts.status = pick(RENT);
 	} else if (status === 'sold') {
-		filter.searchPropertyStatus = 'INACTIVE';
+		filter.propertyStatus = 'sold';
 		parts.pre = pick(SOLD);
 	} else parts.status = pick(SALE);
-	const land = typeFilter.propertyTypes?.[0] === 'land';
+	const land = typeFilter.propertyType?.[0] === 'land';
 	if (!land && rand() < 0.5) {
-		filter.minBed = 1 + Math.floor(rand() * 5);
-		parts.bed = pick(BEDS)(filter.minBed);
+		filter.bed = { min: 1 + Math.floor(rand() * 5) };
+		parts.bed = pick(BEDS)(filter.bed.min);
 		if (rand() < 0.5) {
-			filter.minBath = 1 + Math.floor(rand() * 3);
-			parts.bath = pick(BATHS)(filter.minBath);
+			filter.bath = { min: 1 + Math.floor(rand() * 3) };
+			parts.bath = pick(BATHS)(filter.bath.min);
 		}
 	}
 	const prices = status === 'rent' ? RENT_PRICES : BUY_PRICES;
 	const p = rand();
 	if (p < 0.25) {
-		filter.maxPrice = pick(prices);
-		parts.price = `${pick(MAX)} ${pick(money)(filter.maxPrice)}`;
+		filter.price = { max: pick(prices) };
+		parts.price = `${pick(MAX)} ${pick(money)(filter.price.max)}`;
 	} else if (p < 0.4) {
-		filter.minPrice = pick(prices);
-		parts.price = `${pick(MIN)} ${pick(money)(filter.minPrice)}`;
+		filter.price = { min: pick(prices) };
+		parts.price = `${pick(MIN)} ${pick(money)(filter.price.min)}`;
 	} else if (p < 0.5) {
 		const [a, b] = [pick(prices), pick(prices)].sort((x, y) => x - y);
 		if (a !== b) {
-			Object.assign(filter, { minPrice: a, maxPrice: b });
+			filter.price = { min: a, max: b };
 			const m = pick(money);
 			parts.price = pick([
 				`between ${m(a)} and ${m(b)}`,
@@ -132,8 +132,8 @@ function makeCase() {
 	else if (casing < 0.3) q = q.replace(/\b[a-z]/g, (c) => c.toUpperCase());
 	if (rand() < 0.1) q += pick(['?', '.', '!']);
 	// sold and rentals are a path word, the other filters the query
-	const { searchPropertyStatus, ...rest } = filter;
-	const word = { FOR_RENT: '/rentals', INACTIVE: '/sold' }[searchPropertyStatus] || '';
+	const { propertyStatus, ...rest } = filter;
+	const word = { rental: '/rentals', sold: '/sold' }[propertyStatus] || '';
 	const query = getQueryStringByFilter(rest);
 	return { q, url: `/property/${path}${word}${query ? `?${query}` : ''}` };
 }

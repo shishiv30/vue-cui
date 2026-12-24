@@ -5,6 +5,7 @@
  * Shape: opener (what we understood) + reason (why) + next step, at most 3 sentences; offline note last.
  */
 import { REPLY_TEMPLATES, REPLY_SLOTS } from '../../data/comps/geoReplyTemplates.js';
+import { mergeFilter } from '../filter';
 import { formatShortNumber } from '../format';
 import { WHY, geoLabel, type Chip, type Parsed } from './extract';
 
@@ -94,17 +95,19 @@ function filterPhrase(live: Chip[]): { text: string; chip?: Chip } {
 		const { type, filter = {}, derive } = c.dimension;
 		if (NOT_FILTER.has(type)) continue;
 		first ||= c;
-		Object.assign(f, filter);
+		mergeFilter(f, filter);
 		if (type === 'propertyType') noun ||= plural(c.label);
 		else if (derive && ADJECTIVE[derive]) adjectives.push(ADJECTIVE[derive]);
 		else if (type === 'flag' || type === 'intent') extras.push(`with ${c.label.toLowerCase()}`);
 	}
-	const size = [f.minBed && `${f.minBed}+ bed`, f.minBath && `${f.minBath}+ bath`].filter(Boolean);
+	const size = [f.bed?.min && `${f.bed.min}+ bed`, f.bath?.min && `${f.bath.min}+ bath`].filter(
+		Boolean,
+	);
 	const tail = [
-		f.minPrice && `over ${money(f.minPrice)}`,
-		f.maxPrice && `under ${money(f.maxPrice)}`,
+		f.price?.min && `over ${money(f.price.min)}`,
+		f.price?.max && `under ${money(f.price.max)}`,
 		...extras,
-		f.searchPropertyStatus === 'FOR_RENT' && 'for rent',
+		f.propertyStatus === 'rental' && 'for rent',
 	].filter(Boolean);
 	if (!adjectives.length && !size.length && !noun && !tail.length) return { text: '' };
 	const text = [...new Set(adjectives), size.join(', '), noun || 'homes', ...tail]
@@ -135,10 +138,10 @@ function linkList(items: Segment[]): Segment[] {
 /** A flipped range (min above max) among the live filters. */
 function hasConflict(live: Chip[]) {
 	const f: Record<string, any> = {};
-	for (const c of live) Object.assign(f, c.dimension?.filter);
+	for (const c of live) mergeFilter(f, c.dimension?.filter);
 	return (
-		(f.minPrice && f.maxPrice && f.minPrice > f.maxPrice) ||
-		(f.minBed && f.maxBed && f.minBed > f.maxBed)
+		(f.price?.min && f.price.max && f.price.min > f.price.max) ||
+		(f.bed?.min && f.bed.max && f.bed.min > f.bed.max)
 	);
 }
 

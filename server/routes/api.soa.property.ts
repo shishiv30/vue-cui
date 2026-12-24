@@ -285,7 +285,7 @@ async function searchHouseHandler(req, res) {
 		const body = req.body && typeof req.body === 'object' ? req.body : {};
 		const geo = body.geo && typeof body.geo === 'object' ? body.geo : body;
 		const filter = body.filter && typeof body.filter === 'object' ? body.filter : null;
-		sendJson(res, await soa.listing.searchHouse(geo, filter, req.query));
+		sendJson(res, await soa.listing.searchHouseBySoa(geo, filter, req.query));
 	} catch (error) {
 		handleSoaError(res, error);
 	}

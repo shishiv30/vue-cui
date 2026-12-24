@@ -227,7 +227,7 @@ test('replay marks same / changed; promote builds cases; review heuristics', asy
 		'same',
 	);
 
-	const expected = { ...out('tx/austin'), filters: { maxPrice: 300000 }, metrics: ['price'] };
+	const expected = { ...out('tx/austin'), filters: { price: { max: 300000 } }, metrics: ['price'] };
 	const reviewed = [
 		{ id: '1', query: 'Austin', expected, verdict: 'parser-bug', confidence: 'high' },
 		{ id: '2', query: 'dallas', expected, verdict: 'parser-bug', confidence: 'low' },
@@ -238,7 +238,7 @@ test('replay marks same / changed; promote builds cases; review heuristics', asy
 	]);
 	assert.equal(added, 2);
 	assert.deepEqual(cases[0].places, ['tx/austin']);
-	assert.deepEqual(cases[0].filter, { maxPrice: 300000 });
+	assert.deepEqual(cases[0].filter, { price: { max: 300000 } });
 	assert.equal(promote(cases, reviewed, []).added, 0);
 	assert.equal(toCase('q', expected, 's', '1').stances['tx/austin'], undefined);
 

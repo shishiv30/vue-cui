@@ -1,14 +1,14 @@
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { getFilterByQuery } from '../helpers/filter.js';
-import { getSearchHousePayload } from '../server/soa/listing/map.js';
+import { getSearchHousePayload, toSoaFilter } from '../server/soa/listing/map.js';
 
 try {
 	process.loadEnvFile('.env.local');
 } catch {}
 
 const GEO = { zipcode: '95125', state: 'CA', type: 'zipcode' };
-const body = (query) => getSearchHousePayload(GEO, getFilterByQuery(query));
+const body = (query) => getSearchHousePayload(GEO, toSoaFilter(getFilterByQuery(query)));
 
 // nearbysearch/v2 answers 400 to a JSON boolean on these flags; it takes 1 / 0.
 const NUMERIC_FLAGS = [

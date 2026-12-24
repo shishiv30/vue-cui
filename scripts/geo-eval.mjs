@@ -13,6 +13,7 @@ import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { extractQuery } from '../helpers/geoCanvas/extract.ts';
+import { filterEntries, mergeFilter } from '../helpers/filter.ts';
 import { buildReply } from '../helpers/geoCanvas/reply.ts';
 import { loadIndex } from '../server/geoCanvas/replay.ts';
 import { REPLY_TEMPLATES } from '../data/comps/geoReplyTemplates.js';
@@ -56,17 +57,20 @@ export function loadCases() {
 	return all;
 }
 
+/** One item per filter part, a range end each on its own (`price.max=300000`). */
+const filterItems = (filter) => filterEntries(filter).map(([k, v]) => `${k}=${JSON.stringify(v)}`);
+
 /** Items (strings) of the groups a case asserts, from the live chips. Same reads as the case tests. */
 function actualItems(c, live, all) {
 	const places = live.filter((x) => x.kind === 'place').map((x) => x.geo.path);
-	const filter = Object.assign({}, ...live.map((x) => x.dimension?.filter || {}));
+	const filter = mergeFilter({}, ...live.map((x) => x.dimension?.filter));
 	if (c.src === 'vocab') {
-		delete filter.sortColumn;
-		delete filter.sortOrder;
+		delete filter.sort;
+		delete filter.order;
 	}
 	return {
 		place: places,
-		filter: Object.entries(filter).map(([k, v]) => `${k}=${JSON.stringify(v)}`),
+		filter: filterItems(filter),
 		label: live.filter((x) => x.kind !== 'place').map((x) => x.label),
 		metric: live.filter((x) => x.metric).map((x) => x.metric.key),
 		why: all.filter((x) => x.why).map((x) => x.why),
@@ -80,7 +84,7 @@ function actualItems(c, live, all) {
 function expectedItems(c) {
 	const e = {};
 	if (c.places) e.place = c.places;
-	if (c.filter) e.filter = Object.entries(c.filter).map(([k, v]) => `${k}=${JSON.stringify(v)}`);
+	if (c.filter) e.filter = filterItems(c.filter);
 	if (c.labels) e.label = c.labels;
 	if (c.metrics) e.metric = c.metrics;
 	if (c.dims) e.dim = c.dims;
@@ -143,7 +147,7 @@ function scoreCase(b, c, live, all) {
 		if (fns.length || fps.length) exact = false;
 		if (!PRESENCE.has(group)) precise = true;
 		if (fps.length) fp = true;
-		// filter is scored per key (maxPrice, minBeds…), the rest per group
+		// filter is scored per key (price.max, bed.min…), the rest per group
 		const fieldOf = (item) => (group === 'filter' ? `filter.${item.split('=')[0]}` : group);
 		for (const i of tps) addField(b, fieldOf(i), 1, 0, 0);
 		for (const i of fns) addField(b, fieldOf(i), 0, 0, 1);

@@ -40,6 +40,7 @@ import {
 import { loadPropertySearchPageState } from '../server/utils/propertyPageState.ts';
 import property from '../server/controllers/property.ts';
 import { sitemapBreadcrumb } from '../server/page/sitemapUi.ts';
+import { fromSoaFilter, toSoaFilter } from '../server/soa/listing/map.ts';
 
 const FIXTURE = new URL('./fixtures/links.json', import.meta.url);
 const UPDATE = process.env.UPDATE_LINKS === '1';
@@ -53,11 +54,12 @@ const addAll = (group, run, rows) => {
 /** URL query → filter fields → the query string written back. */
 const readQuery = (query) => {
 	const filter = getFilterByQuery(query);
-	return { filter, link: getQueryStringByFilter(filter) };
+	// the fixture records the upstream words
+	return { filter: toSoaFilter(filter), link: getQueryStringByFilter(filter) };
 };
 const writeFilter = (filter) => ({
-	query: getQueryByFilter(filter),
-	link: getQueryStringByFilter(filter),
+	query: getQueryByFilter(fromSoaFilter(filter)),
+	link: getQueryStringByFilter(fromSoaFilter(filter)),
 });
 
 const RANGE_KEYS = ['price', 'bed', 'bath', 'sqft', 'lot', 'year', 'hoa'];
@@ -185,7 +187,8 @@ addAll('filter write', writeFilter, {
 	'map bounds are not written': { maxLat: 30.3, maxLng: -97.6, minLat: 30.2, minLng: -97.8 },
 });
 
-addAll('filter dropdown', getFilterByDropdown, {
+const readDropdown = (value) => toSoaFilter(getFilterByDropdown(value));
+addAll('filter dropdown', readDropdown, {
 	empty: { price: ['', ''], propertyType: [], propertyStatus: '', tags: [] },
 	ranges: { price: ['100000', ''], bed: ['', '3'], year: ['1990', '2000'] },
 	'types, status and tags': {
@@ -277,8 +280,16 @@ const chip = (id, filter, type = 'filter') => ({
 	dimension: { type, filter },
 });
 const AUSTIN = { name: 'Austin', state: 'TX', path: 'tx/austin', type: 'city' };
+// the recorded chips name filters in upstream words
+const ours = (c) => ({
+	...c,
+	dimension: {
+		...c.dimension,
+		filter: c.dimension.filter && fromSoaFilter(c.dimension.filter),
+	},
+});
 const canvas = ({ geo, chips, profile }) =>
-	buildFilterLinks({ chips }, geo, profile).map(({ id, href }) => ({ id, href }));
+	buildFilterLinks({ chips: chips.map(ours) }, geo, profile).map(({ id, href }) => ({ id, href }));
 const BEDS = chip('beds', { minBed: 3 });
 addAll(
 	'canvas place',
@@ -472,7 +483,7 @@ async function readPage(url) {
 		poiId: payload.poiId,
 		status: payload.status,
 		listingCity: payload.listingCity,
-		filter: payload.filter,
+		filter: toSoaFilter(payload.filter),
 	};
 }
 const BOX = 'ne=30.3000,-97.6000&sw=30.2000,-97.8000&zoom=13';

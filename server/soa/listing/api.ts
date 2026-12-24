@@ -6,7 +6,9 @@ import { logStep } from '../../utils/requestLog.js';
 import { getLocalSchool } from '../../utils/schoolRows.js';
 import { fetchFromSoa } from '../client.js';
 import config from '../config.js';
-import { getSearchHousePayload, withLocation } from './map.js';
+import { fromSoaFilter, getSearchHousePayload, toSoaFilter, withLocation } from './map.js';
+
+export { fromSoaFilter };
 
 function getPropertyApiDomain() {
 	if (!config.propertyApiDomain) {
@@ -51,7 +53,13 @@ export async function getPropertyListingInfoById(propertyId, queryParams = {}) {
 
 const SCHOOL_NEARBY_MILES = 5;
 
+/** Listings of a geo. `filter`: our words (helpers/filter.ts). */
 export async function searchHouse(geo, filter = null, query = {}) {
+	return searchHouseBySoa(geo, filter && toSoaFilter(filter), query);
+}
+
+/** The same with upstream fields: only for the public `/api/soa/property/searchHouse` route. */
+export async function searchHouseBySoa(geo, filter = null, query = {}) {
 	if (geo?.type === 'school' && geo.schoolId) {
 		// Our school ids are 7 digits (helpers/schoolId.ts); anything else matches no school.
 		if (!/^\d+$/.test(String(geo.schoolId))) {

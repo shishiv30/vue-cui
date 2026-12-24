@@ -255,7 +255,7 @@ export const DIMENSIONS = [
 		type: 'status',
 		label: 'Rental',
 		value: 'rental',
-		filter: { searchPropertyStatus: 'FOR_RENT' },
+		filter: { propertyStatus: 'rental' },
 		words: [
 			'for rent',
 			'to rent',
@@ -273,7 +273,7 @@ export const DIMENSIONS = [
 		type: 'status',
 		label: 'Sold',
 		value: 'sold',
-		filter: { searchPropertyStatus: 'INACTIVE' },
+		filter: { propertyStatus: 'sold' },
 		words: [
 			'sold',
 			'recently sold',
@@ -290,7 +290,7 @@ export const DIMENSIONS = [
 		type: 'propertyType',
 		label: 'Condo',
 		value: 'condo',
-		filter: { propertyTypes: ['condo'] },
+		filter: { propertyType: ['condo'] },
 		words: [
 			'condo',
 			'condos',
@@ -312,7 +312,7 @@ export const DIMENSIONS = [
 		type: 'propertyType',
 		label: 'Townhouse',
 		value: 'townhouse',
-		filter: { propertyTypes: ['townhouse'] },
+		filter: { propertyType: ['townhouse'] },
 		words: [
 			'townhouse',
 			'townhouses',
@@ -334,7 +334,7 @@ export const DIMENSIONS = [
 		type: 'propertyType',
 		label: 'Single Family',
 		value: 'single_family',
-		filter: { propertyTypes: ['single_family'] },
+		filter: { propertyType: ['single_family'] },
 		words: [
 			'single family',
 			'single family home',
@@ -362,7 +362,7 @@ export const DIMENSIONS = [
 		type: 'propertyType',
 		label: 'Land',
 		value: 'land',
-		filter: { propertyTypes: ['land'] },
+		filter: { propertyType: ['land'] },
 		words: [
 			'land',
 			'lot',
@@ -382,7 +382,7 @@ export const DIMENSIONS = [
 		type: 'propertyType',
 		label: 'Multi Family',
 		value: 'multi_family',
-		filter: { propertyTypes: ['multi_family'] },
+		filter: { propertyType: ['multi_family'] },
 		words: [
 			'multi family',
 			'multifamily',
@@ -399,7 +399,7 @@ export const DIMENSIONS = [
 		type: 'propertyType',
 		label: 'Mobile Home',
 		value: 'mobile',
-		filter: { propertyTypes: ['mobile'] },
+		filter: { propertyType: ['mobile'] },
 		words: [
 			'mobile home',
 			'mobile homes',
@@ -419,21 +419,21 @@ export const DIMENSIONS = [
 		type: 'propertyType',
 		label: 'Other',
 		value: 'other',
-		filter: { propertyTypes: ['other'] },
+		filter: { propertyType: ['other'] },
 		words: ['farm', 'ranch', 'cabin', 'houseboat', 'other property', 'log cabin'],
 	},
 	{
 		type: 'flag',
 		label: 'With Photos',
 		value: 'photo',
-		filter: { hasPhoto: true },
+		filter: { photo: true },
 		words: ['with photos', 'with photo', 'has photos', 'with pictures', 'with pics', 'photos'],
 	},
 	{
 		type: 'flag',
 		label: 'New Construction',
 		value: 'construction',
-		filter: { isNewConstruction: true },
+		filter: { construction: true },
 		words: [
 			'new construction',
 			'new build',
@@ -452,7 +452,7 @@ export const DIMENSIONS = [
 		type: 'flag',
 		label: 'Open House',
 		value: 'openhouse',
-		filter: { isOpenHousesOnly: true },
+		filter: { openhouse: true },
 		words: ['open house', 'open houses', 'open home', 'tour this weekend'],
 	},
 ];
@@ -460,15 +460,15 @@ export const DIMENSIONS = [
 /**
  * User intent → filter. Phrases are lowercase; the longest phrase wins.
  * - `filter`: a helpers/filter.ts filter, used as is.
- * - `derive`: built per matched geo: `belowMedian` → maxPrice, `aboveMedian` → minPrice
+ * - `derive`: built per matched geo: `belowMedian` → price.max, `aboveMedian` → price.min
  *   (median home value from the geo profile); `nearCenter` → a box around the geo center.
- * - `needs`: the upstream (SOA) field the /property URL cannot carry yet; the link is reference only.
+ * - `needs`: the search field the /property URL cannot carry yet; the link is reference only.
  */
 export const INTENTS = [
 	{
 		value: 'ppsfAsc',
 		label: 'Best Value ($/sqft)',
-		filter: { sortColumn: 'pricePerSqft', sortOrder: 'asc' },
+		filter: { sort: 'ppsf', order: 'asc' },
 		words: [
 			'best value',
 			'good value',
@@ -497,7 +497,7 @@ export const INTENTS = [
 	{
 		value: 'ppsfDesc',
 		label: 'Highest $/sqft',
-		filter: { sortColumn: 'pricePerSqft', sortOrder: 'desc' },
+		filter: { sort: 'ppsf', order: 'desc' },
 		words: [
 			'highest price per sqft',
 			'highest price per square foot',
@@ -510,7 +510,7 @@ export const INTENTS = [
 	{
 		value: 'sqftDesc',
 		label: 'Biggest First',
-		filter: { sortColumn: 'sqftSize', sortOrder: 'desc' },
+		filter: { sort: 'sqft', order: 'desc' },
 		words: [
 			'sort by sqft',
 			'sort by square feet',
@@ -547,7 +547,7 @@ export const INTENTS = [
 	{
 		value: 'sqftAsc',
 		label: 'Smallest First',
-		filter: { sortColumn: 'sqftSize', sortOrder: 'asc' },
+		filter: { sort: 'sqft', order: 'asc' },
 		words: [
 			'space enough is okay',
 			'space enough is ok',
@@ -575,7 +575,7 @@ export const INTENTS = [
 	{
 		value: 'newListing',
 		label: 'Newest Listed',
-		filter: { sortColumn: 'onMarketDate', sortOrder: 'desc' },
+		filter: { sort: 'new', order: 'desc' },
 		words: [
 			'newest listings',
 			'newest listing',
@@ -592,7 +592,7 @@ export const INTENTS = [
 	{
 		value: 'priceDesc',
 		label: 'Price High First',
-		filter: { sortColumn: 'listPrice', sortOrder: 'desc' },
+		filter: { sort: 'price', order: 'desc' },
 		words: [
 			'sort by price high first',
 			'sort by price high to low',
@@ -608,7 +608,7 @@ export const INTENTS = [
 	{
 		value: 'priceAsc',
 		label: 'Price Low First',
-		filter: { sortColumn: 'listPrice', sortOrder: 'asc' },
+		filter: { sort: 'price', order: 'asc' },
 		words: [
 			'sort by price low first',
 			'sort by price low to high',
@@ -626,7 +626,7 @@ export const INTENTS = [
 		value: 'budget',
 		label: 'Low Budget',
 		derive: 'belowMedian',
-		filter: { sortColumn: 'listPrice', sortOrder: 'asc' },
+		filter: { sort: 'price', order: 'asc' },
 		words: [
 			'first time buyer',
 			'first time buyers',
@@ -659,7 +659,7 @@ export const INTENTS = [
 		value: 'luxury',
 		label: 'High End',
 		derive: 'aboveMedian',
-		filter: { sortColumn: 'listPrice', sortOrder: 'desc' },
+		filter: { sort: 'price', order: 'desc' },
 		words: [
 			'luxury',
 			'luxurious',
@@ -676,7 +676,7 @@ export const INTENTS = [
 	{
 		value: 'invest',
 		label: 'Investment',
-		filter: { propertyTypes: ['multi_family'], sortColumn: 'pricePerSqft', sortOrder: 'asc' },
+		filter: { propertyType: ['multi_family'], sort: 'ppsf', order: 'asc' },
 		needs: 'isReducedPrice, isDistressed',
 		words: [
 			'good for invest',
@@ -769,7 +769,7 @@ export const INTENTS = [
 		value: 'center',
 		label: 'Near Center',
 		derive: 'nearCenter',
-		needs: 'minLat/maxLat/minLng/maxLng',
+		needs: 'map box',
 		words: [
 			'close to the center',
 			'close to center',
@@ -814,7 +814,7 @@ export const INTENTS = [
 	{
 		value: 'family',
 		label: 'Family Friendly',
-		filter: { minBed: 3 },
+		filter: { bed: { min: 3 } },
 		needs: 'school rating',
 		words: ['family friendly', 'family', 'families', 'for my family', 'kids'],
 	},
@@ -836,13 +836,13 @@ export const INTENTS = [
 	{
 		value: 'studio',
 		label: 'Studio',
-		filter: { maxBed: 0 },
+		filter: { bed: { max: 0 } },
 		words: ['studio', 'studios'],
 	},
 	{
 		value: 'spacious',
 		label: 'Spacious',
-		filter: { minBed: 4, sortColumn: 'sqftSize', sortOrder: 'desc' },
+		filter: { bed: { min: 4 }, sort: 'sqft', order: 'desc' },
 		words: [
 			'spacious',
 			'big house',
@@ -853,7 +853,7 @@ export const INTENTS = [
 			'roomy',
 		],
 	},
-	// Seniors, sellers, agents and listing features. No SOA filter yet: shown as wishes (`needs`).
+	// Seniors, sellers, agents and listing features. No search filter yet: shown as wishes (`needs`).
 	{
 		value: 'senior',
 		label: 'Senior / 55+',
@@ -971,7 +971,7 @@ export const INTENTS = [
 	{
 		value: 'room',
 		label: 'Room for Rent',
-		filter: { searchPropertyStatus: 'FOR_RENT' },
+		filter: { propertyStatus: 'rental' },
 		needs: 'room listing type',
 		words: ['room for rent', 'rooms for rent', 'room rental', 'roommate', 'roommates'],
 	},
@@ -1082,7 +1082,7 @@ export const INTENTS = [
 	{
 		value: 'noHoa',
 		label: 'No HOA',
-		filter: { maxHoa: 0 },
+		filter: { hoa: { max: 0 } },
 		words: ['no hoa', 'without hoa', 'no hoa fees', 'no hoa fee', 'hoa free'],
 	},
 ];

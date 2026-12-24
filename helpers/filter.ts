@@ -1,87 +1,108 @@
-import { formatFilter, parseFilter, queryByFields, type FilterField } from './filterFormat';
+import {
+	formatFilter,
+	parseFilter,
+	queryByFields,
+	type Filter,
+	type FilterField,
+	type Range,
+} from './filterFormat';
 import { titleCase } from './geo';
 import { parseMapCoords } from './url';
 /**
- * Property listing query string ↔ SOA nearby-search filter fields.
- * URL enums are lowercase. SOA enums are uppercase. The query format itself: filterFormat.ts.
+ * The property search filter in our words: the values `parseFilter(PROPERTY_FIELDS, …)` gives,
+ * plus `box` (the map viewport). server/soa/listing/ turns it into the upstream words.
+ * The query format itself: filterFormat.ts.
  */
 
-const invert = (table: Record<string, string>): Record<string, string> =>
-	Object.fromEntries(Object.entries(table).map(([key, value]) => [value, key]));
-
-/**
- * URL property type → SOA `propertyTypes` enum (nearbysearch/v2, checked on live Austin data).
- * SOA has no SINGLE_FAMILY or TOWNHOUSE: either one fails the whole search. Townhouses are
- * listed as CONDO ("Condo/Townhouse"), so `townhouse` is read as condo.
- */
-const PROPERTY_TYPE_TO_SOA: Record<string, string> = {
-	single_family: 'SINGLE_FAMILY_HOUSE',
-	condo: 'CONDO',
-	multi_family: 'MULTI_FAMILY',
-	mobile: 'MOBILE',
-	land: 'LAND',
-	other: 'OTHER',
-};
-const SOA_TO_PROPERTY_TYPE = invert(PROPERTY_TYPE_TO_SOA);
-const PROPERTY_TYPES = Object.keys(PROPERTY_TYPE_TO_SOA);
+const PROPERTY_TYPES = ['single_family', 'condo', 'multi_family', 'mobile', 'land', 'other'];
+// `townhouse` is read as condo ("Condo/Townhouse").
 const asCondo = (type: string) => (type === 'townhouse' ? 'condo' : type);
-
-const STATUS_TO_SOA: Record<string, string> = { sold: 'INACTIVE', rental: 'FOR_RENT' };
-const SOA_TO_STATUS = invert(STATUS_TO_SOA);
-
-/**
- * URL sort key (`?sort=ppsf&order=asc`) → SOA `sortColumn` (enum in the property service OpenAPI,
- * `/v3/api-docs`, ListingSearchForm). The SOA enum (PRICE, DOM…) is set in
- * server/soa/listing/map.ts toSoaSort; only columns SOA can sort (no yearBuilt); nearbysearch ignores these camelCase names.
- */
-const SORT_COLUMNS: Record<string, string> = {
-	price: 'listPrice',
-	ppsf: 'pricePerSqft',
-	sqft: 'sqftSize',
-	new: 'onMarketDate',
-	lot: 'lotSize',
-	beds: 'bedroom',
-	baths: 'bathroom',
-	updated: 'updatedAt',
-};
-const SORT_KEYS = invert(SORT_COLUMNS);
-
-// URL key `price` ↔ SOA `minPrice` / `maxPrice`.
-const RANGES = ['price', 'bed', 'bath', 'sqft', 'lot', 'year', 'hoa'].map((key) => {
-	const name = key[0].toUpperCase() + key.slice(1);
-	return { key, min: `min${name}`, max: `max${name}` };
-});
-
-const FLAG_TO_SOA: Record<string, string> = {
-	photo: 'hasPhoto',
-	construction: 'isNewConstruction',
-	openhouse: 'isOpenHousesOnly',
-};
+const RANGES = ['price', 'bed', 'bath', 'sqft', 'lot', 'year', 'hoa'];
+const FLAGS = ['photo', 'construction', 'openhouse'];
 // Dropped for sold and rental.
 const ON_MARKET_FLAGS = ['construction', 'openhouse'];
+const STATUSES = ['sold', 'rental'];
+// `yearBuilt` cannot be sorted: never put it in a URL.
+const SORTS = ['price', 'ppsf', 'sqft', 'new', 'lot', 'beds', 'baths', 'updated'];
 
-/** Property search filters in our words, in the order they are written. */
+/** Property search filters, in the order they are written. */
 export const PROPERTY_FIELDS: FilterField[] = [
 	// first: POI links write it right after the map box
 	{ key: 'poi', kind: 'ids' },
-	...RANGES.map(({ key }): FilterField => ({ key, kind: 'range' })),
+	...RANGES.map((key): FilterField => ({ key, kind: 'range' })),
 	{ key: 'propertyType', kind: 'many', values: [...PROPERTY_TYPES, 'townhouse'] },
 	{
 		key: 'propertyStatus',
 		kind: 'one',
-		values: Object.keys(STATUS_TO_SOA),
+		values: STATUSES,
 		inPath: { sold: 'sold', rental: 'rentals' },
 		brackets: true,
 	},
-	...Object.keys(FLAG_TO_SOA).map((key): FilterField => ({ key, kind: 'flag' })),
-	{ key: 'sort', kind: 'one', values: Object.keys(SORT_COLUMNS), exact: true },
+	...FLAGS.map((key): FilterField => ({ key, kind: 'flag' })),
+	{ key: 'sort', kind: 'one', values: SORTS, exact: true },
 	{ key: 'order', kind: 'one', values: ['asc', 'desc'], exact: true },
 	{ key: 'size', kind: 'number' },
 	{ key: 'index', kind: 'number' },
 ];
 
-function isOffMarket(status: any) {
-	return status === 'INACTIVE' || status === 'FOR_RENT';
+/** Property types of a list: known ones only, townhouse as condo, once each. */
+export function propertyTypesOf(types: unknown[]): string[] {
+	const values = types.map((value) => asCondo(String(value).trim().toLowerCase()));
+	return [...new Set(values.filter((value) => PROPERTY_TYPES.includes(value)))];
+}
+
+const isRange = (value: unknown): value is Range =>
+	Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+
+/** `Object.assign` for filters: the two ends of a range add up (`price.min` + `price.max`). */
+export function mergeFilter(target: Filter, ...sources: (Filter | undefined)[]): Filter {
+	for (const source of sources) {
+		for (const [key, value] of Object.entries(source ?? {})) {
+			target[key] = isRange(value) ? { ...target[key], ...value } : value;
+		}
+	}
+	return target;
+}
+
+/** A filter's parts by name: `price.min`, `price.max`, `propertyType`, `sort`… */
+export function filterEntries(filter: Filter = {}): [string, unknown][] {
+	return Object.entries(filter).flatMap(([key, value]): [string, unknown][] =>
+		isRange(value)
+			? Object.entries(value).map(([end, number]) => [`${key}.${end}`, number])
+			: [[key, value]],
+	);
+}
+
+/**
+ * A filter as the search reads it: known parts only, townhouse as condo, no on-market flag for
+ * sold and rental, and a sort always has an order.
+ */
+export function searchFilter(values: Filter = {}): Filter {
+	const filter: Filter = {};
+	for (const key of RANGES) {
+		const { min, max } = values[key] ?? {};
+		if (min !== undefined || max !== undefined) {
+			filter[key] = {
+				...(min !== undefined && { min }),
+				...(max !== undefined && { max }),
+			};
+		}
+	}
+	const types = Array.isArray(values.propertyType) ? propertyTypesOf(values.propertyType) : [];
+	if (types.length) filter.propertyType = types;
+	if (STATUSES.includes(values.propertyStatus)) filter.propertyStatus = values.propertyStatus;
+	for (const key of FLAGS) {
+		if (values[key] === true && !(filter.propertyStatus && ON_MARKET_FLAGS.includes(key))) {
+			filter[key] = true;
+		}
+	}
+	if (SORTS.includes(values.sort)) {
+		filter.sort = values.sort;
+		filter.order = values.order === 'asc' ? 'asc' : 'desc';
+	}
+	if (values.size !== undefined) filter.size = values.size;
+	if (values.index !== undefined) filter.index = values.index;
+	return filter;
 }
 
 /**
@@ -90,42 +111,10 @@ function isOffMarket(status: any) {
  */
 export function getFilterByQuery(query: Record<string, any> = {}) {
 	const source: Record<string, any> = query && typeof query === 'object' ? query : {};
-	const values = parseFilter(PROPERTY_FIELDS, source);
-	const filter: Record<string, any> = {};
-
-	for (const { key, min, max } of RANGES) {
-		if (values[key]?.min !== undefined) filter[min] = values[key].min;
-		if (values[key]?.max !== undefined) filter[max] = values[key].max;
-	}
-	if (values.propertyType) {
-		const types: string[] = values.propertyType;
-		filter.propertyTypes = [...new Set(types.map((type) => PROPERTY_TYPE_TO_SOA[asCondo(type)]))];
-	}
-	if (values.propertyStatus) {
-		filter.searchPropertyStatus = STATUS_TO_SOA[values.propertyStatus];
-	}
-	for (const [key, soa] of Object.entries(FLAG_TO_SOA)) {
-		if (values[key] && !(ON_MARKET_FLAGS.includes(key) && values.propertyStatus)) {
-			filter[soa] = true;
-		}
-	}
-	// `sort=price&order=desc` → SOA sortColumn / sortOrder (desc unless `order=asc`, given once).
-	if (values.sort) {
-		filter.sortColumn = SORT_COLUMNS[values.sort];
-		filter.sortOrder = source.order === 'asc' ? 'asc' : 'desc';
-	}
-	if (values.size !== undefined) filter.maxCountPerPage = values.size;
-	if (values.index !== undefined) filter.pageIndex = values.index;
-
-	// Map viewport (`ne` / `sw` query) → SOA bounds.
-	const coords = parseMapCoords(source);
-	if (coords) {
-		filter.maxLat = coords.ne.lat;
-		filter.maxLng = coords.ne.lng;
-		filter.minLat = coords.sw.lat;
-		filter.minLng = coords.sw.lng;
-	}
-
+	// `order` is desc unless `order=asc` is given once.
+	const filter = searchFilter({ ...parseFilter(PROPERTY_FIELDS, source), order: source.order });
+	const box = parseMapCoords(source);
+	if (box) filter.box = box;
 	return filter;
 }
 
@@ -135,14 +124,14 @@ export function getFilterByQuery(query: Record<string, any> = {}) {
  */
 export function getFilterByDropdown(value: Record<string, string | string[]> = {}) {
 	const values: Record<string, unknown> = {};
-	for (const { key } of RANGES) {
+	for (const key of RANGES) {
 		const range = value[key];
 		if (Array.isArray(range)) {
 			values[key] = { min: range[0], max: range[1] };
 		}
 	}
 	const tags = Array.isArray(value.tags) ? value.tags : [];
-	for (const key of Object.keys(FLAG_TO_SOA)) {
+	for (const key of FLAGS) {
 		values[key] = tags.includes(key);
 	}
 	return getFilterByQuery({
@@ -152,39 +141,12 @@ export function getFilterByDropdown(value: Record<string, string | string[]> = {
 	});
 }
 
-/** Search filter (SOA words) → values by key in our words: the `filter` of `buildLink`. */
-export function filterBySoa(filter: Record<string, any>) {
-	const source: Record<string, any> = filter && typeof filter === 'object' ? filter : {};
-	const offMarket = isOffMarket(source.searchPropertyStatus);
-	const values: Record<string, unknown> = {
-		propertyStatus: SOA_TO_STATUS[source.searchPropertyStatus],
-		size: source.maxCountPerPage,
-		index: source.pageIndex,
-	};
-
-	for (const { key, min, max } of RANGES) {
-		values[key] = { min: source[min], max: source[max] };
-	}
-	if (Array.isArray(source.propertyTypes)) {
-		values.propertyType = propertyTypesOfSoa(source.propertyTypes);
-	}
-	for (const [key, soa] of Object.entries(FLAG_TO_SOA)) {
-		values[key] = source[soa] === true && !(offMarket && ON_MARKET_FLAGS.includes(key));
-	}
-	if (SORT_KEYS[source.sortColumn]) {
-		values.sort = SORT_KEYS[source.sortColumn];
-		values.order = source.sortOrder === 'asc' ? 'asc' : 'desc';
-	}
-
-	return values;
-}
-
 /**
  * @param {Record<string, unknown>} [filter]
  * @returns {Record<string, string | string[]>}
  */
 export function getQueryByFilter(filter: Record<string, any> = {}) {
-	return queryByFields(PROPERTY_FIELDS, filterBySoa(filter));
+	return queryByFields(PROPERTY_FIELDS, searchFilter(filter));
 }
 
 /**
@@ -192,7 +154,7 @@ export function getQueryByFilter(filter: Record<string, any> = {}) {
  * @returns {string}
  */
 export function getQueryStringByFilter(filter: Record<string, any> = {}) {
-	return formatFilter(PROPERTY_FIELDS, filterBySoa(filter));
+	return formatFilter(PROPERTY_FIELDS, searchFilter(filter));
 }
 
 export const FILTER_PROPERTY_TYPES = PROPERTY_TYPES;
@@ -201,19 +163,6 @@ export const FILTER_PROPERTY_STATUSES = [
 	{ value: 'sold', label: 'Sold' },
 	{ value: 'rental', label: 'Rental' },
 ];
-
-/**
- * URL property types of a filter's `propertyTypes`: the SOA enum, or URL values (geo canvas
- * filters). `townhouse` is condo upstream.
- */
-export function propertyTypesOfSoa(types: unknown[]): string[] {
-	const values = types
-		.map((value) => String(value).trim())
-		.map((value) => {
-			return asCondo(SOA_TO_PROPERTY_TYPE[value] || value.toLowerCase());
-		});
-	return [...new Set(values.filter((value) => PROPERTY_TYPES.includes(value)))];
-}
 
 /** Filter label of a property type value: `single_family` → "Single Family". */
 export function propertyTypeLabel(value: string) {

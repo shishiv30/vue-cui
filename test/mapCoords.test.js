@@ -2,7 +2,7 @@ import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mapCoordsQuery, parseMapCoords } from '../helpers/url.js';
 import { getFilterByQuery } from '../helpers/filter.js';
-import { getSearchHousePayload } from '../server/soa/listing/map.js';
+import { getSearchHousePayload, toSoaFilter } from '../server/soa/listing/map.js';
 import propertyConfig from '../server/controllers/property.js';
 
 const QUERY = { ne: '30.4200,-97.6800', sw: '30.1800,-97.9200', zoom: '12' };
@@ -36,17 +36,17 @@ describe('map coords query', () => {
 describe('map search payload', () => {
 	test('filter has SOA bounds', () => {
 		const filter = getFilterByQuery(QUERY);
-		assert.equal(filter.maxLat, 30.42);
-		assert.equal(filter.maxLng, -97.68);
-		assert.equal(filter.minLat, 30.18);
-		assert.equal(filter.minLng, -97.92);
-		assert.equal(getFilterByQuery({}).maxLat, undefined);
+		assert.equal(filter.box.ne.lat, 30.42);
+		assert.equal(filter.box.ne.lng, -97.68);
+		assert.equal(filter.box.sw.lat, 30.18);
+		assert.equal(filter.box.sw.lng, -97.92);
+		assert.equal(getFilterByQuery({}).box, undefined);
 	});
 
 	test('with a geo: isHomeRoam false', () => {
 		const body = getSearchHousePayload(
 			{ city: 'Austin', state: 'TX', type: 'city' },
-			getFilterByQuery(QUERY),
+			toSoaFilter(getFilterByQuery(QUERY)),
 		);
 		assert.equal(body.isHomeRoam, false);
 		assert.equal(body.input, 'Austin TX');
@@ -54,7 +54,7 @@ describe('map search payload', () => {
 	});
 
 	test('without a geo: isHomeRoam true', () => {
-		const body = getSearchHousePayload(null, getFilterByQuery(QUERY));
+		const body = getSearchHousePayload(null, toSoaFilter(getFilterByQuery(QUERY)));
 		assert.equal(body.isHomeRoam, true);
 		assert.equal(body.input, '');
 		assert.equal(body.minLng, -97.92);
@@ -73,7 +73,7 @@ describe('search without a geo', () => {
 	test('coords: no ip geo, bounds filter kept', () => {
 		const payload = propertyConfig.beforeGet({ query: { ...QUERY }, ip: '8.8.8.8' }, {});
 		assert.equal(payload.geo, undefined);
-		assert.equal(payload.filter.maxLat, 30.42);
+		assert.equal(payload.filter.box.ne.lat, 30.42);
 	});
 });
 
