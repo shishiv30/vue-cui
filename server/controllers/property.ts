@@ -6,6 +6,7 @@ import {
 	getGeoByPath,
 	findGeoByPath,
 	findLocalGeo,
+	fullCityName,
 	getGeoIds,
 	toPageGeo,
 	getNearbyCityLinks,
@@ -102,6 +103,8 @@ export default {
 			// A renamed duplicate city (`ca/lakeside-kern`): search by its real name, not the path.
 			const local = geo?.type === 'city' && findGeoByPath(place, getGeoData());
 			if (local?.name && local.city) geo.city = local.city;
+			// Links made before `City` was kept (`ok/oklahoma`) still open Oklahoma City.
+			if (geo?.city) geo.city = fullCityName(geo.city, geo.state, getGeoData());
 		} else if (!link?.item && (req.query.ip || req.ip) && !prId && !parseMapCoords(req.query)) {
 			const ip = req.query.ip || req.ip;
 			geo = getGeoCityByIp(ip);

@@ -2087,7 +2087,7 @@
 			"city": "Oklahoma City",
 			"state": "OK"
 		},
-		"expected": "/property/ok/oklahoma/11_school"
+		"expected": "/property/ok/oklahoma-city/11_school"
 	},
 	{
 		"name": "school: non-numeric id, city fallback",
@@ -2107,7 +2107,7 @@
 			"city": "Oklahoma City",
 			"state": "OK"
 		},
-		"expected": "/property/ok/oklahoma"
+		"expected": "/property/ok/oklahoma-city"
 	},
 	{
 		"name": "school: no city",

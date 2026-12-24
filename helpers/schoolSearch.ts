@@ -1,5 +1,5 @@
 // Pure: no IO. School search over local rows (data/schools/<st>.csv via client/src/utils/schoolCache.ts).
-import { foldGeoText, geoSlug, getSchoolPath } from './geo';
+import { foldGeoText, geoSlug, getSchoolPath, getCityPath } from './geo';
 import type { SchoolRow } from './schoolSync';
 import { PROXIMITY_CUES } from '../data/comps/geoCanvasVocab.js';
 import type { Filter } from './filterFormat';
@@ -265,7 +265,7 @@ export function schoolHref(r: SchoolRow, filter: Filter = {}): string | null {
 	if (!r.city || !r.state) return null;
 	const path = searchesBySchoolId(r)
 		? getSchoolPath(r.id, r.city, r.state)
-		: `${r.state.toLowerCase()}/${geoSlug(r.city.replace(/\s+city$/i, '').trim())}`;
+		: getCityPath(r.city, r.state);
 	return buildLink({ type: 'property', geo: { path }, filter });
 }
 
