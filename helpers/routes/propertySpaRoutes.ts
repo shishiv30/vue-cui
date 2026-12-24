@@ -1,5 +1,6 @@
 import { PROPERTY_FIELDS } from '../filter';
 import { cleanGeoPath } from '../geo.js';
+import { buildLink } from '../searchLink';
 /**
  * Shared property SPA URL patterns for server routes and client Router.
  * Sitemap, detail, and geo HTML are Vue SSR. These patterns classify those URLs.
@@ -139,8 +140,10 @@ export function splitStatusFromGeoPath(geoPath: string) {
 
 /** Search canonical: `/property/<geoPath>` + status suffix, no query. */
 export function searchCanonicalPath(geoPath: string, status = '') {
-	const trimmed = String(geoPath || '').replace(/^\/+|\/+$/g, '');
-	return `/property${trimmed ? `/${trimmed}` : ''}${STATUS_PATH[status] || ''}`;
+	const path = String(geoPath || '').replace(/^\/+|\/+$/g, '');
+	// an unknown status is not written
+	const filter = Object.hasOwn(STATUS_PATH, status) ? { propertyStatus: status } : {};
+	return buildLink({ type: 'property', geo: { path }, filter });
 }
 
 /**
