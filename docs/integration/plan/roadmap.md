@@ -56,10 +56,10 @@ Runs beside Phase 1. Independent of login and workflow.
 
 | Task   | What                              | Needs             | Status |
 | ------ | --------------------------------- | ----------------- | ------ |
-| API-01 | Result, error codes, HTTP answers | SOA-05            | todo   |
-| API-02 | Origin, content type, rate limit  | —                 | todo   |
-| API-03 | Session hardening                 | —                 | todo   |
-| API-04 | Browser helper                    | API-01            | todo   |
+| API-01 | Result, error codes, HTTP answers | SOA-05            | done   |
+| API-02 | Origin, content type, rate limit  | —                 | done   |
+| API-03 | Session hardening                 | —                 | done   |
+| API-04 | Browser helper                    | API-01            | done   |
 | API-05 | Shared session store              | before production | todo   |
 
 ## Phase 3: Account ([guide](../account/guide.md))
