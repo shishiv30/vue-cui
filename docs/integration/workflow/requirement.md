@@ -2,7 +2,7 @@
 
 | Doc      | Build | Owner                                      | Depends on | Updated    |
 | -------- | ----- | ------------------------------------------ | ---------- | ---------- |
-| approved | todo  | component-developer, application-developer | —          | 2026-12-23 |
+| approved | doing | component-developer, application-developer | —          | 2026-12-24 |
 
 Build a multi-step process from a JSON config, instead of coding each page.
 

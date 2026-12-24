@@ -2,7 +2,7 @@
 
 | Doc      | Build | Owner                                      | Depends on | Updated    |
 | -------- | ----- | ------------------------------------------ | ---------- | ---------- |
-| approved | todo  | component-developer, application-developer | API-02     | 2026-12-23 |
+| approved | doing | component-developer, application-developer | API-02     | 2026-12-24 |
 
 Takes over DS-45 and DS-46.
 

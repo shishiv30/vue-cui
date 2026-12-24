@@ -2,7 +2,7 @@
 
 | Doc      | Build | Owner                 | Depends on | Updated    |
 | -------- | ----- | --------------------- | ---------- | ---------- |
-| approved | todo  | application-developer | —          | 2026-12-23 |
+| approved | doing | application-developer | —          | 2026-12-24 |
 
 Carries over the reviewed security list of [REQ-20261201-demo-site §16](../../../notes/requirements/REQ-20261201-demo-site.md). Everything here is done **before** login ships.
 

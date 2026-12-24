@@ -2,7 +2,7 @@
 
 | Doc      | Build | Owner               | Depends on                  | Updated    |
 | -------- | ----- | ------------------- | --------------------------- | ---------- |
-| approved | todo  | component-developer | [definition](definition.md) | 2026-12-23 |
+| approved | doing | component-developer | [definition](definition.md) | 2026-12-24 |
 
 All of this is pure logic in one file, tested without a browser.
 

@@ -35,6 +35,15 @@ Rebuild (about 71k files, 280 MB):
 3. `npx tsx scripts/boundaries/crawl-upstream.mjs` copies neighborhoods; misses in `data-out/boundaries/neighborhood-misses.txt`.
 4. `npx tsx scripts/boundaries/check.mjs` checks structure and compares a sample with the upstream.
 
+## Deploy
+
+The files are not in git. Without them `/api/geo-boundary/:key` asks the upstream for every key, state boundaries are left out unless the upstream has them, and `/api/geo/locate` answers by nearest center (`exact: false`).
+
+1. Build the files (steps above), or take an existing `data-out/boundaries/out`.
+2. Copy that folder to a persistent place the server can read (with Docker: a read-only volume; `docker-compose.yml` mounts none today).
+3. Set `GEO_BOUNDARY_DIR` to it in the app's env (root env files, not `server/soa/`).
+4. Restart: the file list and the outer boxes are read once. A missing folder logs `[geo-locate] no boundary files`; a good one logs the step `geo.locate.index`.
+
 Code: `server/utils/geoBoundary.ts` (local, then `server/soa/boundary/api.ts`; in-memory LRU, 500 keys, concurrent requests share one fetch; failures are not cached).
 
 Lazy load: page state carries only `boundaryKey`. When the search map is shown, the page calls our `GET /api/geo-boundary/:key` (key must match `^[a-z0-9-]{3,160}$`): `200` + `string[]` with `Cache-Control: public, max-age=604800`, or `404` + `[]` (`no-store`). The boundary never blocks SSR.

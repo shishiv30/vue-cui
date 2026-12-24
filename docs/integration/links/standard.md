@@ -2,7 +2,7 @@
 
 | Doc      | Build | Owner                 | Depends on                     | Updated    |
 | -------- | ----- | --------------------- | ------------------------------ | ---------- |
-| approved | doing | application-developer | [geo design](../geo/design.md) | 2026-12-23 |
+| approved | done  | application-developer | [geo design](../geo/design.md) | 2026-12-24 |
 
 One rule for every search link, for every content type. Tasks: LNK-* in the [roadmap](../plan/roadmap.md). Steps: [guide](guide.md).
 
