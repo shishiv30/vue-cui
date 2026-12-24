@@ -11,7 +11,7 @@ One file per upstream used by the demo site (REQ-20261201-demo-site). Hosts live
 | [geo-boundary.md](geo-boundary.md)         | `GEO_BOUNDARY_DOMAIN`         | `{key}` (encoded polylines)                  | search map boundary                                                       |
 | [home-value.md](home-value.md)             | `AVM_API_DOMAIN`              | `publicrecord/currentdata/propertyId`        | home valuation (planned)                                                  |
 | [rates.md](rates.md)                       | `RATES_API_DOMAIN`            | `mortgage_rates` (not verified, no host yet) | rate estimate (planned)                                                   |
-| [poi.md](poi.md)                           | none (runtime removed)        | —                                            | anchor packs only (`/api/poi/pack`, `/api/poi/anchor`); `sync:poi` script |
+| [poi.md](poi.md)                           | none (runtime removed)        | —                                            | anchor packs only (`/api/poi/pack`, `/api/poi/search`); `sync:poi` script |
 
 Full endpoint lists per service: [../soa-api.md](../soa-api.md).
 

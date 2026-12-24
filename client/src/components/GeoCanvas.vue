@@ -998,7 +998,7 @@ async function findSchools(
 }
 
 /**
- * City of a named anchor's site (`/api/poi/anchor`) for a query that names no place: the site
+ * City of a named anchor's site (`/api/poi/search`) for a query that names no place: the site
  * nearest the user's city ("I work at NVIDIA" in Texas → its Austin office).
  */
 const placeLookups: PlaceLookups = {
@@ -1016,7 +1016,7 @@ const placeLookups: PlaceLookups = {
 			query.set('lat', q.near.lat.toFixed(3));
 			query.set('lng', q.near.lng.toFixed(3));
 		}
-		const found = await fetch(`/api/school/find?${query}`)
+		const found = await fetch(`/api/school/search?${query}`)
 			.then((r) => (r.ok ? r.json() : null))
 			.catch(failedFetch);
 		const match = pickSchool(found?.rows || [], name);
@@ -1042,7 +1042,7 @@ async function anchorPlace(name: string, near: GeoItem): Promise<GeoItem | null>
 		lat: near.lat.toFixed(3),
 		lng: near.lng.toFixed(3),
 	});
-	const data = await fetch(`/api/poi/anchor?${query}`)
+	const data = await fetch(`/api/poi/search?${query}`)
 		.then((r) => (r.ok ? r.json() : null))
 		.catch(failedFetch);
 	const row = data?.rows?.[0];

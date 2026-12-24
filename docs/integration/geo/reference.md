@@ -43,8 +43,8 @@ All `GET`. `locate` and `address` answer `no-store`, keep their URL out of the s
 | `/api/geo/image/<geoPath>`                        | `tx/austin`                                                   | `{ src, credit }`                                                  | 404           |
 | `/api/geo-section/:section`                       | `schools`, `market`, `forSale`, `sold`; `path` or `lat`+`lng` | The section data, or `null`                                        | 404           |
 | `/api/geo`                                        | —                                                             | Page data of the geo page                                          | —             |
-| `/api/poi/anchor`                                 | `name`, `lat?`, `lng?`                                        | `{ rows }`: up to 5 sites, the nearest first                       | empty list    |
-| `/api/school/find`                                | `name`, `level?`, `lat?`, `lng?`                              | `{ rows }`: up to 5 schools                                        | empty list    |
+| `/api/poi/search`                                 | `name`, `lat?`, `lng?`                                        | `{ rows }`: up to 5 sites, the nearest first                       | empty list    |
+| `/api/school/search`                              | `name`, `level?`, `lat?`, `lng?`                              | `{ rows }`: up to 5 schools                                        | empty list    |
 | `/api/poi/manifest`, `/api/poi/pack/:state`       | `state`                                                       | As the geo manifest and pack                                       | 404           |
 | `/api/school/manifest`, `/api/school/pack/:state` | `state`                                                       | As the geo manifest and pack                                       | 404           |
 

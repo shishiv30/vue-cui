@@ -67,7 +67,7 @@ Rules:
 | [Workflow: build guide](workflow/guide.md)                | approved | doing   |
 | [Common components: plan](components/plan.md)             | approved | doing   |
 | [App: lead](apps/lead.md)                                 | approved | todo    |
-| [App: home valuation](apps/valuation.md)                  | approved | todo    |
+| [App: home valuation](apps/valuation.md)                  | review   | todo    |
 | [App: mortgage rate estimate](apps/rates.md)              | approved | blocked |
 | [App: claim home and owner page](apps/homeowner.md)       | approved | todo    |
 | [Third-party providers](platform/providers.md)            | approved | todo    |

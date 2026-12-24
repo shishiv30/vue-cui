@@ -354,11 +354,11 @@ csvPacks('data/schools', SCHOOL_PACK_FORMAT, SCHOOL_PACK_COLUMNS, 'school');
 csvPacks('data/poi', POI_PACK_FORMAT, POI_PACK_COLUMNS, 'poi');
 
 /**
- * A named anchor with no place typed (`/api/poi/anchor?name=apple`): the best row across every
+ * A named anchor with no place typed (`/api/poi/search?name=apple`): the best row across every
  * state pack (brand's main site first), so "I work at Apple" finds Cupertino. Rows: POI_COLUMNS
  * plus `state`.
  */
-router.get('/poi/anchor', (req, res) => {
+router.get('/poi/search', (req, res) => {
 	const name = String(req.query.name || '').slice(0, 80);
 	if (name.trim().length < 2) return res.status(400).json({ error: 'bad name' });
 	const allAnchors = allPoiRows();
@@ -376,17 +376,17 @@ router.get('/poi/anchor', (req, res) => {
 					.slice(0, 4),
 			]
 		: [];
-	logStep('poi.anchor', { count: rows.length });
+	logStep('poi.search', { count: rows.length });
 	res.set('Cache-Control', CACHE_CONTROL.DAY);
 	res.json({ rows });
 });
 
 /**
- * A school by name with no state known (`/api/school/find?name=elsa+england&level=elementary`):
+ * A school by name with no state known (`/api/school/search?name=elsa+england&level=elementary`):
  * the best matches across every state, so "near Elsa England Elementary" works before any state
  * is stored in the browser. Rows are SchoolRow objects.
  */
-router.get('/school/find', (req, res) => {
+router.get('/school/search', (req, res) => {
 	const name = String(req.query.name || '')
 		.slice(0, 80)
 		.split(/\s+/)
@@ -403,7 +403,7 @@ router.get('/school/find', (req, res) => {
 		level: level.length ? level : undefined,
 		near: req.query.lat && Number.isFinite(lat + lng) ? { lat, lng } : undefined,
 	}).slice(0, 5);
-	logStep('school.find', { count: rows.length });
+	logStep('school.search', { count: rows.length });
 	res.set('Cache-Control', CACHE_CONTROL.DAY);
 	res.json({ rows });
 });

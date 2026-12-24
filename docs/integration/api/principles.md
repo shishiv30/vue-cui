@@ -9,7 +9,7 @@ The one contract between the browser and our Node server. It never changes becau
 ## Rules
 
 1. **Plain words.** `login`, not `authentication`. If it needs explaining, pick another word.
-2. **One shape:** `/api/<thing>/<action>`. Our routes already read like this: `/api/property/search`, `/api/school/find`.
+2. **One shape:** `/api/<thing>/<action>`. Our routes already read like this: `/api/property/search`, `/api/school/search`. **Finding by words or filters is always `search`**, never `find`, `query` or `lookup`: `/api/property/search`, `/api/poi/search`, `/api/school/search`; a geo text search would be `/api/geo/search`.
 3. **Account basics are one word:** `/api/login`, `/api/signup`, `/api/logout`, `/api/me`.
 4. **Two methods.** `GET` reads. `POST` changes something. The path says what happens.
 5. **JSON in, JSON out.** camelCase fields. Dates in ISO 8601. Money as plain numbers.
