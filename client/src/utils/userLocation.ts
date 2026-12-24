@@ -1,9 +1,11 @@
-import { nearestGeo, type GeoIndex, type NearestGeo } from '../../../helpers/geoQuery';
+import { nearestGeo, type GeoIndex, type GeoItem } from '../../../helpers/geoQuery';
+import type { Geo } from '../../../helpers/types/geo';
 import { getJson } from './fetchJson';
 
 /**
  * "Use my location": the browser Geolocation API (lat / lng only, asked on a user action), then
- * the nearest geos from the local geo index, or `/api/geo/nearest` before the index is synced.
+ * the places around it from `/api/geo/locate` (3 decimals), or offline the nearest centers of the
+ * local geo index.
  * Only the nearest city's name is kept (sessionStorage); the point stays in memory for this page
  * ("near me" searches around it) and is never stored.
  */
@@ -22,13 +24,36 @@ function position(): Promise<GeolocationPosition> {
 	);
 }
 
-export async function locateUser(index: GeoIndex): Promise<NearestGeo | null> {
+/** The city the user is in (outside every city: the zip or county), as a search item. */
+function toItem(geo: Geo): GeoItem {
+	return {
+		type: geo.type as GeoItem['type'],
+		name: geo.city || geo.county || geo.state,
+		state: geo.state,
+		path: geo.path,
+		lat: geo.lat!,
+		lng: geo.lng!,
+		population: 0,
+		parent: '',
+		words: [],
+	};
+}
+
+export async function locateUser(
+	index: GeoIndex,
+): Promise<{ state: string; city: GeoItem } | null> {
 	if (typeof navigator === 'undefined' || !navigator.geolocation) return null;
 	const { latitude: lat, longitude: lng } = (await position()).coords;
 	point = { lat, lng };
-	const near =
-		(index.items.length ? nearestGeo(index, lat, lng) : null) ||
-		(await getJson<NearestGeo>(`/api/geo/nearest?lat=${lat.toFixed(3)}&lng=${lng.toFixed(3)}`));
+	const found = await getJson<{ city: Geo | null; best: Geo }>(
+		`/api/geo/locate?lat=${lat.toFixed(3)}&lng=${lng.toFixed(3)}`,
+	);
+	const place = found && toItem(found.city ?? found.best);
+	const near = place
+		? { state: place.state, city: index.items.find((item) => item.path === place.path) || place }
+		: index.items.length
+			? nearestGeo(index, lat, lng)
+			: null;
 	if (near) sessionStorage.setItem(KEY, `${near.city.name} ${near.state}`);
 	return near;
 }

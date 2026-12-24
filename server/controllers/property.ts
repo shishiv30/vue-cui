@@ -17,7 +17,8 @@ import {
 	getZipcodesForSitemap,
 } from '../../helpers/geo.js';
 import { getGeoData } from '../../data/index.js';
-import { getGeoCityByIp } from '../../helpers/ip.js';
+import { getGeoCityByIp, getIpCityPoint } from '../../helpers/ip.js';
+import { locateGeo } from '../utils/locateGeo.js';
 import { formatAddress } from '../../helpers/format.js';
 import { buildDetailSeo } from '../../helpers/article.js';
 import { apiDataToUiData, uiPayloadToPayload } from '../page/mapProperty.js';
@@ -86,6 +87,7 @@ export default {
 	name: 'property',
 	beforeGet: function (req, payload) {
 		let geo;
+		let ipPoint;
 		const prId = req.query.id || req.query.prId;
 
 		// The path of the search link: its place, and `/sold` or `/rentals` as the status filter.
@@ -108,11 +110,13 @@ export default {
 		} else if (!link?.item && (req.query.ip || req.ip) && !prId && !parseMapCoords(req.query)) {
 			const ip = req.query.ip || req.ip;
 			geo = getGeoCityByIp(ip);
+			ipPoint = getIpCityPoint(ip);
 		}
 
 		return {
 			...payload,
 			geo,
+			ipPoint,
 			prId,
 			filter: getFilterByQuery(req.query),
 			status: pathStatus || String(req.query['propertyStatus[]'] || ''),
@@ -132,6 +136,11 @@ export default {
 	get: async function (payload) {
 		let { geo, prId, filter } = uiPayloadToPayload(payload);
 		let status = payload.status || '';
+		if (payload.ipPoint) {
+			// The IP's city name is not one of ours: use the city whose boundary holds its point.
+			const found = await locateGeo(payload.ipPoint.lat, payload.ipPoint.lng);
+			geo = (found?.exact && found.city) || geo;
+		}
 		let listingRaw = null;
 		let historiesRaw = null;
 		if (payload.listingCity) {

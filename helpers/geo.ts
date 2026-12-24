@@ -121,10 +121,11 @@ export function getGeoIds(geo: any, data: any) {
 	};
 }
 
-const boundarySlug = (text: any) =>
-	String(text || '')
+/** A boundary key part: `St. Louis` → `st-louis`. Other names keep the keys their files have. */
+export const boundarySlug = (text: any) =>
+	foldGeoText(text || '')
+		.replace(/[.'’()]/g, '')
 		.trim()
-		.toLowerCase()
 		.replace(/\s+/g, '-');
 
 /**

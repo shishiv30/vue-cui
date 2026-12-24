@@ -15,7 +15,8 @@ import { BOUNDARY_KEY_RE, getBoundaryKey, geoType } from '../../helpers/geo.ts';
 const ROOT = 'data-out/boundaries';
 const RAW = `${ROOT}/raw`;
 const WORK = `${ROOT}/work`;
-const OUT = `${ROOT}/out`;
+// Another folder to compare before touching the one the server reads.
+const OUT = process.env.BOUNDARY_OUT || `${ROOT}/out`;
 const SIMPLIFY = '5%';
 const MAPSHAPER = 'node_modules/.bin/mapshaper';
 
@@ -252,10 +253,12 @@ for (const f of load(SOURCES.zcta)) {
 
 report.misses = report.misses.slice(0, 200);
 report.duplicates = report.duplicates.slice(0, 200);
-writeFileSync(`${ROOT}/build-report.json`, JSON.stringify(report, null, '\t'));
+const REPORT = process.env.BOUNDARY_OUT ? `${OUT}.report.json` : `${ROOT}/build-report.json`;
+writeFileSync(REPORT, JSON.stringify(report, null, '\t'));
 console.log(
 	JSON.stringify(report.counts),
 	`badKeys=${report.badKeys}`,
 	`misses=${report.misses.length}`,
 	`dups=${report.duplicates.length}`,
 );
+console.log(`Deploy: copy ${OUT} to the server and set GEO_BOUNDARY_DIR to that folder.`);

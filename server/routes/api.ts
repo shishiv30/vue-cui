@@ -12,14 +12,11 @@ import { parseMapCoords } from '../../helpers/url.js';
 import { findGeoByPath, getGeoByPath, getStatesForSitemap } from '../../helpers/geo.js';
 import { findGeoImage, toGeoPhoto } from '../../helpers/geoImage.js';
 import config from '../config.js';
-import {
-	buildGeoPacks,
-	buildGeoIndex,
-	unpackGeoRows,
-	nearestGeo,
-	GEO_PACK_FORMAT,
-	type GeoIndex,
-} from '../../helpers/geoQuery.js';
+import { buildGeoPacks, GEO_PACK_FORMAT } from '../../helpers/geoQuery.js';
+import { getGeoIndex } from '../utils/geoIndex.js';
+import { locateGeo, toPoint } from '../utils/locateGeo.js';
+import { sendResult } from '../utils/sendResult.js';
+import { fail, ok } from '../../helpers/types/result.js';
 import { getGeoData, getGeoImages } from '../../data/index.js';
 import { CsvTable, readCell } from '../../helpers/geoSync.js';
 import { allPoiRows } from '../utils/poiRows.js';
@@ -212,28 +209,35 @@ router.get('/geo/manifest', (_req, res) => {
 	res.type('json').send(cache.manifest);
 });
 
-/**
- * Nearest geos to a point (`/api/geo/nearest?lat&lng`): `{ state, city, county, zipcode, neighborhood }`
- * as geo items. For "use my location" before the client geo cache is synced. 404 off the map.
- * The point is not logged.
- */
-let geoIndex: GeoIndex | null = null;
-export function getGeoIndex() {
-	const data = getGeoData();
-	if (!data) return null;
-	geoIndex ||= buildGeoIndex(
-		Object.entries(buildGeoPacks(data)).flatMap(([state, rows]) => unpackGeoRows(state, rows)),
-	);
-	return geoIndex;
-}
+export { getGeoIndex };
 
-router.get('/geo/nearest', (req, res) => {
-	const index = getGeoIndex();
-	if (!index) return res.status(503).json({ error: 'geo data not loaded' });
-	const near = nearestGeo(index, Number(req.query.lat), Number(req.query.lng));
-	if (!near) return res.status(404).json({ error: 'no geo near this point' });
-	res.set('Cache-Control', CACHE_CONTROL.PRIVATE_HOUR);
-	res.json(near);
+/**
+ * @openapi
+ * /geo/locate:
+ *   get:
+ *     summary: The places a point lies in
+ *     parameters:
+ *       - { in: query, name: lat, required: true, schema: { type: number } }
+ *       - { in: query, name: lng, required: true, schema: { type: number } }
+ *     responses:
+ *       200: { description: "`{ state, county, city, zipcode, neighborhood, best, exact }`" }
+ *       400: { description: invalid_input }
+ *       404: { description: "not_found: off the map" }
+ *       503: { description: "unavailable: geo data not loaded" }
+ *     tags: [Geo]
+ */
+// The point is personal: 3 decimals at most, never logged or cached.
+router.get('/geo/locate', async (req, res, next) => {
+	res.set('Cache-Control', CACHE_CONTROL.NO_STORE);
+	const point = toPoint(req.query);
+	if (!point) return sendResult(res, fail('invalid_input'));
+	if (!getGeoData()) return sendResult(res, fail('unavailable'));
+	try {
+		const found = await locateGeo(point.lat, point.lng);
+		sendResult(res, found ? ok(found) : fail('not_found'));
+	} catch (error) {
+		next(error);
+	}
 });
 
 router.get('/geo/pack/:state', (req, res) => {
