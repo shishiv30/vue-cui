@@ -2,7 +2,7 @@
 
 | Doc      | Build | Owner                 | Depends on | Updated    |
 | -------- | ----- | --------------------- | ---------- | ---------- |
-| approved | todo  | application-developer | —          | 2026-12-23 |
+| approved | doing | application-developer | —          | 2026-12-24 |
 
 The one contract between the browser and our Node server. It never changes because an SOA changed.
 

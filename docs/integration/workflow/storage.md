@@ -2,7 +2,7 @@
 
 | Doc      | Build | Owner                 | Depends on                          | Updated    |
 | -------- | ----- | --------------------- | ----------------------------------- | ---------- |
-| approved | todo  | application-developer | [navigation](navigation.md), API-01 | 2026-12-23 |
+| approved | doing | application-developer | [navigation](navigation.md), API-01 | 2026-12-24 |
 
 ## One API, two stores
 

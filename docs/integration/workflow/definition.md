@@ -2,7 +2,7 @@
 
 | Doc      | Build | Owner               | Depends on                    | Updated    |
 | -------- | ----- | ------------------- | ----------------------------- | ---------- |
-| approved | todo  | component-developer | [requirement](requirement.md) | 2026-12-23 |
+| approved | doing | component-developer | [requirement](requirement.md) | 2026-12-24 |
 
 ## Three separate things
 

@@ -55,13 +55,13 @@ Example: [`server/controllers/property.ts`](../server/controllers/property.ts).
 
 `property.get()` runs in parallel:
 
-- `searchHouse(geo, filter)` — nearby listings (grid). `property.get()` builds `filter` from the page query via `getFilterByQuery` (`helpers/filter.js`) and merges those SOA fields onto the body.
-- `getPropertyListingInfoById(prId)` and `getPropertyHistoryById(prId)` — detail, in parallel. `prId` is the **propertyId** (property record id, `mlsPublicRecordAssociation.id`) from `detail_<propertyId>`; it is the only id for URLs, tracking and property API calls (no listing-id fallback)
+- `soa.listing.search(geo, filter)` — nearby listings (grid). `filter` is the page query in our words (`getFilterByQuery`, `helpers/filter.ts`).
+- `soa.listing.getListing(prId)` and `soa.listing.getHistory(prId)` — detail, in parallel. `prId` is the **propertyId** (property record id, `mlsPublicRecordAssociation.id`) from `detail_<propertyId>`; it is the only id for URLs, tracking and property API calls (no listing-id fallback)
 - `getGeoIds(geo, getGeoData())` → `getGeoSections` — market and nearby links (DS-14). Ids come from local geo records (no upstream call); nearby cities from local lat / lng ([geo-data.md](geo-data.md)).
 
 Called through `soa.listing` (`server/soa/listing/api.ts`) (not an internal HTTP hop to `/api/soa`).
 
-`searchHouse` posts to `POST /listings/nearbysearch/v2`. `getSearchInputByGeo` picks the first matching method (5):
+Inside `server/soa/listing/`, `searchHouseBySoa` (`api.ts`) posts to `POST /listings/nearbysearch/v2`. `getSearchInputByGeo` (`map.ts`) picks the first matching method (5):
 
 | Order | Required geo fields         | `input`                         |
 | ----- | --------------------------- | ------------------------------- |
@@ -73,15 +73,15 @@ Called through `soa.listing` (`server/soa/listing/api.ts`) (not an internal HTTP
 
 `/property/search` has no geo path. `property.beforeGet` uses `getGeoCityByIp`: geoip city+state when present, otherwise nearest `uscities` lat/lng from the Fuse city cache, otherwise search by IP lat/lng via `GET /listings/nearbysearch/v2`. Fuse city search is name-only; nearest-city uses the `lat`/`lng` fields on that same city list.
 
-`searchType` is `geo.type` uppercased. App types in `helpers/geo.js` are `state`, `city`, `county`, `zipcode`, `neighborhood`, `address`, and `school`. There is no address branch in `getSearchInputByGeo`; an address geo falls through the table above or sends an empty `input`.
+`searchType` is `geo.type` uppercased. App types in `helpers/geo.ts` are `state`, `city`, `county`, `zipcode`, `neighborhood`, `address`, and `school`. There is no address branch in `getSearchInputByGeo`; an address geo falls through the table above or sends an empty `input`.
 
-A school path `/property/{state}/{city}/{id}_school` does not use nearby search. `searchHouse` loads `GET /baseInfo?id={id}` on the school API, then posts `POST /listings/schools/v2` with `searchType: SCHOOL` and `schoolRequest: [{ schoolId, schoolBoundaryId }]`. `schoolId` in that body is the school service id from `baseInfo`, and `schoolBoundaryId` is `baseInfo.boundaryId`. The path `{id}` is the `baseInfo` query id (an NCES id is accepted).
+A school path `/property/{state}/{city}/{id}_school` reads the school from the local files (`data/schools/`). With a boundary id it posts `POST /listings/schools/v2` (`searchType: SCHOOL`, `schoolRequest`); without one it is a box search around the school.
 
-`searchHouse(geo, filter)` copies the filter object onto the nearby-search body (`input` and `searchType` stay). Property pages pass the SOA field set from `helpers/filter.js`. `getFilterByPayloadFilter` still maps this wider payload field list into the older internal filter shape (pagination and sort included):
+`toSoaFilter` (`map.ts`) turns our filter into the upstream fields; `getSearchHousePayload` puts them on the nearby-search body:
 
 `minPrice`, `maxPrice`, `minBed`, `maxBed`, `minBath`, `maxBath`, `propertyTypes`, `minSqft`, `maxSqft`, `minLot`, `maxLot`, `minYear`, `maxYear`, `minDom`, `maxDom`, `minHoa`, `maxHoa`, `attributesTags` (`pool` and `garage` also set their own flags), `isNewListingsOnly`, `isReducedPrice`, `isVirtualTourLinkOnly`, `hasVideo`, `isNewConstruction`, `isDistressed`, `isOpenHousesOnly`, `hasPhoto`, `sortColumn` + `sortOrder` (URL `?sort=price|ppsf|sqft|year|new&order=desc|asc` → `listPrice` / `pricePerSqft` / `sqftSize` / `yearBuilt` / `onMarketDate`, `helpers/filter.ts`; enum from the property service `/v3/api-docs`. As of 2026-12-12 `nearbysearch/v2` accepts it but returns the same order: sorting is not live upstream), `searchPropertyStatus` (`FOR_RENT`, `INACTIVE` with optional `soldDateRange`, `ACTIVE`), `schoolRequest` (first school only), `pageIndex`, `maxCountPerPage`, and the viewport quartet `maxLat` / `minLat` / `maxLng` / `minLng`.
 
-`propertyTypes` enum (verified 2026-12-12 on nearbysearch/v2, Austin TX). URL `propertyType[]` → SOA, mapped in `helpers/filter.ts`:
+`propertyTypes` enum (verified 2026-12-12 on nearbysearch/v2, Austin TX). URL `propertyType[]` → SOA, mapped in `server/soa/listing/enums.ts`:
 
 | URL             | SOA                   | Note                                                                       |
 | --------------- | --------------------- | -------------------------------------------------------------------------- |
@@ -106,7 +106,7 @@ The map viewport is in the query only, never in the path: `ne=lat,lng&sw=lat,lng
 | `/property/<geoPath>?ne=..&sw=..&zoom=..` | geo boundary plus bounds         | `maxLat/maxLng/minLat/minLng`, `isHomeRoam: false` |
 | `/property/search?ne=..&sw=..&zoom=..`    | no geo, no boundary, bounds only | same bounds, `isHomeRoam: true`                    |
 
-`getFilterByQuery` maps the query to the bounds; `getSearchHousePayload` sets `isHomeRoam` (true when there is no search input). A URL with a viewport is `noindex`: the controller returns `robots: 'noindex'`, the page state carries it, and `server/index.ts` writes `<meta name="robots">` into `<!--app-head-->`. More cases can reuse the same `robots` field.
+`getFilterByQuery` reads the box, `toSoaFilter` maps it to the bounds; `getSearchHousePayload` sets `isHomeRoam` (true when there is no search input). A URL with a viewport is `noindex`: the controller returns `robots: 'noindex'`, the page state carries it, and `server/index.ts` writes `<meta name="robots">` into `<!--app-head-->`. More cases can reuse the same `robots` field.
 
 ### Auth
 

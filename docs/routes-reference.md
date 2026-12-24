@@ -1,5 +1,3 @@
-> Historical. This guide describes the previous EJS property or AWS deploy flow. Current behavior is in README.md and change-list.md.
-
 # Routes Reference
 
 ## Top-Level Router
@@ -7,7 +5,8 @@
 Mounted from `server/routes/index.ts`:
 
 - Page routes: `sitemap.ts` (`/sitemap*` 301 to `/property/sitemap*`). All HTML pages (`/`, `/document`, `/property*`) are Vue SSR in `server/index.ts`.
-- API routes: `/api` -> `api.ts`
+- API routes: `/api` -> `api.account.ts`, then `api.ts`
+- `/api/workflow` -> `api.workflow.ts`, `/api/track` -> `api.track.ts`, `/api/geo-canvas/feedback` -> `api.geoCanvasFeedback.ts`, `/api/admin` -> `api.admin.geoCanvas.ts`
 - SOA proxy routes: `/api/soa` -> `api.soa.ts`
 
 ## API Ownership
@@ -18,6 +17,21 @@ Owned by `server/routes/api.ts`:
 
 - app-specific endpoints (geo/properties/media-oriented handlers)
 - mappings and response shaping for client consumption
+
+### Workflow, tracking, account
+
+| Method | Path                  | Notes                                                                 |
+| ------ | --------------------- | --------------------------------------------------------------------- |
+| `GET`  | `/api/workflow/get`   | Query `id`; `{ state }`, `null` when nothing is saved                 |
+| `POST` | `/api/workflow/save`  | `{ id, state }`; `{ revision }`; 409 on a newer save                  |
+| `POST` | `/api/workflow/clear` | `{ id }`                                                              |
+| `POST` | `/api/track`          | `{ events }`, up to 50; unknown events and keys are dropped           |
+| `GET`  | `/api/me`             | `{ user: { firstName } }` or `{ user: null }`                         |
+| `POST` | `/api/logout`         | Ends the session                                                      |
+| `GET`  | `/api/geo/locate`     | `lat`, `lng`: the places around a point                               |
+| `GET`  | `/api/geo/address`    | `street` + `zip`, or `city` + `state`: a school or POI at that street |
+
+`POST` routes pass `guard()`. Geo details: [integration/geo/reference.md](integration/geo/reference.md).
 
 ### `/api/soa/*`
 
@@ -36,15 +50,7 @@ Named routes only. There is no catch-all proxy: it would let any caller reach SO
 
 ## Property routes (HTML + JSON parity)
 
-Property sitemap HTML is Vue SSR in `server/index.ts`. Patterns live in [`helpers/routes/propertySpaRoutes.ts`](../helpers/routes/propertySpaRoutes.ts).
-
-**SPA URL patterns** (detail, map, geo grid) are the single source of truth in [`helpers/routes/propertySpaRoutes.js`](../helpers/routes/propertySpaRoutes.js), used by:
-
-- [`helpers/routes/propertySpaRoutes.ts`](../helpers/routes/propertySpaRoutes.ts) — `trends`, `map`, and `geo` patterns (Vue SSR)
-- [`client/pages/property/index.js`](../client/pages/property/index.js) — client `Router` rules (`detail`, `map`, `geo`)
-- Client `Router` `push` / `replace` / `goto` contract: [`docs/client-js-lifecycle.md`](client-js-lifecycle.md#4-client-router-contract)
-
-When changing property SPA URL shapes, update `propertySpaRoutes.js` and its tests first.
+Property sitemap HTML is Vue SSR in `server/index.ts`. URL patterns, old-link redirects (`canonicalPropertyUrl`) and listing tails live in [`helpers/routes/propertySpaRoutes.ts`](../helpers/routes/propertySpaRoutes.ts), used by the server and `client/src/router.ts`. Search links are written by `buildLink` and read by `parseLink` ([`helpers/searchLink.ts`](../helpers/searchLink.ts)). Change those and their tests first.
 
 Handler: `BaseController(req, res, 'property')` → [`server/controllers/property.ts`](../server/controllers/property.ts).
 
@@ -61,7 +67,7 @@ Handler: `BaseController(req, res, 'property')` → [`server/controllers/propert
 | `/property/search`                                             | IP-based listing search                                                                      | `req.ip` / `?ip=`; no geo path                                                                                                                                                                                                                                                  |
 | `/property/:geoPath(*)`                                        | Geo grid (catch-all)                                                                         | Canonical redirect when path normalizes                                                                                                                                                                                                                                         |
 
-Status lives in the search path: for sale `''`, sold `/sold`, rental `/rentals` (before `/@lat,lng` on map URLs). Old `?propertyStatus[]=` → 301.
+Status lives in the search path: for sale `''`, sold `/sold`, rental `/rentals` (before `/@lat,lng` on map URLs). Old links get one 301: `?propertyStatus[]=` on a place or `/property/search` moves into the path, and `austin-tx`, `austin/tx`, `san-mateo-county-ca` become the place path. Bare `/property` keeps its query.
 
 SSR `<link rel="canonical">` (`<!--app-head-->` in `client/src/index.html`): listing → `/property/detail_<id>`; search / map → `/property/<geoPath>` + status suffix, no query; other pages → request path without query.
 

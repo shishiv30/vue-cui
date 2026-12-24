@@ -2,7 +2,7 @@
 
 | Doc      | Build | Owner                               | Depends on                  | Updated    |
 | -------- | ----- | ----------------------------------- | --------------------------- | ---------- |
-| approved | todo  | ui-ux-designer, component-developer | [definition](definition.md) | 2026-12-23 |
+| approved | doing | ui-ux-designer, component-developer | [definition](definition.md) | 2026-12-24 |
 
 ## Step screen
 

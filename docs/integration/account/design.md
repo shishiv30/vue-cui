@@ -2,7 +2,7 @@
 
 | Doc      | Build | Owner                                 | Depends on                    | Updated    |
 | -------- | ----- | ------------------------------------- | ----------------------------- | ---------- |
-| approved | todo  | application-developer, ui-ux-designer | [requirement](requirement.md) | 2026-12-23 |
+| approved | doing | application-developer, ui-ux-designer | [requirement](requirement.md) | 2026-12-24 |
 
 ## Pieces
 

@@ -2,7 +2,7 @@
 
 | Doc      | Build | Owner                 | Depends on               | Updated    |
 | -------- | ----- | --------------------- | ------------------------ | ---------- |
-| approved | todo  | application-developer | API-01 to API-04, SOA-05 | 2026-12-23 |
+| approved | doing | application-developer | API-01 to API-04, SOA-05 | 2026-12-24 |
 
 | Task   | Do                                                                         | Was   | Check                                         |
 | ------ | -------------------------------------------------------------------------- | ----- | --------------------------------------------- |

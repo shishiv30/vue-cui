@@ -1,6 +1,6 @@
 # Pure UI
 
-Express server in TypeScript, Vite for client assets, Vue 3 with vue-router and Vuex for `/property` and `/document`.
+Express server in TypeScript, Vite for client assets, Vue 3 with vue-router and Pinia for `/property` and `/document`.
 
 ## Quick start
 
@@ -48,6 +48,6 @@ Vite builds the Vue app from `client/src/main.ts`. There are no static HTML page
 
 Open work is listed in [change-list.md](change-list.md).
 
-System integration project (SOA isolation, account, workflows; planning stage): [integration/README.md](integration/README.md).
+System integration project (SOA isolation, links, geo, API base, account, workflows; partly built): [integration/README.md](integration/README.md).
 
 Storybook on GitLab (S3 and CloudFront, not App Runner): [storybook-ci.md](storybook-ci.md).

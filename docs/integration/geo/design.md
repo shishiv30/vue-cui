@@ -2,7 +2,7 @@
 
 | Doc    | Build | Owner                 | Depends on | Updated    |
 | ------ | ----- | --------------------- | ---------- | ---------- |
-| review | todo  | application-developer | —          | 2026-12-23 |
+| review | done  | application-developer | —          | 2026-12-24 |
 
 Tasks: GEO-* in the [roadmap](../plan/roadmap.md). Steps: [guide](guide.md). Functions: [reference](reference.md).
 
@@ -21,11 +21,10 @@ Tasks: GEO-* in the [roadmap](../plan/roadmap.md). Steps: [guide](guide.md). Fun
 
 Every finished geo has both. The type is the existing `Geo` in `helpers/types/geo.ts`: `address` and `school` are already kinds there, and `getGeoByPath` already reads `tx/austin/<street>_address`. Do not add a second type.
 
-What is missing today:
+Built (GEO-01 to GEO-05); the functions are in the [reference](reference.md). Still true:
 
 - The search index holds state, county, city, zip and neighborhood only.
-- POIs, schools and workplaces are separate rows, not geos.
-- A typed address keeps only its city. A typed point is not understood.
+- POIs, schools and workplaces stay separate rows; `toAddressGeo` turns one into a geo when needed.
 
 ## Address geo
 
@@ -68,7 +67,7 @@ How to refresh the open data: [open-data-sync](../../open-data-sync.md).
 ### Rules
 
 - No street: the geo becomes the zip or city around the point. No invented street.
-- Clean the street with `geoSlug`, like every other path part. Today `getAddressPath` replaces only spaces, so a `/` or `.` in a street breaks the path.
+- The street in the path is cleaned with `geoSlug`, like every other path part (`getAddressPath`).
 - The path does not hold the position. A search around an address therefore uses the box link: `/property/search?sw&ne&zoom` ([standard](../links/standard.md)).
 - An address path (`tx/austin/<street>_address`) names the place. Used as a search, it falls back to the zip, else the city.
 
@@ -86,24 +85,24 @@ A zip can cover several cities. For an address, use the city in the address, not
 ## From a point to its places
 
 ```ts
-locateGeo(lat, lng): {
+locateGeo(lat, lng): Promise<{
 	state, county, city, zipcode, neighborhood; // each Geo | null
 	best: Geo; //                                  smallest useful: zip, else city, county, state
 	exact: boolean; //                             false when found by distance
-} | null
+} | null>
 ```
 
 1. Keep only boundaries whose outer box holds the point.
-2. Test the point against those shapes (point in polygon). The code exists for states: `helpers/stateBoundary.ts`.
+2. Test the point against those shapes (`inRing`, `helpers/stateBoundary.ts`).
 3. Several matches of one kind: the smallest area wins.
 4. No city: that is a real answer, the point is outside every city. Keep `city: null`; zip and county still answer.
-5. No boundary at all: use the nearest center, as today, with `exact: false`.
+5. No boundary at all, or the index is not built yet: use the nearest center, with `exact: false`.
 
-Where it runs: on the server. The 70,823 local boundary files are 277 MB. Keep only their outer boxes in memory and read a shape when needed. The browser already knows the state offline and asks the server for the rest.
+Where it runs: on the server (`server/utils/locateGeo.ts`). The boundary files are about 72k files, 280 MB. Only their outer boxes stay in memory, built in the background at startup; a shape is read when needed. The browser asks `/api/geo/locate` and falls back to the nearest center offline. Deploying the files: [geo-boundary.md](../../api/geo-boundary.md#deploy).
 
-### Why not the nearest center, as today
+### Why not the nearest center
 
-`nearestGeo` takes the closest center point. A big place loses to a small neighbor. Measured on 2026-12-23 with every 10th Texas school (1,296 points):
+Measured before the build. `nearestGeo` takes the closest center point. A big place loses to a small neighbor. Measured on 2026-12-23 with every 10th Texas school (1,296 points):
 
 | Question                                           | Nearest center | Boundary    |
 | -------------------------------------------------- | -------------- | ----------- |
@@ -119,12 +118,12 @@ Where it runs: on the server. The 70,823 local boundary files are 277 MB. Keep o
 - Boundary files hold outer rings only: a hole (a town inside a city) matches both. The smallest-area rule covers it.
 - Shapes are simplified. Close to a border the answer can be wrong.
 - Neighborhoods: 2,276 files for 3,592 rows. Often `null`.
-- The files are in `data-out/`, which git ignores. **The deployed server may not have them.** GEO-03 must ship them.
+- The files are in `data-out/`, which git ignores. **A deploy must ship them**: [geo-boundary.md](../../api/geo-boundary.md#deploy).
 
 ## Privacy
 
-A user's point is personal. Never store or log it. Send at most 3 decimals (about 100 m), as `/api/geo/nearest` does today. POI and school points are public: use them in full.
+A user's point is personal. Never store or log it. Send at most 3 decimals (about 100 m), as `/api/geo/locate` does. POI and school points are public: use them in full.
 
 ## Not included
 
-Finding the position of any typed street address needs a geocoder. We have none. Until one is chosen, a typed address without a known POI or school searches its zip or city ([open question](../plan/open-questions.md)).
+Finding the position of any typed street address needs a geocoder. We have none. Without one, a typed address that matches no known POI or school searches its zip or city ([open question](../plan/open-questions.md)).

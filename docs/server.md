@@ -22,12 +22,13 @@ At startup it wires:
 
 - API docs (`/api-docs`)
 - Compression middleware
-- Session middleware
+- Session middleware (none for bots; cookie `httpOnly`, `sameSite=lax`, `secure` when deployed)
 - CORS and headers
 - SOA request log context
 - Vue SSR for `/` (home), `/document`, and `/property*`
 - Main router (`server/routes/index.ts`)
 - Geo Fuse warmup
+- Boundary box index for `/api/geo/locate` (background, after listen)
 
 Geo is local: `getGeoData()` (`data/index.js`, CSV → `dist/*.json`) is the only geo source at runtime. Records carry upstream ids (`cityId`, `countyId`, `nbhdId`), read by `getGeoIds` (`helpers/geo.ts`) with no upstream call. Details: [geo-data.md](geo-data.md).
 
@@ -38,6 +39,11 @@ Router composition in `server/routes/index.ts`:
 - Page and HTML routes via:
   - `sitemap.ts` (`/sitemap*` 301 to `/property/sitemap*`)
 - API routes:
+  - `/api/geo-canvas/feedback` -> `api.geoCanvasFeedback.ts`
+  - `/api/admin` -> `api.admin.geoCanvas.ts`
+  - `/api/workflow` -> `api.workflow.ts` (`get`, `save`, `clear`; saved per session)
+  - `/api/track` -> `api.track.ts` (event batches to log lines)
+  - `/api` -> `api.account.ts` (`/me`, `/logout`)
   - `/api` -> `server/routes/api.ts`
   - `/api/soa` -> `server/routes/api.soa.ts`
 
@@ -61,6 +67,8 @@ flowchart TD
 
 JSON routes in `server/routes/api.ts` use `BaseController(req, res, configName)` → `config.beforeGet` → `config.get` → `toData`.
 
+POST routes opt into `guard()` (`server/middleware/guard.ts`): origin, JSON content type, body size, rate limit. Allowed origins come from `APP_HOST` (in development also the Vite server). New routes answer with `sendResult` (`server/utils/sendResult.ts`): the data, or `{ error: { code, requestId } }` ([codes](integration/api/errors.md)).
+
 ## Controller and Config Contract
 
 `server/controllers/index.ts` (`BaseController`) orchestrates config-driven behavior and registers route configs.
@@ -76,9 +84,9 @@ Other modules in `server/controllers/*` (route configs, e.g. `property.ts`) comm
 
 ### `toData`
 
-`toData` sends JSON `{ code, data, error, cost }` with `data.meta` from `initialMeta`. Vue SSR and the JSON API call the same `config.get()`. Example: property SSR and `GET /api/property/detail/:prId` share [`server/controllers/property.ts`](server/controllers/property.ts).
+`toData` sends JSON `{ code, data, error, cost }` with `data.meta` from `initialMeta`. Vue SSR and the JSON API call the same `config.get()`. Example: property SSR and `GET /api/property/detail/:prId` share [`server/controllers/property.ts`](../server/controllers/property.ts).
 
-Listing SOA → metadata → comp models: [`docs/listing-data-pipeline.md`](docs/listing-data-pipeline.md).
+Listing SOA → metadata → comp models: [`docs/listing-data-pipeline.md`](listing-data-pipeline.md).
 
 ## API and Proxy Pattern
 
@@ -113,7 +121,7 @@ Secrets (`SOA_API_KEY`, `SESSION_SECRET`, map keys, NAS credentials) live only i
 Defaults:
 
 - `PORT=3000`
-- webpack dev server port `3001`
+- Vite dev server port `3001` (`DEV_SERVER_PORT`)
 
 ## Testing Status (Server Focus)
 

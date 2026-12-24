@@ -2,9 +2,9 @@
 
 | Doc    | Build | Owner                 | Depends on          | Updated    |
 | ------ | ----- | --------------------- | ------------------- | ---------- |
-| review | todo  | application-developer | [design](design.md) | 2026-12-23 |
+| review | done  | application-developer | [design](design.md) | 2026-12-24 |
 
-One step per commit. Run `npm test` and `npm run build:vite` every time.
+All steps are built. This is the record of what each one had to meet. Run `npm test` and `npm run build:vite` after a change.
 
 | Task   | Do                                                                                                    | Check                                                                                              |
 | ------ | ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
@@ -17,8 +17,7 @@ One step per commit. Run `npm test` and `npm run build:vite` every time.
 
 GEO-01 comes before LNK-05: reference links take geos.
 
-## Clean up on the way
+## Left over
 
-- `mapGeoPathToSOAPath` exists twice (`helpers/geo.ts`, `helpers/path.ts`). No app code calls either. Confirm, then remove. If one is needed, it belongs in `server/soa/`.
-- `getNearestCityByLatLng` (`helpers/ip.ts`) and `nearestGeo` do the same job. Keep one.
-- Move the comment above `KM_PER_MILE` in `helpers/geo.ts`: it describes `geoDistance`.
+- `mapGeoToSOAPath` (`helpers/geo.ts`) and `mapSOAToGeoPath` (`helpers/path.ts`) have no app caller.
+- `getNearestCityByLatLng` (`helpers/ip.ts`) and `nearestGeo` both pick a center by distance.

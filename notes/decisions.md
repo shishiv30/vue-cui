@@ -2,6 +2,25 @@
 
 Newest first. Approval rule: team charter §9.
 
+## 2026-12-24: Team config names that no longer exist
+
+- Status: proposed (developer approval pending; files not edited)
+- What: name corrections only, no rule meaning changes. Each old name or path is gone from the code.
+
+| File and line                            | Now                                                             | Proposed                                                           |
+| ---------------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------ |
+| `.claude/rules/server-data.md:16`        | row "Page section array", `data/page/<page-key>.js`             | delete the row (`data/page/` is gone)                              |
+| `.claude/rules/server-data.md:21`        | "Pages and comps are read through `server/utils/localData.ts`." | delete (no such file; `server/page/` imports `data/comps/`)        |
+| `.claude/rules/server-data.md:36`        | `mapSOADataToMetadata`                                          | `toListing` (`server/soa/listing/map.ts`)                          |
+| `.claude/rules/server-data.md:38`, `:43` | `fullAddress`                                                   | `address`                                                          |
+| `.claude/skills/create-api/SKILL.md:32`  | "normalize in `helpers/property.ts` via `mapSOADataToMetadata`" | "normalize in `server/soa/listing/map.ts` via `toListing`"         |
+| `.claude/agents/api-specialist.md:31`    | "`helpers/property.ts` `mapSOADataToMetadata`"                  | "`server/soa/listing/map.ts` `toListing`"                          |
+| `CLAUDE.md:28`                           | "date and time pickers will be Vue components"                  | "`DatePicker.vue` exists; time and datetime pickers are not built" |
+
+- Not included (changes meaning, needs its own entry): `create-api` lines 30-42 still put SOA response mappers in `helpers/`; since SOA-09 upstream words belong in `server/soa/<domain>/map.ts`.
+- Review (docs-maintainer): approve.
+- Approvals: docs-maintainer ☑ · component-developer or application-developer ☐ (pending)
+
 ## 2026-12-24: Tracking skill matches the built code; motion rule exception
 
 - Status: a) approved and applied · b) approved and applied

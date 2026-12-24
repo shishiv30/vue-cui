@@ -1,12 +1,12 @@
 # REQ-20261219-datetime-pickers: Vue date, time and datetime pickers
 
-| Field | Value |
-| --- | --- |
-| Status | draft |
-| Owner (dev) | component-developer |
-| Requested by | the user |
-| Branch / PR | — |
-| Release | — |
+| Field        | Value                                                           |
+| ------------ | --------------------------------------------------------------- |
+| Status       | in-progress                                                     |
+| Owner (dev)  | component-developer                                             |
+| Requested by | the user                                                        |
+| Branch / PR  | —                                                               |
+| Release      | —                                                               |
 | Related docs | `docs/change-list.md`, `docs/css-design-system.md`, `CLAUDE.md` |
 
 ## Why

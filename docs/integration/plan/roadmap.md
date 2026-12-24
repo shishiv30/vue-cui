@@ -50,7 +50,7 @@ Runs beside Phase 1. Independent of login and workflow.
 | GEO-05 | Search text: typed points and addresses     | GEO-02, GEO-04         | done   |
 | LNK-05 | `getReferenceLinks`                         | LNK-04, GEO-01         | done   |
 | LNK-06 | Drill with a second content type            | LNK-05                 | done   |
-| GEO-06 | Check the geo reference against the code    | GEO-01 to GEO-05       | todo   |
+| GEO-06 | Check the geo reference against the code    | GEO-01 to GEO-05       | done   |
 
 ## Phase 2: API base ([guide](../api/guide.md))
 
