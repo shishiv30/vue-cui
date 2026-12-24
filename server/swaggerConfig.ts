@@ -23,6 +23,7 @@ const options = {
 		'./server/routes/api.workflow.ts',
 		'./server/routes/api.account.ts',
 		'./server/routes/api.track.ts',
+		'./server/routes/api.value.ts',
 	], // Path from root
 };
 

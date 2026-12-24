@@ -35,4 +35,4 @@ The demo (WF-09) uses mock data and sample steps, so this choice does not block 
 | Task   | Do                                                                       | Check                                 |
 | ------ | ------------------------------------------------------------------------ | ------------------------------------- |
 | APP-02 | Verify the value service. Written: [home-value](../../api/home-value.md) | Real answers recorded                 |
-| APP-03 | Adapter, route, JSON, steps                                              | Workflow criteria pass with real data |
+| APP-03 | Adapter, route (built). JSON, steps: after kickoff and APP-01            | Workflow criteria pass with real data |

@@ -28,6 +28,7 @@ const config = {
 	userApiDomain: envUrl('USER_API_DOMAIN'),
 	marketStatisticsApiDomain: envUrl('MARKETSTATISTICS_API_DOMAIN'),
 	geoBoundaryDomain: envUrl('GEO_BOUNDARY_DOMAIN'),
+	avmApiDomain: envUrl('AVM_API_DOMAIN'),
 	/** Upstream call timeout in ms; a timed-out call returns null like any other SOA error. */
 	soaTimeout: parseInt(process.env.SOA_TIMEOUT || '', 10) || 5000,
 };
