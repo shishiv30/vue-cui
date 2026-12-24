@@ -9,7 +9,11 @@ export function runWithSoaLogs(next) {
 	soaRequestStore.run({ curls: [], requestId: randomUUID(), steps: [] }, next);
 }
 
-export function logStep(name, detail) {
+export function getRequestId() {
+	return soaRequestStore.getStore()?.requestId || '-';
+}
+
+export function logStep(name, detail = undefined) {
 	const store = soaRequestStore.getStore();
 	const requestId = store?.requestId || '-';
 	if (store) {
