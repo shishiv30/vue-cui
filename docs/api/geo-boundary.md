@@ -20,11 +20,12 @@ City and neighborhood need the county from local geo data (`searchGeoIdsByGeo`);
 
 The server reads local files first, then the upstream.
 
-| Source                                                             | Types                        | How it is built                                |
-| ------------------------------------------------------------------ | ---------------------------- | ---------------------------------------------- |
-| `GEO_BOUNDARY_DIR` (default `data-out/boundaries/out`, gitignored) | state, county, city, zipcode | Census TIGER cartographic files, public domain |
-| same dir                                                           | neighborhood                 | copied once from `GEO_BOUNDARY_DOMAIN`         |
-| `GEO_BOUNDARY_DOMAIN`                                              | any key not on disk          | live fetch                                     |
+| Source                                                             | Types                        | How it is built                                                      |
+| ------------------------------------------------------------------ | ---------------------------- | -------------------------------------------------------------------- |
+| `GEO_BOUNDARY_DIR` (default `data-out/boundaries/out`, gitignored) | state, county, city, zipcode | Census TIGER cartographic files, public domain                       |
+| same dir                                                           | neighborhood                 | copied once from `GEO_BOUNDARY_DOMAIN`                               |
+| `data/boundaries/states.json` (in git, 330 KB)                     | state (50, DC, territories)  | written by `build-tiger.mjs`; used when the folder has no `state-xx` |
+| `GEO_BOUNDARY_DOMAIN`                                              | any other key not on disk    | live fetch                                                           |
 
 The server lists the dir once, so a key that is not local costs no disk read. Keys must match `BOUNDARY_KEY_RE` (`helpers/geo.ts`); names with `.` or `'` make keys that fail it and get no boundary.
 
@@ -37,7 +38,7 @@ Rebuild (about 71k files, 280 MB):
 
 ## Deploy
 
-The files are not in git. Without them `/api/geo-boundary/:key` asks the upstream for every key, state boundaries are left out unless the upstream has them, and `/api/geo/locate` answers by nearest center (`exact: false`).
+The files are not in git, except the state shapes (`data/boundaries/states.json`). Without the folder, `state-xx` keys still answer, other keys ask the upstream, and `/api/geo/locate` gives the right state with the nearest city and zip in it (`exact: false`). A folder built before the states moved to 20% keeps coarse `state-xx` files; they win, so rebuild it.
 
 1. Build the files (steps above), or take an existing `data-out/boundaries/out`.
 2. Copy that folder to a persistent place the server can read (`docker-compose.yml` mounts it read-only).
@@ -50,9 +51,9 @@ Lazy load: page state carries only `boundaryKey`. When the search map is shown, 
 
 ## State boundaries cache (client)
 
-`GET /api/geo/state-boundaries` returns every state in one body (about 250 KB): `{ states: [{ state, name, path, lat, lng, population, rings }] }`, `rings` = the encoded polylines of `state-xx`. `public, max-age=604800`; states without a boundary file are left out.
+`GET /api/geo/state-boundaries` returns every state in one body (about 330 KB, 230 KB gzipped): `{ states: [{ state, name, path, lat, lng, population, rings }] }`, `rings` = the encoded polylines of `state-xx`. `public, max-age=604800`. All 56 state keys answer.
 
-`client/src/utils/stateBoundary.ts` keeps it in IndexedDB (`storage.ts`, key `geo:state-boundaries:1`, 7 days):
+`client/src/utils/stateBoundary.ts` keeps it in IndexedDB (`storage.ts`, key `geo:state-boundaries:2`, 7 days):
 
 | Function                       | Use                                                                              |
 | ------------------------------ | -------------------------------------------------------------------------------- |
@@ -60,4 +61,4 @@ Lazy load: page state carries only `boundaryKey`. When the search map is shown, 
 | `syncStateBoundaries()`        | always download and store                                                        |
 | `searchStateByPoint(lat, lng)` | sync `StateInfo` (`state`, `name`, `path`, `lat`, `lng`, `population`) or `null` |
 
-`searchStateByPoint` returns `null` until a load has finished and outside every state (boundaries are simplified, so a point right on the coast can miss). Tests: `test/stateBoundary.test.js`.
+`searchStateByPoint` returns `null` until a load has finished and outside every state. A point within 0.5 km of a state line counts as that state (simplified coasts). The geo canvas loads the cache when the browser is idle. Tests: `test/stateBoundary.test.js`, `test/searchStateByPoint.test.js`.

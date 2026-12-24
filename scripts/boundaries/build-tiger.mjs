@@ -5,11 +5,14 @@
  * only), the file the server reads first (server/utils/geoBoundary.ts). Keys come from
  * getBoundaryKey; keys the route rejects (BOUNDARY_KEY_RE) are reported, not written.
  * Files are overwritten in place, never wiped, so crawled neighborhood files stay.
+ * The state shapes are also written as one file in the repo, data/boundaries/states.json
+ * (key -> rings): the server's fallback without GEO_BOUNDARY_DIR files.
  * Needs `unzip` and the mapshaper devDependency. Run: npx tsx scripts/boundaries/build-tiger.mjs
  * Report: data-out/boundaries/build-report.json (counts, misses, duplicates).
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
 import { BOUNDARY_KEY_RE, getBoundaryKey, geoType } from '../../helpers/geo.ts';
 
 const ROOT = 'data-out/boundaries';
@@ -18,6 +21,9 @@ const WORK = `${ROOT}/work`;
 // Another folder to compare before touching the one the server reads.
 const OUT = process.env.BOUNDARY_OUT || `${ROOT}/out`;
 const SIMPLIFY = '5%';
+// States keep more detail: at 5% the Florida Keys and other coasts fall outside their state.
+const STATE_SIMPLIFY = '20%';
+const BUNDLE = process.env.BOUNDARY_OUT ? `${OUT}.states.json` : 'data/boundaries/states.json';
 const MAPSHAPER = 'node_modules/.bin/mapshaper';
 
 const SOURCES = {
@@ -28,9 +34,9 @@ const SOURCES = {
 };
 
 /** Unzip + mapshaper: shapefile to simplified WGS84 GeoJSON in work dir. */
-function toGeoJson(name) {
+function toGeoJson(name, simplify) {
 	const dir = `${WORK}/${name}`;
-	const json = `${WORK}/${name}.json`;
+	const json = `${WORK}/${name}-${parseInt(simplify, 10)}.json`;
 	if (existsSync(json)) {
 		return json;
 	}
@@ -45,7 +51,7 @@ function toGeoJson(name) {
 			'-proj',
 			'wgs84',
 			'-simplify',
-			SIMPLIFY,
+			simplify,
 			'keep-shapes',
 			'-o',
 			json,
@@ -57,7 +63,8 @@ function toGeoJson(name) {
 	return json;
 }
 
-const load = (name) => JSON.parse(readFileSync(toGeoJson(name), 'utf8')).features;
+const load = (name, simplify = SIMPLIFY) =>
+	JSON.parse(readFileSync(toGeoJson(name, simplify), 'utf8')).features;
 
 /** Outer rings (closing point dropped) of a Polygon or MultiPolygon geometry. */
 function outerRings(geometry) {
@@ -150,6 +157,7 @@ const report = {
 	simplify: SIMPLIFY,
 };
 const written = new Set();
+const bundle = {};
 
 /** Write one file; first key wins. Returns true when written. */
 function write(key, geometry, type) {
@@ -169,6 +177,7 @@ function write(key, geometry, type) {
 	}
 	written.add(key);
 	writeFileSync(`${OUT}/${key}`, JSON.stringify(rings));
+	if (type === 'state') bundle[key] = rings;
 	report.counts[type] += 1;
 	return true;
 }
@@ -178,7 +187,7 @@ mkdirSync(WORK, { recursive: true });
 
 // States
 const stateByFips = new Map();
-for (const f of load(SOURCES.state)) {
+for (const f of load(SOURCES.state, STATE_SIMPLIFY)) {
 	const { STATEFP, STUSPS } = f.properties;
 	stateByFips.set(STATEFP, STUSPS.toLowerCase());
 	write(getBoundaryKey({ type: geoType.state, state: STUSPS }), f.geometry, 'state');
@@ -251,6 +260,11 @@ for (const f of load(SOURCES.zcta)) {
 	);
 }
 
+mkdirSync(path.dirname(BUNDLE), { recursive: true });
+writeFileSync(
+	BUNDLE,
+	`${JSON.stringify(Object.fromEntries(Object.entries(bundle).sort()), null, '\t')}\n`,
+);
 report.misses = report.misses.slice(0, 200);
 report.duplicates = report.duplicates.slice(0, 200);
 const REPORT = process.env.BOUNDARY_OUT ? `${OUT}.report.json` : `${ROOT}/build-report.json`;

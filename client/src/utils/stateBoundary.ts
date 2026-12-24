@@ -10,11 +10,11 @@ import { getJson } from './fetchJson';
 
 /**
  * State boundaries cached in the browser (IndexedDB via storage.ts), for a sync lookup by lat/lng.
- * Source: GET /api/geo/state-boundaries (one small JSON, about 250 KB: state info + encoded rings).
+ * Source: GET /api/geo/state-boundaries (one small JSON, about 330 KB: state info + encoded rings).
  * `loadStateBoundaries` reads the local copy and downloads only when it is missing or older than
  * 7 days; `syncStateBoundaries` always downloads. After either one, `searchStateByPoint` is sync.
  */
-const STORE_KEY = 'geo:state-boundaries:1';
+const STORE_KEY = 'geo:state-boundaries:2';
 let entries: StateIndexEntry[] = [];
 let loading: Promise<number> | null = null;
 
@@ -40,7 +40,9 @@ export async function syncStateBoundaries(): Promise<number> {
 export function loadStateBoundaries(): Promise<number> {
 	loading ||= (async () => {
 		const stored = await getStored<StateBoundaryRow[]>(STORE_KEY);
-		return stored?.length ? apply(stored) : syncStateBoundaries();
+		const count = stored?.length ? apply(stored) : await syncStateBoundaries();
+		if (!count) loading = null; // nothing yet: a later call tries again
+		return count;
 	})();
 	return loading;
 }

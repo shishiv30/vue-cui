@@ -27,10 +27,16 @@ export function normalizeClientIp(ip: any) {
  * Closest city center (`searchNearestGeoByPoint`) within MAX_CITY_DISTANCE_DEG, or null.
  *
  * @param index - search index; default the server's (`getGeoIndex`)
+ * @param state - only cities of this state, so a border point does not cross into the next one
  */
-export function searchNearestCityByPoint(lat: any, lng: any, index?: GeoIndex | null) {
+export function searchNearestCityByPoint(
+	lat: any,
+	lng: any,
+	index?: GeoIndex | null,
+	state?: string,
+) {
 	const search = index || getGeoIndex();
-	const city = search && searchNearestGeoByPoint(search, lat, lng)?.city;
+	const city = search && searchNearestGeoByPoint(search, lat, lng, state)?.city;
 	if (!city || geoDistance({ lat, lng }, city) > MAX_CITY_DISTANCE_DEG) {
 		return null;
 	}
@@ -77,7 +83,8 @@ export function searchCityByIp(ip: any, index?: GeoIndex | null) {
 	if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
 		return null;
 	}
-	const nearest = searchNearestCityByPoint(lat, lng, index);
+	const state = ipInfo.country === 'US' ? ipInfo.region || undefined : undefined;
+	const nearest = searchNearestCityByPoint(lat, lng, index, state);
 	if (nearest) {
 		return nearest;
 	}

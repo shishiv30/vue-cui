@@ -15,6 +15,7 @@ import config from '../config.js';
 import { buildGeoPacks, GEO_PACK_FORMAT } from '../../helpers/geoQuery.js';
 import { getGeoIndex } from '../../helpers/geoIndex.js';
 import { searchGeoByPoint, toPoint } from '../utils/searchGeoByPoint.js';
+import { searchStateBoundaryRows } from '../utils/searchBoundaryFile.js';
 import { searchAddressByStreet } from '../utils/addressMatch.js';
 import { sendResult } from '../utils/sendResult.js';
 import { fail, ok } from '../../helpers/types/result.js';
@@ -135,22 +136,9 @@ router.get('/geo/states', (_req, res) => {
 /** All state boundaries in one body (state info + encoded rings); cached by the client in IndexedDB. */
 let stateBoundaries: Promise<string> | null = null;
 router.get('/geo/state-boundaries', async (_req, res) => {
-	stateBoundaries ||= Promise.all(
-		(getGeoData()?.state || []).map(async (s: any) => {
-			const rings = await searchBoundaryByKey(`state-${String(s.state).toLowerCase()}`);
-			return rings
-				? {
-						state: s.state,
-						name: s.name,
-						path: s.path,
-						lat: s.lat,
-						lng: s.lng,
-						population: s.population,
-						rings,
-					}
-				: null;
-		}),
-	).then((rows) => JSON.stringify({ states: rows.filter(Boolean) }));
+	stateBoundaries ||= searchStateBoundaryRows(getGeoData()?.state || [], searchBoundaryByKey).then(
+		(states) => JSON.stringify({ states }),
+	);
 	const body = await stateBoundaries;
 	if (!JSON.parse(body).states.length) {
 		stateBoundaries = null; // nothing yet (no boundary files): retry on the next request

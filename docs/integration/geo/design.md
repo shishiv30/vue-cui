@@ -96,9 +96,21 @@ searchGeoByPoint(lat, lng): Promise<{
 2. Test the point against those shapes (`inRing`, `helpers/stateBoundary.ts`).
 3. Several matches of one kind: the smallest area wins.
 4. No city: that is a real answer, the point is outside every city. Keep `city: null`; zip and county still answer.
-5. No boundary at all, or the index is not built yet: use the nearest center, with `exact: false`.
+5. No boundary smaller than a state holds the point (no files, or the index is not built yet): take the state from its shape, then the nearest centers **of that state**, with `exact: false`.
+6. In no state: `null` (404). Outside the US nothing is guessed.
 
-Where it runs: on the server (`server/utils/searchGeoByPoint.ts`). The boundary files are about 72k files, 280 MB. Only their outer boxes stay in memory, built in the background at startup; a shape is read when needed. The browser asks `/api/geo/locate` and falls back to the nearest center offline. Deploying the files: [geo-boundary.md](../../api/geo-boundary.md#deploy).
+### State of a point
+
+One function, `searchIndexedStateByPoint` (`helpers/stateBoundary.ts`), on the server and in the browser. The shapes come from the boundary files, else from `data/boundaries/states.json` in the repo.
+
+- `exact: false` still has a certain `state`; only county, city and zip are guesses by distance.
+- A point in no state but within **0.5 km** of a state line is that state. Reason: simplified coasts. Larger would take in Windsor (0.6 km from Michigan).
+- Trade-off: a foreign point within 0.5 km of the US line (Tijuana or Juarez border strips) reads as US. A shore point farther than 0.5 km off its shape, with no boundary files, reads as outside.
+- Checked 2026-12-24: 1,500 random US points agree with the county files except one, where the county file is wrong. Of 157,684 school points, 12 are in no state (small shore gaps and bad source points).
+- States are simplified to 20% (other kinds 5%): at 5% the Florida Keys fall outside Florida.
+- Offline browser: the state from the cached shapes, then the nearest center of it. An API "not found" is final.
+
+Where it runs: on the server (`server/utils/searchGeoByPoint.ts`). The boundary files are about 72k files, 280 MB. Only their outer boxes stay in memory, built in the background at startup; a shape is read when needed. The browser asks `/api/geo/locate`; offline see "State of a point". Deploying the files: [geo-boundary.md](../../api/geo-boundary.md#deploy).
 
 ### Why not the nearest center
 
