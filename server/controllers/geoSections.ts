@@ -12,10 +12,6 @@ import { mapMarket } from '../../helpers/market.js';
 import { mapSOADataListToCards } from '../../helpers/article.js';
 import { mapAssignedSchools, mapCitySchools } from '../../helpers/property.js';
 import { getGeoData } from '../../data/index.js';
-import {
-	getNearbyForSaleHouseByLocation,
-	getNearbySoldHouseByLocation,
-} from '../routes/api.soa.property.js';
 import { soa } from '../soa/index.js';
 import { searchSchools } from '../../helpers/schoolSearch.js';
 import { schoolsNear, schoolsOfState } from '../utils/schoolRows.js';
@@ -111,8 +107,8 @@ export async function getHomesSection(query: GeoSectionQuery, status: 'sale' | '
 	}
 	const raw =
 		status === 'sold'
-			? await getNearbySoldHouseByLocation({ ...point, size: 6 })
-			: (await getNearbyForSaleHouseByLocation({ ...point, size: 7 }))?.listings;
+			? await soa.listing.getNearbySoldHouseByLocation({ ...point, size: 6 })
+			: (await soa.listing.getNearbyForSaleHouseByLocation({ ...point, size: 7 }))?.listings;
 	const others = (Array.isArray(raw) ? raw : []).filter(
 		(item) => !query.exclude || item?.mlsPublicRecordAssociation?.id !== query.exclude,
 	);

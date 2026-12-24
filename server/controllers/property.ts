@@ -21,11 +21,7 @@ import { formatAddress } from '../../helpers/format.js';
 import { buildDetailSeo } from '../../helpers/article.js';
 import { apiDataToUiData, uiPayloadToPayload } from '../page/mapProperty.js';
 import { pageContext } from '../page/pageContext.js';
-import {
-	getPropertyHistoryById,
-	getPropertyListingInfoById,
-	searchHouse,
-} from '../routes/api.soa.property.js';
+import { soa } from '../soa/index.js';
 import { getBoundaryKey } from '../../helpers/geo.js';
 import { headerData } from '../page/header.js';
 import { footerData } from '../page/footer.js';
@@ -133,8 +129,8 @@ export default {
 		if (payload.listingCity) {
 			// Listing first: its address decides the search geo (one extra upstream round trip).
 			[listingRaw, historiesRaw] = await Promise.all([
-				getPropertyListingInfoById(prId),
-				getPropertyHistoryById(prId),
+				soa.listing.getPropertyListingInfoById(prId),
+				soa.listing.getPropertyHistoryById(prId),
 			]);
 			const meta = apiDataToUiData(listingRaw, historiesRaw, null).detail?.metadata;
 			// Zip search (smaller area, more likely to hold the listing); city when there is no zip.
@@ -175,9 +171,9 @@ export default {
 			: null;
 		let nearbyRaw;
 		[nearbyRaw, listingRaw, historiesRaw] = await Promise.all([
-			geo || roam ? searchHouse(geo, filter) : Promise.resolve(null),
-			fetchListing ? getPropertyListingInfoById(prId) : Promise.resolve(listingRaw),
-			fetchListing ? getPropertyHistoryById(prId) : Promise.resolve(historiesRaw),
+			geo || roam ? soa.listing.searchHouse(geo, filter) : Promise.resolve(null),
+			fetchListing ? soa.listing.getPropertyListingInfoById(prId) : Promise.resolve(listingRaw),
+			fetchListing ? soa.listing.getPropertyHistoryById(prId) : Promise.resolve(historiesRaw),
 		]);
 
 		const { detail, articles, articleTotalCount } = apiDataToUiData(

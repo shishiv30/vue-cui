@@ -2,7 +2,7 @@ import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mapCoordsQuery, parseMapCoords } from '../helpers/url.js';
 import { getFilterByQuery } from '../helpers/filter.js';
-import { getSearchHousePayload } from '../server/routes/api.soa.property.js';
+import { getSearchHousePayload } from '../server/soa/listing/map.js';
 import propertyConfig from '../server/controllers/property.js';
 
 const QUERY = { ne: '30.4200,-97.6800', sw: '30.1800,-97.9200', zoom: '12' };

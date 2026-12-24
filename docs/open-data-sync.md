@@ -124,4 +124,4 @@ Example: NCES public `ncessch` for an Austin school is mapped to a 7-digit id on
 
 ## School page fallback
 
-`searchHouse` (`server/routes/api.soa.property.ts`) reads the school with `getLocalSchool` (`server/utils/schoolRows.ts`) from `data/schools/<st>.csv`; the boundary key is guessed from the name.
+`searchHouse` (`server/soa/listing/api.ts`) reads the school with `getLocalSchool` (`server/utils/schoolRows.ts`) from `data/schools/<st>.csv`; the boundary key is guessed from the name.
