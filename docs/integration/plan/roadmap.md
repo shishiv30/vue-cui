@@ -26,7 +26,7 @@ A phase is `accepted` only after the user signs off its criteria.
 | SOA-02 | Same-domain check for public routes      | user decides when   | later  |
 | SOA-03 | Record page output as fixtures           | —                   | done   |
 | SOA-04 | Move logging to `server/utils/`          | SOA-03              | done   |
-| SOA-05 | Ignore files, `config.ts`, `client.ts`   | SOA-04              | doing  |
+| SOA-05 | Ignore files, `config.ts`, `client.ts`   | SOA-04              | done   |
 | SOA-06 | Move market, boundary, listing           | SOA-05              | done   |
 | SOA-07 | Our own values in filter, vocab, geo ids | SOA-06, LNK-02      | todo   |
 | SOA-08 | Split mixed mappers                      | SOA-07              | todo   |

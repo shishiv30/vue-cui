@@ -13,24 +13,19 @@ Start from `docs/api/<name>.md`, written by `api-specialist` with the `api-inves
 
 ### 1. Add config
 
-In `server/config.ts` add:
+In `server/soa/config.ts` add the base URL (e.g. `ratesApiDomain` from `RATES_API_DOMAIN`). All services share `soaApiKey`.
 
-- Base URL (e.g. `schoolApiDomain` from `SCHOOL_API_DOMAIN`)
-- API key (e.g. `soaApiKey` from `SOA_API_KEY`)
+Add the name to `server/soa/.env.example` and the value to `server/soa/.env.local`. A host that is not an SOA service goes in `server/config.ts` and the root `.env.local`.
 
-Add env vars to `.env.local` and comment them under the API section.
+### 2. Create the calls
 
-### 2. Create fetch layer
+In `server/soa/<domain>/api.ts`, one function per job, using `fetchFromSoa` (`server/soa/client.ts`). It adds the key header, timeout, parsing and the masked curl:
 
-In `server/controllers/<name>.ts` (e.g. `realestate.ts`):
+- `options.query` → query string
+- `options.body` → JSON for POST/PUT
+- `options.isPrivate: true` → for every user or lead call; hides the body, query values and ids in the logged curl
 
-- `getHeaders()` – build auth headers (e.g. `X-MData-Key`)
-- `fetchFromApi(method, path, options)` – generic fetch with:
-  - `options.query` → query string
-  - `options.body` → JSON for POST/PUT
-- Optional specific fetchers (e.g. `fetchStatesFromApi`) when logic differs
-
-Use `config.<baseUrl>` and `config.<apiKey>` for the upstream API.
+Export the domain from `server/soa/index.ts`. Code outside the folder calls only `soa.<domain>.<function>`.
 
 ### 3. Create mapper (helpers)
 
@@ -48,7 +43,7 @@ Response mappers encapsulate `ensureArray` + item mappers. Keep all mapping logi
 
 Create `server/routes/api.<name>.ts` (e.g. `api.soa.ts`):
 
-- Import `fetchFromApi` (and specific fetchers) from config
+- Import `soa` from `server/soa/index.ts`
 - Import response mappers from the mapper helper
 - Define exported handlers: `fetch → mapXxxResponse(raw) → res.json(result)`
 - Register routes before any catch-all
@@ -89,22 +84,18 @@ When adding explicit SOA proxy endpoints (e.g. Property, School):
   - **Output**: `responses.200.content.application/json.schema` with `type: object`, `additionalProperties: true` for passthrough SOA responses.
   - **Errors**: `400`, `404`, `503` with `schema: { type: object, properties: { error: { type: string } } }`.
 - **Path variants**: When an ID can be passed via query or path (e.g. `?propertyId=123` vs `/getXById/123`), add separate `@swagger` path entries for each variant so both appear in Swagger UI.
-- **Shared proxy helper**: Use a helper like `proxyToPropertyPath(req, res, method, path, overrides)` to avoid duplication; `overrides` can include `query` or `body` for remapped inputs.
+- **Shared helper**: keep a small helper inside the domain `api.ts` (e.g. `proxyToPropertyPath` in `server/soa/listing/api.ts`) to avoid duplication.
 
-Reference: `server/routes/api.soa.property.ts`.
+Reference: `server/routes/api.soa.property.ts` (HTTP) and `server/soa/listing/` (calls, mapping, enums).
 
-- **Fetch-only service files**: a new service file may export fetch functions only (no router), as `api.soa.market.ts` and `api.soa.poi.ts` do. See `server/routes/api.soa.school.ts` for the fetch shape.
+- **No public route needed?** Add only `server/soa/<domain>/api.ts`, as `server/soa/market/api.ts` does.
 
 ## Example handler
 
 ```js
-export async function getSchoolsByCity(req, res) {
+export async function getRatesHandler(req, res) {
   try {
-    const { cityId } = req.params;
-    const data = await fetchFromSoa(config.schoolApiDomain, 'GET', `/cities/${encodeURIComponent(cityId)}/schools/sortable`, {
-      query: req.query,
-    });
-    sendJson(res, mapSchools(data));
+    sendJson(res, mapRates(await soa.rates.getRates(req.query)));
   } catch (error) {
     handleSoaError(res, error);
   }
