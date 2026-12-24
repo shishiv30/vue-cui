@@ -281,3 +281,104 @@ export function progressOf(
 	});
 	return { current: index + 1, total: next === undefined ? steps.length : undefined, steps };
 }
+
+/** Names a definition may use. */
+export interface WorkflowNames {
+	comps: string[];
+	rules: string[];
+	submits: string[];
+}
+
+const STEP_FIELDS = [
+	'title',
+	'comp',
+	'data',
+	'next',
+	'back',
+	'confirm',
+	'submit',
+	'resets',
+	'optional',
+];
+
+function isObject(value: unknown): value is Record<string, unknown> {
+	return !!value && typeof value === 'object' && !Array.isArray(value);
+}
+
+/** Plain error messages for a definition read from JSON. An empty list means it is fine. */
+export function checkDefinition(definition: unknown, names: WorkflowNames): string[] {
+	if (!isObject(definition)) return ['definition must be an object'];
+	const errors: string[] = [];
+	const { id, version, start, steps } = definition;
+	if (!id || typeof id !== 'string') errors.push('"id" is required');
+	if (!Number.isInteger(version)) errors.push('"version" must be a whole number');
+	if (!start || typeof start !== 'string') errors.push('"start" is required');
+	if (!isObject(steps)) return [...errors, '"steps" is required'];
+	const exists = (target: unknown) => typeof target === 'string' && Object.hasOwn(steps, target);
+	if (typeof start === 'string' && start && !exists(start)) {
+		errors.push(`start: unknown step "${start}"`);
+	}
+
+	const targets: Record<string, string[]> = {};
+	let lastSteps = 0;
+	for (const [key, step] of Object.entries(steps)) {
+		const fail = (message: string) => errors.push(`step "${key}": ${message}`);
+		targets[key] = [];
+		if (!isObject(step)) {
+			fail('must be an object');
+			continue;
+		}
+		for (const field of Object.keys(step)) {
+			if (!STEP_FIELDS.includes(field)) fail(`unknown field "${field}"`);
+		}
+		if (!step.title || typeof step.title !== 'string') fail('"title" is required');
+		if (!step.comp || typeof step.comp !== 'string') fail('"comp" is required');
+		else if (!names.comps.includes(step.comp)) fail(`comp "${step.comp}" is not registered`);
+		if (step.submit !== undefined && !names.submits.includes(step.submit as string)) {
+			fail(`submit "${step.submit}" is not registered`);
+		}
+
+		const follow = (field: string, target: unknown) => {
+			if (exists(target)) targets[key].push(target as string);
+			else fail(`${field}: unknown step "${target}"`);
+		};
+		const { next, resets } = step;
+		if (next === undefined) lastSteps += 1;
+		else if (typeof next === 'string') follow('next', next);
+		else if (isObject(next) && isObject(next.to)) {
+			for (const field of Object.keys(next)) {
+				if (!['rule', 'to', 'else'].includes(field)) fail(`unknown field "next.${field}"`);
+			}
+			if (!names.rules.includes(next.rule as string)) {
+				fail(`rule "${next.rule}" is not registered`);
+			}
+			for (const target of Object.values(next.to)) follow('next.to', target);
+			if (next.else !== undefined) follow('next.else', next.else);
+		} else fail('"next" must be a step id or { rule, to, else }');
+
+		if (Array.isArray(resets)) {
+			for (const target of resets) {
+				if (!exists(target)) fail(`resets: unknown step "${target}"`);
+			}
+		} else if (resets !== undefined) fail('"resets" must be a list');
+	}
+	if (!lastSteps) errors.push('no last step: at least one step must have no "next"');
+
+	const reachedFrom = (from: string[]) => {
+		const seen = new Set(from);
+		for (const key of seen) for (const target of targets[key]) seen.add(target);
+		return seen;
+	};
+	if (exists(start)) {
+		const reached = reachedFrom([start as string]);
+		for (const key of Object.keys(steps)) {
+			if (!reached.has(key)) errors.push(`step "${key}": cannot be reached from start`);
+		}
+	}
+	for (const [key, step] of Object.entries(steps)) {
+		if (isObject(step) && step.submit !== undefined && reachedFrom(targets[key]).has(key)) {
+			errors.push(`step "${key}": a submit step cannot be in a loop`);
+		}
+	}
+	return errors;
+}
