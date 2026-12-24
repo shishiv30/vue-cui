@@ -1,0 +1,96 @@
+{
+	"id": "valuation-demo",
+	"version": 1,
+	"start": "address",
+	"steps": {
+		"address": {
+			"title": "Where is your home?",
+			"comp": "FieldsStep",
+			"data": {
+				"help": "Demo only. Use a made-up address.",
+				"fields": [{ "id": "street", "label": "Street address", "required": true }]
+			},
+			"next": "type"
+		},
+		"type": {
+			"title": "What kind of home is it?",
+			"comp": "ChoiceStep",
+			"data": {
+				"help": "Your choice changes the next question.",
+				"label": "Home type",
+				"options": [
+					{ "value": "house", "text": "House" },
+					{ "value": "condo", "text": "Condo" }
+				]
+			},
+			"resets": ["house", "condo"],
+			"next": { "rule": "homeType", "to": { "house": "house", "condo": "condo" }, "else": "house" }
+		},
+		"house": {
+			"title": "About the house",
+			"comp": "FieldsStep",
+			"data": {
+				"fields": [
+					{ "id": "beds", "label": "Bedrooms", "type": "number", "required": true },
+					{ "id": "lot", "label": "Lot size (sq ft)", "type": "number" }
+				]
+			},
+			"next": "extras"
+		},
+		"condo": {
+			"title": "About the condo",
+			"comp": "FieldsStep",
+			"data": {
+				"fields": [
+					{ "id": "beds", "label": "Bedrooms", "type": "number", "required": true },
+					{ "id": "floor", "label": "Floor", "type": "number" }
+				]
+			},
+			"next": "extras"
+		},
+		"extras": {
+			"title": "Any recent upgrade?",
+			"comp": "ChoiceStep",
+			"data": {
+				"help": "You can skip this.",
+				"label": "Upgrade",
+				"options": [
+					{ "value": "kitchen", "text": "Kitchen" },
+					{ "value": "roof", "text": "Roof" },
+					{ "value": "none", "text": "None" }
+				]
+			},
+			"optional": true,
+			"next": "contact"
+		},
+		"contact": {
+			"title": "How can we reach you?",
+			"comp": "FieldsStep",
+			"data": {
+				"help": "This is a demo. Nothing is sent to anyone. Use made-up details.",
+				"fields": [
+					{ "id": "name", "label": "Name", "required": true },
+					{ "id": "email", "label": "Email", "type": "email", "required": true },
+					{ "id": "timeout", "label": "Demo: act as if the send timed out", "type": "checkbox" }
+				]
+			},
+			"confirm": "Send this demo request? Nothing leaves your browser.",
+			"submit": "sendDemoLead",
+			"next": "result"
+		},
+		"result": {
+			"title": "Demo result",
+			"comp": "SummaryStep",
+			"data": {
+				"help": "This is a demo. No value is estimated.",
+				"rows": [
+					{ "label": "Address", "step": "address", "field": "street" },
+					{ "label": "Home type", "step": "type" },
+					{ "label": "House bedrooms", "step": "house", "field": "beds" },
+					{ "label": "Condo bedrooms", "step": "condo", "field": "beds" },
+					{ "label": "Upgrade", "step": "extras" }
+				]
+			}
+		}
+	}
+}

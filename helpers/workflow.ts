@@ -8,8 +8,16 @@ export type Answers = Record<string, unknown>;
 
 export type Rule = (answers: Answers) => string | Promise<string>;
 
-/** Sends something. A rejected promise means it failed. */
-export type Submit = (input: { runId: string; step: string; answers: Answers }) => unknown;
+/** Sends something. A rejected promise means it failed. `again`: the user chose to send again. */
+export type Submit = (input: {
+	runId: string;
+	step: string;
+	answers: Answers;
+	again?: boolean;
+}) => unknown;
+
+/** A `submit` may or may not have arrived (a timeout). Only the user may send it again. */
+export class UnknownOutcome extends Error {}
 
 export type WorkflowNext = string | { rule: string; to: Record<string, string>; else?: string };
 
@@ -70,6 +78,11 @@ export function canBack(definition: WorkflowDefinition, state: WorkflowState): b
 export function canGoTo(state: WorkflowState, step: string): boolean {
 	const target = state.path.indexOf(step);
 	return target >= state.lock && target < state.path.indexOf(state.step);
+}
+
+/** A step ahead that is still in `path` was reached by Next before: browser Forward may go there. */
+export function canForward(state: WorkflowState, step: string): boolean {
+	return state.path.indexOf(step) > state.path.indexOf(state.step);
 }
 
 /** Deep equality for JSON values. */
@@ -157,6 +170,8 @@ export function createNavigator(definition: WorkflowDefinition, deps: NavigatorD
 	let token = 0;
 	let busy = false;
 	let sending = false;
+	/** An answer changed and no move followed: the steps ahead may belong to the old answer. */
+	let stale = false;
 
 	function setBusy(value: boolean) {
 		if (busy === value) return;
@@ -171,7 +186,7 @@ export function createNavigator(definition: WorkflowDefinition, deps: NavigatorD
 		setBusy(false);
 	}
 
-	async function run(value: unknown, skip: boolean): Promise<NextResult> {
+	async function run(value: unknown, skip: boolean, again = false): Promise<NextResult> {
 		const step = definition.steps[get().step];
 		if (busy || !step || (skip && !step.optional)) return { status: 'ignored' };
 		const own = ++token;
@@ -182,7 +197,11 @@ export function createNavigator(definition: WorkflowDefinition, deps: NavigatorD
 				const yes = await deps.confirm?.(step.confirm);
 				if (!yes || late()) return { status: 'cancelled' };
 			}
-			if (skip || value !== undefined) set(setAnswer(definition, get(), value));
+			if (skip || value !== undefined) {
+				const old = get().answers[get().step];
+				if (old !== undefined && !isSame(old, value)) stale = true;
+				set(setAnswer(definition, get(), value));
+			}
 			const index = get().path.indexOf(get().step);
 			// An index under the lock was already sent: never send it again.
 			if (!skip && step.submit && index >= get().lock) {
@@ -190,7 +209,7 @@ export function createNavigator(definition: WorkflowDefinition, deps: NavigatorD
 				if (!submit) throw new Error(`workflow: unknown submit "${step.submit}"`);
 				sending = true;
 				const { runId, step: id, answers } = get();
-				await submit({ runId, step: id, answers });
+				await submit({ runId, step: id, answers, ...(again && { again }) });
 				if (late()) return { status: 'cancelled' };
 				sending = false;
 				set({ ...get(), lock: index + 1 });
@@ -202,6 +221,7 @@ export function createNavigator(definition: WorkflowDefinition, deps: NavigatorD
 			const target = await findTarget(step.next, get().answers, deps.rules ?? {});
 			if (late()) return { status: 'cancelled' };
 			set(moveTo(definition, get(), target));
+			stale = false;
 			return { status: 'moved' };
 		} catch (error) {
 			return late() ? { status: 'cancelled' } : { status: 'error', error };
@@ -213,33 +233,77 @@ export function createNavigator(definition: WorkflowDefinition, deps: NavigatorD
 		}
 	}
 
-	/** Moves to an earlier step. Blocked while a submit runs. */
-	function moveBack(step: string): boolean {
+	/** Moves to another step of `path`. Cancels a running Next. */
+	function jump(step: string): boolean {
 		cancel();
 		set({ ...get(), step, done: false });
 		return true;
 	}
 
 	return {
-		next: (value?: unknown) => run(value, false),
+		next: (value?: unknown, { again = false } = {}) => run(value, false, again),
 		/** Leaves an `optional` step without an answer. Sends nothing. */
 		skip: () => run(undefined, true),
 		back(): boolean {
 			const state = get();
 			if (sending || !canBack(definition, state)) return false;
-			return moveBack(state.path[state.path.indexOf(state.step) - 1]);
+			return jump(state.path[state.path.indexOf(state.step) - 1]);
 		},
 		goTo(step: string): boolean {
 			if (sending || !canGoTo(get(), step)) return false;
-			return moveBack(step);
+			return jump(step);
+		},
+		/** Browser Forward. */
+		forward(step: string): boolean {
+			if (sending || stale || !canForward(get(), step)) return false;
+			return jump(step);
 		},
 		/** Start over. The caller makes the new `runId` and deletes the saved state. */
 		reset(runId: string) {
 			cancel();
+			stale = false;
 			set(startState(definition, runId));
 		},
 		cancel,
 	};
+}
+
+/**
+ * State saved with another `version` (definition.md "Versions"): replays the answers from `start`
+ * and stops at the first step that is new, unanswered or has no target. Never runs `submit`.
+ * After something was sent the old path is kept as it is, or `null` when it cannot be shown.
+ */
+export async function replayState(
+	definition: WorkflowDefinition,
+	saved: WorkflowState,
+	rules: Record<string, Rule> = {},
+): Promise<WorkflowState | null> {
+	const { version, start, steps } = definition;
+	if (saved.lock > 0) {
+		const shown = saved.path[0] === start && saved.path.every((id) => steps[id]);
+		return shown ? { ...saved, version } : null;
+	}
+	const path = [start];
+	let id = start;
+	while (saved.path.includes(id)) {
+		const step = steps[id];
+		const answered = id in saved.answers;
+		const passed = answered || (step.optional && id !== saved.step);
+		if (!step.next || step.submit || !passed) break;
+		let target: string;
+		try {
+			target = await findTarget(step.next, saved.answers, rules);
+		} catch {
+			break;
+		}
+		if (!steps[target] || path.includes(target)) break;
+		path.push(target);
+		id = target;
+	}
+	const answers = Object.fromEntries(
+		Object.entries(saved.answers).filter(([key]) => path.includes(key)),
+	);
+	return { ...saved, version, step: id, path, answers, lock: 0, done: false };
 }
 
 export interface WorkflowProgressItem {

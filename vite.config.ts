@@ -203,7 +203,10 @@ export default defineConfig({
 		port: Number(devEnv.DEV_SERVER_PORT) || 3001,
 		host: devEnv.DEV_SERVER_HOST || 'localhost',
 		proxy: Object.fromEntries(
-			['/api', '/property', '/document', '/llms.txt'].map((route) => [route, appOrigin]),
+			['/api', '/property', '/workflow/', '/document', '/llms.txt'].map((route) => [
+				route,
+				appOrigin,
+			]),
 		),
 	},
 	test: {
