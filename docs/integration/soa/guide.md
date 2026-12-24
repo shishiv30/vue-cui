@@ -33,6 +33,8 @@ SOA-08 is built: `listing/map.ts` returns `Listing`, `market/map.ts` returns `Ma
 
 SOA-09 is built: `test/soa.boundary.test.js` (words, imports, allow-list) runs with `npm test`; CI is `.github/workflows/test.yml`.
 
+SOA-10 is built: `test/soa.swap.test.js` and `test/stub-soa/`. Two leaks found and fixed: page rules of a listing (labels, area, geo) moved to `helpers/listing.ts`, and the school lookup of a school search to `server/utils/schoolPlace.ts`. What a new vendor still has to keep: [new-soa-guide](new-soa-guide.md).
+
 ## Rules while moving
 
 - Move first, improve later. No behavior change in SOA-04 to SOA-08.
