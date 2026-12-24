@@ -1405,7 +1405,7 @@
 	{
 		"name": "redirect: search with status",
 		"input": "/property/search?propertyStatus[]=sold&zoom=13",
-		"expected": "/property/search?propertyStatus[]=sold&zoom=13"
+		"expected": "/property/search/sold?zoom=13"
 	},
 	{
 		"name": "redirect: bare property with status",
@@ -1425,12 +1425,12 @@
 	{
 		"name": "redirect: old geo and status",
 		"input": "/property/mo/st.-louis?propertyStatus[]=sold",
-		"expected": "/property/mo/st.-louis/sold"
+		"expected": "/property/mo/st-louis/sold"
 	},
 	{
 		"name": "redirect: city-state form",
 		"input": "/property/austin-tx",
-		"expected": "/property/austin-tx"
+		"expected": "/property/tx/austin"
 	},
 	{
 		"name": "redirect: listing under geo",
@@ -1445,12 +1445,12 @@
 	{
 		"name": "redirect: listing under geo status",
 		"input": "/property/tx/austin/sold/detail_X",
-		"expected": "/property/detail_X"
+		"expected": "/property/detail_X/sold"
 	},
 	{
 		"name": "redirect: old detail form",
 		"input": "/property/detail/tx/austin/X?bed=2_",
-		"expected": "/property/detail_X"
+		"expected": "/property/detail_X?bed=2_"
 	},
 	{
 		"name": "redirect: old detail short",
@@ -1488,22 +1488,22 @@
 		"expected": "/geo?id=X"
 	},
 	{
-		"name": "redirect geo form (not wired): city/state",
+		"name": "redirect geo form: city/state",
 		"input": "austin/tx",
 		"expected": "/property/tx/austin"
 	},
 	{
-		"name": "redirect geo form (not wired): county-state",
+		"name": "redirect geo form: county-state",
 		"input": "san-mateo-county-ca",
 		"expected": "/property/ca/san-mateo_county"
 	},
 	{
-		"name": "redirect geo form (not wired): city-state/hood",
+		"name": "redirect geo form: city-state/hood",
 		"input": "san-mateo-ca/pacific-heights",
 		"expected": "/property/ca/san-mateo/pacific-heights_neighborhood"
 	},
 	{
-		"name": "redirect geo form (not wired): detail prefix",
+		"name": "redirect geo form: detail prefix",
 		"input": "detail/tx/austin",
 		"expected": "/property/tx/austin"
 	},

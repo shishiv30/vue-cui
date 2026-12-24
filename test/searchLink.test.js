@@ -192,11 +192,10 @@ describe('reading', () => {
 const EXCEPTIONS = {
 	'/property': 'no place and no `search`: not a search link',
 	'/property/sold': 'status without a place or `search`',
-	'/property/austin-tx': 'old city-state form, not a geo path',
 	'/property/tx/austin/detail_X?bed=2_': 'item under a geo (old form, 301 to the item)',
 	'/property/detail_X/': 'trailing slash is not written',
-	'/property/mo/st.-louis/sold': 'old geo characters are cleaned (`st-louis`)',
 	'/property/detail_X/search/sold?zoom=13': 'a box is all three or none: lone zoom dropped',
+	'/property/search/sold?zoom=13': 'a box is all three or none: lone zoom dropped',
 	'/property/tx/austin/sold?ne=30.3%2C-97.6&sw=30.2%2C-97.8&zoom=13':
 		'hand-typed box, rewritten with 4 decimals',
 	'/property/tx/austin?propertyStatus[]=rentals': 'bad status value is ignored',

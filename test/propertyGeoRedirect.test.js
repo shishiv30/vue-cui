@@ -1,55 +1,10 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-	appendPreservedQuery,
+	canonicalPropertyUrl,
 	getCanonicalPropertyGeoRedirectPath,
-	normalizePropertyPathCapture,
-	parseSoaCityStateSegment,
-	toNeighborhoodPathSegment,
-} from '../server/utils/propertyGeoRedirect.js';
-
-describe('normalizePropertyPathCapture', () => {
-	test('strips slashes', () => {
-		assert.equal(normalizePropertyPathCapture('/austin/tx/'), 'austin/tx');
-		assert.equal(normalizePropertyPathCapture('//foo//'), 'foo');
-	});
-});
-
-describe('parseSoaCityStateSegment', () => {
-	test('parses city-state tail', () => {
-		assert.deepEqual(parseSoaCityStateSegment('san-mateo-ca'), {
-			citySlug: 'san-mateo',
-			state: 'ca',
-		});
-		assert.deepEqual(parseSoaCityStateSegment('round-rock-tx'), {
-			citySlug: 'round-rock',
-			state: 'tx',
-		});
-	});
-	test('returns null without valid pattern', () => {
-		assert.equal(parseSoaCityStateSegment('tx'), null);
-		assert.equal(parseSoaCityStateSegment('austin'), null);
-	});
-});
-
-describe('toNeighborhoodPathSegment', () => {
-	test('adds _neighborhood suffix', () => {
-		assert.equal(toNeighborhoodPathSegment('pacific-heights'), 'pacific-heights_neighborhood');
-		assert.equal(toNeighborhoodPathSegment('neighborhoodxxxx'), 'neighborhoodxxxx_neighborhood');
-	});
-});
-
-describe('appendPreservedQuery', () => {
-	test('preserves query string', () => {
-		assert.equal(
-			appendPreservedQuery({ url: '/property/austin/tx?x=1' }, '/property/tx/austin'),
-			'/property/tx/austin?x=1',
-		);
-	});
-	test('no query unchanged', () => {
-		assert.equal(appendPreservedQuery({ url: '/property/x' }, '/property/y'), '/property/y');
-	});
-});
+} from '../helpers/routes/propertySpaRoutes.js';
+import { getGeoData, initialGeoData } from '../data/index.js';
 
 describe('getCanonicalPropertyGeoRedirectPath', () => {
 	test('city / state swap', () => {
@@ -91,5 +46,67 @@ describe('getCanonicalPropertyGeoRedirectPath', () => {
 	test('swap not applied when first segment is SOA city-state and second is state', () => {
 		// Avoid /property/tx/san-mateo-ca garbage: second segment is a state code
 		assert.equal(getCanonicalPropertyGeoRedirectPath('san-mateo-ca/tx'), null);
+	});
+});
+
+describe('canonicalPropertyUrl', () => {
+	const moves = (url, target) => {
+		assert.equal(canonicalPropertyUrl(url), target, url);
+		assert.equal(canonicalPropertyUrl(target), target, `second pass of ${url}`);
+	};
+
+	test('old forms move in one hop', () => {
+		moves('/property/search?propertyStatus[]=sold&zoom=13', '/property/search/sold?zoom=13');
+		moves('/property/austin-tx/rentals?b=1&a=2', '/property/tx/austin/rentals?b=1&a=2');
+		moves('/property/austin/tx?propertyStatus=sold&x=1', '/property/tx/austin/sold?x=1');
+		moves('/property/mo/st.-louis?propertyStatus[]=sold', '/property/mo/st-louis/sold');
+		moves('/property/tx/austin/sold/detail_X', '/property/detail_X/sold');
+		moves('/property/detail/tx/austin/X?bed=2_', '/property/detail_X?bed=2_');
+		moves('/property/san-mateo-county-ca', '/property/ca/san-mateo_county');
+	});
+
+	test('pages that are not a place stay', () => {
+		for (const url of [
+			'/property?propertyStatus[]=sold',
+			'/property/sitemap/tx',
+			'/property/trends/tx',
+			'/property/trends/tx/austin',
+			'/property/search/sold',
+		]) {
+			assert.equal(canonicalPropertyUrl(url), url);
+		}
+	});
+
+	test('every local geo path stays', async () => {
+		await initialGeoData();
+		const data = getGeoData();
+		const moved = [];
+		for (const key of ['state', 'county', 'city', 'zipcode', 'neighborhood']) {
+			assert.ok(data[key].length, key);
+			for (const { path } of data[key]) {
+				for (const tail of ['', '/sold', '/rentals?bed=2_', '/']) {
+					const url = `/property/${path}${tail}`;
+					if (canonicalPropertyUrl(url) !== url) moved.push(url);
+				}
+			}
+		}
+		assert.deepEqual(moved.slice(0, 10), []);
+	});
+
+	test('seeded urls: stable after one hop, never off site', () => {
+		const parts = ['', 'property', 'Property', 'tx', 'TX', 'austin', 'austin-tx', 'so-hi', 'az'];
+		parts.push('san-mateo-county-ca', 'st.-louis', 'detail', 'detail_X', 'search', 'sold');
+		parts.push('rentals', 'sitemap', 'trends', '..', '%2F%2Fevil.com', 'evil.com', "o'neil.(x)");
+		const queries = ['', '?propertyStatus[]=sold', '?propertyStatus=rental&id=a%2Fb', '?x=//evil'];
+		let seed = 7;
+		const pick = (list) => list[(seed = (seed * 48271) % 2147483647) % list.length];
+		for (let i = 0; i < 20000; i++) {
+			const path = Array.from({ length: 1 + (i % 5) }, () => pick(parts)).join('/');
+			const url = `${pick(['/property/', '/property/', '/', '//'])}${path}${pick(queries)}`;
+			const target = canonicalPropertyUrl(url);
+			if (target === url) continue;
+			assert.match(target, /^\/property(\/|\?|$)/, url);
+			assert.equal(canonicalPropertyUrl(target), target, url);
+		}
 	});
 });

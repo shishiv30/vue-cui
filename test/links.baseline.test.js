@@ -16,6 +16,7 @@ import {
 import {
 	canonicalPropertyUrl,
 	geoPathFromPath,
+	getCanonicalPropertyGeoRedirectPath,
 	listingSearchFromPath,
 	propertyListingHref,
 	searchCanonicalPath,
@@ -36,7 +37,6 @@ import {
 	getStatesForSitemap,
 	getZipcodesForSitemap,
 } from '../helpers/geo.ts';
-import { getCanonicalPropertyGeoRedirectPath } from '../server/utils/propertyGeoRedirect.ts';
 import { loadPropertySearchPageState } from '../server/utils/propertyPageState.ts';
 import property from '../server/controllers/property.ts';
 import { sitemapBreadcrumb } from '../server/page/sitemapUi.ts';
@@ -243,7 +243,7 @@ const REDIRECTS = {
 	'not property': '/geo?id=X',
 };
 addAll('redirect', canonicalPropertyUrl, REDIRECTS);
-addAll('redirect geo form (not wired)', getCanonicalPropertyGeoRedirectPath, {
+addAll('redirect geo form', getCanonicalPropertyGeoRedirectPath, {
 	'city/state': 'austin/tx',
 	'county-state': 'san-mateo-county-ca',
 	'city-state/hood': 'san-mateo-ca/pacific-heights',

@@ -1,5 +1,5 @@
 import { PROPERTY_FIELDS } from '../filter';
-import { cleanGeoPath } from '../geo.js';
+import { cleanGeoPath, isValidStateCode } from '../geo.js';
 import { buildLink } from '../searchLink';
 /**
  * Shared property SPA URL patterns for server routes and client Router.
@@ -147,42 +147,77 @@ export function searchCanonicalPath(geoPath: string, status = '') {
 }
 
 /**
- * Redirect target for old URLs (301), or the url itself.
+ * Old place forms → `/property/<geoPath>`, else null: `austin-tx` and `austin/tx` (city),
+ * `san-mateo-county-ca`, `san-mateo-ca/<neighborhood>`, and any of them after `detail/`.
+ * A path that starts with a state code is never read as an old form (`az/so-hi` is a real city).
+ */
+export function getCanonicalPropertyGeoRedirectPath(tail: string) {
+	const segments = String(tail || '')
+		.split('/')
+		.filter(Boolean);
+	const trimmed = segments[0] === 'detail';
+	if (trimmed) segments.shift();
+	const [first = '', second, more] = segments;
+	if (!first || more || /^(sitemap|trends|search|detail)$|^detail_/i.test(first)) return null;
+	const match = first.match(/^(.+?)(-county)?-([a-z]{2})$/i);
+	const named = match && isValidStateCode(match[3]) ? match : null;
+	let geoPath = '';
+	if (!second) {
+		if (named) geoPath = `${named[3]}/${named[1]}${named[2] ? '_county' : ''}`;
+	} else if (named && !named[2] && !isValidStateCode(second) && second !== 'detail') {
+		const hood = second.replace(/_neighborhood$/i, '').replace(/_/g, '-');
+		geoPath = `${named[3]}/${named[1]}/${hood}_neighborhood`;
+	} else if (!named && isValidStateCode(second) && !isValidStateCode(first)) {
+		geoPath = `${second}/${first}`;
+	}
+	if (geoPath) return `/property/${geoPath.toLowerCase()}`;
+	return trimmed ? `/property/${segments.join('/')}` : null;
+}
+
+/**
+ * Redirect target for old URLs (301), or the url itself. One hop: the target never redirects again.
  * A listing is always `/property/detail_<propertyId>`: geo-prefixed, `/property/detail/...` and `?id=` forms move there.
- * Search status moves from `?propertyStatus[]=` into the path (`/sold`, `/rentals`).
+ * Search: old place forms and characters are cleaned, and `?propertyStatus[]=` moves into the path
+ * (`/sold`, `/rentals`). Bare `/property` is the states list, so its query stays.
  */
 export function canonicalPropertyUrl(url: string) {
-	const [path, search = ''] = String(url || '').split('?');
+	const [, path, search = ''] = String(url || '').match(/^([^?]*)(?:\?([\s\S]*))?$/)!;
+	if (!/^\/property(\/|$)/i.test(path)) return url;
 	const params = new URLSearchParams(search);
+	const withQuery = (target: string, query: string) => (query ? `${target}?${query}` : target);
 	const legacy = path.match(/^\/property\/detail\/(?:[a-z]{2}\/[^/]+\/)?([^/]+)\/?$/i);
 	const listingId = legacy ? legacy[1] : listingIdFromPath(path);
-	const queryId = /^\/property(\/|$)/i.test(path) ? params.get('id') : null;
+	const queryId = params.get('id');
 	const id = listingId || queryId;
-	if (id && /^\/property(\/|$)/i.test(path)) {
-		// keep the search tail (`/search`, `/sold`) and query of a listing url
-		const tail = !legacy && listingSearchFromPath(path);
-		const target = tail ? propertyListingHref(id, tail) : propertyListingHref(id);
+	if (id) {
+		// keep the search tail (`/search`, `/sold`, also a status before the listing)
+		const tail = legacy ? null : listingSearchFromPath(path);
+		const status = tail?.status || (tail ? splitStatusFromGeoPath(path).status : '');
+		const target = propertyListingHref(id, { roam: tail?.roam, status });
 		if (target === path.replace(/\/$/, '')) return url;
 		if (queryId) params.delete('id');
-		const rest = queryId || tail ? params.toString() : '';
-		return `${target}${rest ? `?${rest}` : ''}`;
+		return withQuery(target, queryId ? params.toString() : search);
 	}
-	const status = params.get('propertyStatus[]') || params.get('propertyStatus') || '';
-	if (STATUS_PATH[status] && /^\/property\/[a-z]{2}(\/|$)/i.test(path)) {
+	const raw = path.slice('/property/'.length).replace(/\/+$/, '');
+	const split = splitStatusFromGeoPath(raw);
+	const oldForm = getCanonicalPropertyGeoRedirectPath(
+		// cleaned first, so `..` and symbol-only segments drop out in this hop
+		cleanGeoPath(split.geoPath),
+	)?.slice('/property/'.length);
+	const isPlace = !!oldForm || /^[a-z]{2}(\/|$)/i.test(split.geoPath);
+	// Old geo paths with `.` `'` `(` `)` or accents (`mo/st.-louis`) → clean path.
+	const geoPath = isPlace ? cleanGeoPath(oldForm ?? split.geoPath) : split.geoPath;
+	const queryStatus = params.get('propertyStatus[]') || params.get('propertyStatus') || '';
+	const moveStatus = (isPlace || geoPath === 'search') && Object.hasOwn(STATUS_PATH, queryStatus);
+	if (!moveStatus && geoPath === split.geoPath) return url;
+	if (moveStatus) {
 		params.delete('propertyStatus[]');
 		params.delete('propertyStatus');
-		const { geoPath } = splitStatusFromGeoPath(path.replace(/^\/property\//, ''));
-		const base = searchCanonicalPath(geoPath, status);
-		const rest = params.toString();
-		return `${base}${rest ? `?${rest}` : ''}`;
 	}
-	// Old geo paths with `.` `'` `(` `)` or accents (`/property/mo/st.-louis`) → clean path.
-	const geoMatch = path.match(/^\/property\/([a-z]{2}(?:\/.*)?)$/i);
-	if (geoMatch) {
-		const clean = `/property/${cleanGeoPath(geoMatch[1])}`;
-		if (clean !== path) return `${clean}${search ? `?${search}` : ''}`;
-	}
-	return url;
+	return withQuery(
+		searchCanonicalPath(geoPath, moveStatus ? queryStatus : split.status),
+		moveStatus ? params.toString() : search,
+	);
 }
 
 /**
