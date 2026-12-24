@@ -41,6 +41,8 @@ const config = {
 		? parseInt(process.env.DOCKER_PORT || '', 10) || 3002
 		: undefined,
 	corsOrigins: [] as string[],
+	/** Origins a guarded POST may come from. From config only, never the `Host` header. */
+	postOrigins: [] as string[],
 };
 
 config.corsOrigins = [
@@ -48,6 +50,10 @@ config.corsOrigins = [
 	config.devServerUrl,
 	...(config.dockerPort ? [`http://${config.domain || 'localhost'}:${config.dockerPort}`] : []),
 ];
+
+config.postOrigins = [appHost, ...(NODE_ENV === 'development' ? [config.devServerUrl] : [])].map(
+	(url) => new URL(url).origin,
+);
 
 console.log('[config] env APP_HOST:', process.env.APP_HOST ?? '(unset)');
 console.log('[config] env CDN_HOST:', process.env.CDN_HOST ?? '(unset)');
