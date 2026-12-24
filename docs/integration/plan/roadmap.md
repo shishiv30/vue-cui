@@ -43,8 +43,8 @@ Runs beside Phase 1. Independent of login and workflow.
 | LNK-02 | One filter format code                      | LNK-01                 | done   |
 | LNK-03 | `buildLink`, `parseLink`                    | LNK-02                 | done   |
 | LNK-04 | Move all callers                            | LNK-03                 | doing  |
-| GEO-01 | Address geo from POI, school, workplace     | —                      | todo   |
-| GEO-02 | Address to zip, city, county, state         | GEO-01                 | todo   |
+| GEO-01 | Address geo from POI, school, workplace     | —                      | done   |
+| GEO-02 | Address to zip, city, county, state         | GEO-01                 | done   |
 | GEO-03 | Point to places by boundary                 | boundary files shipped | todo   |
 | GEO-04 | `/api/geo/locate`, current location uses it | GEO-03                 | todo   |
 | GEO-05 | Search text: typed points and addresses     | GEO-02, GEO-04         | todo   |
@@ -91,7 +91,7 @@ Runs beside Phase 1. Independent of login and workflow.
 | WF-05 | Host component                       | WF-04                 | todo   |
 | WF-06 | Progress component                   | —                     | done   |
 | WF-07 | Animation and rule exception         | WF-05                 | todo   |
-| WF-08 | Keyboard, error text, loading button | —                     | todo   |
+| WF-08 | Keyboard, error text, loading button | —                     | done   |
 | WF-09 | Demo with mock data                  | WF-02, WF-05 to WF-08 | todo   |
 | WF-10 | SOA store                            | an SOA that offers it | later  |
 

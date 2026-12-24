@@ -1,4 +1,4 @@
-import type { Geo } from './types/geo.js';
+import type { Geo, GeoKind } from './types/geo.js';
 export const stateDict = {
 	AL: 'Alabama',
 	AK: 'Alaska',
@@ -164,7 +164,6 @@ export function getBoundaryKey(geo: any): string | null {
 	return parts.every(Boolean) ? [...parts, state].join('-') : null;
 }
 
-/** Approximate distance in degrees between two `{ lat, lng }` (equirectangular; fine for "nearby"). */
 export const KM_PER_MILE = 1.609344;
 const EARTH_RADIUS_M = 6371000;
 
@@ -184,7 +183,7 @@ export function metersBetween(a: LatLng, b: LatLng): number {
 
 export const milesBetween = (a: LatLng, b: LatLng) => metersBetween(a, b) / 1000 / KM_PER_MILE;
 
-/** Rough planar distance in degrees (sorting only). */
+/** Rough planar distance in degrees between two `{ lat, lng }` (equirectangular; sorting only). */
 export function geoDistance(a: any, b: any) {
 	const dLat = Number(a.lat) - Number(b.lat);
 	const dLng = (Number(a.lng) - Number(b.lng)) * Math.cos((Number(a.lat) * Math.PI) / 180);
@@ -395,7 +394,7 @@ function getAddressPath(address: any, city: any, state: any) {
 	// Remove "City" suffix if present for city
 	let cityName = city.replace(/\s+city$/i, '').trim();
 	let cityCode = geoSlug(cityName);
-	let addressCode = address.toLowerCase().replace(/\s+/g, '-');
+	let addressCode = geoSlug(address);
 	return `${stateCode}/${cityCode}/${addressCode}_address`;
 }
 
@@ -802,6 +801,147 @@ export function getGeoDisplayText(geo: any) {
 	return '';
 }
 
+/** A source row with a street position: school rows fit as they are. */
+export type AddressRow = {
+	street?: string;
+	city?: string;
+	state?: string;
+	zip?: string;
+	lat?: number | string;
+	lng?: number | string;
+	name?: string;
+};
+
+/**
+ * Row → `address` geo. No street: the zip geo, else the city geo, at the row's point (no `name`,
+ * which belongs to the address). Null without a state and a zip or city. Nothing is invented.
+ */
+export function toAddressGeo(row: AddressRow): Geo | null {
+	const state = String(row.state ?? '')
+		.trim()
+		.toUpperCase();
+	const city = String(row.city ?? '').trim();
+	const zip = String(row.zip ?? '').trim();
+	const street = String(row.street ?? '').trim();
+	const lat = toCoord(row.lat);
+	const lng = toCoord(row.lng);
+	const point = lat === undefined || lng === undefined ? {} : { lat, lng };
+	const base = { state, ...(city && { city }), ...(zip && { zipcode: zip }), ...point };
+	if (!state) {
+		return null;
+	}
+	if (city && geoSlug(street)) {
+		return toPageGeo({ ...base, type: geoType.address, address: street, name: row.name });
+	}
+	const zipcode = zip.match(/^\d{5}/)?.[0];
+	if (zipcode) {
+		return toPageGeo({ ...base, type: geoType.zipcode, zipcode });
+	}
+	return city ? toPageGeo({ ...base, type: geoType.city, zipcode: '' }) : null;
+}
+
+const toCoord = (value: unknown) =>
+	value == null || value === '' || !isFinite(Number(value)) ? undefined : Number(value);
+
+/** How high a geo kind is; `geoAt` only goes up, so zip and neighborhood are not parents of each other. */
+const GEO_RANK: Record<GeoKind, number> = {
+	address: 0,
+	school: 0,
+	zipcode: 1,
+	neighborhood: 1,
+	city: 2,
+	county: 3,
+	state: 4,
+};
+
+/** City record by name (`salt lake` from a path → `Salt Lake City`); the county picks between twins. */
+function findCity(data: any, state: string, name: string, county?: string) {
+	const inState = data?.city?.filter((item: any) => item.state === state) ?? [];
+	const named = (want: string) => inState.filter((item: any) => geoSlug(item.city) === want);
+	let found = named(geoSlug(name));
+	if (!found.length) {
+		found = named(`${geoSlug(name)}-city`);
+	}
+	return (
+		found.find((item: any) => county && countyKeyOf(item.county) === countyKeyOf(county)) ||
+		found[0]
+	);
+}
+
+/** County record by upstream id, else by name; a short name means the county, not the city. */
+function findCounty(data: any, state: string, name?: string, id?: number) {
+	const inState = data?.county?.filter((item: any) => item.state === state) ?? [];
+	const byId = id && inState.find((item: any) => item.countyId === id);
+	if (byId || !name) {
+		return byId || undefined;
+	}
+	const want = geoSlug(name);
+	const short = inState.filter((item: any) => geoSlug(item.countyCode) === want);
+	return (
+		inState.find((item: any) => geoSlug(item.county) === want) ||
+		short.find((item: any) => !/ city$/i.test(item.county)) ||
+		short[0]
+	);
+}
+
+/**
+ * The parent of `geo` of that kind, or null (also for the same or a lower kind). Names come from
+ * the geo's own fields, then from `data` (`getGeoData()`), which also gives the parent's position.
+ * The city is the geo's own, not the zip's main city.
+ */
+export function geoAt(geo: Geo | null | undefined, kind: GeoKind, data?: any): Geo | null {
+	if (!geo?.state || !(GEO_RANK[kind] > GEO_RANK[geo.type])) {
+		return null;
+	}
+	const state = geo.state.toUpperCase();
+	const zip =
+		geo.zipcode &&
+		data?.zipcode?.find((item: any) => item.state === state && item.zipcode === geo.zipcode);
+	const cityName: string | undefined = geo.city || zip?.city;
+	const city = cityName ? findCity(data, state, cityName, geo.county || zip?.county) : undefined;
+	// GEO-03: a name still missing here is read from the boundaries holding `geo.lat` / `geo.lng`.
+	const countyName: string | undefined = geo.county || zip?.county || city?.county;
+	const county = findCounty(data, state, countyName, geo.county ? undefined : zip?.countyId);
+
+	let record: any;
+	let fields: Record<string, any> | null = null;
+	if (kind === geoType.state) {
+		record = data?.state?.find((item: any) => item.state === state);
+		fields = {};
+	} else if (kind === geoType.county && countyName) {
+		record = county;
+		fields = { county: county?.county || countyName };
+	} else if (kind === geoType.city && cityName) {
+		record = city;
+		fields = { city: city?.city || cityName, county: city?.county || geo.county };
+	} else if (kind === geoType.zipcode && geo.zipcode) {
+		record = zip;
+		const zipCounty = zip && findCounty(data, state, zip.county, zip.countyId)?.county;
+		fields = { zipcode: geo.zipcode, city: cityName, county: zipCounty || geo.county };
+	} else if (kind === geoType.neighborhood && geo.neighborhood && cityName) {
+		const path = getNeighborhoodPath(geo.neighborhood, city?.city || cityName, state);
+		record = data?.neighborhood?.find((item: any) => item.path === path);
+		fields = {
+			neighborhood: record?.neighborhood || geo.neighborhood,
+			city: record?.city || city?.city || cityName,
+			county: city?.county || geo.county,
+		};
+	}
+	if (!fields) {
+		return null;
+	}
+	const parent = toPageGeo({
+		...fields,
+		type: kind,
+		state,
+		name: record?.name,
+		lat: toCoord(record?.lat),
+		lng: toCoord(record?.lng),
+	});
+	// A renamed twin city has its own path (`ca/lakeside-kern`), not one built from the city name.
+	return parent && record?.path ? { ...parent, path: record.path } : parent;
+}
+
 /**
  * Build UI geo model from SOA Pure listing `address`.
  * @param {Record<string, unknown>|null|undefined} address
@@ -839,9 +979,11 @@ export function mapAddressToGeo(address: any) {
 		geo.lng = lng;
 	}
 	if (street && city) {
-		geo.address = street;
-		geo.type = geoType.address;
-	} else if (city) {
+		const { lat, lng } = geo;
+		const found = toAddressGeo({ street, city, state, zip: zipcode, lat, lng });
+		return { ...(county && { county }), ...found };
+	}
+	if (city) {
 		geo.type = geoType.city;
 	} else {
 		geo.type = geoType.state;
@@ -904,18 +1046,4 @@ export function mapGeoToSOAPath(geo: any) {
 	throw new Error(
 		'No valid geo data provided. Must include at least state, or city, county, zipcode, or neighborhood with state.',
 	);
-}
-
-/**
- * Maps our geo path format to SOA API format
- * @param {string} geoPath - Our geo path format (e.g., "tx/round-rock")
- * @returns {string} - SOA API path format (e.g., "round-rock-ca/")
- */
-export function mapGeoPathToSOAPath(geoPath: any) {
-	if (!geoPath) {
-		throw new Error('Path is required');
-	}
-
-	const geo = getGeoByPath(geoPath);
-	return mapGeoToSOAPath(geo);
 }

@@ -3,43 +3,6 @@
  * Transform path strings between formats — e.g. our geo slug paths vs SOA API paths.
  * For prefixing paths with appHost or cdnHost at render time, use helpers/url.js.
  */
-import { getGeoByPath } from './geo.js';
-import { geoType } from './geo.js';
-
-/**
- * Maps our geo path format to SOA API format
- * @param {string} ourPath - Our geo path format (e.g., "tx/round-rock")
- * @returns {string} - SOA API path format (e.g., "round-rock-tx/")
- */
-export function mapGeoPathToSOAPath(ourPath: any) {
-	if (!ourPath) {
-		throw new Error('Path is required');
-	}
-
-	const geo = getGeoByPath(ourPath);
-	if (!geo || !geo.type) {
-		throw new Error('Invalid geo path');
-	}
-
-	switch (geo.type) {
-		case geoType.state:
-			return `${geo.state}/`;
-		case geoType.city:
-			return `${geo.city.toLowerCase().replace(/\s+/g, '-')}-${geo.state.toLowerCase()}/`;
-		case geoType.county:
-			return `${geo.county.toLowerCase().replace(/\s+/g, '-')}-county-${geo.state.toLowerCase()}/`;
-		case geoType.zipcode:
-			return `${geo.state.toLowerCase()}/${geo.zipcode}/`;
-		case geoType.neighborhood:
-			return `${geo.city
-				.toLowerCase()
-				.replace(/\s+/g, '-')}-${geo.state.toLowerCase()}/${geo.neighborhood
-				.toLowerCase()
-				.replace(/\s+/g, '-')}/`;
-		default:
-			throw new Error(`Unsupported geo type: ${geo.type}`);
-	}
-}
 
 /**
  * Maps SOA API path format back to our geo path format
