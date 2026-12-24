@@ -22,8 +22,8 @@ Asked when the sub-project starts. The recommendation comes first. Move an answe
 
 ## Account
 
-- [ ] Test accounts and Google client id: who provides them? **Blocks ACC-01**
-- [ ] Approve the package `google-auth-library`? Yes (recommended) / No, then no Google login
+- [x] Test accounts: the user tests by hand and may give accounts later (user, 2026-12-24)
+- [ ] Google login and `google-auth-library`: later (user, 2026-12-24)
 - [ ] Google email matches an existing account: prove ownership first (recommended) / connect automatically
 - [ ] Default after email: code (recommended) / password
 - [ ] Show "use Google" after a failed password? Yes, rate limited (recommended) / never say it
@@ -36,11 +36,12 @@ Asked when the sub-project starts. The recommendation comes first. Move an answe
 
 ## Production
 
+- [ ] How many proxies stand before Node? Later (user, 2026-12-24). Roadmap API-06
 - [x] Shared session store: not now. One server, sessions in memory (user, 2026-12-24)
 
 ## Apps
 
-- [ ] Rates service: which host, and does it accept our key? **Blocks APP-04, APP-05**
+- [ ] Rates service: which host, and does it accept our key? Later. Our own API comes first (user, 2026-12-24)
 - [x] Value service forbids showing its value: not used. We compute our own estimate in the browser (user, 2026-12-24)
 
 Business questions are in each app doc under "Decide at kickoff": [lead](../apps/lead.md), [valuation](../apps/valuation.md), [rates](../apps/rates.md), [homeowner](../apps/homeowner.md). Platform questions: [tracking](../platform/tracking.md), [experiments](../platform/experiments.md).
