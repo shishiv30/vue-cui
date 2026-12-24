@@ -2,7 +2,7 @@
 
 Connect the site to an SOA behind one simple API, then build login, workflows and business apps on it.
 
-**Current stage: code started, SOA-01 and SOA-03 to SOA-06 done.** Started 2026-12-23.
+**Current stage: code started, SOA-01, SOA-03 to SOA-06 and LNK-01 done.** Started 2026-12-23.
 
 ## Status
 
@@ -46,8 +46,8 @@ Rules:
 | [SOA inventory: what leaks today](soa/inventory.md)       | approved | n/a   |
 | [SOA isolation: build guide](soa/guide.md)                | approved | doing |
 | [How to connect a new SOA](soa/new-soa-guide.md)          | approved | todo  |
-| [Links and filters: standard](links/standard.md)          | review   | todo  |
-| [Links and filters: build guide](links/guide.md)          | review   | todo  |
+| [Links and filters: standard](links/standard.md)          | approved | todo  |
+| [Links and filters: build guide](links/guide.md)          | approved | doing |
 | [Geo model: design](geo/design.md)                        | review   | todo  |
 | [Geo model: build guide](geo/guide.md)                    | review   | todo  |
 | [Geo reference: APIs and functions](geo/reference.md)     | review   | todo  |

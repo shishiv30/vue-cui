@@ -1,8 +1,8 @@
 # Links and filters: standard
 
-| Doc    | Build | Owner                 | Depends on                     | Updated    |
-| ------ | ----- | --------------------- | ------------------------------ | ---------- |
-| review | todo  | application-developer | [geo design](../geo/design.md) | 2026-12-23 |
+| Doc      | Build | Owner                 | Depends on                     | Updated    |
+| -------- | ----- | --------------------- | ------------------------------ | ---------- |
+| approved | todo  | application-developer | [geo design](../geo/design.md) | 2026-12-23 |
 
 One rule for every search link, for every content type. Tasks: LNK-* in the [roadmap](../plan/roadmap.md). Steps: [guide](guide.md).
 

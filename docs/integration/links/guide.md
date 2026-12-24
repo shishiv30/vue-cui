@@ -1,8 +1,8 @@
 # Links and filters: build guide
 
-| Doc    | Build | Owner                 | Depends on              | Updated    |
-| ------ | ----- | --------------------- | ----------------------- | ---------- |
-| review | todo  | application-developer | [standard](standard.md) | 2026-12-23 |
+| Doc      | Build | Owner                 | Depends on              | Updated    |
+| -------- | ----- | --------------------- | ----------------------- | ---------- |
+| approved | doing | application-developer | [standard](standard.md) | 2026-12-23 |
 
 One step per commit. Run `npm test`, `npm run eval:geo -- --compare` and `npm run build:vite` every time.
 
@@ -16,6 +16,21 @@ One step per commit. Run `npm test`, `npm run eval:geo -- --compare` and `npm ru
 | LNK-06 | Drill: a small second content type with mock data, in tests only                               | No change in parser, geo or link code                    |
 
 LNK-02 goes before SOA-07: both change the filter values.
+
+LNK-01 is built: `test/links.baseline.test.js` checks 227 links in `test/fixtures/links.json`. Change them only on purpose: `UPDATE_LINKS=1 npx tsx --test test/links.baseline.test.js`, then read the diff. Not covered, because the link is built inside a page file or needs the upstream: `Property.vue`, `GeoCanvas.vue`, `Home.vue`, `PageHeader.vue`, `router.ts`, `server/routes/api.ts`, `server/controllers/property.ts`. Check these by hand in LNK-04.
+
+## Found while recording (kept as they are today)
+
+| Today                                                                                  | Fix in |
+| -------------------------------------------------------------------------------------- | ------ |
+| School links drop "City" from a real name: `ok/oklahoma`, not `ok/oklahoma-city`       | LNK-04 |
+| `propertyStatus[]=sold` on `/property` or `/property/search` gets no 301               | LNK-04 |
+| An old place plus an old status needs two 301s                                         | LNK-04 |
+| `/property/tx/austin/sold/detail_X` loses `sold`; `/property/detail/…` loses its query | LNK-04 |
+| `getCanonicalPropertyGeoRedirectPath` is not used: `/property/austin-tx` gets no 301   | LNK-04 |
+| The default `order=desc` is written; a range with min above max is kept                | LNK-02 |
+
+Each fix changes a recorded link, so it is its own commit after the move, never part of it.
 
 ## Callers to move
 
