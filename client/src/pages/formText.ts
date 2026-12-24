@@ -10,6 +10,7 @@ export const ERROR_TEXT: Record<ErrorCode, string> = {
 	login_required: 'Sign in again.',
 	not_allowed: "You can't do that.",
 	not_found: 'Not found.',
+	not_activated: 'Check your email to activate your account.',
 	already_exists: 'An account already exists. Sign in instead.',
 	use_google: 'This account uses Google sign-in, not ready here yet. Use an email code.',
 	conflict: 'This changed somewhere else. Reload and try again.',

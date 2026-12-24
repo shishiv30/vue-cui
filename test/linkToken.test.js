@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import express from 'express';
 import config from '../server/config.ts';
-import linkToken from '../server/middleware/linkToken.ts';
+import linkToken, { withLinkQuery } from '../server/middleware/linkToken.ts';
 import session from '../server/middleware/session.ts';
 
 const TOKEN = 'tok1-secret-abc';
@@ -50,6 +50,18 @@ test('`reset` is cut like `token`', async () => {
 	assert.equal(text.includes(TOKEN), false);
 	assert.deepEqual(JSON.parse(text).query, {});
 	assert.equal(response.headers.get('referrer-policy'), 'no-referrer');
+});
+
+test('`active` too, and a server redirect keeps what was cut', async () => {
+	const response = await fetch(`http://127.0.0.1:${server.address().port}/?active=${TOKEN}&b=2`, {
+		headers: { 'User-Agent': 'Mozilla/5.0 Chrome/140.0 Safari/537.36' },
+	});
+	const body = await response.json();
+	assert.deepEqual(body.query, { b: '2' });
+	const res = { locals: { linkQuery: 'active=x1' } };
+	assert.equal(withLinkQuery(res, '/property'), '/property?active=x1');
+	assert.equal(withLinkQuery(res, '/property?a=1'), '/property?a=1&active=x1');
+	assert.equal(withLinkQuery({ locals: {} }, '/property'), '/property');
 });
 
 test('the app mounts it before the session, and keeps its referrer policy', () => {

@@ -66,21 +66,21 @@ Runs beside Phase 1. Independent of login and workflow.
 
 ## Phase 3: Account ([guide](../account/guide.md))
 
-| Task   | What                           | Needs                                     | Status |
-| ------ | ------------------------------ | ----------------------------------------- | ------ |
-| ACC-01 | Verify the user service        | the user tests by hand (2026-12-24)       | later  |
-| ACC-02 | Validation rules, header user  | —                                         | done   |
-| ACC-03 | `me`, logout, first paint      | API-01 to API-04                          | done   |
-| ACC-04 | Login and signup dialog        | ACC-02, ACC-03                            | done   |
-| ACC-05 | Forgot, reset, change password | the upstream call that changes a password | doing  |
-| ACC-06 | Email code and link            | ACC-04                                    | done   |
-| ACC-07 | SMS code                       | ACC-06                                    | done   |
-| ACC-08 | Google                         | ACC-04, user decides later                | later  |
-| ACC-09 | Account page                   | ACC-04                                    | done   |
-| ACC-10 | Favorites                      | ACC-09                                    | done   |
-| ACC-11 | Saved searches                 | ACC-09                                    | done   |
-| ACC-12 | Security review                | ACC-05 to ACC-11                          | done   |
-| ACC-13 | Apple login                    | user decision                             | later  |
+| Task   | What                                       | Needs                               | Status |
+| ------ | ------------------------------------------ | ----------------------------------- | ------ |
+| ACC-01 | Verify the user service                    | the user tests by hand (2026-12-24) | later  |
+| ACC-02 | Validation rules, header user              | —                                   | done   |
+| ACC-03 | `me`, logout, first paint                  | API-01 to API-04                    | done   |
+| ACC-04 | Login and signup dialog                    | ACC-02, ACC-03                      | done   |
+| ACC-05 | Forgot, reset, change password, activation | ACC-04                              | done   |
+| ACC-06 | Email code and link                        | ACC-04                              | done   |
+| ACC-07 | SMS code                                   | ACC-06                              | done   |
+| ACC-08 | Google                                     | ACC-04, user decides later          | later  |
+| ACC-09 | Account page                               | ACC-04                              | done   |
+| ACC-10 | Favorites                                  | ACC-09                              | done   |
+| ACC-11 | Saved searches                             | ACC-09                              | done   |
+| ACC-12 | Security review                            | ACC-05 to ACC-11                    | done   |
+| ACC-13 | Apple login                                | user decision                       | later  |
 
 ## Phase 4: Workflow ([guide](../workflow/guide.md))
 

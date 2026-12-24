@@ -2,25 +2,17 @@
 import { searchFilter } from '../../../helpers/filter.js';
 import { parseLink, getSearchUrlByLink } from '../../../helpers/searchLink.js';
 import type { Favorite, Profile, SavedSearch, SessionUser } from '../../../helpers/types/user.js';
-import { getSearchHousePayload, toListing, toSoaFilter } from '../listing/map.js';
-import { SOLD_PREFIX } from './enums.js';
+import { getSearchHousePayload, toSoaFilter } from '../listing/map.js';
+import { CRITERIA_FLAGS, CRITERIA_INTEGERS, CRITERIA_NUMBERS, SOLD_PREFIX } from './enums.js';
 
 const text = (value: unknown) =>
 	typeof value === 'string' || typeof value === 'number' ? String(value) || null : null;
 
-/** A list answer: the list itself or one in a wrapper. Anything else → null. */
+/** A list answer: the list itself, or the list it holds (beside a count). Else null. */
 export function toRows(raw: any): any[] | null {
 	if (raw == null) return [];
-	const rows = [
-		raw,
-		raw.data,
-		raw.content,
-		raw.items,
-		raw.list,
-		raw.favorites,
-		raw.savedSearches,
-	].filter(Array.isArray);
-	return rows[0] ?? null;
+	if (Array.isArray(raw)) return raw;
+	return typeof raw === 'object' ? (Object.values(raw).find(Array.isArray) ?? null) : null;
 }
 
 /** A user view or a login answer. Without an id there is no user. */
@@ -43,22 +35,16 @@ export function toProfile(raw: any): Profile | null {
 	};
 }
 
-/** A row may be a listing, or hold one. A listing that cannot be read leaves the id. */
-export function toFavorite(row: any): Favorite | null {
-	const raw = row?.listing ?? row?.property ?? row;
-	let listing = null;
-	try {
-		listing = raw?.listingStatus ? toListing(raw) : null;
-	} catch {
-		// not the listing shape we know
-	}
-	const propertyId =
-		listing?.propertyId ?? text(row?.propertyId ?? raw?.mlsPublicRecordAssociation?.id);
-	return propertyId ? { propertyId, listing } : null;
+/** `{ favorites: [{ propertyId, … }] }` -> ids; the listings are loaded apart. */
+export function toFavorites(raw: any): Favorite[] | null {
+	if (!Array.isArray(raw?.favorites)) return null;
+	return raw.favorites
+		.map((row: any) => ({ propertyId: text(row?.propertyId), listing: null }))
+		.filter((item: any) => item.propertyId);
 }
 
 export function toSavedSearch(row: any): SavedSearch | null {
-	const searchId = text(row?.searchId ?? row?.savedSearchId ?? row?.id);
+	const searchId = text(row?.searchID ?? row?.searchId ?? row?.savedSearchId ?? row?.id);
 	if (!searchId) return null;
 	return {
 		searchId,
@@ -67,20 +53,43 @@ export function toSavedSearch(row: any): SavedSearch | null {
 	};
 }
 
-/** `url`: a search link of ours (`getSearchUrlByLink`). The criteria: page 1, no sort. */
-export function toSoaSavedSearch(userId: string, name: string, url: string) {
+function toGeoCriteria(geo: any, hasBox: boolean) {
+	if (geo?.type === 'school') return { input: geo.schoolId, searchType: 'SCHOOL' };
+	const { input, searchType } = getSearchHousePayload(geo);
+	if (input) {
+		const street = geo?.type === 'address' && geo.address ? `${geo.address} ` : '';
+		return { input: `${street}${input}`, searchType };
+	}
+	return hasBox ? { searchType: 'RECTANGLE', isHomeRoam: true } : {};
+}
+
+/** Our filter and place in `SavedSearchCriteria`. What it has no field for stays in our url. */
+export function toSoaCriteria(url: string) {
 	const { geo, filter, box } = parseLink(url)!;
 	const { sort, order, size, index, ...wanted } = searchFilter(filter);
-	const criteria = getSearchHousePayload(geo, {
-		...toSoaFilter({ ...wanted, ...(box && { box }) }),
-		pageSize: 50,
-		pageIndex: 1,
-	});
-	const sold = wanted.propertyStatus === 'sold';
+	const source: Record<string, any> = toSoaFilter({ ...wanted, ...(box && { box }) });
+	const criteria: Record<string, unknown> = toGeoCriteria(geo, !!box);
+	for (const name of CRITERIA_INTEGERS) {
+		if (Number.isFinite(source[name])) criteria[name] = Math.round(source[name]);
+	}
+	for (const name of CRITERIA_NUMBERS) {
+		if (Number.isFinite(source[name])) criteria[name] = source[name];
+	}
+	for (const name of CRITERIA_FLAGS) {
+		if (source[name]) criteria[name] = 1;
+	}
+	if (source.propertyTypes) criteria.propertyTypes = source.propertyTypes;
+	if (source.searchPropertyStatus) criteria.searchPropertyStatus = source.searchPropertyStatus;
+	if (source.searchPropertyStatus === 'FOR_RENT') criteria.isRental = 1;
+	return { ...criteria, pageIndex: 1, maxCountPerPage: 50 };
+}
+
+/** `url`: a search link of ours (`getSearchUrlByLink`). */
+export function toSoaSavedSearch(name: string, url: string) {
+	const sold = parseLink(url)!.filter.propertyStatus === 'sold';
 	return {
-		userId,
 		searchName: sold ? `${SOLD_PREFIX}${name}` : name,
-		savedSearchCriteria: criteria,
+		savedSearchCriteria: toSoaCriteria(url),
 		url,
 		checkDuplicate: true,
 	};

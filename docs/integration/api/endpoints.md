@@ -8,22 +8,26 @@ Status here is per endpoint: `todo`, `doing`, `done`, `accepted`, `later`. "Upst
 
 ## Account
 
-| Endpoint                    | Send                                           | Get back         | Upstream today                           | Status |
-| --------------------------- | ---------------------------------------------- | ---------------- | ---------------------------------------- | ------ |
-| `POST /api/login`           | `email, password`                              | `user`           | `/authentication`                        | doing  |
-| `POST /api/signup`          | `email, password, firstName, lastName, phone?` | `user`           | `/users`                                 | doing  |
-| `POST /api/logout`          | —                                              | `ok`             | none, session only                       | done   |
-| `GET /api/me`               | —                                              | `user` or `null` | none, session only                       | done   |
-| `POST /api/login/google`    | `credential`                                   | `user`           | `/social/secure/login/v2`                | todo   |
-| `POST /api/login/apple`     | —                                              | `user`           | not checked                              | later  |
-| `POST /api/code/send`       | `channel` (`email` or `phone`), `email`        | `ok`             | `/email/otp`, `/phone/otp`               | doing  |
-| `POST /api/code/verify`     | `channel, email, code`                         | `user`           | `/email/otp/verify`, `/phone/otp/verify` | doing  |
-| `POST /api/code/link`       | `token`                                        | `user`           | `/email/otp/token/verify`                | doing  |
-| `POST /api/password/forgot` | `email`                                        | `ok`             | `/email/reset-password`                  | doing  |
-| `POST /api/password/reset`  | `token, password`                              | `ok`             | `/tokens/{token}/password`               | doing  |
-| `POST /api/password/change` | `oldPassword, password`                        | `ok`             | no known call: answers `unavailable`     | doing  |
-| `GET /api/profile/get`      | —                                              | `profile`        | `/users/{id}/info`                       | doing  |
-| `POST /api/profile/save`    | changed fields                                 | `profile`        | `/users/{id}`                            | doing  |
+| Endpoint                     | Send                                           | Get back         | Upstream today                             | Status |
+| ---------------------------- | ---------------------------------------------- | ---------------- | ------------------------------------------ | ------ |
+| `POST /api/login`            | `email, password`                              | `user`           | `/authentication`                          | doing  |
+| `POST /api/signup`           | `email, password, firstName, lastName, phone?` | `user`           | `/users`                                   | doing  |
+| `POST /api/logout`           | —                                              | `ok`             | none, session only                         | done   |
+| `GET /api/me`                | —                                              | `user` or `null` | none, session only                         | done   |
+| `POST /api/login/google`     | `credential`                                   | `user`           | `/social/secure/login/v2`                  | todo   |
+| `POST /api/login/apple`      | —                                              | `user`           | not checked                                | later  |
+| `POST /api/code/send`        | `channel` (`email` or `phone`), `email`        | `ok`             | `/email/otp`, `/phone/otp`                 | doing  |
+| `POST /api/code/verify`      | `channel, email, code`                         | `user`           | `/email/otp/verify`, `/phone/otp/verify`   | doing  |
+| `POST /api/code/link`        | `token`                                        | `user`           | `/email/otp/token/verify`                  | doing  |
+| `POST /api/password/forgot`  | `email`                                        | `ok`             | `/email/reset-password`                    | doing  |
+| `POST /api/password/reset`   | `token, password`                              | `ok`             | `/tokens/{token}/password`                 | doing  |
+| `POST /api/password/change`  | —                                              | `ok`             | `/email/reset-password`, the session email | doing  |
+| `POST /api/account/activate` | `token`                                        | `ok`             | `/tokens/{token}/activation`               | doing  |
+| `POST /api/activation/send`  | —                                              | `ok`             | `/email/activation`, the session account   | doing  |
+| `GET /api/profile/get`       | —                                              | `profile`        | `/users/{id}/info`                         | doing  |
+| `POST /api/profile/save`     | changed fields                                 | `profile`        | `/users/{id}`                              | doing  |
+
+`login` and `signup` answer `not_activated` for an account that waits for activation.
 
 `user` is `{ firstName }` and nothing private. `profile` is only for the account page.
 

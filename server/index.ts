@@ -19,7 +19,7 @@ const DOCUMENT_PAGES: Record<string, string> = {
 /** Never indexed. */
 const PRIVATE_PATHS = ['/account', '/geo/console'];
 import session from './middleware/session.js';
-import linkToken from './middleware/linkToken.js';
+import linkToken, { withLinkQuery } from './middleware/linkToken.js';
 import geo from './middleware/geo.js';
 import { searchGeoByPoint } from './utils/searchGeoByPoint.js';
 import router from './routes/index.js';
@@ -111,7 +111,8 @@ app.get('/document.html', (_req, res) => {
 app.use(async (req, res, next) => {
 	const canonical = canonicalPropertyUrl(req.originalUrl || req.url);
 	if (canonical !== (req.originalUrl || req.url)) {
-		res.redirect(301, canonical);
+		// 302 with a one-time value: no browser may remember that address.
+		res.redirect(res.locals.linkQuery ? 302 : 301, withLinkQuery(res, canonical));
 		return;
 	}
 	const pagePath = req.path.replace(/\/+$/, '') || '/';
@@ -144,7 +145,7 @@ app.use(async (req, res, next) => {
 		return;
 	}
 	if (propertyPage && propertyPage.action === 'redirect') {
-		res.redirect(301, '/property/sitemap');
+		res.redirect(res.locals.linkQuery ? 302 : 301, withLinkQuery(res, '/property/sitemap'));
 		return;
 	}
 	try {

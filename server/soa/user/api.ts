@@ -1,22 +1,24 @@
 /**
- * User SOA. Contract: docs/api/user.md, not verified on a live server, so answers are read
- * loosely and anything unexpected is `unavailable`.
+ * User SOA. Contract: docs/api/user.md (matches the API definition, never run), so answers are
+ * read loosely and anything unexpected is `unavailable`.
  */
 import { fail, ok, type ErrorCode, type Result } from '../../../helpers/types/result.js';
 import type {
 	CodeChannel,
 	Favorite,
 	NewUser,
+	PendingActivation,
 	Profile,
 	ProfileChanges,
 	SavedSearch,
 	SessionUser,
 } from '../../../helpers/types/user.js';
 import { logStep } from '../../utils/requestLog.js';
+import { searchListingById } from '../listing/api.js';
 import { callUserService, type CallOptions } from './call.js';
-import { FAVORITE_TYPE, NEW_USER_ROLE } from './enums.js';
+import { FAVORITE_LIMIT, FAVORITE_TYPE, NEW_USER_ROLE, SAVED_SEARCH_PAGE } from './enums.js';
 import {
-	toFavorite,
+	toFavorites,
 	toProfile,
 	toRows,
 	toSavedSearch,
@@ -28,19 +30,32 @@ const all = (status: ErrorCode, codes = [400, 401, 403, 404]) =>
 	Object.fromEntries(codes.map((code) => [code, status]));
 const id = encodeURIComponent;
 
+const isRefused = (data: any) => data?.result === false || data?.sent === false;
+
+/** `{ result: false }` or `{ sent: false }` is a failure, whatever the status. */
 async function send(
 	method: 'POST' | 'PUT' | 'DELETE',
 	path: string,
 	options?: CallOptions,
+	refused: ErrorCode = 'unavailable',
 ): Promise<Result<void>> {
 	const result = await callUserService(method, path, options);
-	return result.ok ? ok(undefined) : result;
+	if (!result.ok) return result;
+	return isRefused(result.data) ? fail(refused) : ok(undefined);
 }
 
-/** For "forgot" and "send code": an unknown email answers like a known one. */
+/**
+ * For "send me an email or a code": an unknown user answers like a known one, so neither a
+ * refusing status nor `false` may show.
+ */
 async function sendQuietly(method: 'POST' | 'PUT', path: string, body: object) {
-	const result = await send(method, path, { body, statuses: all('not_found') });
-	return !result.ok && result.error.code === 'not_found' ? ok(undefined) : result;
+	// 422: no verified phone to text.
+	const statuses = all('not_found', [400, 401, 403, 404, 422]);
+	const result = await callUserService(method, path, { body, statuses });
+	if (!result.ok) return result.error.code === 'not_found' ? ok(undefined) : result;
+	// The step name only: no value of the answer is logged.
+	if (isRefused(result.data)) logStep('soa.user.send.refused');
+	return ok(undefined);
 }
 
 /** Fails closed: only `authenticated: true` signs anyone in. */
@@ -55,50 +70,72 @@ function readUser(raw: any, refused: ErrorCode, email?: string): Result<SessionU
 	return user ? ok(user) : fail('unavailable');
 }
 
+export const sendActivation = (userId: string) =>
+	sendQuietly('PUT', '/email/activation', { id: userId });
+
+/** Not activated: the id from the answer, for the activation email only. */
+function toPending(view: any): Result<PendingActivation> | null {
+	return view?.activated === false && view.id ? ok({ activationId: String(view.id) }) : null;
+}
+
 export async function searchUserByPassword(
 	email: string,
 	password: string,
-): Promise<Result<SessionUser>> {
+): Promise<Result<SessionUser | PendingActivation>> {
 	const result = await callUserService('POST', '/authentication', {
-		body: { name: email, email, password },
+		body: { email, password },
 		statuses: all('wrong_login'),
 	});
 	if (!result.ok) return result;
 	const raw = result.data;
-	if (raw?.authenticated === false && raw.googleConnected) return fail('use_google');
+	if (raw?.authenticated === false && raw.baseUserInfo?.googleConnected) {
+		return fail('use_google');
+	}
 	const user = readUser(raw, 'wrong_login', email);
-	const inactive = (raw?.baseUserInfo ?? raw)?.activated === false;
-	return user.ok && inactive ? fail('not_allowed') : user;
+	// Only a right password tells that the account waits for activation.
+	return (user.ok && toPending(raw.baseUserInfo)) || user;
 }
 
 /**
  * The answer of the sign-up is no proof of who asks (it may name an account that was already
- * there), so the typed password signs in.
+ * there): an account not yet activated gets its email, else the typed password signs in.
  */
-export async function addUser(user: NewUser): Promise<Result<SessionUser>> {
+export async function addUser(user: NewUser): Promise<Result<SessionUser | PendingActivation>> {
 	const result = await callUserService('POST', '/users', {
 		body: { ...user, role: NEW_USER_ROLE },
 		statuses: { 409: 'already_exists', 400: 'invalid_input' },
 	});
-	return result.ok ? searchUserByPassword(user.email, user.password) : result;
+	if (!result.ok) return result;
+	const pending = toPending(result.data);
+	if (!pending?.ok) return searchUserByPassword(user.email, user.password);
+	// A failed email can be sent again from the next screen.
+	await sendActivation(pending.data.activationId);
+	return pending;
 }
 
 export const sendPasswordReset = (email: string) =>
 	sendQuietly('PUT', '/email/reset-password', { email });
 
-export const setPasswordByToken = (token: string, password: string) =>
-	send('PUT', `/tokens/${id(token)}/password`, {
-		body: { password },
-		statuses: all('code_expired', [400, 401, 403, 404, 410]),
-	});
+/** The signed-in user's own address: nothing to hide, so a refusal shows. */
+export const sendOwnPasswordReset = (email: string) =>
+	send('PUT', '/email/reset-password', { body: { email } });
 
-/** Missing: a known upstream call that changes a password with the old one. */
-export async function changePassword(
-	userId: string,
-	oldPassword: string,
-	password: string,
-): Promise<Result<void>> {
-	return fail('unavailable');
+export const setPasswordByToken = (token: string, password: string) =>
+	send(
+		'PUT',
+		`/tokens/${id(token)}/password`,
+		{ body: { password }, statuses: all('code_expired', [400, 401, 403, 404, 410]) },
+		'code_expired',
+	);
+
+export async function activateByToken(token: string): Promise<Result<void>> {
+	const result = await callUserService('PUT', `/tokens/${id(token)}/activation`, {
+		body: {},
+		statuses: all('code_expired', [400, 401, 403, 404, 409, 410]),
+	});
+	if (!result.ok) return result;
+	if (result.data?.isActivated === true) return ok(undefined);
+	return fail(result.data?.isActivated === false ? 'code_expired' : 'unavailable');
 }
 
 export const sendCode = (
@@ -154,28 +191,46 @@ export async function saveProfile(
 	return result.ok ? ok(profile) : result;
 }
 
-async function searchRows<T>(path: string, read: (row: any) => T | null): Promise<Result<T[]>> {
-	const result = await callUserService('GET', path);
-	if (!result.ok) return result;
-	const rows = toRows(result.data);
-	return rows ? ok(rows.map(read).filter(Boolean) as T[]) : fail('unavailable');
-}
+const LISTINGS = 24;
+const AT_ONCE = 4;
 
-export const searchFavoritesById = (userId: string): Promise<Result<Favorite[]>> =>
-	searchRows(`/users/${id(userId)}/favorite/properties`, toFavorite);
+/** Every id, with the listing for the first ones; a listing that cannot be loaded stays null. */
+export async function searchFavoritesById(userId: string): Promise<Result<Favorite[]>> {
+	const result = await callUserService('GET', `/users/${id(userId)}/favorite/properties`, {
+		query: { pageLimit: FAVORITE_LIMIT },
+	});
+	if (!result.ok) return result;
+	const favorites = toFavorites(result.data);
+	if (!favorites) return fail('unavailable');
+	const shown = favorites.slice(0, LISTINGS);
+	for (let start = 0; start < shown.length; start += AT_ONCE) {
+		await Promise.all(
+			shown.slice(start, start + AT_ONCE).map(async (item) => {
+				item.listing = await searchListingById(item.propertyId).catch(() => null);
+			}),
+		);
+	}
+	return ok(favorites);
+}
 
 export const addFavorite = (userId: string, propertyId: string) =>
 	send('POST', `/users/${id(userId)}/favorites`, {
-		body: { userId, propertyId, type: FAVORITE_TYPE },
+		body: { propertyId, type: FAVORITE_TYPE },
 	});
 
 export const removeFavorite = (userId: string, propertyId: string) =>
 	send('PUT', `/users/${id(userId)}/favorites`, {
-		body: { userId, propertyId, enabled: false },
+		body: { propertyId, enabled: false },
 	});
 
-export const searchSavedSearchesById = (userId: string): Promise<Result<SavedSearch[]>> =>
-	searchRows(`/users/${id(userId)}/saved-searches`, toSavedSearch);
+export async function searchSavedSearchesById(userId: string): Promise<Result<SavedSearch[]>> {
+	const result = await callUserService('GET', `/users/${id(userId)}/saved-searches`, {
+		query: SAVED_SEARCH_PAGE,
+	});
+	if (!result.ok) return result;
+	const rows = toRows(result.data);
+	return rows ? ok(rows.map(toSavedSearch).filter(Boolean) as SavedSearch[]) : fail('unavailable');
+}
 
 /** `url`: a search link of ours. */
 export async function addSavedSearch(
@@ -184,11 +239,13 @@ export async function addSavedSearch(
 	url: string,
 ): Promise<Result<{ searchId: string | null }>> {
 	const result = await callUserService('POST', `/users/${id(userId)}/saved-searches`, {
-		body: toSoaSavedSearch(userId, name, url),
+		body: toSoaSavedSearch(name, url),
 		statuses: { 409: 'already_exists' },
 	});
 	if (!result.ok) return result;
-	return ok({ searchId: toSavedSearch(result.data)?.searchId ?? null });
+	const searchId = toSavedSearch(result.data)?.searchId;
+	const plain = typeof result.data === 'string' ? result.data : null;
+	return ok({ searchId: searchId ?? plain });
 }
 
 export const removeSavedSearch = (userId: string, searchId: string) =>

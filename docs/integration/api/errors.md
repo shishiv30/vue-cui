@@ -26,6 +26,7 @@
 | `login_required` | 401  | No session                         | Open the sign-in dialog              |
 | `not_allowed`    | 403  | Not permitted, or bad origin       | "You can't do that."                 |
 | `not_found`      | 404  | No such item                       | Empty state                          |
+| `not_activated`  | 403  | The account waits for activation   | "Check your email", send again       |
 | `already_exists` | 409  | Account or item exists             | Offer to sign in                     |
 | `use_google`     | 409  | The account signs in with Google   | "Use Google to sign in."             |
 | `conflict`       | 409  | A newer save exists (other tab)    | Reload the newest                    |

@@ -6,6 +6,7 @@ import { upstreamFailure } from '../errors.js';
 
 export type CallOptions = {
 	body?: object;
+	query?: Record<string, string | number>;
 	/** What an upstream status means for this call (`errors.ts`). */
 	statuses?: Record<number, ErrorCode>;
 };
@@ -14,12 +15,13 @@ export type CallOptions = {
 export async function callUserService(
 	method: 'GET' | 'POST' | 'PUT' | 'DELETE',
 	path: string,
-	{ body, statuses }: CallOptions = {},
+	{ body, query, statuses }: CallOptions = {},
 ): Promise<Result<any>> {
 	if (!config.userApiDomain) return fail('unavailable');
 	let failed: { status?: number } | null = null;
 	const data = await fetchFromSoa(config.userApiDomain, method, path, {
 		body,
+		query,
 		isPrivate: true,
 		onFail: (status?: number) => (failed = { status }),
 	});

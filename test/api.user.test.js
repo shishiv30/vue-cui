@@ -16,13 +16,10 @@ const EMAIL = 'zelda@example.com';
 const PASSWORD = 'correct-horse-9';
 const TOKEN = 'tok1-abcdefgh';
 const PRIVATE = /zelda@|correct-horse|tok1-abc|5125550147|\b246810\b|u-7731/i;
-const USER = {
-	authenticated: true,
-	userId: 'u-7731',
-	firstName: 'Zelda',
-	email: EMAIL,
-	activated: true,
-};
+/** `UserView` and `UserAuthenticationView` of the API definition. */
+const VIEW = { id: 'u-7731', firstName: 'Zelda', email: EMAIL, activated: true };
+const USER = { authenticated: true, baseUserInfo: VIEW };
+const WAITING = { authenticated: true, baseUserInfo: { ...VIEW, activated: false } };
 
 const realFetch = global.fetch;
 const realConsole = { ...console };
@@ -135,7 +132,7 @@ describe('sign in', () => {
 		assert.equal(result.cache, 'private, no-store');
 		assert.notEqual(call.cookie(), before);
 		assert.deepEqual((await call('me')).body, { user: { firstName: 'Zelda' } });
-		assert.deepEqual(asked[0].body, { name: EMAIL, email: EMAIL, password: PASSWORD });
+		assert.deepEqual(asked[0].body, { email: EMAIL, password: PASSWORD });
 		noPrivate();
 	});
 
@@ -143,7 +140,7 @@ describe('sign in', () => {
 		for (const [reply, status, code] of [
 			[401, 401, 'wrong_login'],
 			[{ authenticated: false }, 401, 'wrong_login'],
-			[{ authenticated: false, googleConnected: true }, 409, 'use_google'],
+			[{ authenticated: false, baseUserInfo: { googleConnected: true } }, 409, 'use_google'],
 			[429, 429, 'too_many'],
 			[500, 503, 'unavailable'],
 			[new Error('timeout'), 503, 'unavailable'],
@@ -168,6 +165,7 @@ describe('sign in', () => {
 
 	test('signup signs in; an existing account says so', async () => {
 		const form = { email: EMAIL, password: PASSWORD, firstName: 'Zelda', lastName: 'Marsh' };
+		upstream((method, path) => (path === '/users' ? VIEW : USER));
 		assert.equal((await browser()('signup', form)).status, 200);
 		assert.equal(asked[0].body.role, 'NORMAL');
 		upstream(409);
@@ -189,9 +187,8 @@ describe('sign in', () => {
 	});
 
 	test('only `authenticated: true` signs in', async () => {
-		const { authenticated, ...unmarked } = USER;
 		for (const [reply, status] of [
-			[unmarked, 503],
+			[{ baseUserInfo: VIEW }, 503],
 			[{ ...USER, authenticated: 'true' }, 503],
 			[{ ...USER, authenticated: false }, 401],
 			[USER, 200],
@@ -222,7 +219,7 @@ describe('sign in', () => {
 		}
 		assert.deepEqual(asked, []);
 
-		upstream({ authenticated: true, baseUserInfo: USER });
+		upstream(USER);
 		const before = mine.cookie();
 		assert.equal((await mine('code/link', { token: TOKEN })).status, 200);
 		assert.notEqual(mine.cookie(), before);
@@ -236,7 +233,7 @@ describe('sign in', () => {
 		upstream({ authenticated: false });
 		const wrong = await call('code/verify', { channel: 'phone', email: EMAIL, code: '246810' });
 		assert.equal(wrong.body.error.code, 'code_wrong');
-		upstream({ authenticated: true, baseUserInfo: { ...USER, email: 'other@example.com' } });
+		upstream({ authenticated: true, baseUserInfo: { ...VIEW, email: 'other@example.com' } });
 		const link = await call('code/link', { token: TOKEN });
 		assert.equal(link.body.error.code, 'code_expired');
 		assert.deepEqual((await call('me')).body, { user: null });
@@ -258,19 +255,126 @@ describe('sign in', () => {
 		noPrivate();
 	});
 
-	test('reset: token and password; change has no upstream yet', async () => {
+	test('reset: token and password; `result: false` is a failure', async () => {
 		const call = browser();
+		upstream({ result: true });
 		const done = await call('password/reset', { token: TOKEN, password: PASSWORD });
 		assert.equal(done.status, 200);
 		assert.equal(asked[0].path, `/tokens/${TOKEN}/password`);
-		assert.equal(
-			(await call('password/reset', { token: '../../x', password: PASSWORD })).status,
-			400,
-		);
-		await login(call);
-		const change = { oldPassword: PASSWORD, password: `${PASSWORD}x` };
-		assert.equal((await call('password/change', change)).status, 503);
+		assert.deepEqual([asked[0].method, asked[0].body], ['PUT', { password: PASSWORD }]);
+		upstream({ result: false });
+		const old = await call('password/reset', { token: TOKEN, password: PASSWORD });
+		assert.equal(old.body.error.code, 'code_expired');
+		upstream({ result: true });
+		const bad = await call('password/reset', { token: '../../x', password: PASSWORD });
+		assert.equal(bad.status, 400);
+		assert.deepEqual(asked, []);
 		noPrivate();
+	});
+
+	test('change password: a mail to the session user, never an address of the client', async () => {
+		const call = browser();
+		await login(call);
+		upstream({ result: true });
+		assert.equal((await call('password/change', { email: 'x@y.co' })).status, 400);
+		assert.deepEqual((await call('password/change', {})).body, { ok: true });
+		assert.deepEqual(asked, [
+			{ method: 'PUT', path: '/email/reset-password', body: { email: EMAIL } },
+		]);
+		upstream({ result: false });
+		assert.equal((await call('password/change', {})).status, 503);
+		noPrivate();
+	});
+
+	test('not sent answers like an unknown email: forgot, code, activation mail', async () => {
+		const waiting = browser();
+		upstream(WAITING);
+		await login(waiting);
+		for (const [call, path, body, reply] of [
+			[browser(), 'password/forgot', { email: EMAIL }, { result: false }],
+			[browser(), 'code/send', { channel: 'email', email: EMAIL }, { sent: false }],
+			[browser(), 'code/send', { channel: 'phone', email: EMAIL }, 422],
+			[waiting, 'activation/send', {}, { result: false }],
+		]) {
+			upstream(reply);
+			logs.length = 0;
+			const result = await call(path, body);
+			assert.deepEqual([result.status, result.body], [200, { ok: true }], path);
+			assert.equal(logs.join('\n').includes('soa.user.send.refused'), reply !== 422);
+			noPrivate();
+		}
+	});
+});
+
+describe('activation', () => {
+	const form = { email: EMAIL, password: PASSWORD, firstName: 'Z', lastName: 'M' };
+
+	test('sign-up of an account not activated: the email, no user, no id to the browser', async () => {
+		upstream((method, path) =>
+			path === '/users' ? { ...VIEW, activated: false } : { result: true },
+		);
+		const call = browser();
+		const made = await call('signup', form);
+		assert.equal(made.body.error.code, 'not_activated');
+		assert.equal(made.text.includes('u-7731'), false);
+		assert.deepEqual(
+			asked.map((item) => [item.method, item.path]),
+			[
+				['POST', '/users'],
+				['PUT', '/email/activation'],
+			],
+		);
+		assert.deepEqual(asked[1].body, { id: 'u-7731' });
+		assert.deepEqual((await call('me')).body, { user: null });
+		assert.deepEqual((await call('activation/send', {})).body, { ok: true });
+		assert.deepEqual(asked.at(-1).body, { id: 'u-7731' });
+		noPrivate();
+	});
+
+	test('login: the id is kept only after a right password', async () => {
+		upstream({ ...WAITING, authenticated: false });
+		const other = browser();
+		assert.equal((await login(other)).body.error.code, 'wrong_login');
+		asked.length = 0;
+		assert.deepEqual((await other('activation/send', {})).body, { ok: true });
+		assert.deepEqual(asked, []);
+
+		upstream(WAITING);
+		const call = browser();
+		assert.equal((await login(call)).body.error.code, 'not_activated');
+		assert.deepEqual((await call('me')).body, { user: null });
+		upstream({ result: true });
+		await call('activation/send', {});
+		assert.deepEqual(asked[0].body, { id: 'u-7731' });
+	});
+
+	test('activate: the token only, no password, nobody signed in', async () => {
+		upstream({ userId: 'u-7731', isActivated: true });
+		const call = browser();
+		assert.deepEqual((await call('account/activate', { token: TOKEN })).body, { ok: true });
+		assert.deepEqual(asked, [{ method: 'PUT', path: `/tokens/${TOKEN}/activation`, body: {} }]);
+		assert.deepEqual((await call('me')).body, { user: null });
+		upstream({ isActivated: false });
+		const refused = await call('account/activate', { token: TOKEN });
+		assert.equal(refused.body.error.code, 'code_expired');
+		upstream({ odd: true });
+		assert.equal((await call('account/activate', { token: TOKEN })).status, 503);
+		noPrivate();
+	});
+
+	test('a failed activation offers a new email to a session that waits for one', async () => {
+		upstream(WAITING);
+		const call = browser();
+		await login(call);
+		upstream(400);
+		const refused = await call('account/activate', { token: TOKEN });
+		assert.equal(refused.body.error.code, 'not_activated');
+	});
+
+	test('limit: the fourth email in a minute', async () => {
+		const call = browser();
+		for (let i = 0; i < 3; i++) await call('activation/send', {});
+		assert.equal((await call('activation/send', {})).status, 429);
 	});
 });
 
@@ -280,7 +384,7 @@ describe('signed-in calls', () => {
 		for (const [path, body] of [
 			['profile/get'],
 			['profile/save', { firstName: 'A' }],
-			['password/change', { oldPassword: PASSWORD, password: PASSWORD }],
+			['password/change', {}],
 			['favorite/list'],
 			['favorite/add', { propertyId: 'p-1' }],
 			['favorite/remove', { propertyId: 'p-1' }],
@@ -300,7 +404,7 @@ describe('signed-in calls', () => {
 	test('profile: read, and save with the current values', async () => {
 		const call = browser();
 		await login(call);
-		upstream({ ...USER, lastName: 'Marsh', phone: '5125550147' });
+		upstream({ ...VIEW, lastName: 'Marsh', phone: '5125550147' });
 		const read = await call('profile/get');
 		assert.deepEqual(read.body.profile, {
 			firstName: 'Zelda',
@@ -317,33 +421,68 @@ describe('signed-in calls', () => {
 		noPrivate();
 	});
 
-	test('favorites: list, add, remove with the session user', async () => {
+	test('favorites: ids, listings for the first 24, add and remove without a user id', async () => {
 		const call = browser();
 		await login(call);
-		upstream([{ propertyId: 'p-1' }, { nothing: true }]);
+		const favorites = Array.from({ length: 30 }, (_, i) => ({
+			favoriteId: `f-${i}`,
+			propertyId: `p-${i}`,
+			propertyType: 'PUBLIC_RECORD',
+		}));
+		upstream({ favorites, totalCount: 30 });
 		const list = await call('favorite/list');
-		assert.deepEqual(list.body, { items: [{ propertyId: 'p-1', listing: null }] });
+		assert.equal(asked[0].path, `/users/u-7731/favorite/properties?pageLimit=500`);
+		assert.equal(list.body.items.length, 30);
+		assert.deepEqual(list.body.items[0], { propertyId: 'p-0', listing: null });
+		asked.length = 0;
+		upstream({ result: true, id: 'f-1' });
 		await call('favorite/add', { propertyId: 'p-2' });
 		await call('favorite/remove', { propertyId: 'p-2' });
 		assert.deepEqual(
-			asked.map((item) => [item.method, item.body?.userId]),
+			asked.map((item) => [item.method, item.body]),
 			[
-				['GET', undefined],
-				['POST', 'u-7731'],
-				['PUT', 'u-7731'],
+				['POST', { propertyId: 'p-2', type: 'ADD_RED_HEART' }],
+				['PUT', { propertyId: 'p-2', enabled: false }],
 			],
 		);
 		assert.equal((await call('favorite/add', { propertyId: 'p', userId: 'x' })).status, 400);
+		upstream({ result: false });
+		assert.equal((await call('favorite/add', { propertyId: 'p-3' })).status, 503);
 		upstream('not a list');
 		assert.equal((await call('favorite/list')).status, 503);
 		noPrivate();
+	});
+
+	test('favorite listings are loaded by the property service', async () => {
+		const { propertyApiDomain } = soaConfig;
+		soaConfig.propertyApiDomain = USERS;
+		try {
+			const call = browser();
+			await login(call);
+			upstream((method, path) => {
+				if (path.startsWith('/users/')) {
+					return { favorites: [{ propertyId: 'p-1' }, { propertyId: 'p-2' }] };
+				}
+				if (path.includes('p-2')) return 500;
+				return {
+					mlsPublicRecordAssociation: { id: 'p-1' },
+					listingStatus: { name: 'ACTIVE' },
+					listPrice: 100,
+				};
+			});
+			const { body } = await call('favorite/list');
+			assert.equal(body.items[0].listing.propertyId, 'p-1');
+			assert.equal(body.items[1].listing, null);
+		} finally {
+			soaConfig.propertyApiDomain = propertyApiDomain;
+		}
 	});
 
 	test('page state: favorite ids once the list was read, never signed out', async () => {
 		const call = browser();
 		assert.deepEqual((await call('page')).body, { title: 'T' });
 		await login(call);
-		upstream([{ propertyId: 'p-1' }]);
+		upstream({ favorites: [{ propertyId: 'p-1' }] });
 		await call('favorite/add', { propertyId: 'p-0' });
 		assert.equal('favoriteIds' in (await call('page')).body, false);
 		await call('favorite/list');
@@ -355,34 +494,57 @@ describe('signed-in calls', () => {
 		await call('favorite/add', { propertyId: 'p-2' });
 		await call('favorite/remove', { propertyId: 'p-1' });
 		assert.deepEqual((await call('page')).body.favoriteIds, ['p-2']);
-		upstream(Array.from({ length: 501 }, (_, i) => ({ propertyId: `p-${i}` })));
+		upstream({ favorites: Array.from({ length: 501 }, (_, i) => ({ propertyId: `p-${i}` })) });
 		await call('favorite/list');
 		assert.equal('favoriteIds' in (await call('page')).body, false);
 		await call('logout', {});
 		assert.deepEqual((await call('page')).body, { title: 'T' });
 	});
 
-	test('saved search: criteria from our link, our paths only', async () => {
+	test('saved search: the criteria schema, our paths only', async () => {
 		const call = browser();
 		await login(call);
-		upstream({ id: 's-9' });
-		const link = '/property/tx/austin/sold?price=100000_500000&sort=price';
+		upstream({ userId: 'u-7731', savedSearchId: 's-9' });
+		const link =
+			'/property/tx/austin/sold?price=100000_500000&bed=2_&propertyType=condo&photo=true&sort=price';
 		const saved = await call('search/save', { name: 'Mine', url: link });
 		assert.deepEqual(saved.body, { searchId: 's-9' });
 		const [{ body }] = asked;
+		assert.deepEqual(Object.keys(body).sort(), [
+			'checkDuplicate',
+			'savedSearchCriteria',
+			'searchName',
+			'url',
+		]);
 		assert.equal(body.searchName, 'Sold: Mine');
 		assert.equal(body.url.startsWith('/property/tx/austin/sold'), true);
-		assert.equal(body.savedSearchCriteria.minPrice, 100000);
-		assert.equal(body.savedSearchCriteria.sortColumn, undefined);
-		assert.equal(body.savedSearchCriteria.pageIndex, 1);
+		assert.deepEqual(body.savedSearchCriteria, {
+			input: 'austin TX',
+			searchType: 'CITY',
+			minPrice: 100000,
+			maxPrice: 500000,
+			minBed: 2,
+			hasPhoto: 1,
+			propertyTypes: ['CONDO'],
+			searchPropertyStatus: 'INACTIVE',
+			pageIndex: 1,
+			maxCountPerPage: 50,
+		});
 
 		for (const url of ['//evil.test/property/tx', 'https://evil.test/property/tx', '/\\evil']) {
 			assert.equal((await call('search/save', { name: 'x', url })).status, 400, url);
 		}
-		upstream([{ id: 's-9', searchName: 'Mine', url: 'https://evil.test/x' }]);
+		upstream({
+			totalCount: 1,
+			savedSearches: [
+				{ searchID: 's-9', id: 'other', searchName: 'Mine', url: 'https://evil.test/x' },
+			],
+		});
 		const list = await call('search/list');
+		assert.equal(asked[0].path, '/users/u-7731/saved-searches?page=1&size=50&sort=UPDATE_TIME');
 		assert.deepEqual(list.body.items, [{ searchId: 's-9', name: 'Mine', url: null }]);
-		await call('search/remove', { searchId: 's-9' });
+		upstream({ result: false });
+		assert.equal((await call('search/remove', { searchId: 's-9' })).status, 503);
 		assert.equal(asked.at(-1).method, 'DELETE');
 	});
 });

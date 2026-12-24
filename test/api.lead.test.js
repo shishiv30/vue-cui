@@ -87,13 +87,14 @@ const form = (more) => ({
 	...more,
 });
 
-async function post(body, { session, origin = config.postOrigins[0] } = {}) {
+async function post(body, { session, referer, origin = config.postOrigins[0] } = {}) {
 	const response = await realFetch(base, {
 		method: 'POST',
 		headers: {
 			Origin: origin,
 			'Content-Type': 'application/json',
 			...(session && { 'x-session': session }),
+			...(referer && { Referer: referer }),
 		},
 		body: JSON.stringify(body),
 	});
@@ -117,10 +118,27 @@ describe('POST /api/lead/send', () => {
 			[lead.firstName, lead.lastName, lead.phone, lead.zipcode, lead.hotLeadType, lead.cta],
 			['Zelda', 'Quill Marsh', '5125550147', '78701', 300, 'Contact agent'],
 		);
-		assert.equal(lead.landingUrl, 'http://localhost/property/tx');
+		assert.equal(lead.landingPage, 'http://localhost/property/tx');
 		assert.match(lead.consent.context.text, /^PLACEHOLDER/);
 		assert.deepEqual(lead.consent.context.purpose, ['real-estate']);
 		clean(text);
+	});
+
+	test('what is known of the home and the sending page, without queries', async () => {
+		await listen();
+		const address = { zipCode: '78702', state: 'TX', city: 'Austin', addressInfo: '1 Main St' };
+		upstream({ listing: { address } });
+		const page = `${config.appHost}/property/tx/austin/detail_p-1`;
+		await post(form({ propertyId: 'p-1' }), { referer: `${page}?reset=abc123456789` });
+		const lead = sent[0].body;
+		assert.deepEqual(
+			[lead.state, lead.cityName, lead.address, lead.pageUrl, lead.propertyUrl],
+			['TX', 'Austin', '1 Main St', page, page],
+		);
+		assert.equal('landingUrl' in lead, false);
+		await post(form(), { referer: 'https://evil.example/x' });
+		assert.equal('pageUrl' in sent[1].body, false);
+		assert.deepEqual([sent[1].body.state, sent[1].body.cityName], ['TX', 'Austin']);
 	});
 
 	test('a home gives its zip; a tour has its own number', async () => {
