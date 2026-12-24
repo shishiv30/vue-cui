@@ -1,6 +1,13 @@
 import type { Directive } from 'vue';
 import { formatTrim } from '../../../helpers/format';
-import { isEmail, isPhoneNumber, isPrice, isZipcode } from '../../../helpers/validate';
+import {
+	isCode,
+	isEmail,
+	isPassword,
+	isPhoneNumber,
+	isPrice,
+	isZipcode,
+} from '../../../helpers/validate';
 
 type Field = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
 
@@ -93,6 +100,15 @@ export function isFieldValid(el: Field) {
 		}
 		if (rule === 'zipcode' && value && !isZipcode(value)) {
 			showError(el, 'Invalid Zipcode');
+			return false;
+		}
+		// Untrimmed: spaces are part of a password.
+		if (rule === 'password' && value && !isPassword(el.value)) {
+			showError(el, 'Use at least 8 characters.');
+			return false;
+		}
+		if (rule === 'code' && value && !isCode(value)) {
+			showError(el, 'Enter the 6 digits.');
 			return false;
 		}
 		if (rule === 'price' && value && !priceOk(value)) {

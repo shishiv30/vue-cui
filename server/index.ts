@@ -20,6 +20,7 @@ import geo from './middleware/geo.js';
 import { locateGeo } from './utils/locateGeo.js';
 import router from './routes/index.js';
 import { packVersion } from './routes/api.js';
+import { withPageUser } from './page/header.js';
 import { attachAdminSocket } from './geoCanvas/adminSocket.js';
 import { ENGINE as FEEDBACK_ENGINE } from './routes/api.geoCanvasFeedback.js';
 import swaggerSpec from './swaggerConfig.js';
@@ -152,7 +153,7 @@ app.use(async (req, res, next) => {
 				: undefined;
 		const title = pageState?.title || DOCUMENT_PAGES[pagePath] || 'Property';
 		template = template.replace('<title>Property</title>', `<title>${title}</title>`);
-		const rendered = await render(url, pageState);
+		const rendered = await render(url, withPageUser(req, res, pageState));
 		// SSR-only head tags (canonical, preload); the client does not update them.
 		const attr = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 		const canonical = (pageState as { canonical?: string } | undefined)?.canonical || req.path;

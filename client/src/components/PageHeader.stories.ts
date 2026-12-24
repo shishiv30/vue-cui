@@ -7,6 +7,7 @@ import {
 	type HeaderMenuItem,
 	type HeaderSearch,
 	type HeaderUiModel,
+	type HeaderUser,
 } from './headerModel';
 
 type HeaderStoryArgs = {
@@ -16,6 +17,7 @@ type HeaderStoryArgs = {
 	className: string;
 	search?: HeaderSearch;
 	menu: HeaderMenuItem[];
+	user?: HeaderUser | null;
 	model?: HeaderUiModel;
 };
 
@@ -99,6 +101,11 @@ const meta = {
 			description: 'Nav items. A children list renders a submenu.',
 			table: { category: 'props', type: { summary: 'HeaderMenuItem[]' } },
 		},
+		user: {
+			control: 'object',
+			description: 'Signed-in user; shows the first name. Omit it when signed out.',
+			table: { category: 'props', type: { summary: 'HeaderUser | null' } },
+		},
 	},
 } satisfies Meta<HeaderStoryArgs>;
 
@@ -124,6 +131,7 @@ export const Default: Story = {
 				className: args.className,
 				menu: args.menu,
 				...(args.search ? { search: args.search } : {}),
+				...(args.user ? { user: args.user } : {}),
 			}));
 			return { model };
 		},
@@ -139,10 +147,7 @@ export const Default: Story = {
 			'href',
 			'/property',
 		);
-		await expect(canvas.getByRole('link', { name: 'Geo' })).toHaveAttribute(
-			'href',
-			'/geo',
-		);
+		await expect(canvas.getByRole('link', { name: 'Geo' })).toHaveAttribute('href', '/geo');
 		const input = canvas.getByRole('combobox');
 		await userEvent.click(input);
 		await userEvent.type(input, 'dal');
@@ -156,5 +161,13 @@ export const Default: Story = {
 		await expect(list).toHaveClass('header-autocomplete');
 		await userEvent.keyboard('{Escape}');
 		await expect(list).not.toHaveClass('in');
+	},
+};
+
+export const SignedIn: Story = {
+	args: { ...Default.args, user: { firstName: 'Ann' } },
+	render: Default.render,
+	play: async ({ canvas }) => {
+		await expect(canvas.getByText('Ann')).toHaveClass('header-user');
 	},
 };

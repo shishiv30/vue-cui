@@ -11,13 +11,18 @@ import { ExpirationPlugin } from 'workbox-expiration';
 
 const DAY_SECONDS = 24 * 60 * 60;
 const okOnly = new CacheableResponsePlugin({ statuses: [200] });
+/** A signed-in page is `private, no-store`: keep no copy of it. */
+const skipNoStore = {
+	cacheWillUpdate: async ({ response }) =>
+		response.headers.get('Cache-Control')?.includes('no-store') ? null : response,
+};
 
 precacheAndRoute(self.__WB_MANIFEST);
 
 // HTML pages: fresh when online, last copy when offline.
 registerRoute(
 	({ request }) => request.mode === 'navigate',
-	new NetworkFirst({ cacheName: 'pages', plugins: [okOnly] }),
+	new NetworkFirst({ cacheName: 'pages', plugins: [okOnly, skipNoStore] }),
 );
 
 registerRoute(

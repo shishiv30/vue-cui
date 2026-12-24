@@ -21,6 +21,7 @@ const options = {
 		'./server/routes/api.soa.ts',
 		'./server/routes/api.soa.property.ts',
 		'./server/routes/api.workflow.ts',
+		'./server/routes/api.account.ts',
 		'./server/routes/api.track.ts',
 	], // Path from root
 };

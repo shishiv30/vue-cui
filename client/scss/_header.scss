@@ -143,6 +143,12 @@ $header-height: 56px;
 	padding: var(--g3);
 }
 
+.header-user {
+	@include singleline();
+	max-width: 12ch;
+	padding: 0 var(--g2);
+}
+
 .header-menu-list {
 	position: relative;
 	a,

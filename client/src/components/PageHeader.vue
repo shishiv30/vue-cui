@@ -49,6 +49,7 @@
 					</button>
 				</li>
 			</ul>
+			<span v-if="model.user" class="header-user">{{ model.user.firstName }}</span>
 			<a
 				href="javascript:;"
 				aria-label="Open Menu"

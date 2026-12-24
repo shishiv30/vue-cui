@@ -21,6 +21,12 @@ export function isBot(req) {
 	return !agent || BOT_AGENT.test(agent);
 }
 
+/** What the browser may know of the signed-in user (set at login), else `null`. */
+export function sessionUser(req): { firstName: string } | null {
+	const user = req.session?.user;
+	return user ? { firstName: String(user.firstName || '') } : null;
+}
+
 /**
  * New session id (call at login). Keeps what belongs to the visit. Resolves with the old id, for
  * stores keyed by it. Rejects without a session (bots).

@@ -16,6 +16,11 @@ export interface HeaderSearch {
 	spellcheck: boolean;
 }
 
+/** The signed-in user as the header shows it. */
+export interface HeaderUser {
+	firstName: string;
+}
+
 /** Same shape as `headerData()` in server/page/header.ts. */
 export interface HeaderUiModel {
 	name: string;
@@ -25,6 +30,8 @@ export interface HeaderUiModel {
 	className: string;
 	search?: HeaderSearch;
 	menu: HeaderMenuItem[];
+	/** Signed in only. */
+	user?: HeaderUser | null;
 }
 
 export const headerMock: HeaderUiModel = {
