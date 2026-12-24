@@ -1,0 +1,997 @@
+{
+	"now": 1798041678829,
+	"input": {
+		"loader": "search",
+		"path": "/property/tx/austin",
+		"query": {}
+	},
+	"calls": [
+		{
+			"service": "property",
+			"method": "POST",
+			"path": "/listings/nearbysearch/v2",
+			"query": {},
+			"body": {
+				"input": "austin TX",
+				"searchType": "CITY"
+			},
+			"response": {
+				"totalCount": 5019,
+				"listings": [
+					{
+						"bathroomsTotal": null,
+						"bedrooms": null,
+						"listPrice": 950000,
+						"closePrice": null,
+						"priceChangeAmount": -150000,
+						"parkingGarageSpace": 0,
+						"sqftTotal": null,
+						"lotSizeSqft": 20874,
+						"yearBuilt": null,
+						"photoCount": 6,
+						"closeDate": null,
+						"soldDate": null,
+						"createdAt": "2026-12-23 13:11:05",
+						"listDate": "2026-12-14 00:00:00",
+						"onMarketDateTime": "2026-12-14 00:00:00",
+						"daysOnMarket": 0,
+						"mlsNumber": "MLS1001",
+						"publicRemarks": null,
+						"officeListName": "Sample Realty",
+						"agentListFullName": "Sample Agent",
+						"officeListPhone": "555-010-0100",
+						"agentLicenses": null,
+						"listingUrl": "austin-tx/101-sample-st-austin-tx-78701/pid_sample1/",
+						"id": "00000000-0000-4000-8000-000000000001",
+						"mlsPublicRecordAssociation": {
+							"id": "00000000-0000-4000-8000-000000000002"
+						},
+						"address": {
+							"city": "Austin",
+							"county": "Travis County",
+							"state": "TX",
+							"zipCode": "78756",
+							"addressInfo": "101 Sample St",
+							"latitude": 30.33,
+							"longitude": -97.74
+						},
+						"listingStatus": {
+							"name": "ACTIVE",
+							"displayName": "Active"
+						},
+						"listingType": {
+							"name": "LAND"
+						},
+						"mls": {
+							"id": 1
+						},
+						"rentalDetails": null,
+						"attributesTags": null,
+						"currentOpenHouses": [],
+						"photos": [
+							{
+								"url": "https://photos.example.test/p/1_0.webp"
+							},
+							{
+								"url": "https://photos.example.test/p/1_1.webp"
+							},
+							{
+								"url": "https://photos.example.test/p/1_2.webp"
+							}
+						],
+						"groupedFeatures": null
+					},
+					{
+						"bathroomsTotal": 3,
+						"bedrooms": 3,
+						"listPrice": 399990,
+						"closePrice": null,
+						"priceChangeAmount": null,
+						"parkingGarageSpace": 2,
+						"sqftTotal": 2003,
+						"lotSizeSqft": null,
+						"yearBuilt": null,
+						"photoCount": 21,
+						"closeDate": null,
+						"soldDate": null,
+						"createdAt": "2026-12-23 09:03:23",
+						"listDate": null,
+						"onMarketDateTime": "2026-12-23 09:03:23",
+						"daysOnMarket": 0,
+						"mlsNumber": "MLS1002",
+						"publicRemarks": null,
+						"officeListName": "",
+						"agentListFullName": "Sample Agent",
+						"officeListPhone": null,
+						"agentLicenses": null,
+						"listingUrl": "austin-tx/102-sample-st-austin-tx-78701/pid_sample2/",
+						"id": "00000000-0000-4000-8000-000000000003",
+						"mlsPublicRecordAssociation": {
+							"id": "00000000-0000-4000-8000-000000000004"
+						},
+						"address": {
+							"city": "Austin",
+							"county": "Travis County",
+							"state": "TX",
+							"zipCode": "78747",
+							"addressInfo": "102 Sample St",
+							"latitude": 30.15,
+							"longitude": -97.75
+						},
+						"listingStatus": {
+							"name": "ACTIVE",
+							"displayName": "Active"
+						},
+						"listingType": {
+							"name": "SINGLE_FAMILY_HOUSE"
+						},
+						"mls": {
+							"id": 1
+						},
+						"rentalDetails": null,
+						"attributesTags": [
+							"Tag 1",
+							"Tag 2",
+							"Tag 3"
+						],
+						"currentOpenHouses": [],
+						"photos": [
+							{
+								"url": "https://photos.example.test/p/2_0.webp"
+							},
+							{
+								"url": "https://photos.example.test/p/2_1.webp"
+							},
+							{
+								"url": "https://photos.example.test/p/2_2.webp"
+							}
+						],
+						"groupedFeatures": null
+					},
+					{
+						"bathroomsTotal": 2,
+						"bedrooms": 4,
+						"listPrice": 349999,
+						"closePrice": null,
+						"priceChangeAmount": null,
+						"parkingGarageSpace": 2,
+						"sqftTotal": 1304,
+						"lotSizeSqft": 8695,
+						"yearBuilt": 1970,
+						"photoCount": 26,
+						"closeDate": null,
+						"soldDate": null,
+						"createdAt": "2026-12-23 04:23:06",
+						"listDate": "2026-12-22 00:00:00",
+						"onMarketDateTime": "2026-12-22 00:00:00",
+						"daysOnMarket": 0,
+						"mlsNumber": "MLS1003",
+						"publicRemarks": null,
+						"officeListName": "Sample Realty",
+						"agentListFullName": "Sample Agent",
+						"officeListPhone": "555-010-0100",
+						"agentLicenses": null,
+						"listingUrl": "austin-tx/103-sample-st-austin-tx-78701/pid_sample3/",
+						"id": "00000000-0000-4000-8000-000000000005",
+						"mlsPublicRecordAssociation": {
+							"id": "00000000-0000-4000-8000-000000000006"
+						},
+						"address": {
+							"city": "Austin",
+							"county": "Travis County",
+							"state": "TX",
+							"zipCode": "78723",
+							"addressInfo": "103 Sample St",
+							"latitude": 30.29,
+							"longitude": -97.68
+						},
+						"listingStatus": {
+							"name": "ACTIVE",
+							"displayName": "Active"
+						},
+						"listingType": {
+							"name": "SINGLE_FAMILY_HOUSE"
+						},
+						"mls": {
+							"id": 1
+						},
+						"rentalDetails": null,
+						"attributesTags": [
+							"Tag 1",
+							"Tag 2",
+							"Tag 3"
+						],
+						"currentOpenHouses": [],
+						"photos": [
+							{
+								"url": "https://photos.example.test/p/3_0.webp"
+							},
+							{
+								"url": "https://photos.example.test/p/3_1.webp"
+							},
+							{
+								"url": "https://photos.example.test/p/3_2.webp"
+							}
+						],
+						"groupedFeatures": null
+					}
+				]
+			}
+		}
+	],
+	"output": {
+		"action": "page",
+		"state": {
+			"title": "Search results at Austin, TX",
+			"marker": "vue-property",
+			"kind": "search",
+			"header": {
+				"name": "Header",
+				"sticky": "true",
+				"className": "default",
+				"search": {
+					"inputId": "headerInput",
+					"placeholder": "Search for ...",
+					"url": "http://app.test/api/geo",
+					"type": "city",
+					"autocomplete": "off",
+					"autocorrect": "off",
+					"spellcheck": false
+				},
+				"menu": [
+					{
+						"text": "Home",
+						"href": "/"
+					},
+					{
+						"text": "Document",
+						"href": "/document"
+					},
+					{
+						"text": "Property",
+						"href": "/property"
+					},
+					{
+						"text": "Geo",
+						"href": "/geo"
+					},
+					{
+						"text": "Trends",
+						"href": "/property/trends/tx/austin"
+					}
+				]
+			},
+			"footer": {
+				"contact": {
+					"title": "Contact Us",
+					"email": "info@company.com",
+					"phone": "(555) 123-4567",
+					"address": "123 Main St, City, State 12345"
+				},
+				"social": {
+					"title": "Follow Us",
+					"links": [
+						{
+							"icon": "facebook",
+							"ariaLabel": "Facebook",
+							"href": "#"
+						},
+						{
+							"icon": "twitter",
+							"ariaLabel": "Twitter",
+							"href": "#"
+						},
+						{
+							"icon": "linkedin",
+							"ariaLabel": "LinkedIn",
+							"href": "#"
+						},
+						{
+							"icon": "instagram",
+							"ariaLabel": "Instagram",
+							"href": "#"
+						}
+					]
+				},
+				"menu": [
+					{
+						"text": "Home",
+						"href": "http://app.test/"
+					},
+					{
+						"text": "Demo",
+						"href": "http://app.test/demo.html"
+					},
+					{
+						"text": "About",
+						"href": "http://app.test/about.html"
+					},
+					{
+						"text": "Contact",
+						"href": "http://app.test/contact.html"
+					}
+				],
+				"appName": "Pure",
+				"year": 2026
+			},
+			"breadcrumb": {
+				"links": [
+					{
+						"text": "Home",
+						"href": "/"
+					},
+					{
+						"text": "TX",
+						"href": "/property/tx"
+					},
+					{
+						"text": "Travis County",
+						"href": "/property/tx/travis_county"
+					},
+					{
+						"text": "Austin"
+					}
+				]
+			},
+			"groups": [],
+			"articles": [
+				{
+					"id": "00000000-0000-4000-8000-000000000002",
+					"img": "https://photos.example.test/p/1_0_p.webp",
+					"images": [
+						"https://photos.example.test/p/1_0_p.webp",
+						"https://photos.example.test/p/1_1_p.webp",
+						"https://photos.example.test/p/1_2_p.webp"
+					],
+					"imgTag": "Sample Realty",
+					"imgAlt": "101 Sample St, Austin, Travis County, TX 78756",
+					"title": "101 Sample St, Austin, Travis County, TX 78756",
+					"path": "/property/",
+					"attrs": [
+						{
+							"className": "danger active",
+							"icon": "icon-level-down",
+							"text": "$150K"
+						},
+						{
+							"className": "safe active",
+							"text": "New"
+						},
+						{
+							"className": "major",
+							"text": "For Sale"
+						}
+					],
+					"fields": [
+						{
+							"key": "Est",
+							"value": "$950,000",
+							"desc": "Estimate Price"
+						},
+						{
+							"key": "Sqft",
+							"value": "0.5 acres",
+							"desc": "Lot Size"
+						},
+						{
+							"key": "/Sqft",
+							"value": "46",
+							"desc": "Price Per Sqft"
+						}
+					],
+					"pin": {
+						"lat": 30.33,
+						"lng": -97.74,
+						"price": 950000,
+						"status": {
+							"theme": "major",
+							"text": "For Sale",
+							"pinTheme": "danger active",
+							"icon": "icon-level-down",
+							"iconTheme": "danger active",
+							"iconText": "$150K",
+							"sub": "New",
+							"subTheme": "safe"
+						}
+					}
+				},
+				{
+					"id": "00000000-0000-4000-8000-000000000004",
+					"img": "https://photos.example.test/p/2_0_p.webp",
+					"images": [
+						"https://photos.example.test/p/2_0_p.webp",
+						"https://photos.example.test/p/2_1_p.webp",
+						"https://photos.example.test/p/2_2_p.webp"
+					],
+					"imgTag": "",
+					"imgAlt": "102 Sample St, Austin, Travis County, TX 78747",
+					"title": "102 Sample St, Austin, Travis County, TX 78747",
+					"path": "/property/",
+					"attrs": [
+						{
+							"className": "safe active",
+							"text": "New"
+						},
+						{
+							"className": "major",
+							"text": "For Sale"
+						}
+					],
+					"fields": [
+						{
+							"key": "Est",
+							"value": "$399,990",
+							"desc": "Estimate Price"
+						},
+						{
+							"key": "Bd",
+							"value": 3,
+							"desc": "Bedrooms"
+						},
+						{
+							"key": "Ba",
+							"value": 3,
+							"desc": "Bathrooms"
+						},
+						{
+							"key": "Sqft",
+							"value": "2,003 sqft",
+							"desc": "Lot Size"
+						},
+						{
+							"key": "/Sqft",
+							"value": "200",
+							"desc": "Price Per Sqft"
+						}
+					],
+					"pin": {
+						"lat": 30.15,
+						"lng": -97.75,
+						"price": 399990,
+						"status": {
+							"theme": "major",
+							"text": "For Sale",
+							"pinTheme": "major",
+							"icon": "",
+							"iconTheme": "major",
+							"iconText": "",
+							"sub": "New",
+							"subTheme": "safe"
+						}
+					}
+				},
+				{
+					"id": "00000000-0000-4000-8000-000000000006",
+					"img": "https://photos.example.test/p/3_0_p.webp",
+					"images": [
+						"https://photos.example.test/p/3_0_p.webp",
+						"https://photos.example.test/p/3_1_p.webp",
+						"https://photos.example.test/p/3_2_p.webp"
+					],
+					"imgTag": "Sample Realty",
+					"imgAlt": "103 Sample St, Austin, Travis County, TX 78723",
+					"title": "103 Sample St, Austin, Travis County, TX 78723",
+					"path": "/property/",
+					"attrs": [
+						{
+							"className": "safe active",
+							"text": "New"
+						},
+						{
+							"className": "major",
+							"text": "For Sale"
+						}
+					],
+					"fields": [
+						{
+							"key": "Est",
+							"value": "$349,999",
+							"desc": "Estimate Price"
+						},
+						{
+							"key": "Bd",
+							"value": 4,
+							"desc": "Bedrooms"
+						},
+						{
+							"key": "Ba",
+							"value": 2,
+							"desc": "Bathrooms"
+						},
+						{
+							"key": "Sqft",
+							"value": "1,304 sqft",
+							"desc": "Lot Size"
+						},
+						{
+							"key": "/Sqft",
+							"value": "268",
+							"desc": "Price Per Sqft"
+						},
+						{
+							"key": "Yr",
+							"value": 1970,
+							"desc": "Year Built"
+						}
+					],
+					"pin": {
+						"lat": 30.29,
+						"lng": -97.68,
+						"price": 349999,
+						"status": {
+							"theme": "major",
+							"text": "For Sale",
+							"pinTheme": "major",
+							"icon": "",
+							"iconTheme": "major",
+							"iconText": "",
+							"sub": "New",
+							"subTheme": "safe"
+						}
+					}
+				}
+			],
+			"articleTotalCount": 5019,
+			"filters": [
+				{
+					"id": "propertyStatus",
+					"type": "single",
+					"label": "Status",
+					"cols": 1,
+					"options": [
+						{
+							"value": "",
+							"label": "For sale",
+							"checked": true
+						},
+						{
+							"value": "sold",
+							"label": "Sold",
+							"checked": false
+						},
+						{
+							"value": "rental",
+							"label": "Rental",
+							"checked": false
+						}
+					]
+				},
+				{
+					"id": "propertyType",
+					"type": "multi",
+					"label": "Type",
+					"cols": 2,
+					"options": [
+						{
+							"value": "single_family",
+							"label": "Single Family",
+							"checked": false
+						},
+						{
+							"value": "condo",
+							"label": "Condo/Townhouse",
+							"checked": false
+						},
+						{
+							"value": "multi_family",
+							"label": "Multi Family",
+							"checked": false
+						},
+						{
+							"value": "mobile",
+							"label": "Mobile",
+							"checked": false
+						},
+						{
+							"value": "land",
+							"label": "Land",
+							"checked": false
+						},
+						{
+							"value": "other",
+							"label": "Other",
+							"checked": false
+						}
+					]
+				},
+				{
+					"id": "bed",
+					"type": "range",
+					"label": "Bed",
+					"format": "number",
+					"stops": "no_min,0,1,2,3,4,5,6,7,8,9,10,no_max",
+					"ranger": 5,
+					"value": [
+						"",
+						""
+					]
+				},
+				{
+					"id": "bath",
+					"type": "range",
+					"label": "Bath",
+					"format": "number",
+					"stops": "no_min,0,1,2,3,4,5,6,7,8,9,10,no_max",
+					"ranger": 5,
+					"value": [
+						"",
+						""
+					]
+				},
+				{
+					"id": "price",
+					"type": "range",
+					"label": "Price",
+					"format": "price",
+					"stops": "no_min,0,100000,250000,500000,750000,1000000,1500000,2000000,3000000,4000000,5000000,7500000,10000000,no_max",
+					"value": [
+						"",
+						""
+					]
+				},
+				{
+					"id": "tags",
+					"type": "tags",
+					"label": "Tags",
+					"cols": 2,
+					"options": [
+						{
+							"value": "photo",
+							"label": "Photo",
+							"checked": false
+						},
+						{
+							"value": "construction",
+							"label": "New construction",
+							"checked": false,
+							"disabled": false
+						},
+						{
+							"value": "openhouse",
+							"label": "Open house",
+							"checked": false,
+							"disabled": false
+						}
+					]
+				},
+				{
+					"id": "sqft",
+					"type": "range",
+					"label": "Sqft",
+					"format": "sqft",
+					"stops": "no_min,500,750,1000,1250,1500,2000,2500,3000,4000,5000,7500,no_max",
+					"value": [
+						"",
+						""
+					]
+				},
+				{
+					"id": "lot",
+					"type": "range",
+					"label": "Lot",
+					"format": "sqft",
+					"stops": "no_min,2000,4500,6500,8000,10890,21780,43560,87120,217800,435600,no_max",
+					"value": [
+						"",
+						""
+					]
+				},
+				{
+					"id": "year",
+					"type": "range",
+					"label": "Year built",
+					"format": "year",
+					"stops": "no_min,1900,1950,1970,1980,1990,2000,2010,2015,2020,2025,no_max",
+					"value": [
+						"",
+						""
+					]
+				},
+				{
+					"id": "hoa",
+					"type": "range",
+					"label": "HOA",
+					"format": "price",
+					"stops": "no_min,0,100,200,300,400,500,750,1000,1500,2000,no_max",
+					"value": [
+						"",
+						""
+					]
+				}
+			],
+			"detail": null,
+			"heading": "Homes for sale in Austin, TX",
+			"boundaryKey": "city-austin-travis-county-tx",
+			"poi": null,
+			"market": null,
+			"trends": null,
+			"nearby": [
+				{
+					"title": "Nearby cities",
+					"links": [
+						{
+							"href": "/property/tx/rollingwood",
+							"text": "Rollingwood"
+						},
+						{
+							"href": "/property/tx/west-lake-hills",
+							"text": "West Lake Hills"
+						},
+						{
+							"href": "/property/tx/sunset-valley",
+							"text": "Sunset Valley"
+						},
+						{
+							"href": "/property/tx/barton-creek",
+							"text": "Barton Creek"
+						},
+						{
+							"href": "/property/tx/steiner-ranch",
+							"text": "Steiner Ranch"
+						},
+						{
+							"href": "/property/tx/hornsby-bend",
+							"text": "Hornsby Bend"
+						},
+						{
+							"href": "/property/tx/wells-branch",
+							"text": "Wells Branch"
+						},
+						{
+							"href": "/property/tx/shady-hollow",
+							"text": "Shady Hollow"
+						},
+						{
+							"href": "/property/tx/san-leanna",
+							"text": "San Leanna"
+						},
+						{
+							"href": "/property/tx/manchaca",
+							"text": "Manchaca"
+						},
+						{
+							"href": "/property/tx/bee-cave",
+							"text": "Bee Cave"
+						},
+						{
+							"href": "/property/tx/hudson-bend",
+							"text": "Hudson Bend"
+						}
+					]
+				},
+				{
+					"title": "ZIP codes in Austin",
+					"links": [
+						{
+							"href": "/property/tx/78745",
+							"text": "78745"
+						},
+						{
+							"href": "/property/tx/78753",
+							"text": "78753"
+						},
+						{
+							"href": "/property/tx/78748",
+							"text": "78748"
+						},
+						{
+							"href": "/property/tx/78758",
+							"text": "78758"
+						},
+						{
+							"href": "/property/tx/78704",
+							"text": "78704"
+						},
+						{
+							"href": "/property/tx/78744",
+							"text": "78744"
+						},
+						{
+							"href": "/property/tx/78741",
+							"text": "78741"
+						},
+						{
+							"href": "/property/tx/78759",
+							"text": "78759"
+						},
+						{
+							"href": "/property/tx/78723",
+							"text": "78723"
+						},
+						{
+							"href": "/property/tx/78749",
+							"text": "78749"
+						},
+						{
+							"href": "/property/tx/78717",
+							"text": "78717"
+						},
+						{
+							"href": "/property/tx/78705",
+							"text": "78705"
+						},
+						{
+							"href": "/property/tx/78729",
+							"text": "78729"
+						},
+						{
+							"href": "/property/tx/78754",
+							"text": "78754"
+						},
+						{
+							"href": "/property/tx/78727",
+							"text": "78727"
+						},
+						{
+							"href": "/property/tx/78738",
+							"text": "78738"
+						},
+						{
+							"href": "/property/tx/78750",
+							"text": "78750"
+						},
+						{
+							"href": "/property/tx/78724",
+							"text": "78724"
+						},
+						{
+							"href": "/property/tx/78746",
+							"text": "78746"
+						},
+						{
+							"href": "/property/tx/78728",
+							"text": "78728"
+						},
+						{
+							"href": "/property/tx/78731",
+							"text": "78731"
+						},
+						{
+							"href": "/property/tx/78702",
+							"text": "78702"
+						},
+						{
+							"href": "/property/tx/78757",
+							"text": "78757"
+						},
+						{
+							"href": "/property/tx/78737",
+							"text": "78737"
+						},
+						{
+							"href": "/property/tx/78703",
+							"text": "78703"
+						},
+						{
+							"href": "/property/tx/78752",
+							"text": "78752"
+						},
+						{
+							"href": "/property/tx/78734",
+							"text": "78734"
+						},
+						{
+							"href": "/property/tx/78747",
+							"text": "78747"
+						},
+						{
+							"href": "/property/tx/78739",
+							"text": "78739"
+						},
+						{
+							"href": "/property/tx/78735",
+							"text": "78735"
+						},
+						{
+							"href": "/property/tx/78732",
+							"text": "78732"
+						},
+						{
+							"href": "/property/tx/78751",
+							"text": "78751"
+						},
+						{
+							"href": "/property/tx/78726",
+							"text": "78726"
+						},
+						{
+							"href": "/property/tx/78701",
+							"text": "78701"
+						},
+						{
+							"href": "/property/tx/78721",
+							"text": "78721"
+						},
+						{
+							"href": "/property/tx/78725",
+							"text": "78725"
+						},
+						{
+							"href": "/property/tx/78756",
+							"text": "78756"
+						},
+						{
+							"href": "/property/tx/78730",
+							"text": "78730"
+						},
+						{
+							"href": "/property/tx/78736",
+							"text": "78736"
+						},
+						{
+							"href": "/property/tx/78733",
+							"text": "78733"
+						},
+						{
+							"href": "/property/tx/78722",
+							"text": "78722"
+						},
+						{
+							"href": "/property/tx/78719",
+							"text": "78719"
+						},
+						{
+							"href": "/property/tx/78742",
+							"text": "78742"
+						},
+						{
+							"href": "/property/tx/78712",
+							"text": "78712"
+						}
+					]
+				}
+			],
+			"geoPath": "tx/austin",
+			"canonical": "/property/tx/austin",
+			"robots": null,
+			"status": "",
+			"geo": {
+				"state": "TX",
+				"city": "austin",
+				"type": "city"
+			},
+			"uiData": {
+				"seo": {
+					"title": "Search results at Austin, TX",
+					"h1": "Search results at Austin, TX",
+					"description": "Search results at Austin, TX city page"
+				},
+				"httpHead": [
+					{
+						"rel": "preload",
+						"as": "image",
+						"href": "http://cdn.test/images/welcome.webp"
+					}
+				],
+				"metadata": {
+					"appHost": "http://app.test",
+					"cdnHost": "http://cdn.test",
+					"welcomeImage": "http://cdn.test/images/welcome.webp"
+				},
+				"data": {
+					"geo": "=state",
+					"user": null,
+					"detail": "=state",
+					"articles": "=state",
+					"articleTotalCount": "=state",
+					"filters": "=state",
+					"heading": "=state",
+					"boundaryKey": "=state",
+					"poi": "=state",
+					"nearby": "=state",
+					"geoPath": "=state",
+					"status": "=state",
+					"canonical": "=state",
+					"robots": "=state",
+					"groups": "=state",
+					"header": "=state",
+					"footer": "=state",
+					"breadcrumb": "=state",
+					"kind": "=state",
+					"market": "=state",
+					"trends": "=state"
+				}
+			}
+		}
+	}
+}

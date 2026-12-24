@@ -43,8 +43,11 @@ Vite builds the Vue app from `client/src/main.ts`. There are no static HTML page
 - `server/index.ts` process entry
 - `data/` content payloads
 - `docs/` guides; geo ids and sync: [geo-data.md](geo-data.md); verified SOA contracts: [api/README.md](api/README.md); local school data, sync API and school search: [api/school.md](api/school.md); geo canvas feedback and admin: [geo-canvas-feedback.md](geo-canvas-feedback.md); local POI service (Overture + PostGIS): [poi-service.md](poi-service.md); plain-language search (200 use cases, parser support, gaps): [How people search for property in plain language 200 use cases.md](How%20people%20search%20for%20property%20in%20plain%20language%20200%20use%20cases.md); open-data sync for geo, school and POI (school id rule): [open-data-sync.md](open-data-sync.md)
+- [geo-search-mindmap.md](geo-search-mindmap.md): geo search mind maps, one per slide
 - `test/` tests
 
 Open work is listed in [change-list.md](change-list.md).
+
+System integration project (SOA isolation, account, workflows; planning stage): [integration/README.md](integration/README.md).
 
 Storybook on GitLab (S3 and CloudFront, not App Runner): [storybook-ci.md](storybook-ci.md).

@@ -22,6 +22,7 @@
 		"storybook": "npx cross-env LAUNCH_EDITOR=./scripts/open-cursor.sh storybook dev -p 6006",
 		"build:storybook": "storybook build -o dist/storybook",
 		"eval:geo": "npx tsx scripts/geo-eval.mjs",
+		"fixtures:soa": "npx tsx scripts/soa-fixtures.mjs",
 		"test:geo-report": "npx tsx --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./scripts/geo-test-reporter.mjs --test-reporter-destination=stdout test/geoCanvas.*.test.js",
 		"test:storybook": "vitest --project=storybook",
 		"postinstall": "node scripts/fix-storybook-coverage-reporter.mjs",

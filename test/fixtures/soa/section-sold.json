@@ -1,0 +1,355 @@
+{
+	"now": 1798041682501,
+	"input": {
+		"loader": "sold",
+		"query": {
+			"lat": "30.2672",
+			"lng": "-97.7431"
+		}
+	},
+	"calls": [
+		{
+			"service": "property",
+			"method": "GET",
+			"path": "/listings/nearbysoldsearch",
+			"query": {
+				"size": "6",
+				"location": "30.2672,-97.7431"
+			},
+			"body": null,
+			"response": [
+				{
+					"bathroomsTotal": 1,
+					"bedrooms": 1,
+					"listPrice": 385000,
+					"closePrice": null,
+					"priceChangeAmount": null,
+					"sqftTotal": 832,
+					"lotSizeSqft": null,
+					"yearBuilt": 1949,
+					"photoCount": 26,
+					"soldDate": "2026-03-09 05:00:00",
+					"createdAt": "2026-01-15 19:28:18",
+					"listDate": "2026-01-15 06:00:00",
+					"onMarketDateTime": "2026-01-15 06:00:00",
+					"daysOnMarket": 52,
+					"mlsNumber": "MLS1023",
+					"publicRemarks": "Sample remarks for home 23. Three rooms and a yard.",
+					"officeListName": "Sample Realty",
+					"agentListFullName": "Sample Agent",
+					"officeListPhone": "555-010-0100",
+					"listingUrl": "austin-tx/123-sample-st-austin-tx-78701/pid_sample23/",
+					"id": "00000000-0000-4000-8000-000000000035",
+					"mlsPublicRecordAssociation": {
+						"id": "00000000-0000-4000-8000-000000000036"
+					},
+					"address": {
+						"city": "Austin",
+						"county": "Travis County",
+						"state": "TX",
+						"zipCode": "78701",
+						"addressInfo": "123 Sample St",
+						"latitude": 30.27,
+						"longitude": -97.74
+					},
+					"listingStatus": {
+						"name": "SOLD",
+						"displayName": "Closed"
+					},
+					"listingType": {
+						"name": "CONDO"
+					},
+					"mls": {
+						"id": 1
+					},
+					"rentalDetails": null,
+					"attributesTags": null,
+					"currentOpenHouses": [],
+					"photos": [
+						{
+							"url": "https://photos.example.test/p/23_0.webp"
+						},
+						{
+							"url": "https://photos.example.test/p/23_1.webp"
+						},
+						{
+							"url": "https://photos.example.test/p/23_2.webp"
+						}
+					]
+				},
+				{
+					"bathroomsTotal": 2,
+					"bedrooms": 3,
+					"listPrice": 395000,
+					"closePrice": null,
+					"priceChangeAmount": null,
+					"sqftTotal": 1646,
+					"lotSizeSqft": 20251,
+					"yearBuilt": 1920,
+					"photoCount": 0,
+					"soldDate": "2024-08-15 05:00:00",
+					"createdAt": "2024-12-10 03:31:49",
+					"listDate": "2024-02-01 06:00:00",
+					"onMarketDateTime": "2024-02-01 06:00:00",
+					"daysOnMarket": 195,
+					"mlsNumber": "MLS1024",
+					"publicRemarks": "Sample remarks for home 24. Three rooms and a yard.",
+					"officeListName": "Sample Realty",
+					"agentListFullName": "Sample Agent",
+					"officeListPhone": "555-010-0100",
+					"listingUrl": "austin-tx/124-sample-st-austin-tx-78701/pid_sample24/",
+					"id": "00000000-0000-4000-8000-000000000037",
+					"mlsPublicRecordAssociation": {
+						"id": "00000000-0000-4000-8000-000000000038"
+					},
+					"address": {
+						"city": "Pflugerville",
+						"county": "Travis County",
+						"state": "TX",
+						"zipCode": "78660",
+						"addressInfo": "124 Sample St",
+						"latitude": 30.26,
+						"longitude": -97.75
+					},
+					"listingStatus": {
+						"name": "SOLD",
+						"displayName": "Closed"
+					},
+					"listingType": {
+						"name": "SINGLE_FAMILY_HOUSE"
+					},
+					"mls": {
+						"id": 1
+					},
+					"rentalDetails": null,
+					"attributesTags": null,
+					"currentOpenHouses": [],
+					"photos": []
+				},
+				{
+					"bathroomsTotal": 2,
+					"bedrooms": 2,
+					"listPrice": 1249000,
+					"closePrice": null,
+					"priceChangeAmount": -50000,
+					"sqftTotal": 1277,
+					"lotSizeSqft": null,
+					"yearBuilt": 2021,
+					"photoCount": 31,
+					"soldDate": "2025-07-31 05:00:00",
+					"createdAt": "2025-03-12 15:14:45",
+					"listDate": "2025-03-12 05:00:00",
+					"onMarketDateTime": "2025-03-12 05:00:00",
+					"daysOnMarket": 141,
+					"mlsNumber": "MLS1025",
+					"publicRemarks": "Sample remarks for home 25. Three rooms and a yard.",
+					"officeListName": "Sample Realty",
+					"agentListFullName": "Sample Agent",
+					"officeListPhone": "555-010-0100",
+					"listingUrl": "austin-tx/125-sample-st-austin-tx-78701/pid_sample25/",
+					"id": "00000000-0000-4000-8000-000000000039",
+					"mlsPublicRecordAssociation": {
+						"id": "00000000-0000-4000-8000-000000000040"
+					},
+					"address": {
+						"city": "Austin",
+						"county": "Travis County",
+						"state": "TX",
+						"zipCode": "78701",
+						"addressInfo": "125 Sample St",
+						"latitude": 30.26,
+						"longitude": -97.74
+					},
+					"listingStatus": {
+						"name": "SOLD",
+						"displayName": "Closed"
+					},
+					"listingType": {
+						"name": "CONDO"
+					},
+					"mls": {
+						"id": 1
+					},
+					"rentalDetails": null,
+					"attributesTags": null,
+					"currentOpenHouses": [],
+					"photos": [
+						{
+							"url": "https://photos.example.test/p/25_0.webp"
+						},
+						{
+							"url": "https://photos.example.test/p/25_1.webp"
+						},
+						{
+							"url": "https://photos.example.test/p/25_2.webp"
+						}
+					]
+				}
+			]
+		}
+	],
+	"output": [
+		{
+			"id": "00000000-0000-4000-8000-000000000036",
+			"img": "https://photos.example.test/p/23_0_p.webp",
+			"images": [
+				"https://photos.example.test/p/23_0_p.webp",
+				"https://photos.example.test/p/23_1_p.webp",
+				"https://photos.example.test/p/23_2_p.webp"
+			],
+			"imgTag": "Sample Realty",
+			"imgAlt": "123 Sample St, Austin, Travis County, TX 78701",
+			"title": "123 Sample St, Austin, Travis County, TX 78701",
+			"path": "/property/",
+			"attrs": [
+				{
+					"className": "gray",
+					"text": "Sold"
+				}
+			],
+			"fields": [
+				{
+					"key": "Bd",
+					"value": 1,
+					"desc": "Bedrooms"
+				},
+				{
+					"key": "Ba",
+					"value": 1,
+					"desc": "Bathrooms"
+				},
+				{
+					"key": "Sqft",
+					"value": "832 sqft",
+					"desc": "Lot Size"
+				},
+				{
+					"key": "Yr",
+					"value": 1949,
+					"desc": "Year Built"
+				}
+			],
+			"pin": {
+				"lat": 30.27,
+				"lng": -97.74,
+				"price": 0,
+				"status": {
+					"theme": "gray",
+					"text": "Sold",
+					"pinTheme": "gray",
+					"icon": "",
+					"iconTheme": "gray",
+					"iconText": "",
+					"sub": "",
+					"subTheme": "safe"
+				}
+			}
+		},
+		{
+			"id": "00000000-0000-4000-8000-000000000038",
+			"imgTag": "Sample Realty",
+			"imgAlt": "124 Sample St, Pflugerville, Travis County, TX 78660",
+			"title": "124 Sample St, Pflugerville, Travis County, TX 78660",
+			"path": "/property/",
+			"attrs": [
+				{
+					"className": "gray",
+					"text": "Sold"
+				}
+			],
+			"fields": [
+				{
+					"key": "Bd",
+					"value": 3,
+					"desc": "Bedrooms"
+				},
+				{
+					"key": "Ba",
+					"value": 2,
+					"desc": "Bathrooms"
+				},
+				{
+					"key": "Sqft",
+					"value": "1,646 sqft",
+					"desc": "Lot Size"
+				},
+				{
+					"key": "Yr",
+					"value": 1920,
+					"desc": "Year Built"
+				}
+			],
+			"pin": {
+				"lat": 30.26,
+				"lng": -97.75,
+				"price": 0,
+				"status": {
+					"theme": "gray",
+					"text": "Sold",
+					"pinTheme": "gray",
+					"icon": "",
+					"iconTheme": "gray",
+					"iconText": "",
+					"sub": "",
+					"subTheme": "safe"
+				}
+			}
+		},
+		{
+			"id": "00000000-0000-4000-8000-000000000040",
+			"img": "https://photos.example.test/p/25_0_p.webp",
+			"images": [
+				"https://photos.example.test/p/25_0_p.webp",
+				"https://photos.example.test/p/25_1_p.webp",
+				"https://photos.example.test/p/25_2_p.webp"
+			],
+			"imgTag": "Sample Realty",
+			"imgAlt": "125 Sample St, Austin, Travis County, TX 78701",
+			"title": "125 Sample St, Austin, Travis County, TX 78701",
+			"path": "/property/",
+			"attrs": [
+				{
+					"className": "gray",
+					"text": "Sold"
+				}
+			],
+			"fields": [
+				{
+					"key": "Bd",
+					"value": 2,
+					"desc": "Bedrooms"
+				},
+				{
+					"key": "Ba",
+					"value": 2,
+					"desc": "Bathrooms"
+				},
+				{
+					"key": "Sqft",
+					"value": "1,277 sqft",
+					"desc": "Lot Size"
+				},
+				{
+					"key": "Yr",
+					"value": 2021,
+					"desc": "Year Built"
+				}
+			],
+			"pin": {
+				"lat": 30.26,
+				"lng": -97.74,
+				"price": 0,
+				"status": {
+					"theme": "gray",
+					"text": "Sold",
+					"pinTheme": "gray",
+					"icon": "",
+					"iconTheme": "gray",
+					"iconText": "",
+					"sub": "",
+					"subTheme": "safe"
+				}
+			}
+		}
+	]
+}

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1156 926" width="1156" height="926" role="img" font-family="Arial, Helvetica, sans-serif" font-size="15">
+<title>5. When two parts disagree</title><desc>How wanted scores and order settle conflicts.</desc>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#534AB7"/></marker></defs>
+<text x="28" y="40" font-size="22" font-weight="700" fill="#26215C">5. When two parts disagree</text>
+<path d="M133.4 515.0H156.4V176.0H179.4" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M389.3 176.0H412.3V91.0H435.3" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M569.1 91.0H811.5V91.0H834.5" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M389.3 176.0H412.3V141.0H435.3" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M534.3 141.0H811.5V141.0H834.5" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M389.3 176.0H412.3V191.0H435.3" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M554.9 191.0H811.5V191.0H834.5" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M389.3 176.0H412.3V251.0H435.3" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M133.4 515.0H156.4V452.0H179.4" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M259.1 452.0H412.3V327.0H435.3" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M259.1 452.0H412.3V377.0H435.3" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M259.1 452.0H412.3V427.0H435.3" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M259.1 452.0H412.3V477.0H435.3" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M259.1 452.0H412.3V527.0H435.3" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M259.1 452.0H412.3V577.0H435.3" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M133.4 515.0H156.4V703.0H179.4" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M260.0 703.0H412.3V653.0H435.3" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M260.0 703.0H412.3V713.0H435.3" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M260.0 703.0H412.3V763.0H435.3" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M133.4 515.0H156.4V854.0H179.4" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M352.8 854.0H412.3V829.0H435.3" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M352.8 854.0H412.3V879.0H435.3" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<rect x="28.0" y="486.0" width="105.4" height="58.0" rx="8" fill="#26215C" stroke="#26215C" stroke-width="1.2"/>
+<text x="42.0" y="510.0" fill="#FFFFFF" font-weight="700">Which one</text>
+<text x="42.0" y="530.0" fill="#FFFFFF" font-weight="700">stays?</text>
+<rect x="179.4" y="157.0" width="209.9" height="38.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="193.4" y="181.0" fill="#26215C" font-weight="700">How much is it wanted?</text>
+<rect x="435.3" y="72.0" width="133.8" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="449.3" y="96.0" fill="#2C2C2C">Not wanted: -1</text>
+<rect x="834.5" y="72.0" width="294.0" height="38.0" rx="8" fill="#FFFFFF" stroke="#C9C9C5" stroke-width="1.2"/>
+<text x="848.5" y="96.0" fill="#444444">not, avoid, too expensive, &quot;dallas no&quot;</text>
+<rect x="435.3" y="122.0" width="99.0" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="449.3" y="146.0" fill="#2C2C2C">Neutral: 1</text>
+<rect x="834.5" y="122.0" width="145.6" height="38.0" rx="8" fill="#FFFFFF" stroke="#C9C9C5" stroke-width="1.2"/>
+<text x="848.5" y="146.0" fill="#444444">No cue around it</text>
+<rect x="435.3" y="172.0" width="119.6" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="449.3" y="196.0" fill="#2C2C2C">Preferred: 2</text>
+<rect x="834.5" y="172.0" width="213.0" height="38.0" rx="8" fill="#FFFFFF" stroke="#C9C9C5" stroke-width="1.2"/>
+<text x="848.5" y="196.0" fill="#444444">rather, prefer, is the best</text>
+<rect x="435.3" y="222.0" width="333.8" height="58.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="449.3" y="246.0" fill="#2C2C2C">No cue word: winkNLP mood of the clause</text>
+<text x="449.3" y="266.0" fill="#2C2C2C">decides</text>
+<rect x="179.4" y="433.0" width="209.9" height="38.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="193.4" y="457.0" fill="#26215C" font-weight="700">Places</text>
+<rect x="435.3" y="308.0" width="211.4" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="449.3" y="332.0" fill="#2C2C2C">not dallas, austin = Austin</text>
+<rect x="435.3" y="358.0" width="284.4" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="449.3" y="382.0" fill="#2C2C2C">austin is worse than dallas = Dallas</text>
+<rect x="435.3" y="408.0" width="336.0" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="449.3" y="432.0" fill="#2C2C2C">i love austin, but dallas is cheaper = Dallas</text>
+<rect x="435.3" y="458.0" width="336.8" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="449.3" y="482.0" fill="#2C2C2C">After a change of mind, the next place wins</text>
+<rect x="435.3" y="508.0" width="207.2" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="449.3" y="532.0" fill="#2C2C2C">Equal: the later one wins</text>
+<rect x="435.3" y="558.0" width="255.0" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="449.3" y="582.0" fill="#2C2C2C">A list keeps all: austin or dallas</text>
+<rect x="179.4" y="684.0" width="209.9" height="38.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="193.4" y="708.0" fill="#26215C" font-weight="700">Filters</text>
+<rect x="435.3" y="624.0" width="349.8" height="58.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="449.3" y="648.0" fill="#2C2C2C">Same field: the later one wins. 500k, ok 600k</text>
+<text x="449.3" y="668.0" fill="#2C2C2C">= 600k</text>
+<rect x="435.3" y="694.0" width="290.4" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="449.3" y="718.0" fill="#2C2C2C">A typed number beats a guessed one</text>
+<rect x="435.3" y="744.0" width="353.2" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="449.3" y="768.0" fill="#2C2C2C">Home types in a list are joined: condo or land</text>
+<rect x="179.4" y="835.0" width="209.9" height="38.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="193.4" y="859.0" fill="#26215C" font-weight="700">What the user sees</text>
+<rect x="435.3" y="810.0" width="321.8" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="449.3" y="834.0" fill="#2C2C2C">Losing parts are struck, with the reason</text>
+<rect x="435.3" y="860.0" width="221.6" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="449.3" y="884.0" fill="#2C2C2C">Guessed parts are marked</text>
+</svg>

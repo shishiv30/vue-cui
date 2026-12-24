@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1244 1222" width="1244" height="1222" role="img" font-family="Arial, Helvetica, sans-serif" font-size="15">
+<title>6. One link rule for every content type</title><desc>Inputs, link shape, filter formats, and what differs per content type.</desc>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#534AB7"/></marker></defs>
+<text x="28" y="40" font-size="22" font-weight="700" fill="#26215C">6. One link rule for every content type</text>
+<path d="M175.8 618.0H198.8V141.0H221.8" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M292.6 141.0H405.5V91.0H428.5" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M292.6 141.0H405.5V141.0H428.5" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M292.6 141.0H405.5V191.0H428.5" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M175.8 618.0H198.8V377.0H221.8" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M283.7 377.0H405.5V267.0H428.5" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M283.7 377.0H405.5V377.0H428.5" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M496.9 377.0H841.1V327.0H864.1" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M496.9 377.0H841.1V377.0H864.1" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M496.9 377.0H841.1V427.0H864.1" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M283.7 377.0H405.5V487.0H428.5" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M175.8 618.0H198.8V688.0H221.8" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M357.9 688.0H405.5V563.0H428.5" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M357.9 688.0H405.5V613.0H428.5" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M357.9 688.0H405.5V663.0H428.5" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M357.9 688.0H405.5V713.0H428.5" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M357.9 688.0H405.5V763.0H428.5" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M357.9 688.0H405.5V813.0H428.5" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M175.8 618.0H198.8V929.0H221.8" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M382.5 929.0H405.5V879.0H428.5" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M382.5 929.0H405.5V929.0H428.5" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M382.5 929.0H405.5V979.0H428.5" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M175.8 618.0H198.8V1095.0H221.8" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M363.8 1095.0H405.5V1045.0H428.5" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M363.8 1095.0H405.5V1095.0H428.5" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M363.8 1095.0H405.5V1145.0H428.5" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<rect x="28.0" y="599.0" width="147.8" height="38.0" rx="8" fill="#26215C" stroke="#26215C" stroke-width="1.2"/>
+<text x="42.0" y="623.0" fill="#FFFFFF" font-weight="700">Reference links</text>
+<rect x="221.8" y="122.0" width="160.7" height="38.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="235.8" y="146.0" fill="#26215C" font-weight="700">Input</text>
+<rect x="428.5" y="72.0" width="163.2" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="442.5" y="96.0" fill="#2C2C2C">Geo: place or point</text>
+<rect x="428.5" y="122.0" width="190.0" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="442.5" y="146.0" fill="#2C2C2C">Filter: our own words</text>
+<rect x="428.5" y="172.0" width="271.8" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="442.5" y="196.0" fill="#2C2C2C">Content type: property, history, ...</text>
+<rect x="221.8" y="358.0" width="160.7" height="38.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="235.8" y="382.0" fill="#26215C" font-weight="700">Link</text>
+<rect x="428.5" y="238.0" width="316.8" height="58.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="442.5" y="262.0" fill="#2C2C2C">/{type}/(&#x27;search&#x27; || geoPath)/{filterPath}</text>
+<text x="442.5" y="282.0" fill="#2C2C2C">?sw,ne,zoom &amp;filterQuery</text>
+<rect x="428.5" y="358.0" width="68.4" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="442.5" y="382.0" fill="#2C2C2C">Parts</text>
+<rect x="864.1" y="308.0" width="154.8" height="38.0" rx="8" fill="#FFFFFF" stroke="#C9C9C5" stroke-width="1.2"/>
+<text x="878.1" y="332.0" fill="#444444">geoPath: tx/austin</text>
+<rect x="864.1" y="358.0" width="352.4" height="38.0" rx="8" fill="#FFFFFF" stroke="#C9C9C5" stroke-width="1.2"/>
+<text x="878.1" y="382.0" fill="#444444">or search: the map box decides, no boundary</text>
+<rect x="864.1" y="408.0" width="194.6" height="38.0" rx="8" fill="#FFFFFF" stroke="#C9C9C5" stroke-width="1.2"/>
+<text x="878.1" y="432.0" fill="#444444">filterPath: sold, rentals</text>
+<rect x="428.5" y="458.0" width="306.0" height="58.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="442.5" y="482.0" fill="#2C2C2C">One builder and one reader: buildLink,</text>
+<text x="442.5" y="502.0" fill="#2C2C2C">parseLink</text>
+<rect x="221.8" y="669.0" width="160.7" height="38.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="235.8" y="693.0" fill="#26215C" font-weight="700">Filter formats</text>
+<rect x="428.5" y="544.0" width="294.6" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="442.5" y="568.0" fill="#2C2C2C">range: price=300000_500000, bed=3_</text>
+<rect x="428.5" y="594.0" width="147.6" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="442.5" y="618.0" fill="#2C2C2C">number: size=20</text>
+<rect x="428.5" y="644.0" width="138.8" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="442.5" y="668.0" fill="#2C2C2C">one: sort=price</text>
+<rect x="428.5" y="694.0" width="389.6" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="442.5" y="718.0" fill="#2C2C2C">many: propertyType[]=condo&amp;propertyType[]=land</text>
+<rect x="428.5" y="744.0" width="177.0" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="442.5" y="768.0" fill="#2C2C2C">flag: openhouse=true</text>
+<rect x="428.5" y="794.0" width="127.4" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="442.5" y="818.0" fill="#2C2C2C">ids: poi[]=&lt;id&gt;</text>
+<rect x="221.8" y="910.0" width="160.7" height="38.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="235.8" y="934.0" fill="#26215C" font-weight="700">Changes per type</text>
+<rect x="428.5" y="860.0" width="232.0" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="442.5" y="884.0" fill="#2C2C2C">Keywords and their formats</text>
+<rect x="428.5" y="910.0" width="165.4" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="442.5" y="934.0" fill="#2C2C2C">Search vocabulary</text>
+<rect x="428.5" y="960.0" width="128.0" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="442.5" y="984.0" fill="#2C2C2C">Page and data</text>
+<rect x="221.8" y="1076.0" width="160.7" height="38.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="235.8" y="1100.0" fill="#26215C" font-weight="700">Never changes</text>
+<rect x="428.5" y="1026.0" width="222.8" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="442.5" y="1050.0" fill="#2C2C2C">Place finding and geo paths</text>
+<rect x="428.5" y="1076.0" width="116.2" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="442.5" y="1100.0" fill="#2C2C2C">The formats</text>
+<rect x="428.5" y="1126.0" width="132.6" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="442.5" y="1150.0" fill="#2C2C2C">The link order</text>
+<text x="28" y="1206" fill="#444444" font-size="13">Dashed box: planned, not built yet</text>
+</svg>

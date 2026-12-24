@@ -5,7 +5,12 @@
 import { afterEach, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import config from '../server/config.js';
-import { fetchFromSoa, parseSoaText } from '../server/controllers/realestate.js';
+import {
+	fetchFromSoa,
+	getSoaLogs,
+	parseSoaText,
+	runWithSoaLogs,
+} from '../server/controllers/realestate.js';
 import {
 	getNearbyForSaleHouseByLocation,
 	getNearbySoldHouseByLocation,
@@ -54,6 +59,85 @@ describe('fetchFromSoa timeout', () => {
 		const result = await fetchFromSoa('https://soa.example.com', 'GET', '/slow');
 		assert.equal(result, null);
 		assert.ok(Date.now() - started < 1000);
+	});
+});
+
+describe('curls in page data hide secrets and personal data', () => {
+	/** The recorded curl of one call, and what was really sent. */
+	const callSoa = (method, path, options, status = 200) =>
+		new Promise((resolve, reject) => {
+			runWithSoaLogs(async () => {
+				try {
+					let sent;
+					global.fetch = async (url, init) => {
+						sent = { url: String(url), body: init.body };
+						return new Response('{}', { status });
+					};
+					await fetchFromSoa('https://soa.example.com', method, path, options);
+					resolve({ curl: getSoaLogs().curls[0], sent });
+				} catch (error) {
+					reject(error);
+				}
+			});
+		});
+
+	test('login body: no email, password or token; the real call is unchanged', async () => {
+		const body = {
+			user: { email: 'ann@example.com', password: 'pw-secret' },
+			accessToken: 'tok-secret',
+			page: 1,
+		};
+		const { curl, sent } = await callSoa('POST', '/login', { body });
+		assert.doesNotMatch(curl, /ann@example\.com|pw-secret|tok-secret/);
+		assert.match(curl, /\\"page\\":1/);
+		assert.deepEqual(JSON.parse(sent.body), body);
+	});
+
+	test('query fields and an email in the path', async () => {
+		const { curl, sent } = await callSoa('GET', '/users/ann@example.com', {
+			query: { phone: '5125550100', login: 'bob@example.com', size: 5 },
+		});
+		assert.doesNotMatch(curl, /ann|bob|5125550100/);
+		assert.match(curl, /size=5/);
+		assert.match(sent.url, /ann@example\.com\?phone=5125550100/);
+	});
+
+	test('isPrivate: whole body, query values and ids in the path', async () => {
+		const { curl, sent } = await callSoa('POST', '/v2/users/8812/notes', {
+			isPrivate: true,
+			query: { ref: 'abc' },
+			body: { note: 'call me' },
+		});
+		assert.match(
+			curl,
+			/-d "\*\*\*" "https:\/\/soa\.example\.com\/v2\/users\/\*\*\*\/notes\?ref=\*\*\*"/,
+		);
+		assert.doesNotMatch(curl, /8812|abc|call me/);
+		assert.equal(sent.url, 'https://soa.example.com/v2/users/8812/notes?ref=abc');
+	});
+
+	test('a failed private call logs no id', async () => {
+		const realError = console.error;
+		let logged = '';
+		console.error = (...args) => {
+			logged += args.map((a) => a?.stack || String(a)).join(' ');
+		};
+		try {
+			await callSoa('GET', '/users/8812', { isPrivate: true }, 500);
+		} finally {
+			console.error = realError;
+		}
+		assert.match(logged, /500/);
+		assert.doesNotMatch(logged, /8812/);
+	});
+
+	test('a public listing curl can still be replayed as is', async () => {
+		const { curl } = await callSoa('POST', '/listings/nearbysearch/v2', {
+			query: { location: '30.15,-97.72' },
+			body: { input: 'Austin, TX', schoolName: 'Elsa England' },
+		});
+		assert.match(curl, /location=30\.15%2C-97\.72/);
+		assert.ok(curl.includes('{\\"input\\":\\"Austin, TX\\",\\"schoolName\\":\\"Elsa England\\"}'));
 	});
 });
 

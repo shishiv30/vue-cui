@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1228 1112" width="1228" height="1112" role="img" font-family="Arial, Helvetica, sans-serif" font-size="15">
+<title>2. From raw input to clean English</title><desc>How text is translated, split and spell-checked.</desc>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#534AB7"/></marker></defs>
+<text x="28" y="40" font-size="22" font-weight="700" fill="#26215C">2. From raw input to clean English</text>
+<path d="M339.5 151.0H384.1V91.0H407.1" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M339.5 151.0H384.1V141.0H407.1" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M339.5 151.0H384.1V201.0H407.1" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M361.1 337.0H384.1V302.0H407.1" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M574.9 302.0H811.5V277.0H834.5" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M574.9 302.0H811.5V327.0H834.5" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M361.1 337.0H384.1V387.0H407.1" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M308.7 498.0H384.1V463.0H407.1" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M308.7 498.0H384.1V523.0H407.1" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M269.1 644.0H384.1V609.0H407.1" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M269.1 644.0H384.1V679.0H407.1" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M323.3 910.0H384.1V765.0H407.1" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M467.1 765.0H811.5V765.0H834.5" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M323.3 910.0H384.1V860.0H407.1" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M556.9 860.0H811.5V835.0H834.5" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M556.9 860.0H811.5V895.0H834.5" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M323.3 910.0H384.1V980.0H407.1" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M571.1 980.0H811.5V945.0H834.5" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M571.1 980.0H811.5V1005.0H834.5" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<path d="M323.3 910.0H384.1V1065.0H407.1" fill="none" stroke="#B8B4E8" stroke-width="1.5"/>
+<rect x="28.0" y="511.5" width="132.3" height="38.0" rx="8" fill="#26215C" stroke="#26215C" stroke-width="1.2"/>
+<text x="42.0" y="535.5" fill="#FFFFFF" font-weight="700">Clean English</text>
+<rect x="206.3" y="132.0" width="154.8" height="38.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="220.3" y="156.0" fill="#26215C" font-weight="700">Is it English?</text>
+<rect x="407.1" y="72.0" width="257.2" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="421.1" y="96.0" fill="#2C2C2C">Plain Latin letters: keep the text</text>
+<rect x="407.1" y="122.0" width="366.4" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="421.1" y="146.0" fill="#2C2C2C">A known place name (Cañon City): keep the text</text>
+<rect x="407.1" y="172.0" width="331.0" height="58.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="421.1" y="196.0" fill="#2C2C2C">Picked language, or letters that show one:</text>
+<text x="421.1" y="216.0" fill="#2C2C2C">translate</text>
+<rect x="206.3" y="318.0" width="154.8" height="38.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="220.3" y="342.0" fill="#26215C" font-weight="700">Which language?</text>
+<rect x="407.1" y="283.0" width="167.8" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="421.1" y="307.0" fill="#2C2C2C">Letters decide first</text>
+<rect x="834.5" y="258.0" width="365.2" height="38.0" rx="8" fill="#FFFFFF" stroke="#C9C9C5" stroke-width="1.2"/>
+<text x="848.5" y="282.0" fill="#444444">Kana: Japanese. Hangul: Korean. Han: Chinese</text>
+<rect x="834.5" y="308.0" width="187.2" height="38.0" rx="8" fill="#FFFFFF" stroke="#C9C9C5" stroke-width="1.2"/>
+<text x="848.5" y="332.0" fill="#444444">ñ: Spanish. ß: German</text>
+<rect x="407.1" y="358.0" width="380.8" height="58.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="421.1" y="382.0" fill="#2C2C2C">Not clear: browser LanguageDetector, 60% sure</text>
+<text x="421.1" y="402.0" fill="#2C2C2C">or more</text>
+<rect x="206.3" y="479.0" width="154.8" height="38.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="220.3" y="503.0" fill="#26215C" font-weight="700">Translate</text>
+<rect x="407.1" y="444.0" width="361.4" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="421.1" y="468.0" fill="#2C2C2C">Browser Translator, on the device, no server</text>
+<rect x="407.1" y="494.0" width="316.0" height="58.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="421.1" y="518.0" fill="#2C2C2C">Fails on non-Latin text: ask the user for</text>
+<text x="421.1" y="538.0" fill="#2C2C2C">English</text>
+<rect x="206.3" y="625.0" width="154.8" height="38.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="220.3" y="649.0" fill="#26215C" font-weight="700">Split</text>
+<rect x="407.1" y="580.0" width="376.6" height="58.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="421.1" y="604.0" fill="#2C2C2C">Words and numbers stay whole: $400,000, 1.5m,</text>
+<text x="421.1" y="624.0" fill="#2C2C2C">3br</text>
+<rect x="407.1" y="650.0" width="339.4" height="58.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="421.1" y="674.0" fill="#2C2C2C">Number phrases join: three beds = 3, half a</text>
+<text x="421.1" y="694.0" fill="#2C2C2C">million = 500k</text>
+<rect x="206.3" y="891.0" width="154.8" height="38.0" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="220.3" y="915.0" fill="#26215C" font-weight="700">Fix spelling</text>
+<rect x="407.1" y="746.0" width="60.0" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="421.1" y="770.0" fill="#2C2C2C">Skip</text>
+<rect x="834.5" y="736.0" width="352.4" height="58.0" rx="8" fill="#FFFFFF" stroke="#C9C9C5" stroke-width="1.2"/>
+<text x="848.5" y="760.0" fill="#444444">Known words, stop words, verbs, real place</text>
+<text x="848.5" y="780.0" fill="#444444">words</text>
+<rect x="407.1" y="841.0" width="149.8" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="421.1" y="865.0" fill="#2C2C2C">Allowed changes</text>
+<rect x="834.5" y="806.0" width="311.2" height="58.0" rx="8" fill="#FFFFFF" stroke="#C9C9C5" stroke-width="1.2"/>
+<text x="848.5" y="830.0" fill="#444444">5 or 6 letters: 1. 7 or more: 2. Shorter:</text>
+<text x="848.5" y="850.0" fill="#444444">none</text>
+<rect x="834.5" y="876.0" width="302.8" height="38.0" rx="8" fill="#FFFFFF" stroke="#C9C9C5" stroke-width="1.2"/>
+<text x="848.5" y="900.0" fill="#444444">Unit words from 4 letters too: bedrom</text>
+<rect x="407.1" y="961.0" width="164.0" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="421.1" y="985.0" fill="#2C2C2C">Closest word wins</text>
+<rect x="834.5" y="926.0" width="298.8" height="38.0" rx="8" fill="#FFFFFF" stroke="#C9C9C5" stroke-width="1.2"/>
+<text x="848.5" y="950.0" fill="#444444">Search vocabulary, then place names</text>
+<rect x="834.5" y="976.0" width="330.6" height="58.0" rx="8" fill="#FFFFFF" stroke="#C9C9C5" stroke-width="1.2"/>
+<text x="848.5" y="1000.0" fill="#444444">Same distance between places: the bigger</text>
+<text x="848.5" y="1020.0" fill="#444444">place</text>
+<rect x="407.1" y="1046.0" width="381.4" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2"/>
+<text x="421.1" y="1070.0" fill="#2C2C2C">Two-word names: sna francisco = san francisco</text>
+<path d="M283.7 170.0V316.0" fill="none" stroke="#534AB7" stroke-width="2" marker-end="url(#a)"/>
+<path d="M283.7 356.0V477.0" fill="none" stroke="#534AB7" stroke-width="2" marker-end="url(#a)"/>
+<path d="M283.7 517.0V623.0" fill="none" stroke="#534AB7" stroke-width="2" marker-end="url(#a)"/>
+<path d="M283.7 663.0V889.0" fill="none" stroke="#534AB7" stroke-width="2" marker-end="url(#a)"/>
+<path d="M160.3 530.5H183.3V151.0H204.3" fill="none" stroke="#534AB7" stroke-width="2" marker-end="url(#a)"/>
+</svg>
