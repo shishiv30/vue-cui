@@ -15,7 +15,7 @@ Task APP-02. Verified live 2026-12-23. App: [home valuation](../integration/apps
 | ------ | -------------------------------------------------------------------------------------- |
 | Header | `X-MData-Key: <SOA_API_KEY>` (no key → 401 `APP_KEY_INVALID`)                          |
 | Env    | `AVM_API_DOMAIN`, `SOA_API_KEY`, `SOA_TIMEOUT` (default 5000 ms)                       |
-| Config | `config.avmApiDomain` (**missing today**, add to `server/soa/config.ts`)               |
+| Config | `config.avmApiDomain` (`server/soa/config.ts`)                                         |
 | Fetch  | `fetchFromSoa(config.avmApiDomain, 'GET', '/publicrecord/currentdata/...', { query })` |
 
 `server/soa/.env.example` already lists the name.
@@ -24,7 +24,7 @@ Task APP-02. Verified live 2026-12-23. App: [home valuation](../integration/apps
 
 | Method | Path                                                    | Purpose                    | Used                  |
 | ------ | ------------------------------------------------------- | -------------------------- | --------------------- |
-| GET    | `/publicrecord/currentdata/propertyId?propertyId=`      | value and range            | planned (APP-03)      |
+| GET    | `/publicrecord/currentdata/propertyId?propertyId=`      | value and range            | yes (APP-03)          |
 | GET    | `/publicrecord/history/{publicRecordId}?months=12`      | value history (not called) | no                    |
 | GET    | `/publicrecord/{publicRecordId}` (not called)           | value by record id         | no                    |
 | GET    | `{PROPERTY_API_DOMAIN}/properties/{id}/primary-listing` | `permitAvm` flag           | yes (listing adapter) |
@@ -79,7 +79,8 @@ Latency in ms.
 - "No estimate" and "bad id" look the same (404).
 - Rate limits: none seen, none documented. Not tested.
 - Nulls, zero values, partial range: not seen. Treat `valuation <= 0` or a missing field as "no value".
-- `fetchFromSoa` returns `null` for every failure, so an outage looks like "no estimate". To separate them, the client must pass the status to `upstreamFailure` (`server/soa/errors.ts`).
+- `fetchFromSoa` returns `null` for every failure. Its `onFail` option gives the status to `upstreamFailure` (`server/soa/errors.ts`): 404 is `not_found`, an outage or timeout is `unavailable`.
+- The listing is read first. When `permitAvm` is not `true`, the value service is not called, so the number is never in our server, answer or logs.
 
 ### `permitAvm` (read this first)
 
@@ -101,84 +102,20 @@ Latency in ms.
 
 Never return `value` alone: the page shows value, range and date.
 
-## 7. Example code
+## 7. Code (built, APP-03)
 
 ```bash
 curl -s -m 15 -H "X-MData-Key: $SOA_API_KEY" \
   "$AVM_API_DOMAIN/publicrecord/currentdata/propertyId?propertyId=$PROPERTY_ID"
 ```
 
-`helpers/types/value.ts`:
-
-```ts
-export interface HomeValue {
-	value: number;
-	low: number;
-	high: number;
-	date: string;
-}
-```
-
-`server/soa/value/map.ts` (one object, so no list mapper):
-
-```ts
-import type { HomeValue } from '../../../helpers/types/value.js';
-
-const money = (n: unknown) => (typeof n === 'number' && n > 0 ? Math.round(n) : 0);
-
-export function toHomeValue(raw: any): HomeValue | null {
-	const value = money(raw?.valuation);
-	const low = money(raw?.minValuation);
-	const high = money(raw?.maxValuation);
-	const date = String(raw?.valuationDate || '');
-	return value && low && high && date ? { value, low, high, date } : null;
-}
-```
-
-`server/soa/value/api.ts` (then export as `soa.value` in `server/soa/index.ts`):
-
-```ts
-import { fail, ok } from '../../../helpers/types/result.js';
-import { fetchFromSoa } from '../client.js';
-import config from '../config.js';
-import { getPropertyListingInfoById } from '../listing/api.js';
-import { toHomeValue } from './map.js';
-
-export async function getValue(propertyId: string) {
-	const [listing, raw] = await Promise.all([
-		getPropertyListingInfoById(propertyId),
-		fetchFromSoa(config.avmApiDomain, 'GET', '/publicrecord/currentdata/propertyId', {
-			query: { propertyId },
-		}),
-	]);
-	const value = (listing as any)?.permitAvm === true ? toHomeValue(raw) : null;
-	return value ? ok(value) : fail('not_found');
-}
-```
-
-Route (in the router file chosen at kickoff, style of `server/routes/api.workflow.ts`):
-
-```ts
-/**
- * @openapi
- * /api/value/get:
- *   get:
- *     summary: Estimated home value and range
- *     parameters:
- *       - { in: query, name: propertyId, required: true, schema: { type: string } }
- *     responses:
- *       200: { description: "value, low, high, date" }
- *       400: { description: invalid_input }
- *       404: { description: not_found (no value to show) }
- */
-router.get('/value/get', async (req, res) => {
-	const id = String(req.query.propertyId || '');
-	if (!/^[\w-]{1,64}$/.test(id)) {
-		return sendResult(res, fail('invalid_input', { propertyId: 'required' }));
-	}
-	return sendResult(res, await soa.value.getValue(id));
-});
-```
+| What            | Where                                                     |
+| --------------- | --------------------------------------------------------- |
+| Type            | `helpers/types/value.ts` (`HomeValue`)                    |
+| Mapper          | `server/soa/value/map.ts`                                 |
+| Permission gate | `server/soa/value/api.ts` (`soa.value.getValue`)          |
+| Route           | `server/routes/api.value.ts` (30 calls a minute per IP)   |
+| Tests           | `test/api.value.test.js` (the allowed listing is made up) |
 
 Browser:
 
@@ -186,12 +123,12 @@ Browser:
 const result = await getResult<HomeValue>(
 	`/api/value/get?propertyId=${encodeURIComponent(propertyId)}`,
 );
-// result.ok → show value, range and date; 'not_found' → empty state
+// result.ok: show value, range and date; 'not_found': empty state
 ```
 
 ## 8. Downstream impact
 
-No caller today. Later: the valuation workflow steps (APP-03) and the homeowner page. Removing `low`, `high` or `date` breaks the "never only one number" rule.
+No page calls it yet. Later: the valuation workflow steps (APP-03) and the homeowner page. Removing `low`, `high` or `date` breaks the "never only one number" rule.
 
 ## 9. Open questions and risks
 

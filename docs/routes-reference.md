@@ -6,7 +6,7 @@ Mounted from `server/routes/index.ts`:
 
 - Page routes: `sitemap.ts` (`/sitemap*` 301 to `/property/sitemap*`). All HTML pages (`/`, `/document`, `/property*`) are Vue SSR in `server/index.ts`.
 - API routes: `/api` -> `api.account.ts`, then `api.ts`
-- `/api/workflow` -> `api.workflow.ts`, `/api/track` -> `api.track.ts`, `/api/geo-canvas/feedback` -> `api.geoCanvasFeedback.ts`, `/api/admin` -> `api.admin.geoCanvas.ts`
+- `/api/workflow` -> `api.workflow.ts`, `/api/track` -> `api.track.ts`, `/api/value` -> `api.value.ts`, `/api/geo-canvas/feedback` -> `api.geoCanvasFeedback.ts`, `/api/admin` -> `api.admin.geoCanvas.ts`
 - SOA proxy routes: `/api/soa` -> `api.soa.ts`
 
 ## API Ownership
@@ -32,6 +32,14 @@ Owned by `server/routes/api.ts`:
 | `GET`  | `/api/geo/address`    | `street` + `zip`, or `city` + `state`: a school or POI at that street |
 
 `POST` routes pass `guard()`. Geo details: [integration/geo/reference.md](integration/geo/reference.md).
+
+### Home value
+
+| Method | Path             | Notes                                                                                                    |
+| ------ | ---------------- | -------------------------------------------------------------------------------------------------------- |
+| `GET`  | `/api/value/get` | Query `propertyId`; `{ value, low, high, date }`; 404 when there is no value to show; 30 a minute per IP |
+
+Contract: [api/home-value.md](api/home-value.md).
 
 ### `/api/soa/*`
 

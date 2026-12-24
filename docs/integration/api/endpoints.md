@@ -2,7 +2,7 @@
 
 | Doc      | Build | Owner                 | Depends on                  | Updated    |
 | -------- | ----- | --------------------- | --------------------------- | ---------- |
-| approved | todo  | application-developer | [principles](principles.md) | 2026-12-23 |
+| approved | doing | application-developer | [principles](principles.md) | 2026-12-24 |
 
 Status here is per endpoint: `todo`, `doing`, `done`, `accepted`, `later`. "Upstream today" is for orientation; only `server/soa/` may use it. Verify each upstream call before building (ACC-01).
 
@@ -12,8 +12,8 @@ Status here is per endpoint: `todo`, `doing`, `done`, `accepted`, `later`. "Upst
 | --------------------------- | ---------------------------------------------- | ---------------- | ---------------------------------------- | ------ |
 | `POST /api/login`           | `email, password`                              | `user`           | `/authentication`                        | todo   |
 | `POST /api/signup`          | `email, password, firstName, lastName, phone?` | `user`           | `/users`                                 | todo   |
-| `POST /api/logout`          | —                                              | `ok`             | none, session only                       | todo   |
-| `GET /api/me`               | —                                              | `user` or `null` | none, session only                       | todo   |
+| `POST /api/logout`          | —                                              | `ok`             | none, session only                       | done   |
+| `GET /api/me`               | —                                              | `user` or `null` | none, session only                       | done   |
 | `POST /api/login/google`    | `credential`                                   | `user`           | `/social/secure/login/v2`                | todo   |
 | `POST /api/login/apple`     | —                                              | `user`           | not checked                              | later  |
 | `POST /api/code/send`       | `channel` (`email` or `phone`), `email`        | `ok`             | `/email/otp`, `/phone/otp`               | todo   |
@@ -44,7 +44,7 @@ Status here is per endpoint: `todo`, `doing`, `done`, `accepted`, `later`. "Upst
 | Endpoint                                                                                     | Send                                                           | Get back                 | Upstream today           | Status |
 | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | ------------------------ | ------------------------ | ------ |
 | `POST /api/lead/send`                                                                        | `type, firstName, email, phone, zipcode, consent, propertyId?` | `ok`                     | `/hotleads`              | todo   |
-| `GET /api/value/get`                                                                         | `propertyId`                                                   | `value, low, high, date` | home value service       | todo   |
+| `GET /api/value/get`                                                                         | `propertyId`                                                   | `value, low, high, date` | home value service       | done   |
 | `GET /api/rates/get`                                                                         | `state, years`                                                 | `rate, date`             | rates service            | todo   |
 | `GET /api/home/list`, `POST /api/home/claim`, `POST /api/home/remove`, `POST /api/home/save` | `propertyId`, loan fields                                      | homes                    | homeowner service (gRPC) | todo   |
 
@@ -54,9 +54,9 @@ Status here is per endpoint: `todo`, `doing`, `done`, `accepted`, `later`. "Upst
 
 | Endpoint                   | Send        | Get back          | Stored in                            | Status |
 | -------------------------- | ----------- | ----------------- | ------------------------------------ | ------ |
-| `GET /api/workflow/get`    | `id`        | `state` or `null` | Session store by default, or the SOA | todo   |
-| `POST /api/workflow/save`  | `id, state` | `revision`        | same                                 | todo   |
-| `POST /api/workflow/clear` | `id`        | `ok`              | same                                 | todo   |
+| `GET /api/workflow/get`    | `id`        | `state` or `null` | Session store by default, or the SOA | done   |
+| `POST /api/workflow/save`  | `id, state` | `revision`        | same                                 | done   |
+| `POST /api/workflow/clear` | `id`        | `ok`              | same                                 | done   |
 
 Details: [workflow/storage.md](../workflow/storage.md).
 
@@ -64,8 +64,8 @@ Details: [workflow/storage.md](../workflow/storage.md).
 
 | Endpoint          | Send              | Get back | Status |
 | ----------------- | ----------------- | -------- | ------ |
-| `POST /api/track` | a batch of events | `ok`     | todo   |
+| `POST /api/track` | a batch of events | `ok`     | done   |
 
 ## Existing routes
 
-`/api/geo*`, `/api/property/*`, `/api/school/*`, `/api/poi/*`, `/api/home`, `/api/geo-section/*` and `/api/soa/*` stay as they are, public. New: `/api/geo/locate` (GEO-04), which replaces `/api/geo/nearest`. A same-domain check may come later (SOA-02).
+`/api/geo*`, `/api/property/*`, `/api/school/*`, `/api/poi/*`, `/api/home`, `/api/geo-section/*` and `/api/soa/*` stay as they are, public. `/api/geo/locate` replaced `/api/geo/nearest`; `/api/geo/address` is new. A same-domain check may come later (SOA-02).

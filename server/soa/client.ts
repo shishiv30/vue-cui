@@ -73,9 +73,12 @@ function recordSoaCurl(curl) {
  * @param {string} path - Path including leading slash (e.g. /listings/new)
  * @param {Object} [options] - Optional. query: object for query string; body: object for POST/PUT body.
  *   isPrivate: true for user and lead calls; the logged curl then hides the whole body, query values and ids.
+ *   onFail: called with the HTTP status when the call fails (undefined: network or timeout), for
+ *   callers that tell an outage from "not found" (`errors.ts`).
  * @returns {Promise<unknown>}
  */
 export async function fetchFromSoa(baseUrl, method, path, options = {}) {
+	let status;
 	try {
 		if (!baseUrl) {
 			throw new Error('SOA base URL is required');
@@ -108,6 +111,7 @@ export async function fetchFromSoa(baseUrl, method, path, options = {}) {
 			signal: AbortSignal.timeout(config.soaTimeout),
 		});
 		if (!response.ok) {
+			status = response.status;
 			throw new Error(
 				`SOA API ${method} ${maskUrl(path, options.isPrivate)}: ${response.status} ${response.statusText}`,
 			);
@@ -115,6 +119,7 @@ export async function fetchFromSoa(baseUrl, method, path, options = {}) {
 		return parseSoaText(await response.text());
 	} catch (error) {
 		console.error('Error calling SOA API:', error);
+		options.onFail?.(status);
 		return null;
 	}
 }
