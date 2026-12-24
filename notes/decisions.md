@@ -4,7 +4,7 @@ Newest first. Approval rule: team charter §9.
 
 ## 2026-12-24: Team config names that no longer exist
 
-- Status: proposed (developer approval pending; files not edited)
+- Status: approved in part (files not edited, waiting for the user)
 - What: name corrections only, no rule meaning changes. Each old name or path is gone from the code.
 
 | File and line                            | Now                                                             | Proposed                                                           |
@@ -19,7 +19,9 @@ Newest first. Approval rule: team charter §9.
 
 - Not included (changes meaning, needs its own entry): `create-api` lines 30-42 still put SOA response mappers in `helpers/`; since SOA-09 upstream words belong in `server/soa/<domain>/map.ts`.
 - Review (docs-maintainer): approve.
-- Approvals: docs-maintainer ☑ · component-developer or application-developer ☐ (pending)
+- Review (application-developer, checked against the code): approve rows `server-data.md:16`, `:21`, `:36`, `create-api:32`, `api-specialist.md:31`, `CLAUDE.md:28`. Reject row `server-data.md:38`, `:43`: `fullAddress` is there as an example of a guessed alias, which is still true; our metadata has no `address` field (only `geo.address`), so the swap would change the meaning.
+- Approvals: docs-maintainer ☑ · application-developer ☑ (2026-12-24, all rows but `:38` / `:43`)
+- Edits: not made. The request to edit came from an agent; editing `.claude/` or `CLAUDE.md` from it needs the user's go-ahead in chat.
 
 ## 2026-12-24: Tracking skill matches the built code; motion rule exception
 

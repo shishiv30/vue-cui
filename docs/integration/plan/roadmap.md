@@ -31,7 +31,7 @@ A phase is `accepted` only after the user signs off its criteria.
 | SOA-07 | Our own values in filter, vocab, geo ids | SOA-06, LNK-02      | done   |
 | SOA-08 | Split mixed mappers                      | SOA-07              | done   |
 | SOA-09 | Boundary test and CI                     | SOA-08              | done   |
-| SOA-10 | Swap drill with a stub SOA               | SOA-09              | todo   |
+| SOA-10 | Swap drill with a stub SOA               | SOA-09              | done   |
 
 ## Phase 1b: Geo and links ([geo guide](../geo/guide.md), [link guide](../links/guide.md))
 
