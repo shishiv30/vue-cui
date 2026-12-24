@@ -50,7 +50,8 @@ describe('SOA fixtures', () => {
 					unexpected.push(call ? callKey(call) : `unknown host: ${url}`);
 					throw new Error('unexpected upstream call');
 				}
-				return new Response(JSON.stringify(pending.splice(i, 1)[0].response));
+				const [{ status = 200, response }] = pending.splice(i, 1);
+				return new Response(status === 200 ? JSON.stringify(response) : '', { status });
 			};
 
 			const restoreConsole = muteConsole();

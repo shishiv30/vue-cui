@@ -48,14 +48,14 @@ flowchart TB
 
 ## 1. Build / compile timeline
 
-| Phase                             | What actually happens                                                             | Key files                                                                                                                                                                                   |
-| --------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Phase                             | What actually happens                                                             | Key files                                                                                                                                                                                             |
+| --------------------------------- | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Source**                        | Property page entry, SCSS, SPA HTML builders                                      | [`client/pages/property/index.js`](../client/pages/property/index.js), [`client/src/pages/Property.scss`](../client/src/pages/Property.scss), [`detailSpa.js`](../client/pages/property/detailSpa.js) |
-| **Webpack transform (“compile”)** | Babel/SCSS; **SPA** EJS partials → client `render()` via ejs-client-loader        | [`webpack.config.base.js`](../webpack.config.base.js), [`webpack.config.base.page.js`](../webpack.config.base.page.js), [`helpers/ejs-client-loader.js`](../helpers/ejs-client-loader.js)   |
-| **Webpack emit (“build”)**        | `dist/property.min.js`, `property.min.css`, shell `dist/property.html`            | `npm run build:prod` / `build:stage` / `dev`                                                                                                                                                |
-| **No separate CLI**               | There is **no** `npm run compile`                                                 | —                                                                                                                                                                                           |
-| **SSR EJS**                       | **Not** baked into live `/property/tx` HTML at webpack time; rendered per request | Express views [`server/ejs/`](../server/ejs/)                                                                                                                                               |
-| **Dev HMR**                       | When `webpackHotReload` is on                                                     | [`webpack.config.dev.js`](../webpack.config.dev.js), [`server/config.ts`](../server/config.ts)                                                                                              |
+| **Webpack transform (“compile”)** | Babel/SCSS; **SPA** EJS partials → client `render()` via ejs-client-loader        | [`webpack.config.base.js`](../webpack.config.base.js), [`webpack.config.base.page.js`](../webpack.config.base.page.js), [`helpers/ejs-client-loader.js`](../helpers/ejs-client-loader.js)             |
+| **Webpack emit (“build”)**        | `dist/property.min.js`, `property.min.css`, shell `dist/property.html`            | `npm run build:prod` / `build:stage` / `dev`                                                                                                                                                          |
+| **No separate CLI**               | There is **no** `npm run compile`                                                 | —                                                                                                                                                                                                     |
+| **SSR EJS**                       | **Not** baked into live `/property/tx` HTML at webpack time; rendered per request | Express views [`server/ejs/`](../server/ejs/)                                                                                                                                                         |
+| **Dev HMR**                       | When `webpackHotReload` is on                                                     | [`webpack.config.dev.js`](../webpack.config.dev.js), [`server/config.ts`](../server/config.ts)                                                                                                        |
 
 Live URL `http://localhost:3000/property/tx` is **Express SSR** (`property.ejs`), not the webpack HtmlWebpackPlugin shell `dist/property.html`.
 
@@ -101,7 +101,7 @@ Promise.all([
   getGeoIds(geo) → getGeoSections,     // state page: no ids, no sections
 ])
 → detail = null
-→ articles = mapSOADataListToArticles(nearbyRaw.listings) or []
+→ articles = mapListingsToArticles(nearby.listings) or []
 → return { seo, geo, articleComponent, articleTotalCount, headerComponent,
            footerComponent, welcomeImage, cdnHost, appHost, detail }
 ```
@@ -169,7 +169,7 @@ After `toPage`, the render model also has top-level `meta`, `seo`, `breadcrumb`,
 
 ```js
 {
-  metadata: /* mapSOADataToMetadata output */,
+  metadata: /* Listing (helpers/types/listing.ts) */,
   img, imgTag, imgAlt,
   title,                    // display address
   path: '/property/{geoPath}/',

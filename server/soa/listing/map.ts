@@ -1,10 +1,16 @@
 // @ts-nocheck
 /** Listing mapping: our input -> upstream body and query. Pure. */
 import { getNearestCityByLatLng } from '../../../helpers/ip.js';
+import { formatSqft } from '../../../helpers/format.js';
+import { mapAddressToGeo } from '../../../helpers/geo.js';
+import { stringToDate } from '../../../helpers/datetime.js';
+import { normalizeGroupedFeatures } from '../../../helpers/property.js';
 import {
 	FLAG_TO_SOA,
+	LISTING_TYPE_DISPLAY,
 	NEARBY_NUMERIC_FLAGS,
 	PROPERTY_TYPE_TO_SOA,
+	RENTAL_TYPE_DISPLAY,
 	SOA_SORT,
 	SORT_COLUMNS,
 	STATUS_TO_SOA,
@@ -148,4 +154,169 @@ export function withLocation(query = {}) {
 	const { lat, lng, ...rest } = query;
 	if (rest.location || lat == null || lng == null) return query;
 	return { ...rest, location: `${lat},${lng}` };
+}
+
+/** Photo URL suffixes → preview `_p.webp` (case-insensitive). */
+const PHOTO_WEBP_SUFFIX = /(?:_r|_l|_p)?\.webp$/i;
+
+/** Preview size of a webp photo url (`_p.webp`). */
+export function toPreviewPhotoUrl(url) {
+	return String(url).replace(PHOTO_WEBP_SUFFIX, '_p.webp');
+}
+
+/** `photos` (urls or `{ url }`) → preview urls. */
+export function toPhotoUrls(photos) {
+	if (!Array.isArray(photos)) {
+		return [];
+	}
+	return photos
+		.map((item) => (typeof item === 'string' ? item : item?.url))
+		.filter((url) => typeof url === 'string' && url.trim())
+		.map((url) => toPreviewPhotoUrl(url.trim()));
+}
+
+/** Upstream `address` → our field names (`ListingAddress`), values as they are. */
+export function toAddress(address) {
+	if (!address || typeof address !== 'object') {
+		return null;
+	}
+	return {
+		state: address.state ?? address.stateCode,
+		city: address.city,
+		county: address.county,
+		zipcode: address.zipCode ?? address.zipcode,
+		street: address.addressInfo ?? address.street ?? address.addressLine1,
+		lat: address.latitude,
+		lng: address.longitude,
+	};
+}
+
+/**
+ * @param {Record<string, unknown>} listing
+ * @returns {unknown}
+ */
+function listingPrice(listing: any) {
+	if (listing.listingStatus.name === 'SOLD') {
+		return listing.soldPrice || listing.closePrice;
+	} else if (listing.listingStatus.name !== 'ACTIVE' && listing.listingStatus.name !== 'PENDING') {
+		return listing.closePrice || listing.soldPrice || listing.listPrice;
+	}
+	return listing.listPrice;
+}
+
+/**
+ * One upstream listing → `Listing` (helpers/types/listing.ts), or null without a property id.
+ *
+ * @see docs/listing-data-pipeline.md (map: listing-pipeline)
+ */
+export function toListing(soaListing) {
+	if (!soaListing || typeof soaListing !== 'object') {
+		return null;
+	}
+	const L = soaListing;
+	// propertyId (property record id) is the only id: URLs, tracking and every property API call.
+	const propertyId = String(L.mlsPublicRecordAssociation?.id || '').trim();
+	if (!propertyId) {
+		return null;
+	}
+	const address = L.address && typeof L.address === 'object' ? L.address : null;
+
+	const sqftTotal = L.sqftTotal;
+	const lotSizeSqft = L.lotSizeSqft;
+	const price = listingPrice(L);
+	const area = Number(sqftTotal || lotSizeSqft);
+	const areaUnit = 'Sqft';
+	const areaDisplay = area > 0 ? formatSqft(Number(area)) : '';
+	const pricePerArea = area > 0 && price > 0 ? price / area : null;
+	// consumer-web `isRentals`: FOR_RENT status or rental details on the listing.
+	const isRental = L.listingStatus?.name === 'FOR_RENT' || !!L.rentalDetails;
+	const listingType = L.listingType?.name;
+
+	return {
+		propertyId,
+		geo: mapAddressToGeo(toAddress(address)),
+		bed: L.bedrooms,
+		bath: L.bathroomsTotal,
+		attributes: L.attributesTags,
+		price,
+		listingStatus: L.listingStatus,
+		isRental,
+		openHouses: L.currentOpenHouses,
+		priceChange: L.priceChangeAmount,
+		grage: L.parkingGarageSpace,
+		mlsNumber: L.mlsNumber,
+		mlsId: L?.mls?.id,
+		mlsName: L?.mls?.name,
+		sqftTotal,
+		lotSizeSqft,
+		area,
+		areaUnit,
+		areaDisplay,
+		pricePerArea,
+		yearBuilt: L.yearBuilt,
+		photos: L?.photos?.length > 0 ? toPhotoUrls(L.photos) : null,
+		photoCount: L?.photoCount ?? 0,
+		closeDate: L.closeDate ? stringToDate(L.closeDate) : null,
+		soldDate: L.soldDate ? stringToDate(L.soldDate) : null,
+		createDate: L.createdAt ? stringToDate(L.createdAt) : null,
+		listDate: L.listDate ? stringToDate(L.listDate) : null,
+		// On-market time (to the second): "for sale 7 minutes", "sold after 21 hours".
+		onMarketDate: L.onMarketDateTime ? stringToDate(L.onMarketDateTime) : null,
+		// Our own simple type from the enum: SINGLE_FAMILY_HOUSE → "Single Family", CONDO → "Condo".
+		listingType,
+		listingTypeDisplay:
+			(isRental && RENTAL_TYPE_DISPLAY[listingType]) ||
+			LISTING_TYPE_DISPLAY[listingType] ||
+			'Other',
+		officeListName: L.officeListName,
+		daysOnMarket: L.daysOnMarket,
+		listingUrl: L.listingUrl,
+		description: L.publicRemarks,
+		agentLicenses: L.agentLicenses,
+		agentListFullName: L.agentListFullName,
+		officeListPhone: L.officeListPhone,
+		groupedFeatures: normalizeGroupedFeatures(L.groupedFeatures),
+	};
+}
+
+/** Upstream listing rows → listings; rows without a property id are dropped. */
+export function toListings(rows) {
+	return Array.isArray(rows) ? rows.map(toListing).filter(Boolean) : [];
+}
+
+/** A search answer → `ListingSearch`; null when the call failed. No rows → a count of 0. */
+export function toListingSearch(raw) {
+	if (!raw) return null;
+	const found = raw.listings?.length > 0;
+	return {
+		listings: toListings(raw.listings),
+		totalCount: found ? (raw.articleTotalCount ?? raw.totalCount ?? 0) : 0,
+	};
+}
+
+/** The history rows of an answer: `{ data }` or not, a list or a list in an object. */
+function historyRows(raw) {
+	const data = raw && typeof raw === 'object' && 'data' in raw ? raw.data : raw;
+	const list = Array.isArray(data)
+		? data
+		: data?.histories || data?.list || data?.items || data?.records;
+	return Array.isArray(list) ? list : [];
+}
+
+export function toHistoryEntry(row) {
+	const o = row && typeof row === 'object' ? row : {};
+	const note = [o.description, o.remarks].find((value) => typeof value === 'string');
+	return {
+		date: String(
+			o.eventDate || o.transactionDate || o.date || o.closeDate || o.recordedDate || '',
+		).trim(),
+		kind: String(o.eventType || o.type || o.status || o.event || '').trim(),
+		...(o.price != null && o.price !== '' && { price: o.price }),
+		note: note ? note.trim() : '',
+	};
+}
+
+/** A history answer → `HistoryEntry[]`; null when the call failed. */
+export function toHistory(raw) {
+	return raw == null ? null : historyRows(raw).map(toHistoryEntry);
 }

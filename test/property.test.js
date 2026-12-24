@@ -9,18 +9,32 @@ import {
 	mapPropertyToArticle,
 	mapPropertyToFields,
 	mapRecordToComp,
-	mapSOADataListToArticles,
+	mapListingsToArticles,
 	mapAttrsToComp,
 	getListingStatus,
 } from '../helpers/article.js';
 import { geoType } from '../helpers/geo.js';
 import {
-	collectPhotoUrls,
+	mapHistoriesToDatelist,
 	mapHistoryRowsToTimelineComp,
 	mapOpenHousesToComp,
-	mapSOADataToMetadata,
-	toSoaPreviewPhotoUrl,
 } from '../helpers/property.js';
+import {
+	toHistory,
+	toListing,
+	toListings,
+	toPhotoUrls,
+	toPreviewPhotoUrl,
+} from '../server/soa/listing/map.js';
+
+/** Upstream listing (+ histories) → the page's metadata, as the app builds it. */
+const toMetadata = (raw, histories) => {
+	const listing = toListing(raw);
+	const history = toHistory(histories);
+	return listing && history ? { ...listing, histories: mapHistoriesToDatelist(history) } : listing;
+};
+const toDetail = (raw, histories) =>
+	mapPropertyDetailToArticle(toListing(raw), toHistory(histories));
 
 try {
 	process.loadEnvFile('.env.local');
@@ -62,19 +76,19 @@ const soaPureListing = {
 	yearBuilt: 1958,
 };
 
-describe('mapSOADataToMetadata', () => {
+describe('toListing', () => {
 	test('returns null for invalid input', () => {
-		assert.equal(mapSOADataToMetadata(null), null);
-		assert.equal(mapSOADataToMetadata(undefined), null);
-		assert.equal(mapSOADataToMetadata('listing'), null);
+		assert.equal(toMetadata(null), null);
+		assert.equal(toMetadata(undefined), null);
+		assert.equal(toMetadata('listing'), null);
 	});
 
 	test('returns null when id is missing', () => {
-		assert.equal(mapSOADataToMetadata({ listPrice: 100 }), null);
+		assert.equal(toMetadata({ listPrice: 100 }), null);
 	});
 
 	test('includes detail fields from SOA Pure listing', () => {
-		const meta = mapSOADataToMetadata({
+		const meta = toMetadata({
 			...soaPureListing,
 			publicRemarks: 'Quiet street.',
 			agentListFullName: 'Jane Agent',
@@ -87,7 +101,7 @@ describe('mapSOADataToMetadata', () => {
 		const historiesRaw = {
 			histories: [{ eventDate: '2024-06-01', eventType: 'Listed', price: 135000 }],
 		};
-		const meta = mapSOADataToMetadata(soaPureListing, historiesRaw);
+		const meta = toMetadata(soaPureListing, historiesRaw);
 		assert.equal(meta.histories.length, 1);
 		assert.equal(meta.histories[0].date, '2024-06-01');
 		assert.equal(meta.histories[0].title, 'Listed');
@@ -97,7 +111,7 @@ describe('mapSOADataToMetadata', () => {
 	});
 
 	test('returns raw metadata fields from SOA Pure listing', () => {
-		const meta = mapSOADataToMetadata(soaPureListing);
+		const meta = toMetadata(soaPureListing);
 		assert.equal(meta.propertyId, soaPureListing.mlsPublicRecordAssociation.id);
 		assert.equal(meta.geo.state, 'TX');
 		assert.equal(meta.geo.city, 'Winters');
@@ -130,7 +144,7 @@ describe('mapSOADataToMetadata', () => {
 	});
 
 	test('price uses soldPrice when listing is sold', () => {
-		const meta = mapSOADataToMetadata({
+		const meta = toMetadata({
 			...soaPureListing,
 			listPrice: 135000,
 			closePrice: 128000,
@@ -140,21 +154,21 @@ describe('mapSOADataToMetadata', () => {
 		assert.equal(meta.price, 128000);
 	});
 
-	test('collectPhotoUrls reads photos[].url from SOA Pure', () => {
-		assert.deepEqual(collectPhotoUrls(soaPureListing), [
+	test('toPhotoUrls reads photos[].url', () => {
+		assert.deepEqual(toPhotoUrls(soaPureListing.photos), [
 			`${PHOTO_HOST}/p/402/21259416_0_ZjJZN2_p.webp`,
 			`${PHOTO_HOST}/p/402/21259416_0_YVZb7M_p.webp`,
 		]);
 	});
 
-	test('toSoaPreviewPhotoUrl normalizes webp suffixes to _p.webp', () => {
+	test('toPreviewPhotoUrl normalizes webp suffixes to _p.webp', () => {
 		const base = `${PHOTO_HOST}/p/402/21259416_0_ZjJZN2`;
-		assert.equal(toSoaPreviewPhotoUrl(`${base}.webp`), `${base}_p.webp`);
-		assert.equal(toSoaPreviewPhotoUrl(`${base}_r.webp`), `${base}_p.webp`);
-		assert.equal(toSoaPreviewPhotoUrl(`${base}_l.webp`), `${base}_p.webp`);
-		assert.equal(toSoaPreviewPhotoUrl(`${base}_p.webp`), `${base}_p.webp`);
-		assert.equal(toSoaPreviewPhotoUrl(`${base}.WEBP`), `${base}_p.webp`);
-		assert.equal(toSoaPreviewPhotoUrl(`${base}_R.WEBP`), `${base}_p.webp`);
+		assert.equal(toPreviewPhotoUrl(`${base}.webp`), `${base}_p.webp`);
+		assert.equal(toPreviewPhotoUrl(`${base}_r.webp`), `${base}_p.webp`);
+		assert.equal(toPreviewPhotoUrl(`${base}_l.webp`), `${base}_p.webp`);
+		assert.equal(toPreviewPhotoUrl(`${base}_p.webp`), `${base}_p.webp`);
+		assert.equal(toPreviewPhotoUrl(`${base}.WEBP`), `${base}_p.webp`);
+		assert.equal(toPreviewPhotoUrl(`${base}_R.WEBP`), `${base}_p.webp`);
 	});
 });
 
@@ -178,7 +192,7 @@ describe('mapGroupedFeaturesToFields', () => {
 
 describe('mapPropertyToFields', () => {
 	test('merges groupedFeatures when allFields is true', () => {
-		const meta = mapSOADataToMetadata({
+		const meta = toMetadata({
 			...soaPureListing,
 			groupedFeatures: {
 				cooling: ['Electric'],
@@ -201,7 +215,7 @@ describe('mapPropertyToArticle', () => {
 	});
 
 	test('builds article card from SOA metadata', () => {
-		const meta = mapSOADataToMetadata(soaPureListing);
+		const meta = toMetadata(soaPureListing);
 		const article = mapPropertyToArticle(meta);
 		// propertyId (record id) is the only id: card id, detail URL and API calls.
 		assert.equal(article.metadata.propertyId, soaPureListing.mlsPublicRecordAssociation.id);
@@ -252,7 +266,7 @@ describe('detail comp mappers', () => {
 
 describe('mapPropertyDetailToArticle', () => {
 	test('returns comp render models only', () => {
-		const detail = mapPropertyDetailToArticle(
+		const detail = toDetail(
 			{ ...soaPureListing, publicRemarks: 'Spacious home on a quiet street.' },
 			{
 				histories: [{ eventDate: '2024-06-01', eventType: 'Listed', price: 135000 }],
@@ -275,7 +289,7 @@ describe('mapPropertyDetailToArticle', () => {
 	});
 
 	test('buildDetailSeo uses metadata and comp models', () => {
-		const detail = mapPropertyDetailToArticle(soaPureListing);
+		const detail = toDetail(soaPureListing);
 		const seo = buildDetailSeo(detail);
 		assert.match(seo.title, /101 Mel St/);
 		assert.match(seo.title, /Active Under Contract/);
@@ -283,12 +297,12 @@ describe('mapPropertyDetailToArticle', () => {
 	});
 
 	test('returns null for invalid listing', () => {
-		assert.equal(mapPropertyDetailToArticle(null), null);
-		assert.equal(mapPropertyDetailToArticle({ listPrice: 1 }), null);
+		assert.equal(toDetail(null), null);
+		assert.equal(toDetail({ listPrice: 1 }), null);
 	});
 
 	test('omits timeline when histories are not provided', () => {
-		const detail = mapPropertyDetailToArticle(soaPureListing);
+		const detail = toDetail(soaPureListing);
 		assert.equal(detail.album.images.length, 2);
 		assert.equal(detail.timeline, null);
 	});
@@ -327,15 +341,15 @@ describe('mapHistoryRowsToTimelineComp', () => {
 	});
 });
 
-describe('mapSOADataListToArticles', () => {
+describe('mapListingsToArticles', () => {
 	test('maps array and drops invalid rows', () => {
-		const articles = mapSOADataListToArticles([soaPureListing, null, { listPrice: 1 }]);
+		const articles = mapListingsToArticles(toListings([soaPureListing, null, { listPrice: 1 }]));
 		assert.equal(articles.length, 1);
 		assert.equal(articles[0].metadata.propertyId, soaPureListing.mlsPublicRecordAssociation.id);
 	});
 
 	test('returns empty array for non-array input', () => {
-		assert.deepEqual(mapSOADataListToArticles(null), []);
+		assert.deepEqual(mapListingsToArticles(null), []);
 	});
 });
 

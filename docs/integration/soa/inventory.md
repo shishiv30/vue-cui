@@ -37,7 +37,7 @@ Our values already exist: the URL words `single_family`, `condo`, `sold`, `renta
 
 `mapSOADataToMetadata`, `mapHistoryRow`, `mapOpenHousesToComp`, `mapPropertyDetailToArticle`, `mapSOADataListToArticles`, `mapSOADataListToCards`, `getListingStatus`, `mapMarket`, `mapTrends`, `getFilterByQuery`, `getQueryByFilter`.
 
-Raw half -> `server/soa/<domain>/map.ts`. Display half stays in `helpers/`.
+Raw half -> `server/soa/<domain>/map.ts`. Display half stays in `helpers/`. Done in SOA-07 and SOA-08; names and paths above are from before the move.
 
 `mapCitySchools` and `mapAssignedSchools` read local rows dressed in the old SOA shape. Simplify them; keep them outside.
 

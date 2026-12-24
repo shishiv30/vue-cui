@@ -8,16 +8,16 @@ Normative coding rules: [`.claude/rules/project-standards.md`](../.claude/rules/
 
 ## Three layers (do not mix)
 
-| Layer                 | Module                  | Entry function                                                                                     | Output                                                       |
-| --------------------- | ----------------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| **1. Metadata**       | `helpers/property.js`   | `mapSOADataToMetadata(soaListing, historiesRaw?)`                                                  | Normalized `metadata` object (source of truth after mapping) |
-| **2. Comp UI models** | `helpers/article.js`    | `mapPropertyToArticle(metadata)` (list), `mapPropertyDetailToArticle(listing, histories)` (detail) | Shapes for `comp_article`, `comp_article_detail`             |
-| **3. Templates**      | `server/ejs/comp_*.ejs` | Includes from `property.ejs`, `page.ejs`, etc.                                                     | HTML only; no SOA parsing                                    |
+| Layer                 | Module                      | Entry function                                                                                     | Output                                                       |
+| --------------------- | --------------------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| **1. Metadata**       | `server/soa/listing/map.ts` | `toListing(raw)`                                                                                   | Normalized `metadata` object (source of truth after mapping) |
+| **2. Comp UI models** | `helpers/article.js`        | `mapPropertyToArticle(metadata)` (list), `mapPropertyDetailToArticle(listing, histories)` (detail) | Shapes for `comp_article`, `comp_article_detail`             |
+| **3. Templates**      | `server/ejs/comp_*.ejs`     | Includes from `property.ejs`, `page.ejs`, etc.                                                     | HTML only; no SOA parsing                                    |
 
 ```mermaid
 flowchart LR
   Raw[Raw SOA listing + histories]
-  Meta[mapSOADataToMetadata]
+  Meta[toListing]
   Card[mapPropertyToArticle]
   Detail[mapPropertyDetailToArticle]
   Comps[mapXToComp helpers]
@@ -114,13 +114,13 @@ All SOA requests use header `X-MData-Key` from `SOA_API_KEY`. See [`soa-api.md`]
 
 ---
 
-## Layer 1: Metadata (`helpers/property.js`)
+## Layer 1: Metadata (`server/soa/listing/map.ts`)
 
-`mapSOADataToMetadata(soaListing, historiesRaw?)`:
+`toListing(raw)` returns a `Listing` (`helpers/types/listing.ts`); `toHistory(raw)` returns `HistoryEntry[]`:
 
-- Returns `null` if listing has no `id`.
+- Returns `null` if the listing has no property record id.
 - Maps SOA Pure fields to stable names: `propertyId`, `geo`, `price`, `photos` (preview URL strings), `listingUrl`, `description` (`publicRemarks`), `groupedFeatures` (parsed object), `openHouses`, `area`, `areaUnit`, `areaDisplay`, `pricePerArea`, etc.
-- When `historiesRaw` is provided: sets `metadata.histories` — sorted array of `{ date, title, subtitle }` (not raw SOA envelope).
+- The detail mapper adds `metadata.histories` from the history entries: `{ date, title, subtitle }`, newest first.
 
 Helpers that produce **comp-ready history/open-house shapes** (used by article layer):
 
@@ -137,9 +137,8 @@ Helpers that produce **comp-ready history/open-house shapes** (used by article l
 ### List cards (`comp_article`)
 
 ```js
-mapSOADataListToArticles(soaListings)
-  → mapSOADataToMetadata(each)
-  → mapPropertyToArticle(metadata)
+mapListingsToArticles(listings)
+  → mapPropertyToArticle(listing)
 ```
 
 Article shape: `title`, `path`, `attrs`, `fields`, `img`, `metadata` (embedded).
@@ -147,8 +146,8 @@ Article shape: `title`, `path`, `attrs`, `fields`, `img`, `metadata` (embedded).
 ### Detail page (`comp_article_detail`)
 
 ```js
-mapPropertyDetailToArticle(soaListing, historiesRaw)
-  → metadata = mapSOADataToMetadata(...)
+mapPropertyDetailToArticle(listing, history)
+  → metadata = listing + histories
   → card = mapPropertyToArticle(metadata, true)  // full fields + groupedFeatures
   → comp fields via mapXToComp
 ```
@@ -157,7 +156,7 @@ Detail return shape (render models only):
 
 | Field        | Comp template                | Mapper                                             |
 | ------------ | ---------------------------- | -------------------------------------------------- |
-| `metadata`   | (SEO, debugging, future use) | `mapSOADataToMetadata`                             |
+| `metadata`   | (SEO, debugging, future use) | `toListing`                                        |
 | `title`      | Page `<h1>`                  | from `mapPropertyToArticle`                        |
 | `attrs`      | `comp_attrs`                 | `mapAttrsToComp(card.attrs)`                       |
 | `album`      | `comp_album`                 | `mapAlbumToComp(metadata.photos, title)`           |
@@ -241,7 +240,7 @@ EJS must emit matching `data-role` and `data-*` options. Example: `comp_album.ej
 
 ## Adding a new detail section
 
-1. **SOA field** → add to `mapSOADataToMetadata` in `helpers/property.js` (if new normalized field).
+1. **SOA field** → add to `toListing` in `server/soa/listing/map.ts` and `Listing` in `helpers/types/listing.ts`.
 2. **Comp model** → add `mapXToComp()` in `helpers/article.js`; call from `mapPropertyDetailToArticle`.
 3. **Template** → create `server/ejs/comp_x.ejs`; include from `comp_article_detail.ejs` with `<%_ if (detail.x) { _%>`.
 4. **Plugin** (if interactive) → `client/js/plugins/_x.js`, register in `plugins/index.js`, `data-role="x"` in EJS.
@@ -265,7 +264,7 @@ See also [create-comp skill](../.cursor/skills/create-comp/SKILL.md) Pattern C (
 
 ## Testing
 
-Primary mapping tests: `helpers/__tests__/property.test.js` (`mapSOADataToMetadata`, `mapPropertyDetailToArticle`, comp mappers).
+Primary mapping tests: `helpers/__tests__/property.test.js` (`toListing`, `mapPropertyDetailToArticle`, comp mappers).
 
 Run full suite:
 

@@ -1,10 +1,5 @@
-import { mapPropertyDetailToArticle, mapSOADataListToCards } from '../../helpers/article.js';
-
-type NearbyRaw = {
-	listings?: unknown[];
-	articleTotalCount?: number;
-	totalCount?: number;
-} | null;
+import { mapListingsToCards, mapPropertyDetailToArticle } from '../../helpers/article.js';
+import type { HistoryEntry, Listing, ListingSearch } from '../../helpers/types/listing.js';
 
 export function uiPayloadToPayload(
 	payload:
@@ -24,13 +19,12 @@ export function uiPayloadToPayload(
 	};
 }
 
-export function apiDataToUiData(listingRaw: unknown, historiesRaw: unknown, nearbyRaw: NearbyRaw) {
-	const detail = mapPropertyDetailToArticle(listingRaw, historiesRaw);
-	let articles: unknown[] = [];
-	let articleTotalCount = 0;
-	if (nearbyRaw && nearbyRaw.listings && nearbyRaw.listings.length > 0) {
-		articles = mapSOADataListToCards(nearbyRaw.listings);
-		articleTotalCount = nearbyRaw.articleTotalCount ?? nearbyRaw.totalCount ?? 0;
-	}
-	return { detail, articles, articleTotalCount };
+export function apiDataToUiData(
+	listing: Listing | null,
+	history: HistoryEntry[] | null,
+	nearby: ListingSearch | null,
+) {
+	const detail = mapPropertyDetailToArticle(listing, history);
+	const articles = mapListingsToCards(nearby?.listings);
+	return { detail, articles, articleTotalCount: nearby?.totalCount ?? 0 };
 }

@@ -46,11 +46,11 @@ describe('property breadcrumb (local geo)', () => {
 
 	test('listing: geo links plus address', () => {
 		const geo = mapAddressToGeo({
-			addressInfo: '101 Mel St',
+			street: '101 Mel St',
 			city: 'AUSTIN',
 			county: 'TRAVIS COUNTY',
 			state: 'TX',
-			zipCode: '78744',
+			zipcode: '78744',
 		});
 		const links = getPropertyBreadcrumb(geo, getGeoData(), '101 Mel St, Austin, TX').links;
 		assert.deepEqual(

@@ -24,7 +24,7 @@ function nearbyGroups(geo) {
 }
 
 /**
- * Market trends `/property/trends/<state>/<place>`: tiles + 6-month bars from one dpp-data3 call.
+ * Market trends `/property/trends/<state>/<place>`: tiles + 6-month bars from one market call.
  * Unknown geo or no market data → page 200 with the sections hidden.
  */
 export default {
@@ -37,11 +37,11 @@ export default {
 	get: async function (payload) {
 		const geo = getGeoByPath(String(payload.geoPath || ''));
 		const geoIds = geo ? getGeoIds(geo, getGeoData()) : null;
-		const raw = geoIds ? await soa.market.getMarketData(geoIds) : null;
+		const data = geoIds ? await soa.market.getMarketData(geoIds) : null;
 		const pageGeo = toPageGeo(geo, getGeoData());
 		const geoPath = pageGeo?.path ?? '';
-		const market = raw ? mapMarket(raw, pageGeo, `/property/${geoPath}`) : null;
-		const trends = raw ? mapTrends(raw, pageGeo) : null;
+		const market = data ? mapMarket(data, pageGeo, `/property/${geoPath}`) : null;
+		const trends = data ? mapTrends(data, pageGeo) : null;
 		logStep('trends.map', { geoPath, market: !!market, trends: trends?.length ?? 0 });
 		const name = pageGeo?.neighborhood || pageGeo?.zipcode || pageGeo?.city || pageGeo?.state;
 		const title = market?.title || (name ? `Market trends in ${name}` : 'Market trends');

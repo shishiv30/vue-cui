@@ -1,4 +1,5 @@
 import type { Geo, GeoKind } from './types/geo.js';
+import type { ListingAddress } from './types/listing';
 export const stateDict = {
 	AL: 'Alabama',
 	AK: 'Alaska',
@@ -958,15 +959,14 @@ export function geoAt(geo: Geo | null | undefined, kind: GeoKind, data?: any): G
 }
 
 /**
- * Build UI geo model from SOA Pure listing `address`.
- * @param {Record<string, unknown>|null|undefined} address
+ * Build UI geo model from a listing address (`ListingAddress`).
  * @returns {object|null}
  */
-export function mapAddressToGeo(address: any) {
+export function mapAddressToGeo(address: ListingAddress | null | undefined) {
 	if (!address || typeof address !== 'object') {
 		return null;
 	}
-	const state = String(address.state ?? address.stateCode ?? '')
+	const state = String(address.state ?? '')
 		.trim()
 		.toUpperCase();
 	if (!state) {
@@ -974,8 +974,8 @@ export function mapAddressToGeo(address: any) {
 	}
 	const city = String(address.city ?? '').trim();
 	const county = String(address.county ?? '').trim();
-	const zipcode = String(address.zipCode ?? address.zipcode ?? '').trim();
-	const street = String(address.addressInfo ?? address.street ?? address.addressLine1 ?? '').trim();
+	const zipcode = String(address.zipcode ?? '').trim();
+	const street = String(address.street ?? '').trim();
 	const geo: Record<string, any> = { state };
 	if (city) {
 		geo.city = city;
@@ -987,9 +987,9 @@ export function mapAddressToGeo(address: any) {
 		geo.zipcode = zipcode;
 	}
 	// Pin position for the search map (DS-18).
-	const lat = Number(address.latitude);
-	const lng = Number(address.longitude);
-	if (address.latitude != null && address.longitude != null && isFinite(lat) && isFinite(lng)) {
+	const lat = Number(address.lat);
+	const lng = Number(address.lng);
+	if (address.lat != null && address.lng != null && isFinite(lat) && isFinite(lng)) {
 		geo.lat = lat;
 		geo.lng = lng;
 	}

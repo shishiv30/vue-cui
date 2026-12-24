@@ -9,7 +9,7 @@
 import { logStep } from '../utils/requestLog.js';
 import { findGeoByPath, geoType, MARKET_GEO_TYPES, milesBetween } from '../../helpers/geo.js';
 import { mapMarket } from '../../helpers/market.js';
-import { mapSOADataListToCards } from '../../helpers/article.js';
+import { mapListingsToCards } from '../../helpers/article.js';
 import { mapAssignedSchools, mapCitySchools } from '../../helpers/property.js';
 import { getGeoData } from '../../data/index.js';
 import { soa } from '../soa/index.js';
@@ -105,14 +105,12 @@ export async function getHomesSection(query: GeoSectionQuery, status: 'sale' | '
 	if (!point) {
 		return null;
 	}
-	const raw =
+	const listings =
 		status === 'sold'
-			? await soa.listing.getNearbySoldHouseByLocation({ ...point, size: 6 })
-			: (await soa.listing.getNearbyForSaleHouseByLocation({ ...point, size: 7 }))?.listings;
-	const others = (Array.isArray(raw) ? raw : []).filter(
-		(item) => !query.exclude || item?.mlsPublicRecordAssociation?.id !== query.exclude,
-	);
-	const homes = mapSOADataListToCards(others).slice(0, 6);
+			? await soa.listing.getNearbySold({ ...point, size: 6 })
+			: await soa.listing.getNearby({ ...point, size: 7 });
+	const others = listings.filter((item) => !query.exclude || item.propertyId !== query.exclude);
+	const homes = mapListingsToCards(others).slice(0, 6);
 	logStep('geoSection.homes', { path: query.path ?? null, status, count: homes.length });
 	return homes.length ? homes : null;
 }
@@ -123,8 +121,8 @@ export async function getMarketSection(query: GeoSectionQuery) {
 	if (!geo || !MARKET_GEO_TYPES.includes(geo.type)) {
 		return null;
 	}
-	const raw = await soa.market.getMarketData(geo);
-	const market = mapMarket(raw, geo, `/property/${geo.path}`);
+	const data = await soa.market.getMarketData(geo);
+	const market = mapMarket(data, geo, `/property/${geo.path}`);
 	logStep('geoSection.market', { path: query.path, found: !!market });
 	return market;
 }
