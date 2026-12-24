@@ -2,6 +2,11 @@
 
 Newest first. Approval rule: team charter §9.
 
+## 2026-12-24: `api-specialist` agent drops `helpers/path.ts`
+
+- Status: approved by the user (in chat) and applied to `.claude/agents/api-specialist.md`.
+- The file had no caller and was deleted in `466d972`. Name correction only.
+
 ## 2026-12-24: Function names
 
 - Status: approved by the user (in chat) and applied to `.claude/rules/project-standards.md`.

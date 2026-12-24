@@ -28,7 +28,7 @@ Make the integration easy for `application-developer`. You find out how an API r
   - **Behavior:** real responses for sample inputs, errors and status codes, pagination, rate limits, timeouts, empty and missing fields, and data quality quirks.
   - **Where it's used:** the current calls in `server/soa/<domain>/api.ts` and the public routes in `server/routes/api.soa.*.ts`.
 - **Downstream, who calls us:** our `/api` and `/api/soa` routes (Swagger at `/api-docs`), the client code that calls them (`client/src`), and the request and response shapes they rely on. Assess what breaks if a field changes.
-- **Mapping:** how upstream fields should land in our models. Check the existing helpers first (`server/soa/listing/map.ts` `toListing`, `helpers/article.ts`, `helpers/geo.ts`, `helpers/path.ts`). Propose the mapping table: upstream field → our field → transform.
+- **Mapping:** how upstream fields should land in our models. Check the existing helpers first (`server/soa/listing/map.ts` `toListing`, `helpers/article.ts`, `helpers/geo.ts`). Propose the mapping table: upstream field → our field → transform.
 
 ## How you work
 
