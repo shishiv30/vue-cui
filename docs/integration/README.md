@@ -2,7 +2,7 @@
 
 Connect the site to an SOA behind one simple API, then build login, workflows and business apps on it.
 
-**Current stage: code started, SOA-01, SOA-03 and SOA-04 done.** Started 2026-12-23.
+**Current stage: code started, SOA-01, SOA-03 and SOA-04 done, SOA-05 in check.** Started 2026-12-23.
 
 ## Status
 
@@ -42,7 +42,7 @@ Rules:
 | [Review of the outside plan](plan/outside-plan-review.md) | approved | n/a   |
 | [SOA isolation: requirement](soa/requirement.md)          | approved | doing |
 | [SOA isolation: design](soa/design.md)                    | approved | doing |
-| [SOA config](soa/config.md)                               | approved | todo  |
+| [SOA config](soa/config.md)                               | approved | doing |
 | [SOA inventory: what leaks today](soa/inventory.md)       | approved | n/a   |
 | [SOA isolation: build guide](soa/guide.md)                | approved | doing |
 | [How to connect a new SOA](soa/new-soa-guide.md)          | approved | todo  |

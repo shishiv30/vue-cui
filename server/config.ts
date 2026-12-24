@@ -21,24 +21,14 @@ const devServerHost = process.env.DEV_SERVER_HOST || 'localhost';
 const devServerPort = parseInt(process.env.DEV_SERVER_PORT || '', 10) || 3001;
 const defaultOrigin = `http://${process.env.DOMAIN || 'localhost'}:${port}`;
 const appHost = process.env.APP_HOST || defaultOrigin;
-/** Env URL without a trailing slash. */
-const envUrl = (name: string) => (process.env[name] || '').replace(/\/$/, '');
-
 const config = {
 	sessionSecret: process.env.SESSION_SECRET || '',
 	port,
 	domain: process.env.DOMAIN,
 	mode: NODE_ENV,
-	soaApiKey: process.env.SOA_API_KEY || '',
-	propertyApiDomain: envUrl('PROPERTY_API_DOMAIN'),
-	userApiDomain: envUrl('USER_API_DOMAIN'),
-	marketStatisticsApiDomain: envUrl('MARKETSTATISTICS_API_DOMAIN'),
-	geoBoundaryDomain: envUrl('GEO_BOUNDARY_DOMAIN'),
 	/** Local boundary files `{dir}/{key}` (JSON string[] of encoded polylines), read before the upstream. */
 	geoBoundaryDir:
 		process.env.GEO_BOUNDARY_DIR || path.join(__dirname, '../data-out/boundaries/out'),
-	/** Upstream call timeout in ms; a timed-out call returns null like any other SOA error. */
-	soaTimeout: parseInt(process.env.SOA_TIMEOUT || '', 10) || 5000,
 	appName: process.env.APP_NAME || 'Pure',
 	appHost,
 	/** CDN differs from appHost in prod; do not derive it from appHost. */

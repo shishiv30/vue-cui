@@ -2,7 +2,7 @@
  * Market statistics SOA (MARKETSTATISTICS_API_DOMAIN). Fetch functions only, no router.
  * Contract: docs/api/marketstatistics.md.
  */
-import config from '../config.js';
+import config from '../soa/config.js';
 import { fetchFromSoa } from '../controllers/realestate.js';
 
 /**

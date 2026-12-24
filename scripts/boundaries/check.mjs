@@ -5,11 +5,9 @@
  * Run: npx tsx scripts/boundaries/check.mjs
  */
 import { readdirSync, readFileSync } from 'node:fs';
-import dotenv from 'dotenv';
 import { decodePolyline } from '../../helpers/polyline.ts';
 import { isBoundaryRings } from '../../helpers/geo.ts';
-
-dotenv.config({ path: '.env.local' });
+import soaConfig from '../../server/soa/config.ts';
 
 const OUT = 'data-out/boundaries/out';
 const TOLERANCE = 0.05;
@@ -70,9 +68,9 @@ for (const key of pick(keys, 500)) {
 console.log('structure sample 500, problems:', problems.length, problems.slice(0, 10));
 
 // 2. Upstream bbox compare
-const domain = process.env.GEO_BOUNDARY_DOMAIN;
+const domain = soaConfig.geoBoundaryDomain;
 if (!domain) {
-	console.log('GEO_BOUNDARY_DOMAIN not set, skip upstream compare');
+	console.log('GEO_BOUNDARY_DOMAIN not set (server/soa/.env.local), skip upstream compare');
 } else {
 	const byType = {};
 	for (const k of keys) {

@@ -5,7 +5,7 @@
  *   PROPERTY_API_DOMAIN=http://HOST:8787/property
  *   USER_API_DOMAIN=http://HOST:8787/user
  *
- * Upstream hosts come from .env.local (PROPERTY_API_DOMAIN and the other SOA domains).
+ * Upstream hosts come from server/soa/config.ts (values in server/soa/.env.local).
  * Property listing calls use PROPERTY_API_DOMAIN.
  *
  * Toggle: node scripts/soa-reverse-proxy.js on|off|status
@@ -18,47 +18,25 @@ import fs from 'fs';
 import path from 'path';
 import { spawn, execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
+import soaConfig from '../server/soa/config.ts';
 
 const PORT = Number(process.env.SOA_PROXY_PORT) || 8787;
 const PID_FILE = path.join(os.tmpdir(), 'pure-soa-reverse-proxy.pid');
 const LOG_FILE = path.join(os.tmpdir(), 'pure-soa-reverse-proxy.log');
 const SCRIPT_PATH = fileURLToPath(import.meta.url);
-const ENV_LOCAL = path.join(path.dirname(SCRIPT_PATH), '../.env.local');
 
 const UPSTREAM_KEYS = [
-	['/property', 'PROPERTY_API_DOMAIN'],
-	['/user', 'USER_API_DOMAIN'],
+	['/property', 'PROPERTY_API_DOMAIN', 'propertyApiDomain'],
+	['/user', 'USER_API_DOMAIN', 'userApiDomain'],
 ];
 
-function readEnvLocal() {
-	const values = {};
-	let text = '';
-	try {
-		text = fs.readFileSync(ENV_LOCAL, 'utf8');
-	} catch {
-		return values;
-	}
-	for (const line of text.split('\n')) {
-		const trimmed = line.trim();
-		if (!trimmed || trimmed.startsWith('#')) continue;
-		const eq = trimmed.indexOf('=');
-		if (eq === -1) continue;
-		values[trimmed.slice(0, eq)] = trimmed.slice(eq + 1).trim();
-	}
-	return values;
-}
-
 function routesFromEnv() {
-	const env = readEnvLocal();
-	const missing = UPSTREAM_KEYS.map(([, key]) => key).filter((key) => !env[key]);
+	const missing = UPSTREAM_KEYS.filter(([, , key]) => !soaConfig[key]).map(([, name]) => name);
 	if (missing.length) {
-		console.error(`Missing upstreams in .env.local: ${missing.join(', ')}`);
+		console.error(`Missing upstreams in server/soa/.env.local: ${missing.join(', ')}`);
 		process.exit(1);
 	}
-	return UPSTREAM_KEYS.map(([prefix, key]) => ({
-		prefix,
-		target: env[key].replace(/\/$/, ''),
-	}));
+	return UPSTREAM_KEYS.map(([prefix, , key]) => ({ prefix, target: soaConfig[key] }));
 }
 
 function lanAddresses() {

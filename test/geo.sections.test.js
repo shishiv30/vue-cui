@@ -6,7 +6,7 @@
 import { afterEach, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createPinia, setActivePinia } from 'pinia';
-import config from '../server/config.js';
+import config from '../server/soa/config.js';
 import { mapAssignedSchools, mapCitySchools } from '../helpers/property.js';
 import {
 	getHomesSection,

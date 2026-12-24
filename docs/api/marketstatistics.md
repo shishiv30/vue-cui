@@ -177,7 +177,7 @@ Fetch (new `server/routes/api.soa.market.ts`, no router, REQ §4):
 
 ```ts
 import config from '../config.js';
-import { fetchFromSoa } from '../controllers/realestate.js';
+import { fetchFromSoa } from '../soa/client.js';
 
 /** zipcode = 5-digit postal code or 0; nbhdId = geoarea id or 0. Returns null on error. */
 export function getMarketData(

@@ -79,7 +79,7 @@ describe('property.get', () => {
 
 describe('property.get detail by propertyId', () => {
 	test('primary listing and history both by propertyId, in parallel', async () => {
-		const { default: config } = await import('../server/config.js');
+		const { default: config } = await import('../server/soa/config.js');
 		const savedDomain = config.propertyApiDomain;
 		const realFetch = global.fetch;
 		config.propertyApiDomain = 'https://property.example.com';

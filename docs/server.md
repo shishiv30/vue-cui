@@ -91,7 +91,7 @@ Listing SOA → metadata → comp models: [`docs/listing-data-pipeline.md`](docs
 - Route adapters are split by domain (`property`, `school`).
 - `api.soa.market.ts` (market statistics) exports fetch functions only: no router, no HTTP route. Page configs import them.
 - Page configs: `home` (`/`, zero upstream calls), `property`, `trends` (`/property/trends/:state/:place`), sitemap configs.
-- Upstream calls are centralized through fetch helpers in `server/controllers/realestate.ts`.
+- Upstream calls are centralized through fetch helpers in `server/soa/client.ts`.
 - No geoarea route or fetch helper in the server; no school or POI upstream either: schools and POIs read `data/schools/` and `data/poi/` (`server/utils/schoolRows.ts`, `poiRows.ts`).
 
 ## Data Source Strategy
@@ -100,7 +100,7 @@ Comp seeds (footer) and geo data are imported from local `data/` modules. The EJ
 
 ## Dev and Environment Behavior
 
-Environment resolution is controlled in `server/config.ts`:
+Environment resolution is controlled in `server/config.ts` (SOA hosts, key and timeout: `server/soa/config.ts`, same rules, files in `server/soa/`):
 
 - development -> `.env` then `.env.local`
 - stage -> `.env.stage`

@@ -10,6 +10,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { BOUNDARY_KEY_RE, isBoundaryRings } from '../../helpers/geo.js';
 import config from '../config.js';
+import soaConfig from '../soa/config.js';
 
 const MAX_CACHE = 500;
 /** Boundaries never change: cache the request per key (shared by concurrent callers), LRU order. */
@@ -41,8 +42,8 @@ async function readLocal(key: string): Promise<string[] | null> {
 
 function fetchUpstream(key: string): Promise<string[] | null> {
 	// Public host: plain fetch, never the SOA key header.
-	return fetch(`${config.geoBoundaryDomain}/${encodeURIComponent(key)}`, {
-		signal: AbortSignal.timeout(config.soaTimeout),
+	return fetch(`${soaConfig.geoBoundaryDomain}/${encodeURIComponent(key)}`, {
+		signal: AbortSignal.timeout(soaConfig.soaTimeout),
 	})
 		.then((res) => (res.ok ? res.json() : null))
 		.then((raw) => (isBoundaryRings(raw) ? raw : null))

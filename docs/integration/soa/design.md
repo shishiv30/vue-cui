@@ -61,7 +61,7 @@ Only `api.ts`, `map.ts` and `enums.ts` know the right-hand columns.
 
 ## Calls and errors
 
-Today `fetchFromSoa` turns every failure into `null` (`server/controllers/realestate.ts`). A login cannot tell a wrong password from an outage. The new client returns a result:
+Today `fetchFromSoa` turns every failure into `null` (`server/soa/client.ts`). A login cannot tell a wrong password from an outage. The new client returns a result:
 
 ```ts
 type Result<T> = { ok: true; data: T } | { ok: false; code: ErrorCode; retryAfter?: number };

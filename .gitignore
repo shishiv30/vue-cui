@@ -8,6 +8,11 @@ report.html
 .env.local
 dist-lib
 
+# SOA values (names only in .env.example)
+server/soa/.env
+server/soa/.env.*
+!server/soa/.env.example
+
 # Claude Code personal settings
 .claude/settings.local.json
 .claude/worktrees/

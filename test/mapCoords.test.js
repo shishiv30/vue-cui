@@ -90,8 +90,9 @@ describe('noindex', () => {
 				headers: { 'content-type': 'application/json' },
 			});
 		};
-		const domain = process.env.PROPERTY_API_DOMAIN;
-		process.env.PROPERTY_API_DOMAIN = domain || 'http://soa.test';
+		const { default: soaConfig } = await import('../server/soa/config.js');
+		const domain = soaConfig.propertyApiDomain;
+		soaConfig.propertyApiDomain = 'http://soa.test';
 		try {
 			const roam = await propertyConfig.get({
 				geo: undefined,
@@ -103,7 +104,7 @@ describe('noindex', () => {
 			assert.deepEqual(roam.data.groups, []);
 		} finally {
 			globalThis.fetch = realFetch;
-			if (domain === undefined) delete process.env.PROPERTY_API_DOMAIN;
+			soaConfig.propertyApiDomain = domain;
 		}
 	});
 });

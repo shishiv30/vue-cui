@@ -9,4 +9,7 @@ README.md
 .env
 .env.*
 !.env.example
+**/.env
+**/.env.*
+!**/.env.example
 .claude/settings.local.json

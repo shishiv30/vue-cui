@@ -1,6 +1,6 @@
 /**
  * Record SOA fixtures: `npm run fixtures:soa [case ...]` → test/fixtures/soa/<case>.json.
- * Needs the upstream (.env.local, VPN); GET and search calls only. Every response is reduced to
+ * Needs the upstream (server/soa/.env.local, VPN); GET and search calls only. Every response is reduced to
  * the fields the mappers read, trimmed to 3 items and made anonymous before the app sees it, so
  * the saved input and output agree. See scripts/lib/soaFixtures.mjs.
  */
@@ -187,14 +187,15 @@ function clean(call, raw) {
 
 const restoreConsole = muteConsole();
 const { default: config } = await import('../server/config.js');
+const { default: soaConfig } = await import('../server/soa/config.js');
 const realDomains = Object.fromEntries(
-	Object.entries(SERVICES).map(([service, key]) => [service, config[key]]),
+	Object.entries(SERVICES).map(([service, key]) => [service, soaConfig[key]]),
 );
 const stubDomains = Object.fromEntries(
 	Object.entries(SERVICES).map(([service, key]) => [service, STUB_CONFIG[key]]),
 );
 // Real domains and key stay; only what reaches the page output and the local files is stubbed.
-stubConfig(config, {
+stubConfig([config, soaConfig], {
 	appHost: STUB_CONFIG.appHost,
 	cdnHost: STUB_CONFIG.cdnHost,
 	geoBoundaryDir: STUB_CONFIG.geoBoundaryDir,
@@ -223,7 +224,7 @@ global.fetch = async (url, init) => {
 			...(init.body && { body: toReal(init.body) }),
 		});
 		if (!res.ok) throw new Error(`HTTP ${res.status}`);
-		const { parseSoaText } = await import('../server/controllers/realestate.js');
+		const { parseSoaText } = await import('../server/soa/client.js');
 		const response = clean(call, parseSoaText(await res.text()));
 		calls.push({ ...call, response });
 		return new Response(JSON.stringify(response));

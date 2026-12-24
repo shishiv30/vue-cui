@@ -1,6 +1,6 @@
 // @ts-nocheck
 import express from 'express';
-import config from '../config.js';
+import config from '../soa/config.js';
 import { fetchFromSoa } from '../controllers/realestate.js';
 import { logStep } from '../utils/requestLog.js';
 import { getLocalSchool } from '../utils/schoolRows.js';
