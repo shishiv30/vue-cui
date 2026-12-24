@@ -54,31 +54,33 @@ Runs beside Phase 1. Independent of login and workflow.
 
 ## Phase 2: API base ([guide](../api/guide.md))
 
-| Task   | What                              | Needs          | Status |
-| ------ | --------------------------------- | -------------- | ------ |
-| API-01 | Result, error codes, HTTP answers | SOA-05         | done   |
-| API-02 | Origin, content type, rate limit  | —              | done   |
-| API-03 | Session hardening                 | —              | done   |
-| API-04 | Browser helper                    | API-01         | done   |
-| API-05 | Shared session store              | second machine | later  |
+| Task   | What                                                                  | Needs                 | Status |
+| ------ | --------------------------------------------------------------------- | --------------------- | ------ |
+| API-01 | Result, error codes, HTTP answers                                     | SOA-05                | done   |
+| API-02 | Origin, content type, rate limit                                      | —                     | done   |
+| API-03 | Session hardening                                                     | —                     | done   |
+| API-04 | Browser helper                                                        | API-01                | done   |
+| API-05 | Shared session store                                                  | second machine        | later  |
+| API-06 | Proxy count in production (`trust proxy`), then limit `/api/school/*` | user checks the setup | todo   |
+| API-07 | Every config name defined, with an empty slot                         | —                     | doing  |
 
 ## Phase 3: Account ([guide](../account/guide.md))
 
-| Task   | What                           | Needs                           | Status  |
-| ------ | ------------------------------ | ------------------------------- | ------- |
-| ACC-01 | Verify the user service        | test accounts, Google client id | blocked |
-| ACC-02 | Validation rules, header user  | —                               | done    |
-| ACC-03 | `me`, logout, first paint      | API-01 to API-04                | done    |
-| ACC-04 | Login and signup dialog        | ACC-01 to ACC-03                | todo    |
-| ACC-05 | Forgot, reset, change password | ACC-04                          | todo    |
-| ACC-06 | Email code and link            | ACC-04                          | todo    |
-| ACC-07 | SMS code                       | ACC-06                          | todo    |
-| ACC-08 | Google                         | ACC-04, package approval        | todo    |
-| ACC-09 | Account page                   | ACC-04                          | todo    |
-| ACC-10 | Favorites                      | ACC-09                          | todo    |
-| ACC-11 | Saved searches                 | ACC-09                          | todo    |
-| ACC-12 | Security review                | ACC-05 to ACC-11                | todo    |
-| ACC-13 | Apple login                    | user decision                   | later   |
+| Task   | What                           | Needs                               | Status |
+| ------ | ------------------------------ | ----------------------------------- | ------ |
+| ACC-01 | Verify the user service        | the user tests by hand (2026-12-24) | later  |
+| ACC-02 | Validation rules, header user  | —                                   | done   |
+| ACC-03 | `me`, logout, first paint      | API-01 to API-04                    | done   |
+| ACC-04 | Login and signup dialog        | ACC-02, ACC-03                      | todo   |
+| ACC-05 | Forgot, reset, change password | ACC-04                              | todo   |
+| ACC-06 | Email code and link            | ACC-04                              | todo   |
+| ACC-07 | SMS code                       | ACC-06                              | todo   |
+| ACC-08 | Google                         | ACC-04, user decides later          | later  |
+| ACC-09 | Account page                   | ACC-04                              | todo   |
+| ACC-10 | Favorites                      | ACC-09                              | todo   |
+| ACC-11 | Saved searches                 | ACC-09                              | todo   |
+| ACC-12 | Security review                | ACC-05 to ACC-11                    | todo   |
+| ACC-13 | Apple login                    | user decision                       | later  |
 
 ## Phase 4: Workflow ([guide](../workflow/guide.md))
 
@@ -97,26 +99,26 @@ Runs beside Phase 1. Independent of login and workflow.
 
 ## Phase 5: Tracking, experiments, components
 
-| Task   | What                       | Needs                | Status |
-| ------ | -------------------------- | -------------------- | ------ |
-| PLT-01 | Fix the tracking skill     | charter §9 approval  | done   |
-| PLT-02 | Collector and `/api/track` | API-02, PLT-01       | done   |
-| PLT-03 | GA4 listener               | PLT-02, GA id        | todo   |
-| PLT-04 | Split adapter              | PLT-02, Split key    | todo   |
-| CMP-01 | Date picker                | —                    | done   |
-| CMP-02 | Video player               | a page that needs it | later  |
+| Task   | What                       | Needs                          | Status |
+| ------ | -------------------------- | ------------------------------ | ------ |
+| PLT-01 | Fix the tracking skill     | charter §9 approval            | done   |
+| PLT-02 | Collector and `/api/track` | API-02, PLT-01                 | done   |
+| PLT-03 | GA4 listener               | PLT-02 (GA id comes later)     | doing  |
+| PLT-04 | Split adapter              | PLT-02 (Split key comes later) | doing  |
+| CMP-01 | Date picker                | —                              | done   |
+| CMP-02 | Video player               | a page that needs it           | later  |
 
 ## Phase 6: Apps
 
-| Task   | What                                         | Needs                        | Status  |
-| ------ | -------------------------------------------- | ---------------------------- | ------- |
-| APP-01 | [Lead](../apps/lead.md)                      | API-02, ACC-01               | todo    |
-| APP-02 | Verify the value service                     | access                       | done    |
-| APP-03 | [Valuation](../apps/valuation.md)            | source project from the user | later   |
-| APP-04 | Verify the rates service                     | host and auth rule           | blocked |
-| APP-05 | [Rate estimate](../apps/rates.md)            | WF-09, APP-04                | blocked |
-| APP-06 | Homeowner adapter (gRPC)                     | SOA-05, package approval     | todo    |
-| APP-07 | [Claim and owner page](../apps/homeowner.md) | ACC-09, APP-02, APP-06       | todo    |
+| Task   | What                                         | Needs                                     | Status |
+| ------ | -------------------------------------------- | ----------------------------------------- | ------ |
+| APP-01 | [Lead](../apps/lead.md)                      | API-02                                    | todo   |
+| APP-02 | Verify the value service                     | access                                    | done   |
+| APP-03 | [Valuation](../apps/valuation.md)            | source project from the user              | later  |
+| APP-04 | Verify the rates service                     | host and auth rule from the user          | later  |
+| APP-05 | [Rate estimate](../apps/rates.md)            | our own API now; the SOA side stays empty | doing  |
+| APP-06 | Homeowner adapter (gRPC)                     | our own API now; gRPC later               | doing  |
+| APP-07 | [Claim and owner page](../apps/homeowner.md) | ACC-09, gRPC in APP-06                    | later  |
 
 ## Before each sub-project
 
