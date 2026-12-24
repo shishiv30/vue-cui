@@ -102,7 +102,8 @@ export default function (app) {
 	//session middleware of history
 	app.use(function (req, res, next) {
 		const MAX_VIEW_COUNT = 10;
-		if (!req.session) {
+		// `/api/geo/locate` carries the user's point: keep its url out of the session.
+		if (!req.session || req.path === '/api/geo/locate') {
 			next();
 			return;
 		}

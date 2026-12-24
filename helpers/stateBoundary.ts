@@ -19,8 +19,11 @@ export type StateInfo = {
 export type StateBoundaryRow = StateInfo & { rings: string[] };
 
 type Ring = { lat: number; lng: number }[];
-export type StateIndexEntry = { info: StateInfo; rings: Ring[]; box: [number, number, number, number] };
-
+export type StateIndexEntry = {
+	info: StateInfo;
+	rings: Ring[];
+	box: [number, number, number, number];
+};
 
 /** Decode rows (server shape) into the lookup list: rings plus a bounding box per state. */
 export function buildStateIndex(rows: StateBoundaryRow[]): StateIndexEntry[] {
@@ -40,7 +43,7 @@ export function buildStateIndex(rows: StateBoundaryRow[]): StateIndexEntry[] {
 	});
 }
 
-function inRing(ring: Ring, lat: number, lng: number) {
+export function inRing(ring: Ring, lat: number, lng: number) {
 	let inside = false;
 	for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
 		const a = ring[i];
@@ -56,7 +59,11 @@ function inRing(ring: Ring, lat: number, lng: number) {
 }
 
 /** State containing the point, from a list built by `buildStateIndex`. Null outside every state. */
-export function findStateInIndex(index: StateIndexEntry[], lat: number, lng: number): StateInfo | null {
+export function findStateInIndex(
+	index: StateIndexEntry[],
+	lat: number,
+	lng: number,
+): StateInfo | null {
 	if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
 	for (const { info, rings, box } of index) {
 		if (lat < box[0] || lat > box[1] || lng < box[2] || lng > box[3]) continue;
@@ -64,4 +71,3 @@ export function findStateInIndex(index: StateIndexEntry[], lat: number, lng: num
 	}
 	return null;
 }
-

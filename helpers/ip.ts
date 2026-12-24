@@ -1,5 +1,13 @@
 import geoip from 'geoip-lite';
-import { geoDistance, getGeoCityByCityState, geoType } from '../helpers/geo.js';
+import {
+	findGeoByPath,
+	geoDistance,
+	geoType,
+	getCityPath,
+	getGeoCityByCityState,
+} from '../helpers/geo.js';
+import { nearestGeo, type GeoIndex } from './geoQuery.js';
+import { getGeoIndex } from '../server/utils/geoIndex.js';
 import { getGeoData } from '../data/index.js';
 
 /** Skip cities farther than this (degrees, ~50 miles at mid-latitudes). */
@@ -16,53 +24,43 @@ export function normalizeClientIp(ip: any) {
 }
 
 /**
- * Closest city in the geo cache (uscities lat/lng). Fuse is name-only, so this
- * walks the city list. Returns null when nothing is within MAX_CITY_DISTANCE_DEG.
+ * Closest city center (`nearestGeo`) within MAX_CITY_DISTANCE_DEG, or null.
  *
- * @param {number} lat
- * @param {number} lng
- * @param {Array<{ lat?: string|number, lng?: string|number, city?: string, state?: string, path?: string }>|null} [cities]
+ * @param index - search index; default the server's (`getGeoIndex`)
  */
-export function getNearestCityByLatLng(lat: any, lng: any, cities: any) {
-	if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
+export function getNearestCityByLatLng(lat: any, lng: any, index?: GeoIndex | null) {
+	const search = index || getGeoIndex();
+	const city = search && nearestGeo(search, lat, lng)?.city;
+	if (!city || geoDistance({ lat, lng }, city) > MAX_CITY_DISTANCE_DEG) {
 		return null;
 	}
-	const list = Array.isArray(cities) ? cities : getGeoData()?.city;
-	if (!list || !list.length) {
-		return null;
-	}
-
-	const point = { lat, lng };
-	let best = null;
-	let bestDistance = Infinity;
-
-	for (let i = 0; i < list.length; i++) {
-		const city = list[i];
-		if (!city.city || !city.state) {
-			continue;
-		}
-		const distance = geoDistance(point, city);
-		if (distance < bestDistance) {
-			bestDistance = distance;
-			best = city;
-		}
-	}
-
-	if (!best || bestDistance > MAX_CITY_DISTANCE_DEG) {
-		return null;
-	}
-
+	// The index names a renamed twin `Lakeside Kern`; the city itself is `Lakeside`.
+	const record = findGeoByPath(city.path, getGeoData());
 	return {
 		type: geoType.city,
-		city: best.city,
-		state: best.state,
-		path: best.path,
-		lat: Number(best.lat),
-		lng: Number(best.lng),
+		city: record?.city || city.name,
+		state: city.state,
+		path: city.path,
+		lat: city.lat,
+		lng: city.lng,
 	};
 }
 
-export function getGeoCityByIp(ip: any, cities: any) {
+/**
+ * The IP's point when its city name is not one of ours: the boundary there may name a better city
+ * than the name does. Null otherwise (also with no city name: that point is only the country's).
+ */
+export function unknownCityPoint(info: any) {
+	const [lat, lng] = info?.ll ?? [];
+	if (!info?.city || !info.region || !Number.isFinite(lat) || !Number.isFinite(lng)) {
+		return null;
+	}
+	return findGeoByPath(getCityPath(info.city, info.region), getGeoData()) ? null : { lat, lng };
+}
+
+export const getIpCityPoint = (ip: any) => unknownCityPoint(geoip.lookup(normalizeClientIp(ip)));
+
+export function getGeoCityByIp(ip: any, index?: GeoIndex | null) {
 	const ipInfo = geoip.lookup(normalizeClientIp(ip));
 	if (!ipInfo) {
 		return null;
@@ -78,7 +76,7 @@ export function getGeoCityByIp(ip: any, cities: any) {
 	if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
 		return null;
 	}
-	const nearest = getNearestCityByLatLng(lat, lng, cities);
+	const nearest = getNearestCityByLatLng(lat, lng, index);
 	if (nearest) {
 		return nearest;
 	}
