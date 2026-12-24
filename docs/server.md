@@ -89,7 +89,7 @@ Listing SOA → metadata → comp models: [`docs/listing-data-pipeline.md`](docs
 ### SOA API (`/api/soa`)
 
 - Route adapters are split by domain (`property`, `school`).
-- `api.soa.market.ts` (market statistics) exports fetch functions only: no router, no HTTP route. Page configs import them.
+- Market statistics has no HTTP route. Page configs call `soa.market` (`server/soa/index.ts`).
 - Page configs: `home` (`/`, zero upstream calls), `property`, `trends` (`/property/trends/:state/:place`), sitemap configs.
 - Upstream calls are centralized through fetch helpers in `server/soa/client.ts`.
 - No geoarea route or fetch helper in the server; no school or POI upstream either: schools and POIs read `data/schools/` and `data/poi/` (`server/utils/schoolRows.ts`, `poiRows.ts`).

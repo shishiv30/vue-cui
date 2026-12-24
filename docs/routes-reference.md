@@ -24,7 +24,7 @@ Owned by `server/routes/api.ts`:
 Owned by `server/routes/api.soa.ts` and mounted children:
 
 - `/api/soa/property/<named>` -> `api.soa.property.ts`
-- `api.soa.market.ts` has no router (fetch functions used by page configs).
+- Market calls have no route: page configs use `soa.market` (`server/soa/market/api.ts`).
 - No geoarea routes: geo data is local (`getGeoData()`); schools and POIs are local too (`data/schools/`, `data/poi/`).
 
 Named routes only. There is no catch-all proxy: it would let any caller reach SOA with the server's `SOA_API_KEY`. Path params are `encodeURIComponent`-ed before they go upstream.

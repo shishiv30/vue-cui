@@ -35,7 +35,7 @@ Rebuild (about 71k files, 280 MB):
 3. `npx tsx scripts/boundaries/crawl-upstream.mjs` copies neighborhoods; misses in `data-out/boundaries/neighborhood-misses.txt`.
 4. `npx tsx scripts/boundaries/check.mjs` checks structure and compares a sample with the upstream.
 
-Code: `server/routes/api.soa.boundary.ts` (local then upstream; in-memory LRU, 500 keys, concurrent requests share one fetch; failures are not cached).
+Code: `server/utils/geoBoundary.ts` (local, then `server/soa/boundary/api.ts`; in-memory LRU, 500 keys, concurrent requests share one fetch; failures are not cached).
 
 Lazy load: page state carries only `boundaryKey`. When the search map is shown, the page calls our `GET /api/geo-boundary/:key` (key must match `^[a-z0-9-]{3,160}$`): `200` + `string[]` with `Cache-Control: public, max-age=604800`, or `404` + `[]` (`no-store`). The boundary never blocks SSR.
 

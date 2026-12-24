@@ -16,7 +16,7 @@ import {
 	getNearbyForSaleHouseByLocation,
 	getNearbySoldHouseByLocation,
 } from '../routes/api.soa.property.js';
-import { getMarketData } from '../routes/api.soa.market.js';
+import { soa } from '../soa/index.js';
 import { searchSchools } from '../../helpers/schoolSearch.js';
 import { schoolsNear, schoolsOfState } from '../utils/schoolRows.js';
 import type { SchoolRow } from '../../helpers/schoolSync.js';
@@ -127,7 +127,7 @@ export async function getMarketSection(query: GeoSectionQuery) {
 	if (!geo || !MARKET_GEO_TYPES.includes(geo.type)) {
 		return null;
 	}
-	const raw = await getMarketData({
+	const raw = await soa.market.getMarketData({
 		cityId: geo.cityId,
 		zipcode: geo.type === geoType.zipcode ? geo.zipcode : 0,
 		nbhdId: geo.nbhdId,

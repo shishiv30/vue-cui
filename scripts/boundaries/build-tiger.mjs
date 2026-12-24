@@ -2,7 +2,7 @@
  * Build state, county, city and zipcode boundary files from the Census zips (fetch-tiger.mjs).
  *
  * Output: data-out/boundaries/out/{key}, a JSON string[] of Google encoded polylines (outer rings
- * only), the file the server reads first (server/routes/api.soa.boundary.ts). Keys come from
+ * only), the file the server reads first (server/utils/geoBoundary.ts). Keys come from
  * getBoundaryKey; keys the route rejects (BOUNDARY_KEY_RE) are reported, not written.
  * Files are overwritten in place, never wiped, so crawled neighborhood files stay.
  * Needs `unzip` and the mapshaper devDependency. Run: npx tsx scripts/boundaries/build-tiger.mjs

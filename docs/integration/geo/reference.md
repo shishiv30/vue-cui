@@ -157,14 +157,14 @@ These move into one builder: [links standard](../links/standard.md).
 
 ## Server only
 
-| Function                 | File                                | Arguments               | Returns                            |
-| ------------------------ | ----------------------------------- | ----------------------- | ---------------------------------- |
-| `getGeoData`             | `data/index.js`                     | —                       | All local places by kind           |
-| `getGeoIndex`            | `server/routes/api.ts`              | —                       | The server's `GeoIndex`, or `null` |
-| `getGeoBoundary`         | `server/routes/api.soa.boundary.ts` | `key`                   | Promise: encoded shapes, or `null` |
-| `getGeoCityByIp`         | `helpers/ip.ts`                     | `ip`, `cities?`         | City geo, or `null`                |
-| `getNearestCityByLatLng` | `helpers/ip.ts`                     | `lat`, `lng`, `cities?` | City geo, or `null`                |
-| `normalizeClientIp`      | `helpers/ip.ts`                     | `ip`                    | Clean IP                           |
+| Function                 | File                          | Arguments               | Returns                            |
+| ------------------------ | ----------------------------- | ----------------------- | ---------------------------------- |
+| `getGeoData`             | `data/index.js`               | —                       | All local places by kind           |
+| `getGeoIndex`            | `server/routes/api.ts`        | —                       | The server's `GeoIndex`, or `null` |
+| `getGeoBoundary`         | `server/utils/geoBoundary.ts` | `key`                   | Promise: encoded shapes, or `null` |
+| `getGeoCityByIp`         | `helpers/ip.ts`               | `ip`, `cities?`         | City geo, or `null`                |
+| `getNearestCityByLatLng` | `helpers/ip.ts`               | `lat`, `lng`, `cities?` | City geo, or `null`                |
+| `normalizeClientIp`      | `helpers/ip.ts`               | `ip`                    | Clean IP                           |
 
 ## SOA paths: to remove or move
 
