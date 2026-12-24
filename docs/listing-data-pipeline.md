@@ -49,7 +49,7 @@ Example: [`server/controllers/property.ts`](../server/controllers/property.ts).
 | ------------ | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
 | **SSR HTML** | Full property pages                  | `server/index.ts` Vue SSR → `server/controllers/property.ts`                                                               |
 | **JSON API** | SPA detail fetch                     | `GET /api/property/detail/:prId` in `server/routes/api.ts` → same `property.get()` → `toData()`                            |
-| **HTTP API** | External/tools call named SOA routes | `/api/soa/property/<named>` → `server/routes/api.soa.property.ts` → `fetchFromSoa()` in `server/soa/client.ts` |
+| **HTTP API** | External/tools call named SOA routes | `/api/soa/property/<named>` → `server/routes/api.soa.property.ts` → `server/soa/listing/api.ts` → `fetchFromSoa()` in `server/soa/client.ts` |
 
 ### Property controller SOA calls
 
@@ -59,7 +59,7 @@ Example: [`server/controllers/property.ts`](../server/controllers/property.ts).
 - `getPropertyListingInfoById(prId)` and `getPropertyHistoryById(prId)` — detail, in parallel. `prId` is the **propertyId** (property record id, `mlsPublicRecordAssociation.id`) from `detail_<propertyId>`; it is the only id for URLs, tracking and property API calls (no listing-id fallback)
 - `getGeoIds(geo, getGeoData())` → `getGeoSections` — market and nearby links (DS-14). Ids come from local geo records (no upstream call); nearby cities from local lat / lng ([geo-data.md](geo-data.md)).
 
-Imported from `server/routes/api.soa.property.ts` (not an internal HTTP hop to `/api/soa`).
+Called through `soa.listing` (`server/soa/listing/api.ts`) (not an internal HTTP hop to `/api/soa`).
 
 `searchHouse` posts to `POST /listings/nearbysearch/v2`. `getSearchInputByGeo` picks the first matching method (5):
 

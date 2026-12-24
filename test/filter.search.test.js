@@ -1,7 +1,7 @@
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { getFilterByQuery } from '../helpers/filter.js';
-import { getSearchHousePayload } from '../server/routes/api.soa.property.js';
+import { getSearchHousePayload } from '../server/soa/listing/map.js';
 
 try {
 	process.loadEnvFile('.env.local');

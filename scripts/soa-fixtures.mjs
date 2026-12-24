@@ -238,8 +238,8 @@ global.fetch = async (url, init) => {
 /** Ids read from upstream data: the first Austin listing, and Austin's page boundary key. */
 async function seed(name, input) {
 	if (name === 'detail') {
-		const { searchHouse } = await import('../server/routes/api.soa.property.js');
-		const found = await searchHouse(
+		const { soa } = await import('../server/soa/index.js');
+		const found = await soa.listing.searchHouse(
 			{ type: 'city', city: 'austin', state: 'TX' },
 			{ pageSize: ITEMS, pageIndex: 1 },
 		);

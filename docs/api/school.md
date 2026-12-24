@@ -198,7 +198,7 @@ Same flow as the geo cache (`docs/geo-data.md`):
 - Cases: `test/fixtures/schoolSearchCases.js` (50 regular-user inputs) run by `test/schoolSearch.cases.test.js` against `data/schools` (skipped when not synced).
 - `sync:schools` asks SOA for PUBLIC, CHARTER and PRIVATE (charter ratings arrive with the next sync).
 
-### Home search by school id (`searchHouse`, `server/routes/api.soa.property.ts`)
+### Home search by school id (`searchHouse`, `server/soa/listing/api.ts`)
 
 - School with a `boundaryId` (public): `POST /listings/schools/v2` with `schoolRequest` (homes in the attendance boundary).
 - No `boundaryId` (charter, private): homes within 5 mi of the school's `location` from `/baseInfo`, as a box: `POST /listings/nearbysearch/v2` `{ input: <state>, searchType: 'STATE', minLat, maxLat, minLng, maxLng, fromMapSearch: true, ...filter }`. Verified 2026-12-08: Sacred Heart Catholic School (Austin, id 4807293) → 1949 homes, all inside the box. The box reaches 5 mi to each side (~7 mi at the corners).

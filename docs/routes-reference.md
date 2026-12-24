@@ -76,7 +76,7 @@ JSON (same `property.get()` model, `toData`):
 | `GET`  | `/api/geo-section/:section`          | Lazy below-fold section: schools, places, market, forSale, sold. Query `path` or `lat`+`lng`; homes also `exclude`. Empty gives `null` (`no-store`); filled `public, max-age=300`. Unknown gives 404. See [api/geo-sections.md](api/geo-sections.md) |
 | `GET`  | `/api/property/search/:path`         | Geo path search (`tx/austin`); `search` falls back to IP                                                                                                                                                                                             |
 
-SOA transport for property: direct imports from `server/routes/api.soa.property.ts` inside the controller (not an internal hop to `/api/soa`). HTTP endpoints for external clients: the named `/api/soa/property/*` routes.
+SOA transport for property: `soa.listing` (`server/soa/listing/api.ts`) called inside the controller (not an internal hop to `/api/soa`). HTTP endpoints for external clients: the named `/api/soa/property/*` routes.
 
 Pipeline: [`listing-data-pipeline.md`](listing-data-pipeline.md).
 

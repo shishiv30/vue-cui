@@ -106,7 +106,7 @@ Promise.all([
            footerComponent, welcomeImage, cdnHost, appHost, detail }
 ```
 
-SOA helpers live in [`server/routes/api.soa.property.ts`](../server/routes/api.soa.property.ts). Failed SOA (`fetchFromSoa` → `null`) yields **empty articles**, still **HTTP 200** for HTML (no throw).
+SOA helpers live in [`server/soa/listing/api.ts`](../server/soa/listing/api.ts). Failed SOA (`fetchFromSoa` → `null`) yields **empty articles**, still **HTTP 200** for HTML (no throw).
 
 ### `toPage` → HTML
 

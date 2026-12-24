@@ -10,6 +10,7 @@ What each top-level area may contain. Normative coding rules: [`.claude/rules/pr
 | `helpers/routes/` | Shared route manifests (e.g. `propertySpaRoutes.js`) | HTTP handlers |
 | `data/` | Seed/mock/default payloads only | Mapping logic |
 | `server/routes/` | HTTP registration + thin adapters | Listing field mapping (`helpers/`), seed data (`data/`) |
+| `server/soa/` | All SOA hosts, calls and upstream words; entry `index.ts` | Imports from controllers, pages or client |
 | `server/controllers/` | `beforeGet` / `get` / `preload` page configs | Raw SOA field parsing (use helpers) |
 | `server/page/` | Page models for Vue SSR (header, footer, filter, links, sitemap) | SOA parsing |
 | `docs/` | Narrative maps | Executable logic |

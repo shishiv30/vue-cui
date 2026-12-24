@@ -10,8 +10,8 @@ import { getSoaLogs, runWithSoaLogs } from '../server/utils/requestLog.js';
 import {
 	getNearbyForSaleHouseByLocation,
 	getNearbySoldHouseByLocation,
-	withLocation,
-} from '../server/routes/api.soa.property.js';
+} from '../server/soa/listing/api.js';
+import { withLocation } from '../server/soa/listing/map.js';
 import { findLocalGeo, getGeoByPath, getGeoIds, getNearbyCityLinks } from '../helpers/geo.js';
 
 const realFetch = global.fetch;
