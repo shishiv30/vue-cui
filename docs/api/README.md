@@ -2,14 +2,16 @@
 
 One file per upstream used by the demo site (REQ-20261201-demo-site). Hosts live only in `server/soa/.env.local`; docs show paths relative to the env var. Auth for all except geo-boundary: header `X-MData-Key: <SOA_API_KEY>`.
 
-| Doc                                        | Env var                       | Endpoints                                   | Page sections                                                             |
-| ------------------------------------------ | ----------------------------- | ------------------------------------------- | ------------------------------------------------------------------------- |
-| [geoarea-ids.md](geoarea-ids.md)           | none (retired)                | —                                           | historical; ids frozen in `data/csv`                                      |
-| [marketstatistics.md](marketstatistics.md) | `MARKETSTATISTICS_API_DOMAIN` | `dpp-data3`, `*-statistics-monthly-data-v2` | market tiles, FAQ, trends charts                                          |
-| [school.md](school.md)                     | none (runtime removed)        | —                                           | local `data/schools`, `/api/school/*` packs, school search                |
-| [geo-sections.md](geo-sections.md)         | -                             | `GET /api/geo-section/:section`             | lazy below-fold sections                                                  |
-| [geo-boundary.md](geo-boundary.md)         | `GEO_BOUNDARY_DOMAIN`         | `{key}` (encoded polylines)                 | search map boundary                                                       |
-| [poi.md](poi.md)                           | none (runtime removed)        | —                                           | anchor packs only (`/api/poi/pack`, `/api/poi/anchor`); `sync:poi` script |
+| Doc                                        | Env var                       | Endpoints                                    | Page sections                                                             |
+| ------------------------------------------ | ----------------------------- | -------------------------------------------- | ------------------------------------------------------------------------- |
+| [geoarea-ids.md](geoarea-ids.md)           | none (retired)                | —                                            | historical; ids frozen in `data/csv`                                      |
+| [marketstatistics.md](marketstatistics.md) | `MARKETSTATISTICS_API_DOMAIN` | `dpp-data3`, `*-statistics-monthly-data-v2`  | market tiles, FAQ, trends charts                                          |
+| [school.md](school.md)                     | none (runtime removed)        | —                                            | local `data/schools`, `/api/school/*` packs, school search                |
+| [geo-sections.md](geo-sections.md)         | -                             | `GET /api/geo-section/:section`              | lazy below-fold sections                                                  |
+| [geo-boundary.md](geo-boundary.md)         | `GEO_BOUNDARY_DOMAIN`         | `{key}` (encoded polylines)                  | search map boundary                                                       |
+| [home-value.md](home-value.md)             | `AVM_API_DOMAIN`              | `publicrecord/currentdata/propertyId`        | home valuation (planned)                                                  |
+| [rates.md](rates.md)                       | `RATES_API_DOMAIN`            | `mortgage_rates` (not verified, no host yet) | rate estimate (planned)                                                   |
+| [poi.md](poi.md)                           | none (runtime removed)        | —                                            | anchor packs only (`/api/poi/pack`, `/api/poi/anchor`); `sync:poi` script |
 
 Full endpoint lists per service: [../soa-api.md](../soa-api.md).
 
