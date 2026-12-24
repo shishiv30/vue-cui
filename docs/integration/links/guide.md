@@ -21,6 +21,20 @@ LNK-01 is built: `test/links.baseline.test.js` checks 227 links in `test/fixture
 
 LNK-02 is built: `helpers/filterFormat.ts` reads and writes every filter kind. `PROPERTY_FIELDS` in `helpers/filter.ts` lists the property filters. SOA words stay in `filter.ts` until SOA-07. `inPath` is declared there; LNK-03 uses it.
 
+LNK-03 is built: `helpers/searchLink.ts`. No page uses it yet. Watch these differences from today's readers when moving callers in LNK-04:
+
+| Case                                | Today                             | `parseLink`                                   |
+| ----------------------------------- | --------------------------------- | --------------------------------------------- |
+| `/Property/…` in capitals           | Opens the page                    | `null`: accept it before moving the server    |
+| Listing under a place               | Read as a listing                 | `null`: run `canonicalPropertyUrl` first      |
+| Status word not at the end          | Found anywhere after the state    | Only as the last part                         |
+| `tx/austin/foo`                     | Read loosely                      | `null`                                        |
+| Sold or rental with on-market flags | Flags dropped                     | Flags kept: `getFilterByQuery` must drop them |
+| `townhouse`                         | Turned into `condo`               | Kept as `townhouse`                           |
+| Map box                             | `minLat`, `maxLat`… in the filter | `search.box`                                  |
+
+`STATUS_PATH` and `inPath` hold the same words: keep only `inPath` in LNK-04.
+
 ## Found while recording (kept as they are today)
 
 | Today                                                                                  | Fix in |

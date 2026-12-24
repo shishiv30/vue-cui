@@ -30,7 +30,7 @@ Rules:
 3. A box with a `geoPath` keeps the boundary and only moves the map.
 4. A content type puts at most one filter in the path. It is never repeated in the query.
 5. Path filter words and `search` are reserved: no place may use them.
-6. Query order when reading does not matter. When writing: box first, then filters in schema order.
+6. Query order when reading does not matter. When writing: box first (`ne`, `sw`, `zoom`, as today), then filters in schema order.
 7. An item page is not a search: `/property/detail_<id>` stays. Its search tail follows the same order: `[/search][/{filterPath}]?…`.
 
 Examples:
@@ -95,7 +95,8 @@ type FilterField = {
 	exact?: boolean;
 };
 type ContentType = { type: string; fields: FilterField[] };
-type Search = { type: string; geo?: Geo; filter: Filter; box?: MapCoords; roam?: boolean };
+/** item: the id in `detail_<id>`. A geo wins over roam; an item has no geo. */
+type Search = { type: string; geo?: Geo; filter: Filter; box?: MapCoords; roam?: boolean; item?: string };
 
 formatFilter(fields, filter): string; // -> 'price=_500000&bed=3_'
 parseFilter(fields, query): Filter; //   and back

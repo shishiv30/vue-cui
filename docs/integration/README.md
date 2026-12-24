@@ -2,7 +2,7 @@
 
 Connect the site to an SOA behind one simple API, then build login, workflows and business apps on it.
 
-**Current stage: code started, SOA-01, SOA-03 to SOA-06, LNK-01 and LNK-02 done.** Started 2026-12-23.
+**Current stage: code started, SOA-01, SOA-03 to SOA-06, LNK-01 to LNK-03 done.** Started 2026-12-23.
 
 ## Status
 
