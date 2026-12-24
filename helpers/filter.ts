@@ -1,126 +1,34 @@
+import { formatFilter, parseFilter, queryByFields, type FilterField } from './filterFormat';
 import { titleCase } from './geo';
 import { parseMapCoords } from './url';
 /**
  * Property listing query string ↔ SOA nearby-search filter fields.
- * URL enums are lowercase. SOA enums are uppercase.
+ * URL enums are lowercase. SOA enums are uppercase. The query format itself: filterFormat.ts.
  */
 
-const PROPERTY_TYPES = ['single_family', 'condo', 'multi_family', 'mobile', 'land', 'other'];
-
-const PROPERTY_TYPE_SET = new Set(PROPERTY_TYPES);
+const invert = (table: Record<string, string>): Record<string, string> =>
+	Object.fromEntries(Object.entries(table).map(([key, value]) => [value, key]));
 
 /**
  * URL property type → SOA `propertyTypes` enum (nearbysearch/v2, checked on live Austin data).
  * SOA has no SINGLE_FAMILY or TOWNHOUSE: either one fails the whole search. Townhouses are
- * listed as CONDO ("Condo/Townhouse").
+ * listed as CONDO ("Condo/Townhouse"), so `townhouse` is read as condo.
  */
 const PROPERTY_TYPE_TO_SOA: Record<string, string> = {
 	single_family: 'SINGLE_FAMILY_HOUSE',
 	condo: 'CONDO',
-	townhouse: 'CONDO',
 	multi_family: 'MULTI_FAMILY',
 	mobile: 'MOBILE',
 	land: 'LAND',
 	other: 'OTHER',
 };
-const SOA_TO_PROPERTY_TYPE: Record<string, string> = {
-	SINGLE_FAMILY_HOUSE: 'single_family',
-	CONDO: 'condo',
-	MULTI_FAMILY: 'multi_family',
-	MOBILE: 'mobile',
-	LAND: 'land',
-	OTHER: 'other',
-};
+const SOA_TO_PROPERTY_TYPE = invert(PROPERTY_TYPE_TO_SOA);
+const PROPERTY_TYPES = Object.keys(PROPERTY_TYPE_TO_SOA);
+const asCondo = (type: string) => (type === 'townhouse' ? 'condo' : type);
 
-const STATUS_TO_SOA = {
-	sold: 'INACTIVE',
-	rental: 'FOR_RENT',
-};
+const STATUS_TO_SOA: Record<string, string> = { sold: 'INACTIVE', rental: 'FOR_RENT' };
+const SOA_TO_STATUS = invert(STATUS_TO_SOA);
 
-const SOA_TO_STATUS = {
-	INACTIVE: 'sold',
-	FOR_RENT: 'rental',
-};
-
-const RANGE_FIELDS = [
-	{ key: 'price', min: 'minPrice', max: 'maxPrice' },
-	{ key: 'bed', min: 'minBed', max: 'maxBed' },
-	{ key: 'bath', min: 'minBath', max: 'maxBath' },
-	{ key: 'sqft', min: 'minSqft', max: 'maxSqft' },
-	{ key: 'lot', min: 'minLot', max: 'maxLot' },
-	{ key: 'year', min: 'minYear', max: 'maxYear' },
-	{ key: 'hoa', min: 'minHoa', max: 'maxHoa' },
-];
-
-const FLAG_FIELDS = [
-	{ key: 'photo', soa: 'hasPhoto' },
-	{ key: 'construction', soa: 'isNewConstruction' },
-	{ key: 'openhouse', soa: 'isOpenHousesOnly' },
-];
-
-function asList(query: any, key: any) {
-	const raw = query[`${key}[]`] !== undefined ? query[`${key}[]`] : query[key];
-	if (raw == null || raw === '') {
-		return [];
-	}
-	const list = Array.isArray(raw) ? raw : [raw];
-	return list.map((value) => String(value).trim().toLowerCase()).filter(Boolean);
-}
-
-function parseRange(value: any) {
-	if (typeof value !== 'string' || !value.includes('_')) {
-		return null;
-	}
-	const parts = value.split('_');
-	if (parts.length !== 2) {
-		return null;
-	}
-	const [minRaw, maxRaw] = parts;
-	const min = minRaw === '' ? undefined : Number(minRaw);
-	const max = maxRaw === '' ? undefined : Number(maxRaw);
-	if (minRaw !== '' && !Number.isFinite(min)) {
-		return null;
-	}
-	if (maxRaw !== '' && !Number.isFinite(max)) {
-		return null;
-	}
-	if (min === undefined && max === undefined) {
-		return null;
-	}
-	return { min, max };
-}
-
-function formatRange(min: any, max: any) {
-	if (min === undefined && max === undefined) {
-		return '';
-	}
-	const minText = min === undefined || min === null || min === '' ? '' : String(min);
-	const maxText = max === undefined || max === null || max === '' ? '' : String(max);
-	if (minText === '' && maxText === '') {
-		return '';
-	}
-	return `${minText}_${maxText}`;
-}
-
-function parseNumber(value: any) {
-	if (value == null || value === '') {
-		return undefined;
-	}
-	const number = Number(Array.isArray(value) ? value[0] : value);
-	if (!Number.isFinite(number)) {
-		return undefined;
-	}
-	return number;
-}
-
-function isOffMarket(status: any) {
-	return status === 'INACTIVE' || status === 'FOR_RENT';
-}
-
-/**
- * @param {Record<string, unknown>} [query]
- * @returns {Record<string, unknown>}
- */
 /**
  * URL sort key (`?sort=ppsf&order=asc`) → SOA `sortColumn` (enum in the property service OpenAPI,
  * `/v3/api-docs`, ListingSearchForm). The SOA enum (PRICE, DOM…) is set in
@@ -136,67 +44,77 @@ const SORT_COLUMNS: Record<string, string> = {
 	baths: 'bathroom',
 	updated: 'updatedAt',
 };
-const SORT_KEYS = Object.fromEntries(Object.entries(SORT_COLUMNS).map(([k, c]) => [c, k]));
+const SORT_KEYS = invert(SORT_COLUMNS);
 
+// URL key `price` ↔ SOA `minPrice` / `maxPrice`.
+const RANGES = ['price', 'bed', 'bath', 'sqft', 'lot', 'year', 'hoa'].map((key) => {
+	const name = key[0].toUpperCase() + key.slice(1);
+	return { key, min: `min${name}`, max: `max${name}` };
+});
+
+const FLAG_TO_SOA: Record<string, string> = {
+	photo: 'hasPhoto',
+	construction: 'isNewConstruction',
+	openhouse: 'isOpenHousesOnly',
+};
+// Dropped for sold and rental.
+const ON_MARKET_FLAGS = ['construction', 'openhouse'];
+
+/** Property search filters in our words, in the order they are written. */
+export const PROPERTY_FIELDS: FilterField[] = [
+	...RANGES.map(({ key }): FilterField => ({ key, kind: 'range' })),
+	{ key: 'propertyType', kind: 'many', values: [...PROPERTY_TYPES, 'townhouse'] },
+	{
+		key: 'propertyStatus',
+		kind: 'one',
+		values: Object.keys(STATUS_TO_SOA),
+		inPath: { sold: 'sold', rental: 'rentals' },
+		brackets: true,
+	},
+	...Object.keys(FLAG_TO_SOA).map((key): FilterField => ({ key, kind: 'flag' })),
+	{ key: 'sort', kind: 'one', values: Object.keys(SORT_COLUMNS), exact: true },
+	{ key: 'order', kind: 'one', values: ['asc', 'desc'], exact: true },
+	{ key: 'size', kind: 'number' },
+	{ key: 'index', kind: 'number' },
+	{ key: 'poi', kind: 'ids' },
+];
+
+function isOffMarket(status: any) {
+	return status === 'INACTIVE' || status === 'FOR_RENT';
+}
+
+/**
+ * @param {Record<string, unknown>} [query]
+ * @returns {Record<string, unknown>}
+ */
 export function getFilterByQuery(query: Record<string, any> = {}) {
-	const filter: Record<string, any> = {};
 	const source: Record<string, any> = query && typeof query === 'object' ? query : {};
+	const values = parseFilter(PROPERTY_FIELDS, source);
+	const filter: Record<string, any> = {};
 
-	for (const field of RANGE_FIELDS) {
-		const raw = source[field.key];
-		const value = Array.isArray(raw) ? raw[0] : raw;
-		const range = parseRange(typeof value === 'string' ? value : '');
-		if (!range) {
-			continue;
-		}
-		if (range.min !== undefined) {
-			filter[field.min] = range.min;
-		}
-		if (range.max !== undefined) {
-			filter[field.max] = range.max;
-		}
+	for (const { key, min, max } of RANGES) {
+		if (values[key]?.min !== undefined) filter[min] = values[key].min;
+		if (values[key]?.max !== undefined) filter[max] = values[key].max;
 	}
-
-	// "townhouse" (old links, geo canvas) is read as condo
-	const propertyTypes = asList(source, 'propertyType').filter(
-		(value) => PROPERTY_TYPE_TO_SOA[value],
-	);
-	if (propertyTypes.length) {
-		filter.propertyTypes = [...new Set(propertyTypes.map((value) => PROPERTY_TYPE_TO_SOA[value]))];
+	if (values.propertyType) {
+		const types: string[] = values.propertyType;
+		filter.propertyTypes = [...new Set(types.map((type) => PROPERTY_TYPE_TO_SOA[asCondo(type)]))];
 	}
-
-	const status = asList(source, 'propertyStatus')[0];
-	if (status && (STATUS_TO_SOA as Record<string, string>)[status]) {
-		filter.searchPropertyStatus = (STATUS_TO_SOA as Record<string, string>)[status];
+	if (values.propertyStatus) {
+		filter.searchPropertyStatus = STATUS_TO_SOA[values.propertyStatus];
 	}
-
-	for (const field of FLAG_FIELDS) {
-		const raw = Array.isArray(source[field.key]) ? source[field.key][0] : source[field.key];
-		if (String(raw).toLowerCase() === 'true') {
-			filter[field.soa] = true;
+	for (const [key, soa] of Object.entries(FLAG_TO_SOA)) {
+		if (values[key] && !(ON_MARKET_FLAGS.includes(key) && values.propertyStatus)) {
+			filter[soa] = true;
 		}
 	}
-
-	if (isOffMarket(filter.searchPropertyStatus)) {
-		delete filter.isNewConstruction;
-		delete filter.isOpenHousesOnly;
-	}
-
-	// `sort=price&order=desc` → SOA sortColumn / sortOrder (desc unless `order=asc`).
-	const sort = Array.isArray(source.sort) ? source.sort[0] : source.sort;
-	if (SORT_COLUMNS[sort]) {
-		filter.sortColumn = SORT_COLUMNS[sort];
+	// `sort=price&order=desc` → SOA sortColumn / sortOrder (desc unless `order=asc`, given once).
+	if (values.sort) {
+		filter.sortColumn = SORT_COLUMNS[values.sort];
 		filter.sortOrder = source.order === 'asc' ? 'asc' : 'desc';
 	}
-
-	const pageSize = parseNumber(source.size);
-	if (pageSize !== undefined) {
-		filter.maxCountPerPage = pageSize;
-	}
-	const pageIndex = parseNumber(source.index);
-	if (pageIndex !== undefined) {
-		filter.pageIndex = pageIndex;
-	}
+	if (values.size !== undefined) filter.maxCountPerPage = values.size;
+	if (values.index !== undefined) filter.pageIndex = values.index;
 
 	// Map viewport (`ne` / `sw` query) → SOA bounds.
 	const coords = parseMapCoords(source);
@@ -215,23 +133,49 @@ export function getFilterByQuery(query: Record<string, any> = {}) {
  * to a search filter, through the same rules as the URL query.
  */
 export function getFilterByDropdown(value: Record<string, string | string[]> = {}) {
-	const query: Record<string, unknown> = {
-		propertyType: value.propertyType,
-		propertyStatus: value.propertyStatus,
-	};
-	for (const field of RANGE_FIELDS) {
-		const range = value[field.key];
+	const values: Record<string, unknown> = {};
+	for (const { key } of RANGES) {
+		const range = value[key];
 		if (Array.isArray(range)) {
-			query[field.key] = formatRange(range[0], range[1]);
+			values[key] = { min: range[0], max: range[1] };
 		}
 	}
 	const tags = Array.isArray(value.tags) ? value.tags : [];
-	for (const field of FLAG_FIELDS) {
-		if (tags.includes(field.key)) {
-			query[field.key] = 'true';
-		}
+	for (const key of Object.keys(FLAG_TO_SOA)) {
+		values[key] = tags.includes(key);
 	}
-	return getFilterByQuery(query);
+	return getFilterByQuery({
+		...queryByFields(PROPERTY_FIELDS, values),
+		propertyType: value.propertyType,
+		propertyStatus: value.propertyStatus,
+	});
+}
+
+/** Search filter (SOA words) → values by key in our words. */
+function valuesByFilter(filter: Record<string, any>) {
+	const source: Record<string, any> = filter && typeof filter === 'object' ? filter : {};
+	const offMarket = isOffMarket(source.searchPropertyStatus);
+	const values: Record<string, unknown> = {
+		propertyStatus: SOA_TO_STATUS[source.searchPropertyStatus],
+		size: source.maxCountPerPage,
+		index: source.pageIndex,
+	};
+
+	for (const { key, min, max } of RANGES) {
+		values[key] = { min: source[min], max: source[max] };
+	}
+	if (Array.isArray(source.propertyTypes)) {
+		values.propertyType = propertyTypesOfSoa(source.propertyTypes);
+	}
+	for (const [key, soa] of Object.entries(FLAG_TO_SOA)) {
+		values[key] = source[soa] === true && !(offMarket && ON_MARKET_FLAGS.includes(key));
+	}
+	if (SORT_KEYS[source.sortColumn]) {
+		values.sort = SORT_KEYS[source.sortColumn];
+		values.order = source.sortOrder === 'asc' ? 'asc' : 'desc';
+	}
+
+	return values;
 }
 
 /**
@@ -239,62 +183,7 @@ export function getFilterByDropdown(value: Record<string, string | string[]> = {
  * @returns {Record<string, string | string[]>}
  */
 export function getQueryByFilter(filter: Record<string, any> = {}) {
-	const query: Record<string, any> = {};
-	const source: Record<string, any> = filter && typeof filter === 'object' ? filter : {};
-	const offMarket = isOffMarket(source.searchPropertyStatus);
-
-	for (const field of RANGE_FIELDS) {
-		const hasMin =
-			source[field.min] !== undefined && source[field.min] !== null && source[field.min] !== '';
-		const hasMax =
-			source[field.max] !== undefined && source[field.max] !== null && source[field.max] !== '';
-		if (!hasMin && !hasMax) {
-			continue;
-		}
-		const text = formatRange(hasMin ? source[field.min] : '', hasMax ? source[field.max] : '');
-		if (text) {
-			query[field.key] = text;
-		}
-	}
-
-	if (Array.isArray(source.propertyTypes) && source.propertyTypes.length) {
-		const values = propertyTypesOfSoa(source.propertyTypes);
-		if (values.length) {
-			query['propertyType[]'] = values;
-		}
-	}
-
-	const status = (SOA_TO_STATUS as Record<string, string>)[source.searchPropertyStatus];
-	if (status) {
-		query['propertyStatus[]'] = status;
-	}
-
-	for (const field of FLAG_FIELDS) {
-		if (offMarket && (field.key === 'construction' || field.key === 'openhouse')) {
-			continue;
-		}
-		if (source[field.soa] === true) {
-			query[field.key] = 'true';
-		}
-	}
-
-	if (SORT_KEYS[source.sortColumn]) {
-		query.sort = SORT_KEYS[source.sortColumn];
-		query.order = source.sortOrder === 'asc' ? 'asc' : 'desc';
-	}
-
-	if (
-		source.maxCountPerPage !== undefined &&
-		source.maxCountPerPage !== null &&
-		source.maxCountPerPage !== ''
-	) {
-		query.size = String(source.maxCountPerPage);
-	}
-	if (source.pageIndex !== undefined && source.pageIndex !== null && source.pageIndex !== '') {
-		query.index = String(source.pageIndex);
-	}
-
-	return query;
+	return queryByFields(PROPERTY_FIELDS, valuesByFilter(filter));
 }
 
 /**
@@ -302,16 +191,7 @@ export function getQueryByFilter(filter: Record<string, any> = {}) {
  * @returns {string}
  */
 export function getQueryStringByFilter(filter: Record<string, any> = {}) {
-	const query = getQueryByFilter(filter);
-	const params = new URLSearchParams();
-	for (const [key, value] of Object.entries(query)) {
-		if (Array.isArray(value)) {
-			value.forEach((item) => params.append(key, item));
-		} else if (value !== undefined && value !== '') {
-			params.append(key, String(value));
-		}
-	}
-	return params.toString();
+	return formatFilter(PROPERTY_FIELDS, valuesByFilter(filter));
 }
 
 export const FILTER_PROPERTY_TYPES = PROPERTY_TYPES;
@@ -329,10 +209,9 @@ export function propertyTypesOfSoa(types: unknown[]): string[] {
 	const values = types
 		.map((value) => String(value).trim())
 		.map((value) => {
-			const url = SOA_TO_PROPERTY_TYPE[value] || value.toLowerCase();
-			return url === 'townhouse' ? 'condo' : url;
+			return asCondo(SOA_TO_PROPERTY_TYPE[value] || value.toLowerCase());
 		});
-	return [...new Set(values.filter((value) => PROPERTY_TYPE_SET.has(value)))];
+	return [...new Set(values.filter((value) => PROPERTY_TYPES.includes(value)))];
 }
 
 /** Filter label of a property type value: `single_family` → "Single Family". */
