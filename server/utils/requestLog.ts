@@ -13,7 +13,7 @@ export function getRequestId() {
 	return soaRequestStore.getStore()?.requestId || '-';
 }
 
-export function logStep(name, detail = undefined) {
+export function logStep(name, detail?: unknown) {
 	const store = soaRequestStore.getStore();
 	const requestId = store?.requestId || '-';
 	if (store) {
