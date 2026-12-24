@@ -160,7 +160,7 @@ import {
 	searchCanonicalPath,
 	searchPathWithStatus,
 } from '../../../helpers/routes/propertySpaRoutes.js';
-import { headerMock } from '../components/headerModel';
+import { usePageHeader } from './usePageHeader';
 import { getJson } from '../utils/fetchJson';
 const store = usePropertyStore();
 const route = useRoute();
@@ -202,7 +202,7 @@ const closeHref = computed(() => {
 });
 const detail = computed(() => store.detail);
 // The header stays put here: the list and map scroll under it.
-const header = { ...headerMock, autoHide: false };
+const header = usePageHeader({ autoHide: false });
 const footer = computed(() => store.footer);
 const articles = computed(() => store.articles);
 const articleTotalCount = computed(() => store.articleTotalCount);

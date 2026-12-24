@@ -17,12 +17,12 @@ import Breadcrumb from '../components/Breadcrumb.vue';
 import PageHeader from '../components/PageHeader.vue';
 import PageFooter from './PageFooter.vue';
 import Sitemap from '../components/Sitemap.vue';
-import { headerMock } from '../components/headerModel';
+import { usePageHeader } from './usePageHeader';
 
 const store = usePropertyStore();
 const route = useRoute();
 const title = computed(() => store.title);
-const header = headerMock;
+const header = usePageHeader();
 const footer = computed(() => store.footer);
 const groups = computed(() => store.groups);
 const geo = computed(() => store.geo);

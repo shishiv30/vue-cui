@@ -36,7 +36,7 @@ import { computed, onMounted, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { usePropertyStore } from '../store';
 import PageHeader from '../components/PageHeader.vue';
-import { headerMock } from '../components/headerModel';
+import { usePageHeader } from './usePageHeader';
 import LinkGroups from './LinkGroups.vue';
 import Faq from '../components/Faq.vue';
 import GeoMarket from '../components/GeoMarket.vue';
@@ -45,7 +45,7 @@ import PageFooter from './PageFooter.vue';
 /** Market trends: tiles (GeoMarket), 6-month CSS bars per metric and geo, nearby cities. */
 const store = usePropertyStore();
 const route = useRoute();
-const header = headerMock;
+const header = usePageHeader();
 const title = computed(() => store.title);
 const footer = computed(() => store.footer);
 const market = computed(() => store.market);

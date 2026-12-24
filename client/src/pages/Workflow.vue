@@ -65,7 +65,7 @@ import { canBack, progressOf } from '../../../helpers/workflow';
 import { usePropertyStore } from '../store';
 import { emit } from '../utils/event';
 import PageHeader from '../components/PageHeader.vue';
-import { headerMock } from '../components/headerModel';
+import { usePageHeader } from './usePageHeader';
 import WorkflowProgress from '../components/WorkflowProgress.vue';
 import PageFooter from './PageFooter.vue';
 import { useWorkflow, type WorkflowNote } from './useWorkflow';
@@ -85,7 +85,7 @@ const NOTES: Record<WorkflowNote, string> = {
 const store = usePropertyStore();
 const route = useRoute();
 const router = useRouter();
-const header = headerMock;
+const header = usePageHeader();
 const footer = computed(() => store.footer);
 
 const id = String(route.params.id);
