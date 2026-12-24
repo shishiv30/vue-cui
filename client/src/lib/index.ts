@@ -2,6 +2,7 @@ import type { App, Directive } from 'vue';
 import Article from '../components/Article.vue';
 import Chart from '../components/Chart.vue';
 import Checkbox from '../components/Checkbox.vue';
+import DatePicker from '../components/DatePicker.vue';
 import Donut from '../components/Donut.vue';
 import DropdownCheckbox from '../components/DropdownCheckbox.vue';
 import DropdownRadio from '../components/DropdownRadio.vue';
@@ -38,6 +39,7 @@ export {
 	Article,
 	Chart,
 	Checkbox,
+	DatePicker,
 	Donut,
 	DropdownCheckbox,
 	DropdownRadio,
@@ -83,6 +85,7 @@ export type {
 	GeoNodeClickEvent,
 	GeoCanvasPoi,
 } from '../components/geoCanvasModel';
+export type { DatePickerUiModel } from '../components/datePickerModel';
 export type { DonutUiModel, DonutSegment } from '../components/donutModel';
 export type { PaginationUiModel, PaginationItem } from '../components/paginationModel';
 export type {
@@ -130,6 +133,7 @@ const components = {
 	Article,
 	Chart,
 	Checkbox,
+	DatePicker,
 	Donut,
 	DropdownCheckbox,
 	DropdownRadio,

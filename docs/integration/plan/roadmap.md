@@ -103,7 +103,7 @@ Runs beside Phase 1. Independent of login and workflow.
 | PLT-02 | Collector and `/api/track` | API-02, PLT-01       | todo   |
 | PLT-03 | GA4 listener               | PLT-02, GA id        | todo   |
 | PLT-04 | Split adapter              | PLT-02, Split key    | todo   |
-| CMP-01 | Date picker                | —                    | todo   |
+| CMP-01 | Date picker                | —                    | done   |
 | CMP-02 | Video player               | a page that needs it | later  |
 
 ## Phase 6: Apps
