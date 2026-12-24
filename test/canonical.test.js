@@ -47,7 +47,7 @@ describe('canonical url', () => {
 		assert.equal(canonicalPropertyUrl('/property/az/85755/detail_X'), '/property/detail_X');
 		assert.equal(
 			canonicalPropertyUrl('/property/az/oro-valley/sold/detail_X'),
-			'/property/detail_X',
+			'/property/detail_X/sold',
 		);
 		assert.equal(canonicalPropertyUrl('/property/detail/az/oro-valley/X'), '/property/detail_X');
 		assert.equal(canonicalPropertyUrl('/property/detail/X'), '/property/detail_X');
