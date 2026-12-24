@@ -30,23 +30,23 @@ One list of everything about geo. Every row is in the code. Checked against it o
 
 All `GET`. `locate` and `address` answer `no-store`, keep their URL out of the session history, and fail as `{ error: { code, requestId } }` (503: geo data not loaded).
 
-| Path                                              | Input                                                         | Output                                                             | Not found     |
-| ------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------ | ------------- |
-| `/api/geo/locate`                                 | `lat`, `lng` (cut to 3 decimals)                              | `{ state, county, city, zipcode, neighborhood, best, exact }`      | 400, 404, 503 |
-| `/api/geo/address`                                | `street`; `zip`, or `city` + `state`                          | `Geo` of kind `address`: a school or POI at that street            | 400, 404      |
-| `/api/geo/states`                                 | —                                                             | `{ states: [{ href, text }] }`                                     | —             |
-| `/api/geo/state-boundaries`                       | —                                                             | `{ states: [{ state, name, path, lat, lng, population, rings }] }` | empty list    |
-| `/api/geo-boundary/:key`                          | `key` from `getBoundaryKey`                                   | `string[]`, encoded shapes                                         | 404, `[]`     |
-| `/api/geo/manifest`                               | —                                                             | `{ format, states: { TX: version }, profiles: string[] }`          | 503           |
-| `/api/geo/pack/:state`                            | `state`: `TX`                                                 | `{ format, state, version, rows }`                                 | 404           |
-| `/api/geo/profile/<geoPath>`                      | `tx/austin`                                                   | The place's facts: people, climate, market                         | 404           |
-| `/api/geo/image/<geoPath>`                        | `tx/austin`                                                   | `{ src, credit }`                                                  | 404           |
-| `/api/geo-section/:section`                       | `schools`, `market`, `forSale`, `sold`; `path` or `lat`+`lng` | The section data, or `null`                                        | 404           |
-| `/api/geo`                                        | —                                                             | Page data of the geo page                                          | —             |
-| `/api/poi/search`                                 | `name`, `lat?`, `lng?`                                        | `{ rows }`: up to 5 sites, the nearest first                       | empty list    |
-| `/api/school/search`                              | `name`, `level?`, `lat?`, `lng?`                              | `{ rows }`: up to 5 schools                                        | empty list    |
-| `/api/poi/manifest`, `/api/poi/pack/:state`       | `state`                                                       | As the geo manifest and pack                                       | 404           |
-| `/api/school/manifest`, `/api/school/pack/:state` | `state`                                                       | As the geo manifest and pack                                       | 404           |
+| Path                                              | Input                                                         | Output                                                             | Not found                      |
+| ------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------ | ------------------------------ |
+| `/api/geo/locate`                                 | `lat`, `lng` (cut to 3 decimals)                              | `{ state, county, city, zipcode, neighborhood, best, exact }`      | 400, 404 (outside the US), 503 |
+| `/api/geo/address`                                | `street`; `zip`, or `city` + `state`                          | `Geo` of kind `address`: a school or POI at that street            | 400, 404                       |
+| `/api/geo/states`                                 | —                                                             | `{ states: [{ href, text }] }`                                     | —                              |
+| `/api/geo/state-boundaries`                       | —                                                             | `{ states: [{ state, name, path, lat, lng, population, rings }] }` | —                              |
+| `/api/geo-boundary/:key`                          | `key` from `getBoundaryKey`                                   | `string[]`, encoded shapes                                         | 404, `[]`                      |
+| `/api/geo/manifest`                               | —                                                             | `{ format, states: { TX: version }, profiles: string[] }`          | 503                            |
+| `/api/geo/pack/:state`                            | `state`: `TX`                                                 | `{ format, state, version, rows }`                                 | 404                            |
+| `/api/geo/profile/<geoPath>`                      | `tx/austin`                                                   | The place's facts: people, climate, market                         | 404                            |
+| `/api/geo/image/<geoPath>`                        | `tx/austin`                                                   | `{ src, credit }`                                                  | 404                            |
+| `/api/geo-section/:section`                       | `schools`, `market`, `forSale`, `sold`; `path` or `lat`+`lng` | The section data, or `null`                                        | 404                            |
+| `/api/geo`                                        | —                                                             | Page data of the geo page                                          | —                              |
+| `/api/poi/search`                                 | `name`, `lat?`, `lng?`                                        | `{ rows }`: up to 5 sites, the nearest first                       | empty list                     |
+| `/api/school/search`                              | `name`, `level?`, `lat?`, `lng?`                              | `{ rows }`: up to 5 schools                                        | empty list                     |
+| `/api/poi/manifest`, `/api/poi/pack/:state`       | `state`                                                       | As the geo manifest and pack                                       | 404                            |
+| `/api/school/manifest`, `/api/school/pack/:state` | `state`                                                       | As the geo manifest and pack                                       | 404                            |
 
 ## Address and parents (pure)
 
@@ -105,7 +105,7 @@ Constants in the same file: `stateDict`, `geoType`, `SCHOOLS_GEO_TYPES`, `MARKET
 | `decodePolyline`            | `helpers/polyline.ts`      | `encoded`                                  | `{ lat, lng }[]`                                   |
 | `decodePolylines`           | `helpers/polyline.ts`      | `encoded[]`                                | One point list per shape                           |
 | `buildStateIndex`           | `helpers/stateBoundary.ts` | `rows` from `/api/geo/state-boundaries`    | List for `searchIndexedStateByPoint`               |
-| `searchIndexedStateByPoint` | `helpers/stateBoundary.ts` | `index`, `lat`, `lng`                      | State info, or `null`                              |
+| `searchIndexedStateByPoint` | `helpers/stateBoundary.ts` | `index`, `lat`, `lng`                      | State holding the point, or within 0.5 km; `null`  |
 | `inRing`                    | `helpers/stateBoundary.ts` | `ring`, `lat`, `lng`                       | `boolean`: the point is inside                     |
 | `boundsAround`              | `helpers/schoolSearch.ts`  | `lat`, `lng`, `km`                         | `[south, west, north, east]`                       |
 | `midpointOf`                | `helpers/poiSearch.ts`     | `a`, `b`                                   | `{ lat, lng, miles }`                              |
@@ -121,7 +121,7 @@ Constants in the same file: `stateDict`, `geoType`, `SCHOOLS_GEO_TYPES`, `MARKET
 | `searchGeoByText`            | `index`, `text`                                     | Best `GeoItem`, or `null`                                |
 | `searchGeosByText`           | `index`, `text`, `size?`                            | `[{ type, items }]`                                      |
 | `searchParentsByGeo`         | `index`, `item`                                     | Parents, nearest first                                   |
-| `searchNearestGeoByPoint`    | `index`, `lat`, `lng`                               | Nearest center of each kind, or `null`                   |
+| `searchNearestGeoByPoint`    | `index`, `lat`, `lng`, `state?`                     | Nearest center of each kind (in `state`), or `null`      |
 | `normalizeGeoText`           | `text`                                              | Clean lowercase text                                     |
 | `parseGeoQuery`              | `text`                                              | `{ words, partial, zip, state }`                         |
 | `searchGeoCandidatesByWords` | `index`, `words`, `minWords?`                       | Word runs that name a place                              |
@@ -173,7 +173,7 @@ Every search link is written by `buildLink` and read by `parseLink` ([links stan
 | `syncStateBoundaries`       | —                     | Promise: number of states; always downloads                   |
 | `searchStateByPoint`        | `lat`, `lng`          | State info, or `null`. Load the boundaries first              |
 | `searchUserCity`            | `index`               | Promise: nearest city to the user. Asks for permission        |
-| `searchGeoItemByPoint`      | `index`, `lat`, `lng` | Promise: `/api/geo/locate`, offline the nearest center        |
+| `searchGeoItemByPoint`      | `index`, `lat`, `lng` | Promise: `/api/geo/locate`, offline state then center; `null` |
 | `userPoint`                 | —                     | `{ lat, lng }` of this page view, or `null`                   |
 | `storedUserCity`            | —                     | `Austin TX`, or an empty text                                 |
 

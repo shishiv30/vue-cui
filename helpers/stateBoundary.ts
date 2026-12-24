@@ -58,16 +58,59 @@ export function inRing(ring: Ring, lat: number, lng: number) {
 	return inside;
 }
 
-/** State containing the point, from a list built by `buildStateIndex`. Null outside every state. */
+/**
+ * A point this close to a state's line, in no state, is that state: simplified coasts miss the
+ * shore. Kept small: Windsor ON is about 0.6 km from the Michigan line.
+ */
+const COAST_MARGIN_KM = 0.5;
+const KM_PER_DEGREE = 111.2;
+
+/** Distance in km from a point to the outline of a ring (flat, fine for short distances). */
+function getDistanceByRing(ring: Ring, lat: number, lng: number) {
+	const kx = KM_PER_DEGREE * Math.cos((lat * Math.PI) / 180);
+	let best = Infinity;
+	for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+		const ax = (ring[j].lng - lng) * kx;
+		const ay = (ring[j].lat - lat) * KM_PER_DEGREE;
+		const dx = (ring[i].lng - ring[j].lng) * kx;
+		const dy = (ring[i].lat - ring[j].lat) * KM_PER_DEGREE;
+		const t = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / (dx * dx + dy * dy || 1)));
+		best = Math.min(best, Math.hypot(ax + t * dx, ay + t * dy));
+	}
+	return best;
+}
+
+/**
+ * The state of a point, from a list built by `buildStateIndex`: the one holding it, else the one
+ * whose line is within `COAST_MARGIN_KM`, else null. Shared by the server and the browser.
+ */
 export function searchIndexedStateByPoint(
 	index: StateIndexEntry[],
 	lat: number,
 	lng: number,
 ): StateInfo | null {
 	if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
-	for (const { info, rings, box } of index) {
-		if (lat < box[0] || lat > box[1] || lng < box[2] || lng > box[3]) continue;
-		if (rings.some((ring) => inRing(ring, lat, lng))) return info;
+	const padLat = COAST_MARGIN_KM / KM_PER_DEGREE;
+	const padLng = padLat / Math.max(Math.cos((lat * Math.PI) / 180), 0.1);
+	const close = index.filter(
+		({ box }) =>
+			lat >= box[0] - padLat &&
+			lat <= box[1] + padLat &&
+			lng >= box[2] - padLng &&
+			lng <= box[3] + padLng,
+	);
+	const holding = close.find(({ rings }) => rings.some((ring) => inRing(ring, lat, lng)));
+	if (holding) return holding.info;
+	let nearest: StateInfo | null = null;
+	let distance = COAST_MARGIN_KM;
+	for (const { info, rings } of close) {
+		for (const ring of rings) {
+			const km = getDistanceByRing(ring, lat, lng);
+			if (km <= distance) {
+				nearest = info;
+				distance = km;
+			}
+		}
 	}
-	return null;
+	return nearest;
 }

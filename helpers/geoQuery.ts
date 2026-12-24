@@ -250,9 +250,11 @@ function searchNearestGeosByGeo(
 	anchor: GeoItem,
 	type: GeoType,
 	count: number,
+	state?: string,
 ): GeoItem[] {
 	const best: { item: GeoItem; d: number }[] = [];
 	for (const item of index.byType.get(type) || []) {
+		if (state && item.state !== state) continue;
 		const d = geoDistance(anchor, item);
 		if (best.length === count && d >= best[count - 1].d) continue;
 		let at = best.length;
@@ -277,10 +279,12 @@ export function searchNearestGeoByPoint(
 	index: GeoIndex,
 	lat: number,
 	lng: number,
+	/** Only geos of this state (the point's state, when a boundary told it). */
+	state?: string,
 ): NearestGeo | null {
 	if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
 	const at = { lat, lng } as GeoItem;
-	const one = (type: GeoType) => searchNearestGeosByGeo(index, at, type, 1)[0];
+	const one = (type: GeoType) => searchNearestGeosByGeo(index, at, type, 1, state)[0];
 	const city = one('city');
 	if (!city || geoDistance(at, city) > NEAREST_MAX) return null;
 	return {

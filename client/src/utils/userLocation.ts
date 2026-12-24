@@ -1,11 +1,12 @@
 import { searchNearestGeoByPoint, type GeoIndex, type GeoItem } from '../../../helpers/geoQuery';
 import type { Geo } from '../../../helpers/types/geo';
-import { getJson } from './fetchJson';
+import { getResult } from './fetchJson';
+import { loadStateBoundaries, searchStateByPoint } from './stateBoundary';
 
 /**
  * "Use my location": the browser Geolocation API (lat / lng only, asked on a user action), then
- * the places around it from `/api/geo/locate` (3 decimals), or offline the nearest centers of the
- * local geo index.
+ * the places around it from `/api/geo/locate` (3 decimals), or offline the state from the cached
+ * state shapes and its nearest center in the local geo index.
  * Only the nearest city's name is kept (sessionStorage); the point stays in memory for this page
  * ("near me" searches around it) and is never stored.
  */
@@ -40,18 +41,31 @@ function toItem(geo: Geo): GeoItem {
 }
 
 /**
- * The place around a point: `/api/geo/locate` (3 decimals), or offline the nearest center of the
- * local index.
+ * The place around a point: `/api/geo/locate` (3 decimals). Its "not found" (outside the US) is
+ * final. With no answer: the nearest center inside the point's state, else the state itself.
  */
-export async function searchGeoItemByPoint(index: GeoIndex, lat: number, lng: number) {
-	const found = await getJson<{ city: Geo | null; best: Geo }>(
+export async function searchGeoItemByPoint(
+	index: GeoIndex,
+	lat: number,
+	lng: number,
+): Promise<GeoItem | null> {
+	const found = await getResult<{ city: Geo | null; best: Geo }>(
 		`/api/geo/locate?lat=${lat.toFixed(3)}&lng=${lng.toFixed(3)}`,
 	);
-	if (found) {
-		const place = toItem(found.city ?? found.best);
+	if (found.ok) {
+		const place = toItem(found.data.city ?? found.data.best);
 		return index.items.find((item) => item.path === place.path) || place;
 	}
-	return (index.items.length && searchNearestGeoByPoint(index, lat, lng)?.city) || null;
+	if (found.error.code === 'not_found') return null;
+	const cached = await loadStateBoundaries();
+	const state = searchStateByPoint(lat, lng)?.state;
+	// The shapes are here and no state holds the point: outside the US.
+	if (cached && !state) return null;
+	return (
+		searchNearestGeoByPoint(index, lat, lng, state)?.city ||
+		index.items.find((item) => item.type === 'state' && item.state === state) ||
+		null
+	);
 }
 
 export async function searchUserCity(
@@ -59,8 +73,9 @@ export async function searchUserCity(
 ): Promise<{ state: string; city: GeoItem } | null> {
 	if (typeof navigator === 'undefined' || !navigator.geolocation) return null;
 	const { latitude: lat, longitude: lng } = (await position()).coords;
-	point = { lat, lng };
 	const city = await searchGeoItemByPoint(index, lat, lng);
+	// Outside the US nothing searches around the point.
+	point = city ? { lat, lng } : null;
 	const near = city && { state: city.state, city };
 	if (near) sessionStorage.setItem(KEY, `${near.city.name} ${near.state}`);
 	return near;

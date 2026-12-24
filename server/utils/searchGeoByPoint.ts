@@ -1,8 +1,11 @@
 /**
  * Point → the places it lies in (docs/integration/geo/design.md), from the local boundary files
  * `{GEO_BOUNDARY_DIR}/{key}`. Server only. Only outer boxes stay in memory, built in the
- * background (`warm`, a few seconds); until then the nearest centers answer. Shapes are read on
- * demand. A point is never logged.
+ * background (`warm`, a few seconds). Shapes are read on demand. A point is never logged.
+ *
+ * When no boundary smaller than a state holds the point (no files, or still building), the state
+ * comes from its shape (files, else the repo's copy) and the nearest centers of that state answer.
+ * The state is then certain; city and zip are a guess, so `exact` is false. In no state: null.
  */
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
@@ -15,12 +18,18 @@ import {
 } from '../../helpers/geo.js';
 import { searchNearestGeoByPoint } from '../../helpers/geoQuery.js';
 import { decodePolylines } from '../../helpers/polyline.js';
-import { inRing } from '../../helpers/stateBoundary.js';
+import {
+	buildStateIndex,
+	inRing,
+	searchIndexedStateByPoint,
+	type StateIndexEntry,
+} from '../../helpers/stateBoundary.js';
 import type { Geo } from '../../helpers/types/geo.js';
 import { getGeoData } from '../../data/index.js';
 import config from '../config.js';
 import { getGeoIndex } from '../../helpers/geoIndex.js';
 import { logStep } from './requestLog.js';
+import { searchFileBoundaryByKey, searchStateBoundaryRows } from './searchBoundaryFile.js';
 
 const KINDS = ['state', 'county', 'city', 'zipcode', 'neighborhood'] as const;
 type Kind = (typeof KINDS)[number];
@@ -31,7 +40,7 @@ type Entry = { key: string; record: any; box: [number, number, number, number] }
 export type Located = Record<Kind, Geo | null> & {
 	/** Smallest useful: zip, else city, county, state. */
 	best: Geo;
-	/** False when no boundary holds the point and the nearest centers answer. */
+	/** False when only the state is certain: the nearest centers in it name the rest. */
 	exact: boolean;
 };
 
@@ -199,15 +208,28 @@ export function createLocator(dir: string) {
 		return best;
 	}
 
-	/** Nearest centers: the answer when no boundary holds the point, or none is indexed yet. */
-	function searchNearestRecordsByPoint(data: any, lat: number, lng: number) {
+	let states: Promise<StateIndexEntry[]> | null = null;
+	/** The state shapes of this locator, read once. */
+	function getStateIndex(data: any) {
+		states ||= searchStateBoundaryRows(data.state, (key) => searchFileBoundaryByKey(dir, key)).then(
+			buildStateIndex,
+		);
+		return states;
+	}
+
+	/** The nearest centers inside one state; only the state when none is near. */
+	function searchNearestRecordsByPoint(data: any, lat: number, lng: number, code: string) {
+		const state = data.state.find((item: any) => item.state === code) || {
+			type: geoType.state,
+			state: code,
+		};
 		const search = getGeoIndex();
-		const near = search && searchNearestGeoByPoint(search, lat, lng);
-		if (!near) return null;
+		const near = search && searchNearestGeoByPoint(search, lat, lng, code);
+		if (!near) return { state };
 		const record = (kind: Kind, itemPath?: string) =>
 			data[kind].find((item: any) => item.path === itemPath);
 		return {
-			state: data.state.find((item: any) => item.state === near.state),
+			state,
 			county: record('county', near.county?.path),
 			city: record('city', near.city.path),
 			zipcode: record('zipcode', near.zipcode?.path),
@@ -220,6 +242,7 @@ export function createLocator(dir: string) {
 		const data = getGeoData();
 		if (!data) return Promise.resolve();
 		getGeoIndex(); // the fallback's index, ready for the first lookup
+		void getStateIndex(data);
 		building ||= build(data).then(
 			(result) => {
 				built = result;
@@ -238,11 +261,11 @@ export function createLocator(dir: string) {
 		for (const kind of built ? KINDS : []) {
 			records[kind] = await searchSmallestRecordByPoint(built![kind], lat, lng);
 		}
-		const exact = KINDS.some((kind) => records[kind]);
+		const exact = KINDS.some((kind) => kind !== 'state' && records[kind]);
 		if (!exact) {
-			const near = searchNearestRecordsByPoint(data, lat, lng);
-			if (!near) return null;
-			records = near;
+			const home = searchIndexedStateByPoint(await getStateIndex(data), lat, lng);
+			if (!home) return null;
+			records = searchNearestRecordsByPoint(data, lat, lng, home.state);
 		}
 		const places = Object.fromEntries(
 			KINDS.map((kind) => [kind, records[kind] ? toGeo(records[kind]) : null]),

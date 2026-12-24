@@ -4,13 +4,14 @@
  * Sources, in order:
  * 1. Local files `{GEO_BOUNDARY_DIR}/{key}`, built by scripts/boundaries (Census TIGER + crawled
  *    neighborhoods). The file names are listed once, so a key that is not local costs no disk read.
- * 2. The upstream (server/soa/boundary/api.ts), for anything not on disk.
+ * 2. The state shapes in the repo (searchBoundaryFile.ts), so every state answers without files.
+ * 3. The upstream (server/soa/boundary/api.ts), for anything not on disk.
  */
-import { readdir, readFile } from 'node:fs/promises';
-import path from 'node:path';
-import { BOUNDARY_KEY_RE, isBoundaryRings } from '../../helpers/geo.js';
+import { readdir } from 'node:fs/promises';
+import { BOUNDARY_KEY_RE } from '../../helpers/geo.js';
 import config from '../config.js';
 import { soa } from '../soa/index.js';
+import { searchBundledBoundaryByKey, searchFileBoundaryByKey } from './searchBoundaryFile.js';
 
 const MAX_CACHE = 500;
 /** Boundaries never change: cache the request per key (shared by concurrent callers), LRU order. */
@@ -29,15 +30,9 @@ function getLocalKeys(): Promise<Set<string>> {
 }
 
 async function searchLocalBoundaryByKey(key: string): Promise<string[] | null> {
-	if (!(await getLocalKeys()).has(key)) {
-		return null;
-	}
-	try {
-		const raw = JSON.parse(await readFile(path.join(config.geoBoundaryDir, key), 'utf8'));
-		return isBoundaryRings(raw) ? raw : null;
-	} catch {
-		return null;
-	}
+	return (await getLocalKeys()).has(key)
+		? searchFileBoundaryByKey(config.geoBoundaryDir, key)
+		: searchBundledBoundaryByKey(key);
 }
 
 async function searchUncachedBoundaryByKey(key: string): Promise<string[] | null> {

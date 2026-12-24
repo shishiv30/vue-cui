@@ -332,6 +332,7 @@ import {
 	storedUserCity,
 	userPoint,
 } from '../utils/userLocation';
+import { loadStateBoundaries } from '../utils/stateBoundary';
 import { getJson } from '../utils/fetchJson';
 import type { Geo } from '../../../helpers/types/geo';
 import {
@@ -403,7 +404,10 @@ const userGeo = ref<GeoItem | null>(null);
 async function useMyLocation() {
 	try {
 		const near = await searchUserCity(geoIndexOffline());
-		if (!near) return;
+		if (!near) {
+			showToast('We cannot place you in the US. Try a city or zip code');
+			return;
+		}
 		userGeo.value = near.city;
 		await Promise.allSettled([syncSchools([near.state]), syncPois([near.state])]);
 	} catch (err) {
@@ -1330,6 +1334,8 @@ onMounted(async () => {
 	speechSupported.value = !!speechCtor();
 	await loadGeo();
 	geoReady.value = true;
+	// State shapes for an offline "use my location": when the browser is idle, never awaited.
+	(window.requestIdleCallback || setTimeout)(() => void loadStateBoundaries());
 	userGeo.value = (storedUserCity() && searchGeoByTextOffline(storedUserCity())) || null;
 	try {
 		await syncGeo();
