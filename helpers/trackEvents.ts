@@ -5,18 +5,19 @@
  */
 const WORKFLOW_KEYS = ['id', 'version', 'step'];
 
-export const TRACK_EVENTS: Record<string, string[]> = {
-	workflow_start: WORKFLOW_KEYS,
-	workflow_step: WORKFLOW_KEYS,
-	workflow_back: WORKFLOW_KEYS,
-	workflow_done: WORKFLOW_KEYS,
-	lead_send: ['type'],
+/** `keys`: the `data` an event may carry. `ga`: its name in GA4. */
+export const TRACK_EVENTS: Record<string, { keys: string[]; ga: string }> = {
+	workflow_start: { keys: WORKFLOW_KEYS, ga: 'workflow_start' },
+	workflow_step: { keys: WORKFLOW_KEYS, ga: 'workflow_step' },
+	workflow_back: { keys: WORKFLOW_KEYS, ga: 'workflow_back' },
+	workflow_done: { keys: WORKFLOW_KEYS, ga: 'workflow_done' },
+	lead_send: { keys: ['type'], ga: 'generate_lead' },
 	/** `method`: `password`, `code_email`, `code_phone` or `link`. */
-	sign_in: ['method'],
-	sign_up: ['method'],
-	favorite_add: [],
-	favorite_remove: [],
-	search_save: [],
+	sign_in: { keys: ['method'], ga: 'login' },
+	sign_up: { keys: ['method'], ga: 'sign_up' },
+	favorite_add: { keys: [], ga: 'add_to_wishlist' },
+	favorite_remove: { keys: [], ga: 'favorite_remove' },
+	search_save: { keys: [], ga: 'search_save' },
 };
 
 export interface TrackEvent {
@@ -43,7 +44,7 @@ export function cleanEvent(input: unknown): TrackEvent | null {
 	if (typeof event !== 'string' || !Object.hasOwn(TRACK_EVENTS, event)) return null;
 	const source = (data || {}) as Record<string, unknown>;
 	const kept: TrackEvent['data'] = {};
-	for (const key of TRACK_EVENTS[event]) {
+	for (const key of TRACK_EVENTS[event].keys) {
 		const value = source[key];
 		if (isValue(value)) kept[key] = value;
 	}

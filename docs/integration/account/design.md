@@ -26,7 +26,7 @@ The user service must send these shapes. Any page path of the site works.
 | `{site}/any-path?active=TOKEN&returnUrl=/path` | Activates at once (a `POST` by the page), toast, then `returnUrl` |
 | `{site}/?token=TOKEN`                          | Sign-in link; one click signs in                                  |
 
-The server cuts `token`, `reset` and `active` off every page request (`server/middleware/linkToken.ts`); the page removes them from the address bar. `returnUrl` only leads to this site (`getReturnPathByUrl`, `helpers/url.ts`). Activation signs nobody in.
+The server answers a page request with `token`, `reset` or `active` by a 302 that moves them (and `returnUrl`) into the `#hash` (`server/middleware/linkToken.ts`); the page removes them from the address bar. `returnUrl` only leads to this site (`getReturnPathByUrl`, `helpers/url.ts`). Activation signs nobody in.
 
 ## Pieces
 

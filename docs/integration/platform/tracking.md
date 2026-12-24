@@ -8,7 +8,7 @@ Takes over DS-45 and DS-46.
 
 ## GA4 (built)
 
-- File: `client/src/utils/ga.ts`, the only one that knows GA. Table: `GA_EVENTS`.
+- File: `client/src/utils/ga.ts`, the only one that knows GA. GA names: `ga` in `TRACK_EVENTS` (`helpers/trackEvents.ts`).
 - Id: `GA_ID` (public) -> page state `gaId`. Empty: no script, no request, no listener.
 - `gtag.js` loads once, after the page is loaded and idle.
 - Page views: first page and each new path. A query-only change is not a page view.

@@ -53,7 +53,7 @@ function post(body, headers = {}) {
 }
 
 test('no event may carry a private key; unknown events and keys are dropped', () => {
-	for (const keys of Object.values(TRACK_EVENTS)) {
+	for (const { keys } of Object.values(TRACK_EVENTS)) {
 		assert.deepEqual(
 			keys.filter((key) => key in PRIVATE),
 			[],

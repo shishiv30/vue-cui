@@ -1,6 +1,6 @@
 /** Text the forms show for our error codes (docs/integration/api/errors.md), and field helpers. */
-import { nextTick } from 'vue';
-import type { ErrorCode } from '../../../helpers/types/result';
+import { nextTick, ref, type Ref } from 'vue';
+import type { ErrorCode, ResultError } from '../../../helpers/types/result';
 
 export const ERROR_TEXT: Record<ErrorCode, string> = {
 	invalid_input: 'Check the fields.',
@@ -19,31 +19,50 @@ export const ERROR_TEXT: Record<ErrorCode, string> = {
 	unavailable: 'Not available now. Try again soon.',
 };
 
-export type FieldErrors = Record<string, string>;
+type FieldErrors = Record<string, string>;
 
 export const FIELD_TEXT = {
 	required: 'Required.',
 	email: 'Enter an email like name@site.com.',
 	phone: 'Enter a 10-digit phone number.',
+	number: 'Enter a number.',
 	password: 'Use at least 8 characters.',
 	code: 'Enter the 6 digits.',
 	invalid: 'Check this field.',
 };
 
-/** A US number as typed -> its digits, without a leading 1. */
-export const phoneDigits = (value: string) =>
-	value.replace(/[\s().+-]/g, '').replace(/^1(?=\d{10}$)/, '');
+/**
+ * The errors of one form: `errors` under the fields, `error` for the whole form. After either is
+ * shown, the first wrong field inside `root` gets the focus.
+ */
+export function useFormErrors(root: Ref<HTMLElement | null>) {
+	const errors = ref<FieldErrors>({});
+	const error = ref('');
 
-/** The API's `fields` as the text under each field. */
-export const fieldErrors = (fields: Record<string, string> = {}): FieldErrors =>
-	Object.fromEntries(Object.keys(fields).map((name) => [name, FIELD_TEXT.invalid]));
+	async function focusError() {
+		await nextTick();
+		root.value?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+	}
 
-/** Only the failed checks. */
-export const failed = (checks: Record<string, string | false>): FieldErrors =>
-	Object.fromEntries(Object.entries(checks).filter(([, text]) => text)) as FieldErrors;
+	/** `false`: a field is wrong, shown under it. */
+	function check(checks: Record<string, string | false>) {
+		errors.value = Object.fromEntries(
+			Object.entries(checks).filter(([, text]) => text),
+		) as FieldErrors;
+		error.value = '';
+		if (!Object.keys(errors.value).length) return true;
+		void focusError();
+		return false;
+	}
 
-/** After the render: focus the first field with an error. */
-export async function focusError(root: HTMLElement | null) {
-	await nextTick();
-	root?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+	/** A failed API call: its code as the form's text, its `fields` under the fields. */
+	function showFailure({ code, fields = {} }: ResultError) {
+		errors.value = Object.fromEntries(
+			Object.keys(fields).map((name) => [name, FIELD_TEXT.invalid]),
+		);
+		error.value = ERROR_TEXT[code];
+		void focusError();
+	}
+
+	return { errors, error, check, showFailure };
 }

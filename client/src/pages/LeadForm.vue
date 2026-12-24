@@ -32,18 +32,10 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue';
 import lead from '../../../data/comps/lead.js';
-import { isEmail, isPhoneNumber } from '../../../helpers/validate';
+import { isEmail, isPhoneNumber, phoneDigits } from '../../../helpers/validate';
 import { useAccountStore, usePropertyStore } from '../store';
 import FormField from './FormField.vue';
-import {
-	ERROR_TEXT,
-	FIELD_TEXT,
-	failed,
-	fieldErrors,
-	focusError,
-	phoneDigits,
-	type FieldErrors,
-} from './formText';
+import { FIELD_TEXT, useFormErrors } from './formText';
 
 /** Contact request of one listing (docs/integration/apps/lead.md). Mount it keyed by the id. */
 const props = defineProps<{ propertyId: string }>();
@@ -55,8 +47,7 @@ const doneEl = ref<HTMLElement | null>(null);
 const name = ref(store.user?.firstName ?? '');
 const email = ref('');
 const phone = ref('');
-const errors = ref<FieldErrors>({});
-const error = ref('');
+const { errors, error, check, showFailure } = useFormErrors(rootEl);
 const sent = computed(() => !!account.leads[props.propertyId]?.sent);
 const busy = computed(() => !!account.leads[props.propertyId]?.busy);
 
@@ -68,17 +59,12 @@ watch(
 );
 
 async function submit() {
-	error.value = '';
-	const invalid = failed({
+	const valid = check({
 		name: !name.value.trim() && FIELD_TEXT.required,
 		email: !isEmail(email.value.trim()) && FIELD_TEXT.email,
 		phone: !isPhoneNumber(phoneDigits(phone.value)) && FIELD_TEXT.phone,
 	});
-	errors.value = invalid;
-	if (Object.keys(invalid).length) {
-		void focusError(rootEl.value);
-		return;
-	}
+	if (!valid) return;
 	const geoPath = store.geoPath && /^[\w/-]+$/.test(store.geoPath) ? store.geoPath : '';
 	const result = await account.sendLead(props.propertyId, {
 		type: 'contact',
@@ -93,13 +79,11 @@ async function submit() {
 		doneEl.value?.focus();
 		return;
 	}
-	const { code, fields } = result.error;
+	const { fields } = result.error;
 	if (fields?.propertyId === 'no_zipcode' || fields?.geoPath === 'no_zipcode') {
 		error.value = "We can't take requests for this home yet.";
 		return;
 	}
-	errors.value = fieldErrors(fields);
-	error.value = ERROR_TEXT[code];
-	void focusError(rootEl.value);
+	showFailure(result.error);
 }
 </script>

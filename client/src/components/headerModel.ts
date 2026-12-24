@@ -1,6 +1,9 @@
 export interface HeaderMenuItem {
 	text: string;
-	href: string;
+	/** Where the item goes. An item with `action` needs none. */
+	href?: string;
+	/** Makes the item a button: the header closes its menu and emits `action.header`. */
+	action?: string;
 	children?: HeaderMenuItem[];
 }
 

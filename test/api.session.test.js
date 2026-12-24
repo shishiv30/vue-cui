@@ -76,20 +76,23 @@ describe('cookie flags', () => {
 	}
 });
 
-test('regenerate changes the id, keeps history and landing, drops the rest', async (t) => {
+test('regenerate changes the id, keeps the landing, drops the rest', async (t) => {
 	const get = await start(t, 'development');
 	const first = await get('/landing?x=1');
 	const login = await get('/login', { Cookie: first.cookie });
 	assert.notEqual(login.body.id, first.body.id);
 	assert.equal(login.body.landingUrl, first.body.landingUrl);
 	assert.equal(login.body.landingPage, '/landing');
-	assert.deepEqual(
-		login.body.history.map((view) => view.pathname),
-		['/landing', '/login'],
-	);
-	assert.equal(login.body.viewCount, undefined);
 	// The old id is gone from the store.
 	assert.notEqual((await get('/', { Cookie: first.cookie })).body.id, first.body.id);
+});
+
+test('an API call is not a landing page', async (t) => {
+	const get = await start(t, 'development');
+	const api = await get('/api/geo/locate?lat=1');
+	assert.equal(api.body.landingUrl, undefined);
+	const page = await get('/property', { Cookie: api.cookie });
+	assert.equal(page.body.landingPage, '/property');
 });
 
 test('destroy removes the session and clears the cookie', async (t) => {

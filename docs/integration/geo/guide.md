@@ -19,5 +19,5 @@ GEO-01 comes before LNK-05: reference links take geos.
 
 ## Left over
 
-- `mapGeoToSOAPath` (`helpers/geo.ts`) and `mapSOAToGeoPath` (`helpers/path.ts`) have no app caller.
+- `mapGeoToSOAPath` (`helpers/geo.ts`) has no app caller.
 - `searchNearestCityByPoint` (`helpers/ip.ts`) and `searchNearestGeoByPoint` both pick a center by distance.

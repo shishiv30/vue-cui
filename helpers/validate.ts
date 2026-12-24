@@ -19,6 +19,18 @@ export const isDay = (value: unknown) => {
 	const date = new Date(`${value}T00:00:00Z`);
 	return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value);
 };
+/** A US number as typed -> its digits, without a leading 1. */
+export const phoneDigits = (value: unknown) =>
+	String(value)
+		.replace(/[\s().+-]/g, '')
+		.replace(/^1(?=\d{10}$)/, '');
+/** Text with something in it, at most `max` characters as typed. */
+export const isText =
+	(max: number) =>
+	(value: unknown): value is string =>
+		typeof value === 'string' && value.trim().length > 0 && value.length <= max;
+/** The `email` field of a request body. */
+export const isEmailField = (value: unknown) => isText(200)(value) && isEmail(value);
 export type FieldRules = Record<string, (value: unknown) => boolean>;
 
 /**

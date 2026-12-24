@@ -6,7 +6,7 @@ import { logStep } from '../../utils/requestLog.js';
 import { fail, ok } from '../../../helpers/types/result.js';
 import { upstreamFailure } from '../errors.js';
 import { withSchool } from '../../utils/schoolPlace.js';
-import { fetchFromSoa } from '../client.js';
+import { fetchFromSoa, requestSoa } from '../client.js';
 import config from '../config.js';
 import {
 	fromSoaFilter,
@@ -48,20 +48,21 @@ export async function searchPropertyHistoryById(prId, queryParams = {}) {
 	return proxyToPropertyPath('GET', `/properties/${encodeURIComponent(prId)}/histories`, { query });
 }
 
-export async function searchPropertyListingInfoById(propertyId, queryParams = {}, options = {}) {
+export async function searchPropertyListingInfoById(propertyId, queryParams = {}) {
 	if (!propertyId) {
 		throw new Error('propertyId is required');
 	}
 	const query = { ...queryParams };
 	delete query.propertyId;
-	return proxyToPropertyPath(
-		'GET',
-		`/properties/${encodeURIComponent(propertyId)}/primary-listing`,
-		{
-			query,
-			onFail: options.onFail,
-		},
-	);
+	return proxyToPropertyPath('GET', getListingPathById(propertyId), { query });
+}
+
+const getListingPathById = (propertyId) =>
+	`/properties/${encodeURIComponent(propertyId)}/primary-listing`;
+
+/** The same answer as a `Result`, for callers that tell an outage from "not found". */
+export async function searchListingAnswerById(propertyId) {
+	return requestSoa(getPropertyApiDomain(), 'GET', getListingPathById(propertyId));
 }
 
 const SCHOOL_NEARBY_MILES = 5;
@@ -79,13 +80,9 @@ export async function searchListingById(propertyId) {
 
 /** Where a listing is, `ok(null)` without a zipcode; a failure when the service is down. */
 export async function searchPlaceById(propertyId) {
-	let failed = null;
-	const onFail = (status) => (failed = { status });
-	const raw = await searchPropertyListingInfoById(propertyId, {}, { onFail }).catch(() => {
-		onFail();
-		return null;
-	});
-	if (failed) return failed.status === 404 ? ok(null) : upstreamFailure(failed.status);
+	const listing = await searchListingAnswerById(propertyId).catch(() => upstreamFailure());
+	if (!listing.ok) return listing.error.code === 'not_found' ? ok(null) : listing;
+	const raw = listing.data;
 	const address = toAddress(raw?.address);
 	const zipcode = String(address?.zipcode ?? '');
 	return /^\d{5}$/.test(zipcode)
@@ -184,7 +181,6 @@ async function proxyToPropertyPath(method, path, overrides = {}) {
 	const options = {
 		query: overrides.query ?? {},
 		...(overrides.body !== undefined && { body: overrides.body }),
-		onFail: overrides.onFail,
 	};
 	return fetchFromSoa(domain, method, path, options);
 }

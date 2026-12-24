@@ -156,7 +156,14 @@ $header-height: 56px;
 		@include hover-scale(var(--color-bg-hover));
 	}
 
-	a {
+	// A button item looks like a link: inherit the link's font before the box below.
+	.header-action {
+		width: 100%;
+		font: inherit;
+	}
+
+	a,
+	.header-action {
 		height: var(--header-height);
 		padding: var(--g3) var(--g2);
 		display: block;
@@ -333,7 +340,8 @@ body:not(.body-expand-header) {
 				overflow: hidden;
 				border-bottom: 1px solid var(--header-color-border);
 
-				a {
+				a,
+				.header-action {
 					text-align: left;
 					padding-left: 1.5rem;
 					padding-right: 1.5rem;
@@ -392,7 +400,8 @@ body:not(.body-expand-header) {
 						);
 
 					& > li {
-						a {
+						a,
+						.header-action {
 							text-align: left;
 						}
 					}
@@ -431,7 +440,8 @@ body:not(.body-expand-header) {
 						right: 0;
 
 						& > li {
-							a {
+							a,
+							.header-action {
 								text-align: right;
 							}
 						}

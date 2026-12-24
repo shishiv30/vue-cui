@@ -64,11 +64,10 @@ export function searchUnknownCityPointByIpInfo(info: any) {
 	return searchGeoByPath(getCityPath(info.city, info.region), getGeoData()) ? null : { lat, lng };
 }
 
-export const searchUnknownCityPointByIp = (ip: any) =>
-	searchUnknownCityPointByIpInfo(geoip.lookup(normalizeClientIp(ip)));
+/** What geoip knows of a client IP, or null. */
+export const searchIpInfoByIp = (ip: any) => geoip.lookup(normalizeClientIp(ip));
 
-export function searchCityByIp(ip: any, index?: GeoIndex | null) {
-	const ipInfo = geoip.lookup(normalizeClientIp(ip));
+export function searchCityByIpInfo(ipInfo: any, index?: GeoIndex | null) {
 	if (!ipInfo) {
 		return null;
 	}

@@ -1,7 +1,7 @@
 /** PLT-03: the GA4 listener with a fake page. No network, no script is ever fetched. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { GA_EVENTS, installGa } from '../client/src/utils/ga.ts';
+import { installGa } from '../client/src/utils/ga.ts';
 import { emit } from '../client/src/utils/event.ts';
 import { TRACK_EVENTS } from '../helpers/trackEvents.ts';
 
@@ -69,9 +69,6 @@ test('one script, one page view per path, mapped events, no private data', async
 	assert.doesNotMatch(JSON.stringify(calls.slice(1)), /Main|a@b|\?/);
 });
 
-test('the GA table names only listed events', () => {
-	assert.deepEqual(
-		Object.keys(GA_EVENTS).filter((name) => !TRACK_EVENTS[name]),
-		[],
-	);
+test('every listed event has a GA name', () => {
+	for (const [name, { ga }] of Object.entries(TRACK_EVENTS)) assert.match(ga, /^[a-z_]+$/, name);
 });

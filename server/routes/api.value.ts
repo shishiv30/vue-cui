@@ -1,20 +1,25 @@
 /** `/api/value/*`: estimated home value (docs/integration/apps/valuation.md). */
-import express, { type Request, type Response, type NextFunction } from 'express';
-import { createLimiter } from '../middleware/guard.js';
+import express, { type RequestHandler } from 'express';
+import { limit } from '../middleware/guard.js';
 import { soa } from '../soa/index.js';
-import { logStep } from '../utils/requestLog.js';
-import { sendResult } from '../utils/sendResult.js';
+import { answer, sendResult } from '../utils/sendResult.js';
 import { CACHE_CONTROL } from '../utils/cacheControl.js';
 import { fail } from '../../helpers/types/result.js';
 import { isPropertyId } from '../../helpers/validate.js';
 
 const RATE = { max: 30 };
 
+const notStored: RequestHandler = (_req, res, next) => {
+	res.set('Cache-Control', CACHE_CONTROL.NO_STORE);
+	next();
+};
+const checkQuery: RequestHandler = (req, res, next) => {
+	if (isPropertyId(req.query.propertyId)) next();
+	else sendResult(res, fail('invalid_input', { propertyId: 'required' }));
+};
+
 export function createValueRouter() {
 	const router = express.Router();
-	// `guard` is for POST (origin, body); a GET takes only its counter.
-	const limited = createLimiter(RATE);
-
 	/**
 	 * @openapi
 	 * /value/get:
@@ -30,22 +35,18 @@ export function createValueRouter() {
 	 *       503: { description: unavailable }
 	 *     tags: [Value]
 	 */
-	router.get('/get', async (req: Request, res: Response, next: NextFunction) => {
-		res.set('Cache-Control', CACHE_CONTROL.NO_STORE);
-		if (limited(req.ip || '-')) return sendResult(res, fail('too_many'));
-		const { propertyId } = req.query;
-		if (!isPropertyId(propertyId)) {
-			return sendResult(res, fail('invalid_input', { propertyId: 'required' }));
-		}
-		try {
-			const result = await soa.value.searchValueById(propertyId);
-			// The answer's code only: never a number.
-			logStep('value.get', { found: result.ok });
-			sendResult(res, result);
-		} catch (error) {
-			next(error);
-		}
-	});
+	router.get(
+		'/get',
+		notStored,
+		limit(RATE),
+		checkQuery,
+		// The answer's code only: never a number.
+		answer(
+			'value.get',
+			(req) => soa.value.searchValueById(req.query.propertyId as string),
+			({ ok }) => ({ found: ok }),
+		),
+	);
 
 	return router;
 }

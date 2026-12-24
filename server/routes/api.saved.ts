@@ -1,35 +1,24 @@
 /** `/api/favorite/*` and `/api/search/*`: what the signed-in user saved. */
-import express, { type NextFunction, type Request, type Response } from 'express';
+import express, { type Request } from 'express';
 import { guard } from '../middleware/guard.js';
 import { checkBody, privately, signedIn } from '../middleware/private.js';
 import { keepFavoriteIds, sessionFavoriteIds, sessionUserId } from '../middleware/session.js';
 import { soa } from '../soa/index.js';
-import { sendResult } from '../utils/sendResult.js';
-import { logStep } from '../utils/requestLog.js';
+import { answer } from '../utils/sendResult.js';
 import { ok, type Result } from '../../helpers/types/result.js';
 import { getSearchUrlByLink } from '../../helpers/searchLink.js';
-import { isPropertyId, type FieldRules } from '../../helpers/validate.js';
+import { isPropertyId, isText, type FieldRules } from '../../helpers/validate.js';
 
 const RATE = { max: 30 };
 type Run = (userId: string, req: Request) => Promise<Result<unknown>>;
 
-const name = (value: unknown) =>
-	typeof value === 'string' && value.trim().length > 0 && value.length <= 80;
+const name = isText(80);
 const url = (value: unknown) => getSearchUrlByLink(value) !== null;
 
 export function createSavedRouter() {
 	const router = express.Router();
 
-	const handle =
-		(step: string, run: Run) => async (req: Request, res: Response, next: NextFunction) => {
-			try {
-				const result = await run(sessionUserId(req)!, req);
-				logStep(step, { done: result.ok });
-				sendResult(res, result);
-			} catch (error) {
-				next(error);
-			}
-		};
+	const handle = (step: string, run: Run) => answer(step, (req) => run(sessionUserId(req)!, req));
 	const get = (path: string, step: string, run: Run) =>
 		router.get(path, privately, signedIn, handle(step, run));
 	const post = (path: string, step: string, rules: FieldRules, run: Run) =>

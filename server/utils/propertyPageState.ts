@@ -9,7 +9,7 @@ import propertySitemapCounty from '../controllers/propertySitemapCounty.js';
 import propertySitemapCity from '../controllers/propertySitemapCity.js';
 import { matchPropertySpaRoute } from '../../helpers/routes/propertySpaRoutes.js';
 import { parseLink } from '../../helpers/searchLink.js';
-import { searchDefinitionById } from '../routes/api.workflow.js';
+import { searchDefinitionById } from './workflowDefinition.js';
 import { workflowStore } from './workflowStore.js';
 import { footerData } from '../page/footer.js';
 import { CACHE_CONTROL } from './cacheControl.js';

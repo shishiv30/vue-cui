@@ -2,6 +2,10 @@
  * Workflow types and moving logic. Pure: no Vue, fetch, clock or browser objects.
  * Rules: docs/integration/workflow/definition.md and navigation.md.
  */
+import type {
+	WorkflowProgressStep,
+	WorkflowProgressUiModel,
+} from '../client/src/components/workflowProgressModel';
 
 /** What the user entered, by step id. */
 export type Answers = Record<string, unknown>;
@@ -306,21 +310,10 @@ export async function replayState(
 	return { ...saved, version, step: id, path, answers, lock: 0, done: false };
 }
 
-export interface WorkflowProgressItem {
-	id: string;
-	title: string;
-	state?: 'done' | 'active';
-	optional?: boolean;
-	/** Done, but before the lock: not clickable. */
-	locked?: boolean;
-}
-
-export interface WorkflowProgressList {
+/** What `progressOf` returns: the list `WorkflowProgress` draws, and the current step. */
+export interface WorkflowProgressList extends Pick<WorkflowProgressUiModel, 'steps' | 'total'> {
 	/** 1-based number of the current step. */
 	current: number;
-	/** Only when every `next` ahead is fixed. */
-	total?: number;
-	steps: WorkflowProgressItem[];
 }
 
 export function progressOf(
@@ -336,7 +329,7 @@ export function progressOf(
 	}
 	const steps = ids.map((id, i) => {
 		const { title, optional } = definition.steps[id];
-		const item: WorkflowProgressItem = { id, title };
+		const item: WorkflowProgressStep = { id, title };
 		if (optional) item.optional = true;
 		if (i < index || (i === index && state.done)) item.state = 'done';
 		else if (i === index) item.state = 'active';

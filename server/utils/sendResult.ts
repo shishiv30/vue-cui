@@ -1,4 +1,4 @@
-import type { Response } from 'express';
+import type { NextFunction, Request, Response } from 'express';
 import { ERROR_STATUS, type Result } from '../../helpers/types/result.js';
 import { getRequestId, logStep } from './requestLog.js';
 
@@ -18,3 +18,20 @@ export function sendResult(res: Response, result: Result<unknown>) {
 		},
 	});
 }
+
+/** The last handler of a route: run, log the step (`detail` of the result), answer. */
+export const answer =
+	<R extends Request = Request>(
+		step: string,
+		run: (req: R, res: Response) => Promise<Result<unknown>>,
+		detail: (result: Result<unknown>) => Record<string, unknown> = ({ ok }) => ({ done: ok }),
+	) =>
+	async (req: Request, res: Response, next: NextFunction) => {
+		try {
+			const result = await run(req as R, res);
+			logStep(step, detail(result));
+			sendResult(res, result);
+		} catch (error) {
+			next(error);
+		}
+	};

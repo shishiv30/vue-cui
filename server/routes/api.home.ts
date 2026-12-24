@@ -2,14 +2,13 @@
  * `/api/home/*`: the signed-in user's claimed homes (docs/integration/apps/homeowner.md).
  * The user id comes from the session only. Logs carry step names, never ids or numbers.
  */
-import express, { type Request, type RequestHandler, type Response } from 'express';
-import { createLimiter, guard } from '../middleware/guard.js';
+import express, { type Request } from 'express';
+import { guard, limit } from '../middleware/guard.js';
 import { checkBody, privately, signedIn } from '../middleware/private.js';
 import { sessionUserId } from '../middleware/session.js';
 import { soa } from '../soa/index.js';
-import { logStep } from '../utils/requestLog.js';
-import { sendResult } from '../utils/sendResult.js';
-import { fail, ok, type Result } from '../../helpers/types/result.js';
+import { answer } from '../utils/sendResult.js';
+import { ok, type Result } from '../../helpers/types/result.js';
 import type { HomeLoanInput, OwnedHome } from '../../helpers/types/home.js';
 import { isDay, isObject, isPropertyId } from '../../helpers/validate.js';
 
@@ -41,20 +40,15 @@ const isLoans = (loans: unknown) =>
 
 export function createHomeRouter() {
 	const router = express.Router();
-	// `guard` is for POST (origin, body); a GET takes only its counter.
-	const limited = createLimiter(RATE);
 
-	const answer =
-		(step: string, call: (userId: string, req: Request) => Promise<Result<OwnedHome[]>>) =>
-		async (req: Request, res: Response, next: express.NextFunction) => {
-			try {
-				const result = await call(sessionUserId(req)!, req);
-				logStep(step, { done: result.ok });
-				sendResult(res, result.ok ? ok({ homes: result.data }) : result);
-			} catch (error) {
-				next(error);
-			}
-		};
+	const homes = (
+		step: string,
+		call: (userId: string, req: Request) => Promise<Result<OwnedHome[]>>,
+	) =>
+		answer(step, async (req) => {
+			const result = await call(sessionUserId(req)!, req);
+			return result.ok ? ok({ homes: result.data }) : result;
+		});
 
 	const change = (
 		path: string,
@@ -68,7 +62,7 @@ export function createHomeRouter() {
 			guard({ rate: RATE }),
 			signedIn,
 			checkBody(rules),
-			answer(`home.${path}`, call),
+			homes(`home.${path}`, call),
 		);
 	};
 
@@ -87,12 +81,9 @@ export function createHomeRouter() {
 	router.get(
 		'/list',
 		privately,
-		(req, res, next) => {
-			if (limited(req.ip || '-')) sendResult(res, fail('too_many'));
-			else next();
-		},
+		limit(RATE),
 		signedIn,
-		answer('home.list', (userId) => soa.homeowner.searchHomesByUserId(userId)),
+		homes('home.list', (userId) => soa.homeowner.searchHomesByUserId(userId)),
 	);
 
 	/**

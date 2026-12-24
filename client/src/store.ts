@@ -7,8 +7,9 @@ import type { HeaderUiModel, HeaderUser } from './components/headerModel';
 import type { ListUiModel } from './components/listModel';
 import { getJson, getResult, postJson } from './utils/fetchJson';
 import { emit } from './utils/event';
+import { newId } from './utils/newId';
 import { showToast } from './components/toastModel';
-import type { ResultError } from '../../helpers/types/result';
+import type { Result } from '../../helpers/types/result';
 import type { Favorite, SavedSearch } from '../../helpers/types/user';
 import type { WorkflowState } from '../../helpers/workflow';
 
@@ -314,11 +315,6 @@ function track(event: string, data: Record<string, string> = {}) {
 	emit('track', { component: 'account', event, data });
 }
 
-/** One per form, kept for the retry. `randomUUID` needs https or localhost. */
-const newKey = () =>
-	globalThis.crypto?.randomUUID?.() ??
-	`${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
-
 const SAVE_FAILED = "We couldn't save. Try again.";
 
 export type LeadBody = {
@@ -399,13 +395,25 @@ export const useAccountStore = defineStore('account', {
 			this.clear();
 			return true;
 		},
-		/** The session ended: ask to sign in, then run `action`. */
-		expired(error: ResultError, action: () => unknown) {
-			if (error.code !== 'login_required') return false;
-			usePropertyStore().user = null;
-			this.clear();
-			this.requireSignIn(action);
-			return true;
+		/**
+		 * Every call that needs a session goes through this. `null`: the session ended, the user
+		 * is signed out. `retry`, for an action the user started, asks to sign in and runs after it;
+		 * a background read passes none.
+		 */
+		async callSignedIn<T>(
+			call: Promise<Result<T>>,
+			retry?: () => unknown,
+		): Promise<Result<T> | null> {
+			const result = await call;
+			if (result.ok || result.error.code !== 'login_required') return result;
+			const store = usePropertyStore();
+			// Once: a later call must not close the dialog an earlier one opened.
+			if (store.user) {
+				store.user = null;
+				this.clear();
+			}
+			if (retry) this.requireSignIn(retry);
+			return null;
 		},
 		seedFavoriteIds(ids: string[]) {
 			this.favoriteIds = [...ids];
@@ -426,8 +434,10 @@ export const useAccountStore = defineStore('account', {
 				return Promise.resolve();
 			}
 			this.favoritesState = 'loading';
-			const read = getResult<{ items: Favorite[] }>('/api/favorite/list').then((result) => {
+			const call = getResult<{ items: Favorite[] }>('/api/favorite/list');
+			const read = this.callSignedIn(call).then((result) => {
 				favoriteReads.delete(this);
+				if (!result) return;
 				if (!result.ok) {
 					this.favoritesState = 'error';
 					return;
@@ -460,8 +470,12 @@ export const useAccountStore = defineStore('account', {
 			this.favoriteBusy[id] = on;
 			this.markFavorite(id, on);
 			void this.loadFavorites();
-			const result = await postJson(`/api/favorite/${on ? 'add' : 'remove'}`, { propertyId: id });
+			const result = await this.callSignedIn(
+				postJson(`/api/favorite/${on ? 'add' : 'remove'}`, { propertyId: id }),
+				() => this.setFavorite(id, on),
+			);
 			delete this.favoriteBusy[id];
+			if (!result) return;
 			if (result.ok) {
 				this.markFavorite(id, on);
 				if (on) this.favoritesStale = true;
@@ -469,7 +483,7 @@ export const useAccountStore = defineStore('account', {
 				return;
 			}
 			this.markFavorite(id, !on);
-			if (!this.expired(result.error, () => this.setFavorite(id, on))) showToast(SAVE_FAILED);
+			showToast(SAVE_FAILED);
 		},
 		async saveSearch(name: string, url: string): Promise<void> {
 			if (!usePropertyStore().user) {
@@ -478,7 +492,11 @@ export const useAccountStore = defineStore('account', {
 			}
 			if (this.savedUrls.includes(url)) return;
 			this.savedUrls.push(url);
-			const result = await postJson('/api/search/save', { name: name.slice(0, 80), url });
+			const result = await this.callSignedIn(
+				postJson('/api/search/save', { name: name.slice(0, 80), url }),
+				() => this.saveSearch(name, url),
+			);
+			if (!result) return;
 			if (result.ok || result.error.code === 'already_exists') {
 				this.searches = null;
 				showToast(result.ok ? 'Search saved' : 'You already saved this search.');
@@ -486,31 +504,36 @@ export const useAccountStore = defineStore('account', {
 				return;
 			}
 			this.savedUrls = this.savedUrls.filter((item) => item !== url);
-			if (!this.expired(result.error, () => this.saveSearch(name, url))) showToast(SAVE_FAILED);
+			showToast(SAVE_FAILED);
 		},
-		async loadSearches() {
-			const result = await getResult<{ items: SavedSearch[] }>('/api/search/list');
-			if (result.ok) this.searches = result.data.items ?? [];
-			else this.expired(result.error, () => this.loadSearches());
-			return result.ok;
+		async loadSearches(): Promise<boolean> {
+			const result = await this.callSignedIn(
+				getResult<{ items: SavedSearch[] }>('/api/search/list'),
+				() => this.loadSearches(),
+			);
+			if (result?.ok) this.searches = result.data.items ?? [];
+			return !!result?.ok;
 		},
 		async removeSearch(searchId: string) {
 			const before = this.searches ?? [];
 			const removed = before.find((item) => item.searchId === searchId);
 			if (!removed) return;
 			this.searches = before.filter((item) => item !== removed);
-			const result = await postJson('/api/search/remove', { searchId });
+			const result = await this.callSignedIn(postJson('/api/search/remove', { searchId }), () =>
+				this.loadSearches(),
+			);
+			if (!result) return;
 			if (result.ok) {
 				this.savedUrls = this.savedUrls.filter((url) => url !== removed.url);
 				return;
 			}
 			this.searches = before;
-			if (!this.expired(result.error, () => this.loadSearches())) showToast(SAVE_FAILED);
+			showToast(SAVE_FAILED);
 		},
 		/** `null`: already sent or on its way. A retry after a failure keeps the key. */
 		async sendLead(propertyId: string, body: LeadBody) {
 			if (!this.leads[propertyId]) {
-				this.leads[propertyId] = { key: newKey(), sent: false, busy: false };
+				this.leads[propertyId] = { key: newId(), sent: false, busy: false };
 			}
 			// Read back: writes to the object just assigned would not reach the UI.
 			const lead = this.leads[propertyId];

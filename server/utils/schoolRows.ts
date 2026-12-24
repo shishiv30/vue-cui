@@ -41,11 +41,15 @@ let all: SchoolRow[] | null = null;
 let grid: Map<string, SchoolRow[]> | null = null;
 const cellKey = (lat: number, lng: number) => `${Math.floor(lat)},${Math.floor(lng)}`;
 
+/** The states that have a pack. */
+export const searchSchoolStates = () =>
+	readdirSync(ROOT)
+		.filter((f) => /^[a-z]{2}\.csv$/.test(f))
+		.map((f) => f.slice(0, 2));
+
 /** Every state pack, loaded once on first use (a point search does not know its state). */
 export function allSchoolRows(): SchoolRow[] {
-	all ||= readdirSync(ROOT)
-		.filter((f) => /^[a-z]{2}\.csv$/.test(f))
-		.flatMap((f) => searchSchoolsByState(f.slice(0, 2)));
+	all ||= searchSchoolStates().flatMap(searchSchoolsByState);
 	return all;
 }
 

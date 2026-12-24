@@ -7,33 +7,27 @@
 				:model-value="values[field.id] ? ['yes'] : []"
 				@update:model-value="set(field.id, $event.length > 0)"
 			/>
-			<div v-else>
-				<label :for="`${uid}-${field.id}`">{{ field.label }}</label>
-				<div class="input" :class="{ 'has-error': errors[field.id] }">
-					<input
-						:id="`${uid}-${field.id}`"
-						:type="field.type === 'email' ? 'email' : 'text'"
-						:inputmode="field.type === 'number' ? 'numeric' : undefined"
-						:value="values[field.id] ?? ''"
-						:required="field.required"
-						:aria-invalid="errors[field.id] ? 'true' : undefined"
-						:aria-describedby="errors[field.id] ? `${uid}-${field.id}-error` : undefined"
-						autocomplete="off"
-						@input="set(field.id, ($event.target as HTMLInputElement).value)"
-					/>
-					<p v-if="errors[field.id]" :id="`${uid}-${field.id}-error`" class="input-error">
-						{{ errors[field.id] }}
-					</p>
-				</div>
-			</div>
+			<FormField
+				v-else
+				:label="field.label"
+				:type="field.type === 'email' ? 'email' : 'text'"
+				:inputmode="field.type === 'number' ? 'numeric' : undefined"
+				:required="field.required"
+				autocomplete="off"
+				:error="errors[field.id]"
+				:model-value="String(values[field.id] ?? '')"
+				@update:model-value="set(field.id, $event)"
+			/>
 		</template>
 	</div>
 </template>
 
 <script setup lang="ts">
-import { computed, reactive, useId } from 'vue';
+import { computed, reactive } from 'vue';
 import Checkbox from '../../components/Checkbox.vue';
 import { isEmail } from '../../../../helpers/validate';
+import FormField from '../FormField.vue';
+import { FIELD_TEXT } from '../formText';
 import type { StepEmits, StepExpose, StepModel } from './stepModel';
 
 type Field = {
@@ -46,7 +40,6 @@ type Field = {
 const props = defineProps<{ model: StepModel }>();
 const emit = defineEmits<StepEmits>();
 
-const uid = useId();
 const fields = computed(() => props.model.data.fields as Field[]);
 const values = reactive<Record<string, string | boolean>>({
 	...(props.model.value as Record<string, string | boolean> | undefined),
@@ -60,9 +53,9 @@ function set(id: string, value: string | boolean) {
 }
 
 function errorOf({ type, required }: Field, value: string) {
-	if (!value) return required ? 'Required.' : '';
-	if (type === 'email' && !isEmail(value)) return 'Invalid email.';
-	if (type === 'number' && !(Number(value) > 0)) return 'Enter a number.';
+	if (!value) return required ? FIELD_TEXT.required : '';
+	if (type === 'email' && !isEmail(value)) return FIELD_TEXT.email;
+	if (type === 'number' && !(Number(value) > 0)) return FIELD_TEXT.number;
 	return '';
 }
 

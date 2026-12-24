@@ -2,7 +2,7 @@
  * Sign in, password, profile, `/api/me` and `/api/logout` (docs/integration/account/).
  * The user id comes from the session only. Never log email, name, phone, code, password or token.
  */
-import express, { type NextFunction, type Request, type Response } from 'express';
+import express, { type Request, type Response } from 'express';
 import config from '../config.js';
 import { guard } from '../middleware/guard.js';
 import { checkBody, privately, signedIn } from '../middleware/private.js';
@@ -13,17 +13,17 @@ import {
 	sessionUserId,
 } from '../middleware/session.js';
 import { soa } from '../soa/index.js';
-import { sendResult } from '../utils/sendResult.js';
-import { logStep } from '../utils/requestLog.js';
+import { answer, sendResult } from '../utils/sendResult.js';
 import { moveWorkflows } from '../utils/workflowStore.js';
 import { fail, ok, type Result } from '../../helpers/types/result.js';
 import type { PendingActivation, SessionUser } from '../../helpers/types/user.js';
 import {
 	isCode,
-	isEmail,
+	isEmailField,
 	isObject,
 	isPassword,
 	isPhoneNumber,
+	isText,
 	type FieldRules,
 } from '../../helpers/validate.js';
 
@@ -36,11 +36,8 @@ type AccountSession = {
 };
 type AccountRequest = Request & { session?: AccountSession; sessionID: string };
 
-const text = (max: number) => (value: unknown) =>
-	typeof value === 'string' && value.trim().length > 0 && value.length <= max;
-const email = (value: unknown) => text(200)(value) && isEmail(value);
 /** A password as typed: at most 200 characters; a new one also has a minimum. */
-const password = (value: unknown) => text(200)(value);
+const password = (value: unknown) => isText(200)(value);
 const newPassword = (value: unknown) => password(value) && isPassword(value);
 const phone = (value: unknown) => typeof value === 'string' && isPhoneNumber(value);
 const code = (value: unknown) => typeof value === 'string' && isCode(value);
@@ -60,7 +57,7 @@ export function createAccountRouter() {
 		step: string,
 		max: number,
 		rules: FieldRules,
-		run: (req: AccountRequest, res: Response) => Promise<Result<unknown> | void>,
+		run: (req: AccountRequest, res: Response) => Promise<Result<unknown>>,
 		{ optional, signed }: { optional?: string[]; signed?: boolean } = {},
 	) {
 		router.post(
@@ -73,20 +70,10 @@ export function createAccountRouter() {
 		);
 	}
 
-	function handle(
+	const handle = (
 		step: string,
-		run: (req: AccountRequest, res: Response) => Promise<Result<unknown> | void>,
-	) {
-		return async (req: Request, res: Response, next: NextFunction) => {
-			try {
-				const result = await run(req as AccountRequest, res);
-				logStep(`account.${step}`, { done: result ? result.ok : true });
-				if (result) sendResult(res, result);
-			} catch (error) {
-				next(error);
-			}
-		};
-	}
+		run: (req: AccountRequest, res: Response) => Promise<Result<unknown>>,
+	) => answer(`account.${step}`, run);
 
 	/**
 	 * Every way in ends here: a new session id, then the user. An account that is not activated
@@ -158,7 +145,7 @@ export function createAccountRouter() {
 	 *       503: { description: unavailable }
 	 *     tags: [Account]
 	 */
-	post('/login', 'login', 10, { email, password }, (req) =>
+	post('/login', 'login', 10, { email: isEmailField, password }, (req) =>
 		signIn(req, () => soa.user.searchUserByPassword(req.body.email.trim(), req.body.password)),
 	);
 
@@ -176,7 +163,13 @@ export function createAccountRouter() {
 		'/signup',
 		'signup',
 		5,
-		{ email, password: newPassword, firstName: text(50), lastName: text(50), phone },
+		{
+			email: isEmailField,
+			password: newPassword,
+			firstName: isText(50),
+			lastName: isText(50),
+			phone,
+		},
 		(req) => signIn(req, () => soa.user.addUser(req.body)),
 		{ optional: ['phone'] },
 	);
@@ -191,7 +184,7 @@ export function createAccountRouter() {
 	 *       429: { description: too_many }
 	 *     tags: [Account]
 	 */
-	post('/code/send', 'codeSend', 3, { channel, email }, async (req) => {
+	post('/code/send', 'codeSend', 3, { channel, email: isEmailField }, async (req) => {
 		if (!req.session) return fail('not_allowed');
 		const address = lower(req.body.email);
 		req.session.codeRequest = { email: address };
@@ -212,7 +205,7 @@ export function createAccountRouter() {
 	 *       400: { description: "code_wrong or code_expired" }
 	 *     tags: [Account]
 	 */
-	post('/code/verify', 'codeVerify', 10, { channel, email, code }, (req) => {
+	post('/code/verify', 'codeVerify', 10, { channel, email: isEmailField, code }, (req) => {
 		const address = lower(req.body.email);
 		if (req.session?.codeRequest?.email !== address) {
 			return Promise.resolve(fail('code_expired'));
@@ -250,7 +243,7 @@ export function createAccountRouter() {
 	 *       200: { description: "`{ ok: true }`, also for an unknown email" }
 	 *     tags: [Account]
 	 */
-	post('/password/forgot', 'passwordForgot', 3, { email }, (req) =>
+	post('/password/forgot', 'passwordForgot', 3, { email: isEmailField }, (req) =>
 		soa.user.sendPasswordReset(lower(req.body.email)),
 	);
 
@@ -361,7 +354,7 @@ export function createAccountRouter() {
 		'/profile/save',
 		'profileSave',
 		20,
-		{ firstName: text(50), lastName: text(50), phone },
+		{ firstName: isText(50), lastName: isText(50), phone },
 		async (req) => {
 			if (!isObject(req.body) || !Object.keys(req.body).length) return fail('invalid_input');
 			const result = await soa.user.saveProfile(sessionUserId(req)!, req.body);

@@ -1,5 +1,7 @@
 // @ts-nocheck
+import { ok, type ErrorCode, type Result } from '../../helpers/types/result.js';
 import config from './config.js';
+import { upstreamFailure } from './errors.js';
 import { addSoaCurl } from '../utils/requestLog.js';
 
 /**
@@ -125,4 +127,30 @@ export async function fetchFromSoa(baseUrl, method, path, options = {}) {
 		options.onFail?.(status);
 		return null;
 	}
+}
+
+/**
+ * `fetchFromSoa` as a `Result`: a failed call is told apart from an empty answer. `statuses`: what
+ * an upstream status means for this call (`errors.ts`).
+ */
+export async function requestSoa(
+	baseUrl: string,
+	method: string,
+	path: string,
+	{
+		statuses,
+		...options
+	}: {
+		query?: object;
+		body?: object;
+		isPrivate?: boolean;
+		statuses?: Record<number, ErrorCode>;
+	} = {},
+): Promise<Result<any>> {
+	let failure: Result<never> | undefined;
+	const data = await fetchFromSoa(baseUrl, method, path, {
+		...options,
+		onFail: (status?: number) => (failure = upstreamFailure(status, statuses)),
+	});
+	return failure ?? ok(data);
 }

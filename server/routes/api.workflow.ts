@@ -1,19 +1,15 @@
 /** `/api/workflow/*` (docs/integration/workflow/storage.md): save and restore a workflow. */
 import express, { type Request, type Response } from 'express';
-import { existsSync, readFileSync } from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { guard } from '../middleware/guard.js';
 import { sendResult } from '../utils/sendResult.js';
 import { logStep } from '../utils/requestLog.js';
 import { CACHE_CONTROL } from '../utils/cacheControl.js';
 import { workflowStore } from '../utils/workflowStore.js';
+import { loadDefinitionFile, searchDefinitionById } from '../utils/workflowDefinition.js';
 import { fail, ok } from '../../helpers/types/result.js';
 import type { WorkflowDefinition, WorkflowState } from '../../helpers/workflow.js';
 import { isObject } from '../../helpers/validate.js';
 
-const DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../data/workflows');
-const ID = /^[a-z0-9-]{1,40}$/;
 const RUN_ID = /^[\w-]{1,64}$/;
 const STATE_FIELDS = [
 	'id',
@@ -26,18 +22,6 @@ const STATE_FIELDS = [
 	'revision',
 	'done',
 ];
-
-export type LoadDefinition = (id: string) => WorkflowDefinition | undefined;
-
-const loadFile: LoadDefinition = (id) => {
-	const file = path.join(DIR, `${id}.json`);
-	return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : undefined;
-};
-
-/** The definition of a workflow id from a URL or body, if there is one. */
-export function searchDefinitionById(id: unknown, load: LoadDefinition = loadFile) {
-	return typeof id === 'string' && ID.test(id) ? load(id) : undefined;
-}
 
 type SessionRequest = Request & { session?: object; sessionID: string };
 
@@ -72,7 +56,7 @@ function isState(definition: WorkflowDefinition, state: unknown): state is Workf
 	);
 }
 
-export function createWorkflowRouter({ load = loadFile, store = workflowStore } = {}) {
+export function createWorkflowRouter({ load = loadDefinitionFile, store = workflowStore } = {}) {
 	// WF-10: pick the SOA store here for a signed-in user. Until then this is the only one.
 	const router = express.Router();
 	router.use((_req, res, next) => {
