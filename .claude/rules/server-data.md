@@ -13,12 +13,9 @@ paths:
 
 | Need | Put it in |
 | --- | --- |
-| Page section array (hero, points, gallery, …) | `data/page/<page-key>.js`, default export, ordered. See `data/page/README.md`. |
 | Reusable comp seed (footer) | `data/comps/<name>.js`. The model builders that read them live in `server/page/`. Themes live in `client/scss/`. |
 | Mock API or list payload | `data/mock/<name>.js`, shaped like the real mapped model. |
 | Geo source data | `data/csv/*.csv`. `data/index.js` turns it into `dist/*.json` and caches it (`getGeoData()`). |
-
-Pages and comps are read through `server/utils/localData.ts`.
 
 ## Preload (`meta.preload` / route `preload` hook)
 
@@ -33,7 +30,7 @@ Pages and comps are read through `server/utils/localData.ts`.
 
 ## SOA Pure listing data
 
-- Treat **SOA Pure** fields as the source of truth after `mapSOADataToMetadata` (list cards: `mapPropertyToArticle`; detail page: `mapPropertyDetailToArticle`).
+- Treat **SOA Pure** fields as the source of truth after `toListing` in `server/soa/listing/map.ts` (list cards: `mapPropertyToArticle`; detail page: `mapPropertyDetailToArticle`).
 - **Do not** add `??` / `||` fallbacks to alternate field names, legacy shapes, or synthetic defaults unless the user explicitly asks.
 - If a required SOA field is missing, return empty / omit the UI piece — do not substitute `propertyId`, `fullAddress`, or guessed aliases.
 

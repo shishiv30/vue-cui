@@ -28,6 +28,9 @@ services:
       - DOCKER_PORT=${DOCKER_PORT}
       - CDN_HOST=${CDN_HOST}
       - APP_HOST=${APP_HOST:-${CDN_HOST}}
+      - GEO_BOUNDARY_DIR=/app/data-out/boundaries/out
     volumes:
       - ./dist:/app/dist
+      # Boundary files (docs/api/geo-boundary.md); the host folder can be set with GEO_BOUNDARY_DIR.
+      - ${GEO_BOUNDARY_DIR:-./data-out/boundaries/out}:/app/data-out/boundaries/out:ro
     restart: unless-stopped

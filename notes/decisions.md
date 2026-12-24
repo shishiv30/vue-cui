@@ -2,9 +2,16 @@
 
 Newest first. Approval rule: team charter §9.
 
+## 2026-12-24: User decisions after the integration work
+
+- Sessions stay in the server's memory: one machine, no load balancer. A restart signs everyone out. API-05 waits until there is more than one machine.
+- `APP_HOST` and `CDN_HOST`: the user sets them.
+- `docker-compose.yml` mounts the boundary folder read-only. Later: boundary files, images and CSVs are all kept in this repo; how is still to be discussed.
+- Unused files are deleted, but only after their replacement is complete. `_datetimepicker.scss` stays until time and datetime picking is built.
+
 ## 2026-12-24: Team config names that no longer exist
 
-- Status: approved in part (files not edited, waiting for the user)
+- Status: approved and applied (all rows but `:38` / `:43`)
 - What: name corrections only, no rule meaning changes. Each old name or path is gone from the code.
 
 | File and line                            | Now                                                             | Proposed                                                           |
@@ -17,11 +24,11 @@ Newest first. Approval rule: team charter §9.
 | `.claude/agents/api-specialist.md:31`    | "`helpers/property.ts` `mapSOADataToMetadata`"                  | "`server/soa/listing/map.ts` `toListing`"                          |
 | `CLAUDE.md:28`                           | "date and time pickers will be Vue components"                  | "`DatePicker.vue` exists; time and datetime pickers are not built" |
 
-- Not included (changes meaning, needs its own entry): `create-api` lines 30-42 still put SOA response mappers in `helpers/`; since SOA-09 upstream words belong in `server/soa/<domain>/map.ts`.
+- Added after the user's approval: `create-api` lines 30-42 put SOA response mappers in `helpers/`; since SOA-09 upstream words belong in `server/soa/<domain>/map.ts`.
 - Review (docs-maintainer): approve.
 - Review (application-developer, checked against the code): approve rows `server-data.md:16`, `:21`, `:36`, `create-api:32`, `api-specialist.md:31`, `CLAUDE.md:28`. Reject row `server-data.md:38`, `:43`: `fullAddress` is there as an example of a guessed alias, which is still true; our metadata has no `address` field (only `geo.address`), so the swap would change the meaning.
 - Approvals: docs-maintainer ☑ · application-developer ☑ (2026-12-24, all rows but `:38` / `:43`)
-- Edits: not made. The request to edit came from an agent; editing `.claude/` or `CLAUDE.md` from it needs the user's go-ahead in chat.
+- Approved by the user (2026-12-24, in chat): update the names and keep every reference in sync. `create-api` steps 3 and 4 now also say that mappers live in `server/soa/<domain>/map.ts`.
 
 ## 2026-12-24: Tracking skill matches the built code; motion rule exception
 

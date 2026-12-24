@@ -10,7 +10,7 @@
 | API-02 | `server/middleware/guard.ts`: origin, content type, rate limit                                             | Tests in [security.md](security.md) |
 | API-03 | Session flags, regenerate helper, no sessions for bots                                                     | Session tests                       |
 | API-04 | `postJson` and a detailed `GET` in `client/src/utils/fetchJson.ts`                                         | Unit test: 401, 409, offline        |
-| API-05 | Shared session store. Needed before production with more than one server                                   | Restart keeps the login             |
+| API-05 | Shared session store. Later: only with more than one server                                                | Restart keeps the login             |
 
 ## Add one endpoint
 

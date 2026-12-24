@@ -27,30 +27,28 @@ In `server/soa/<domain>/api.ts`, one function per job, using `fetchFromSoa` (`se
 
 Export the domain from `server/soa/index.ts`. Code outside the folder calls only `soa.<domain>.<function>`.
 
-### 3. Create mapper (helpers)
+### 3. Create mapper (`server/soa/<domain>/map.ts`)
 
-**Property / listing fields (SOA Pure):** normalize in `helpers/property.ts` via `mapSOADataToMetadata` first. Presentation and comp shapes (`album`, `tags`, `timeline`, etc.) belong in `helpers/article.ts` (`mapPropertyToArticle`, `mapPropertyDetailToArticle`, `mapXToComp`). Do not map listing display fields only in routers or EJS.
+Upstream field names, enums and envelopes are read here only (`test/soa.boundary.test.js` checks it). The mapper returns our own type from `helpers/types/`:
 
-In `helpers/geo.ts` (SOA response mappers) or a dedicated helper when not geo-related:
+- **Item mapper**: `toXxx(raw)`: one raw item → our type
+- **Answer mapper**: `toXxxs(raw)`: unwraps `array`, `{ data: array }`, `{ list: array }`, then maps the items
 
-- **Item mappers**: `mapSoaXxxToGeo(item)` – one raw item → UI model
-- **Response mappers**: `mapSoaXxxResponse(raw)` – raw response → UI array/object
-- **ensureArray(raw)** – handle `array`, `{ data: array }`, `{ list: array }`
+`server/soa/<domain>/api.ts` calls the mapper, so the app never sees a raw answer.
 
-Response mappers encapsulate `ensureArray` + item mappers. Keep all mapping logic in the mapper; the router only calls the response mappers.
+**Property / listing fields:** add them to `toListing` in `server/soa/listing/map.ts` and to `helpers/types/listing.ts`. Computed page values go in `helpers/listing.ts`. Comp shapes (`album`, `tags`, `timeline`, etc.) belong in `helpers/article.ts` (`mapPropertyToArticle`, `mapPropertyDetailToArticle`, `mapXToComp`). Do not map listing display fields in routers.
 
 ### 4. Add router
 
 Create `server/routes/api.<name>.ts` (e.g. `api.soa.ts`):
 
 - Import `soa` from `server/soa/index.ts`
-- Import response mappers from the mapper helper
-- Define exported handlers: `fetch → mapXxxResponse(raw) → res.json(result)`
+- Define exported handlers: call `soa.<domain>.<function>`, then send the result
 - Register routes before any catch-all
 - Optional catch-all proxy for other paths (GET/POST/DELETE)
 - Add `router.use(express.json())` only if POST body parsing is needed
 
-Do **not** put `ensureArray`, `map*ToGeo`, or other mapping logic in the router. The router focuses on registering APIs and delegating to fetch + mapper.
+Do **not** put mapping logic in the router. It registers APIs and delegates to `soa.<domain>`.
 
 ### 5. Mount router
 
