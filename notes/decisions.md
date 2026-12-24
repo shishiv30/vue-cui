@@ -15,6 +15,7 @@ Newest first. Approval rule: team charter §9.
 - `APP_HOST` and `CDN_HOST`: the user sets them.
 - `docker-compose.yml` mounts the boundary folder read-only. Later: boundary files, images and CSVs are all kept in this repo; how is still to be discussed.
 - Unused files are deleted, but only after their replacement is complete. `_datetimepicker.scss` stays until time and datetime picking is built.
+- Kept on purpose although no page calls it: the browser state boundary cache (`client/src/utils/stateBoundary.ts`) and `/api/geo/state-boundaries`. A GPS point must always give at least the state.
 
 ## 2026-12-24: Team config names that no longer exist
 
