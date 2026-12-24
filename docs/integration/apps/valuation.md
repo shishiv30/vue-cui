@@ -28,11 +28,11 @@ The demo (WF-09) uses mock data and sample steps, so this choice does not block 
 - [ ] Address first, or type first
 - [ ] Which details to ask when we know nothing about the home
 - [ ] Text when no estimate exists
-- [ ] May we show a value when the upstream says no? Default: no
+- [ ] May we show a value when the upstream says no? Default: no. In the current data the upstream says no for all 126 listings checked, so the page is always empty
 
 ## Tasks
 
-| Task   | Do                                                  | Check                                 |
-| ------ | --------------------------------------------------- | ------------------------------------- |
-| APP-02 | Verify the value service. Write `docs/api/value.md` | Real answers recorded                 |
-| APP-03 | Adapter, route, JSON, steps                         | Workflow criteria pass with real data |
+| Task   | Do                                                                       | Check                                 |
+| ------ | ------------------------------------------------------------------------ | ------------------------------------- |
+| APP-02 | Verify the value service. Written: [home-value](../../api/home-value.md) | Real answers recorded                 |
+| APP-03 | Adapter, route, JSON, steps                                              | Workflow criteria pass with real data |
