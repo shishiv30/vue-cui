@@ -29,8 +29,8 @@ A phase is `accepted` only after the user signs off its criteria.
 | SOA-05 | Ignore files, `config.ts`, `client.ts`   | SOA-04              | done   |
 | SOA-06 | Move market, boundary, listing           | SOA-05              | done   |
 | SOA-07 | Our own values in filter, vocab, geo ids | SOA-06, LNK-02      | done   |
-| SOA-08 | Split mixed mappers                      | SOA-07              | todo   |
-| SOA-09 | Boundary test and CI                     | SOA-08              | todo   |
+| SOA-08 | Split mixed mappers                      | SOA-07              | done   |
+| SOA-09 | Boundary test and CI                     | SOA-08              | done   |
 | SOA-10 | Swap drill with a stub SOA               | SOA-09              | todo   |
 
 ## Phase 1b: Geo and links ([geo guide](../geo/guide.md), [link guide](../links/guide.md))
@@ -47,9 +47,9 @@ Runs beside Phase 1. Independent of login and workflow.
 | GEO-02 | Address to zip, city, county, state         | GEO-01                 | done   |
 | GEO-03 | Point to places by boundary                 | boundary files shipped | done   |
 | GEO-04 | `/api/geo/locate`, current location uses it | GEO-03                 | done   |
-| GEO-05 | Search text: typed points and addresses     | GEO-02, GEO-04         | todo   |
-| LNK-05 | `getReferenceLinks`                         | LNK-04, GEO-01         | todo   |
-| LNK-06 | Drill with a second content type            | LNK-05                 | todo   |
+| GEO-05 | Search text: typed points and addresses     | GEO-02, GEO-04         | done   |
+| LNK-05 | `getReferenceLinks`                         | LNK-04, GEO-01         | done   |
+| LNK-06 | Drill with a second content type            | LNK-05                 | done   |
 | GEO-06 | Check the geo reference against the code    | GEO-01 to GEO-05       | todo   |
 
 ## Phase 2: API base ([guide](../api/guide.md))
