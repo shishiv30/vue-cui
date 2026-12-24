@@ -121,9 +121,9 @@ test('grades: range, label, grade filter', () => {
 test('school article: grades in dict, link keeps the root filter', async () => {
 	const { mapSchoolToArticle } = await import('../helpers/article.ts');
 	const s = row({ id: '4819534', city: 'AUSTIN', state: 'TX', grades: 'PK-5' });
-	const a = mapSchoolToArticle(s, 'type=rental');
+	const a = mapSchoolToArticle(s, 'propertyStatus%5B%5D=rental');
 	assert.equal(a.fields.at(-1).value, 'Preschool, Kindergarten, Grade 1-5');
-	assert.match(a.href, /_school\?type=rental$/);
+	assert.match(a.href, /_school\/rentals$/);
 	assert.ok(!mapSchoolToArticle(s).href.includes('?'));
 });
 

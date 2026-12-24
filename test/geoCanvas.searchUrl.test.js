@@ -1,7 +1,7 @@
 /**
  * 500 generated queries in many formats (word order, casing, punctuation, number styles,
  * synonyms) → the search URL the canvas links to. Each case comes from a spec (place + filter);
- * the expected URL is the spec run through getQueryStringByFilter, so only the parser is tested.
+ * the expected URL is the status path word plus getQueryStringByFilter, so only the parser is tested.
  * Seeded: the same 500 queries every run.
  */
 import { test, before } from 'node:test';
@@ -131,8 +131,11 @@ function makeCase() {
 	if (casing < 0.15) q = q.toUpperCase();
 	else if (casing < 0.3) q = q.replace(/\b[a-z]/g, (c) => c.toUpperCase());
 	if (rand() < 0.1) q += pick(['?', '.', '!']);
-	const query = getQueryStringByFilter(filter);
-	return { q, url: `/property/${path}${query ? `?${query}` : ''}` };
+	// sold and rentals are a path word, the other filters the query
+	const { searchPropertyStatus, ...rest } = filter;
+	const word = { FOR_RENT: '/rentals', INACTIVE: '/sold' }[searchPropertyStatus] || '';
+	const query = getQueryStringByFilter(rest);
+	return { q, url: `/property/${path}${word}${query ? `?${query}` : ''}` };
 }
 
 const cases = [];

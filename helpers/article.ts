@@ -2,6 +2,8 @@ import { formatAddress, formatNumber } from './format';
 import { shortMoney } from './market.js';
 import { dateToString, durationText } from './datetime.js';
 import { geoDistance, getGeoDisplayText } from './geo.js';
+import { PROPERTY_FIELDS } from './filter';
+import { parseFilter } from './filterFormat';
 import { gradesLabel, schoolHref } from './schoolSearch';
 import type { SchoolRow } from './schoolSync';
 import {
@@ -473,14 +475,17 @@ export type SchoolLike = {
 /** School → no-photo article card. Address is the geo; name is the desc; district is the sub. */
 /** `filter`: a listing query ("rent" chip) the school link keeps. */
 export function mapSchoolToArticle(school: SchoolLike, filter = '') {
-	const page = school.city && school.state ? schoolHref(school as SchoolRow) : null;
+	const page =
+		school.city && school.state
+			? schoolHref(school as SchoolRow, parseFilter(PROPERTY_FIELDS, filter))
+			: null;
 	const rating = Number(school.rating) || 0;
 	const address = formatAddress(school.street, school.city, school.state, school.zip);
 	return {
 		title: address || school.name,
 		desc: address ? school.name : undefined,
 		sub: school.district_name || undefined,
-		href: page ? (filter ? `${page}?${filter}` : page) : undefined,
+		href: page || undefined,
 		score: rating > 0 ? `${rating}/10` : 'N/R',
 		scoreClass: rating > 0 ? `score-r${Math.min(9, Math.round(rating))}` : undefined,
 		// the horizontal card shows only the last field: grades

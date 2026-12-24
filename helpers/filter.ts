@@ -152,8 +152,8 @@ export function getFilterByDropdown(value: Record<string, string | string[]> = {
 	});
 }
 
-/** Search filter (SOA words) → values by key in our words. */
-function valuesByFilter(filter: Record<string, any>) {
+/** Search filter (SOA words) → values by key in our words: the `filter` of `buildLink`. */
+export function filterBySoa(filter: Record<string, any>) {
 	const source: Record<string, any> = filter && typeof filter === 'object' ? filter : {};
 	const offMarket = isOffMarket(source.searchPropertyStatus);
 	const values: Record<string, unknown> = {
@@ -184,7 +184,7 @@ function valuesByFilter(filter: Record<string, any>) {
  * @returns {Record<string, string | string[]>}
  */
 export function getQueryByFilter(filter: Record<string, any> = {}) {
-	return queryByFields(PROPERTY_FIELDS, valuesByFilter(filter));
+	return queryByFields(PROPERTY_FIELDS, filterBySoa(filter));
 }
 
 /**
@@ -192,7 +192,7 @@ export function getQueryByFilter(filter: Record<string, any> = {}) {
  * @returns {string}
  */
 export function getQueryStringByFilter(filter: Record<string, any> = {}) {
-	return formatFilter(PROPERTY_FIELDS, valuesByFilter(filter));
+	return formatFilter(PROPERTY_FIELDS, filterBySoa(filter));
 }
 
 export const FILTER_PROPERTY_TYPES = PROPERTY_TYPES;

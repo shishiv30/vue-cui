@@ -357,6 +357,7 @@ import {
 	readField,
 	type FilterLink,
 } from '../../../helpers/geoCanvas/filterLinks';
+import { filterQueryOf } from '../../../helpers/searchLink';
 import { geoPrior, rememberPick } from './geoCanvas/learn';
 import { tokenStats, type TokenStats } from './geoCanvas/tokens';
 import {
@@ -904,7 +905,7 @@ const machine = createQueryMachine({
 		found.forEach((m, i) => {
 			if (filterOf.has(m.geo.path)) return;
 			const geoLinks = buildFilterLinks(result, m.geo, profilesOf[i]);
-			const filterQuery = geoLinks.find((l) => l.href)?.href?.split('?')[1] || '';
+			const filterQuery = filterQueryOf(geoLinks.find((l) => l.href)?.href || '');
 			filterOf.set(m.geo.path, filterQuery);
 			schoolFilter.value ||= filterQuery;
 			// Only a POI or school was typed: its own links, no city search the user did not ask for.

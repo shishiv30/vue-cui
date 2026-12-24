@@ -5,6 +5,7 @@
 import marketText from '../data/comps/market.js';
 import { formatNumber, formatShortNumber } from './format';
 import { getPathByGeo } from './geo.js';
+import { buildLink } from './searchLink';
 
 /** Most local geo first: the section describes the first geo that has data. */
 const LISTS = [
@@ -79,7 +80,10 @@ export function mapMarket(raw: any, geo: Record<string, any>, path: string) {
 		[...text.matchAll(/\{(\w+)\}/g)].every(([, key]) => values[key]);
 	// Price links search the same geo the numbers describe.
 	const geoPath = geo?.state ? getPathByGeo({ ...geo, type: found.field }) : null;
-	const linkPath = geoPath ? `/property/${geoPath}` : path;
+	const priceHref = (max: number) =>
+		geoPath
+			? buildLink({ type: 'property', geo: { path: geoPath }, filter: { price: { max } } })
+			: `${path}?price=_${max}`;
 	return {
 		title: fill(marketText.title, values),
 		month: values.month,
@@ -90,7 +94,7 @@ export function mapMarket(raw: any, geo: Record<string, any>, path: string) {
 			const max = round2(listPrice * step);
 			return {
 				text: fill(marketText.priceLink, { price: shortMoney(max) }),
-				href: `${linkPath}?price=_${max}`,
+				href: priceHref(max),
 			};
 		}),
 		faq: marketText.faq

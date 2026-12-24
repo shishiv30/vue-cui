@@ -2,6 +2,8 @@
 import { foldGeoText, geoSlug, getSchoolPath } from './geo';
 import type { SchoolRow } from './schoolSync';
 import { PROXIMITY_CUES } from '../data/comps/geoCanvasVocab.js';
+import type { Filter } from './filterFormat';
+import { buildLink } from './searchLink';
 
 export type SchoolQuery = {
 	level?: string[];
@@ -257,11 +259,14 @@ export function searchSchools(
  * Listing page for a recommended school, searched by its school id (`/property/<st>/<city>/<id>_school`).
  * The server picks the search: a public school's attendance boundary, or homes within 5 mi of a
  * school without one (charter, private). No numeric id: homes in the school's city.
+ * `filter`: listing filters the search keeps.
  */
-export function schoolHref(r: SchoolRow): string | null {
+export function schoolHref(r: SchoolRow, filter: Filter = {}): string | null {
 	if (!r.city || !r.state) return null;
-	if (searchesBySchoolId(r)) return `/property/${getSchoolPath(r.id, r.city, r.state)}`;
-	return `/property/${r.state.toLowerCase()}/${geoSlug(r.city.replace(/\s+city$/i, '').trim())}`;
+	const path = searchesBySchoolId(r)
+		? getSchoolPath(r.id, r.city, r.state)
+		: `${r.state.toLowerCase()}/${geoSlug(r.city.replace(/\s+city$/i, '').trim())}`;
+	return buildLink({ type: 'property', geo: { path }, filter });
 }
 
 /** True when the school's link searches homes by its school id (numeric only: it goes in the URL). */

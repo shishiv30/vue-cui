@@ -1871,7 +1871,7 @@
 		"expected": [
 			{
 				"id": "sold",
-				"href": "/property/tx/austin?propertyStatus%5B%5D=sold"
+				"href": "/property/tx/austin/sold"
 			}
 		]
 	},
@@ -1901,7 +1901,7 @@
 		"expected": [
 			{
 				"id": "rent",
-				"href": "/property/tx/austin?propertyStatus%5B%5D=rental"
+				"href": "/property/tx/austin/rentals"
 			}
 		]
 	},
@@ -2042,7 +2042,7 @@
 			1,
 			"bed=3_&propertyStatus%5B%5D=rental"
 		],
-		"expected": "/property/search?ne=30.2817%2C-97.7263&sw=30.2527%2C-97.7599&zoom=15&poi%5B%5D=poi-1&bed=3_&propertyStatus%5B%5D=rental"
+		"expected": "/property/search/rentals?ne=30.2817%2C-97.7263&sw=30.2527%2C-97.7599&zoom=15&poi%5B%5D=poi-1&bed=3_"
 	},
 	{
 		"name": "poi: no id, string coords, small radius",
@@ -2143,7 +2143,7 @@
 			},
 			"propertyStatus%5B%5D=rental"
 		],
-		"expected": "/property/tx/austin/11_school?propertyStatus%5B%5D=rental"
+		"expected": "/property/tx/austin/11_school/rentals"
 	},
 	{
 		"name": "school card: no state",

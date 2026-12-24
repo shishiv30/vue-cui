@@ -50,6 +50,13 @@ export function buildLink(search: Search, types = CONTENT_TYPES): string {
 	return query ? `${path}?${query}` : path;
 }
 
+/** Filters of a search link as a query string, status included, no box. Not a link → ''. */
+export function filterQueryOf(href: string, types = CONTENT_TYPES): string {
+	const search = parseLink(href, types);
+	const fields = types.find((entry) => entry.type === search?.type)?.fields;
+	return search && fields ? formatFilter(fields, search.filter) : '';
+}
+
 function readItem(id: string) {
 	try {
 		return decodeURIComponent(id);
@@ -74,7 +81,7 @@ export function parseLink(url: string, types = CONTENT_TYPES): Search | null {
 		.replace(/^([a-z]+:)?\/\/[^/?#]*/i, '')
 		.match(/^([^?#]*)(?:\?([^#]*))?/) as RegExpMatchArray;
 	const [name, ...rest] = path.replace(/^\/|\/+$/g, '').split('/');
-	const type = types.find((entry) => entry.type === name);
+	const type = types.find((entry) => entry.type === name.toLowerCase());
 	if (!type) {
 		return null;
 	}
