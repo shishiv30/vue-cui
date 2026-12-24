@@ -1,5 +1,5 @@
 import type { Request } from 'express';
-import { logStep } from '../controllers/realestate.js';
+import { logStep } from './requestLog.js';
 import home from '../controllers/home.js';
 import trends from '../controllers/trends.js';
 import property from '../controllers/property.js';

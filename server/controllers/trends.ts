@@ -13,7 +13,7 @@ import { footerData } from '../page/footer.js';
 import { headerData } from '../page/header.js';
 import { pageContext } from '../page/pageContext.js';
 import { getMarketData } from '../routes/api.soa.market.js';
-import { logStep } from './realestate.js';
+import { logStep } from '../utils/requestLog.js';
 
 /** Nearby cities from local geo data only (never by id). Not in local data → []. */
 function nearbyGroups(geo) {

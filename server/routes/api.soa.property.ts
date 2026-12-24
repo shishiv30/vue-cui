@@ -1,7 +1,8 @@
 // @ts-nocheck
 import express from 'express';
 import config from '../config.js';
-import { fetchFromSoa, logStep } from '../controllers/realestate.js';
+import { fetchFromSoa } from '../controllers/realestate.js';
+import { logStep } from '../utils/requestLog.js';
 import { getLocalSchool } from '../utils/schoolRows.js';
 import { boundsAround } from '../../helpers/schoolSearch.js';
 import { KM_PER_MILE, geoSlug } from '../../helpers/geo.js';

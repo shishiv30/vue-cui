@@ -5,12 +5,8 @@
 import { afterEach, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import config from '../server/config.js';
-import {
-	fetchFromSoa,
-	getSoaLogs,
-	parseSoaText,
-	runWithSoaLogs,
-} from '../server/controllers/realestate.js';
+import { fetchFromSoa, parseSoaText } from '../server/controllers/realestate.js';
+import { getSoaLogs, runWithSoaLogs } from '../server/utils/requestLog.js';
 import {
 	getNearbyForSaleHouseByLocation,
 	getNearbySoldHouseByLocation,

@@ -4,7 +4,7 @@ import { CsvTable, readCell } from '../../helpers/geoSync.js';
 import { SCHOOL_COLUMNS, type SchoolRow } from '../../helpers/schoolSync.js';
 import { akaById, parseEnrich } from '../../helpers/enrichSchema.js';
 import { readEnrichText } from './enrichText.js';
-import { logStep } from '../controllers/realestate.js';
+import { logStep } from './requestLog.js';
 
 const ROOT = path.join(process.cwd(), 'data/schools');
 const byState = new Map<string, SchoolRow[]>();

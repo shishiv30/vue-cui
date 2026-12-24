@@ -2,7 +2,7 @@
 import express from 'express';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { logStep } from '../controllers/realestate.js';
+import { logStep } from '../utils/requestLog.js';
 import { COOKIE, adminEnabled, cookieValue, isAdmin, safeEqual } from '../geoCanvas/adminAuth.js';
 import { broadcast } from '../geoCanvas/adminSocket.js';
 import { notFixedReason, queryKey, toCase } from '../../helpers/geoCanvas/feedback.js';

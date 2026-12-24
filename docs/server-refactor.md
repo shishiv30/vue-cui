@@ -49,7 +49,7 @@ Current Vue pages still read the flat property state (`title`, `articles`, `deta
   - `uiPayloadToPayload` — request payload to the upstream payload
   - `apiDataToUiData` — upstream body to the page slice of `uiData`
 - Each API module has a comment that matches its Swagger docs.
-- In dev, log the curl and the raw response. SOA curls already collect on the request via `runWithSoaLogs` in `server/controllers/realestate.ts`.
+- In dev, log the curl and the raw response. SOA curls already collect on the request via `runWithSoaLogs` in `server/utils/requestLog.ts`.
 
 ## Controller configuration
 
@@ -63,7 +63,7 @@ Changes from that contract:
 
 ## Logging
 
-Each step (payload, each API call, each mapper, SSR) writes a log line with a request id and the step name. In dev the line includes the step detail. `logStep` in `server/controllers/realestate.ts` writes onto the same async store as SOA curls. `loadClassified` in `server/utils/propertyPageState.ts` logs `property.payload`, `property.get`, and `property.page`.
+Each step (payload, each API call, each mapper, SSR) writes a log line with a request id and the step name. In dev the line includes the step detail. `logStep` in `server/utils/requestLog.ts` writes onto the same async store as SOA curls. `loadClassified` in `server/utils/propertyPageState.ts` logs `property.payload`, `property.get`, and `property.page`.
 
 ## Sequence
 

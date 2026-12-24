@@ -3,7 +3,7 @@ import express from 'express';
 import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { logStep } from '../controllers/realestate.js';
+import { logStep } from '../utils/requestLog.js';
 import { validateFeedback } from '../../helpers/geoCanvas/feedback.js';
 import { feedbackBuffer, startFeedbackBuffer } from '../geoCanvas/feedbackBuffer.js';
 import { MINUTE_MS } from '../../helpers/time.js';

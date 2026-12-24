@@ -22,7 +22,7 @@ import { packVersion } from './routes/api.js';
 import { attachAdminSocket } from './geoCanvas/adminSocket.js';
 import { ENGINE as FEEDBACK_ENGINE } from './routes/api.geoCanvasFeedback.js';
 import swaggerSpec from './swaggerConfig.js';
-import { runWithSoaLogs } from './controllers/realestate.js';
+import { runWithSoaLogs } from './utils/requestLog.js';
 import {
 	loadHomePageState,
 	loadPropertySearchPageState,

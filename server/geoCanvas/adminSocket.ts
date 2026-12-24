@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { WebSocketServer } from 'ws';
-import { logStep } from '../controllers/realestate.js';
+import { logStep } from '../utils/requestLog.js';
 import { isAdmin } from './adminAuth.js';
 import { feedbackBuffer } from './feedbackBuffer.js';
 import { readRecords, summarize } from './feedbackStore.js';
