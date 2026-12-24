@@ -19,6 +19,8 @@ export default defineConfig({
 				'client/src/components/Chart.vue',
 				'client/src/components/chartModel.ts',
 				'client/src/components/Checkbox.vue',
+				'client/src/components/DatePicker.vue',
+				'client/src/components/datePickerModel.ts',
 				'client/src/components/Donut.vue',
 				'client/src/components/donutModel.ts',
 				'client/src/components/DropdownCheckbox.vue',
