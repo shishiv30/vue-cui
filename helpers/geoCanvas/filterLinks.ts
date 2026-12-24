@@ -1,10 +1,11 @@
 /**
- * Bench dimensions + the resolved geo → reference filter links: /property/<geo path>?<query>, the
- * query built by helpers/filter.ts getQueryStringByFilter (getFilterByQuery reads it back).
+ * Bench dimensions + the resolved geo → reference filter links, written by helpers/searchLink.ts
+ * buildLink (parseLink reads them back).
  * Only a dimension with a real listing filter becomes a link; "high home value" becomes a price
  * filter only when the geo profile has the median to compare with. Nothing is made up.
  */
-import { getQueryStringByFilter } from '../filter';
+import { filterBySoa } from '../filter';
+import { buildLink } from '../searchLink';
 import { geoLabel, type Parsed } from './extract';
 import type { GeoItem } from '../geoQuery';
 
@@ -34,13 +35,9 @@ function levelOf(parsed: Parsed, metricStart: number): 'high' | 'low' | null {
 
 export function buildFilterLinks(parsed: Parsed, geo: GeoRef | null, profile?: any): FilterLink[] {
 	if (!geo) return [];
-	// Listing page: /property/<geo path>?<filter query> (helpers/filter.ts reads it back).
-	const base = `/property/${geo.path}`;
 	const place = geoLabel(geo);
-	const href = (filter: Record<string, unknown>) => {
-		const query = getQueryStringByFilter(filter);
-		return query ? `${base}?${query}` : base;
-	};
+	const href = (filter: Record<string, unknown>) =>
+		buildLink({ type: 'property', geo: { path: geo.path }, filter: filterBySoa(filter) });
 	const links: FilterLink[] = [];
 	const all: Record<string, any> = {};
 	for (const chip of parsed.chips.filter((c) => !c.supersededBy)) {
@@ -106,6 +103,6 @@ export function buildFilterLinks(parsed: Parsed, geo: GeoRef | null, profile?: a
 	if (actionable.length > 1) {
 		links.unshift({ id: 'all', label: `${place} · all filters`, href: href(all) });
 	}
-	if (!links.length) links.push({ id: 'base', label: `${place} · homes`, href: base });
+	if (!links.length) links.push({ id: 'base', label: `${place} · homes`, href: href({}) });
 	return links;
 }

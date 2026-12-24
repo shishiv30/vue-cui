@@ -1,7 +1,10 @@
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildLink, CONTENT_TYPES, parseLink } from '../helpers/searchLink.ts';
+import { buildLink, CONTENT_TYPES, filterQueryOf, parseLink } from '../helpers/searchLink.ts';
+import { buildFilterLinks } from '../helpers/geoCanvas/filterLinks.ts';
+import { poiHref } from '../helpers/poiSearch.ts';
+import { mapSchoolToArticle } from '../helpers/article.ts';
 import { PROPERTY_FIELDS } from '../helpers/filter.ts';
 import { getGeoByPath } from '../helpers/geo.ts';
 
@@ -131,6 +134,10 @@ describe('reading', () => {
 		]) {
 			assert.deepEqual(parseLink(url), search, url);
 		}
+	});
+	test('the type name is read in any case', () => {
+		assert.deepEqual(parseLink('/Property/tx/austin'), parseLink('/property/tx/austin'));
+		assert.equal(buildLink(parseLink('/PROPERTY/search/SOLD')), '/property/search/sold');
 	});
 	test('the path word wins; a query status is read when the path has none', () => {
 		const read = (url) => parseLink(url).filter.propertyStatus;
@@ -270,5 +277,40 @@ test('random round trip', () => {
 		}
 		if (random() < 0.5) search.box = box();
 		roundTrip(search);
+	}
+});
+
+test('filterQueryOf: a filter link keeps its status on the POI and school links', () => {
+	const austin = { name: 'Austin', state: 'TX', path: 'tx/austin', type: 'city' };
+	const link = (...filters) => {
+		const chips = filters.map((filter, i) => ({
+			id: `c${i}`,
+			label: `c${i}`,
+			start: i,
+			dimension: { type: 'filter', filter },
+		}));
+		return buildFilterLinks({ chips }, austin)[0].href;
+	};
+	const sold = { searchPropertyStatus: 'INACTIVE' };
+	const school = { id: '11', name: 'Elsa', city: 'Austin', state: 'TX' };
+	for (const [href, word, filter] of [
+		[link(sold), 'sold', { propertyStatus: 'sold' }],
+		[link({ searchPropertyStatus: 'FOR_RENT' }), 'rentals', { propertyStatus: 'rental' }],
+		[
+			link(sold, { minBed: 3 }, { maxPrice: 500000 }),
+			'sold',
+			{ propertyStatus: 'sold', bed: { min: 3 }, price: { max: 500000 } },
+		],
+	]) {
+		const query = filterQueryOf(href);
+		const poi = poiHref({ id: 'p1', lat: 30.27, lng: -97.74 }, 3, query);
+		const card = mapSchoolToArticle(school, query).href;
+		assert.ok(poi.startsWith(`/property/search/${word}?`), poi);
+		assert.equal(card.split('?')[0], `/property/tx/austin/11_school/${word}`);
+		assert.deepEqual(parseLink(poi).filter, { poi: ['p1'], ...filter });
+		assert.deepEqual(parseLink(card).filter, filter);
+	}
+	for (const href of [link(), '/property/tx/austin?zoom=13', '/geo?bed=3_', '']) {
+		assert.equal(filterQueryOf(href), '', href);
 	}
 });

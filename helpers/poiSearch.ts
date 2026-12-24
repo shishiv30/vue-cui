@@ -8,7 +8,9 @@ import {
 import { editDistance } from './editDistance';
 import { boundsAround } from './schoolSearch';
 import type { PoiRow } from './poiSync';
-import { mapCoordsQuery } from './url';
+import { PROPERTY_FIELDS } from './filter';
+import { parseFilter } from './filterFormat';
+import { buildLink } from './searchLink';
 import { KM_PER_MILE, foldGeoText, geoDistance, milesBetween, titleCase } from './geo';
 import { WORD_NUMBERS, TRAVEL_CUES } from '../data/comps/geoCanvasVocab.js';
 import { proximityHits, type ProxHit } from './geoCanvas/proximity';
@@ -491,7 +493,7 @@ export function poiCenter(
 
 /**
  * Home search around a POI: the box of `miles` around it (`/property/search?ne&sw&zoom`), with the
- * listing filters of the query (`filterQuery`, a query string).
+ * listing filters of the query (`filterQuery`, a query string; a status goes into the path).
  */
 export function poiHref(
 	p: { id?: string; lat: string | number; lng: string | number },
@@ -502,10 +504,11 @@ export function poiHref(
 	const lng = Number(p.lng);
 	const [south, west, north, east] = boundsAround(lat, lng, miles * KM_PER_MILE);
 	const zoom = Math.max(6, Math.min(16, Math.round(15 - Math.log2(Math.max(miles, 0.5)))));
-	const q = mapCoordsQuery({ ne: { lat: north, lng: east }, sw: { lat: south, lng: west } }, zoom);
+	const filter = parseFilter(PROPERTY_FIELDS, filterQuery);
 	// `poi[]`: the search page pins the POI and names it in the heading
-	const area = new URLSearchParams({ ...q, ...(p.id && { 'poi[]': p.id }) });
-	return `/property/search?${area}${filterQuery && `&${filterQuery}`}`;
+	if (p.id) filter.poi = [p.id];
+	const box = { ne: { lat: north, lng: east }, sw: { lat: south, lng: west }, zoom };
+	return buildLink({ type: 'property', roam: true, box, filter });
 }
 
 /** Chip label: "Near Google · 3 mi", "Near Gyms / Parks · 1 mi". */

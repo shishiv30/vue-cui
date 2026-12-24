@@ -1,3 +1,4 @@
+import { PROPERTY_FIELDS } from '../filter';
 import { cleanGeoPath } from '../geo.js';
 /**
  * Shared property SPA URL patterns for server routes and client Router.
@@ -113,7 +114,12 @@ export function geoPathFromPath(pathname: string) {
 }
 
 /** Listing status in the path: for sale `''`, sold `/sold`, rental `/rentals`. Keys match `propertyStatus[]`. */
-export const STATUS_PATH: Record<string, string> = { sold: '/sold', rental: '/rentals' };
+export const STATUS_PATH: Record<string, string> = Object.fromEntries(
+	Object.entries(PROPERTY_FIELDS.find((field) => field.inPath)!.inPath!).map(([status, word]) => [
+		status,
+		`/${word}`,
+	]),
+);
 
 /** `ca/sf/sold` → `{ geoPath: 'ca/sf', status: 'sold' }`. */
 export function splitStatusFromGeoPath(geoPath: string) {
