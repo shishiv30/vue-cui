@@ -68,9 +68,9 @@ function handleSoaError(res, error) {
  *     tags:
  *       - SOA Property
  */
-async function getPropertyByPathHandler(req, res) {
+async function searchPropertyByPathHandler(req, res) {
 	try {
-		sendJson(res, await soa.listing.getPropertyByPath(req.query));
+		sendJson(res, await soa.listing.searchPropertyByPath(req.query));
 	} catch (error) {
 		handleSoaError(res, error);
 	}
@@ -145,10 +145,10 @@ async function getPropertyByPathHandler(req, res) {
  *     tags:
  *       - SOA Property
  */
-async function getPropertyHistoryByIdHandler(req, res) {
+async function searchPropertyHistoryByIdHandler(req, res) {
 	try {
 		const prId = req.params.prId ?? req.query.prId;
-		sendJson(res, await soa.listing.getPropertyHistoryById(prId, req.query));
+		sendJson(res, await soa.listing.searchPropertyHistoryById(prId, req.query));
 	} catch (error) {
 		handleSoaError(res, error);
 	}
@@ -219,10 +219,10 @@ async function getPropertyHistoryByIdHandler(req, res) {
  *     tags:
  *       - SOA Property
  */
-async function getPropertyListingInfoByIdHandler(req, res) {
+async function searchPropertyListingInfoByIdHandler(req, res) {
 	try {
 		const propertyId = req.params.propertyId ?? req.query.propertyId;
-		sendJson(res, await soa.listing.getPropertyListingInfoById(propertyId, req.query));
+		sendJson(res, await soa.listing.searchPropertyListingInfoById(propertyId, req.query));
 	} catch (error) {
 		handleSoaError(res, error);
 	}
@@ -280,12 +280,12 @@ async function getPropertyListingInfoByIdHandler(req, res) {
  *     tags:
  *       - SOA Property
  */
-async function searchHouseHandler(req, res) {
+async function searchHousesByGeoHandler(req, res) {
 	try {
 		const body = req.body && typeof req.body === 'object' ? req.body : {};
 		const geo = body.geo && typeof body.geo === 'object' ? body.geo : body;
 		const filter = body.filter && typeof body.filter === 'object' ? body.filter : null;
-		sendJson(res, await soa.listing.searchHouseBySoa(geo, filter, req.query));
+		sendJson(res, await soa.listing.searchHousesByGeo(geo, filter, req.query));
 	} catch (error) {
 		handleSoaError(res, error);
 	}
@@ -331,9 +331,9 @@ async function searchHouseHandler(req, res) {
  *     tags:
  *       - SOA Property
  */
-async function getNearbyForSaleHouseByLocationHandler(req, res) {
+async function searchNearbyHousesByPointHandler(req, res) {
 	try {
-		sendJson(res, await soa.listing.getNearbyForSaleHouseByLocation(req.query));
+		sendJson(res, await soa.listing.searchNearbyHousesByPoint(req.query));
 	} catch (error) {
 		handleSoaError(res, error);
 	}
@@ -375,21 +375,21 @@ async function getNearbyForSaleHouseByLocationHandler(req, res) {
  *     tags:
  *       - SOA Property
  */
-async function getNearbySoldHouseByLocationHandler(req, res) {
+async function searchNearbySoldHousesByPointHandler(req, res) {
 	try {
-		sendJson(res, await soa.listing.getNearbySoldHouseByLocation(req.query));
+		sendJson(res, await soa.listing.searchNearbySoldHousesByPoint(req.query));
 	} catch (error) {
 		handleSoaError(res, error);
 	}
 }
 
-router.get('/getPropertyByPath', getPropertyByPathHandler);
-router.get('/getPropertyHistoryById', getPropertyHistoryByIdHandler);
-router.get('/getPropertyHistoryById/:prId', getPropertyHistoryByIdHandler);
-router.get('/getPropertyListingInfoById', getPropertyListingInfoByIdHandler);
-router.get('/getPropertyListingInfoById/:propertyId', getPropertyListingInfoByIdHandler);
-router.post('/searchHouse', searchHouseHandler);
-router.get('/getNearbyForSaleHouseByLocation', getNearbyForSaleHouseByLocationHandler);
-router.get('/getNearbySoldHouseByLocation', getNearbySoldHouseByLocationHandler);
+router.get('/getPropertyByPath', searchPropertyByPathHandler);
+router.get('/getPropertyHistoryById', searchPropertyHistoryByIdHandler);
+router.get('/getPropertyHistoryById/:prId', searchPropertyHistoryByIdHandler);
+router.get('/getPropertyListingInfoById', searchPropertyListingInfoByIdHandler);
+router.get('/getPropertyListingInfoById/:propertyId', searchPropertyListingInfoByIdHandler);
+router.post('/searchHouse', searchHousesByGeoHandler);
+router.get('/getNearbyForSaleHouseByLocation', searchNearbyHousesByPointHandler);
+router.get('/getNearbySoldHouseByLocation', searchNearbySoldHousesByPointHandler);
 
 export default router;

@@ -215,10 +215,10 @@ test('replay marks same / changed; promote builds cases; review heuristics', asy
 	// Fake index-free replay: extractQuery without geo still yields a result to compare.
 	const r1 = { ...rec('1', undefined, 'bad', 'homes'), output: out('x/y') };
 	const none = {
-		findGeo: () => null,
-		findSchool: async () => undefined,
-		anchorPlace: async () => null,
-		locate: async () => null,
+		searchGeoByText: () => null,
+		searchSchoolByName: async () => undefined,
+		searchGeoByPoiName: async () => null,
+		searchUserGeo: async () => null,
 	};
 	const [row] = await replayRecords([r1], undefined, none);
 	assert.equal(row.status, 'changed');

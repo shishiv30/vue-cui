@@ -2,6 +2,13 @@
 
 Newest first. Approval rule: team charter §9.
 
+## 2026-12-24: Function names
+
+- Status: approved by the user (in chat) and applied to `.claude/rules/project-standards.md`.
+- Queries are `searchYYYByXXX`, mappings are `getYYYByXXX` (`YYY` output, `XXX` input). More rules only when a problem shows the need.
+- Two functions that want the same name: check for a redundant definition first.
+- Existing query functions are renamed now. Existing mappings with other verbs (`toX`, `mapX`, `parseX`, `buildX`) are renamed bit by bit, when their file is changed for another reason (user, 2026-12-24).
+
 ## 2026-12-24: User decisions after the integration work
 
 - Sessions stay in the server's memory: one machine, no load balancer. A restart signs everyone out. API-05 waits until there is more than one machine.

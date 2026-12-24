@@ -13,7 +13,7 @@ import {
 	isBoundaryRings,
 	toPageGeo,
 } from '../../helpers/geo.js';
-import { nearestGeo } from '../../helpers/geoQuery.js';
+import { searchNearestGeoByPoint } from '../../helpers/geoQuery.js';
 import { decodePolylines } from '../../helpers/polyline.js';
 import { inRing } from '../../helpers/stateBoundary.js';
 import type { Geo } from '../../helpers/types/geo.js';
@@ -120,7 +120,7 @@ export function toPoint(query: { lat?: unknown; lng?: unknown }) {
 	return lat === null || lng === null ? null : { lat, lng };
 }
 
-/** A locator over one boundary folder. The app uses `locateGeo`. */
+/** A locator over one boundary folder. The app uses `searchGeoByPoint`. */
 export function createLocator(dir: string) {
 	const shapes = new Map<string, Promise<Ring[]>>();
 	let building: Promise<void> | null = null;
@@ -183,7 +183,7 @@ export function createLocator(dir: string) {
 	}
 
 	/** The smallest shape of one kind holding the point. */
-	async function smallest(entries: Entry[], lat: number, lng: number) {
+	async function searchSmallestRecordByPoint(entries: Entry[], lat: number, lng: number) {
 		let best: any = null;
 		let bestArea = Infinity;
 		for (const { key, record, box } of entries) {
@@ -200,9 +200,9 @@ export function createLocator(dir: string) {
 	}
 
 	/** Nearest centers: the answer when no boundary holds the point, or none is indexed yet. */
-	function nearest(data: any, lat: number, lng: number) {
+	function searchNearestRecordsByPoint(data: any, lat: number, lng: number) {
 		const search = getGeoIndex();
-		const near = search && nearestGeo(search, lat, lng);
+		const near = search && searchNearestGeoByPoint(search, lat, lng);
 		if (!near) return null;
 		const record = (kind: Kind, itemPath?: string) =>
 			data[kind].find((item: any) => item.path === itemPath);
@@ -230,17 +230,17 @@ export function createLocator(dir: string) {
 	}
 
 	/** Null off the map, or before the geo data is loaded. Never waits for the index. */
-	async function locate(lat: number, lng: number): Promise<Located | null> {
+	async function search(lat: number, lng: number): Promise<Located | null> {
 		const data = getGeoData();
 		if (!data || !Number.isFinite(lat) || !Number.isFinite(lng)) return null;
 		void warm();
 		let records: Partial<Record<Kind, any>> = {};
 		for (const kind of built ? KINDS : []) {
-			records[kind] = await smallest(built![kind], lat, lng);
+			records[kind] = await searchSmallestRecordByPoint(built![kind], lat, lng);
 		}
 		const exact = KINDS.some((kind) => records[kind]);
 		if (!exact) {
-			const near = nearest(data, lat, lng);
+			const near = searchNearestRecordsByPoint(data, lat, lng);
 			if (!near) return null;
 			records = near;
 		}
@@ -254,7 +254,7 @@ export function createLocator(dir: string) {
 		return best ? { ...places, best, exact } : null;
 	}
 
-	return Object.assign(locate, { warm });
+	return Object.assign(search, { warm });
 }
 
-export const locateGeo = createLocator(config.geoBoundaryDir);
+export const searchGeoByPoint = createLocator(config.geoBoundaryDir);

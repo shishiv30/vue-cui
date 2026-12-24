@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { findAddress } from '../server/utils/addressMatch.ts';
+import { searchAddressByStreet } from '../server/utils/addressMatch.ts';
 import { streetKey } from '../helpers/geoCanvas/typedPlace.ts';
 
 test('street spellings and suites are equal', () => {
@@ -8,9 +8,12 @@ test('street spellings and suites are equal', () => {
 });
 
 test('a street needs its house number and a zip or city with state', () => {
-	assert.equal(findAddress({ street: 'Guadalupe St', zip: '78705' }), null);
-	assert.equal(findAddress({ street: '2026 Guadalupe St' }), null);
-	assert.equal(findAddress({ street: '2026 Guadalupe St', city: 'Austin' }), null);
-	assert.equal(findAddress({ street: '2026 Guadalupe St', zip: '78701' }), null);
-	assert.equal(findAddress({ street: '2026 Guadalupe St', zip: '78705' }).zipcode, '78705');
+	assert.equal(searchAddressByStreet({ street: 'Guadalupe St', zip: '78705' }), null);
+	assert.equal(searchAddressByStreet({ street: '2026 Guadalupe St' }), null);
+	assert.equal(searchAddressByStreet({ street: '2026 Guadalupe St', city: 'Austin' }), null);
+	assert.equal(searchAddressByStreet({ street: '2026 Guadalupe St', zip: '78701' }), null);
+	assert.equal(
+		searchAddressByStreet({ street: '2026 Guadalupe St', zip: '78705' }).zipcode,
+		'78705',
+	);
 });

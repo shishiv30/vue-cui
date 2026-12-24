@@ -84,8 +84,14 @@ describe('SOA swap drill', () => {
 
 	test('the stub has every job the app calls', () => {
 		const jobs = {
-			listing: ['search', 'getListing', 'getHistory', 'getNearby', 'getNearbySold'],
-			market: ['getMarketData'],
+			listing: [
+				'searchListingsByGeo',
+				'searchListingById',
+				'searchHistoryById',
+				'searchNearbyByPoint',
+				'searchNearbySoldByPoint',
+			],
+			market: ['searchMarketByGeo'],
 		};
 		for (const [domain, names] of Object.entries(jobs)) {
 			for (const job of names) assert.equal(typeof stub[domain][job], 'function', job);

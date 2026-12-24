@@ -31,15 +31,15 @@ Tested by the swap drill (SOA-10): `test/soa.swap.test.js` runs search, detail, 
 
 ### What a new adapter must keep
 
-| Job                                 | Rule                                                                                                                              |
-| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Every listing                       | Give `ListingFacts` to `buildListing` (`helpers/listing.ts`). Labels, area and geo are computed there                             |
-| `listingStatus.name`, `listingType` | Our values (`helpers/types/listing.ts`). Translate the vendor's enums                                                             |
-| `listing.search` for a school       | Call `withSchool(geo)` (`server/utils/schoolPlace.ts`): the page reads `geo.poi` and `geo.poiBoundaryKey`. No school: no listings |
-| `listing.search`                    | null when the call failed. No rows: `totalCount` 0                                                                                |
-| `listing.fromSoaFilter`             | Keep it: stored geo canvas feedback holds the first upstream's words                                                              |
-| `value.getValue`                    | Ask the permission first; never fetch a number that may not be shown                                                              |
-| `/api/soa/property/*` (public, raw) | Its contract is the old upstream's. It changes with the vendor, or is removed (business decision)                                 |
+| Job                                        | Rule                                                                                                                              |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| Every listing                              | Give `ListingFacts` to `buildListing` (`helpers/listing.ts`). Labels, area and geo are computed there                             |
+| `listingStatus.name`, `listingType`        | Our values (`helpers/types/listing.ts`). Translate the vendor's enums                                                             |
+| `listing.searchListingsByGeo` for a school | Call `withSchool(geo)` (`server/utils/schoolPlace.ts`): the page reads `geo.poi` and `geo.poiBoundaryKey`. No school: no listings |
+| `listing.searchListingsByGeo`              | null when the call failed. No rows: `totalCount` 0                                                                                |
+| `listing.fromSoaFilter`                    | Keep it: stored geo canvas feedback holds the first upstream's words                                                              |
+| `value.searchValueById`                    | Ask the permission first; never fetch a number that may not be shown                                                              |
+| `/api/soa/property/*` (public, raw)        | Its contract is the old upstream's. It changes with the vendor, or is removed (business decision)                                 |
 
 ### Outside `server/soa/`, expected to change
 

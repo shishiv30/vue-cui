@@ -5,7 +5,7 @@ export type GeoKind =
 /**
  * The one geo object of a page (`data.geo` in the page model, `store.geo` on the client).
  * Built only by `toPageGeo` (helpers/geo.ts); the breadcrumb is rendered from it.
- * Upstream ids stay server-side (`getGeoIds`).
+ * Upstream ids stay server-side (`searchGeoIdsByGeo`).
  */
 export type Geo = {
 	type: GeoKind;

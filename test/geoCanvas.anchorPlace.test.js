@@ -10,7 +10,7 @@ before(async () => {
 	lookups = loadLookups(index);
 });
 
-const at = (city) => ({ ...lookups, locate: async () => lookups.findGeo(city) });
+const at = (city) => ({ ...lookups, searchUserGeo: async () => lookups.searchGeoByText(city) });
 
 // Feedback 2026-12-21: "office" was read as a town, so the workplace never searched.
 test('workplace: "lower office" is an anchor, never a town named Office', async () => {

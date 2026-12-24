@@ -78,14 +78,14 @@ address / school -> zipcode      -> city -> county -> state
                  -> neighborhood -> city
 ```
 
-`geoAt(geo, 'city')` returns the parent of that kind, or `null`. It reads the geo's own fields first, then local data, then its point. It only goes up: a city cannot become an address.
+`searchParentByGeo(geo, 'city')` returns the parent of that kind, or `null`. It reads the geo's own fields first, then local data, then its point. It only goes up: a city cannot become an address.
 
 A zip can cover several cities. For an address, use the city in the address, not the main city of the zip.
 
 ## From a point to its places
 
 ```ts
-locateGeo(lat, lng): Promise<{
+searchGeoByPoint(lat, lng): Promise<{
 	state, county, city, zipcode, neighborhood; // each Geo | null
 	best: Geo; //                                  smallest useful: zip, else city, county, state
 	exact: boolean; //                             false when found by distance
@@ -98,11 +98,11 @@ locateGeo(lat, lng): Promise<{
 4. No city: that is a real answer, the point is outside every city. Keep `city: null`; zip and county still answer.
 5. No boundary at all, or the index is not built yet: use the nearest center, with `exact: false`.
 
-Where it runs: on the server (`server/utils/locateGeo.ts`). The boundary files are about 72k files, 280 MB. Only their outer boxes stay in memory, built in the background at startup; a shape is read when needed. The browser asks `/api/geo/locate` and falls back to the nearest center offline. Deploying the files: [geo-boundary.md](../../api/geo-boundary.md#deploy).
+Where it runs: on the server (`server/utils/searchGeoByPoint.ts`). The boundary files are about 72k files, 280 MB. Only their outer boxes stay in memory, built in the background at startup; a shape is read when needed. The browser asks `/api/geo/locate` and falls back to the nearest center offline. Deploying the files: [geo-boundary.md](../../api/geo-boundary.md#deploy).
 
 ### Why not the nearest center
 
-Measured before the build. `nearestGeo` takes the closest center point. A big place loses to a small neighbor. Measured on 2026-12-23 with every 10th Texas school (1,296 points):
+Measured before the build. `searchNearestGeoByPoint` takes the closest center point. A big place loses to a small neighbor. Measured on 2026-12-23 with every 10th Texas school (1,296 points):
 
 | Question                                           | Nearest center | Boundary    |
 | -------------------------------------------------- | -------------- | ----------- |

@@ -8,7 +8,7 @@ import {
 	unpackSchoolRows,
 	SCHOOL_COLUMNS,
 } from '../helpers/schoolSync.ts';
-import { filterSchools } from '../helpers/schoolSearch.ts';
+import { searchSchoolsByQuery } from '../helpers/schoolSearch.ts';
 
 const ccd = {
 	ncessch: '440000300121',
@@ -69,8 +69,11 @@ test('pack round trip and filter', () => {
 	const back = unpackSchoolRows(packed);
 	assert.deepEqual(back, rows);
 	assert.ok(schoolsToCsv(rows).startsWith('"id","nces_id"'));
-	assert.equal(filterSchools(back, { level: ['high'], bounds: [41, -72, 42, -71] }).length, 1);
-	assert.equal(filterSchools(back, { minRating: 5 }).length, 0);
+	assert.equal(
+		searchSchoolsByQuery(back, { level: ['high'], bounds: [41, -72, 42, -71] }).length,
+		1,
+	);
+	assert.equal(searchSchoolsByQuery(back, { minRating: 5 }).length, 0);
 });
 
 test('CSV formula guard: text cells guarded, numbers kept, round trip clean', async () => {
@@ -97,17 +100,91 @@ test('mergeNces: ours stays, NCES fixes address and far coords, adds new rows', 
 	const { mergeNces, emptySchool: empty } = await import('../helpers/schoolSync.ts');
 	const r = (o) => ({ ...empty(), ...o });
 	const ours = [
-		r({ id: 'soa-1', soa_id: '1', name: 'St. Mary School', street: '1 Main St', city: 'Ames', zip: '50010', lat: '42', lng: '-93', grades: 'PK-8', level: 'combined', source: 'soa' }),
-		r({ id: '200', nces_id: '200', name: 'Same Elementary', street: '5 Oak Avenue', city: 'Ames', zip: '50010', lat: '42', lng: '-93', grades: 'K-5', level: 'elementary', source: 'ccd' }),
+		r({
+			id: 'soa-1',
+			soa_id: '1',
+			name: 'St. Mary School',
+			street: '1 Main St',
+			city: 'Ames',
+			zip: '50010',
+			lat: '42',
+			lng: '-93',
+			grades: 'PK-8',
+			level: 'combined',
+			source: 'soa',
+		}),
+		r({
+			id: '200',
+			nces_id: '200',
+			name: 'Same Elementary',
+			street: '5 Oak Avenue',
+			city: 'Ames',
+			zip: '50010',
+			lat: '42',
+			lng: '-93',
+			grades: 'K-5',
+			level: 'elementary',
+			source: 'ccd',
+		}),
 		r({ id: '300', nces_id: '300', name: 'Only Ours', source: 'soa' }),
 	];
 	const nces = [
-		r({ id: '900', nces_id: '900', name: 'ST MARY SCHOOL', street: '2 ELM ST', city: 'ANKENY', zip: '50010', lat: '42.5', lng: '-93', grades: 'K-8', level: 'elementary', mode: 'private', source: 'nces-pss', state: 'IA' }),
-		r({ id: '200', nces_id: '200', name: 'SAME ELEM SCH', street: '5 Oak Ave', city: 'Ames', zip: '50010', lat: '42.0001', lng: '-93', grades: 'K-6', source: 'nces-ccd', state: 'IA' }),
-		r({ id: '400', nces_id: '400', name: 'New School', lat: '41', lng: '-92', source: 'nces-ccd', state: 'IA' }),
+		r({
+			id: '900',
+			nces_id: '900',
+			name: 'ST MARY SCHOOL',
+			street: '2 ELM ST',
+			city: 'ANKENY',
+			zip: '50010',
+			lat: '42.5',
+			lng: '-93',
+			grades: 'K-8',
+			level: 'elementary',
+			mode: 'private',
+			source: 'nces-pss',
+			state: 'IA',
+		}),
+		r({
+			id: '200',
+			nces_id: '200',
+			name: 'SAME ELEM SCH',
+			street: '5 Oak Ave',
+			city: 'Ames',
+			zip: '50010',
+			lat: '42.0001',
+			lng: '-93',
+			grades: 'K-6',
+			source: 'nces-ccd',
+			state: 'IA',
+		}),
+		r({
+			id: '400',
+			nces_id: '400',
+			name: 'New School',
+			lat: '41',
+			lng: '-92',
+			source: 'nces-ccd',
+			state: 'IA',
+		}),
 		r({ id: '500', nces_id: '500', name: 'No Coords', source: 'nces-ccd', state: 'IA' }),
-		r({ id: '600', nces_id: '600', name: 'Guam School', lat: '13', lng: '144', source: 'nces-ccd', state: 'GU' }),
-		r({ id: '700', nces_id: '700', name: 'Closed One', lat: '41', lng: '-92', source: 'nces-ccd', state: 'IA' }),
+		r({
+			id: '600',
+			nces_id: '600',
+			name: 'Guam School',
+			lat: '13',
+			lng: '144',
+			source: 'nces-ccd',
+			state: 'GU',
+		}),
+		r({
+			id: '700',
+			nces_id: '700',
+			name: 'Closed One',
+			lat: '41',
+			lng: '-92',
+			source: 'nces-ccd',
+			state: 'IA',
+		}),
 	];
 	const extras = new Map([
 		['900', { status: 'open', locale: '21', teachers_fte: '5', student_teacher_ratio: '9' }],

@@ -8,7 +8,7 @@ import {
 	mergeEnrich,
 	parseEnrich,
 } from '../helpers/enrichSchema.ts';
-import { findAnchors } from '../helpers/poiSearch.ts';
+import { searchPoisByName } from '../helpers/poiSearch.ts';
 
 const names = new Map([
 	['p1', 'Austin-Bergstrom International Airport'],
@@ -97,8 +97,8 @@ describe('anchor alias match', () => {
 		},
 	];
 	test('an exact alias finds the row first', () => {
-		assert.equal(findAnchors(rows, 'ABIA')[0].id, 'p1');
-		assert.equal(findAnchors(rows, 'aus')[0].id, 'p1');
+		assert.equal(searchPoisByName(rows, 'ABIA')[0].id, 'p1');
+		assert.equal(searchPoisByName(rows, 'aus')[0].id, 'p1');
 	});
 });
 

@@ -1,7 +1,7 @@
 /** The school of a school search: our own data, no SOA. */
 import { geoSlug } from '../../helpers/geo.js';
 import { logStep } from './requestLog.js';
-import { getLocalSchool } from './schoolRows.js';
+import { searchSchoolById } from './schoolRows.js';
 
 /**
  * The local school of `geo.schoolId`, or null. Fills what the page reads from the geo:
@@ -13,7 +13,7 @@ export function withSchool(geo: Record<string, any>) {
 		return null;
 	}
 	// Local school packs only (data/schools/<st>.csv).
-	const school = getLocalSchool(geo.schoolId, geo.state);
+	const school = searchSchoolById(geo.schoolId, geo.state);
 	if (school) logStep('school.local', { schoolId: school.id });
 	if (!school?.id) {
 		return null;

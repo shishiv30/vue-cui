@@ -96,7 +96,7 @@
 <text x="780.3" y="1010.0" fill="#444444">Others: nearest center. Zip right for 72% of</text>
 <text x="780.3" y="1030.0" fill="#444444">1,296 schools</text>
 <rect x="396.5" y="1131.0" width="164.6" height="38.0" rx="8" fill="#F4F4F2" stroke="#A8A8A4" stroke-width="1.2" stroke-dasharray="6 4"/>
-<text x="410.5" y="1155.0" fill="#2C2C2C">Planned: locateGeo</text>
+<text x="410.5" y="1155.0" fill="#2C2C2C">Planned: searchGeoByPoint</text>
 <rect x="766.3" y="1056.0" width="287.0" height="38.0" rx="8" fill="#FFFFFF" stroke="#C9C9C5" stroke-width="1.2" stroke-dasharray="6 4"/>
 <text x="780.3" y="1080.0" fill="#444444">1 Boundary boxes that hold the point</text>
 <rect x="766.3" y="1106.0" width="330.2" height="38.0" rx="8" fill="#FFFFFF" stroke="#C9C9C5" stroke-width="1.2" stroke-dasharray="6 4"/>

@@ -1,6 +1,6 @@
 # School API
 
-> **Runtime removed (2026-12-14):** the app no longer calls the school service and `SCHOOL_API_DOMAIN` is gone. Schools come from `data/schools/<st>.csv` (`server/utils/schoolRows.ts`): the schools section shows top-rated public schools of a city / zip / neighborhood (`searchSchools`) or the nearest public school per level around a point; school search uses `getLocalSchool`. Ratings are frozen in the CSVs. This doc is historical.
+> **Runtime removed (2026-12-14):** the app no longer calls the school service and `SCHOOL_API_DOMAIN` is gone. Schools come from `data/schools/<st>.csv` (`server/utils/schoolRows.ts`): the schools section shows top-rated public schools of a city / zip / neighborhood (`searchSchoolsByArea`) or the nearest public school per level around a point; school search uses `searchSchoolById`. Ratings are frozen in the CSVs. This doc is historical.
 
 Verified 2026-12-01 on the school **stage** host (DS-02). Sample: Austin TX cityId `56860`; point `30.1506,-97.7291`.
 
@@ -186,13 +186,13 @@ Same flow as the geo cache (`docs/geo-data.md`):
 | GET    | `/api/school/pack/:state` | `{ format, state, version, rows }`, rows = arrays in `SCHOOL_COLUMNS` order; 404 if not synced |
 
 - Server: versions = md5 of each raw `data/schools/<st>.csv`; a pack is built on its first request and cached (`server/routes/api.ts`). Restart after `sync:schools`. Unknown state → 404.
-- Client: `client/src/utils/schoolCache.ts` → IndexedDB `vue-cui` / `school` (key = state). `syncSchools(['TX'])` downloads only changed states; `searchSchoolsOffline({ level, mode, minRating, bounds }, state)` queries the local copy.
+- Client: `client/src/utils/schoolCache.ts` → IndexedDB `vue-cui` / `school` (key = state). `syncSchools(['TX'])` downloads only changed states; `searchSchoolsByAreaOffline({ level, mode, minRating, bounds }, state)` queries the local copy.
 
 ### School search (Geo canvas `/geo`)
 
 - `helpers/schoolSearch.ts` (pure):
   - `parseSchoolQuery` reads the school wish from plain text: level by name ("middle school"), by a child's age ("kid 6 years old", "son is 9", "kids 8 and 12": <5 preschool, 5-10 elementary, 11-13 middle, 14-18 high) or grade ("6th grade", "kindergarten"); mode (public / charter / private, "catholic", "montessori"); rating ("rated 7+"; "top rated", "good schools", "school is very important" = 8+). No CCD state reports magnet schools, so "magnet" is not a filter.
-  - `searchSchools` recommends: schools within the geo (city or zip: same name/zip or within 5/3 km of the center, since suburbs use the big city's mailing name; county 30 km; neighborhood 3 km), school-id search first, then best rated. No school reaches the wished rating: best there is.
+  - `searchSchoolsByArea` recommends: schools within the geo (city or zip: same name/zip or within 5/3 km of the center, since suburbs use the big city's mailing name; county 30 km; neighborhood 3 km), school-id search first, then best rated. No school reaches the wished rating: best there is.
   - `schoolHref`: a school with an SOA id → `/property/<st>/<city>/<soaId>_school` (home search by school id). No SOA id yet → homes in the school's city.
 - `/geo` reuses the canvas workflow: place chip → geo node → the top 3 schools as link nodes under the place (a click opens the school-id search), plus a "school" result group (top 8). A school name alone is searched in the typed place or state, else the user's city; only with no location is the school looked up by name: stored states first, none has it → `GET /api/school/search?name=&level=` (all states, top 5), then that state syncs.
 - Cases: `test/fixtures/schoolSearchCases.js` (50 regular-user inputs) run by `test/schoolSearch.cases.test.js` against `data/schools` (skipped when not synced).

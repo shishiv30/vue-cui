@@ -113,7 +113,7 @@ curl -s -m 15 -H "X-MData-Key: $SOA_API_KEY" \
 | --------------- | --------------------------------------------------------- |
 | Type            | `helpers/types/value.ts` (`HomeValue`)                    |
 | Mapper          | `server/soa/value/map.ts`                                 |
-| Permission gate | `server/soa/value/api.ts` (`soa.value.getValue`)          |
+| Permission gate | `server/soa/value/api.ts` (`soa.value.searchValueById`)   |
 | Route           | `server/routes/api.value.ts` (30 calls a minute per IP)   |
 | Tests           | `test/api.value.test.js` (the allowed listing is made up) |
 

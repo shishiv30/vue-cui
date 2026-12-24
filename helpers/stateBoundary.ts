@@ -59,7 +59,7 @@ export function inRing(ring: Ring, lat: number, lng: number) {
 }
 
 /** State containing the point, from a list built by `buildStateIndex`. Null outside every state. */
-export function findStateInIndex(
+export function searchIndexedStateByPoint(
 	index: StateIndexEntry[],
 	lat: number,
 	lng: number,

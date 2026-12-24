@@ -13,11 +13,11 @@ import { addRuntimePlace } from '../../helpers/geoCanvas/runtimePlace.js';
 import {
 	buildGeoIndex,
 	buildGeoPacks,
-	findGeoAnchor,
+	searchGeoByText,
 	unpackGeoRows,
 } from '../../helpers/geoQuery.js';
-import { nearestAnchorSite } from '../../helpers/poiSearch.js';
-import { matchSchoolName, pickSchool } from '../../helpers/schoolSearch.js';
+import { searchNearestPoiByName } from '../../helpers/poiSearch.js';
+import { searchSchoolsByName, pickSchool } from '../../helpers/schoolSearch.js';
 import { tagText } from '../../client/src/components/geoCanvas/tagger.js';
 import { allPoiRows } from '../utils/poiRows.js';
 import { allSchoolRows } from '../utils/schoolRows.js';
@@ -38,17 +38,17 @@ export async function loadIndex() {
  * included, loaded once per process. `locate` knows nothing: pass the record's city to `replayQuery`.
  */
 export function loadLookups(index) {
-	const findGeo = (text) => findGeoAnchor(index, text);
+	const byText = (text) => searchGeoByText(index, text);
 	return {
-		findGeo,
-		async findSchool(q) {
-			return pickSchool(matchSchoolName(allSchoolRows(), q), q.name ?? []);
+		searchGeoByText: byText,
+		async searchSchoolByName(q) {
+			return pickSchool(searchSchoolsByName(allSchoolRows(), q), q.name ?? []);
 		},
-		async anchorPlace(name, near) {
-			const row = nearestAnchorSite(allPoiRows(), name, near ?? undefined);
-			return row ? findGeo(`${row.city} ${row.state}`) : null;
+		async searchGeoByPoiName(name, near) {
+			const row = searchNearestPoiByName(allPoiRows(), name, near ?? undefined);
+			return row ? byText(`${row.city} ${row.state}`) : null;
 		},
-		async locate() {
+		async searchUserGeo() {
 			return null;
 		},
 	};
@@ -61,6 +61,11 @@ export function loadLookups(index) {
  */
 export async function replayQuery(query, index, lookups, near) {
 	const result = extractQuery(query, tagText(nlp, query), index);
-	const source = await addRuntimePlace(result, query, near ? lookups.findGeo(near) : null, lookups);
+	const source = await addRuntimePlace(
+		result,
+		query,
+		near ? lookups.searchGeoByText(near) : null,
+		lookups,
+	);
 	return { now: toFeedbackOutput(result), source };
 }

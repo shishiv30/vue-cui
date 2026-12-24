@@ -258,7 +258,7 @@ const DETAIL_SEEDS = {
 async function seed(name, input) {
 	if (DETAIL_SEEDS[name]) {
 		const { soa } = await import('../server/soa/index.js');
-		const found = await soa.listing.search(
+		const found = await soa.listing.searchListingsByGeo(
 			{ type: 'city', city: 'austin', state: 'TX' },
 			{ ...DETAIL_SEEDS[name], size: SEEDS, index: 1 },
 		);
@@ -271,11 +271,12 @@ async function seed(name, input) {
 			{ loader: 'trends', path: '/property/trends/tx/austin', query: {} },
 			Date.now(),
 		);
-		const { getBoundaryKey, getGeoByPath, getGeoIds } = await import('../helpers/geo.js');
+		const { getBoundaryKey, getGeoByPath, searchGeoIdsByGeo } = await import('../helpers/geo.js');
 		const { getGeoData } = await import('../data/index.js');
 		const geo = getGeoByPath('tx/austin');
 		const key =
-			result?.state?.boundaryKey ?? getBoundaryKey(getGeoIds(geo, getGeoData())?.geo ?? geo);
+			result?.state?.boundaryKey ??
+			getBoundaryKey(searchGeoIdsByGeo(geo, getGeoData())?.geo ?? geo);
 		if (!key) throw new Error('no boundary key');
 		return [{ ...input, key }];
 	}

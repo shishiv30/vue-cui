@@ -60,7 +60,7 @@ const toOurWords = (r) =>
 		: r;
 
 /** Day file + unflushed buffer (that day), with admin labels applied. Newest first. */
-export async function readRecords(day: string, dir = FEEDBACK_DIR, buffer = feedbackBuffer) {
+export async function searchRecordsByDay(day: string, dir = FEEDBACK_DIR, buffer = feedbackBuffer) {
 	const saved = await readJsonl(path.join(dir, `${day}.jsonl`));
 	const seen = new Set(saved.map((r) => r.id));
 	const queued = buffer.queue.filter((r) => String(r.ts).startsWith(day) && !seen.has(r.id));

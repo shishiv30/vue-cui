@@ -12,7 +12,7 @@ import {
 	appendLabel,
 	listDays,
 	readLabels,
-	readRecords,
+	searchRecordsByDay,
 	summarize,
 } from '../geoCanvas/feedbackStore.js';
 import { HOUR_MS } from '../../helpers/time.js';
@@ -48,7 +48,7 @@ router.get('/geo-canvas/records', async (req, res) => {
 	const day = /^\d{4}-\d{2}-\d{2}$/.test(String(req.query.day)) ? String(req.query.day) : days[0];
 	const rating = req.query.rating === 'good' || req.query.rating === 'bad' ? req.query.rating : '';
 	const q = String(req.query.q || '').toLowerCase();
-	const all = day ? await readRecords(day) : [];
+	const all = day ? await searchRecordsByDay(day) : [];
 	const records = all.filter(
 		(r) => (!rating || r.rating === rating) && (!q || r.input.query.toLowerCase().includes(q)),
 	);
@@ -108,7 +108,7 @@ router.post('/geo-canvas/fix', express.json({ limit: '2kb' }), async (req, res) 
 	const { id, day } = req.body || {};
 	if (!validId(id) || !/^\d{4}-\d{2}-\d{2}$/.test(String(day)))
 		return res.status(400).json({ error: 'invalid fix' });
-	const record = (await readRecords(day)).find((r) => r.id === id);
+	const record = (await searchRecordsByDay(day)).find((r) => r.id === id);
 	if (!record) return res.status(404).json({ error: 'record not found' });
 	const index = getGeoIndex();
 	if (!index) return res.status(503).json({ error: 'geo data not loaded' });

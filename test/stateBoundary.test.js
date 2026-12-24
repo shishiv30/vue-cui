@@ -1,6 +1,6 @@
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildStateIndex, findStateInIndex } from '../helpers/stateBoundary.ts';
+import { buildStateIndex, searchIndexedStateByPoint } from '../helpers/stateBoundary.ts';
 
 // Google polyline encoder (precision 5), enough to build fixtures.
 function encode(points) {
@@ -43,24 +43,24 @@ const info = (state, name) => ({
 	population: 1,
 });
 
-describe('findStateInIndex', () => {
+describe('searchIndexedStateByPoint', () => {
 	const index = buildStateIndex([
 		{ ...info('AA', 'Alpha'), rings: [square(10, 10, 10)] },
 		{ ...info('BB', 'Beta'), rings: [square(10, 30, 10), square(30, 30, 5)] },
 	]);
 	test('point inside a state', () => {
-		assert.equal(findStateInIndex(index, 15, 15)?.state, 'AA');
-		assert.equal(findStateInIndex(index, 15, 35)?.state, 'BB');
+		assert.equal(searchIndexedStateByPoint(index, 15, 15)?.state, 'AA');
+		assert.equal(searchIndexedStateByPoint(index, 15, 35)?.state, 'BB');
 	});
 	test('any ring of a multi-ring state', () => {
-		assert.equal(findStateInIndex(index, 32, 32)?.name, 'Beta');
+		assert.equal(searchIndexedStateByPoint(index, 32, 32)?.name, 'Beta');
 	});
 	test('outside every state', () => {
-		assert.equal(findStateInIndex(index, 25, 25), null);
-		assert.equal(findStateInIndex(index, 0, 0), null);
+		assert.equal(searchIndexedStateByPoint(index, 25, 25), null);
+		assert.equal(searchIndexedStateByPoint(index, 0, 0), null);
 	});
 	test('bad input', () => {
-		assert.equal(findStateInIndex(index, NaN, 15), null);
-		assert.equal(findStateInIndex([], 15, 15), null);
+		assert.equal(searchIndexedStateByPoint(index, NaN, 15), null);
+		assert.equal(searchIndexedStateByPoint([], 15, 15), null);
 	});
 });

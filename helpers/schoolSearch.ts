@@ -153,7 +153,7 @@ const haystack = (r: SchoolRow) => {
 	return n;
 };
 
-export function filterSchools(rows: SchoolRow[], q: SchoolQuery): SchoolRow[] {
+export function searchSchoolsByQuery(rows: SchoolRow[], q: SchoolQuery): SchoolRow[] {
 	const name = q.name?.map(norm).filter(Boolean);
 	return rows.filter((r) => {
 		if (
@@ -207,7 +207,7 @@ export function hasFullName(r: SchoolRow, name: string[]): boolean {
 /** The best school of a name search, and whether it is the only one with that full name. */
 export type SchoolMatch = { school: SchoolRow; isOnly: boolean };
 
-/** Best of `rows` (best first, as `matchSchoolName` returns them). */
+/** Best of `rows` (best first, as `searchSchoolsByName` returns them). */
 export function pickSchool(rows: SchoolRow[], name: string[]): SchoolMatch | undefined {
 	if (!rows.length) return undefined;
 	const full = rows.filter((r) => hasFullName(r, name));
@@ -215,7 +215,7 @@ export function pickSchool(rows: SchoolRow[], name: string[]): SchoolMatch | und
 }
 
 /** Schools of an area matching the query, best rated first (unrated last, then by name). */
-export function searchSchools(
+export function searchSchoolsByArea(
 	rows: SchoolRow[],
 	area: SchoolArea,
 	q: SchoolQuery,
@@ -239,8 +239,8 @@ export function searchSchools(
 					(area.type === 'zipcode' && r.zip === area.name),
 			);
 	// No school reaches the wished rating: recommend the best there is.
-	let hits = matchSchoolName(inArea, q);
-	if (!hits.length && q.minRating) hits = matchSchoolName(inArea, { ...q, minRating: 0 });
+	let hits = searchSchoolsByName(inArea, q);
+	if (!hits.length && q.minRating) hits = searchSchoolsByName(inArea, { ...q, minRating: 0 });
 	// Wished rating: best first. Otherwise nearest to the geo center first.
 	const dist = (r: SchoolRow) => (Number(r.lat) - area.lat) ** 2 + (Number(r.lng) - area.lng) ** 2;
 	return hits
@@ -432,12 +432,12 @@ function bestFirst(rows: SchoolRow[], name: string[], near?: SchoolQuery['near']
 }
 
 /**
- * filterSchools, but a name that matches no school whole falls back to the schools matching the
+ * searchSchoolsByQuery, but a name that matches no school whole falls back to the schools matching the
  * most name words (at least one): a stray word ("affordable", "quiet") no longer hides the school.
  */
-export function matchSchoolName(rows: SchoolRow[], q: SchoolQuery): SchoolRow[] {
+export function searchSchoolsByName(rows: SchoolRow[], q: SchoolQuery): SchoolRow[] {
 	const name = q.name?.map(norm).filter(Boolean) || [];
-	const base = filterSchools(rows, { ...q, name: undefined });
+	const base = searchSchoolsByQuery(rows, { ...q, name: undefined });
 	let hits = name.length
 		? base.filter((r) => name.every((w) => haystack(r).includes(` ${w}`)))
 		: base;

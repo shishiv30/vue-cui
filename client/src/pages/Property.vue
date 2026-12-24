@@ -745,7 +745,7 @@ function detailFromArticle(article: ArticleUiModel): PropertyDetailModel {
 }
 
 /** Full detail (all photos, description, open houses, timeline); the card has one photo only. */
-async function fetchDetail(prId: string): Promise<PropertyDetailModel | null> {
+async function searchDetailById(prId: string): Promise<PropertyDetailModel | null> {
 	const json = await getJson<any>(`/api/property/detail/${encodeURIComponent(prId)}`);
 	return json?.data?.data?.detail ?? null;
 }
@@ -755,7 +755,7 @@ async function loadDetail(prId: string, animate: boolean) {
 	// The card shows at once; the full detail replaces it when it arrives (or is used if first).
 	let full: PropertyDetailModel | null = null;
 	let applied = false;
-	void fetchDetail(prId).then((next) => {
+	void searchDetailById(prId).then((next) => {
 		if (!next || requestId !== detailRequest) {
 			return;
 		}
@@ -766,7 +766,7 @@ async function loadDetail(prId: string, animate: boolean) {
 	});
 	// The list stays as it is: a listing not in it waits for its full detail.
 	const article = store.articles.find((item) => item.id === prId);
-	const shown = full ?? (article ? detailFromArticle(article) : await fetchDetail(prId));
+	const shown = full ?? (article ? detailFromArticle(article) : await searchDetailById(prId));
 	if (requestId !== detailRequest || !shown) {
 		return;
 	}

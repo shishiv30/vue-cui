@@ -1,10 +1,10 @@
 /**
  * Our geo -> the vendor geo ids. The only place server code picks them out of a geo.
- * The ids still ride on the local geo records (`data/`, `getGeoIds`).
+ * The ids still ride on the local geo records (`data/`, `searchGeoIdsByGeo`).
  */
 
 /**
- * `place`: a local geo record (`findGeoByPath`) or a `getGeoIds` answer. Only a zipcode place
+ * `place`: a local geo record (`searchGeoByPath`) or a `searchGeoIdsByGeo` answer. Only a zipcode place
  * sends its zipcode; a missing id is 0.
  */
 export function vendorGeoIds(place: any) {

@@ -90,7 +90,7 @@ function toListing(home) {
 const toListings = (homes) => (homes ?? []).map(toListing).filter(Boolean);
 
 export const listing = {
-	async search(geo, filter = null) {
+	async searchListingsByGeo(geo, filter = null) {
 		if (geo?.type === 'school' && geo.schoolId && !withSchool(geo)) {
 			return { listings: [], totalCount: 0 };
 		}
@@ -104,10 +104,10 @@ export const listing = {
 			totalCount: found.hits.length ? (found.all ?? 0) : 0,
 		};
 	},
-	async getListing(propertyId) {
+	async searchListingById(propertyId) {
 		return toListing(await call(`/v9/homes/${propertyId}`));
 	},
-	async getHistory(propertyId) {
+	async searchHistoryById(propertyId) {
 		const found = await call(`/v9/homes/${propertyId}/events`);
 		if (!found) return null;
 		return found.events.map((event) => ({
@@ -117,10 +117,10 @@ export const listing = {
 			note: (event.memo || '').trim(),
 		}));
 	},
-	async getNearby({ lat, lng, size }) {
+	async searchNearbyByPoint({ lat, lng, size }) {
 		return toListings((await call('/v9/around/sale', { y: lat, x: lng, n: size }))?.hits);
 	},
-	async getNearbySold({ lat, lng, size }) {
+	async searchNearbySoldByPoint({ lat, lng, size }) {
 		return toListings((await call('/v9/around/gone', { y: lat, x: lng, n: size }))?.hits);
 	},
 };
@@ -128,7 +128,7 @@ export const listing = {
 /* ---------- market ---------- */
 
 export const market = {
-	async getMarketData(place) {
+	async searchMarketByGeo(place) {
 		const found = await call('/v9/stats', areaCodes(place));
 		if (!found) return null;
 		const months = Object.fromEntries(

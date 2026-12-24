@@ -151,21 +151,21 @@ test('not near me but close to Austin: struck Near Me + Austin', () => {
 // Runtime place: who may ask for the user's location.
 const here = { name: 'Plano', state: 'TX', type: 'city', path: 'tx/plano', lat: 33, lng: -97 };
 const stubs = () => {
-	const calls = { locate: 0, findSchool: 0, anchorPlace: 0 };
+	const calls = { searchUserGeo: 0, searchSchoolByName: 0, searchGeoByPoiName: 0 };
 	return {
 		calls,
 		lookups: {
-			findGeo: () => here,
-			findSchool: async () => {
-				calls.findSchool++;
+			searchGeoByText: () => here,
+			searchSchoolByName: async () => {
+				calls.searchSchoolByName++;
 				return undefined;
 			},
-			anchorPlace: async () => {
-				calls.anchorPlace++;
+			searchGeoByPoiName: async () => {
+				calls.searchGeoByPoiName++;
 				return null;
 			},
-			locate: async () => {
-				calls.locate++;
+			searchUserGeo: async () => {
+				calls.searchUserGeo++;
 				return here;
 			},
 		},
@@ -177,14 +177,14 @@ const runtime = async (q) => {
 	return s.calls;
 };
 test('runtime: workplace, named place and self locate (nearest site to the user)', async () => {
-	assert.equal((await runtime('I work at Apple, 3 bed')).locate, 1);
-	assert.equal((await runtime('find house closer to apple office')).locate, 1);
-	assert.equal((await runtime('homes near me')).locate, 1);
-	assert.equal((await runtime('3 bed near Harker')).locate, 1);
+	assert.equal((await runtime('I work at Apple, 3 bed')).searchUserGeo, 1);
+	assert.equal((await runtime('find house closer to apple office')).searchUserGeo, 1);
+	assert.equal((await runtime('homes near me')).searchUserGeo, 1);
+	assert.equal((await runtime('3 bed near Harker')).searchUserGeo, 1);
 });
 test('runtime: a negated school looks up nothing', async () => {
 	const neg = await runtime("don't want to be near Elsa England Elementary");
-	assert.equal(neg.findSchool + neg.locate, 0);
+	assert.equal(neg.searchSchoolByName + neg.searchUserGeo, 0);
 });
 test('runtime: a named school looks up the nearest match; none found keeps the user city', async () => {
 	for (const q of [
@@ -194,18 +194,21 @@ test('runtime: a named school looks up the nearest match; none found keeps the u
 		const s = stubs();
 		const result = parse(q);
 		assert.equal(await addRuntimePlace(result, q, null, s.lookups), 'user', q);
-		assert.deepEqual([s.calls.locate, s.calls.findSchool], [1, 1], q);
+		assert.deepEqual([s.calls.searchUserGeo, s.calls.searchSchoolByName], [1, 1], q);
 	}
 });
 test('runtime: no place and no location: a unique school name gives its city, else ask', async () => {
 	const s = stubs();
-	s.lookups.locate = async () => null;
+	s.lookups.searchUserGeo = async () => null;
 	const q = 'near Elsa England Elementary';
 	for (const [isOnly, source] of [
 		[true, 'school'],
 		[false, 'locate'],
 	]) {
-		s.lookups.findSchool = async () => ({ school: { city: 'Austin', state: 'TX' }, isOnly });
+		s.lookups.searchSchoolByName = async () => ({
+			school: { city: 'Austin', state: 'TX' },
+			isOnly,
+		});
 		assert.equal(await addRuntimePlace(parse(q), q, null, s.lookups), source);
 	}
 });
@@ -216,6 +219,6 @@ test('runtime: a typed place or state keeps the school search there', async () =
 	]) {
 		const s = stubs();
 		assert.equal(await addRuntimePlace(parse(q), q, null, s.lookups), 'typed', q);
-		assert.equal(s.calls.locate, 0, q);
+		assert.equal(s.calls.searchUserGeo, 0, q);
 	}
 });

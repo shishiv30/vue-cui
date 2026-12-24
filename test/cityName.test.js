@@ -2,7 +2,7 @@ import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 import {
 	CITY_SUFFIX_NAMES,
-	fullCityName,
+	searchCityNameByPath,
 	getCityPath,
 	getPathByGeo,
 	getSchoolPath,
@@ -44,9 +44,9 @@ test('the suffix list holds only names the city list does not know', () => {
 });
 
 test('an old short path reads as the right city, a real short name stays', () => {
-	assert.equal(fullCityName('oklahoma', 'OK', data), 'Oklahoma City');
-	assert.equal(fullCityName('salt lake', 'UT', data), 'Salt Lake City');
-	assert.equal(fullCityName('union', 'NJ', data), 'union');
-	assert.equal(fullCityName('austin', 'TX', data), 'austin');
-	assert.equal(fullCityName('nowhere', 'TX', data), 'nowhere');
+	assert.equal(searchCityNameByPath('oklahoma', 'OK', data), 'Oklahoma City');
+	assert.equal(searchCityNameByPath('salt lake', 'UT', data), 'Salt Lake City');
+	assert.equal(searchCityNameByPath('union', 'NJ', data), 'union');
+	assert.equal(searchCityNameByPath('austin', 'TX', data), 'austin');
+	assert.equal(searchCityNameByPath('nowhere', 'TX', data), 'nowhere');
 });

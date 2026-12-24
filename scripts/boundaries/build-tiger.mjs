@@ -198,7 +198,7 @@ for (const f of load(SOURCES.county)) {
 	}
 }
 
-function findCounty(state, point) {
+function searchCountyByPoint(state, point) {
 	for (const c of countiesByState.get(state) ?? []) {
 		const [x, y] = point;
 		if (x < c.bbox[0] || x > c.bbox[2] || y < c.bbox[1] || y > c.bbox[3]) {
@@ -220,13 +220,13 @@ for (const f of load(SOURCES.place)) {
 	}
 	const areas = rings.map((r) => Math.abs(ringArea(r)));
 	const biggest = rings[areas.indexOf(Math.max(...areas))];
-	let county = findCounty(state, ringCentroid(biggest));
+	let county = searchCountyByPoint(state, ringCentroid(biggest));
 	for (
 		let i = 0;
 		!county && i < biggest.length;
 		i += Math.max(1, Math.floor(biggest.length / 20))
 	) {
-		county = findCounty(state, biggest[i]);
+		county = searchCountyByPoint(state, biggest[i]);
 	}
 	if (!county) {
 		report.misses.push({ type: 'city', name: f.properties.NAME, state, reason: 'no county' });

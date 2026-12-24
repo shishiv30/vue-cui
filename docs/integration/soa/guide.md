@@ -29,7 +29,7 @@ SOA-05 is built: `server/soa/config.ts` and `client.ts`.
 
 SOA-06 is built: `soa.market`, `soa.boundary` and `soa.listing`. The routes keep only HTTP; local boundary files and their cache are in `server/utils/geoBoundary.ts`. Two unused filter functions were deleted.
 
-SOA-08 is built: `listing/map.ts` returns `Listing`, `market/map.ts` returns `Market` (`helpers/types/`). The app calls `soa.listing.search`, `getListing`, `getHistory`, `getNearby`, `getNearbySold`; the raw calls serve `/api/soa/property/*` only.
+SOA-08 is built: `listing/map.ts` returns `Listing`, `market/map.ts` returns `Market` (`helpers/types/`). The app calls `soa.listing.searchListingsByGeo`, `searchListingById`, `searchHistoryById`, `searchNearbyByPoint`, `searchNearbySoldByPoint`; the raw calls serve `/api/soa/property/*` only.
 
 SOA-09 is built: `test/soa.boundary.test.js` (words, imports, allow-list) runs with `npm test`; CI is `.github/workflows/test.yml`.
 

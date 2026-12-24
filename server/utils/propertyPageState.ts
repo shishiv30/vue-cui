@@ -9,7 +9,7 @@ import propertySitemapCounty from '../controllers/propertySitemapCounty.js';
 import propertySitemapCity from '../controllers/propertySitemapCity.js';
 import { matchPropertySpaRoute } from '../../helpers/routes/propertySpaRoutes.js';
 import { parseLink } from '../../helpers/searchLink.js';
-import { findDefinition } from '../routes/api.workflow.js';
+import { searchDefinitionById } from '../routes/api.workflow.js';
 import { workflowStore } from './workflowStore.js';
 import { footerData } from '../page/footer.js';
 import { CACHE_CONTROL } from './cacheControl.js';
@@ -405,7 +405,7 @@ export async function loadPropertyTrendsPageState(req: Request) {
  * never indexed. Unknown id: null (404).
  */
 export function loadWorkflowPageState(req: Request, res: Response) {
-	const definition = findDefinition(req.path.match(/^\/workflow\/([^/]+)\/?$/)?.[1]);
+	const definition = searchDefinitionById(req.path.match(/^\/workflow\/([^/]+)\/?$/)?.[1]);
 	if (!definition) return null;
 	const { id } = definition;
 	const { session, sessionID } = req as Request & { session?: object; sessionID: string };

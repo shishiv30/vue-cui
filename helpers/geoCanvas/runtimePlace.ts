@@ -16,13 +16,13 @@ import { benchChips, geoLabel, hasSignal, type Parsed } from './extract';
  * a school whose full name is unique.
  */
 export type PlaceLookups = {
-	findGeo: (text: string) => GeoItem | null;
+	searchGeoByText: (text: string) => GeoItem | null;
 	/** Load the school rows first if needed, then the best match. */
-	findSchool: (q: SchoolQuery) => Promise<SchoolMatch | undefined>;
+	searchSchoolByName: (q: SchoolQuery) => Promise<SchoolMatch | undefined>;
 	/** The anchor's site nearest `near`, as a geo. */
-	anchorPlace: (name: string, near: GeoItem) => Promise<GeoItem | null>;
+	searchGeoByPoiName: (name: string, near: GeoItem) => Promise<GeoItem | null>;
 	/** The user's city: ask once (null = denied or unknown). */
-	locate: () => Promise<GeoItem | null>;
+	searchUserGeo: () => Promise<GeoItem | null>;
 };
 
 /**
@@ -44,18 +44,20 @@ export async function addRuntimePlace(
 	const anchor = poiChip?.dimension!.poi!.kind === 'anchor' ? poiChip : undefined;
 	const schoolChip = result.chips.find((c) => c.dimension?.type === 'school' && !c.supersededBy);
 	// A POI or school with no typed place: the ones nearest the user, so locate first.
-	if ((poiChip || schoolChip) && !userGeo) userGeo = await lookups.locate();
+	if ((poiChip || schoolChip) && !userGeo) userGeo = await lookups.searchUserGeo();
 	if (stale()) return 'stale';
 	// Any named anchor ("I work at Apple", "close to apple office"): its site nearest the user.
 	const anchorGeo =
-		anchor && userGeo ? await lookups.anchorPlace(anchor.dimension!.poi!.name!, userGeo) : null;
+		anchor && userGeo
+			? await lookups.searchGeoByPoiName(anchor.dimension!.poi!.name!, userGeo)
+			: null;
 	if (stale()) return 'stale';
 	// "near me" (not negated): around the user's own location. A named workplace wins.
 	const nearMe =
 		!anchorGeo &&
 		result.chips.some((c) => c.dimension?.derive === 'userLocation' && !c.supersededBy);
 	if (nearMe && !userGeo && !poiChip && !schoolChip) {
-		userGeo = await lookups.locate();
+		userGeo = await lookups.searchUserGeo();
 		if (stale()) return 'stale';
 	}
 	// The school's name comes from its live chip: a struck one ("not near Elsa England
@@ -65,13 +67,15 @@ export async function addRuntimePlace(
 	const name = schoolChip && schoolQuery ? schoolNameWords(schoolChip.original, []) : [];
 	const match =
 		!anchorGeo && name.length
-			? await lookups.findSchool({ ...schoolQuery, name, near: userGeo ?? undefined })
+			? await lookups.searchSchoolByName({ ...schoolQuery, name, near: userGeo ?? undefined })
 			: undefined;
 	if (stale()) return 'stale';
 	// Located: the nearest school of that name wins over the user's city, but only on a full name
 	// (a loose match must not move the search away).
 	const isNamed = match && (userGeo ? hasFullName(match.school, name) : match.isOnly);
-	const schoolGeo = isNamed ? lookups.findGeo(`${match.school.city} ${match.school.state}`) : null;
+	const schoolGeo = isNamed
+		? lookups.searchGeoByText(`${match.school.city} ${match.school.state}`)
+		: null;
 	const userPlace = benchChips(result).length || schoolChip ? userGeo : null;
 	const geo = anchorGeo || schoolGeo || userPlace;
 	if (!geo) return poiChip || schoolChip ? 'locate' : 'none';

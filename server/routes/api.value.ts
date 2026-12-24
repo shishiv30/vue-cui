@@ -39,7 +39,7 @@ export function createValueRouter() {
 			return sendResult(res, fail('invalid_input', { propertyId: 'required' }));
 		}
 		try {
-			const result = await soa.value.getValue(propertyId);
+			const result = await soa.value.searchValueById(propertyId);
 			// The answer's code only: never a number.
 			logStep('value.get', { found: result.ok });
 			sendResult(res, result);

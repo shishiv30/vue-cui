@@ -28,7 +28,7 @@ function getLocalKeys(): Promise<Set<string>> {
 	return localKeys;
 }
 
-async function readLocal(key: string): Promise<string[] | null> {
+async function searchLocalBoundaryByKey(key: string): Promise<string[] | null> {
 	if (!(await getLocalKeys()).has(key)) {
 		return null;
 	}
@@ -40,12 +40,12 @@ async function readLocal(key: string): Promise<string[] | null> {
 	}
 }
 
-async function fetchBoundary(key: string): Promise<string[] | null> {
-	return (await readLocal(key)) || soa.boundary.getBoundary(key);
+async function searchUncachedBoundaryByKey(key: string): Promise<string[] | null> {
+	return (await searchLocalBoundaryByKey(key)) || soa.boundary.searchUpstreamBoundaryByKey(key);
 }
 
 /** Encoded polylines (one per ring) for a key from `getBoundaryKey`. Null on bad key, miss or error. */
-export async function getGeoBoundary(key: string | null): Promise<string[] | null> {
+export async function searchBoundaryByKey(key: string | null): Promise<string[] | null> {
 	if (!key || !BOUNDARY_KEY_RE.test(key)) {
 		return null;
 	}
@@ -53,7 +53,7 @@ export async function getGeoBoundary(key: string | null): Promise<string[] | nul
 	if (req) {
 		cache.delete(key); // re-insert: most recent last
 	} else {
-		req = fetchBoundary(key);
+		req = searchUncachedBoundaryByKey(key);
 		// failures are not kept, so the next request retries
 		req.then((raw) => raw || cache.delete(key));
 		if (cache.size >= MAX_CACHE) {

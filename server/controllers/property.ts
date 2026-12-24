@@ -1,13 +1,13 @@
 // @ts-nocheck
-import { poiById } from '../utils/poiRows.js';
+import { searchPoiById } from '../utils/poiRows.js';
 import { logStep } from '../utils/requestLog.js';
 import {
 	getGeoPlaceName,
 	getGeoByPath,
-	findGeoByPath,
-	findLocalGeo,
-	fullCityName,
-	getGeoIds,
+	searchGeoByPath,
+	searchCenterByGeo,
+	searchCityNameByPath,
+	searchGeoIdsByGeo,
 	toPageGeo,
 	getNearbyCityLinks,
 	getCityPath,
@@ -17,8 +17,8 @@ import {
 	getZipcodesForSitemap,
 } from '../../helpers/geo.js';
 import { getGeoData } from '../../data/index.js';
-import { getGeoCityByIp, getIpCityPoint } from '../../helpers/ip.js';
-import { locateGeo } from '../utils/locateGeo.js';
+import { searchCityByIp, searchUnknownCityPointByIp } from '../../helpers/ip.js';
+import { searchGeoByPoint } from '../utils/searchGeoByPoint.js';
 import { formatAddress } from '../../helpers/format.js';
 import { buildDetailSeo } from '../../helpers/article.js';
 import { apiDataToUiData, uiPayloadToPayload } from '../page/mapProperty.js';
@@ -43,7 +43,7 @@ import { filterFields as buildFilterFields } from '../page/filter.js';
  */
 function getNearbyGroups(geo) {
 	const data = getGeoData();
-	const center = findLocalGeo(geo, data);
+	const center = searchCenterByGeo(geo, data);
 	if (!center) {
 		return [];
 	}
@@ -103,14 +103,14 @@ export default {
 		if (place && place !== 'search') {
 			geo = getGeoByPath(place);
 			// A renamed duplicate city (`ca/lakeside-kern`): search by its real name, not the path.
-			const local = geo?.type === 'city' && findGeoByPath(place, getGeoData());
+			const local = geo?.type === 'city' && searchGeoByPath(place, getGeoData());
 			if (local?.name && local.city) geo.city = local.city;
 			// Links made before `City` was kept (`ok/oklahoma`) still open Oklahoma City.
-			if (geo?.city) geo.city = fullCityName(geo.city, geo.state, getGeoData());
+			if (geo?.city) geo.city = searchCityNameByPath(geo.city, geo.state, getGeoData());
 		} else if (!link?.item && (req.query.ip || req.ip) && !prId && !parseMapCoords(req.query)) {
 			const ip = req.query.ip || req.ip;
-			geo = getGeoCityByIp(ip);
-			ipPoint = getIpCityPoint(ip);
+			geo = searchCityByIp(ip);
+			ipPoint = searchUnknownCityPointByIp(ip);
 		}
 
 		return {
@@ -138,7 +138,7 @@ export default {
 		let status = payload.status || '';
 		if (payload.ipPoint) {
 			// The IP's city name is not one of ours: use the city whose boundary holds its point.
-			const found = await locateGeo(payload.ipPoint.lat, payload.ipPoint.lng);
+			const found = await searchGeoByPoint(payload.ipPoint.lat, payload.ipPoint.lng);
 			geo = (found?.exact && found.city) || geo;
 		}
 		let listing = null;
@@ -146,8 +146,8 @@ export default {
 		if (payload.listingCity) {
 			// Listing first: its address decides the search geo (one extra upstream round trip).
 			[listing, history] = await Promise.all([
-				soa.listing.getListing(prId),
-				soa.listing.getHistory(prId),
+				soa.listing.searchListingById(prId),
+				soa.listing.searchHistoryById(prId),
 			]);
 			const meta = apiDataToUiData(listing, history, null).detail?.metadata;
 			// Zip search (smaller area, more likely to hold the listing); city when there is no zip.
@@ -169,12 +169,12 @@ export default {
 
 		// geoIds feed market, nearby links and schools (DS-15); ids stay server-side.
 		// prId is the propertyId from `detail_<propertyId>`.
-		const geoIds = getGeoIds(geo, getGeoData());
+		const geoIds = searchGeoIdsByGeo(geo, getGeoData());
 		const sections = getGeoSections(geo, geoIds);
 		const fetchListing = prId && !listing;
 		// `?poi[]=`: a POI has no boundary (a school has one), so the geo or map search stays and
 		// the POI is a pin + heading. A school search sets geo.poi itself.
-		const poiRow = geo?.type !== 'school' && payload.poiId ? poiById(payload.poiId) : null;
+		const poiRow = geo?.type !== 'school' && payload.poiId ? searchPoiById(payload.poiId) : null;
 		// "1 Main St, Austin, TX 78701"; "Near 1 Main St, …" when the source had no street line
 		// (filled by scripts/sync-poi-anchors.mjs); city only when nothing is near.
 		const poiPin = poiRow
@@ -188,9 +188,9 @@ export default {
 			: null;
 		let nearby;
 		[nearby, listing, history] = await Promise.all([
-			geo || roam ? soa.listing.search(geo, filter) : Promise.resolve(null),
-			fetchListing ? soa.listing.getListing(prId) : Promise.resolve(listing),
-			fetchListing ? soa.listing.getHistory(prId) : Promise.resolve(history),
+			geo || roam ? soa.listing.searchListingsByGeo(geo, filter) : Promise.resolve(null),
+			fetchListing ? soa.listing.searchListingById(prId) : Promise.resolve(listing),
+			fetchListing ? soa.listing.searchHistoryById(prId) : Promise.resolve(history),
 		]);
 
 		const { detail, articles, articleTotalCount } = apiDataToUiData(listing, history, nearby);

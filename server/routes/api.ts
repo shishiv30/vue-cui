@@ -4,28 +4,28 @@ const router = express.Router();
 import BaseController from '../controllers/index.js';
 import propertyConfig from '../controllers/property.js';
 import {
-	getHomesSection,
-	getMarketSection,
-	getSchoolsSection,
+	searchHomesSectionByGeo,
+	searchMarketSectionByGeo,
+	searchSchoolsSectionByGeo,
 } from '../controllers/geoSections.js';
 import { parseMapCoords } from '../../helpers/url.js';
-import { findGeoByPath, getGeoByPath, getStatesForSitemap } from '../../helpers/geo.js';
-import { findGeoImage, toGeoPhoto } from '../../helpers/geoImage.js';
+import { searchGeoByPath, getGeoByPath, getStatesForSitemap } from '../../helpers/geo.js';
+import { searchGeoImageByGeo, toGeoPhoto } from '../../helpers/geoImage.js';
 import config from '../config.js';
 import { buildGeoPacks, GEO_PACK_FORMAT } from '../../helpers/geoQuery.js';
 import { getGeoIndex } from '../../helpers/geoIndex.js';
-import { locateGeo, toPoint } from '../utils/locateGeo.js';
-import { findAddress } from '../utils/addressMatch.js';
+import { searchGeoByPoint, toPoint } from '../utils/searchGeoByPoint.js';
+import { searchAddressByStreet } from '../utils/addressMatch.js';
 import { sendResult } from '../utils/sendResult.js';
 import { fail, ok } from '../../helpers/types/result.js';
 import { getGeoData, getGeoImages } from '../../data/index.js';
 import { CsvTable, readCell } from '../../helpers/geoSync.js';
 import { allPoiRows } from '../utils/poiRows.js';
 import { allSchoolRows } from '../utils/schoolRows.js';
-import { matchSchoolName } from '../../helpers/schoolSearch.js';
+import { searchSchoolsByName } from '../../helpers/schoolSearch.js';
 import { SCHOOL_PACK_COLUMNS, SCHOOL_PACK_FORMAT } from '../../helpers/schoolSync.js';
 import { POI_PACK_COLUMNS, POI_PACK_FORMAT } from '../../helpers/poiSync.js';
-import { findAnchors, nearestAnchorSite } from '../../helpers/poiSearch.js';
+import { searchPoisByName, searchNearestPoiByName } from '../../helpers/poiSearch.js';
 import { createHash } from 'crypto';
 import { akaById, parseEnrich, type EnrichKind } from '../../helpers/enrichSchema.js';
 import { readEnrichText } from '../utils/enrichText.js';
@@ -40,7 +40,7 @@ import {
 } from '../utils/propertyPageState.js';
 import { logStep } from '../utils/requestLog.js';
 import { CACHE_CONTROL } from '../utils/cacheControl.js';
-import { getGeoBoundary } from '../utils/geoBoundary.js';
+import { searchBoundaryByKey } from '../utils/geoBoundary.js';
 
 /**
  * @swagger
@@ -137,7 +137,7 @@ let stateBoundaries: Promise<string> | null = null;
 router.get('/geo/state-boundaries', async (_req, res) => {
 	stateBoundaries ||= Promise.all(
 		(getGeoData()?.state || []).map(async (s: any) => {
-			const rings = await getGeoBoundary(`state-${String(s.state).toLowerCase()}`);
+			const rings = await searchBoundaryByKey(`state-${String(s.state).toLowerCase()}`);
 			return rings
 				? {
 						state: s.state,
@@ -163,7 +163,7 @@ router.get('/geo/state-boundaries', async (_req, res) => {
 
 /** Encoded boundary rings for a key from `getBoundaryKey`; loaded by the search map when shown. */
 router.get('/geo-boundary/:key', async (req, res) => {
-	const rings = await getGeoBoundary(req.params.key);
+	const rings = await searchBoundaryByKey(req.params.key);
 	res.set('Cache-Control', rings ? CACHE_CONTROL.WEEK : CACHE_CONTROL.NO_STORE);
 	res.status(rings ? 200 : 404).json(rings ?? []);
 });
@@ -234,7 +234,7 @@ router.get('/geo/locate', async (req, res, next) => {
 	if (!point) return sendResult(res, fail('invalid_input'));
 	if (!getGeoData()) return sendResult(res, fail('unavailable'));
 	try {
-		const found = await locateGeo(point.lat, point.lng);
+		const found = await searchGeoByPoint(point.lat, point.lng);
 		sendResult(res, found ? ok(found) : fail('not_found'));
 	} catch (error) {
 		next(error);
@@ -266,7 +266,7 @@ router.get('/geo/address', (req, res) => {
 	if (!query.street || !(query.zip || (query.city && query.state))) {
 		return sendResult(res, fail('invalid_input'));
 	}
-	const found = findAddress(query);
+	const found = searchAddressByStreet(query);
 	sendResult(res, found ? ok(found) : fail('not_found'));
 });
 
@@ -367,11 +367,11 @@ router.get('/poi/search', (req, res) => {
 	const lng = Number(req.query.lng);
 	const near =
 		req.query.lat && Math.abs(lat) <= 90 && Math.abs(lng) <= 180 ? { lat, lng } : undefined;
-	const best = nearestAnchorSite(allAnchors, name, near);
+	const best = searchNearestPoiByName(allAnchors, name, near);
 	const rows = best
 		? [
 				best,
-				...findAnchors(allAnchors, name, undefined, 5)
+				...searchPoisByName(allAnchors, name, undefined, 5)
 					.filter((r) => r !== best)
 					.slice(0, 4),
 			]
@@ -397,7 +397,7 @@ router.get('/school/search', (req, res) => {
 		.filter(Boolean);
 	const lat = Number(req.query.lat);
 	const lng = Number(req.query.lng);
-	const rows = matchSchoolName(allSchoolRows(), {
+	const rows = searchSchoolsByName(allSchoolRows(), {
 		name,
 		fuzzy: true,
 		level: level.length ? level : undefined,
@@ -424,14 +424,14 @@ router.get(/^\/geo\/profile\/(.+)$/, async (req, res) => {
 	res.type('json').send(text);
 });
 
-/** Photo of a geo by path (`/api/geo/image/tx/austin`): `{ src, credit }`, see `findGeoImage`. 404 when none. */
+/** Photo of a geo by path (`/api/geo/image/tx/austin`): `{ src, credit }`, see `searchGeoImageByGeo`. 404 when none. */
 router.get(/^\/geo\/image\/(.+)$/, (req, res) => {
 	const geoPath = String(req.params[0]).toLowerCase();
 	const geo = GEO_PATH.test(geoPath) ? getGeoByPath(geoPath) : null;
 	if (!geo) return res.status(400).json({ error: 'bad geo path' });
 	// A renamed duplicate city (`ca/lakeside-kern`) keeps its own photo.
-	if (geo.type === 'city') geo.cityPath = findGeoByPath(geoPath, getGeoData())?.path;
-	const row = findGeoImage(geo, getGeoImages(), getGeoData());
+	if (geo.type === 'city') geo.cityPath = searchGeoByPath(geoPath, getGeoData())?.path;
+	const row = searchGeoImageByGeo(geo, getGeoImages(), getGeoData());
 	if (!row) return res.status(404).json({ error: 'no image' });
 	res.set('Cache-Control', CACHE_CONTROL.DAY);
 	res.json(toGeoPhoto(row, config.cdnHost));
@@ -496,7 +496,7 @@ router.get('/property/detail/:prId', async (req, res) => {
  *     summary: Property search by geo path (JSON)
  *     description: |
  *       Resolves a Pure geo path via `getGeoByPath`, searches nearby listings through SOA
- *       (`soa.listing.search` with the request query via `getFilterByQuery`), and returns article cards for the property SPA (`mapListingsToArticles`).
+ *       (`soa.listing.searchListingsByGeo` with the request query via `getFilterByQuery`), and returns article cards for the property SPA (`mapListingsToArticles`).
  *       Same listing data as the property HTML search page; path uses our geo format (not SOA slugs).
  *     parameters:
  *       - in: path
@@ -687,10 +687,10 @@ router.get(/^\/property\/trends\/.+$/, async (req, res) => {
  * `exclude` (a listing id to leave out). Empty → `null`.
  */
 const GEO_SECTIONS = {
-	schools: getSchoolsSection,
-	market: getMarketSection,
-	forSale: (query) => getHomesSection(query, 'sale'),
-	sold: (query) => getHomesSection(query, 'sold'),
+	schools: searchSchoolsSectionByGeo,
+	market: searchMarketSectionByGeo,
+	forSale: (query) => searchHomesSectionByGeo(query, 'sale'),
+	sold: (query) => searchHomesSectionByGeo(query, 'sold'),
 };
 
 router.get('/geo-section/:section', async (req, res) => {

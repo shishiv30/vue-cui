@@ -8,7 +8,7 @@ import { CsvTable } from '../helpers/geoSync.ts';
 import { SCHOOL_COLUMNS, readSchoolCell } from '../helpers/schoolSync.ts';
 import {
 	parseSchoolQuery,
-	searchSchools,
+	searchSchoolsByArea,
 	schoolHref,
 	searchesBySchoolId,
 	gradeRange,
@@ -55,7 +55,7 @@ for (const row of cases) {
 		const q = parseSchoolQuery(row.q);
 		assert.deepEqual(sorted(q), sorted(row.school), 'school query');
 		for (const geo of places) {
-			const recs = searchSchools(schoolsOf(geo.state), geo, q);
+			const recs = searchSchoolsByArea(schoolsOf(geo.state), geo, q);
 			assert.ok(recs.length, `no school recommended in ${geo.path}`);
 			assert.ok(recs.every(schoolHref), `a school in ${geo.path} has no link`);
 			const publicOnly = !q.mode || q.mode.includes('public');

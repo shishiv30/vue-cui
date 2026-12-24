@@ -9,9 +9,9 @@ import { createPinia, setActivePinia } from 'pinia';
 import config from '../server/soa/config.js';
 import { mapAssignedSchools, mapCitySchools } from '../helpers/property.js';
 import {
-	getHomesSection,
-	getMarketSection,
-	getSchoolsSection,
+	searchHomesSectionByGeo,
+	searchMarketSectionByGeo,
+	searchSchoolsSectionByGeo,
 } from '../server/controllers/geoSections.js';
 import apiRouter from '../server/routes/api.js';
 import { geoSectionUrl, usePropertyStore } from '../client/src/store.js';
@@ -106,7 +106,7 @@ describe('geo sections', () => {
 	test('schools: city path → top-rated public schools from the local pack, no upstream', async () => {
 		const calls = [];
 		stub(calls);
-		const schools = await getSchoolsSection({ path: 'tx/pflugerville' });
+		const schools = await searchSchoolsSectionByGeo({ path: 'tx/pflugerville' });
 		assert.ok(schools.items.length > 0);
 		assert.ok(schools.items.every((i) => i.title.startsWith('Rating')));
 		assert.equal(calls.length, 0);
@@ -115,15 +115,15 @@ describe('geo sections', () => {
 	test('path without native support → null, the geo point is never used', async () => {
 		const calls = [];
 		stub(calls);
-		assert.equal(await getSchoolsSection({ path: 'tx' }), null);
-		assert.equal(await getHomesSection({ path: 'tx/pflugerville' }, 'sale'), null);
+		assert.equal(await searchSchoolsSectionByGeo({ path: 'tx' }), null);
+		assert.equal(await searchHomesSectionByGeo({ path: 'tx/pflugerville' }, 'sale'), null);
 		assert.equal(calls.length, 0);
 	});
 
 	test('point → nearest public school per level from the local packs, no upstream', async () => {
 		const calls = [];
 		stub(calls);
-		const schools = await getSchoolsSection({ lat: '30.2', lng: '-97.8' });
+		const schools = await searchSchoolsSectionByGeo({ lat: '30.2', lng: '-97.8' });
 		assert.deepEqual(
 			schools.items.map((i) => i.sub.split(' · ')[0]),
 			['elementary', 'middle', 'high'],
@@ -134,22 +134,25 @@ describe('geo sections', () => {
 	test('point: homes drop the excluded listing; no metadata', async () => {
 		const calls = [];
 		stub(calls);
-		const forSale = await getHomesSection({ lat: '30.2', lng: '-97.8', exclude: 'P1' }, 'sale');
+		const forSale = await searchHomesSectionByGeo(
+			{ lat: '30.2', lng: '-97.8', exclude: 'P1' },
+			'sale',
+		);
 		assert.deepEqual(
 			forSale.map((item) => item.id),
 			['P2'],
 		);
 		assert.ok(!('metadata' in forSale[0]));
-		const sold = await getHomesSection({ lat: '30.2', lng: '-97.8' }, 'sold');
+		const sold = await searchHomesSectionByGeo({ lat: '30.2', lng: '-97.8' }, 'sold');
 		assert.equal(sold.length, 1);
 	});
 
 	test('unknown path and no point → null, no upstream call', async () => {
 		const calls = [];
 		stub(calls);
-		assert.equal(await getSchoolsSection({ path: 'tx/nowhere-more' }), null);
-		assert.equal(await getHomesSection({}, 'sold'), null);
-		assert.equal(await getMarketSection({ path: 'tx' }), null, 'state has no market');
+		assert.equal(await searchSchoolsSectionByGeo({ path: 'tx/nowhere-more' }), null);
+		assert.equal(await searchHomesSectionByGeo({}, 'sold'), null);
+		assert.equal(await searchMarketSectionByGeo({ path: 'tx' }), null, 'state has no market');
 		assert.equal(calls.length, 0);
 	});
 

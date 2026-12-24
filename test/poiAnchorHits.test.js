@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { findAnchors, anchorName } from '../helpers/poiSearch.ts';
+import { searchPoisByName, anchorName } from '../helpers/poiSearch.ts';
 import { POI_ANCHOR_ALIASES, POI_EMPLOYERS } from '../helpers/poiCategories.ts';
 import { allPoiRows } from '../server/utils/poiRows.ts';
 
@@ -18,7 +18,7 @@ test('every state: the first 1000 anchors are found top 1 by their own name', ()
 		for (const r of rows.slice(0, 1000)) {
 			// A popular employer's name goes to its HQ / researched office (next tests), not here.
 			if (POI_EMPLOYERS[anchorName(r.name)]) continue;
-			const hit = findAnchors(rows, r.name, undefined, 1)[0];
+			const hit = searchPoisByName(rows, r.name, undefined, 1)[0];
 			if (!hit || (!same(hit.name, r.name) && !hit.id.startsWith('curated:')))
 				misses.push(`${state} ${r.name} -> ${hit?.name}`);
 		}
@@ -28,7 +28,7 @@ test('every state: the first 1000 anchors are found top 1 by their own name', ()
 
 test('every alias names a row', () => {
 	const missing = Object.keys(POI_ANCHOR_ALIASES).filter(
-		(a) => !findAnchors(all, a, undefined, 1).length,
+		(a) => !searchPoisByName(all, a, undefined, 1).length,
 	);
 	assert.deepEqual(missing, []);
 });
@@ -36,7 +36,7 @@ test('every alias names a row', () => {
 test('popular employers: no place typed → a site in the HQ city', () => {
 	const wrong = [];
 	for (const [name, hq] of Object.entries(POI_EMPLOYERS)) {
-		const hit = findAnchors(all, name, undefined, 1)[0];
+		const hit = searchPoisByName(all, name, undefined, 1)[0];
 		if (`${hit?.city} ${hit?.state}`.toLowerCase() !== hq.toLowerCase())
 			wrong.push(`${name} -> ${hit?.name} ${hit?.city} ${hit?.state}`);
 	}
@@ -44,21 +44,21 @@ test('popular employers: no place typed → a site in the HQ city', () => {
 });
 
 test('apple → Cupertino', () => {
-	const hit = findAnchors(all, 'apple', undefined, 1)[0];
+	const hit = searchPoisByName(all, 'apple', undefined, 1)[0];
 	assert.equal(`${hit.city} ${hit.state}`, 'Cupertino CA');
 });
 
 test('curated offices are in the packs and rank first', () => {
 	const curated = all.filter((r) => r.id.startsWith('curated:'));
 	assert.ok(curated.length > 100, `curated rows ${curated.length}`);
-	const hit = findAnchors(all, 'nvidia', undefined, 1)[0];
+	const hit = searchPoisByName(all, 'nvidia', undefined, 1)[0];
 	assert.ok(hit.id.startsWith('curated:nvidia:'), hit.name);
 });
 
 test('employer site nearest the user; HQ without a location', async () => {
-	const { nearestAnchorSite } = await import('../helpers/poiSearch.ts');
+	const { searchNearestPoiByName } = await import('../helpers/poiSearch.ts');
 	const site = (name, near) => {
-		const r = nearestAnchorSite(all, name, near);
+		const r = searchNearestPoiByName(all, name, near);
 		return `${r.city} ${r.state}`;
 	};
 	assert.equal(site('spacex'), 'Hawthorne CA');
@@ -68,15 +68,15 @@ test('employer site nearest the user; HQ without a location', async () => {
 	assert.equal(site('t-mobile', { lat: 38.95, lng: -94.67 }), 'Overland Park KS');
 });
 
-test('poiById: a `?poi[]=` id resolves to its pack row', async () => {
-	const { poiById } = await import('../server/utils/poiRows.ts');
-	assert.equal(poiById('curated:nvidia:3')?.city, 'Austin');
-	assert.equal(poiById('nope'), null);
+test('searchPoiById: a `?poi[]=` id resolves to its pack row', async () => {
+	const { searchPoiById } = await import('../server/utils/poiRows.ts');
+	assert.equal(searchPoiById('curated:nvidia:3')?.city, 'Austin');
+	assert.equal(searchPoiById('nope'), null);
 });
 
 test('Movoto, OJO Labs and Lower resolve to their curated office', async () => {
 	const { allPoiRows } = await import('../server/utils/poiRows.ts');
-	const { nearestAnchorSite, parsePoiQuery } = await import('../helpers/poiSearch.ts');
+	const { searchNearestPoiByName, parsePoiQuery } = await import('../helpers/poiSearch.ts');
 	const name = parsePoiQuery(
 		'I work at lower llc I want to buy a home closer to my office',
 		[],
@@ -89,6 +89,6 @@ test('Movoto, OJO Labs and Lower resolve to their curated office', async () => {
 		['ojolabs', 'curated:ojo:1'],
 		['movoto', 'curated:movoto:1'],
 	]) {
-		assert.equal(nearestAnchorSite(allPoiRows(), n)?.id, id);
+		assert.equal(searchNearestPoiByName(allPoiRows(), n)?.id, id);
 	}
 });

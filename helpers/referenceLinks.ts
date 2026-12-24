@@ -3,7 +3,7 @@
  * (docs/integration/links/standard.md). Pure: the caller fetches schools, POIs and profiles first.
  */
 import type { Filter } from './filterFormat';
-import { geoAt, KM_PER_MILE } from './geo';
+import { searchParentByGeo, KM_PER_MILE } from './geo';
 import { boundsAround } from './schoolSearch';
 import { buildLink, CONTENT_TYPES, type Search } from './searchLink';
 import type { Geo } from './types/geo';
@@ -55,7 +55,7 @@ export function getReferenceLinks(
 	}
 	if (geo.type === 'address' || geo.type === 'school') {
 		for (const kind of ['zipcode', 'city'] as const) {
-			const parent = geoAt(geo as Geo, kind);
+			const parent = searchParentByGeo(geo as Geo, kind);
 			if (parent?.path) links.push(place(parent));
 		}
 	}

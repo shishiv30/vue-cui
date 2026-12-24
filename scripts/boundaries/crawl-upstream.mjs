@@ -3,7 +3,7 @@
  * GEO_BOUNDARY_DOMAIN into data-out/boundaries/out/{key}, next to the TIGER files, so the server
  * serves them locally (docs/api/geo-boundary.md).
  *
- * Keys come from the same code the page uses: local geo data -> getGeoIds -> getBoundaryKey.
+ * Keys come from the same code the page uses: local geo data -> searchGeoIdsByGeo -> getBoundaryKey.
  * Resumable: keys already on disk are skipped. Misses: data-out/boundaries/neighborhood-misses.txt.
  * Run: npx tsx scripts/boundaries/crawl-upstream.mjs [limit]
  */
@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { initialGeoData, getGeoData } from '../../data/index.js';
-import { getGeoIds, getBoundaryKey, isBoundaryRings } from '../../helpers/geo.ts';
+import { searchGeoIdsByGeo, getBoundaryKey, isBoundaryRings } from '../../helpers/geo.ts';
 import soaConfig from '../../server/soa/config.ts';
 
 const OUT_DIR = 'data-out/boundaries/out';
@@ -26,11 +26,11 @@ if (!DOMAIN) {
 	throw new Error('GEO_BOUNDARY_DOMAIN not set (server/soa/.env.local)');
 }
 
-/** Every neighborhood key, built the way the page builds it (getGeoIds -> getBoundaryKey). */
+/** Every neighborhood key, built the way the page builds it (searchGeoIdsByGeo -> getBoundaryKey). */
 function collectKeys(data) {
 	const keys = new Set();
 	for (const item of data.neighborhood || []) {
-		const ids = getGeoIds(
+		const ids = searchGeoIdsByGeo(
 			{ type: 'neighborhood', state: item.state, city: item.city, neighborhood: item.neighborhood },
 			data,
 		);
@@ -72,7 +72,7 @@ async function attempt(key) {
 }
 
 /** Up to RETRIES retries with backoff (500ms, 1000ms). */
-async function fetchWithRetry(key, stats) {
+async function searchBoundaryByKeyWithRetry(key, stats) {
 	let last = null;
 	for (let i = 0; i <= RETRIES; i++) {
 		if (i > 0) {
@@ -127,7 +127,7 @@ async function main() {
 				skipped++;
 				misses.delete(key);
 			} else {
-				const res = await fetchWithRetry(key, stats);
+				const res = await searchBoundaryByKeyWithRetry(key, stats);
 				if (res.ok) {
 					const tmp = `${file}.tmp`;
 					await fs.promises.writeFile(tmp, JSON.stringify(res.data));

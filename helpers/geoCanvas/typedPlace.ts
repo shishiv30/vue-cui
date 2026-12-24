@@ -102,9 +102,9 @@ export function streetKey(street: string) {
 
 export type TypedLookups = {
 	/** The places around a point (`/api/geo/locate`), else the nearest centers. */
-	locate: (lat: number, lng: number) => Promise<GeoItem | null>;
+	searchGeoByPoint: (lat: number, lng: number) => Promise<GeoItem | null>;
 	/** A school or POI at this street in that zip or city; null when we do not know it. */
-	address: (query: {
+	searchAddressByStreet: (query: {
 		street: string;
 		zip?: string;
 		city?: string;
@@ -129,7 +129,7 @@ export async function resolveTyped(
 	lookups: TypedLookups,
 ): Promise<TypedResult> {
 	if (typed.kind === 'point') {
-		const geo = await lookups.locate(typed.lat, typed.lng);
+		const geo = await lookups.searchGeoByPoint(typed.lat, typed.lng);
 		if (!geo) return { failed: true };
 		const id = `place:point:${typed.start}`;
 		result.chips.push({
@@ -150,7 +150,9 @@ export async function resolveTyped(
 	const zip = typed.zip ?? (geo?.type === 'zipcode' ? geo.name : undefined);
 	const city = geo?.type === 'city' ? { city: geo.name, state: geo.state } : undefined;
 	const found =
-		zip || city ? await lookups.address({ street: typed.street, ...(zip ? { zip } : city) }) : null;
+		zip || city
+			? await lookups.searchAddressByStreet({ street: typed.street, ...(zip ? { zip } : city) })
+			: null;
 	if (chip && found?.lat !== undefined && found.lng !== undefined) {
 		return {
 			spot: {

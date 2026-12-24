@@ -282,7 +282,7 @@ export const POI_BRANDS = {
 
 /**
  * Popular anchor nicknames → the words of their name in data/poi (lowercase). Users type the
- * short form ("I work at msft"); findAnchors searches the long one. Checked by
+ * short form ("I work at msft"); searchPoisByName searches the long one. Checked by
  * test/poiAnchorHits.test.js: every target must match a row. `npm run sync:poi` also keeps rows of
  * any category whose name starts with a multi-word target (JPL, CDC and Apple Park are not offices).
  */
@@ -388,7 +388,7 @@ export const POI_ANCHOR_ALIASES = {
 /**
  * Popular employers users name as a workplace → HQ "City ST". `npm run sync:poi` keeps their
  * rows even when Overture files the HQ as software, manufacturer, media… (not an anchor type);
- * findAnchors ranks the HQ city first when no place is typed ("I work at Boeing" → Arlington).
+ * searchPoisByName ranks the HQ city first when no place is typed ("I work at Boeing" → Arlington).
  */
 export const POI_EMPLOYERS = {
 	apple: 'Cupertino CA',
