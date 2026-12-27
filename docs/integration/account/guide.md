@@ -1,23 +1,14 @@
-## Built (server)
-
-Built, not tested against the real service. Contract and points to confirm: [docs/api/user.md](../../api/user.md).
-
-- Routes: `server/routes/api.account.ts` (sign in, password, code, profile), `server/routes/api.saved.ts` (favorites, saved searches). Adapter `server/soa/user/`.
-- Every POST: `guard()`; every answer `private, no-store`. Login: new session id, workflows move along.
-- A code or link finishes only in the session that asked. The link page is `/?token=...`: the UI must post it to `/api/code/link` (or `/api/password/reset`), remove it from the address bar and send no referrer.
-- Waits: all UI, Google, password change (no known upstream call), favorite ids in page state.
-
 # Account: build guide
 
 | Doc      | Build | Owner                 | Depends on               | Updated    |
 | -------- | ----- | --------------------- | ------------------------ | ---------- |
-| approved | doing | application-developer | API-01 to API-04, SOA-05 | 2026-12-24 |
+| approved | doing | application-developer | API-01 to API-04, SOA-05 | 2026-12-27 |
 
 | Task   | Do                                                                         | Was   | Check                                         |
 | ------ | -------------------------------------------------------------------------- | ----- | --------------------------------------------- |
 | ACC-01 | Verify every upstream call with test accounts. Write `docs/api/user.md`    | DS-30 | Doc has real answers and error codes          |
 | ACC-02 | Validation rules `password` and `code`; optional `user` in the page header | DS-31 | Stories and lib build pass                    |
-| ACC-03 | `/api/me`, `/api/logout`, user on first paint                              | DS-33 | No email in page state                        |
+| ACC-03 | `/api/me`, `/api/user/logout`, user on first paint                         | DS-33 | No email in page state                        |
 | ACC-04 | Dialog with login and signup                                               | DS-34 | Wrong password vs outage show different text  |
 | ACC-05 | Forgot, reset, change password                                             | DS-35 | Unknown email gives the same answer           |
 | ACC-06 | Email code and link                                                        | DS-36 | Link from another session fails               |

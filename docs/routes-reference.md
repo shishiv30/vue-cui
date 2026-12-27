@@ -27,9 +27,11 @@ Owned by `server/routes/api.ts`:
 | `POST` | `/api/workflow/clear` | `{ id }`                                                              |
 | `POST` | `/api/track`          | `{ events }`, up to 50; unknown events and keys are dropped           |
 | `GET`  | `/api/me`             | `{ user: { firstName } }` or `{ user: null }`                         |
-| `POST` | `/api/logout`         | Ends the session                                                      |
+| `POST` | `/api/user/logout`    | Ends the session                                                      |
 | `GET`  | `/api/geo/locate`     | `lat`, `lng`: the places around a point                               |
 | `GET`  | `/api/geo/address`    | `street` + `zip`, or `city` + `state`: a school or POI at that street |
+
+Account routes (`/api/user/*`, `/api/profile/*`): [integration/api/endpoints.md](integration/api/endpoints.md).
 
 `POST` routes pass `guard()`. Geo details: [integration/geo/reference.md](integration/geo/reference.md).
 

@@ -14,14 +14,16 @@ export type Profile = {
 	phone: string | null;
 };
 
-export type ProfileChanges = { firstName?: string; lastName?: string; phone?: string };
+/** The phone changes apart, by SMS code. */
+export type ProfileChanges = { firstName?: string; lastName?: string };
 
-export type NewUser = {
-	email: string;
-	password: string;
-	firstName: string;
-	lastName: string;
-	phone?: string;
+/** What the sign-in dialog may know about an email: never an id, a name or a full phone. */
+export type EmailCheck = {
+	exists: boolean;
+	hasPassword: boolean;
+	emailVerified: boolean;
+	phoneVerified: boolean;
+	phoneLast4: string | null;
 };
 
 export type CodeChannel = 'email' | 'phone';

@@ -28,7 +28,7 @@ A plan written without knowledge of this repo. Reviewed on 2026-12-23 by applica
 | Idea                                    | Ours                              | Why                                                               |
 | --------------------------------------- | --------------------------------- | ----------------------------------------------------------------- |
 | Start with the engine                   | Start with the SOA folder and API | Login, leads and estimates need them; it is the user's first task |
-| `/api/v1/auth/signin`, `/auth/otp/send` | `/api/login`, `/api/code/send`    | Plain words; no version for one client                            |
+| `/api/v1/auth/signin`, `/auth/otp/send` | `/api/user/login`, `otp/email`    | Plain words; no version for one client                            |
 | JS measures heights                     | CSS `grid-template-rows`          | Charter §2; the user agreed                                       |
 | `revert`                                | `back`                            | Plainer                                                           |
 | 9 interfaces, 8 folders                 | 1 pure file, 1 composable, 1 host | Charter §1 and §10                                                |

@@ -44,7 +44,7 @@ Router composition in `server/routes/index.ts`:
   - `/api/workflow` -> `api.workflow.ts` (`get`, `save`, `clear`; saved per session)
   - `/api/track` -> `api.track.ts` (event batches to log lines)
   - `/api/value` -> `api.value.ts` (`get`; home value, rate limited, never cached)
-  - `/api` -> `api.account.ts` (`/me`, `/logout`)
+  - `/api` -> `api.account.ts` (`/me`, `/user/*`, `/profile/*`)
   - `/api` -> `server/routes/api.ts`
   - `/api/soa` -> `server/routes/api.soa.ts`
 

@@ -24,7 +24,7 @@ The browser holds one session cookie. No access token, no refresh token, nothing
 - [ ] `Origin` on our allow-list
 - [ ] Body size cap
 - [ ] Known fields only; ids checked before they enter an upstream path
-- [ ] Rate limit: login, code send, code verify, forgot, lead, track
+- [ ] Rate limit: email check, login, sign-up, code send, code verify, forgot, phone, lead, track
 
 ## Public routes
 
@@ -37,6 +37,7 @@ Today no route needs hiding (user, 2026-12-23). A same-domain check may come lat
 - A link opens a page that does a `POST`. Email scanners must not burn the token.
 - The token is removed from the address bar at once and never saved in `landingUrl`. Send `Referrer-Policy: no-referrer`.
 - A code request is tied to the session that asked for it.
+- `email/check` tells if an email has an account (accepted, user flow); 10 a minute per IP. It never answers an id, name or full phone.
 
 ## Private data
 

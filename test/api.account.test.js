@@ -80,9 +80,13 @@ test('signed in: first name only, private page; logout ends it', async () => {
 	assert.deepEqual(page.body.painted.user, { firstName: 'Ann' });
 	assert.equal(page.text.includes('ann@example.com'), false);
 
-	const evil = await call('/api/logout', { cookie, post: true, origin: 'https://evil.example' });
+	const evil = await call('/api/user/logout', {
+		cookie,
+		post: true,
+		origin: 'https://evil.example',
+	});
 	assert.equal(evil.status, 403);
-	const out = await call('/api/logout', { cookie, post: true });
+	const out = await call('/api/user/logout', { cookie, post: true });
 	assert.deepEqual(out.body, { ok: true });
 	assert.deepEqual((await call('/api/me', { cookie })).body, { user: null });
 });

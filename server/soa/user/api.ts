@@ -6,7 +6,6 @@ import { fail, ok, type ErrorCode, type Result } from '../../../helpers/types/re
 import type {
 	CodeChannel,
 	Favorite,
-	NewUser,
 	PendingActivation,
 	Profile,
 	ProfileChanges,
@@ -18,12 +17,15 @@ import { searchListingById } from '../listing/api.js';
 import { callUserService, type CallOptions } from './call.js';
 import { FAVORITE_LIMIT, FAVORITE_TYPE, NEW_USER_ROLE, SAVED_SEARCH_PAGE } from './enums.js';
 import {
+	getAccountByUser,
+	NO_ACCOUNT,
 	toFavorites,
 	toProfile,
 	toRows,
 	toSavedSearch,
 	toSessionUser,
 	toSoaSavedSearch,
+	type Account,
 } from './map.js';
 
 const all = (status: ErrorCode, codes = [400, 401, 403, 404]) =>
@@ -96,21 +98,32 @@ export async function searchUserByPassword(
 	return (user.ok && toPending(raw.baseUserInfo)) || user;
 }
 
+export async function searchAccountByEmail(email: string): Promise<Result<Account>> {
+	const result = await callUserService('GET', `/users/email/${id(email)}/info`);
+	// Only "not found" means there is no account.
+	if (!result.ok) return result.error.code === 'not_found' ? ok(NO_ACCOUNT) : result;
+	const account = getAccountByUser(result.data);
+	return account ? ok(account) : fail('unavailable');
+}
+
 /**
- * The answer of the sign-up is no proof of who asks (it may name an account that was already
- * there): an account not yet activated gets its email, else the typed password signs in.
+ * Sign-up by email only: the service sends the activation mail itself. Answers the new id,
+ * which is no proof of who asks.
  */
-export async function addUser(user: NewUser): Promise<Result<SessionUser | PendingActivation>> {
+export async function addUser(email: string): Promise<Result<string>> {
 	const result = await callUserService('POST', '/users', {
-		body: { ...user, role: NEW_USER_ROLE },
-		statuses: { 409: 'already_exists', 400: 'invalid_input' },
+		body: {
+			email,
+			userByEmail: true,
+			needPasswordEmail: true,
+			lastName: '',
+			role: NEW_USER_ROLE,
+		},
+		statuses: all('already_exists', [400, 409]),
 	});
 	if (!result.ok) return result;
-	const pending = toPending(result.data);
-	if (!pending?.ok) return searchUserByPassword(user.email, user.password);
-	// A failed email can be sent again from the next screen.
-	await sendActivation(pending.data.activationId);
-	return pending;
+	const userId = result.data?.id;
+	return userId ? ok(String(userId)) : fail('unavailable');
 }
 
 export const sendPasswordReset = (email: string) =>
@@ -128,14 +141,16 @@ export const setPasswordByToken = (token: string, password: string) =>
 		'code_expired',
 	);
 
-export async function activateByToken(token: string): Promise<Result<void>> {
+/** Activates and sets the password in one call; the token is then gone. Answers the user id. */
+export async function activateByToken(token: string, password: string): Promise<Result<string>> {
 	const result = await callUserService('PUT', `/tokens/${id(token)}/activation`, {
-		body: {},
+		body: { password },
 		statuses: all('code_expired', [400, 401, 403, 404, 409, 410]),
 	});
 	if (!result.ok) return result;
-	if (result.data?.isActivated === true) return ok(undefined);
-	return fail(result.data?.isActivated === false ? 'code_expired' : 'unavailable');
+	const { isActivated, userId } = result.data ?? {};
+	if (isActivated === false) return fail('code_expired');
+	return isActivated === true && userId ? ok(String(userId)) : fail('unavailable');
 }
 
 export const sendCode = (
@@ -189,6 +204,24 @@ export async function saveProfile(
 		statuses: { 400: 'invalid_input', 409: 'already_exists' },
 	});
 	return result.ok ? ok(profile) : result;
+}
+
+/** Texts a code to the new number; nothing is saved yet. */
+export const sendPhoneCode = (userId: string, phone: string) =>
+	send('POST', `/users/${id(userId)}/phone`, {
+		body: { phone },
+		statuses: { 400: 'invalid_input' },
+	});
+
+/** Saves the number the code went to, and answers the profile as it is then. */
+export async function savePhoneByCode(userId: string, code: string): Promise<Result<Profile>> {
+	const result = await callUserService('POST', `/users/${id(userId)}/phone/verify`, {
+		body: { code },
+		statuses: all('code_wrong', [400, 422]),
+	});
+	if (!result.ok) return result;
+	if (result.data?.result === false) return fail('code_wrong');
+	return result.data?.result === true ? searchProfileById(userId) : fail('unavailable');
 }
 
 const LISTINGS = 24;

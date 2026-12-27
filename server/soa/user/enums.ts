@@ -1,5 +1,9 @@
 /** Words only the user service uses. */
 export const NEW_USER_ROLE = 'NORMAL';
+/** A record a lead form made: it cannot sign in, and sign-up upgrades it. */
+export const LEAD_ROLE = 'LEAD';
+/** `passwordStatus` of a password the user chose. */
+export const PASSWORD_SET = 'USER_SET';
 export const FAVORITE_TYPE = 'ADD_RED_HEART';
 /** As many favorites as the session keeps for the hearts. */
 export const FAVORITE_LIMIT = 500;

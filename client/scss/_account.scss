@@ -1,6 +1,18 @@
 /* Sign-in dialog, lead form and account page (client/src/pages/). */
 .sign-in {
 	width: min(92vw, 26rem);
+
+	// The method choices wrap on a narrow dialog.
+	.radio {
+		white-space: normal;
+		min-width: 0;
+
+		label {
+			display: inline-flex;
+			align-items: center;
+			min-height: 44px;
+		}
+	}
 }
 
 .sign-in,

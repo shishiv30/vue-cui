@@ -29,13 +29,6 @@
 							autocomplete="family-name"
 							:error="errors.lastName"
 						/>
-						<FormField
-							v-model="form.phone"
-							label="Phone"
-							type="tel"
-							autocomplete="tel"
-							:error="errors.phone"
-						/>
 						<p v-if="profileError" class="form-error" role="alert">{{ profileError }}</p>
 						<p v-if="profileNote" role="status">{{ profileNote }}</p>
 						<button
@@ -46,6 +39,45 @@
 						>
 							Save profile
 						</button>
+					</form>
+					<form
+						v-if="profile && profileState !== 'error'"
+						ref="phoneEl"
+						class="form account-form"
+						novalidate
+						@submit.prevent="codeSent ? verifyPhone() : sendPhone()"
+					>
+						<FormField
+							v-model="form.phone"
+							label="Phone"
+							type="tel"
+							autocomplete="tel"
+							:error="phoneErrors.phone"
+						/>
+						<FormField
+							v-if="codeSent"
+							v-model="form.code"
+							label="6-digit code"
+							inputmode="numeric"
+							maxlength="6"
+							autocomplete="one-time-code"
+							:error="phoneErrors.code"
+						/>
+						<p v-if="phoneError" class="form-error" role="alert">{{ phoneError }}</p>
+						<p v-if="phoneNote" class="form-note" role="status">{{ phoneNote }}</p>
+						<button
+							type="submit"
+							class="btn default"
+							:class="{ loading: phoneBusy }"
+							:disabled="phoneBusy"
+						>
+							{{ codeSent ? 'Verify phone' : 'Send code' }}
+						</button>
+						<div v-if="codeSent" class="form-links">
+							<button type="button" class="link" :disabled="phoneBusy" @click="sendPhone">
+								Send again
+							</button>
+						</div>
 					</form>
 				</section>
 				<section aria-labelledby="accountPassword">
@@ -127,7 +159,7 @@ import Article from '../components/Article.vue';
 import PageHeader from '../components/PageHeader.vue';
 import type { ArticleUiModel } from '../components/articleModel';
 import { mapPropertyToArticle } from '../../../helpers/article';
-import { isPhoneNumber, phoneDigits } from '../../../helpers/validate';
+import { isCode, isPhoneNumber, phoneDigits } from '../../../helpers/validate';
 import type { Profile } from '../../../helpers/types/user';
 import { useAccountStore, usePropertyStore } from '../store';
 import { getResult, postJson } from '../utils/fetchJson';
@@ -143,13 +175,23 @@ const header = usePageHeader();
 const profile = ref<Profile | null>(null);
 const profileState = ref<'idle' | 'saving' | 'error'>('idle');
 const profileNote = ref('');
-const form = reactive({ firstName: '', lastName: '', phone: '' });
+const form = reactive({ firstName: '', lastName: '', phone: '', code: '' });
+const codeSent = ref(false);
+const phoneBusy = ref(false);
+const phoneNote = ref('');
 const passwordBusy = ref(false);
 const passwordError = ref('');
 const passwordNote = ref('');
 const searchesFailed = ref(false);
 const profileEl = ref<HTMLElement | null>(null);
-const { errors, error: profileError, check, showFailure } = useFormErrors(profileEl);
+const { errors, error: profileError, showFailure } = useFormErrors(profileEl);
+const phoneEl = ref<HTMLElement | null>(null);
+const {
+	errors: phoneErrors,
+	error: phoneError,
+	check: checkPhone,
+	showFailure: showPhoneFailure,
+} = useFormErrors(phoneEl);
 
 /** Favorites still hearted; a home without a listing keeps its card so it can be removed. */
 const cards = computed<ArticleUiModel[]>(() =>
@@ -168,6 +210,18 @@ function fill(next: Profile) {
 	form.lastName = next.lastName ?? '';
 	form.phone = next.phone ?? '';
 }
+
+/** Another number than the code went to: ask for a new one. */
+watch(
+	() => form.phone,
+	() => {
+		codeSent.value = false;
+		form.code = '';
+		phoneNote.value = '';
+	},
+	// At once, so a note set right after a new number stays.
+	{ flush: 'sync' },
+);
 
 async function loadProfile() {
 	profileState.value = 'idle';
@@ -191,13 +245,8 @@ async function loadSearches() {
 }
 
 async function saveProfile() {
-	const next = {
-		firstName: form.firstName.trim(),
-		lastName: form.lastName.trim(),
-		phone: phoneDigits(form.phone),
-	};
+	const next = { firstName: form.firstName.trim(), lastName: form.lastName.trim() };
 	profileNote.value = '';
-	if (!check({ phone: !!next.phone && !isPhoneNumber(next.phone) && FIELD_TEXT.phone })) return;
 	// Changed fields only; the service has no way to clear one.
 	const changes = Object.fromEntries(
 		Object.entries(next).filter(
@@ -216,7 +265,10 @@ async function saveProfile() {
 	profileState.value = 'idle';
 	if (!result) return;
 	if (result.ok) {
-		fill(result.data.profile);
+		// Names only: the phone field may hold a number not verified yet.
+		profile.value = result.data.profile;
+		form.firstName = result.data.profile.firstName ?? '';
+		form.lastName = result.data.profile.lastName ?? '';
 		if (changes.firstName && store.user) store.user = { firstName: changes.firstName };
 		profileNote.value = 'Saved.';
 		return;
@@ -224,11 +276,45 @@ async function saveProfile() {
 	showFailure(result.error);
 }
 
+/** The phone changes only by a code texted to the new number. */
+async function sendPhone() {
+	const digits = phoneDigits(form.phone);
+	phoneNote.value = '';
+	if (!checkPhone({ phone: !isPhoneNumber(digits) && FIELD_TEXT.phone })) return;
+	phoneBusy.value = true;
+	const result = await account.callSignedIn(
+		postJson('/api/user/phone', { phone: digits }),
+		loadProfile,
+	);
+	phoneBusy.value = false;
+	if (!result) return;
+	if (!result.ok) return showPhoneFailure(result.error);
+	codeSent.value = true;
+	phoneNote.value = `We texted a code to •••• ${digits.slice(-4)}.`;
+}
+
+async function verifyPhone() {
+	if (!checkPhone({ code: !isCode(form.code) && FIELD_TEXT.code })) return;
+	phoneBusy.value = true;
+	const result = await account.callSignedIn(
+		postJson<{ profile: Profile }>('/api/user/phone/verify', { code: form.code }),
+		loadProfile,
+	);
+	phoneBusy.value = false;
+	if (!result) return;
+	if (!result.ok) return showPhoneFailure(result.error);
+	profile.value = result.data.profile;
+	form.phone = result.data.profile.phone ?? '';
+	codeSent.value = false;
+	form.code = '';
+	phoneNote.value = 'Phone saved.';
+}
+
 async function changePassword() {
 	passwordError.value = '';
 	passwordNote.value = '';
 	passwordBusy.value = true;
-	const result = await account.callSignedIn(postJson('/api/password/change'), () => {});
+	const result = await account.callSignedIn(postJson('/api/user/password/change'), () => {});
 	passwordBusy.value = false;
 	if (!result) return;
 	if (result.ok) {
@@ -245,6 +331,7 @@ onMounted(() => {
 		(signedIn) => {
 			if (!signedIn) {
 				profile.value = null;
+				codeSent.value = false;
 				return;
 			}
 			void loadProfile();

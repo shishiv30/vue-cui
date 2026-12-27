@@ -12,7 +12,7 @@ export const TRACK_EVENTS: Record<string, { keys: string[]; ga: string }> = {
 	workflow_back: { keys: WORKFLOW_KEYS, ga: 'workflow_back' },
 	workflow_done: { keys: WORKFLOW_KEYS, ga: 'workflow_done' },
 	lead_send: { keys: ['type'], ga: 'generate_lead' },
-	/** `method`: `password`, `code_email`, `code_phone` or `link`. */
+	/** `method`: `password`, `code_email`, `code_phone` or `link`; `email` for a sign-up. */
 	sign_in: { keys: ['method'], ga: 'login' },
 	sign_up: { keys: ['method'], ga: 'sign_up' },
 	favorite_add: { keys: [], ga: 'add_to_wishlist' },
