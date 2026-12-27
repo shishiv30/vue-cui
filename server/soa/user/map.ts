@@ -1,9 +1,22 @@
 /** User mapping, both ways. Pure; a missing field is `null`, never a crash. */
 import { searchFilter } from '../../../helpers/filter.js';
 import { parseLink, getSearchUrlByLink } from '../../../helpers/searchLink.js';
-import type { Favorite, Profile, SavedSearch, SessionUser } from '../../../helpers/types/user.js';
+import type {
+	EmailCheck,
+	Favorite,
+	Profile,
+	SavedSearch,
+	SessionUser,
+} from '../../../helpers/types/user.js';
 import { getSearchHousePayload, toSoaFilter } from '../listing/map.js';
-import { CRITERIA_FLAGS, CRITERIA_INTEGERS, CRITERIA_NUMBERS, SOLD_PREFIX } from './enums.js';
+import {
+	CRITERIA_FLAGS,
+	CRITERIA_INTEGERS,
+	CRITERIA_NUMBERS,
+	LEAD_ROLE,
+	PASSWORD_SET,
+	SOLD_PREFIX,
+} from './enums.js';
 
 const text = (value: unknown) =>
 	typeof value === 'string' || typeof value === 'number' ? String(value) || null : null;
@@ -22,6 +35,37 @@ export function toSessionUser(raw: any, email = ''): SessionUser | null {
 	return id
 		? { id, firstName: text(view.firstName) ?? '', email: text(view.email) ?? email }
 		: null;
+}
+
+/** `pendingId`: an account that can only be activated; for the server session, never the browser. */
+export type Account = { check: EmailCheck; pendingId: string | null };
+
+export const NO_ACCOUNT: Account = {
+	check: {
+		exists: false,
+		hasPassword: false,
+		emailVerified: false,
+		phoneVerified: false,
+		phoneLast4: null,
+	},
+	pendingId: null,
+};
+
+/** A user view by email -> the ways it can sign in. `null`: no id, so not a user. */
+export function getAccountByUser(raw: any): Account | null {
+	const view = raw?.user ?? raw;
+	const id = text(view?.id ?? view?.userId);
+	if (!id) return null;
+	if (view.role === LEAD_ROLE) return NO_ACCOUNT;
+	const hasPassword = view.passwordStatus === PASSWORD_SET;
+	const emailVerified = view.activated === true;
+	const phoneVerified = !!view.phoneVerifiedAt;
+	const digits = (text(view.phone) ?? '').replace(/\D/g, '');
+	const phoneLast4 = phoneVerified && digits.length >= 4 ? digits.slice(-4) : null;
+	return {
+		check: { exists: true, hasPassword, emailVerified, phoneVerified, phoneLast4 },
+		pendingId: hasPassword || emailVerified || phoneVerified ? null : id,
+	};
 }
 
 export function toProfile(raw: any): Profile | null {

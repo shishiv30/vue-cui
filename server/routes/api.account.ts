@@ -1,5 +1,6 @@
 /**
- * Sign in, password, profile, `/api/me` and `/api/logout` (docs/integration/account/).
+ * `/api/me`, `/api/user/*` (sign-in, sign-up, password, phone) and `/api/profile/*`
+ * (docs/integration/account/).
  * The user id comes from the session only. Never log email, name, phone, code, password or token.
  */
 import express, { type Request, type Response } from 'express';
@@ -16,7 +17,7 @@ import { soa } from '../soa/index.js';
 import { answer, sendResult } from '../utils/sendResult.js';
 import { moveWorkflows } from '../utils/workflowStore.js';
 import { fail, ok, type Result } from '../../helpers/types/result.js';
-import type { PendingActivation, SessionUser } from '../../helpers/types/user.js';
+import type { CodeChannel, PendingActivation, SessionUser } from '../../helpers/types/user.js';
 import {
 	isCode,
 	isEmailField,
@@ -41,7 +42,6 @@ const password = (value: unknown) => isText(200)(value);
 const newPassword = (value: unknown) => password(value) && isPassword(value);
 const phone = (value: unknown) => typeof value === 'string' && isPhoneNumber(value);
 const code = (value: unknown) => typeof value === 'string' && isCode(value);
-const channel = (value: unknown) => value === 'email' || value === 'phone';
 /** A one-time token goes into an upstream path: a digit is required, so the curl log masks it. */
 const token = (value: unknown) =>
 	typeof value === 'string' && /^(?=.*\d)[\w.~-]{8,1024}$/.test(value);
@@ -112,7 +112,7 @@ export function createAccountRouter() {
 
 	/**
 	 * @openapi
-	 * /logout:
+	 * /user/logout:
 	 *   post:
 	 *     summary: End the session. Send `{}` as JSON.
 	 *     responses:
@@ -121,7 +121,7 @@ export function createAccountRouter() {
 	 *     tags: [Account]
 	 */
 	router.post(
-		'/logout',
+		'/user/logout',
 		privately,
 		guard(),
 		checkBody({}),
@@ -133,7 +133,28 @@ export function createAccountRouter() {
 
 	/**
 	 * @openapi
-	 * /login:
+	 * /user/email/check:
+	 *   post:
+	 *     summary: How an `email` can sign in
+	 *     responses:
+	 *       200: { description: "`{ exists, hasPassword, emailVerified, phoneVerified, phoneLast4 }`" }
+	 *       429: { description: too_many }
+	 *       503: { description: unavailable }
+	 *     tags: [Account]
+	 */
+	post('/user/email/check', 'emailCheck', 10, { email: isEmailField }, async (req) => {
+		if (!req.session) return fail('not_allowed');
+		const result = await soa.user.searchAccountByEmail(lower(req.body.email));
+		if (!result.ok) return result;
+		// Only an account that waits for activation is remembered, for the mail.
+		if (result.data.pendingId) req.session.activationId = result.data.pendingId;
+		else delete req.session.activationId;
+		return ok(result.data.check);
+	});
+
+	/**
+	 * @openapi
+	 * /user/login:
 	 *   post:
 	 *     summary: Sign in with `email, password`
 	 *     responses:
@@ -145,77 +166,90 @@ export function createAccountRouter() {
 	 *       503: { description: unavailable }
 	 *     tags: [Account]
 	 */
-	post('/login', 'login', 10, { email: isEmailField, password }, (req) =>
+	post('/user/login', 'login', 10, { email: isEmailField, password }, (req) =>
 		signIn(req, () => soa.user.searchUserByPassword(req.body.email.trim(), req.body.password)),
 	);
 
 	/**
 	 * @openapi
-	 * /signup:
+	 * /user/signup:
 	 *   post:
-	 *     summary: Make an account (`email, password, firstName, lastName, phone?`) and sign in
+	 *     summary: Make an account for an `email`; the user service mails the activation link
 	 *     responses:
-	 *       200: { description: "`{ user }`" }
+	 *       200: { description: "`{ ok: true }`. Signs nobody in" }
 	 *       409: { description: already_exists }
 	 *     tags: [Account]
 	 */
-	post(
-		'/signup',
-		'signup',
-		5,
-		{
-			email: isEmailField,
-			password: newPassword,
-			firstName: isText(50),
-			lastName: isText(50),
-			phone,
-		},
-		(req) => signIn(req, () => soa.user.addUser(req.body)),
-		{ optional: ['phone'] },
-	);
+	post('/user/signup', 'signup', 5, { email: isEmailField }, async (req) => {
+		if (!req.session) return fail('not_allowed');
+		const result = await soa.user.addUser(lower(req.body.email));
+		if (!result.ok) return result;
+		req.session.activationId = result.data;
+		return ok(undefined);
+	});
+
+	/** A one-time code by one channel; an unknown email answers the same. */
+	function codeSender(by: CodeChannel) {
+		post(`/user/otp/${by}`, `otp.${by}`, 3, { email: isEmailField }, async (req) => {
+			if (!req.session) return fail('not_allowed');
+			const address = lower(req.body.email);
+			req.session.codeRequest = { email: address };
+			return soa.user.sendCode(by, address, {
+				// The upstream puts the token where `{0}` is. From config, never the `Host` header.
+				returnUri: `${config.appHost}/?token={0}`,
+				redirectUri: `${config.appHost}/`,
+			});
+		});
+		post(`/user/otp/${by}/verify`, `otp.${by}.verify`, 10, { email: isEmailField, code }, (req) => {
+			const address = lower(req.body.email);
+			if (req.session?.codeRequest?.email !== address) {
+				return Promise.resolve(fail('code_expired'));
+			}
+			return signIn(req, () => soa.user.searchUserByCode(by, address, req.body.code));
+		});
+	}
 
 	/**
 	 * @openapi
-	 * /code/send:
+	 * /user/otp/email:
 	 *   post:
-	 *     summary: Send a one-time code (`channel` email or phone, `email`)
+	 *     summary: Email a one-time code and sign-in link (`email`)
 	 *     responses:
 	 *       200: { description: "`{ ok: true }`, also for an unknown email" }
 	 *       429: { description: too_many }
 	 *     tags: [Account]
-	 */
-	post('/code/send', 'codeSend', 3, { channel, email: isEmailField }, async (req) => {
-		if (!req.session) return fail('not_allowed');
-		const address = lower(req.body.email);
-		req.session.codeRequest = { email: address };
-		return soa.user.sendCode(req.body.channel, address, {
-			// The upstream puts the token where `{0}` is. From config, never the `Host` header.
-			returnUri: `${config.appHost}/?token={0}`,
-			redirectUri: `${config.appHost}/`,
-		});
-	});
-
-	/**
-	 * @openapi
-	 * /code/verify:
+	 * /user/otp/email/verify:
 	 *   post:
-	 *     summary: Sign in with a code (`channel, email, code`), in the session that asked for it
+	 *     summary: Sign in with the emailed code (`email, code`), in the session that asked for it
 	 *     responses:
 	 *       200: { description: "`{ user }`" }
 	 *       400: { description: "code_wrong or code_expired" }
 	 *     tags: [Account]
 	 */
-	post('/code/verify', 'codeVerify', 10, { channel, email: isEmailField, code }, (req) => {
-		const address = lower(req.body.email);
-		if (req.session?.codeRequest?.email !== address) {
-			return Promise.resolve(fail('code_expired'));
-		}
-		return signIn(req, () => soa.user.searchUserByCode(req.body.channel, address, req.body.code));
-	});
+	codeSender('email');
 
 	/**
 	 * @openapi
-	 * /code/link:
+	 * /user/otp/phone:
+	 *   post:
+	 *     summary: Text a one-time code to the verified phone of an `email`
+	 *     responses:
+	 *       200: { description: "`{ ok: true }`, also for an unknown email" }
+	 *       429: { description: too_many }
+	 *     tags: [Account]
+	 * /user/otp/phone/verify:
+	 *   post:
+	 *     summary: Sign in with the texted code (`email, code`), in the session that asked for it
+	 *     responses:
+	 *       200: { description: "`{ user }`" }
+	 *       400: { description: "code_wrong or code_expired" }
+	 *     tags: [Account]
+	 */
+	codeSender('phone');
+
+	/**
+	 * @openapi
+	 * /user/otp/email/link:
 	 *   post:
 	 *     summary: Sign in with the `token` of an emailed link, in the session that asked for it
 	 *     responses:
@@ -223,7 +257,7 @@ export function createAccountRouter() {
 	 *       400: { description: code_expired }
 	 *     tags: [Account]
 	 */
-	post('/code/link', 'codeLink', 10, { token }, (req) => {
+	post('/user/otp/email/link', 'otp.email.link', 10, { token }, (req) => {
 		const asked = req.session?.codeRequest?.email;
 		// Checked first, so another browser does not use the token up.
 		if (!asked) return Promise.resolve(fail('code_expired'));
@@ -236,20 +270,20 @@ export function createAccountRouter() {
 
 	/**
 	 * @openapi
-	 * /password/forgot:
+	 * /user/password/forgot:
 	 *   post:
 	 *     summary: Email a reset link (`email`)
 	 *     responses:
 	 *       200: { description: "`{ ok: true }`, also for an unknown email" }
 	 *     tags: [Account]
 	 */
-	post('/password/forgot', 'passwordForgot', 3, { email: isEmailField }, (req) =>
+	post('/user/password/forgot', 'passwordForgot', 3, { email: isEmailField }, (req) =>
 		soa.user.sendPasswordReset(lower(req.body.email)),
 	);
 
 	/**
 	 * @openapi
-	 * /password/reset:
+	 * /user/password/reset:
 	 *   post:
 	 *     summary: Set a new password with the link's `token`
 	 *     responses:
@@ -257,13 +291,13 @@ export function createAccountRouter() {
 	 *       400: { description: code_expired }
 	 *     tags: [Account]
 	 */
-	post('/password/reset', 'passwordReset', 10, { token, password: newPassword }, (req) =>
+	post('/user/password/reset', 'passwordReset', 10, { token, password: newPassword }, (req) =>
 		soa.user.setPasswordByToken(req.body.token, req.body.password),
 	);
 
 	/**
 	 * @openapi
-	 * /password/change:
+	 * /user/password/change:
 	 *   post:
 	 *     summary: Email the signed-in user a link to set a new password. Send `{}` as JSON.
 	 *     responses:
@@ -274,7 +308,7 @@ export function createAccountRouter() {
 	 *     tags: [Account]
 	 */
 	post(
-		'/password/change',
+		'/user/password/change',
 		'passwordChange',
 		3,
 		{},
@@ -287,27 +321,36 @@ export function createAccountRouter() {
 
 	/**
 	 * @openapi
-	 * /account/activate:
+	 * /user/activate:
 	 *   post:
-	 *     summary: Activate an account with the emailed `token`. Signs nobody in.
+	 *     summary: Activate with the emailed `token`, set the `password` and sign in
 	 *     responses:
-	 *       200: { description: "`{ ok: true }`" }
+	 *       200: { description: "`{ user }`" }
 	 *       400: { description: code_expired }
 	 *       403: { description: "not_activated: failed, this session can ask for a new email" }
+	 *       503: { description: "unavailable; the password may be saved, nobody is signed in" }
 	 *     tags: [Account]
 	 */
-	post('/account/activate', 'activate', 10, { token }, async (req) => {
-		const result = await soa.user.activateByToken(req.body.token);
-		if (result.ok) delete req.session?.activationId;
-		else if (result.error.code === 'code_expired' && req.session?.activationId) {
-			return fail('not_activated');
+	post('/user/activate', 'activate', 10, { token, password: newPassword }, async (req) => {
+		if (!req.session) return fail('not_allowed');
+		const activated = await soa.user.activateByToken(req.body.token, req.body.password);
+		if (!activated.ok) {
+			const waiting = activated.error.code === 'code_expired' && req.session.activationId;
+			return waiting ? fail('not_activated') : activated;
 		}
-		return result;
+		delete req.session.activationId;
+		// Signed in only by a real login with the new password.
+		return signIn(req, async () => {
+			const profile = await soa.user.searchProfileById(activated.data);
+			if (!profile.ok) return profile;
+			const { email } = profile.data;
+			return email ? soa.user.searchUserByPassword(email, req.body.password) : fail('unavailable');
+		});
 	});
 
 	/**
 	 * @openapi
-	 * /activation/send:
+	 * /user/activation/send:
 	 *   post:
 	 *     summary: Send the activation email again. Send `{}` as JSON.
 	 *     responses:
@@ -315,10 +358,54 @@ export function createAccountRouter() {
 	 *       429: { description: too_many }
 	 *     tags: [Account]
 	 */
-	post('/activation/send', 'activationSend', 3, {}, async (req) => {
+	post('/user/activation/send', 'activationSend', 3, {}, async (req) => {
 		const userId = req.session?.activationId;
 		return userId ? soa.user.sendActivation(userId) : ok(undefined);
 	});
+
+	/**
+	 * @openapi
+	 * /user/phone:
+	 *   post:
+	 *     summary: Text a code to a new `phone` (10 digits) of the signed-in user
+	 *     responses:
+	 *       200: { description: "`{ ok: true }`" }
+	 *       400: { description: invalid_input }
+	 *       401: { description: login_required }
+	 *       429: { description: too_many }
+	 *     tags: [Account]
+	 */
+	post(
+		'/user/phone',
+		'phoneSend',
+		3,
+		{ phone },
+		(req) => soa.user.sendPhoneCode(sessionUserId(req)!, req.body.phone),
+		{ signed: true },
+	);
+
+	/**
+	 * @openapi
+	 * /user/phone/verify:
+	 *   post:
+	 *     summary: Save the phone with the texted `code`
+	 *     responses:
+	 *       200: { description: "`{ profile }`" }
+	 *       400: { description: code_wrong }
+	 *       401: { description: login_required }
+	 *     tags: [Account]
+	 */
+	post(
+		'/user/phone/verify',
+		'phoneVerify',
+		10,
+		{ code },
+		async (req) => {
+			const result = await soa.user.savePhoneByCode(sessionUserId(req)!, req.body.code);
+			return result.ok ? ok({ profile: result.data }) : result;
+		},
+		{ signed: true },
+	);
 
 	/**
 	 * @openapi
@@ -344,7 +431,7 @@ export function createAccountRouter() {
 	 * @openapi
 	 * /profile/save:
 	 *   post:
-	 *     summary: Change `firstName`, `lastName` or `phone`
+	 *     summary: Change `firstName` or `lastName`; a phone changes by code (`/user/phone`)
 	 *     responses:
 	 *       200: { description: "`{ profile }`" }
 	 *       401: { description: login_required }
@@ -354,7 +441,7 @@ export function createAccountRouter() {
 		'/profile/save',
 		'profileSave',
 		20,
-		{ firstName: isText(50), lastName: isText(50), phone },
+		{ firstName: isText(50), lastName: isText(50) },
 		async (req) => {
 			if (!isObject(req.body) || !Object.keys(req.body).length) return fail('invalid_input');
 			const result = await soa.user.saveProfile(sessionUserId(req)!, req.body);
@@ -363,7 +450,7 @@ export function createAccountRouter() {
 			if (firstName) req.session!.user!.firstName = firstName;
 			return ok({ profile: result.data });
 		},
-		{ optional: ['firstName', 'lastName', 'phone'], signed: true },
+		{ optional: ['firstName', 'lastName'], signed: true },
 	);
 
 	return router;

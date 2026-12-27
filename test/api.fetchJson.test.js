@@ -16,11 +16,14 @@ test('postJson sends JSON and returns the data', async () => {
 		sent = { url, ...init };
 		return new Response('{"user":1}', { status: 200 });
 	};
-	assert.deepEqual(await postJson('/api/login', { email: 'a' }), { ok: true, data: { user: 1 } });
+	assert.deepEqual(await postJson('/api/user/login', { email: 'a' }), {
+		ok: true,
+		data: { user: 1 },
+	});
 	assert.equal(sent.method, 'POST');
 	assert.equal(sent.headers['Content-Type'], 'application/json');
 	assert.equal(sent.body, '{"email":"a"}');
-	await postJson('/api/logout');
+	await postJson('/api/user/logout');
 	assert.equal(sent.body, '{}');
 });
 
@@ -41,7 +44,7 @@ test('offline is unavailable', async () => {
 	global.fetch = async () => {
 		throw new TypeError('fetch failed');
 	};
-	assert.equal((await postJson('/api/login', {})).error.code, 'unavailable');
+	assert.equal((await postJson('/api/user/login', {})).error.code, 'unavailable');
 	assert.equal(await getJson('/api/me'), null);
 });
 

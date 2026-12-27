@@ -2,36 +2,39 @@
 
 | Doc      | Build | Owner                 | Depends on                  | Updated    |
 | -------- | ----- | --------------------- | --------------------------- | ---------- |
-| approved | doing | application-developer | [principles](principles.md) | 2026-12-24 |
+| approved | doing | application-developer | [principles](principles.md) | 2026-12-27 |
 
 Status here is per endpoint: `todo`, `doing`, `done`, `accepted`, `later`. "Upstream today" is for orientation; only `server/soa/` may use it. Verify each upstream call before building (ACC-01).
 
 ## Account
 
-| Endpoint                     | Send                                           | Get back         | Upstream today                             | Status |
-| ---------------------------- | ---------------------------------------------- | ---------------- | ------------------------------------------ | ------ |
-| `POST /api/login`            | `email, password`                              | `user`           | `/authentication`                          | doing  |
-| `POST /api/signup`           | `email, password, firstName, lastName, phone?` | `user`           | `/users`                                   | doing  |
-| `POST /api/logout`           | —                                              | `ok`             | none, session only                         | done   |
-| `GET /api/me`                | —                                              | `user` or `null` | none, session only                         | done   |
-| `POST /api/login/google`     | `credential`                                   | `user`           | `/social/secure/login/v2`                  | todo   |
-| `POST /api/login/apple`      | —                                              | `user`           | not checked                                | later  |
-| `POST /api/code/send`        | `channel` (`email` or `phone`), `email`        | `ok`             | `/email/otp`, `/phone/otp`                 | doing  |
-| `POST /api/code/verify`      | `channel, email, code`                         | `user`           | `/email/otp/verify`, `/phone/otp/verify`   | doing  |
-| `POST /api/code/link`        | `token`                                        | `user`           | `/email/otp/token/verify`                  | doing  |
-| `POST /api/password/forgot`  | `email`                                        | `ok`             | `/email/reset-password`                    | doing  |
-| `POST /api/password/reset`   | `token, password`                              | `ok`             | `/tokens/{token}/password`                 | doing  |
-| `POST /api/password/change`  | —                                              | `ok`             | `/email/reset-password`, the session email | doing  |
-| `POST /api/account/activate` | `token`                                        | `ok`             | `/tokens/{token}/activation`               | doing  |
-| `POST /api/activation/send`  | —                                              | `ok`             | `/email/activation`, the session account   | doing  |
-| `GET /api/profile/get`       | —                                              | `profile`        | `/users/{id}/info`                         | doing  |
-| `POST /api/profile/save`     | changed fields                                 | `profile`        | `/users/{id}`                              | doing  |
+| Endpoint                                              | Send                  | Get back                                                        | Upstream today                                  | Status |
+| ----------------------------------------------------- | --------------------- | --------------------------------------------------------------- | ----------------------------------------------- | ------ |
+| `POST /api/user/email/check`                          | `email`               | `exists, hasPassword, emailVerified, phoneVerified, phoneLast4` | `/users/email/{email}/info`                     | doing  |
+| `POST /api/user/login`                                | `email, password`     | `user`                                                          | `/authentication`                               | doing  |
+| `POST /api/user/signup`                               | `email`               | `ok`                                                            | `/users`                                        | doing  |
+| `POST /api/user/logout`                               | —                     | `ok`                                                            | none, session only                              | done   |
+| `GET /api/me`                                         | —                     | `user` or `null`                                                | none, session only                              | done   |
+| `POST /api/user/login/google`                         | `credential`          | `user`                                                          | `/social/secure/login/v2`                       | todo   |
+| `POST /api/user/login/apple`                          | —                     | `user`                                                          | not checked                                     | later  |
+| `POST /api/user/otp/email`, `otp/phone`               | `email`               | `ok`                                                            | `/email/otp`, `/phone/otp`                      | doing  |
+| `POST /api/user/otp/email/verify`, `otp/phone/verify` | `email, code`         | `user`                                                          | `/email/otp/verify`, `/phone/otp/verify`        | doing  |
+| `POST /api/user/otp/email/link`                       | `token`               | `user`                                                          | `/email/otp/token/verify`                       | doing  |
+| `POST /api/user/activate`                             | `token, password`     | `user`                                                          | `/tokens/{token}/activation`, `/authentication` | doing  |
+| `POST /api/user/activation/send`                      | —                     | `ok`                                                            | `/email/activation`, the session account        | doing  |
+| `POST /api/user/password/forgot`                      | `email`               | `ok`                                                            | `/email/reset-password`                         | doing  |
+| `POST /api/user/password/reset`                       | `token, password`     | `ok`                                                            | `/tokens/{token}/password`                      | doing  |
+| `POST /api/user/password/change`                      | —                     | `ok`                                                            | `/email/reset-password`, the session email      | doing  |
+| `POST /api/user/phone`                                | `phone`               | `ok`                                                            | `/users/{id}/phone`                             | doing  |
+| `POST /api/user/phone/verify`                         | `code`                | `profile`                                                       | `/users/{id}/phone/verify`                      | doing  |
+| `GET /api/profile/get`                                | —                     | `profile`                                                       | `/users/{id}/info`                              | doing  |
+| `POST /api/profile/save`                              | `firstName, lastName` | `profile`                                                       | `/users/{id}`                                   | doing  |
 
-`login` and `signup` answer `not_activated` for an account that waits for activation.
+`login` answers `not_activated` for an account that waits for activation. The Google and Apple paths are not built.
 
-`user` is `{ firstName }` and nothing private. `profile` is only for the account page.
+`user` is `{ firstName }` and nothing private. `profile` is only for the account page and the dialog.
 
-`doing` here and below: built, not tested against the real service ([user.md](../../api/user.md)). `signup` takes `phone` as 10 digits; `save` calls answer `{ profile }`, `{ searchId }` or `{ ok }`; lists answer `{ items }`.
+`doing` here and below: built, not tested against the real service ([user.md](../../api/user.md)). A phone is 10 digits; `save` calls answer `{ profile }`, `{ searchId }` or `{ ok }`; lists answer `{ items }`.
 
 ## Saved things
 

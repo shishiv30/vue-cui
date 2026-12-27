@@ -53,6 +53,19 @@ test('signed out: the heart opens the dialog and finishes after sign-in', async 
 	assert.deepEqual(tracked, [{ component: 'account', event: 'favorite_add', data: {} }]);
 });
 
+test('activation: signed in while the dialog stays open, the action waits', async () => {
+	await account.setFavorite('p1', true);
+	account.startSession({ firstName: 'Ann' });
+	await settle();
+	assert.equal(account.signInOpen, true);
+	assert.deepEqual(store.user, { firstName: 'Ann' });
+	assert.ok(!urls().includes('/api/favorite/add'));
+	account.finishSignIn();
+	await settle();
+	assert.equal(account.signInOpen, false);
+	assert.ok(urls().includes('/api/favorite/add'));
+});
+
 test('closing the dialog drops the waiting action', async () => {
 	await account.setFavorite('p1', true);
 	account.closeSignIn();

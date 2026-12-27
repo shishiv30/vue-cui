@@ -378,15 +378,26 @@ export const useAccountStore = defineStore('account', {
 			this.pending = action;
 			this.signInOpen = true;
 		},
-		signedIn(user: HeaderUser) {
-			const action = this.pending;
+		/** Signed in while the dialog may stay open; `finishSignIn` runs what waited. */
+		startSession(user: HeaderUser) {
+			const { pending, signInOpen } = this;
 			this.clear();
+			this.pending = pending;
+			this.signInOpen = signInOpen;
 			usePropertyStore().user = user;
 			void this.loadFavorites();
+		},
+		finishSignIn() {
+			const action = this.pending;
+			this.closeSignIn();
 			void action?.();
 		},
+		signedIn(user: HeaderUser) {
+			this.startSession(user);
+			this.finishSignIn();
+		},
 		async signOut() {
-			const result = await postJson('/api/logout');
+			const result = await postJson('/api/user/logout');
 			if (!result.ok) {
 				showToast("We couldn't log you out. Try again.");
 				return false;
