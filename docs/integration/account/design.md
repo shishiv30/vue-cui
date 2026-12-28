@@ -10,7 +10,7 @@ Built, not tested against the real service. Contract and points to confirm: [doc
 
 - Routes: `server/routes/api.account.ts` (`/api/user/*`, `/api/me`, `/api/profile/*`), `server/routes/api.saved.ts` (favorites, saved searches). Adapter `server/soa/user/`.
 - Every POST: `guard()`; every answer `private, no-store`. Login: new session id, workflows move along.
-- A code or sign-in link finishes only in the session that asked.
+- A code finishes only in the session that asked. A sign-in link works in any browser.
 - A phone changes only by a code texted to the new number (dialog and `/account`).
 - Change password = an email with a link, to the session's address (`/account` has one button).
 - The id of an account that waits for activation stays in the session, for "Send activation email".
@@ -25,9 +25,18 @@ The link hosts are set in the user service: `email.sendwithus.activation.url` mu
 | -------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | `{site}/?reset=TOKEN`                  | Opens "new password"; the user submits; stays on the page                                                  |
 | `{site}/?active=TOKEN&returnUrl=/path` | Opens "set your password"; submit activates and signs in; then name and phone (optional); then `returnUrl` |
-| `{site}/?token=TOKEN`                  | Sign-in link; one click signs in                                                                           |
+| `{site}/?token=TOKEN`                  | Sign-in link: signs in on page load; one click when a user is already signed in                            |
 
-Nothing is sent on page load, so an email scanner cannot use a token up. The server answers a page request with `token`, `reset` or `active` by a 302 that moves them (and `returnUrl`) into the `#hash` (`server/middleware/linkToken.ts`); the page removes them from the address bar. `returnUrl` only leads to this site (`getReturnPathByUrl`, `helpers/url.ts`).
+The server answers a page request with `token`, `reset` or `active` by a 302 that moves them (and `returnUrl`) into the `#hash` (`server/middleware/linkToken.ts`); the page removes them from the address bar at once, and the other query values stay. `returnUrl` is followed after activation only, and only on this site (`getReturnPathByUrl`, `helpers/url.ts`).
+
+- `reset` and `active`: nothing is sent until the user submits.
+- `token`, nobody signed in: the page sends it at once ("Signing you in..."). A dead link says so and offers "Back to sign in".
+- `token`, a user signed in: one click, so a link from someone else cannot switch the account unseen.
+
+Trade-offs of the sign-in link:
+
+- The page's script uses the token on load. A mail scanner that runs scripts could use it up.
+- It works in any browser: whoever has the link can sign in. A person who is not signed in can also be signed in to the sender's account by a link sent to them.
 
 ## Pieces
 

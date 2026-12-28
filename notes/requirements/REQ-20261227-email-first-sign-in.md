@@ -56,6 +56,7 @@ Our routes (all under `/api/user/`; the old `/api/login`, `/api/signup`, `/api/l
 - [ ] R6 `Passcode.vue`: a library component for a 6-digit code, with "Send again" locked for 60 s after a send. Every code field uses it.
 - [ ] R7 The lock is the send time in `localStorage`, keyed by the phone number (by the email address for sign-in codes, where the browser never has the full phone). It holds across tabs and reloads of one browser. Another device is held back by the service's own 60 s wait: its 429 starts the lock too.
 - [ ] R8 Header: a signed-in user is a round button with the first letter of the first name; its dropdown has "Profile" (`/account`) and "Log out".
+- [ ] R9 Token sign-in: `/?token=TOKEN` signs in on page load, in any browser, and the url ends without the token (other query values stay). A user already signed in clicks once. Codes still need the session that asked. Trade-off: the page's script uses the token, so a mail scanner that runs scripts could use it up; and whoever has the link can sign in.
 
 ## Facts from the user service (source read 2026-12-27)
 
@@ -92,3 +93,4 @@ For human verification:
 
 - 2026-12-27: created
 - 2026-12-28: sign-up without a confirm step, `Passcode.vue` with a send lock, header user menu (R6 to R8)
+- 2026-12-28: a sign-in link works in any browser, on page load (R9)

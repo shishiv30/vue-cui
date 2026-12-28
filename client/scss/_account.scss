@@ -72,6 +72,10 @@
 	gap: var(--g4);
 	padding-block: var(--g3);
 
+	> * {
+		padding-inline: var(--section-gap-x);
+	}
+
 	> section {
 		min-width: 0;
 	}

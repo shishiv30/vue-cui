@@ -34,9 +34,9 @@ Today no route needs hiding (user, 2026-12-23). A same-domain check may come lat
 
 - Same answer for known and unknown email on "forgot" and "send code".
 - Return links are built from config, never from the `Host` header. The return path stays in the session.
-- A link opens a page that does a `POST`. Email scanners must not burn the token.
+- A link opens a page that does a `POST`. Reset and activation wait for the user. A sign-in link posts on page load when nobody is signed in, so a mail scanner that runs scripts could use the token up (user, 2026-12-28).
 - The token is removed from the address bar at once and never saved in `landingUrl`. Send `Referrer-Policy: no-referrer`.
-- A code request is tied to the session that asked for it.
+- A code request is tied to the session that asked for it. A sign-in link is not: whoever has it can sign in.
 - `email/check` tells if an email has an account (accepted, user flow); 10 a minute per IP. It never answers an id, name or full phone.
 
 ## Private data

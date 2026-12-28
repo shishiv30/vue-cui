@@ -265,7 +265,7 @@ const codeLockKey = computed(() =>
 );
 const hasAction = computed(() => {
 	if (step.value === 'sent') return canResend.value;
-	return !(step.value === 'setPassword' && expired.value);
+	return !(expired.value && (step.value === 'setPassword' || step.value === 'link'));
 });
 
 function clearSecrets() {
@@ -341,6 +341,13 @@ function fail(failure: ResultError) {
 	// Not a failure to show: the account waits for its email.
 	if (failure.code === 'not_activated') return go('activate');
 	showFailure(failure);
+	if (step.value !== 'link') return;
+	note.value = '';
+	if (failure.code !== 'code_expired') return;
+	// A dead link cannot be tried again: what is left is "Back to sign in".
+	expired.value = true;
+	error.value = 'That link did not work. Sign in with your email.';
+	focusFirst();
 }
 
 const emailCheck = () => !isEmail(email.value.trim()) && FIELD_TEXT.email;
@@ -627,8 +634,11 @@ const submits: Record<Step, () => unknown> = {
 		go('email');
 		note.value = 'Password saved. Sign in.';
 	},
-	// A click, not a page load: an email scanner must not use the token up.
-	link: () => signInWith('/api/user/otp/email/link', { token }, 'link'),
+	link: () => {
+		error.value = '';
+		note.value = 'Signing you in...';
+		return signInWith('/api/user/otp/email/link', { token }, 'link');
+	},
 };
 
 function submit() {
@@ -654,7 +664,9 @@ function onHeaderAction(_header: unknown, action: string) {
 
 /**
  * An email link on any page: `?token=` signs in, `?reset=` and `?active=` set a password
- * (then `returnUrl`). Gone from the url at once; nothing is sent until the user submits.
+ * (then `returnUrl`). Gone from the url at once. A sign-in link is sent at once when nobody is
+ * signed in; otherwise, like a password link, only when the user submits, so that a link from
+ * someone else cannot switch the account unseen.
  */
 function openFromLink() {
 	const hash = new URLSearchParams(window.location.hash.slice(1));
@@ -672,11 +684,15 @@ function openFromLink() {
 	if (next === 'setPassword') {
 		returnTo = read('returnUrl');
 		delete query.returnUrl;
+	} else if (hash.has('returnUrl')) {
+		// Only activation follows it: for the others it stays in the url.
+		query.returnUrl = hash.get('returnUrl')!;
 	}
 	void router.replace({ path: route.path, query, hash: '' });
 	account.signInOpen = true;
 	open(next);
 	token = linkToken;
+	if (next === 'link' && !usePropertyStore().user) submit();
 }
 
 onMounted(() => {

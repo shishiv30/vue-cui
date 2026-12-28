@@ -11,7 +11,7 @@
 | ACC-03 | `/api/me`, `/api/user/logout`, user on first paint                         | DS-33 | No email in page state                        |
 | ACC-04 | Dialog with login and signup                                               | DS-34 | Wrong password vs outage show different text  |
 | ACC-05 | Forgot, reset, change password                                             | DS-35 | Unknown email gives the same answer           |
-| ACC-06 | Email code and link                                                        | DS-36 | Link from another session fails               |
+| ACC-06 | Email code and link                                                        | DS-36 | Link signs in anywhere; code does not         |
 | ACC-07 | SMS code                                                                   | DS-37 | Send limit works; 60 s lock holds on reload   |
 | ACC-08 | Google                                                                     | DS-38 | Server verifies the token                     |
 | ACC-09 | Account page and profile                                                   | DS-39 | Signed out opens the dialog                   |
