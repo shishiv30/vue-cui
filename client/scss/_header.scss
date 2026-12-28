@@ -144,9 +144,95 @@ $header-height: 56px;
 }
 
 .header-user {
-	@include singleline();
-	max-width: 12ch;
-	padding: 0 var(--g2);
+	position: relative;
+	flex-shrink: 0;
+	padding: 0 var(--g0);
+}
+
+// 44px touch target around the smaller circle.
+.header-user-toggle {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--comp-size-3);
+	height: var(--comp-size-3);
+}
+
+.header-user-circle {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--comp-size-2);
+	height: var(--comp-size-2);
+	border-radius: 50%;
+	background-color: var(--header-color);
+	color: var(--header-color-bg);
+	font-weight: var(--font-weight-medium);
+	line-height: var(--line-height-1);
+}
+
+button.header-user-toggle:focus-visible .header-user-circle {
+	box-shadow:
+		0 0 0 2px var(--header-color-bg),
+		0 0 0 4px var(--header-color);
+}
+
+.header-user-menu {
+	position: absolute;
+	top: calc(100% + var(--g0));
+	right: 0;
+	min-width: 10rem;
+	overflow: hidden;
+	background-color: var(--header-color-bg);
+	color: var(--header-color);
+	border-radius: var(--radius-1);
+	box-shadow: 0 1px 3px 1px
+		hsla(
+			var(--color-root-major-hue),
+			var(--color-root-saturation),
+			var(--color-root-lightness),
+			0.2
+		);
+	visibility: hidden;
+	opacity: 0;
+	transform: translateY(-0.5rem);
+	transition:
+		opacity 0.2s ease-out,
+		transform 0.2s ease-out,
+		visibility 0s linear 0.2s;
+
+	a,
+	button {
+		@include hover-scale(var(--color-bg-hover));
+		display: flex;
+		align-items: center;
+		width: 100%;
+		min-height: var(--comp-size-3);
+		padding: var(--g1) var(--g3);
+		white-space: nowrap;
+
+		&:focus-visible {
+			box-shadow: inset 0 0 0 2px var(--header-color);
+		}
+	}
+}
+
+.header-user.active .header-user-menu {
+	visibility: visible;
+	opacity: 1;
+	transform: translateY(0);
+	transition:
+		opacity 0.2s ease-out,
+		transform 0.2s ease-out,
+		visibility 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.header-user-menu,
+	.header-user.active .header-user-menu {
+		transform: none;
+		transition: none;
+	}
 }
 
 .header-menu-list {

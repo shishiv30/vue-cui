@@ -1,0 +1,92 @@
+// One real input, transparent, over six drawn cells. Colors come from `.input` (and its
+// `.has-error`), so both themes follow.
+.passcode {
+	> label {
+		display: block;
+		line-height: var(--line-height-3);
+	}
+}
+
+.passcode-box {
+	position: relative;
+	max-width: 20rem;
+
+	input {
+		position: absolute;
+		z-index: 1;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		// At least 16px, so iOS does not zoom on focus.
+		font-size: var(--font-size-4);
+		color: transparent;
+		caret-color: transparent;
+		background: transparent;
+		cursor: text;
+
+		&::selection {
+			color: transparent;
+			background: transparent;
+		}
+
+		// Autofill paints a background over the cells: put it off for good.
+		&:-webkit-autofill {
+			-webkit-text-fill-color: transparent;
+			transition:
+				background-color 0s 86400s,
+				color 0s 86400s;
+		}
+	}
+}
+
+.passcode-cells {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+	gap: clamp(var(--g0), 2vw, var(--g1));
+}
+
+.passcode-cell {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: var(--comp-size-4);
+	border: 1px solid var(--input-color-border);
+	border-radius: var(--input-radius);
+	background-color: var(--input-color-bg);
+	color: var(--input-color);
+	font-size: var(--font-size-4);
+	font-variant-numeric: tabular-nums;
+	transition:
+		border-color var(--animation-time) ease,
+		box-shadow var(--animation-time) ease;
+
+	&.filled {
+		border-color: var(--input-color);
+	}
+}
+
+.passcode-box:focus-within .passcode-cell.current {
+	border-color: var(--color-link);
+	box-shadow: 0 0 0 2px var(--color-link);
+}
+
+.passcode .has-error .passcode-cell {
+	border-color: var(--color-danger);
+}
+
+.passcode-resend {
+	min-height: var(--comp-size-3);
+	font-variant-numeric: tabular-nums;
+
+	&.link:disabled {
+		color: var(--color-root-l1);
+		text-decoration: none;
+		cursor: default;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.passcode-cell {
+		transition: none;
+	}
+}

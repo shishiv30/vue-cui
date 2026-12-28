@@ -2,7 +2,7 @@
 
 | Doc      | Build | Owner                                 | Depends on                    | Updated    |
 | -------- | ----- | ------------------------------------- | ----------------------------- | ---------- |
-| approved | doing | application-developer, ui-ux-designer | [requirement](requirement.md) | 2026-12-27 |
+| approved | doing | application-developer, ui-ux-designer | [requirement](requirement.md) | 2026-12-28 |
 
 ## Built
 
@@ -45,23 +45,37 @@ The server session keeps `{ id, firstName, email }`. The browser gets `{ firstNa
 
 One dialog for sign-in and sign-up, email first. It is **not** a workflow: it is short, and a password must never enter saved workflow answers. Steps are CSS state classes (`sign-in-<step>`).
 
-| Step                      | Shows                                                                                                      | Next                           |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------ |
-| `email`                   | Email, "Next"                                                                                              | `auth`, `signup` or `activate` |
-| `auth`                    | Email with "Change"; a radio with the methods the account has (password, email code, text code); one field | signed in                      |
-| `signup`                  | "No account for <email> yet", "Create account"                                                             | `sent`                         |
-| `activate`                | "Send activation email"                                                                                    | `sent`                         |
-| `sent`                    | "Check your email", "Send again" (activation only)                                                         | -                              |
-| `setPassword`             | From `?active=`: new password                                                                              | `profile`                      |
-| `profile`                 | First name, last name, phone, all optional; "Save", "Skip"                                                 | `phoneCode` or done            |
-| `phoneCode`               | Code; "Send again", "Skip"                                                                                 | done                           |
-| `forgot`, `reset`, `link` | Reset mail, new password, sign-in link                                                                     | -                              |
+| Step                      | Shows                                                                                                             | Next                         |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------- | ---------------------------- |
+| `email`                   | Email, "Next"; a new email is signed up at once, no question                                                      | `auth`, `activate` or `sent` |
+| `auth`                    | Email with "Change"; a radio with the methods the account has (password, email code, text code); one field        | signed in                    |
+| `activate`                | "Send activation email"                                                                                           | `sent`                       |
+| `sent`                    | "Check your email", "Send again" (activation only)                                                                | -                            |
+| `setPassword`             | From `?active=`: new password                                                                                     | `profile`                    |
+| `profile`                 | First name (filled with the name the service made from the email), last name, phone, all optional; "Save", "Skip" | `phoneCode` or done          |
+| `phoneCode`               | Code with "Send again"; "Skip"                                                                                    | done                         |
+| `forgot`, `reset`, `link` | Reset mail, new password, sign-in link                                                                            | -                            |
 
 - Default method: password, else email code, else text code. A code is sent when its method is first shown, once per email; "Send again" sends another.
+- Sign-up that fails, also with "already exists", stays on `email` with the error. It is never retried through the email check.
 - After activation the user is signed in while the dialog is open; the waiting action runs when the profile step is saved, skipped or closed.
-- Code field: one input, `autocomplete="one-time-code"`, submits when complete.
+- Code field: `Passcode.vue` in the dialog and on `/account`; it draws "Send again". In the dialog it submits when complete.
 - Form style: `.form` + `.input`, label above.
 - `v-dialog` opens only from a click, so the dialog calls `showModal()` when the store asks for it.
+
+## Send lock
+
+After a send, "Send again" is locked for 60 s (`client/src/utils/sendLock.ts`, `localStorage`).
+
+| Code                       | Lock key        |
+| -------------------------- | --------------- |
+| Phone (`profile`, account) | the 10 digits   |
+| Sign-in by email           | the email       |
+| Sign-in by text            | `<email>:phone` |
+
+- A locked key sends nothing: the code field opens with "A code was already sent".
+- The lock starts with a send, and with a `too_many` answer to a send. A verified code clears it.
+- `localStorage` covers one browser. Other devices are held back by the service's own 60 s wait.
 
 ## Google and an existing email
 

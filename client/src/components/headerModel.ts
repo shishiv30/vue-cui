@@ -35,6 +35,8 @@ export interface HeaderUiModel {
 	menu: HeaderMenuItem[];
 	/** Signed in only. */
 	user?: HeaderUser | null;
+	/** Items of the signed-in user's dropdown. Without them the circle is not a button. */
+	userMenu?: HeaderMenuItem[];
 }
 
 export const headerMock: HeaderUiModel = {
