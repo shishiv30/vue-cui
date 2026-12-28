@@ -71,6 +71,8 @@ Status: **matches the API definition and service source (read 2026-12-27), not r
 | Activation | `email.sendwithus.activation.url`    | `{site}/?active=` + token |
 | Reset      | `email.sendwithus.resetpassword.url` | `{site}/?reset=` + token  |
 
+The service's current paths also work: `{site}/activate_account/?token=` (activation) and `{site}/set_password/?token=` (reset). Only the host must be our site when our app replaces the current one.
+
 Sign-in link: our `returnUri` `{APP_HOST}/?token={0}`.
 
 ## Settled by a working client of the same service

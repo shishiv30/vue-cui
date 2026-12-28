@@ -63,6 +63,27 @@ test('`returnUrl` moves with them, and stays in the query without them', async (
 	assert.equal((await get('/?returnUrl=%2Fx')).status, 200);
 });
 
+test('mail link paths rename `token` and redirect to `/`', async () => {
+	const names = { '/activate_account': 'active', '/set_password': 'reset' };
+	for (const [base, name] of Object.entries(names)) {
+		for (const path of [base, `${base}/`]) {
+			const { status, headers } = await get(
+				`${path}?token=${TOKEN}&utm_source=swu&returnUrl=%2Fproperty`,
+			);
+			assert.equal(status, 302, path);
+			assert.equal(
+				headers.location,
+				`/?utm_source=swu#${name}=${TOKEN}&returnUrl=%2Fproperty`,
+				path,
+			);
+			assert.doesNotMatch(headers.location, /token=/);
+			assert.equal(headers['cache-control'], 'private, no-store');
+			assert.equal(headers['referrer-policy'], 'no-referrer');
+			assert.equal((await get(`${path}?utm_source=swu`)).status, 200, path);
+		}
+	}
+});
+
 test('the redirect never leaves this site', async () => {
 	for (const path of ['//evil.com', '///evil.com', '/\\evil.com', 'http://evil.com//evil.com']) {
 		const { headers } = await get(`${path}?token=${TOKEN}`);

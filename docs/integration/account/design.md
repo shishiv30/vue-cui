@@ -19,7 +19,7 @@ Built, not tested against the real service. Contract and points to confirm: [doc
 
 ## Email links
 
-The link hosts are set in the user service: `email.sendwithus.activation.url` must be `{site}/?active=` and `email.sendwithus.resetpassword.url` must be `{site}/?reset=`.
+The link hosts are set in the user service: `email.sendwithus.activation.url` must be `{site}/?active=` and `email.sendwithus.resetpassword.url` must be `{site}/?reset=`. The service's current paths `/activate_account/?token=` and `/set_password/?token=` are also accepted: only the host must be our site when our app replaces the current one.
 
 | Link                                   | What the page does                                                                                         |
 | -------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
