@@ -191,18 +191,34 @@ describe('sign in', () => {
 		for (const [path, body] of [
 			['user/otp/email/verify', { email: EMAIL, code: '246810' }],
 			['user/otp/phone/verify', { email: EMAIL, code: '246810' }],
-			['user/otp/email/link', { token: TOKEN }],
 		]) {
 			const refused = await other(path, body);
 			assert.equal(refused.body.error.code, 'code_expired', path);
 		}
 		assert.deepEqual(asked, []);
 
-		upstream(USER);
-		const before = mine.cookie();
-		assert.equal((await mine('user/otp/email/link', { token: TOKEN })).status, 200);
+		noPrivate();
+	});
+
+	test('link: signs in a browser that never asked, with a new session id', async () => {
+		const call = browser();
+		await call('me');
+		const before = call.cookie();
+		const done = await call('user/otp/email/link', { token: TOKEN });
+		assert.deepEqual(done.body, { user: { firstName: 'Zelda' } });
 		assert.equal(asked[0].path, '/email/otp/token/verify');
-		assert.notEqual(mine.cookie(), before);
+		assert.ok(call.cookie());
+		assert.notEqual(call.cookie(), before);
+		assert.deepEqual((await call('me')).body, { user: { firstName: 'Zelda' } });
+		noPrivate();
+	});
+
+	test('link: a refused token signs nobody in', async () => {
+		upstream(401);
+		const call = browser();
+		const refused = await call('user/otp/email/link', { token: TOKEN });
+		assert.equal(refused.body.error.code, 'code_expired');
+		assert.deepEqual((await call('me')).body, { user: null });
 		noPrivate();
 	});
 
@@ -225,15 +241,12 @@ describe('sign in', () => {
 		noPrivate();
 	});
 
-	test('code: wrong code, and a link for another email', async () => {
+	test('code: wrong code', async () => {
 		const call = browser();
 		await call('user/otp/phone', { email: EMAIL });
 		upstream({ authenticated: false });
 		const wrong = await call('user/otp/phone/verify', { email: EMAIL, code: '246810' });
 		assert.equal(wrong.body.error.code, 'code_wrong');
-		upstream({ authenticated: true, baseUserInfo: { ...VIEW, email: 'other@example.com' } });
-		const link = await call('user/otp/email/link', { token: TOKEN });
-		assert.equal(link.body.error.code, 'code_expired');
 		assert.deepEqual((await call('me')).body, { user: null });
 	});
 

@@ -38,6 +38,7 @@ Status: **matches the API definition and service source (read 2026-12-27), not r
 ## Sign-in rules
 
 - Password, code and link sign in only on `authenticated: true`. No such field: `unavailable`, and a log step `soa.user.signIn.missingField.authenticated`.
+- A code signs in only in the session that asked for it. A link token signs in from any browser: no session or email check of ours, only the service's answer.
 - The answer of `POST /users` never signs in. Its `id` is used only for the activation mail.
 - `baseUserInfo.id` of a not activated account is used only after `authenticated: true`.
 - Activation signs in only by a real `/authentication` with the new password.
@@ -73,7 +74,7 @@ Status: **matches the API definition and service source (read 2026-12-27), not r
 
 The service's current paths also work: `{site}/activate_account/?token=` (activation) and `{site}/set_password/?token=` (reset). Only the host must be our site when our app replaces the current one.
 
-Sign-in link: our `returnUri` `{APP_HOST}/?token={0}`.
+Sign-in link: our `returnUri` `{APP_HOST}/?token={0}`. Opening it signs in on page load (one click when a user is already signed in), then the url has no token.
 
 ## Settled by a working client of the same service
 

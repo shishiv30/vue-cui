@@ -55,6 +55,11 @@ test('one 302 moves the values into the hash; private, no referrer, no session',
 	}
 });
 
+test('the other query values of `/` stay', async () => {
+	const { headers } = await get(`/?utm_source=swu&token=${TOKEN}&beds=3`);
+	assert.equal(headers.location, `/?utm_source=swu&beds=3#token=${TOKEN}`);
+});
+
 test('`returnUrl` moves with them, and stays in the query without them', async () => {
 	const { headers } = await get(`/?active=${TOKEN}&returnUrl=%2Fproperty%3Fa%3D1`);
 	const [path, hash] = headers.location.split('#');

@@ -30,7 +30,7 @@ import {
 
 type AccountSession = {
 	user?: SessionUser;
-	/** The code or link this session asked for: only it may finish. */
+	/** The code this session asked for: only it may finish. */
 	codeRequest?: { email: string };
 	/** An account of this session that waits for activation: for the email only. */
 	activationId?: string;
@@ -251,22 +251,15 @@ export function createAccountRouter() {
 	 * @openapi
 	 * /user/otp/email/link:
 	 *   post:
-	 *     summary: Sign in with the `token` of an emailed link, in the session that asked for it
+	 *     summary: Sign in with the `token` of an emailed link, from any browser
 	 *     responses:
 	 *       200: { description: "`{ user }`" }
 	 *       400: { description: code_expired }
 	 *     tags: [Account]
 	 */
-	post('/user/otp/email/link', 'otp.email.link', 10, { token }, (req) => {
-		const asked = req.session?.codeRequest?.email;
-		// Checked first, so another browser does not use the token up.
-		if (!asked) return Promise.resolve(fail('code_expired'));
-		return signIn(req, async () => {
-			const result = await soa.user.searchUserByLink(req.body.token);
-			if (result.ok && lower(result.data.email) !== asked) return fail('code_expired');
-			return result;
-		});
-	});
+	post('/user/otp/email/link', 'otp.email.link', 10, { token }, (req) =>
+		signIn(req, () => soa.user.searchUserByLink(req.body.token)),
+	);
 
 	/**
 	 * @openapi
