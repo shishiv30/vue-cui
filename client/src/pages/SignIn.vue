@@ -17,7 +17,6 @@
 					{{ email.trim() }}
 					<button type="button" class="link" :disabled="busy" @click="go('email')">Change</button>
 				</p>
-				<p v-if="step === 'signup'" class="form-note">No account for {{ email.trim() }} yet.</p>
 				<div v-if="step === 'auth' && methods.length > 1" :inert="busy || undefined">
 					<Radio
 						label="Sign in with"
@@ -79,15 +78,14 @@
 					:autocomplete="step === 'auth' ? 'current-password' : 'new-password'"
 					:error="errors.password"
 				/>
-				<FormField
+				<Passcode
 					v-if="hasCodeField"
 					v-model="code"
 					label="6-digit code"
-					name="code"
-					inputmode="numeric"
-					maxlength="6"
-					autocomplete="one-time-code"
 					:error="errors.code"
+					:lock-key="codeLockKey"
+					:disabled="busy"
+					@resend="resendCode"
 				/>
 				<p v-if="error" class="form-error" role="alert">{{ error }}</p>
 				<button
@@ -100,28 +98,14 @@
 					{{ ACTIONS[step] }}
 				</button>
 				<div class="form-links">
-					<template v-if="step === 'auth'">
-						<button
-							v-if="method === 'password'"
-							type="button"
-							class="link"
-							:disabled="busy"
-							@click="go('forgot')"
-						>
-							Forgot password?
-						</button>
-						<button v-else type="button" class="link" :disabled="busy" @click="resendCode">
-							Send again
-						</button>
-					</template>
 					<button
-						v-if="step === 'phoneCode'"
+						v-if="step === 'auth' && method === 'password'"
 						type="button"
 						class="link"
 						:disabled="busy"
-						@click="sendPhone"
+						@click="go('forgot')"
 					>
-						Send again
+						Forgot password?
 					</button>
 					<button
 						v-if="step === 'profile' || step === 'phoneCode'"
@@ -160,6 +144,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router';
 import type { FormEnumOption } from '../components/formEnumOption';
 import type { HeaderUser } from '../components/headerModel';
+import Passcode from '../components/Passcode.vue';
 import Radio from '../components/Radio.vue';
 import { isCode, isEmail, isPassword, isPhoneNumber, phoneDigits } from '../../../helpers/validate';
 import { showToast } from '../components/toastModel';
@@ -167,6 +152,7 @@ import { getReturnPathByUrl } from '../../../helpers/url';
 import { useAccountStore, usePropertyStore } from '../store';
 import { emit, off, on } from '../utils/event';
 import { postJson } from '../utils/fetchJson';
+import { clearSendLock, getSendLockSeconds, startSendLock } from '../utils/sendLock';
 import type { ResultError } from '../../../helpers/types/result';
 import type { CodeChannel, EmailCheck } from '../../../helpers/types/user';
 import FormField from './FormField.vue';
@@ -179,7 +165,6 @@ import { ERROR_TEXT, FIELD_TEXT, useFormErrors } from './formText';
 type Step =
 	| 'email'
 	| 'auth'
-	| 'signup'
 	| 'activate'
 	| 'sent'
 	| 'forgot'
@@ -193,7 +178,6 @@ type Method = 'password' | CodeChannel;
 const TITLES: Record<Step, string> = {
 	email: 'Sign in or create an account',
 	auth: 'Sign in',
-	signup: 'Create an account',
 	activate: 'Your account is not active yet',
 	sent: 'Check your email',
 	forgot: 'Reset your password',
@@ -206,7 +190,6 @@ const TITLES: Record<Step, string> = {
 const ACTIONS: Record<Step, string> = {
 	email: 'Next',
 	auth: 'Sign in',
-	signup: 'Create account',
 	activate: 'Send activation email',
 	sent: 'Send again',
 	forgot: 'Send reset link',
@@ -216,7 +199,7 @@ const ACTIONS: Record<Step, string> = {
 	reset: 'Save password',
 	link: 'Sign in',
 };
-const BACK: Step[] = ['signup', 'activate', 'sent', 'forgot', 'setPassword', 'reset', 'link'];
+const BACK: Step[] = ['activate', 'sent', 'forgot', 'setPassword', 'reset', 'link'];
 
 const account = useAccountStore();
 const route = useRoute();
@@ -269,6 +252,16 @@ const hasPasswordField = computed(
 );
 const hasCodeField = computed(
 	() => (step.value === 'auth' && method.value !== 'password') || step.value === 'phoneCode',
+);
+/** The browser never has the full phone of an account: sign-in codes are locked by the email. */
+function signInLockKey(by: CodeChannel) {
+	const address = email.value.trim().toLowerCase();
+	return by === 'email' ? address : `${address}:phone`;
+}
+const codeLockKey = computed(() =>
+	step.value === 'phoneCode'
+		? phoneDigits(phone.value)
+		: signInLockKey(method.value as CodeChannel),
 );
 const hasAction = computed(() => {
 	if (step.value === 'sent') return canResend.value;
@@ -375,10 +368,19 @@ function track(event: 'sign_in' | 'sign_up', by: string) {
 	emit('track', { component: 'account', event, data: { method: by } });
 }
 
-async function signInWith(url: string, body: unknown, by: string) {
+/** One code send. A send starts the lock, and so does the service's own wait (another device). */
+async function sendLocked(url: string, body: unknown, lockKey: string) {
+	const { result, stale } = await post(url, body);
+	if (result.ok || result.error.code === 'too_many') startSendLock(lockKey);
+	return { result, stale };
+}
+
+/** `lockKey`: of the code used here, which must not be offered again. */
+async function signInWith(url: string, body: unknown, by: string, lockKey?: string) {
 	const { result, stale } = await post<{ user: HeaderUser }>(url, body);
 	// Signed in on the server, whatever the screen shows by now.
 	if (result.ok && result.data.user) {
+		if (lockKey) clearSendLock(lockKey);
 		clearSecrets();
 		sent.clear();
 		track('sign_in', by);
@@ -395,7 +397,7 @@ async function searchAccount() {
 		sentTo = address.toLowerCase();
 	}
 	found.value = data;
-	if (!data.exists) return go('signup');
+	if (!data.exists) return createAccount(address);
 	const first = methods.value[0]?.value;
 	if (!first) return go('activate');
 	go('auth');
@@ -411,10 +413,13 @@ async function sendCode(by: CodeChannel) {
 	sent.add(by);
 	note.value = '';
 	error.value = '';
-	const done = await call(`/api/user/otp/${by}`, { email: email.value.trim() });
+	const body = { email: email.value.trim() };
+	const { result, stale } = await sendLocked(`/api/user/otp/${by}`, body, signInLockKey(by));
 	// Not sent: choosing the method again tries again.
-	if (done) note.value = codeNote(by);
-	else sent.delete(by);
+	if (!result.ok) sent.delete(by);
+	if (stale) return;
+	if (result.ok) note.value = codeNote(by);
+	else fail(result.error);
 }
 
 function resendCode() {
@@ -433,6 +438,10 @@ async function selectMethod(next: string) {
 		note.value = codeNote(method.value);
 		return;
 	}
+	if (getSendLockSeconds(signInLockKey(method.value))) {
+		note.value = `A code was already sent. Check your ${method.value === 'email' ? 'email' : 'phone'}.`;
+		return;
+	}
 	await sendCode(method.value);
 	// The radio lost the focus while it could not be used.
 	if (!onRadio || step.value !== 'auth') return;
@@ -446,16 +455,15 @@ async function resendActivation() {
 	return true;
 }
 
-async function createAccount() {
-	let exists = false;
-	const done = await call('/api/user/signup', { email: email.value.trim() }, (failure) => {
-		if (failure.code === 'already_exists') exists = true;
-		else fail(failure);
-	});
-	if (exists) return searchAccount();
-	if (!done) return;
-	track('sign_up', 'email');
-	showSent(true);
+/** No account for the email: create it, without a question. Its mail sets the password. */
+async function createAccount(address: string) {
+	const { result, stale } = await post('/api/user/signup', { email: address });
+	// Created on the server, whatever the screen shows by now.
+	if (result.ok) track('sign_up', 'email');
+	if (stale || address !== email.value.trim()) return;
+	// `already_exists` stays here too: the check said no, so asking it again could loop.
+	if (result.ok) showSent(true);
+	else showFailure(result.error);
 }
 
 /** The activation link: the password activates the account and signs in. */
@@ -474,7 +482,11 @@ async function setPassword() {
 		showToast('Account activated');
 		// Closed meanwhile: nothing more to ask.
 		if (stale) finishProfile();
-		else go('profile');
+		else {
+			// The service made this name from the email.
+			firstName.value = usePropertyStore().user?.firstName ?? '';
+			go('profile');
+		}
 		return;
 	}
 	if (stale) return;
@@ -504,7 +516,9 @@ function profileFail(failure: ResultError) {
 async function saveProfile() {
 	const digits = phoneDigits(phone.value);
 	if (!check({ phone: !!digits && !isPhoneNumber(digits) && FIELD_TEXT.phone })) return;
-	const first = firstName.value.trim();
+	const typed = firstName.value.trim();
+	// Unchanged: nothing to save.
+	const first = typed === usePropertyStore().user?.firstName ? '' : typed;
 	const last = lastName.value.trim();
 	if (first || last) {
 		const { result, stale } = await post('/api/profile/save', {
@@ -520,11 +534,30 @@ async function saveProfile() {
 	else finishProfile();
 }
 
+function showPhoneCode(text: string) {
+	go('phoneCode');
+	note.value = text;
+}
+
 async function sendPhone() {
 	const digits = phoneDigits(phone.value);
-	if (!(await call('/api/user/phone', { phone: digits }, profileFail))) return;
-	go('phoneCode');
-	note.value = `We texted a code to •••• ${digits.slice(-4)}.`;
+	const masked = `•••• ${digits.slice(-4)}`;
+	if (getSendLockSeconds(digits)) return showPhoneCode(`A code was already sent to ${masked}.`);
+	const { result, stale } = await sendLocked('/api/user/phone', { phone: digits }, digits);
+	if (stale) return;
+	if (!result.ok) return profileFail(result.error);
+	showPhoneCode(`We texted a code to ${masked}.`);
+}
+
+async function verifyPhone() {
+	if (!check({ code: !isCode(code.value) && FIELD_TEXT.code })) return;
+	const digits = phoneDigits(phone.value);
+	const { result, stale } = await post('/api/user/phone/verify', { code: code.value });
+	if (result.ok) clearSendLock(digits);
+	if (stale) return;
+	if (!result.ok) return profileFail(result.error);
+	showToast('Phone saved');
+	finishProfile();
 }
 
 /** Saved, skipped or closed: run what waited for sign-in and follow the link's `returnUrl`. */
@@ -557,10 +590,10 @@ const submits: Record<Step, () => unknown> = {
 				`/api/user/otp/${method.value}/verify`,
 				{ email: address, code: code.value },
 				`code_${method.value}`,
+				signInLockKey(method.value),
 			)
 		);
 	},
-	signup: createAccount,
 	activate: async () => {
 		if (await resendActivation()) showSent(true);
 	},
@@ -574,12 +607,7 @@ const submits: Record<Step, () => unknown> = {
 	},
 	setPassword: () => check({ password: newPasswordCheck() }) && setPassword(),
 	profile: saveProfile,
-	phoneCode: async () => {
-		if (!check({ code: !isCode(code.value) && FIELD_TEXT.code })) return;
-		if (!(await call('/api/user/phone/verify', { code: code.value }, profileFail))) return;
-		showToast('Phone saved');
-		finishProfile();
-	},
+	phoneCode: verifyPhone,
 	reset: async () => {
 		if (!check({ password: newPasswordCheck() })) return;
 		const body = { token, password: password.value };

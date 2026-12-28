@@ -2,7 +2,7 @@
 
 | Doc      | Build | Owner                 | Depends on               | Updated    |
 | -------- | ----- | --------------------- | ------------------------ | ---------- |
-| approved | doing | application-developer | API-01 to API-04, SOA-05 | 2026-12-27 |
+| approved | doing | application-developer | API-01 to API-04, SOA-05 | 2026-12-28 |
 
 | Task   | Do                                                                         | Was   | Check                                         |
 | ------ | -------------------------------------------------------------------------- | ----- | --------------------------------------------- |
@@ -12,7 +12,7 @@
 | ACC-04 | Dialog with login and signup                                               | DS-34 | Wrong password vs outage show different text  |
 | ACC-05 | Forgot, reset, change password                                             | DS-35 | Unknown email gives the same answer           |
 | ACC-06 | Email code and link                                                        | DS-36 | Link from another session fails               |
-| ACC-07 | SMS code                                                                   | DS-37 | Send limit works                              |
+| ACC-07 | SMS code                                                                   | DS-37 | Send limit works; 60 s lock holds on reload   |
 | ACC-08 | Google                                                                     | DS-38 | Server verifies the token                     |
 | ACC-09 | Account page and profile                                                   | DS-39 | Signed out opens the dialog                   |
 | ACC-10 | Favorites                                                                  | DS-40 | Heart is right on first paint                 |

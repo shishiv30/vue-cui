@@ -4,8 +4,8 @@ import { usePropertyStore } from '../store';
 
 /** The `signin` and `signout` actions are handled by `SignIn.vue`. */
 const SIGNED_OUT: HeaderMenuItem[] = [{ text: 'Sign in', action: 'signin' }];
-const SIGNED_IN: HeaderMenuItem[] = [
-	{ text: 'Account', href: '/account' },
+const USER_MENU: HeaderMenuItem[] = [
+	{ text: 'Profile', href: '/account' },
 	{ text: 'Log out', action: 'signout' },
 ];
 
@@ -14,6 +14,8 @@ export function usePageHeader(extra: Partial<HeaderUiModel> = {}) {
 	const store = usePropertyStore();
 	return computed<HeaderUiModel>(() => {
 		const model = { ...headerMock, ...extra, user: store.user };
-		return { ...model, menu: [...model.menu, ...(store.user ? SIGNED_IN : SIGNED_OUT)] };
+		return store.user
+			? { ...model, userMenu: USER_MENU }
+			: { ...model, menu: [...model.menu, ...SIGNED_OUT] };
 	});
 }

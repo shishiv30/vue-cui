@@ -54,14 +54,14 @@
 							autocomplete="tel"
 							:error="phoneErrors.phone"
 						/>
-						<FormField
+						<Passcode
 							v-if="codeSent"
 							v-model="form.code"
 							label="6-digit code"
-							inputmode="numeric"
-							maxlength="6"
-							autocomplete="one-time-code"
 							:error="phoneErrors.code"
+							:lock-key="phoneDigits(form.phone)"
+							:disabled="phoneBusy"
+							@resend="sendPhone"
 						/>
 						<p v-if="phoneError" class="form-error" role="alert">{{ phoneError }}</p>
 						<p v-if="phoneNote" class="form-note" role="status">{{ phoneNote }}</p>
@@ -73,11 +73,6 @@
 						>
 							{{ codeSent ? 'Verify phone' : 'Send code' }}
 						</button>
-						<div v-if="codeSent" class="form-links">
-							<button type="button" class="link" :disabled="phoneBusy" @click="sendPhone">
-								Send again
-							</button>
-						</div>
 					</form>
 				</section>
 				<section aria-labelledby="accountPassword">
@@ -157,12 +152,14 @@
 import { computed, onMounted, reactive, ref, watch } from 'vue';
 import Article from '../components/Article.vue';
 import PageHeader from '../components/PageHeader.vue';
+import Passcode from '../components/Passcode.vue';
 import type { ArticleUiModel } from '../components/articleModel';
 import { mapPropertyToArticle } from '../../../helpers/article';
 import { isCode, isPhoneNumber, phoneDigits } from '../../../helpers/validate';
 import type { Profile } from '../../../helpers/types/user';
 import { useAccountStore, usePropertyStore } from '../store';
 import { getResult, postJson } from '../utils/fetchJson';
+import { clearSendLock, getSendLockSeconds, startSendLock } from '../utils/sendLock';
 import FormField from './FormField.vue';
 import PageFooter from './PageFooter.vue';
 import { usePageHeader } from './usePageHeader';
@@ -281,6 +278,13 @@ async function sendPhone() {
 	const digits = phoneDigits(form.phone);
 	phoneNote.value = '';
 	if (!checkPhone({ phone: !isPhoneNumber(digits) && FIELD_TEXT.phone })) return;
+	const masked = `•••• ${digits.slice(-4)}`;
+	// Its code is still on the way: ask for it, send nothing.
+	if (getSendLockSeconds(digits)) {
+		codeSent.value = true;
+		phoneNote.value = `A code was already sent to ${masked}.`;
+		return;
+	}
 	phoneBusy.value = true;
 	const result = await account.callSignedIn(
 		postJson('/api/user/phone', { phone: digits }),
@@ -288,13 +292,18 @@ async function sendPhone() {
 	);
 	phoneBusy.value = false;
 	if (!result) return;
+	// The service's own wait (another device) locks too.
+	if (result.ok || result.error.code === 'too_many') startSendLock(digits);
+	// Another number was typed meanwhile.
+	if (digits !== phoneDigits(form.phone)) return;
 	if (!result.ok) return showPhoneFailure(result.error);
 	codeSent.value = true;
-	phoneNote.value = `We texted a code to •••• ${digits.slice(-4)}.`;
+	phoneNote.value = `We texted a code to ${masked}.`;
 }
 
 async function verifyPhone() {
 	if (!checkPhone({ code: !isCode(form.code) && FIELD_TEXT.code })) return;
+	const digits = phoneDigits(form.phone);
 	phoneBusy.value = true;
 	const result = await account.callSignedIn(
 		postJson<{ profile: Profile }>('/api/user/phone/verify', { code: form.code }),
@@ -303,6 +312,8 @@ async function verifyPhone() {
 	phoneBusy.value = false;
 	if (!result) return;
 	if (!result.ok) return showPhoneFailure(result.error);
+	// A used code is not offered again.
+	clearSendLock(digits);
 	profile.value = result.data.profile;
 	form.phone = result.data.profile.phone ?? '';
 	codeSent.value = false;

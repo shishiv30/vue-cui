@@ -19,6 +19,7 @@ type HeaderStoryArgs = {
 	search?: HeaderSearch;
 	menu: HeaderMenuItem[];
 	user?: HeaderUser | null;
+	userMenu?: HeaderMenuItem[];
 	model?: HeaderUiModel;
 };
 
@@ -105,8 +106,15 @@ const meta = {
 		},
 		user: {
 			control: 'object',
-			description: 'Signed-in user; shows the first name. Omit it when signed out.',
+			description:
+				'Signed-in user; shows a circle with the first letter of the first name. Omit it when signed out.',
 			table: { category: 'props', type: { summary: 'HeaderUser | null' } },
+		},
+		userMenu: {
+			control: 'object',
+			description:
+				'Dropdown of the user circle. Items work like menu items (`href` or `action`). Without it the circle is not a button.',
+			table: { category: 'props', type: { summary: 'HeaderMenuItem[]' } },
 		},
 	},
 } satisfies Meta<HeaderStoryArgs>;
@@ -134,6 +142,7 @@ export const Default: Story = {
 				menu: args.menu,
 				...(args.search ? { search: args.search } : {}),
 				...(args.user ? { user: args.user } : {}),
+				...(args.userMenu ? { userMenu: args.userMenu } : {}),
 			}));
 			return { model };
 		},
@@ -167,10 +176,62 @@ export const Default: Story = {
 };
 
 export const SignedIn: Story = {
-	args: { ...Default.args, user: { firstName: 'Ann' } },
+	args: {
+		...Default.args,
+		user: { firstName: 'ann' },
+		userMenu: [
+			{ text: 'Profile', href: '/account' },
+			{ text: 'Log out', action: 'signout' },
+		],
+	},
+	render: Default.render,
+	play: async ({ canvas, userEvent }) => {
+		const button = canvas.getByRole('button', { name: 'Account menu for ann' });
+		const wrapper = button.parentElement as HTMLElement;
+		await expect(button).toHaveTextContent('A');
+		await expect(button).toHaveAttribute('aria-expanded', 'false');
+
+		await userEvent.click(button);
+		await expect(button).toHaveAttribute('aria-expanded', 'true');
+		await expect(wrapper).toHaveClass('active');
+		const profile = await canvas.findByRole('link', { name: 'Profile' });
+		await expect(profile).toHaveAttribute('href', '/account');
+
+		await userEvent.tab();
+		await expect(profile).toHaveFocus();
+		await userEvent.keyboard('{Escape}');
+		await expect(wrapper).not.toHaveClass('active');
+		await expect(button).toHaveFocus();
+
+		// a second click, an outside click and the focus leaving all close it
+		await userEvent.click(button);
+		await userEvent.click(button);
+		await expect(wrapper).not.toHaveClass('active');
+		await userEvent.click(button);
+		await userEvent.click(document.body);
+		await expect(wrapper).not.toHaveClass('active');
+		await userEvent.click(button);
+		canvas.getByRole('combobox').focus();
+		await waitFor(() => expect(wrapper).not.toHaveClass('active'));
+
+		const sent: unknown[] = [];
+		on('action.header', (_root, action) => sent.push(action));
+		await userEvent.click(button);
+		await userEvent.click(await canvas.findByRole('button', { name: 'Log out' }));
+		off('action.header');
+		await expect(sent).toEqual(['signout']);
+		await expect(wrapper).not.toHaveClass('active');
+		await expect(document.body).not.toHaveClass('body-expand-header');
+	},
+};
+
+export const SignedInNoName: Story = {
+	args: { ...Default.args, user: { firstName: '' } },
 	render: Default.render,
 	play: async ({ canvas }) => {
-		await expect(canvas.getByText('Ann')).toHaveClass('header-user');
+		const circle = canvas.getByRole('img', { name: 'Signed in' });
+		await expect(circle.querySelector('.icon-user')).not.toBeNull();
+		await expect(canvas.queryByRole('button', { name: /Account menu/ })).toBeNull();
 	},
 };
 

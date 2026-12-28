@@ -59,7 +59,36 @@
 					</button>
 				</li>
 			</ul>
-			<span v-if="model.user" class="header-user">{{ model.user.firstName }}</span>
+			<div
+				v-if="model.user"
+				ref="userEl"
+				class="header-user"
+				:class="{ active: userOpen }"
+				@focusout="onUserFocusOut"
+			>
+				<component
+					:is="model.userMenu?.length ? 'button' : 'span'"
+					ref="userToggleEl"
+					class="header-user-toggle"
+					v-bind="userToggleAttrs"
+					@click="toggleUserMenu"
+				>
+					<span class="header-user-circle">
+						<template v-if="userLetter">{{ userLetter }}</template>
+						<i v-else class="icon-user" aria-hidden="true"></i>
+					</span>
+				</component>
+				<ul v-if="model.userMenu?.length" :id="userMenuId" class="header-user-menu">
+					<li v-for="item in model.userMenu" :key="(item.action ?? item.href) + item.text">
+						<component
+							:is="item.action ? 'button' : 'a'"
+							v-bind="linkAttrs(item)"
+							@click="chooseUserItem(item)"
+							>{{ item.text }}</component
+						>
+					</li>
+				</ul>
+			</div>
 			<a
 				href="javascript:;"
 				aria-label="Open Menu"
@@ -73,7 +102,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue';
 import type { HeaderMenuItem, HeaderUiModel } from './headerModel';
 import { emit } from '../utils/event';
 import { emitPhase } from './emitPhase';
@@ -107,6 +136,25 @@ const rootEl = ref<HTMLElement | null>(null);
 const closed = ref(false);
 const openIndex = ref<number | null>(null);
 const itemRefs = ref<HTMLElement[]>([]);
+const userEl = ref<HTMLElement | null>(null);
+const userToggleEl = ref<HTMLElement | null>(null);
+const userOpen = ref(false);
+const userMenuId = useId();
+const userName = computed(() => props.model.user?.firstName?.trim() ?? '');
+// By code point: the first character may be a surrogate pair.
+const userLetter = computed(() => Array.from(userName.value)[0]?.toUpperCase() ?? '');
+/** A button with a dropdown, else a labelled picture. */
+const userToggleAttrs = computed(() => {
+	if (!props.model.userMenu?.length) {
+		return { role: 'img', 'aria-label': userName.value || 'Signed in' };
+	}
+	return {
+		type: 'button' as const,
+		'aria-label': userName.value ? `Account menu for ${userName.value}` : 'Account menu',
+		'aria-expanded': userOpen.value,
+		'aria-controls': userMenuId,
+	};
+});
 let savedScrollY: number | null = null;
 let lastScrollY = 0;
 
@@ -153,7 +201,42 @@ function runAction(item: HeaderMenuItem) {
 	emit('action.header', [rootEl.value, item.action]);
 }
 
+function toggleUserMenu() {
+	if (!props.model.userMenu?.length) return;
+	if (!userOpen.value) hideMenu();
+	userOpen.value = !userOpen.value;
+}
+
+function chooseUserItem(item: HeaderMenuItem) {
+	userOpen.value = false;
+	// What the action opens can give the focus back to the circle, not to a hidden item.
+	if (item.action) userToggleEl.value?.focus();
+	runAction(item);
+}
+
+/** A null target is a click that focused nothing (Safari): `onOutsideClick` covers it. */
+function onUserFocusOut(event: FocusEvent) {
+	const next = event.relatedTarget as Node | null;
+	if (next && !userEl.value?.contains(next)) userOpen.value = false;
+}
+
+function onOutsideClick(event: MouseEvent) {
+	if (userOpen.value && !userEl.value?.contains(event.target as Node)) userOpen.value = false;
+}
+
+function onKeydown(event: KeyboardEvent) {
+	if (event.key !== 'Escape' || !userOpen.value) return;
+	userOpen.value = false;
+	userToggleEl.value?.focus();
+}
+
+watch(
+	() => Boolean(props.model.user),
+	() => (userOpen.value = false),
+);
+
 function showMenu() {
+	userOpen.value = false;
 	lockPhoneScroll();
 	document.body.classList.add('body-expand-header');
 }
@@ -194,6 +277,7 @@ function onScroll() {
 	const y = window.scrollY || document.documentElement.scrollTop || 0;
 	if (y > lastScrollY) {
 		closed.value = true;
+		userOpen.value = false;
 	} else if (y < lastScrollY) {
 		closed.value = false;
 	}
@@ -208,12 +292,17 @@ onMounted(() => {
 	emitPhase('render', 'header', rootEl.value);
 	lastScrollY = window.scrollY || document.documentElement.scrollTop || 0;
 	window.addEventListener('scroll', onScroll, { passive: true });
+	// Capture: a page handler that stops the click must not keep the user menu open.
+	document.addEventListener('click', onOutsideClick, true);
+	document.addEventListener('keydown', onKeydown);
 	emitPhase('rendered', 'header', rootEl.value);
 });
 
 onBeforeUnmount(() => {
 	emitPhase('destroy', 'header', rootEl.value);
 	window.removeEventListener('scroll', onScroll);
+	document.removeEventListener('click', onOutsideClick, true);
+	document.removeEventListener('keydown', onKeydown);
 	document.body.classList.remove('body-expand-header');
 	document.body.style.top = '';
 	emitPhase('destroyed', 'header', rootEl.value);

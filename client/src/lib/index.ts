@@ -12,6 +12,7 @@ import PageHeader from '../components/PageHeader.vue';
 import Layout from '../components/Layout.vue';
 import Map from '../components/Map.vue';
 import Pagination from '../components/Pagination.vue';
+import Passcode from '../components/Passcode.vue';
 import Player from '../components/Player.vue';
 import Radio from '../components/Radio.vue';
 import RangeSlider from '../components/RangeSlider.vue';
@@ -49,6 +50,7 @@ export {
 	Layout,
 	Map,
 	Pagination,
+	Passcode,
 	Player,
 	Radio,
 	RangeSlider,
@@ -75,6 +77,12 @@ export {
 
 export { showToast, closeToast, toasts, TOAST_MS } from '../components/toastModel';
 export type { ToastItem } from '../components/toastModel';
+export {
+	SEND_LOCK_SECONDS,
+	startSendLock,
+	getSendLockSeconds,
+	clearSendLock,
+} from '../utils/sendLock';
 export type { FormEnumOption } from '../components/formEnumOption';
 export type { ArticleUiModel, ArticleField, ArticleAttr } from '../components/articleModel';
 export type { ChartUiModel, ChartSeries, ChartType } from '../components/chartModel';
@@ -127,7 +135,12 @@ export {
 	SHARELINK_AI_IDS,
 	SHARELINK_DEFAULT_PLATFORMS,
 } from '../components/sharelinkModel';
-export type { HeaderUiModel, HeaderMenuItem, HeaderSearch } from '../components/headerModel';
+export type {
+	HeaderUiModel,
+	HeaderMenuItem,
+	HeaderSearch,
+	HeaderUser,
+} from '../components/headerModel';
 
 const components = {
 	Article,
@@ -141,6 +154,7 @@ const components = {
 	PageHeader,
 	Layout,
 	Map,
+	Passcode,
 	Player,
 	Radio,
 	RangeSlider,
