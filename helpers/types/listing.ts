@@ -41,7 +41,7 @@ export type ListingFacts = {
 	openHouses?: OpenHouse[];
 	/** Feature group → values; an object or its JSON text. */
 	groupedFeatures?: unknown;
-	/** Dates come as text. `onMarketDate` is to the second. */
+	/** Dates come as text, in UTC when they have no zone. `onMarketDate` is to the second. */
 	closeDate?: string;
 	soldDate?: string;
 	createDate?: string;
