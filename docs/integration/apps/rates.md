@@ -25,6 +25,8 @@ Second user of the workflow engine.
 
 ## Decide at kickoff
 
+All wait for the rates host (user, APP-04).
+
 - [ ] Purchase, refinance, or both
 - [ ] Questions to ask (price, down payment, credit range, zip)
 - [ ] Legal text next to a rate, and its owner

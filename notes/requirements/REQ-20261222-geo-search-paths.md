@@ -2,7 +2,7 @@
 
 | Field        | Value                                                      |
 | ------------ | ---------------------------------------------------------- |
-| Status       | built, human check pending                                 |
+| Status       | done (human check pending)                                 |
 | Owner (dev)  | application-developer + component-developer                |
 | Requested by | user                                                       |
 | Branch / PR  | `master`, not committed                                    |

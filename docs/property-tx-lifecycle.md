@@ -9,7 +9,7 @@ Related docs:
 - Listing data layers (SOA → metadata → comps): [`listing-data-pipeline.md`](listing-data-pipeline.md)
 - Client boot / Router / `dom.load` (general): [`client-js-lifecycle.md`](client-js-lifecycle.md)
 - Route patterns: [`routes-reference.md`](routes-reference.md)
-- Webpack: [`../build-system.md`](../build-system.md)
+- Webpack: [`../build-system.md`](build-system.md)
 
 **This project does not use** middleware or lifecycle names like `beforeRequest`, `afterRequest`, `beforeResponse`, `afterResponse`, `beforeCompile`, or `afterBuild` as hook APIs. Sections below use **real** names only.
 
@@ -50,12 +50,12 @@ flowchart TB
 
 | Phase                             | What actually happens                                                             | Key files                                                                                                                                                                                             |
 | --------------------------------- | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Source**                        | Property page entry, SCSS, SPA HTML builders                                      | [`client/pages/property/index.js`](../client/pages/property/index.js), [`client/src/pages/Property.scss`](../client/src/pages/Property.scss), [`detailSpa.js`](../client/pages/property/detailSpa.js) |
-| **Webpack transform (“compile”)** | Babel/SCSS; **SPA** EJS partials → client `render()` via ejs-client-loader        | [`webpack.config.base.js`](../webpack.config.base.js), [`webpack.config.base.page.js`](../webpack.config.base.page.js), [`helpers/ejs-client-loader.js`](../helpers/ejs-client-loader.js)             |
+| **Source**                        | Property page entry, SCSS, SPA HTML builders                                      | `client/pages/property/index.js`, [`client/src/pages/Property.scss`](../client/src/pages/Property.scss), `detailSpa.js` |
+| **Webpack transform (“compile”)** | Babel/SCSS; **SPA** EJS partials → client `render()` via ejs-client-loader        | `webpack.config.base.js`, `webpack.config.base.page.js`, `helpers/ejs-client-loader.js`             |
 | **Webpack emit (“build”)**        | `dist/property.min.js`, `property.min.css`, shell `dist/property.html`            | `npm run build:prod` / `build:stage` / `dev`                                                                                                                                                          |
 | **No separate CLI**               | There is **no** `npm run compile`                                                 | —                                                                                                                                                                                                     |
-| **SSR EJS**                       | **Not** baked into live `/property/tx` HTML at webpack time; rendered per request | Express views [`server/ejs/`](../server/ejs/)                                                                                                                                                         |
-| **Dev HMR**                       | When `webpackHotReload` is on                                                     | [`webpack.config.dev.js`](../webpack.config.dev.js), [`server/config.ts`](../server/config.ts)                                                                                                        |
+| **SSR EJS**                       | **Not** baked into live `/property/tx` HTML at webpack time; rendered per request | Express views [`server/ejs/`]()                                                                                                                                                         |
+| **Dev HMR**                       | When `webpackHotReload` is on                                                     | `webpack.config.dev.js`, [`server/config.ts`](../server/config.ts)                                                                                                        |
 
 Live URL `http://localhost:3000/property/tx` is **Express SSR** (`property.ejs`), not the webpack HtmlWebpackPlugin shell `dist/property.html`.
 
@@ -199,7 +199,7 @@ After `toPage`, the render model also has top-level `meta`, `seo`, `breadcrumb`,
 ```
 
 - **Error from `get()` throw:** `{ code: 500, error: string, data: null }` via `exceptionDataHandler` (property has **no** `onError`). Note: `toData` assigns `model.data.meta`; a true `data: null` error can throw before JSON is sent.
-- **Client fail rule** ([`updateDetail`](../client/pages/property/index.js)): treat as failure if `code !== 200` or truthy `error`.
+- **Client fail rule** (`updateDetail`): treat as failure if `code !== 200` or truthy `error`.
 
 With `prId`, server SOA calls **listing + histories + nearby** (geo from detail query when set by HTML detail route; API detail path sets `prId` only — see route handler).
 
@@ -233,7 +233,7 @@ Failures are swallowed to `null` → empty UI, still 200 HTML/JSON when `get()` 
 
 ### Plugin pipeline (real names)
 
-[`Plugin.init`](../client/js/core/plugin.js) always runs:
+`Plugin.init` always runs:
 
 ```text
 initBefore → setting.init → initAfter
@@ -253,10 +253,10 @@ Bus events that **do** exist: `dom.load`, `dom.updated`, `dom.resize`, `dom.scro
 | 1    | Parse SSR HTML                                                                                                                   | `property.ejs`                                                                                                                                 |
 | 2    | `window.context = …`                                                                                                             | `html_below.ejs`                                                                                                                               |
 | 3    | Load `/property.min.js`                                                                                                          | `meta.js`                                                                                                                                      |
-| 4    | `installDOMHooks()` then `main(window, property)`                                                                                | [`client/js/index.js`](../client/js/index.js)                                                                                                  |
+| 4    | `installDOMHooks()` then `main(window, property)`                                                                                | `client/js/index.js`                                                                                                  |
 | 5    | Register widget plugins; `new Page` → `page.init()`                                                                              | Page extends Plugin                                                                                                                            |
-| 6    | **init** — `defBool` / `defEnum`, `updateDetail`, `new Router({ linkScope: 'property' })` → click/popstate + `replace(pathname)` | [`property/index.js`](../client/pages/property/index.js), [`router.js`](../client/js/core/router.js)                                           |
-| 7    | Register page instance on `body` + `loaded=2`                                                                                    | [`page.js`](../client/js/core/page.js) — prevents `dom.load` → `refreshComponents` from re-initing body/`data-role="property"` (second Router) |
+| 6    | **init** — `defBool` / `defEnum`, `updateDetail`, `new Router({ linkScope: 'property' })` → click/popstate + `replace(pathname)` | `property/index.js`, `router.js`                                           |
+| 7    | Register page instance on `body` + `loaded=2`                                                                                    | `page.js` — prevents `dom.load` → `refreshComponents` from re-initing body/`data-role="property"` (second Router) |
 | 8    | **load** — `switchToGrid()` (no `context.detail`); resolve after **1000ms**                                                      | `property.load`                                                                                                                                |
 | 9    | **render** — `Page.eventListener()`; `emit('dom.load')`                                                                          | Page wrapper; property `render` is empty                                                                                                       |
 | 10   | Debounced `refreshComponents` → `[data-role]` widgets                                                                            | `page.js`                                                                                                                                      |
@@ -277,7 +277,7 @@ document click → getInternalPath → shouldHandlePropertyLink
 → history.pushState
 ```
 
-DOM writes go through hooks in [`dom.hook.js`](../client/js/core/dom.hook.js) → often `emit('dom.updated')` for targeted refresh, plus full `dom.load` refresh after inject.
+DOM writes go through hooks in `dom.hook.js` → often `emit('dom.updated')` for targeted refresh, plus full `dom.load` refresh after inject.
 
 Sitemap paths and modifier-clicks use **full navigation** (`shouldHandlePropertyLink` false).
 

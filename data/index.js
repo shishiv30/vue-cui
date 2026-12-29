@@ -100,7 +100,6 @@ function csvToJson(name) {
 export async function initialGeoData() {
 	// Return cached data if available (avoids re-reading on nodemon restarts)
 	if (geoDataCache) {
-		console.log('Using cached geo data');
 		return geoDataCache;
 	}
 
@@ -249,15 +248,11 @@ export async function initialGeoData() {
 			});
 
 		// Save regenerated data
-		const result = {};
-		result.usstates = saveAsJson('usstates', state);
-		result.uscities = saveAsJson('uscities', city);
-		result.uscounties = saveAsJson('uscounties', county);
-		result.usneighborhoods = saveAsJson('usneighborhoods', neighborhood);
-		result.uszips = saveAsJson('uszips', zipcode);
-		console.table(result);
-	} else {
-		console.log('Loaded geo data from existing JSON files');
+		saveAsJson('usstates', state);
+		saveAsJson('uscities', city);
+		saveAsJson('uscounties', county);
+		saveAsJson('usneighborhoods', neighborhood);
+		saveAsJson('uszips', zipcode);
 	}
 
 	// Cache the data in memory

@@ -36,4 +36,4 @@ A first Google or code login also creates the user record. The server does it in
 
 ## Decide at kickoff
 
-See [open-questions](../plan/open-questions.md#account).
+See [open-questions](../plan/open-questions.md).

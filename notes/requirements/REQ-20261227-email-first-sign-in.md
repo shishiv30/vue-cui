@@ -2,7 +2,7 @@
 
 | Field        | Value                                                                                                                                                                   |
 | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Status       | in-progress                                                                                                                                                             |
+| Status       | built (stage check by the user pending)                                                                                                                                 |
 | Owner (dev)  | application-developer                                                                                                                                                   |
 | Requested by | user, 2026-12-27                                                                                                                                                        |
 | Branch / PR  | master                                                                                                                                                                  |

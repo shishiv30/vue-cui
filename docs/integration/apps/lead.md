@@ -31,10 +31,11 @@ If a partner receives leads directly, it gets its own file behind the same `soa.
 
 ## Decide at kickoff
 
-- [ ] Lead types and which partner gets which
-- [ ] Consent text and its owner
-- [ ] Required fields for each type
-- [ ] What the user sees after sending
+- [x] Lead types: `contact` and `tour`, as built
+- [ ] Which partner gets which. Waits for the partner list (user)
+- [ ] Consent text and its owner. Waits for the user; production refuses to send while it is a placeholder
+- [x] Required fields: name, email and phone for both types (decision 29)
+- [x] After sending the user sees "Request sent. An agent will contact you.", as built
 
 ## Tasks
 

@@ -36,7 +36,7 @@ Property facts render in `client/src/components/DetailBodyFacts.vue` as a respon
 
 ## CSS and Theme System
 
-Token names, `:root` vs `body` alias rules, and the token audit live in **[`docs/css-design-system.md`](docs/css-design-system.md)**.
+Token names, `:root` vs `body` alias rules, and the token audit live in **[`docs/css-design-system.md`](css-design-system.md)**.
 
 ### SCSS organization
 

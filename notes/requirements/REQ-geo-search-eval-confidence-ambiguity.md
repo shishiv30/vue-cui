@@ -2,7 +2,7 @@
 
 | Field        | Value                                                                                                                         |
 | ------------ | ----------------------------------------------------------------------------------------------------------------------------- |
-| Status       | draft                                                                                                                         |
+| Status       | built (human check pending)                                                                                                   |
 | Owner (dev)  | application-developer (steps 1, 2 parser, 3); component-developer (step 2 UI only)                                            |
 | Requested by | user (via docs-maintainer)                                                                                                    |
 | Branch / PR  |                                                                                                                               |
@@ -106,13 +106,13 @@ For human verification (look and feel, interaction):
 
 `AMBIGUITY_GAP` (geoQuery.ts, log10 population scale) = 1.0 (about 10x). Ambiguous cases of the eval set at each value:
 
-| Gap | Ambiguous cases | Note |
-| --- | --- | --- |
-| 0.2 | 0 | never asks |
-| 0.5 | 1 | |
-| 0.7 | 3 | |
-| 1.0 | 13 (3.6%) | chosen: Columbus, Fremont, Orange County, Stanford |
-| 1.5 | 39 (11%) | asks for "Plano", a clear winner: too noisy |
+| Gap | Ambiguous cases | Note                                               |
+| --- | --------------- | -------------------------------------------------- |
+| 0.2 | 0               | never asks                                         |
+| 0.5 | 1               |                                                    |
+| 0.7 | 3               |                                                    |
+| 1.0 | 13 (3.6%)       | chosen: Columbus, Fremont, Orange County, Stanford |
+| 1.5 | 39 (11%)        | asks for "Plano", a clear winner: too noisy        |
 
 ## Changelog
 

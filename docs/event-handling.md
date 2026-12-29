@@ -1,6 +1,6 @@
 # Event Handling System Documentation
 
-> **Legacy / superseded.** The bus is now `client/src/utils/event.ts` (`on`/`off`/`emit`, used through `emitPhase`); see [`client.md`](client.md). Map catalog: [`docs/index.md`](docs/index.md).
+> **Legacy / superseded.** The bus is now `client/src/utils/event.ts` (`on`/`off`/`emit`, used through `emitPhase`); see [`client.md`](client.md). Map catalog: [`README.md`](README.md).
 
 ## Overview
 

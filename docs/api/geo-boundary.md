@@ -43,7 +43,7 @@ The files are not in git, except the state shapes (`data/boundaries/states.json`
 1. Build the files (steps above), or take an existing `data-out/boundaries/out`.
 2. Copy that folder to a persistent place the server can read (`docker-compose.yml` mounts it read-only).
 3. Set `GEO_BOUNDARY_DIR` to it in the app's env (root env files, not `server/soa/`). With Docker, set it in `.env` or the shell: it is the host folder; the default is `data-out/boundaries/out`.
-4. Restart: the file list and the outer boxes are read once. A missing folder logs `[geo-locate] no boundary files`; a good one logs the step `geo.locate.index`.
+4. Restart: the file list and the outer boxes are read once. A missing folder logs `[geo-locate] no boundary files`; a good one logs nothing.
 
 Code: `server/utils/geoBoundary.ts` (local, then `server/soa/boundary/api.ts`; in-memory LRU, 500 keys, concurrent requests share one fetch; failures are not cached).
 

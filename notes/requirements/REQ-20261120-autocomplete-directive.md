@@ -61,7 +61,7 @@ For human verification (look and feel, interaction):
 
 ## Needs developer input
 
-- [ ] → component-developer: Keep the new bus events `show` / `hide` / `select.autocomplete`? Yes, and I add an exception line to the conversion guide (recommended, they are useful for GA via the bus) / No, remove them and keep only the DOM event `autocomplete-select`.
+- [x] → component-developer: Keep the new bus events `show` / `hide` / `select.autocomplete`? Yes, and I add an exception line to the conversion guide (recommended, they are useful for GA via the bus) / No, remove them and keep only the DOM event `autocomplete-select`. **Answer: keep (default, 2026-12-29).**
 
 ## Changelog
 

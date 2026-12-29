@@ -2,12 +2,13 @@
 
 | Doc      | Build | Owner           | Depends on | Updated    |
 | -------- | ----- | --------------- | ---------- | ---------- |
-| approved | n/a   | docs-maintainer | —          | 2026-12-23 |
+| approved | n/a   | docs-maintainer | —          | 2026-12-29 |
 
 Newest first. "User" = the user said it. "Team" = our default; the user can overrule it at any time.
 
 | #   | Date       | Decision                                                                                                                                                                                                                                              | By   | Where                                                                          |
 | --- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- | ------------------------------------------------------------------------------ |
+| 34  | 2026-12-29 | Open questions took their recommended or built answer; the rest are marked with what they wait for                                                                                                                                                    | Team | [open-questions](open-questions.md)                                            |
 | 33  | 2026-12-27 | One email-first dialog for sign-in and sign-up, routes under `/api/user/`. `?active=` sets the password, then signs in (replaces the activate-at-once part of 31). Name and phone are asked after activation                                          | User | [account](../account/design.md)                                                |
 | 32  | 2026-12-24 | `returnUrl` leads only to our own site                                                                                                                                                                                                                | Team | [account](../account/design.md)                                                |
 | 31  | 2026-12-24 | Changing a password sends an email. `?reset=token` on any page opens the reset dialog. `?active=token` activates at once, then goes to `returnUrl`                                                                                                    | User | [account](../account/design.md)                                                |

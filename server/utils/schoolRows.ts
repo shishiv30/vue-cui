@@ -4,7 +4,6 @@ import { CsvTable, readCell } from '../../helpers/geoSync.js';
 import { SCHOOL_COLUMNS, type SchoolRow } from '../../helpers/schoolSync.js';
 import { akaById, parseEnrich } from '../../helpers/enrichSchema.js';
 import { readEnrichText } from './enrichText.js';
-import { logStep } from './requestLog.js';
 
 const ROOT = path.join(process.cwd(), 'data/schools');
 const byState = new Map<string, SchoolRow[]>();
@@ -31,7 +30,6 @@ export function searchSchoolsByState(state: string): SchoolRow[] {
 			rows = []; // state not synced
 		}
 		byState.set(st, rows);
-		logStep('school.rows.load', { state: st, rows: rows.length });
 	}
 	return rows;
 }

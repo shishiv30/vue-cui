@@ -39,5 +39,5 @@ Takes over DS-45 and DS-46.
 
 ## Decide at kickoff
 
-- [ ] Is a cookie or tracking consent banner needed?
-- [ ] Where raw events go: log lines (default) or a store
+- [ ] Is a cookie or tracking consent banner needed? Waits for the GA id and a legal answer (user)
+- [x] Raw events go to log lines, as built

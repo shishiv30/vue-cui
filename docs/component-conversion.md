@@ -143,7 +143,7 @@ A directive is for behavior on markup that already exists. No `*Model.ts`, no `.
 - Register with `app.directive` from `client/src/app.ts` and from the Storybook setup.
 - `binding.value` is the main input. `binding.arg` and `binding.modifiers` are the flags.
 - Remove listeners when the element is unmounted.
-- Behavior events that the plugin already fires still go out on the bus as `${event}.${name}`. Do not add events the plugin never fired.
+- Behavior events that the plugin already fires still go out on the bus as `${event}.${name}`. Do not add events the plugin never fired. Exception: `v-autocomplete` (`show` / `hide` / `select.autocomplete`), useful for tracking.
 - Story canvas is the existing HTML plus the directive. No model Controls.
 - Docs page has an **Input** table. Show code is the story `template`, from the shared preview transform.
 - Catalog `status` is `vue`.
@@ -217,7 +217,7 @@ Directive with one shared `div.autocomplete-list` and one `div.autocomplete-over
 
 - Keys: Up / Down move, Enter picks, Esc closes. Blur closes.
 - A pick writes the label to the input, fires `input` (so `v-model` updates), then the DOM event `autocomplete-select` with the item in `event.detail`.
-- Bus events: `show.autocomplete` and `hide.autocomplete` (payload `[input]`), `select.autocomplete` (payload `[input, item]`). The legacy plugin fired none; see the open question in [REQ-20261120-autocomplete-directive](../notes/requirements/REQ-20261120-autocomplete-directive.md).
+- Bus events: `show.autocomplete` and `hide.autocomplete` (payload `[input]`), `select.autocomplete` (payload `[input, item]`). The legacy plugin fired none; they are a kept exception.
 - States are CSS classes: `.autocomplete-list.in` (open), `.top` / `.bottom` (placement), `.autocomplete-item.selected`. The input gets `autocomplete-bottom` or `autocomplete-top` while open.
 - While open, `html.autocomplete-open` locks page scrolling. Lock on `html`, not `body`: `html` is the scrolling element in this app.
 - The list copies the input's color, background, border and radius into `--autocomplete-list-*` variables, so the two read as one box. Its position comes from `--autocomplete-top`, `--autocomplete-bottom`, `--autocomplete-left` and `--autocomplete-width`, so a `listClass` can replace the layout.

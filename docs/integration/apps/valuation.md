@@ -34,11 +34,13 @@ The demo (WF-09) uses mock data and sample steps, so this choice does not block 
 
 ## Decide at kickoff (user, 2026-12-23: business details later)
 
+All open ones wait for the source project (user).
+
 - [ ] Is contact information required before the result? Not required (designer's advice) / range free, full report needs contact / required
 - [ ] Address first, or type first
 - [ ] Which details to ask when we know nothing about the home
 - [ ] Text when no estimate exists
-- [ ] May we show a value when the upstream says no? Default: no. In the current data the upstream says no for all 126 listings checked, so the page is always empty
+- [x] May we show a value when the upstream says no? No. We use our own calculator instead (decision 25)
 
 ## Tasks
 
