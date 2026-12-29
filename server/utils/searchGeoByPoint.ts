@@ -28,7 +28,6 @@ import type { Geo } from '../../helpers/types/geo.js';
 import { getGeoData } from '../../data/index.js';
 import config from '../config.js';
 import { getGeoIndex } from '../../helpers/geoIndex.js';
-import { logStep } from './requestLog.js';
 import { searchFileBoundaryByKey, searchStateBoundaryRows } from './searchBoundaryFile.js';
 
 const KINDS = ['state', 'county', 'city', 'zipcode', 'neighborhood'] as const;
@@ -154,7 +153,6 @@ export function createLocator(dir: string) {
 	};
 
 	async function build(data: any) {
-		const started = Date.now();
 		let files: Set<string>;
 		try {
 			files = new Set(await readdir(dir));
@@ -184,10 +182,6 @@ export function createLocator(dir: string) {
 				);
 			}
 		}
-		logStep('geo.locate.index', {
-			files: KINDS.reduce((sum, kind) => sum + built[kind].length, 0),
-			ms: Date.now() - started,
-		});
 		return built;
 	}
 

@@ -54,7 +54,7 @@ flowchart TD
 	end
 ```
 
-**`installDOMHooks()`** ([`client/js/core/dom.hook.js`](../client/js/core/dom.hook.js), called from [`client/js/index.js`](../client/js/index.js)):
+**`installDOMHooks()`** (`client/js/core/dom.hook.js`, called from `client/js/index.js`):
 
 - Patches `innerHTML` / `outerHTML` / `textContent` / `innerText` setters on prototypes.
 - On DOM writes: queue plugin cleanup + `emit('dom.updated')` → targeted `Page.refreshComponents(el)`.
@@ -103,7 +103,7 @@ flowchart TB
 
 ## 4. Client Router contract
 
-Source: [`client/js/core/router.js`](../client/js/core/router.js). Property rules: [`client/pages/property/index.js`](../client/pages/property/index.js). URL patterns: [`helpers/routes/propertySpaRoutes.js`](../helpers/routes/propertySpaRoutes.js).
+Source: `client/js/core/router.js`. Property rules: `client/pages/property/index.js`. URL patterns: `helpers/routes/propertySpaRoutes.js`.
 
 ```text
 new Router(rules, options)
@@ -145,7 +145,7 @@ Example (detail skip only on SSR boot):
 
 ## 5. Property `init`: Router and global listeners
 
-Inside `property.init` ([`client/pages/property/index.js`](../client/pages/property/index.js)):
+Inside `property.init` (`client/pages/property/index.js`):
 
 ```mermaid
 flowchart LR
@@ -176,7 +176,7 @@ If `main()` / `property.init` still appears to double-fetch, check that the entr
 
 ## 6. First `dom.load` and `[data-role]` plugins
 
-After page `render`, `Page.eventListener()` ([`client/js/core/page.js`](../client/js/core/page.js)) runs once per completed `page.init`:
+After page `render`, `Page.eventListener()` (`client/js/core/page.js`) runs once per completed `page.init`:
 
 ```mermaid
 flowchart TB
@@ -190,7 +190,7 @@ flowchart TB
 	emit --> debounce --> scan --> loop --> pluginFn --> pipeline
 ```
 
-**Stacking:** Every full `page.init()` → `render` → `Page.eventListener()` adds **another** debounced `dom.load` handler on the custom event bus ([`client/js/core/event.js`](../client/js/core/event.js)), not `document.addEventListener('dom.load')`.
+**Stacking:** Every full `page.init()` → `render` → `Page.eventListener()` adds **another** debounced `dom.load` handler on the custom event bus (`client/js/core/event.js`), not `document.addEventListener('dom.load')`.
 
 ---
 
@@ -275,7 +275,7 @@ Same in production if the entry script were evaluated twice (unusual).
 
 **Not caused by:** `refreshComponents` alone (does not call `property.init`). **Was caused by:** repeated `Router.init()` without teardown.
 
-**Mitigation (implemented):** `Router.destroy()` + `Router.active` singleton teardown; `main()` boot guard (`__pureMainPage`); `resetMain()` for HMR dispose. See [`client/js/core/router.js`](../client/js/core/router.js) and [`client/js/index.js`](../client/js/index.js).
+**Mitigation (implemented):** `Router.destroy()` + `Router.active` singleton teardown; `main()` boot guard (`__pureMainPage`); `resetMain()` for HMR dispose. See `client/js/core/router.js` and `client/js/index.js`.
 
 ---
 
@@ -294,7 +294,7 @@ Same in production if the entry script were evaluated twice (unusual).
 
 ## Related docs
 
-- [`client.md`](../client.md) — plugin model, SCSS, practical guidelines
+- [`client.md`](client.md) — plugin model, SCSS, practical guidelines
 - [`docs/listing-data-pipeline.md`](listing-data-pipeline.md) — property data → EJS / SPA
 - [`docs/routes-reference.md`](routes-reference.md) — server + property SPA URL patterns
-- [`build-system.md`](../build-system.md) — webpack entries and output
+- [`build-system.md`](build-system.md) — webpack entries and output

@@ -1,6 +1,6 @@
 # REQ: Map coord search + boundary lock
 
-Status: open
+Status: built, human check pending (commit f771f15)
 Source: review of 91f5968 (map coord search)
 
 ## Goal

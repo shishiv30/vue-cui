@@ -1,6 +1,6 @@
 # REQ: Geo canvas feedback loop + intent model training
 
-Status: phase 1 built (uncommitted)
+Status: phase 1 built and committed; later phases open
 Source: user request (geo canvas intent rounds 20–25)
 
 ## Goal

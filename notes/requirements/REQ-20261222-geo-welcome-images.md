@@ -2,7 +2,7 @@
 
 | Field        | Value                                        |
 | ------------ | -------------------------------------------- |
-| Status       | in-progress                                  |
+| Status       | done (human check pending)                   |
 | Owner (dev)  | application-developer                        |
 | Requested by | user                                         |
 | Branch / PR  | `master`                                     |

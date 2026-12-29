@@ -179,7 +179,7 @@ Builds fact rows (`Est`, `Bd`, `Ba`, sqft, price/sqft, year). When `allFields ==
 
 ## Layer 3: EJS (`server/ejs/`)
 
-[`comp_article_detail.ejs`](../server/ejs/comp_article_detail.ejs) pattern:
+`comp_article_detail.ejs` pattern:
 
 ```ejs
 <%_ if (detail.album) { _%>
@@ -236,9 +236,9 @@ EJS must emit matching `data-role` and `data-*` options. Example: `comp_album.ej
 
 - `client/pages/property/index.js` — `Router` rules for grid / detail / map; `linkScope: 'property'`.
 - `push` / `replace` / `goto` contract: [`docs/client-js-lifecycle.md` §4](client-js-lifecycle.md#4-client-router-contract).
-- Detail navigation: `fetch('/api/property/detail/:prId')` → `buildPropertySpaInnerHtml(envelope.data)` in [`client/pages/property/detailSpa.js`](../client/pages/property/detailSpa.js) (renders [`comp_article_detail.ejs`](../server/ejs/comp_article_detail.ejs) + [`comp_property_nearby.ejs`](../server/ejs/comp_property_nearby.ejs) via [`client/js/core/renderEjs.js`](../client/js/core/renderEjs.js)) → `outerHTML` on `#detail` and nearby `section.result`.
+- Detail navigation: `fetch('/api/property/detail/:prId')` → `buildPropertySpaInnerHtml(envelope.data)` in `client/pages/property/detailSpa.js` (renders `comp_article_detail.ejs` + `comp_property_nearby.ejs` via `client/js/core/renderEjs.js`) → `outerHTML` on `#detail` and nearby `section.result`.
 
-**Data and markup** match SSR (`property.get()` + same EJS comps). Render context (`getHref`, `getSrc`) comes from [`helpers/ejsRenderContext.js`](../helpers/ejsRenderContext.js).
+**Data and markup** match SSR (`property.get()` + same EJS comps). Render context (`getHref`, `getSrc`) comes from `helpers/ejsRenderContext.js`.
 
 ---
 
@@ -251,7 +251,7 @@ EJS must emit matching `data-role` and `data-*` options. Example: `comp_album.ej
 5. **SPA** — add include in `comp_article_detail.ejs`; property SPA picks it up automatically via client EJS bundle (no hand-built HTML).
 6. **Tests** → extend `helpers/__tests__/property.test.js`.
 
-See also [create-comp skill](../.cursor/skills/create-comp/SKILL.md) Pattern C (property detail).
+See also create-comp skill Pattern C (property detail).
 
 ---
 
@@ -286,8 +286,8 @@ No Playwright/e2e in repo; optional Lighthouse via `npm run test:lighthouse`.
 
 ### Property detail client EJS
 
-- Webpack [`helpers/ejs-client-loader.js`](../helpers/ejs-client-loader.js) compiles `server/ejs/*.ejs` entries with static `include('…')` partials (function sources embedded as strings, instantiated via `new Function` for browser `include` support).
-- [`renderEjsTemplate`](../client/js/core/renderEjs.js) merges [`createEjsRenderContext`](../helpers/ejsRenderContext.js) (same `getHref` / `getSrc` as `BaseController.toPage`).
+- Webpack `helpers/ejs-client-loader.js` compiles `server/ejs/*.ejs` entries with static `include('…')` partials (function sources embedded as strings, instantiated via `new Function` for browser `include` support).
+- `renderEjsTemplate` merges `createEjsRenderContext` (same `getHref` / `getSrc` as `BaseController.toPage`).
 - Dynamic `include(variable.template)` (e.g. `page.ejs`) is not bundled yet — needs a partial registry follow-up.
 
 ### Route patterns

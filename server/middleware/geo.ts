@@ -14,7 +14,6 @@ export default async function (app) {
 			globalThis[geoType.neighborhood];
 
 		if (allInitialized) {
-			console.log('Fuse geo instances already initialized, skipping...');
 			return;
 		}
 
@@ -31,7 +30,6 @@ export default async function (app) {
 			// address: data.address,
 			neighborhood: data.neighborhood,
 		});
-		console.log('init fuse geo');
 	} catch (err) {
 		console.error('Error init fuse geo:', err);
 	}

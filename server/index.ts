@@ -215,10 +215,6 @@ app.use('/', router);
 await geo(app);
 const server = app.listen(config.port, () => {
 	console.log(`App listening on ${config.appHost}`);
-	console.log(`API docs at ${config.appHost}/api-docs`);
-	console.log(`Property page at ${config.appHost}/property`);
-	console.log(`Home page at ${config.appHost}/`);
-	console.log(`Document page at ${config.appHost}/document`);
 	// In the background, so the first location lookup does not wait.
 	void searchGeoByPoint.warm();
 	void warmAddresses().catch((error) => console.error('[address] warm failed:', error));

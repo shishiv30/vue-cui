@@ -1,12 +1,12 @@
 # REQ-20261207-geo-canvas: Geo Intelligence Canvas
 
-| Field | Value |
-| --- | --- |
-| Status | in-progress |
-| Owner (dev) | application-developer |
-| Requested by | user |
-| Branch / PR | master |
-| Release | |
+| Field        | Value                                                   |
+| ------------ | ------------------------------------------------------- |
+| Status       | done (human check pending)                              |
+| Owner (dev)  | application-developer                                   |
+| Requested by | user                                                    |
+| Branch / PR  | master                                                  |
+| Release      |                                                         |
 | Related docs | docs/geo-data.md (Geo canvas page, manifest `profiles`) |
 
 ## Why

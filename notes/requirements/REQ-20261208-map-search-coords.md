@@ -1,12 +1,12 @@
 # REQ-20261208-map-search-coords: Map search by lat/lng in the query
 
-| Field | Value |
-| --- | --- |
-| Status | in-progress |
-| Owner (dev) | application-developer |
-| Requested by | user |
-| Branch / PR | master (not committed) |
-| Release | |
+| Field        | Value                                                           |
+| ------------ | --------------------------------------------------------------- |
+| Status       | done (human check pending)                                      |
+| Owner (dev)  | application-developer                                           |
+| Requested by | user                                                            |
+| Branch / PR  | master                                                          |
+| Release      |                                                                 |
 | Related docs | `docs/listing-data-pipeline.md`, `docs/property-page-layout.md` |
 
 ## Why

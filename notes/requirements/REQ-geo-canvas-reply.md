@@ -2,7 +2,7 @@
 
 | Field        | Value                                                                                                     |
 | ------------ | --------------------------------------------------------------------------------------------------------- |
-| Status       | draft                                                                                                     |
+| Status       | built (human check pending)                                                                               |
 | Owner (dev)  | application-developer (helper, templates, tests, wiring); component-developer (reply UI, offline UI, CSS) |
 | Requested by | user (via docs-maintainer)                                                                                |
 | Branch / PR  |                                                                                                           |

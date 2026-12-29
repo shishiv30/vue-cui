@@ -29,9 +29,9 @@ Takes over DS-43 and DS-44. Details: [REQ-20261201-demo-site §15, §18.3](../..
 
 ## Decide at kickoff
 
-- [ ] Approve the two gRPC packages, or drop this app
-- [ ] Is claiming a workflow or a single confirm?
-- [ ] Which loan fields may be edited
+- [ ] Approve the two gRPC packages, or drop this app. Waits for the start of APP-06 (user: gRPC later)
+- [ ] Is claiming a workflow or a single confirm? Waits for APP-07
+- [x] Loan fields that may be edited: balance, rate, years, start date, monthly payment, as built
 
 ## Tasks
 

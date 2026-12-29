@@ -59,9 +59,4 @@ config.postOrigins = [appHost, ...(NODE_ENV === 'development' ? [config.devServe
 	(url) => new URL(url).origin,
 );
 
-console.log('[config] env APP_HOST:', process.env.APP_HOST ?? '(unset)');
-console.log('[config] env CDN_HOST:', process.env.CDN_HOST ?? '(unset)');
-console.log('[config] resolved appHost:', config.appHost);
-console.log('[config] resolved cdnHost:', config.cdnHost);
-
 export default config;

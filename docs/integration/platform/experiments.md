@@ -32,5 +32,5 @@ Use the existing `add-feature-flag` skill. No own system for groups or results.
 
 ## Decide at kickoff
 
-- [ ] First experiment and its measure
-- [ ] Split key and environment
+- [ ] First experiment and its measure. Waits for the Split key
+- [ ] Split key and environment. Waits for the user

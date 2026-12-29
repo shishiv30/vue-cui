@@ -2,46 +2,53 @@
 
 | Doc      | Build | Owner           | Depends on | Updated    |
 | -------- | ----- | --------------- | ---------- | ---------- |
-| approved | n/a   | docs-maintainer | —          | 2026-12-23 |
+| approved | n/a   | docs-maintainer | —          | 2026-12-29 |
 
-Asked when the sub-project starts. The recommendation comes first. Move an answer to [decisions.md](decisions.md).
+A question that can take its recommended answer takes it (decision 23). The rest wait for the thing named. "Team" = our default; the user can overrule it.
 
-## SOA folder
+## Open
 
-- [ ] When to add the same-domain check for public routes (SOA-02)?
-- [ ] Is a second SOA already planned? If yes, its API document makes the swap drill real.
+None.
 
-## Geo and links
+## Waiting
 
-- [ ] Finding the position of any typed street address: search its zip or city for now (recommended) / choose a geocoder
-- [ ] Street in the browser POI pack: ask the server when a link needs it (recommended, small download) / add it to the pack
-- [ ] Unmarked data, 42,496 school rows without merged NCES data: keep (recommended) / remove
-- [ ] Unmarked data, school ratings: keep (recommended) / hide / find an open source
-- [ ] Gyms, restaurants, cafes, grocery stores: add them to the POI files from Overture / leave out for now (recommended, the files grow a lot)
-- [ ] How do the boundary files (277 MB) reach the server: storage read at start (recommended) / inside the image
+Nothing to decide until the named thing is there.
 
-## Account
+| Question                                               | Waits for                                                                 |
+| ------------------------------------------------------ | ------------------------------------------------------------------------- |
+| Same-domain check for public routes (SOA-02): when?    | A route that needs hiding. None today (decision 16)                       |
+| Is a second SOA planned?                               | Its API document, from the user. The swap drill runs on a stub until then |
+| Google login and its package                           | User: later (decision 26), ACC-08                                         |
+| Which notification choices exist, and in which system? | An upstream endpoint. None is known                                       |
+| How many proxies stand before Node?                    | User checks production, API-06. Then `/api/school/*` gets its limit       |
+| Rates service: which host, does it accept our key?     | The host, from the user, APP-04                                           |
 
-- [x] Test accounts: the user tests by hand and may give accounts later (user, 2026-12-24)
-- [ ] Google login and `google-auth-library`: later (user, 2026-12-24)
-- [ ] Google email matches an existing account: prove ownership first (recommended) / connect automatically
-- [ ] Default after email: code (recommended) / password
-- [ ] Show "use Google" after a failed password? Yes, rate limited (recommended) / never say it
-- [ ] Which notification choices exist, and in which system?
+Business questions stay at each app's kickoff (decision 14, user): listed, not guessed. Platform questions wait for their key.
 
-## Workflow
+| Where                                                         | Waits for                                                                |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| [Lead](../apps/lead.md): partners, consent text               | The user: partner list, final text and its owner                         |
+| [Valuation](../apps/valuation.md): steps and text             | The source project, from the user                                        |
+| [Rates](../apps/rates.md): scope, legal text, lead form       | The rates host, then kickoff                                             |
+| [Homeowner](../apps/homeowner.md): gRPC packages, claim steps | The start of APP-06                                                      |
+| [Tracking](../platform/tracking.md): consent banner           | The GA id and a legal answer. No id: no GA script, nothing to consent to |
+| [Experiments](../platform/experiments.md): first experiment   | The Split key and package                                                |
 
-- [ ] Unfinished contact details: keep 1 day (recommended) / only after sending / other
-- [ ] With an SOA store: guest answers and saved answers both exist after login. Newest wins (recommended) / ask the user
+## Answered
 
-## Production
-
-- [ ] How many proxies stand before Node? Later (user, 2026-12-24). Roadmap API-06
-- [x] Shared session store: not now. One server, sessions in memory (user, 2026-12-24)
-
-## Apps
-
-- [ ] Rates service: which host, and does it accept our key? Later. Our own API comes first (user, 2026-12-24)
-- [x] Value service forbids showing its value: not used. We compute our own estimate in the browser (user, 2026-12-24)
-
-Business questions are in each app doc under "Decide at kickoff": [lead](../apps/lead.md), [valuation](../apps/valuation.md), [rates](../apps/rates.md), [homeowner](../apps/homeowner.md). Platform questions: [tracking](../platform/tracking.md), [experiments](../platform/experiments.md).
+| Question                                               | Answer                                                                                          | By               |
+| ------------------------------------------------------ | ----------------------------------------------------------------------------------------------- | ---------------- |
+| Position of any typed street address                   | Search its zip or city. No geocoder for now                                                     | Team, 2026-12-29 |
+| Street in the browser POI pack                         | No. The server answers (`GET /api/geo/address`); built so                                       | Team, 2026-12-29 |
+| School rows without merged NCES data                   | Keep                                                                                            | Team, 2026-12-29 |
+| School ratings with no open source                     | Keep, frozen                                                                                    | Team, 2026-12-29 |
+| Gyms, restaurants, cafes, grocery stores               | Leave out for now: the files grow a lot                                                         | Team, 2026-12-29 |
+| How boundary files reach the server                    | A read-only folder mount (`docker-compose.yml`), read when needed; state shapes are in the repo | User, 2026-12-24 |
+| Google email matches an existing account               | Prove ownership first. Applies when ACC-08 starts                                               | Team, 2026-12-29 |
+| Default after email                                    | Password, as built with decision 33. Codes are one click away                                   | Team, 2026-12-29 |
+| Show "use Google" after a failed password              | Yes, rate limited. Applies when ACC-08 starts                                                   | Team, 2026-12-29 |
+| Unfinished contact details                             | Kept 1 day; built so (`workflowStore.ts`)                                                       | Team, 2026-12-29 |
+| Guest and saved answers after login, with an SOA store | Newest wins. Applies when WF-10 starts                                                          | Team, 2026-12-29 |
+| Test accounts                                          | The user tests by hand, may give accounts later                                                 | User, 2026-12-24 |
+| Shared session store                                   | Not now. One server, sessions in memory                                                         | User, 2026-12-24 |
+| Value service forbids showing its value                | Not used. We compute our own estimate in the browser                                            | User, 2026-12-24 |

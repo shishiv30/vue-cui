@@ -52,20 +52,25 @@ const testCases = [
 	},
 ];
 
+/** Print one case; any FAIL makes the script exit 1. */
+function report(ok, description) {
+	console.log(`${ok ? '✅ PASS' : '❌ FAIL'} ${description}`);
+	if (!ok) process.exitCode = 1;
+}
+
 console.log('Testing auto-detection in mapGeoToSOAPath:');
 console.log('======================================');
 
 testCases.forEach(({ data, expected, description }) => {
 	try {
 		const result = mapGeoToSOAPath(data);
-		const status = result === expected ? '✅ PASS' : '❌ FAIL';
-		console.log(`${status} ${description}`);
+		report(result === expected, description);
 		console.log(`  Input data:`, data);
 		console.log(`  Expected: ${expected}`);
 		console.log(`  Result: ${result}`);
 		console.log('');
 	} catch (error) {
-		console.log(`❌ FAIL ${description}`);
+		report(false, description);
 		console.log(`  Input data:`, data);
 		console.log(`  Error: ${error.message}`);
 		console.log('');
@@ -102,9 +107,9 @@ const errorCases = [
 errorCases.forEach(({ data, description }) => {
 	try {
 		const result = mapGeoToSOAPath(data);
-		console.log(`❌ FAIL ${description} - Should have thrown error but returned: ${result}`);
+		report(false, `${description} - Should have thrown error but returned: ${result}`);
 	} catch (error) {
-		console.log(`✅ PASS ${description} - Correctly threw error: ${error.message}`);
+		report(true, `${description} - Correctly threw error: ${error.message}`);
 	}
 	console.log('');
 });

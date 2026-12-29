@@ -2,7 +2,7 @@
 
 | Field        | Value                                                                                                                                                                                     |
 | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Status       | ready (design approved 2026-12-01; build not started)                                                                                                                                     |
+| Status       | in-progress (P1, P2, P4 built; P3 built except Google login, claim home, homeowner)                                                                                                       |
 | Owner (dev)  | application-developer + component-developer                                                                                                                                               |
 | Requested by | user                                                                                                                                                                                      |
 | Branch / PR  | `master` (per repo rule)                                                                                                                                                                  |
@@ -45,22 +45,22 @@ One ticket per line; details in Design §17.
 - [x] DS-21 (P2): Trends page (tiles, CSS bars, nearby cities)
 - [ ] DS-22 (P2): P2 review (awaiting user review)
 - [ ] DS-30 (P3): Verify user / AVM APIs + docs
-- [ ] DS-31 (P3): Base: Textbox, validation rules, Header user
-- [ ] DS-32 (P3): Security base (session, logs, Origin, rate limit, guards)
-- [ ] DS-33 (P3): Session user, SSR gate, store, `me` / logout
-- [ ] DS-34 (P3): Sign-in dialog: password + sign-up
-- [ ] DS-35 (P3): Forgot / reset password
-- [ ] DS-36 (P3): Email OTP + magic link
-- [ ] DS-37 (P3): SMS OTP
+- [x] DS-31 (P3): Base: Textbox, validation rules, Header user
+- [x] DS-32 (P3): Security base (session, logs, Origin, rate limit, guards)
+- [x] DS-33 (P3): Session user, SSR gate, store, `me` / logout
+- [x] DS-34 (P3): Sign-in dialog: password + sign-up
+- [x] DS-35 (P3): Forgot / reset password
+- [x] DS-36 (P3): Email OTP + magic link
+- [x] DS-37 (P3): SMS OTP
 - [ ] DS-38 (P3): Google login
-- [ ] DS-39 (P3): Account page + profile
-- [ ] DS-40 (P3): Favorites
-- [ ] DS-41 (P3): Saved search (signed-in)
-- [ ] DS-42 (P3): Hot lead form
+- [x] DS-39 (P3): Account page + profile
+- [x] DS-40 (P3): Favorites
+- [x] DS-41 (P3): Saved search (signed-in)
+- [x] DS-42 (P3): Hot lead form
 - [ ] DS-43 (P3): Claim home
 - [ ] DS-44 (P3): Homeowner dashboard (AVM)
-- [ ] DS-45 (P3): Fix `add-ga-event` skill (bus namespace)
-- [ ] DS-46 (P3): Raw tracker + `/api/track` + events
+- [x] DS-45 (P3): Fix `add-ga-event` skill (bus namespace)
+- [x] DS-46 (P3): Raw tracker + `/api/track` + events
 - [ ] DS-47 (P3): P3 security review + sign-off
 - [x] DS-60 (P4): Geo sync design: local ↔ geoarea field and match rules
 - [x] DS-61 (P4): Sync script: add upstream ids to local geo data
@@ -211,14 +211,14 @@ Nearby links reuse the existing sitemap group shape. SSR state keeps mapped data
 
 Covered by partials: `.section`, `.grid.grid-{bp}-{n}`, `.flex.*`, `.panel` / `.panel.outline`, `.dict`.
 
-| #   | Need                                                       | Plan                                                                                                                                                                             | Approval                     |
-| --- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
+| #   | Need                                                       | Plan                                                                                                                                                                                        | Approval                     |
+| --- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
 | G2  | scroll row for nearby homes                                | move existing row (`client/src/pages/Property.scss:258-275`) into `.flex.scroll-x` in `_flex.scss`; property page reuses it                                                                 | **partial extension → user** |
 | G3  | search map + list split                                    | `&.view-map` next to `&.view-detail` in `client/src/pages/Property.scss:243` (page file, class already set at `Property.vue:143`)                                                           | page scss, FYI               |
 | S1  | skeleton                                                   | move detail shimmer (`client/src/pages/Property.scss:121-135,198`) into one shared `.skeleton` (theme colors, `--section-min-height`); replace unused `_skeleton.scss`, load in `base.scss` | **shared partial → user**    |
-| G5  | trend chart                                                | CSS bars with `.dict` + width var                                                                                                                                                | no new component             |
-| B1  | bug: `.wrap-lg` uses `$screen-md-min` (`_grid.scss:253`)   | fix                                                                                                                                                                              | **user**                     |
-| B2  | bug: `.grid-xl-*` uses `$screen-lg-max` (`_grid.scss:205`) | `$screen-xl-min`                                                                                                                                                                 | **user**                     |
+| G5  | trend chart                                                | CSS bars with `.dict` + width var                                                                                                                                                           | no new component             |
+| B1  | bug: `.wrap-lg` uses `$screen-md-min` (`_grid.scss:253`)   | fix                                                                                                                                                                                         | **user**                     |
+| B2  | bug: `.grid-xl-*` uses `$screen-lg-max` (`_grid.scss:205`) | `$screen-xl-min`                                                                                                                                                                            | **user**                     |
 
 ### 8. File plan
 
@@ -258,7 +258,7 @@ Covered by partials: `.section`, `.grid.grid-{bp}-{n}`, `.flex.*`, `.panel` / `.
 | app   | `client/src/store.ts`                                                                                                                                                                      | kinds `home`, `trends`; new fields; `more`, `moreState`, `loadMore`                       |
 | app   | `client/src/pages/Property.vue`                                                                                                                                                            | new sections                                                                              |
 | comp  | `client/src/components/headerModel.ts`                                                                                                                                                     | menu Home `/`, Document `/document`                                                       |
-| comp  | `client/src/pages/Property.scss`, `_flex.scss`, `_grid.scss`, `_skeleton.scss`, `base.scss`                                                                                               | §7 (approved only)                                                                        |
+| comp  | `client/src/pages/Property.scss`, `_flex.scss`, `_grid.scss`, `_skeleton.scss`, `base.scss`                                                                                                | §7 (approved only)                                                                        |
 | app   | tests: `property.get`, `uiData`, `propertySpaRoutes`, `vue-ssr-property`, `property` helpers                                                                                               | §10                                                                                       |
 | docs  | `docs/README.md`, `server.md`, `routes-reference.md`, `soa-api.md`, `listing-data-pipeline.md`, `change-list.md`, `server/routes/README.md`; `CLAUDE.md`, skills `local-dev`, `perf-audit` | `/` is Home; new services (team config → `notes/decisions.md` entry with approvals first) |
 
@@ -503,51 +503,51 @@ Size: S ≤ 0.5 day, M ≈ 1 day, L ≈ 2 days. Owner: **app** = application-dev
 
 #### 17.1 Overview
 
-| ID    | Title                                                                            | Phase | Owner               | Size   | Depends on                                 |
-| ----- | -------------------------------------------------------------------------------- | ----- | ------------------- | ------ | ------------------------------------------ |
-| DS-01 | Requirement + decisions record                                                   | P0    | docs                | S      | user approval                              |
-| DS-02 | Verify P1/P2 APIs + API docs                                                     | P0    | api                 | M      | DS-01                                      |
-| DS-03 | Env, config, fetch hardening, `location=` fix                                    | P0    | app                 | M      | DS-01                                      |
-| DS-04 | SCSS: scroll row, map split, shared skeleton, grid bugs                          | P0    | comp                | M      | user §11 decisions                         |
-| DS-05 | Header menu: Home / Document / Trends / Homeowner                                | P0    | comp                | S      | DS-01                                      |
-| DS-10 | `/` → Home routing + page kinds                                                  | P1    | app                 | M      | DS-03                                      |
-| DS-11 | Home page                                                                        | P1    | app                 | M      | DS-10, DS-05                               |
-| DS-12 | Geo id lookup (city / zip → cityId, countyId)                                    | P1    | app                 | M      | DS-02, DS-03                               |
-| DS-13 | Market fetch + mapper + FAQ / price-link text                                    | P1    | app                 | M      | DS-02, DS-03                               |
-| DS-14 | Search SSR sections: market, price links, FAQ, nearby                            | P1    | app                 | L      | DS-12, DS-13, DS-04                        |
-| DS-15 | "More" loading + search schools                                                  | P1    | app                 | M      | DS-14, DS-04                               |
-| DS-16 | Detail "more": schools, places, market, nearby homes                             | P1    | app                 | L      | DS-15                                      |
-| DS-18 | Search map + list split: Map from listing pins, view toggle, `&.view-map` layout | P1    | app + comp          | M      | DS-14                                      |
-| DS-17 | P1 review + perf gate                                                            | P1    | rev, ux, user       | M      | DS-11, DS-16                               |
+| ID    | Title                                                                                                  | Phase | Owner               | Size   | Depends on                                 |
+| ----- | ------------------------------------------------------------------------------------------------------ | ----- | ------------------- | ------ | ------------------------------------------ |
+| DS-01 | Requirement + decisions record                                                                         | P0    | docs                | S      | user approval                              |
+| DS-02 | Verify P1/P2 APIs + API docs                                                                           | P0    | api                 | M      | DS-01                                      |
+| DS-03 | Env, config, fetch hardening, `location=` fix                                                          | P0    | app                 | M      | DS-01                                      |
+| DS-04 | SCSS: scroll row, map split, shared skeleton, grid bugs                                                | P0    | comp                | M      | user §11 decisions                         |
+| DS-05 | Header menu: Home / Document / Trends / Homeowner                                                      | P0    | comp                | S      | DS-01                                      |
+| DS-10 | `/` → Home routing + page kinds                                                                        | P1    | app                 | M      | DS-03                                      |
+| DS-11 | Home page                                                                                              | P1    | app                 | M      | DS-10, DS-05                               |
+| DS-12 | Geo id lookup (city / zip → cityId, countyId)                                                          | P1    | app                 | M      | DS-02, DS-03                               |
+| DS-13 | Market fetch + mapper + FAQ / price-link text                                                          | P1    | app                 | M      | DS-02, DS-03                               |
+| DS-14 | Search SSR sections: market, price links, FAQ, nearby                                                  | P1    | app                 | L      | DS-12, DS-13, DS-04                        |
+| DS-15 | "More" loading + search schools                                                                        | P1    | app                 | M      | DS-14, DS-04                               |
+| DS-16 | Detail "more": schools, places, market, nearby homes                                                   | P1    | app                 | L      | DS-15                                      |
+| DS-18 | Search map + list split: Map from listing pins, view toggle, `&.view-map` layout                       | P1    | app + comp          | M      | DS-14                                      |
+| DS-17 | P1 review + perf gate                                                                                  | P1    | rev, ux, user       | M      | DS-11, DS-16                               |
 | DS-19 | P1 follow-ups: card row hover space, group pin list (horizontal Article), breadcrumb left, map pin CSS | P1    | comp + app          | M      | DS-17                                      |
-| DS-20 | Trends route + loader (route order ×4)                                           | P2    | app                 | M      | DS-17                                      |
-| DS-21 | Trends page (tiles, CSS bars, nearby cities)                                     | P2    | app                 | M      | DS-20                                      |
-| DS-22 | P2 review                                                                        | P2    | rev, ux, user       | S      | DS-21                                      |
-| DS-30 | Verify user / AVM APIs + docs                                                    | P3    | api                 | M      | test accounts + Google client id from user |
-| DS-31 | Base: Textbox, validation rules, Header user                                     | P3    | comp                | M      | user OK §14.6                              |
-| DS-32 | Security base (session, logs, Origin, rate limit, guards)                        | P3    | app                 | L      | DS-01                                      |
-| DS-33 | Session user, SSR gate, store, `me` / logout                                     | P3    | app                 | M      | DS-32                                      |
-| DS-34 | Sign-in dialog: password + sign-up                                               | P3    | app                 | L      | DS-30, DS-31, DS-33                        |
-| DS-35 | Forgot / reset password                                                          | P3    | app                 | M      | DS-34                                      |
-| DS-36 | Email OTP + magic link                                                           | P3    | app                 | L      | DS-34                                      |
-| DS-37 | SMS OTP                                                                          | P3    | app                 | M      | DS-36                                      |
-| DS-38 | Google login                                                                     | P3    | app                 | M      | DS-34                                      |
-| DS-39 | Account page + profile                                                           | P3    | app                 | M      | DS-34                                      |
-| DS-40 | Favorites                                                                        | P3    | app                 | M      | DS-39                                      |
-| DS-41 | Saved search (signed-in)                                                         | P3    | app                 | M      | DS-39                                      |
-| DS-42 | Hot lead form                                                                    | P3    | app                 | M      | DS-33                                      |
-| DS-43 | Claim home                                                                       | P3    | app                 | M      | DS-39                                      |
-| DS-44 | Homeowner dashboard (AVM)                                                        | P3    | app                 | L      | DS-43                                      |
-| DS-45 | Fix `add-ga-event` skill (bus namespace)                                         | P3    | docs + dev approval | S      | DS-01                                      |
-| DS-46 | Raw tracker + `/api/track` + events                                              | P3    | app                 | L      | DS-32, DS-45                               |
-| DS-47 | P3 security review + sign-off                                                    | P3    | rev, user           | M      | DS-35…DS-46                                |
-| DS-60 | Geo sync design: local ↔ geoarea field and match rules                           | P4    | api                 | M      | DS-14                                      |
-| DS-61 | Sync script: add upstream ids to local geo data                                  | P4    | app                 | L      | DS-60                                      |
-| DS-62 | Geo ids from local data (no geoarea call on pages)                               | P4    | app                 | M      | DS-61                                      |
-| DS-63 | States and geo lists from local data                                             | P4    | app                 | M      | DS-61                                      |
-| DS-64 | Remove runtime geoarea dependency                                                | P4    | app                 | S      | DS-62, DS-63                               |
-| DS-65 | P4 review + refresh routine                                                      | P4    | rev, user           | S      | DS-64                                      |
-| DS-50 | Docs sync + close REQ (per phase)                                                | P1–P4 | docs                | S each | phase review done                          |
+| DS-20 | Trends route + loader (route order ×4)                                                                 | P2    | app                 | M      | DS-17                                      |
+| DS-21 | Trends page (tiles, CSS bars, nearby cities)                                                           | P2    | app                 | M      | DS-20                                      |
+| DS-22 | P2 review                                                                                              | P2    | rev, ux, user       | S      | DS-21                                      |
+| DS-30 | Verify user / AVM APIs + docs                                                                          | P3    | api                 | M      | test accounts + Google client id from user |
+| DS-31 | Base: Textbox, validation rules, Header user                                                           | P3    | comp                | M      | user OK §14.6                              |
+| DS-32 | Security base (session, logs, Origin, rate limit, guards)                                              | P3    | app                 | L      | DS-01                                      |
+| DS-33 | Session user, SSR gate, store, `me` / logout                                                           | P3    | app                 | M      | DS-32                                      |
+| DS-34 | Sign-in dialog: password + sign-up                                                                     | P3    | app                 | L      | DS-30, DS-31, DS-33                        |
+| DS-35 | Forgot / reset password                                                                                | P3    | app                 | M      | DS-34                                      |
+| DS-36 | Email OTP + magic link                                                                                 | P3    | app                 | L      | DS-34                                      |
+| DS-37 | SMS OTP                                                                                                | P3    | app                 | M      | DS-36                                      |
+| DS-38 | Google login                                                                                           | P3    | app                 | M      | DS-34                                      |
+| DS-39 | Account page + profile                                                                                 | P3    | app                 | M      | DS-34                                      |
+| DS-40 | Favorites                                                                                              | P3    | app                 | M      | DS-39                                      |
+| DS-41 | Saved search (signed-in)                                                                               | P3    | app                 | M      | DS-39                                      |
+| DS-42 | Hot lead form                                                                                          | P3    | app                 | M      | DS-33                                      |
+| DS-43 | Claim home                                                                                             | P3    | app                 | M      | DS-39                                      |
+| DS-44 | Homeowner dashboard (AVM)                                                                              | P3    | app                 | L      | DS-43                                      |
+| DS-45 | Fix `add-ga-event` skill (bus namespace)                                                               | P3    | docs + dev approval | S      | DS-01                                      |
+| DS-46 | Raw tracker + `/api/track` + events                                                                    | P3    | app                 | L      | DS-32, DS-45                               |
+| DS-47 | P3 security review + sign-off                                                                          | P3    | rev, user           | M      | DS-35…DS-46                                |
+| DS-60 | Geo sync design: local ↔ geoarea field and match rules                                                 | P4    | api                 | M      | DS-14                                      |
+| DS-61 | Sync script: add upstream ids to local geo data                                                        | P4    | app                 | L      | DS-60                                      |
+| DS-62 | Geo ids from local data (no geoarea call on pages)                                                     | P4    | app                 | M      | DS-61                                      |
+| DS-63 | States and geo lists from local data                                                                   | P4    | app                 | M      | DS-61                                      |
+| DS-64 | Remove runtime geoarea dependency                                                                      | P4    | app                 | S      | DS-62, DS-63                               |
+| DS-65 | P4 review + refresh routine                                                                            | P4    | rev, user           | S      | DS-64                                      |
+| DS-50 | Docs sync + close REQ (per phase)                                                                      | P1–P4 | docs                | S each | phase review done                          |
 
 **Parallel lanes:** P0: DS-02 ∥ DS-03 ∥ DS-04 ∥ DS-05. P1: DS-10→DS-11 ∥ DS-12 ∥ DS-13, then DS-14→DS-15→DS-16. P3: DS-30 ∥ DS-31 ∥ DS-32 ∥ DS-45, then DS-33→DS-34→(DS-35 ∥ DS-36 ∥ DS-38 ∥ DS-39 ∥ DS-42)→… P4 (independent of P2 / P3): DS-60→DS-61→(DS-62 ∥ DS-63)→DS-64→DS-65. Two writers never share files in a lane.
 

@@ -63,6 +63,12 @@ const testCases = [
 	},
 ];
 
+/** Print one case; any FAIL makes the script exit 1. */
+function report(ok, description) {
+	console.log(`${ok ? '✅ PASS' : '❌ FAIL'} ${description}`);
+	if (!ok) process.exitCode = 1;
+}
+
 console.log('Testing geo path generation with "City" and "County" suffixes:');
 console.log('============================================================');
 
@@ -75,14 +81,13 @@ testCases.forEach(({ input, expected, description }) => {
 			result = getCountyPath(input.county, input.state);
 		}
 
-		const status = result === expected ? '✅ PASS' : '❌ FAIL';
-		console.log(`${status} ${description}`);
+		report(result === expected, description);
 		console.log(`  Input:`, input);
 		console.log(`  Expected: ${expected}`);
 		console.log(`  Result: ${result}`);
 		console.log('');
 	} catch (error) {
-		console.log(`❌ FAIL ${description}`);
+		report(false, description);
 		console.log(`  Input:`, input);
 		console.log(`  Error: ${error.message}`);
 		console.log('');
@@ -96,22 +101,22 @@ console.log('=====================================');
 const reverseTestCases = [
 	{
 		path: 'ca/san-mateo',
-		expected: { type: geoType.city, city: 'san mateo', state: 'ca' },
+		expected: { type: geoType.city, city: 'san mateo', state: 'CA' },
 		description: 'City path to geo',
 	},
 	{
 		path: 'ca/san-mateo_county',
-		expected: { type: geoType.county, county: 'san mateo', state: 'ca' },
+		expected: { type: geoType.county, county: 'san mateo', state: 'CA' },
 		description: 'County path to geo',
 	},
 	{
 		path: 'ny/new-york',
-		expected: { type: geoType.city, city: 'new york', state: 'ny' },
+		expected: { type: geoType.city, city: 'new york', state: 'NY' },
 		description: 'New York city path to geo',
 	},
 	{
 		path: 'ca/los-angeles_county',
-		expected: { type: geoType.county, county: 'los angeles', state: 'ca' },
+		expected: { type: geoType.county, county: 'los angeles', state: 'CA' },
 		description: 'Los Angeles county path to geo',
 	},
 ];
@@ -119,14 +124,13 @@ const reverseTestCases = [
 reverseTestCases.forEach(({ path, expected, description }) => {
 	try {
 		const result = getGeoByPath(path);
-		const status = deepEqual(result, expected) ? '✅ PASS' : '❌ FAIL';
-		console.log(`${status} ${description}`);
+		report(deepEqual(result, expected), description);
 		console.log(`  Input: ${path}`);
 		console.log(`  Expected:`, expected);
 		console.log(`  Result:`, result);
 		console.log('');
 	} catch (error) {
-		console.log(`❌ FAIL ${description}`);
+		report(false, description);
 		console.log(`  Input: ${path}`);
 		console.log(`  Error: ${error.message}`);
 		console.log('');
@@ -158,14 +162,13 @@ const geoTestCases = [
 geoTestCases.forEach(({ geo, expected, description }) => {
 	try {
 		const result = getPathByGeo(geo);
-		const status = result === expected ? '✅ PASS' : '❌ FAIL';
-		console.log(`${status} ${description}`);
+		report(result === expected, description);
 		console.log(`  Input:`, geo);
 		console.log(`  Expected: ${expected}`);
 		console.log(`  Result: ${result}`);
 		console.log('');
 	} catch (error) {
-		console.log(`❌ FAIL ${description}`);
+		report(false, description);
 		console.log(`  Input:`, geo);
 		console.log(`  Error: ${error.message}`);
 		console.log('');

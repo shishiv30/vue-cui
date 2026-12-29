@@ -2,7 +2,7 @@
 
 > **Legacy / superseded.** Do not use this as the primary reference.
 >
-> Prefer: [`docs/index.md`](docs/index.md) (map catalog), [`client.md`](client.md), [`server.md`](server.md), [`docs/client-js-lifecycle.md`](docs/client-js-lifecycle.md), [`docs/routes-reference.md`](docs/routes-reference.md).
+> Prefer: [`README.md`](README.md) (map catalog), [`client.md`](client.md), [`server.md`](server.md), [`docs/client-js-lifecycle.md`](client-js-lifecycle.md), [`docs/routes-reference.md`](routes-reference.md).
 
 This document consolidates older conceptual notes for the project. Kept for history; content may drift from current code.
 
