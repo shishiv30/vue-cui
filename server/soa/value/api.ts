@@ -2,6 +2,7 @@
 import { fail, ok, type Result } from '../../../helpers/types/result.js';
 import type { HomeValue } from '../../../helpers/types/value.js';
 import { requestSoa } from '../client.js';
+import { searchTimeZoneByZipcode } from '../../utils/searchTimeZoneByZipcode.js';
 import config from '../config.js';
 import { searchListingAnswerById } from '../listing/api.js';
 import { toHomeValue } from './map.js';
@@ -19,6 +20,8 @@ export async function searchValueById(propertyId: string): Promise<Result<HomeVa
 		query: { propertyId },
 	});
 	if (!raw.ok) return raw;
-	const value = toHomeValue(raw.data);
+	const address = listing.data.address;
+	const timeZone = searchTimeZoneByZipcode(address?.zipCode ?? address?.zipcode);
+	const value = toHomeValue(raw.data, timeZone);
 	return value ? ok(value) : fail('not_found');
 }

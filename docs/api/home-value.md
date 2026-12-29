@@ -92,13 +92,13 @@ Latency in ms.
 
 ## 6. Mapping table
 
-| Upstream        | Our field | Transform                       | Helper                        |
-| --------------- | --------- | ------------------------------- | ----------------------------- |
-| `valuation`     | `value`   | positive number, else no answer | new `server/soa/value/map.ts` |
-| `minValuation`  | `low`     | positive number, else no answer | same                          |
-| `maxValuation`  | `high`    | positive number, else no answer | same                          |
-| `valuationDate` | `date`    | ISO timestamp, UTC when no zone | missing or invalid: no value  |
-| `permitAvm`     | (gate)    | not `true` → no answer          | listing answer                |
+| Upstream        | Our field | Transform                                         | Helper                        |
+| --------------- | --------- | ------------------------------------------------- | ----------------------------- |
+| `valuation`     | `value`   | positive number, else no answer                   | new `server/soa/value/map.ts` |
+| `minValuation`  | `low`     | positive number, else no answer                   | same                          |
+| `maxValuation`  | `high`    | positive number, else no answer                   | same                          |
+| `valuationDate` | `date`    | ISO timestamp; no zone: the home's zone, else UTC | missing or invalid: no value  |
+| `permitAvm`     | (gate)    | not `true` → no answer                            | listing answer                |
 
 Never return `value` alone: the page shows value, range and date.
 

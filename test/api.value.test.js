@@ -101,6 +101,20 @@ describe('GET /api/value/get', () => {
 		assert.equal(response.headers.get('cache-control'), 'no-store');
 	});
 
+	test("a date with no zone is read in the home's zone, else UTC", async () => {
+		await listen();
+		for (const [address, valuationDate, expected] of [
+			[{ zipCode: '78701' }, '2026-09-28', '2026-09-28T05:00:00.000Z'],
+			[{ zipcode: '96813' }, '2026-09-28', '2026-09-28T10:00:00.000Z'],
+			[{ zipCode: '00000' }, '2026-09-28', '2026-09-28T00:00:00.000Z'],
+			[{ zipCode: '78701' }, '2026-09-28T00:00:00Z', '2026-09-28T00:00:00.000Z'],
+		]) {
+			upstream({ listing: { ...ALLOWED, address }, value: { ...VALUE, valuationDate } });
+			const { body } = await get();
+			assert.equal(body.date, expected, JSON.stringify([address, valuationDate]));
+		}
+	});
+
 	for (const [name, listing] of [
 		['forbidden', FORBIDDEN],
 		['flag missing', NO_FLAG],
