@@ -1,3 +1,4 @@
+import { DATE_FORMAT, dateToString, getClockByText, stringToDate } from './datetime.js';
 import { formatNumber } from './format';
 import type { HistoryEntry, HistoryRow } from './types/listing';
 
@@ -24,28 +25,30 @@ export function normalizeGroupedFeatures(groupedFeatures: any) {
 }
 
 /** A history entry → what the timeline shows. */
-export function mapHistoryRow(entry: HistoryEntry): HistoryRow {
+export function mapHistoryRow(entry: HistoryEntry, timeZone?: string): HistoryRow {
 	const { date, kind, price, note } = entry;
 	let subtitle = note;
 	if (price !== undefined) {
 		subtitle = typeof price === 'number' ? `$${formatNumber(price)}` : String(price);
 	}
-	return { date, title: kind || 'Record', subtitle };
+	const timestamp = stringToDate(date, timeZone)?.toISOString() ?? '';
+	return { date: timestamp, title: kind || 'Record', subtitle };
 }
 
-/** History rows, newest first. */
-export function mapHistoriesToDatelist(entries: HistoryEntry[]) {
-	const rows = entries.map(mapHistoryRow);
-	rows.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+/** History rows, newest first; rows without a date last. */
+export function mapHistoriesToDatelist(entries: HistoryEntry[], timeZone?: string) {
+	const rows = entries.map((entry) => mapHistoryRow(entry, timeZone));
+	rows.sort((a, b) => b.date.localeCompare(a.date));
 	return rows;
 }
 
 /**
  * Map sorted history rows to the `DetailBodyTimeline.vue` data shape.
  * @param {Array<{ date: string, title: string, subtitle: string }>} rows
+ * @param {string} [timeZone] the listing's zone, for the shown date
  * @returns {{ heading: string, intro: string, entries: object[] }|null}
  */
-export function mapHistoryRowsToTimelineComp(rows: any) {
+export function mapHistoryRowsToTimelineComp(rows: any, timeZone?: string) {
 	if (!Array.isArray(rows) || !rows.length) {
 		return null;
 	}
@@ -54,7 +57,7 @@ export function mapHistoryRowsToTimelineComp(rows: any) {
 		intro: '',
 		entries: rows.map((row) => ({
 			type: 'desc',
-			date: row.date,
+			date: dateToString(row.date, DATE_FORMAT, timeZone),
 			text: row.title,
 			price: row.subtitle || '',
 		})),
@@ -62,20 +65,44 @@ export function mapHistoryRowsToTimelineComp(rows: any) {
 }
 
 /**
+ * `startAt` / `endAt` of one open house: its day plus its clock time, both local to the listing.
+ * No `startDate` → no `startAt`; no time → the start of the day.
+ */
+function getOpenHouseTimesByRow(row: any, timeZone: string) {
+	const day = dateToString(row.startDate, 'YYYY-MM-DD', timeZone);
+	const endDay = dateToString(row.endDate, 'YYYY-MM-DD', timeZone) || day;
+	const toTimestamp = (date: string, clock: number[]) =>
+		stringToDate(
+			`${date} ${clock.map((n) => String(n).padStart(2, '0')).join(':')}`,
+			timeZone,
+		)?.toISOString();
+	const start = getClockByText(row.startTime);
+	const end = getClockByText(row.endTime);
+	return {
+		...(day && { startAt: toTimestamp(day, start ?? [0, 0, 0]) }),
+		...(endDay && end && { endAt: toTimestamp(endDay, end) }),
+	};
+}
+
+/**
  * Open house rows to the `DetailBodyOpenHouses.vue` shape.
  * @param {unknown} openHouses
- * @returns {{ heading: string, items: object[] }|null}
+ * @param {string} [timeZone] the listing's zone: upstream times here are local wall time
+ * @returns {{ heading: string, timeZone: string, items: object[] }|null}
  */
-export function mapOpenHousesToComp(openHouses: any) {
+export function mapOpenHousesToComp(openHouses: any, timeZone = 'UTC') {
 	if (!Array.isArray(openHouses) || !openHouses.length) {
 		return null;
 	}
-	const items = openHouses.filter((row) => row && typeof row === 'object');
+	const items = openHouses
+		.filter((row) => row && typeof row === 'object')
+		.map((row) => ({ ...row, ...getOpenHouseTimesByRow(row, timeZone) }));
 	if (!items.length) {
 		return null;
 	}
 	return {
 		heading: 'Open Houses',
+		timeZone,
 		items,
 	};
 }

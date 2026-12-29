@@ -38,11 +38,12 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import { DATE_FORMAT, dateToString } from '../../../helpers/datetime';
+import { addDays, weekColumn } from './datePickerModel';
 import type { DetailOpenHouses } from './detailModel';
 
 const DAY_COUNT = 14;
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 const props = defineProps<{
 	model?: DetailOpenHouses | null;
@@ -51,42 +52,36 @@ const props = defineProps<{
 const listRef = ref<HTMLElement | null>(null);
 const selectedKey = ref('');
 
-function dayKey(date: Date) {
-	return `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
-}
+// The listing's zone, so server and browser name the same days.
+const timeZone = computed(() => props.model?.timeZone || 'UTC');
 
-function parseDate(value?: string) {
-	if (!value) {
-		return null;
-	}
-	const date = new Date(value);
-	return Number.isNaN(date.getTime()) ? null : date;
+/** `YYYY-MM-DD` day of a timestamp in the listing's zone; empty when there is none. */
+function dayKey(value: string | Date | undefined) {
+	return dateToString(value, 'YYYY-MM-DD', timeZone.value);
 }
 
 // Open houses by day key -> time text. Real open house days get the `openhouse` tag.
 const openHouseMap = computed(() => {
 	const map = new Map<string, string>();
 	(props.model?.items || []).forEach((row) => {
-		const date = parseDate(row.startDate);
-		if (!date) {
+		const key = dayKey(row.startAt);
+		if (!key) {
 			return;
 		}
-		const time = [row.startTime, row.endTime].filter(Boolean).join(' - ');
-		map.set(dayKey(date), time);
+		map.set(key, [row.startTime, row.endTime].filter(Boolean).join(' - '));
 	});
 	return map;
 });
 
-// Next 14 days from today; open house days are tagged.
+// Next 14 calendar days from today; open house days are tagged.
 const days = computed(() => {
-	const today = new Date();
+	const today = dayKey(new Date());
 	return Array.from({ length: DAY_COUNT }, (_, index) => {
-		const date = new Date(today.getFullYear(), today.getMonth(), today.getDate() + index);
-		const key = dayKey(date);
+		const key = addDays(today, index);
 		return {
 			key,
-			weekday: WEEKDAYS[date.getDay()],
-			label: `${MONTHS[date.getMonth()]} ${date.getDate()}`,
+			weekday: WEEKDAYS[weekColumn(key)],
+			label: dateToString(key, DATE_FORMAT),
 			openHouse: openHouseMap.value.has(key),
 			time: openHouseMap.value.get(key) || '',
 		};

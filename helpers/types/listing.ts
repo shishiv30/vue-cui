@@ -41,7 +41,9 @@ export type ListingFacts = {
 	openHouses?: OpenHouse[];
 	/** Feature group → values; an object or its JSON text. */
 	groupedFeatures?: unknown;
-	/** Dates come as text, in UTC when they have no zone. `onMarketDate` is to the second. */
+	/** IANA zone of the property; unknown → dates without a zone are read as UTC. */
+	timeZone?: string;
+	/** Dates come as text, read in `timeZone` when they have no zone. `onMarketDate` is to the second. */
 	closeDate?: string;
 	soldDate?: string;
 	createDate?: string;
@@ -79,6 +81,8 @@ export type Listing = {
 	isRental: boolean;
 	openHouses?: OpenHouse[];
 	photos: string[] | null;
+	/** IANA zone of the property. */
+	timeZone?: string;
 	listingTypeDisplay: string;
 	histories?: HistoryRow[];
 	[key: string]: any;
@@ -94,5 +98,5 @@ export type HistoryEntry = {
 	note: string;
 };
 
-/** A history entry as the page shows it. */
+/** A history entry on the page model. `date` is an ISO timestamp, or empty. */
 export type HistoryRow = { date: string; title: string; subtitle: string };

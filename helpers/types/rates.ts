@@ -1,4 +1,4 @@
-/** Mortgage rate estimate (GET /api/rates/get). `rate` is in percent; `date` is `YYYY-MM-DD`. */
+/** Mortgage rate estimate (GET /api/rates/get). `rate` is in percent; `date` is an ISO timestamp. */
 export type RateEstimate = {
 	rate: number;
 	date: string;

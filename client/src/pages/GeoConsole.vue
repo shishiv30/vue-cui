@@ -53,7 +53,7 @@
 										t.passed ? 'pass' : 'fail'
 									}}</span>
 									<span class="admin-query" :title="t.name">{{ t.name }}</span>
-									<span class="admin-col-time">{{ t.createdAt.slice(0, 10) }}</span>
+									<span class="admin-col-time">{{ dateToString(t.createdAt, DATE_FORMAT) }}</span>
 								</summary>
 								<pre class="admin-out"
 									>{{ t.file }} · {{ t.ms }}ms{{ t.error ? `\n${t.error}` : '' }}</pre>
@@ -246,6 +246,7 @@
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue';
+import { DATE_FORMAT, dateToString } from '../../../helpers/datetime';
 import Chart from '../components/Chart.vue';
 import Donut from '../components/Donut.vue';
 import Radio from '../components/Radio.vue';

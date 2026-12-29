@@ -2,8 +2,10 @@
  * SOA-10 swap drill: what a new `server/soa/` looks like for the made-up vendor. It uses only
  * what the real folder may use: `helpers/` and `server/utils/`.
  */
+import { getUtcTimeByClockText } from '../../helpers/datetime.js';
 import { buildListing } from '../../helpers/listing.js';
 import { withSchool } from '../../server/utils/schoolPlace.js';
+import { searchTimeZoneByZipcode } from '../../server/utils/searchTimeZoneByZipcode.js';
 import { HOST, KINDS, PHASES } from './vendor.js';
 
 /* ---------- client ---------- */
@@ -34,6 +36,7 @@ function toListing(home) {
 	const at = home.where;
 	return buildListing({
 		propertyId: home.key,
+		timeZone: searchTimeZoneByZipcode(at?.postcode),
 		address: at
 			? {
 					state: at.region,
@@ -70,11 +73,11 @@ function toListing(home) {
 		yearBuilt: home.built,
 		photos: home.pictures.length ? home.pictures.map((picture) => picture.src) : null,
 		photoCount: home.pictureTotal,
-		closeDate: home.ends.closed,
-		soldDate: home.ends.sold,
-		createDate: home.starts.made,
-		listDate: home.starts.listed,
-		onMarketDate: home.starts.live,
+		closeDate: getUtcTimeByClockText(home.ends.closed),
+		soldDate: getUtcTimeByClockText(home.ends.sold),
+		createDate: getUtcTimeByClockText(home.starts.made),
+		listDate: getUtcTimeByClockText(home.starts.listed),
+		onMarketDate: getUtcTimeByClockText(home.starts.live),
 		listingType: TYPES[home.kind] ?? home.kind,
 		officeListName: home.agency,
 		officeListPhone: home.agencyPhone,
@@ -111,7 +114,7 @@ export const listing = {
 		const found = await call(`/v9/homes/${propertyId}/events`);
 		if (!found) return null;
 		return found.events.map((event) => ({
-			date: String(event.when || '').trim(),
+			date: getUtcTimeByClockText(String(event.when || '').trim()),
 			kind: String(event.what || '').trim(),
 			...(event.usd != null && event.usd !== '' && { price: event.usd }),
 			note: (event.memo || '').trim(),

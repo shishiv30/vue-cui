@@ -103,7 +103,7 @@ describe('toListing', () => {
 		};
 		const meta = toMetadata(soaPureListing, historiesRaw);
 		assert.equal(meta.histories.length, 1);
-		assert.equal(meta.histories[0].date, '2024-06-01');
+		assert.equal(meta.histories[0].date, '2024-06-01T00:00:00.000Z');
 		assert.equal(meta.histories[0].title, 'Listed');
 		assert.equal(meta.histories[0].subtitle, '$135,000');
 		assert.equal(meta.datelist, undefined);
@@ -330,7 +330,7 @@ describe('mapHistoryRowsToTimelineComp', () => {
 		assert.equal(comp.heading, 'History');
 		assert.equal(comp.entries.length, 1);
 		assert.equal(comp.entries[0].type, 'desc');
-		assert.equal(comp.entries[0].date, '2024-01-15');
+		assert.equal(comp.entries[0].date, '01/15/2024');
 		assert.equal(comp.entries[0].text, 'Sold');
 		assert.equal(comp.entries[0].price, '$128,000');
 	});

@@ -13,7 +13,7 @@ const ID = '00000000-0000-4000-8000-000000000001';
 const HOME = {
 	propertyId: ID,
 	address: '1 Private Lane',
-	value: { value: 428000, low: 401100, high: 455000, date: '2026-09-28' },
+	value: { value: 428000, low: 401100, high: 455000, date: '2026-09-28T00:00:00.000Z' },
 	equity: 128000,
 	loans: [],
 };

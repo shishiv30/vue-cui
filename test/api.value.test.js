@@ -92,7 +92,12 @@ describe('GET /api/value/get', () => {
 		upstream({ listing: ALLOWED, value: VALUE });
 		const { response, body } = await get();
 		assert.equal(response.status, 200);
-		assert.deepEqual(body, { value: 428000, low: 401100, high: 455000, date: '2026-09-28' });
+		assert.deepEqual(body, {
+			value: 428000,
+			low: 401100,
+			high: 455000,
+			date: '2026-09-28T00:00:00.000Z',
+		});
 		assert.equal(response.headers.get('cache-control'), 'no-store');
 	});
 

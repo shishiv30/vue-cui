@@ -879,8 +879,8 @@
 					"closeDate": null,
 					"soldDate": null,
 					"createDate": "2026-12-22T20:39:08.000Z",
-					"listDate": "2026-12-22T00:00:00.000Z",
-					"onMarketDate": "2026-12-22T00:00:00.000Z",
+					"listDate": "2026-12-22T06:00:00.000Z",
+					"onMarketDate": "2026-12-22T06:00:00.000Z",
 					"listingType": "SINGLE_FAMILY_HOUSE",
 					"listingTypeDisplay": "House",
 					"officeListName": "Sample Realty",
@@ -907,7 +907,8 @@
 							"title": "Listed",
 							"subtitle": "$799,900"
 						}
-					]
+					],
+					"timeZone": "America/Chicago"
 				},
 				"title": "117 Sample St",
 				"subtitle": "Austin, TX 78759",
@@ -1039,7 +1040,8 @@
 							"startTime": "13:00:00",
 							"endTime": "15:00:00"
 						}
-					]
+					],
+					"timeZone": "America/Chicago"
 				},
 				"timeline": {
 					"heading": "History",

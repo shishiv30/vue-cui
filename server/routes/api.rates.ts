@@ -40,7 +40,7 @@ export function createRatesRouter() {
 	 *       - { in: query, name: state, required: true, schema: { type: string, example: TX } }
 	 *       - { in: query, name: years, required: true, schema: { type: integer, enum: [15, 20, 30] } }
 	 *     responses:
-	 *       200: { description: "`{ rate, date }`" }
+	 *       200: { description: "`{ rate, date }`; `date` is an ISO timestamp" }
 	 *       400: { description: invalid_input }
 	 *       429: { description: too_many }
 	 *       503: { description: unavailable }
