@@ -49,7 +49,7 @@ function stub() {
 	soa.rates = {
 		searchRateByState: async (...args) => {
 			asked.push(args);
-			return ok({ rate: 6.25, date: '2026-12-24' });
+			return ok({ rate: 6.25, date: '2026-12-24T00:00:00.000Z' });
 		},
 	};
 }
@@ -64,7 +64,7 @@ describe('GET /api/rates/get', () => {
 		stub();
 		const { response, body } = await get('?state=tx&years=30');
 		assert.equal(response.status, 200);
-		assert.deepEqual(body, { rate: 6.25, date: '2026-12-24' });
+		assert.deepEqual(body, { rate: 6.25, date: '2026-12-24T00:00:00.000Z' });
 		assert.equal(response.headers.get('cache-control'), 'no-store');
 		assert.deepEqual(asked, [['TX', 30]]);
 	});

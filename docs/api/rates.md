@@ -56,7 +56,7 @@ Unknown: real shape, types and nulls, errors for a bad state or term, latency, l
 | Upstream          | Our field | Transform                               |
 | ----------------- | --------- | --------------------------------------- |
 | `rate`            | `rate`    | lowest matching row, percent            |
-| `currentAsOfDate` | `date`    | cut to `YYYY-MM-DD` (verify the format) |
+| `currentAsOfDate` | `date`    | ISO timestamp, UTC when no zone (verify the format) |
 
 ## 7. Example code (sketch, not run)
 
@@ -77,7 +77,7 @@ export function toRate(raw: unknown, years: number) {
 	);
 	if (!rows.length) return null;
 	const best = rows.reduce((low, row) => (row.rate < low.rate ? row : low));
-	const date = String(best.currentAsOfDate || '').slice(0, 10);
+	const date = stringToDate(best.currentAsOfDate)?.toISOString();
 	return date ? { rate: best.rate as number, date } : null;
 }
 ```

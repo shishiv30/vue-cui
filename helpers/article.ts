@@ -1,6 +1,6 @@
 import { formatAddress, formatNumber } from './format';
 import { shortMoney } from './market.js';
-import { dateToString, durationText } from './datetime.js';
+import { DATE_FORMAT, dateToString, durationText } from './datetime.js';
 import { geoDistance, getGeoDisplayText } from './geo.js';
 import { PROPERTY_FIELDS } from './filter';
 import { parseFilter } from './filterFormat';
@@ -361,7 +361,7 @@ export function mapDetailSummary(metadata: any) {
 	const sold = String(metadata.listingStatus?.name || '').toUpperCase() === 'SOLD';
 	let note = '';
 	if (sold) {
-		const date = dateToString(metadata.soldDate, 'MM/DD/YYYY') || NA;
+		const date = dateToString(metadata.soldDate, DATE_FORMAT, metadata.timeZone) || NA;
 		const after = durationText(metadata.onMarketDate, metadata.soldDate) || NA;
 		note = `last sold ${date} after ${after}`;
 	} else if (!metadata.isRental) {
@@ -393,7 +393,7 @@ export function mapPropertyDetailToArticle(
 		return null;
 	}
 	const metadata: Listing = history
-		? { ...listing, histories: mapHistoriesToDatelist(history) }
+		? { ...listing, histories: mapHistoriesToDatelist(history, listing.timeZone) }
 		: listing;
 	const card = mapPropertyToArticle(metadata, true);
 	const attrs = Array.isArray(card.attrs) ? card.attrs.slice() : [];
@@ -419,8 +419,8 @@ export function mapPropertyDetailToArticle(
 		album: mapAlbumToComp(metadata.photos, card.title || ''),
 		paragraph: mapParagraphToComp(metadata.description),
 		record: mapRecordToComp(card.fields),
-		openHouses: mapOpenHousesToComp(metadata.openHouses),
-		timeline: mapHistoryRowsToTimelineComp(metadata.histories),
+		openHouses: mapOpenHousesToComp(metadata.openHouses, metadata.timeZone),
+		timeline: mapHistoryRowsToTimelineComp(metadata.histories, metadata.timeZone),
 	};
 }
 

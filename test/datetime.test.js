@@ -6,6 +6,9 @@ import {
 	timeToString,
 	timeDiff,
 	durationText,
+	getClockByText,
+	getUtcTimeByClockText,
+	DATE_FORMAT,
 } from '../helpers/datetime.js';
 
 describe('datetime', () => {
@@ -153,5 +156,88 @@ describe('datetime', () => {
 
 	test('timeDiff empty when primary date is invalid', () => {
 		assert.equal(timeDiff('invalid-date', new Date()), '');
+	});
+});
+
+describe('datetime in a time zone', () => {
+	const iso = (value, zone) => stringToDate(value, zone)?.toISOString();
+
+	test('a value without a zone is wall time in the zone', () => {
+		const chicago = 'America/Chicago';
+		assert.equal(iso('2026-01-15', chicago), '2026-01-15T06:00:00.000Z');
+		assert.equal(iso('2026-07-15', chicago), '2026-07-15T05:00:00.000Z');
+		assert.equal(iso('07/15/2026', chicago), '2026-07-15T05:00:00.000Z');
+		assert.equal(iso('2026-07-15 13:30:05.5', chicago), '2026-07-15T18:30:05.500Z');
+		assert.equal(iso('2026-07-15', 'America/New_York'), '2026-07-15T04:00:00.000Z');
+		assert.equal(iso('2026-07-15', 'Pacific/Honolulu'), '2026-07-15T10:00:00.000Z');
+	});
+
+	test('both sides of a DST change get their own offset', () => {
+		const chicago = 'America/Chicago';
+		assert.equal(iso('2026-03-08 00:00:00', chicago), '2026-03-08T06:00:00.000Z');
+		assert.equal(iso('2026-03-08 03:00:00', chicago), '2026-03-08T08:00:00.000Z');
+		assert.equal(iso('2026-03-09 00:00:00', chicago), '2026-03-09T05:00:00.000Z');
+		assert.equal(iso('2026-11-01 00:00:00', chicago), '2026-11-01T05:00:00.000Z');
+		assert.equal(iso('2026-11-02 00:00:00', chicago), '2026-11-02T06:00:00.000Z');
+	});
+
+	test('a value with Z or an offset keeps it', () => {
+		assert.equal(iso('2026-07-15T12:00:00Z', 'America/Chicago'), '2026-07-15T12:00:00.000Z');
+		assert.equal(iso('2026-07-15T12:00:00+02:00', 'Asia/Tokyo'), '2026-07-15T10:00:00.000Z');
+	});
+
+	test('formatting uses the zone', () => {
+		const instant = '2026-07-15T03:00:00.000Z';
+		assert.equal(dateToString(instant, DATE_FORMAT, 'America/Chicago'), '07/14/2026');
+		assert.equal(timeToString(instant, 'HH:MM', 'America/Chicago'), '22:00');
+		assert.equal(dateToString(instant, DATE_FORMAT), '07/15/2026');
+		assert.equal(dateToString('2026-07-15', DATE_FORMAT, 'Asia/Tokyo'), '07/15/2026');
+	});
+
+	test('an unknown zone is UTC', () => {
+		assert.equal(iso('2026-07-15 01:00:00', 'Not/AZone'), '2026-07-15T01:00:00.000Z');
+		assert.equal(dateToString('2026-07-15', DATE_FORMAT, 'Not/AZone'), '07/15/2026');
+	});
+
+	test('impossible days and times are null', () => {
+		for (const value of ['2026-02-30', '02/30/2026', '2026-07-15 25:00:00']) {
+			assert.equal(stringToDate(value, 'America/Chicago'), null, value);
+		}
+	});
+
+	test('the server time zone does not change the result', () => {
+		const original = process.env.TZ;
+		const results = new Set();
+		try {
+			for (const zone of ['UTC', 'America/Chicago', 'Asia/Tokyo', 'Pacific/Kiritimati']) {
+				process.env.TZ = zone;
+				const parsed = stringToDate('2026-03-08 03:00:00', 'America/Chicago');
+				results.add(
+					`${parsed.toISOString()} ${dateToString(parsed, DATE_FORMAT, 'America/Chicago')}`,
+				);
+			}
+		} finally {
+			if (original === undefined) {
+				delete process.env.TZ;
+			} else {
+				process.env.TZ = original;
+			}
+		}
+		assert.deepEqual([...results], ['2026-03-08T08:00:00.000Z 03/08/2026']);
+	});
+
+	test('clock text takes the 24 hour and AM/PM forms', () => {
+		assert.deepEqual(getClockByText('13:00:00'), [13, 0, 0]);
+		assert.deepEqual(getClockByText('1:30 PM'), [13, 30, 0]);
+		assert.deepEqual(getClockByText('12:00 am'), [0, 0, 0]);
+		assert.equal(getClockByText('13:00 PM'), null);
+		assert.equal(getClockByText('soon'), null);
+	});
+
+	test('only clock times are marked as UTC', () => {
+		assert.equal(getUtcTimeByClockText('2026-12-24 05:54:59'), '2026-12-24T05:54:59Z');
+		assert.equal(getUtcTimeByClockText('2026-12-24 00:00:00'), '2026-12-24 00:00:00');
+		assert.equal(getUtcTimeByClockText('2026-12-24'), '2026-12-24');
+		assert.equal(getUtcTimeByClockText(null), null);
 	});
 });

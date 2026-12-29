@@ -2,6 +2,12 @@
 
 Newest first. Approval rule: team charter §9.
 
+## 2026-12-29: Dates
+
+- User rule: every date shown is `MM/DD/YYYY`; dates and times are timestamps; no zone in the data means the local zone, else UTC. Format questions like this get a default, not a question.
+- Defaults chosen: local zone = the property's zone, by zipcode. Listing clock times stay UTC, because the recorded data proves they are. Open house hours are local.
+- Still `YYYY-MM-DD`: the DatePicker value, dates in links, the loan `startDate` sent upstream.
+
 ## 2026-12-24: `api-specialist` agent drops `helpers/path.ts`
 
 - Status: approved by the user (in chat) and applied to `.claude/agents/api-specialist.md`.

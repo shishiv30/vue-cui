@@ -97,7 +97,7 @@ Latency in ms.
 | `valuation`     | `value`   | positive number, else no answer | new `server/soa/value/map.ts` |
 | `minValuation`  | `low`     | positive number, else no answer | same                          |
 | `maxValuation`  | `high`    | positive number, else no answer | same                          |
-| `valuationDate` | `date`    | string as sent (`YYYY-MM-DD`)   | same                          |
+| `valuationDate` | `date`    | ISO timestamp, UTC when no zone | missing or invalid: no value  |
 | `permitAvm`     | (gate)    | not `true` → no answer          | listing answer                |
 
 Never return `value` alone: the page shows value, range and date.

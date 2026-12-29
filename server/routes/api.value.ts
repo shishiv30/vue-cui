@@ -28,7 +28,7 @@ export function createValueRouter() {
 	 *     parameters:
 	 *       - { in: query, name: propertyId, required: true, schema: { type: string } }
 	 *     responses:
-	 *       200: { description: "`{ value, low, high, date }`" }
+	 *       200: { description: "`{ value, low, high, date }`; `date` is an ISO timestamp" }
 	 *       400: { description: invalid_input }
 	 *       404: { description: "not_found: no value to show" }
 	 *       429: { description: too_many }

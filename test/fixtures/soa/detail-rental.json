@@ -870,7 +870,8 @@
 						"levels": [
 							"Feature 3"
 						]
-					}
+					},
+					"timeZone": "America/Chicago"
 				},
 				"title": "104 Sample St",
 				"subtitle": "Austin, TX 78741",

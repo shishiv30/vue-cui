@@ -68,7 +68,7 @@ type Story = StoryObj<DatePickerStoryArgs>;
 export const Default: Story = {
 	args: { ...datePickerMock, change: fn() },
 	play: async ({ canvas, args, userEvent }) => {
-		const trigger = canvas.getByRole('button', { name: 'Tour date: Dec 23, 2026' });
+		const trigger = canvas.getByRole('button', { name: 'Tour date: 12/23/2026' });
 		await userEvent.click(trigger);
 		await expect(canvas.getByRole('button', { name: /December 25, 2026/ })).toHaveAttribute(
 			'aria-disabled',

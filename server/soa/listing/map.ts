@@ -1,7 +1,9 @@
 // @ts-nocheck
 /** Listing mapping: our input -> upstream body and query. Pure. */
+import { getUtcTimeByClockText } from '../../../helpers/datetime.js';
 import { searchNearestCityByPoint } from '../../../helpers/ip.js';
 import { buildListing } from '../../../helpers/listing.js';
+import { searchTimeZoneByZipcode } from '../../utils/searchTimeZoneByZipcode.js';
 import {
 	FLAG_TO_SOA,
 	NEARBY_NUMERIC_FLAGS,
@@ -216,8 +218,10 @@ export function toListing(soaListing) {
 	}
 	const address = L.address && typeof L.address === 'object' ? L.address : null;
 
+	// This source's clock times without a zone are UTC; midnight and bare dates are calendar days.
 	return buildListing({
 		propertyId,
+		timeZone: searchTimeZoneByZipcode(address?.zipCode ?? address?.zipcode),
 		address: toAddress(address),
 		bed: L.bedrooms,
 		bath: L.bathroomsTotal,
@@ -237,12 +241,12 @@ export function toListing(soaListing) {
 		yearBuilt: L.yearBuilt,
 		photos: L.photos?.length > 0 ? toPhotoUrls(L.photos) : null,
 		photoCount: L.photoCount,
-		closeDate: L.closeDate,
-		soldDate: L.soldDate,
-		createDate: L.createdAt,
-		listDate: L.listDate,
+		closeDate: getUtcTimeByClockText(L.closeDate),
+		soldDate: getUtcTimeByClockText(L.soldDate),
+		createDate: getUtcTimeByClockText(L.createdAt),
+		listDate: getUtcTimeByClockText(L.listDate),
 		// On-market time (to the second): "for sale 7 minutes", "sold after 21 hours".
-		onMarketDate: L.onMarketDateTime,
+		onMarketDate: getUtcTimeByClockText(L.onMarketDateTime),
 		listingType: L.listingType?.name,
 		officeListName: L.officeListName,
 		daysOnMarket: L.daysOnMarket,
@@ -283,9 +287,11 @@ export function toHistoryEntry(row) {
 	const o = row && typeof row === 'object' ? row : {};
 	const note = [o.description, o.remarks].find((value) => typeof value === 'string');
 	return {
-		date: String(
-			o.eventDate || o.transactionDate || o.date || o.closeDate || o.recordedDate || '',
-		).trim(),
+		date: getUtcTimeByClockText(
+			String(
+				o.eventDate || o.transactionDate || o.date || o.closeDate || o.recordedDate || '',
+			).trim(),
+		),
 		kind: String(o.eventType || o.type || o.status || o.event || '').trim(),
 		...(o.price != null && o.price !== '' && { price: o.price }),
 		note: note ? note.trim() : '',

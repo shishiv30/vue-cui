@@ -1,58 +1,154 @@
 import { DAY_MS, HOUR_MS, MINUTE_MS } from './time';
 /**
- * Everything here is UTC: upstream sends UTC date-times with no zone, and parsing or
- * formatting in local time would change the dates with the server's or browser's time zone.
+ * Zones: a value with `Z` or an offset keeps it. A value without one (date, date-time, US date,
+ * clock time) is wall time in `timeZone` (IANA name, the listing's own zone), and formatting uses
+ * the same zone. Default and unknown zone names: UTC. Never the server's or browser's zone.
  */
 
+/** Every date we show. */
+export const DATE_FORMAT = 'MM/DD/YYYY';
+
+const US_DATE = /^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$/;
+const ZONELESS = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2})(?:\.(\d+))?)?)?$/;
+/** `13:00`, `13:00:00`, `1:00 PM`. */
+const CLOCK = /^(\d{1,2}):(\d{2})(?::(\d{2}))?(?:\s*([ap])\.?m\.?)?$/i;
+
+const formatters = new Map<string, Intl.DateTimeFormat | null>();
+
+function getFormatterByZone(timeZone: string) {
+	let formatter = formatters.get(timeZone);
+	if (formatter === undefined) {
+		try {
+			formatter = new Intl.DateTimeFormat('en-US', {
+				timeZone,
+				hourCycle: 'h23',
+				year: 'numeric',
+				month: 'numeric',
+				day: 'numeric',
+				hour: 'numeric',
+				minute: 'numeric',
+				second: 'numeric',
+			});
+		} catch {
+			formatter = null;
+		}
+		formatters.set(timeZone, formatter);
+	}
+	return formatter;
+}
+
+/** What a clock on the wall of `timeZone` shows: [year, month, day, hour, minute, second]. */
+function getWallTimeByDate(date: Date, timeZone: string) {
+	const formatter = timeZone === 'UTC' ? null : getFormatterByZone(timeZone);
+	if (!formatter) {
+		return [
+			date.getUTCFullYear(),
+			date.getUTCMonth() + 1,
+			date.getUTCDate(),
+			date.getUTCHours(),
+			date.getUTCMinutes(),
+			date.getUTCSeconds(),
+		];
+	}
+	const parts = Object.fromEntries(
+		formatter.formatToParts(date).map((part) => [part.type, Number(part.value)]),
+	);
+	return [parts.year, parts.month, parts.day, parts.hour % 24, parts.minute, parts.second];
+}
+
+/** The instant of a wall time in `timeZone`; null for an impossible day or time. */
+function getDateByWallTime(
+	[year, month, day, hour = 0, minute = 0, second = 0, ms = 0]: number[],
+	timeZone: string,
+) {
+	const wall = Date.UTC(year, month - 1, day, hour, minute, second, ms);
+	const check = new Date(wall);
+	if (
+		check.getUTCMonth() !== month - 1 ||
+		check.getUTCDate() !== day ||
+		hour > 23 ||
+		minute > 59 ||
+		second > 59
+	) {
+		return null;
+	}
+	const offsetAt = (instant: number) => {
+		const [y, mo, d, h, mi, s] = getWallTimeByDate(new Date(instant), timeZone);
+		return Date.UTC(y, mo - 1, d, h, mi, s) - Math.floor(instant / 1000) * 1000;
+	};
+	// The offset at the guess can differ from the one at the result (DST): look again there.
+	return new Date(wall - offsetAt(wall - offsetAt(wall)));
+}
+
+/** A clock time as [hour, minute, second] on the 24 hour clock, or null. */
+export function getClockByText(text: unknown) {
+	const match = String(text ?? '')
+		.trim()
+		.match(CLOCK);
+	if (!match) {
+		return null;
+	}
+	const [, hours, minutes, seconds = '0', half] = match;
+	let hour = Number(hours);
+	if (half) {
+		if (hour < 1 || hour > 12) {
+			return null;
+		}
+		hour = (hour % 12) + (half.toLowerCase() === 'p' ? 12 : 0);
+	}
+	const clock = [hour, Number(minutes), Number(seconds)];
+	return clock[0] > 23 || clock[1] > 59 || clock[2] > 59 ? null : clock;
+}
+
 /**
- * Parse a date string into a Date, or null when invalid. No zone means UTC.
+ * For a source whose zoneless clock times are UTC: marks them with `Z`. A midnight date-time and
+ * a bare date are calendar days, so they stay as they are.
+ */
+export function getUtcTimeByClockText<T>(value: T) {
+	const match = typeof value === 'string' ? value.trim().match(ZONELESS) : null;
+	if (!match || match.slice(4).every((part) => !Number(part))) {
+		return value;
+	}
+	return `${(value as string).trim().replace(' ', 'T')}Z`;
+}
+
+/**
+ * Parse a date string into a Date, or null when invalid.
  * @param {string} dateString
+ * @param {string} [timeZone] zone of a value that names none
  * @returns {Date|null}
  */
-export function stringToDate(dateString: any) {
+export function stringToDate(dateString: any, timeZone = 'UTC') {
 	if (dateString == null || dateString === '') {
 		return null;
 	}
 	const trimmed = String(dateString).trim();
-	const usMatch = trimmed.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$/);
+	const usMatch = trimmed.match(US_DATE);
 	if (usMatch) {
 		const [, month, day, year] = usMatch;
-		const usDate = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day)));
-		return Number.isNaN(usDate.getTime()) ? null : usDate;
+		return getDateByWallTime([Number(year), Number(month), Number(day)], timeZone);
 	}
-	const timeMatch = trimmed.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
-	if (timeMatch) {
-		const [, hours, minutes, seconds = '0'] = timeMatch;
-		const hour = Number(hours);
-		const minute = Number(minutes);
-		const second = Number(seconds);
-		if (hour > 23 || minute > 59 || second > 59) {
-			return null;
-		}
-		const today = new Date();
-		const timeDate = new Date(
-			Date.UTC(
-				today.getUTCFullYear(),
-				today.getUTCMonth(),
-				today.getUTCDate(),
-				hour,
-				minute,
-				second,
-			),
-		);
-		return Number.isNaN(timeDate.getTime()) ? null : timeDate;
+	const zoneless = trimmed.match(ZONELESS);
+	if (zoneless) {
+		const [, year, month, day, hour = 0, minute = 0, second = 0, fraction = ''] = zoneless;
+		const ms = Number(fraction.padEnd(3, '0').slice(0, 3));
+		return getDateByWallTime([year, month, day, hour, minute, second, ms].map(Number), timeZone);
 	}
-	const zoneless = trimmed.match(/^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?)$/);
-	const parsed = new Date(zoneless ? `${zoneless[1]}T${zoneless[2]}Z` : trimmed);
+	if (CLOCK.test(trimmed)) {
+		const clock = getClockByText(trimmed);
+		const today = getWallTimeByDate(new Date(), timeZone).slice(0, 3);
+		return clock && getDateByWallTime([...today, ...clock], timeZone);
+	}
+	const parsed = new Date(trimmed);
 	return Number.isNaN(parsed.getTime()) ? null : parsed;
 }
 
-function toDate(value: any) {
+function toDate(value: any, timeZone = 'UTC') {
 	if (value instanceof Date) {
 		return Number.isNaN(value.getTime()) ? null : value;
 	}
 	if (typeof value === 'string') {
-		return stringToDate(value);
+		return stringToDate(value, timeZone);
 	}
 	if (typeof value === 'number') {
 		const parsed = new Date(value);
@@ -86,17 +182,19 @@ function applyFormat(date: any, formatString: any, tokenEntries: any) {
  * Format a date with tokens MM, DD, YYYY (e.g. MM/DD/YYYY).
  * @param {Date|string|number} date
  * @param {string} formatString
+ * @param {string} [timeZone] zone the date is read and shown in
  * @returns {string}
  */
-export function dateToString(date: any, formatString: any) {
-	const parsed = toDate(date);
+export function dateToString(date: any, formatString: any, timeZone = 'UTC') {
+	const parsed = toDate(date, timeZone);
 	if (!parsed) {
 		return '';
 	}
+	const [year, month, day] = getWallTimeByDate(parsed, timeZone);
 	return applyFormat(parsed, formatString, [
-		['YYYY', parsed.getUTCFullYear()],
-		['MM', parsed.getUTCMonth() + 1],
-		['DD', parsed.getUTCDate()],
+		['YYYY', year],
+		['MM', month],
+		['DD', day],
 	]);
 }
 
@@ -104,17 +202,19 @@ export function dateToString(date: any, formatString: any) {
  * Format a time with tokens HH, MM, SS (e.g. HH:MM:SS).
  * @param {Date|string|number} date
  * @param {string} formatString
+ * @param {string} [timeZone] zone the time is read and shown in
  * @returns {string}
  */
-export function timeToString(date: any, formatString: any) {
-	const parsed = toDate(date);
+export function timeToString(date: any, formatString: any, timeZone = 'UTC') {
+	const parsed = toDate(date, timeZone);
 	if (!parsed) {
 		return '';
 	}
+	const [, , , hour, minute, second] = getWallTimeByDate(parsed, timeZone);
 	return applyFormat(parsed, formatString, [
-		['HH', parsed.getUTCHours()],
-		['MM', parsed.getUTCMinutes()],
-		['SS', parsed.getUTCSeconds()],
+		['HH', hour],
+		['MM', minute],
+		['SS', second],
 	]);
 }
 

@@ -91,6 +91,7 @@
 
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue';
+import { DATE_FORMAT, dateToString } from '../../../helpers/datetime';
 import { emit as emitBus } from '../utils/event';
 import { emitPhase } from './emitPhase';
 import {
@@ -132,9 +133,7 @@ watch(
 
 const label = computed(() => props.model.label || 'Date');
 const placeholder = computed(() => props.model.placeholder || 'Select date');
-const valueText = computed(() =>
-	dateText(selected.value, props.model.locale, { dateStyle: 'medium' }),
-);
+const valueText = computed(() => dateToString(selected.value, DATE_FORMAT));
 const weekStart = computed(() => props.model.weekStart ?? 0);
 const weeks = computed(() => monthGrid(focused.value, weekStart.value));
 const weekDays = computed(() =>

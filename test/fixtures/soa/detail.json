@@ -853,8 +853,8 @@
 					"closeDate": null,
 					"soldDate": null,
 					"createDate": "2026-12-23T13:11:05.000Z",
-					"listDate": "2026-12-14T00:00:00.000Z",
-					"onMarketDate": "2026-12-14T00:00:00.000Z",
+					"listDate": "2026-12-14T06:00:00.000Z",
+					"onMarketDate": "2026-12-14T06:00:00.000Z",
 					"listingType": "LAND",
 					"listingTypeDisplay": "Lot/Land",
 					"officeListName": "Sample Realty",
@@ -891,7 +891,8 @@
 							"title": "Price Change",
 							"subtitle": "$875,000"
 						}
-					]
+					],
+					"timeZone": "America/Chicago"
 				},
 				"title": "116 Sample St",
 				"subtitle": "Austin, TX 78756",

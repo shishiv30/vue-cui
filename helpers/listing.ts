@@ -23,12 +23,11 @@ const RENTAL_TYPE_LABEL: Record<string, string> = {
 	MULTI_FAMILY: 'Apartment',
 };
 
-const toDate = (value: unknown) => (value ? stringToDate(value) : null);
-
 export function buildListing(facts: ListingFacts): Listing {
 	const { address, photoCount, groupedFeatures, ...rest } = facts;
 	const { isRental, listingType = '', price = 0, sqftTotal, lotSizeSqft } = rest;
 	const area = Number(sqftTotal || lotSizeSqft);
+	const toDate = (value: unknown) => (value ? stringToDate(value, rest.timeZone) : null);
 	return {
 		...rest,
 		geo: mapAddressToGeo(address),

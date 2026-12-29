@@ -34,10 +34,16 @@ export interface DetailOpenHouseItem {
 	startTime?: string;
 	endDate?: string;
 	endTime?: string;
+	/** ISO timestamp of the start; missing when upstream sends no day. */
+	startAt?: string;
+	/** ISO timestamp of the end. */
+	endAt?: string;
 }
 
 export interface DetailOpenHouses {
 	heading?: string;
+	/** IANA zone of the listing: days are read in it. Default UTC. */
+	timeZone?: string;
 	items: DetailOpenHouseItem[];
 }
 
