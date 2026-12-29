@@ -9,7 +9,8 @@
 		"client/src/lib",
 		"client/src/components",
 		"client/src/directives",
-		"client/src/env.d.ts"
+		"client/src/env.d.ts",
+		"helpers/types/geo.ts"
 	],
 	"exclude": ["**/*.stories.ts"]
 }
