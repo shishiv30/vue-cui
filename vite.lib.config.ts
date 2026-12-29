@@ -26,6 +26,8 @@ export default defineConfig({
 				'client/src/components/DropdownCheckbox.vue',
 				'client/src/components/DropdownRadio.vue',
 				'client/src/components/formEnumOption.ts',
+				'client/src/components/GeoCanvas.vue',
+				'client/src/components/geoCanvasModel.ts',
 				'client/src/components/GroupDropdown.vue',
 				'client/src/components/groupDropdownModel.ts',
 				'client/src/components/PageHeader.vue',
@@ -45,6 +47,8 @@ export default defineConfig({
 				'client/src/components/playerModel.ts',
 				'client/src/components/Radio.vue',
 				'client/src/components/RangeSlider.vue',
+				'client/src/components/Ranger.vue',
+				'client/src/components/rangerModel.ts',
 				'client/src/components/Select.vue',
 				'client/src/components/Sharelink.vue',
 				'client/src/components/sharelinkModel.ts',
@@ -54,6 +58,8 @@ export default defineConfig({
 				'client/src/components/sliderModel.ts',
 				'client/src/components/sliderScale.ts',
 				'client/src/components/Textbox.vue',
+				'client/src/components/Toast.vue',
+				'client/src/components/toastModel.ts',
 				'client/src/components/ValueSlider.vue',
 				'client/src/components/Welcome.vue',
 				'client/src/components/welcomeModel.ts',
@@ -64,14 +70,32 @@ export default defineConfig({
 				'client/src/directives/dialog.ts',
 				'client/src/directives/lazyload.ts',
 				'client/src/directives/modal.ts',
-				'client/src/directives/scrollto.ts',
+				'client/src/directives/scrollTo.ts',
 				'client/src/directives/tab.ts',
 				'client/src/directives/theme.ts',
 				'client/src/directives/tooltip.ts',
 				'client/src/env.d.ts',
+				// Public types import these (geoCanvasModel): emitted to dist-lib/helpers.
+				'helpers/geoQuery.ts',
+				'helpers/schoolSync.ts',
+				'helpers/geoCanvas/extract.ts',
+				'helpers/geoSync.ts',
+				'helpers/poiSearch.ts',
+				'helpers/poiSync.ts',
+				'helpers/geoCanvas/proximity.ts',
+				// Types only, never bundled: also listed in tsconfig.lib.json so it is emitted.
+				'helpers/types/geo.ts',
+				'data/comps/geoCanvasVocab.js',
 			],
 			exclude: ['**/*.stories.ts'],
 			tsconfigPath: path.resolve(root, 'tsconfig.lib.json'),
+			// helpers/ sits outside entryRoot, so it lands in dist-lib/helpers: one level
+			// below dist-lib, not beside client/ as in the source. Point the imports there.
+			beforeWriteFile: (filePath, content) => {
+				const helpers = path.relative(path.dirname(filePath), path.join(root, 'dist-lib/helpers'));
+				const prefix = helpers.startsWith('.') ? helpers : `./${helpers}`;
+				return { content: content.replace(/(['"])(?:\.\.\/){2,}helpers\//g, `$1${prefix}/`) };
+			},
 		}),
 	],
 	build: {

@@ -23,8 +23,9 @@ export type SchoolDiff = {
 	nces_id: string;
 	a_id: string;
 	b_id: string;
-	a: Record<string, string>;
-	b: Record<string, string>;
+	/** Compared fields only; an optional row field (`aka`) can be missing. */
+	a: Record<string, string | undefined>;
+	b: Record<string, string | undefined>;
 	meters?: number;
 };
 
@@ -126,7 +127,6 @@ export function normLevel(level: string, source: string): string {
 
 /** Magnet is not in the 2025-26 CCD directory: it counts as public. */
 const normMode = (m: string) => (m === 'magnet' ? 'public' : m);
-
 
 const pickFields = (r: SchoolRow, keys: (keyof SchoolRow)[]) =>
 	Object.fromEntries(keys.map((k) => [k, r[k]]));
