@@ -8,6 +8,24 @@
 	}
 }
 
+.form-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 var(--g3);
+}
+
+.form-error {
+	margin: 0;
+	color: color-mix(in srgb, var(--color-danger) 75%, var(--color-root));
+	font-size: var(--font-size-7);
+}
+
+.form-note {
+	margin: 0;
+	font-size: var(--font-size-6);
+	line-height: var(--line-height-2);
+}
+
 .form-filter {
 	@include box-line();
 	background-color: var(--color-minor-l1);

@@ -40,23 +40,6 @@
 	}
 }
 
-.form-links {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0 var(--g3);
-}
-
-.form-error {
-	margin: 0;
-	color: color-mix(in srgb, var(--color-danger) 75%, var(--color-root));
-}
-
-.form-note {
-	margin: 0;
-	font-size: var(--font-size-6);
-	line-height: var(--line-height-2);
-}
-
 .lead-form {
 	max-width: 30rem;
 	width: 100%;
