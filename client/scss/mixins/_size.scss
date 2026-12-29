@@ -1,6 +1,7 @@
 // $radius: 'container' (list, breadcrumb, tab…) scales radius with size.
 // 'form' (input, select, button…) uses --radius-0, and --radius-1 only when large.
-@mixin comp-size($name, $width: fit-content, $radius: 'container') {
+// $default: 'large' also applies the large step to the bare .name.
+@mixin comp-size($name, $width: fit-content, $radius: 'container', $default: 'normal') {
 	$r-normal: var(--radius-2);
 	$r-small: var(--radius-1);
 	$r-large: var(--radius-3);
@@ -8,6 +9,10 @@
 		$r-normal: var(--radius-0);
 		$r-small: var(--radius-0);
 		$r-large: var(--radius-1);
+	}
+	$large: '&.large';
+	@if $default == 'large' {
+		$large: '&, &.large';
 	}
 
 	.#{$name} {
@@ -23,7 +28,8 @@
 		}
 
 		&.tiny {
-			--#{$name}-gap: 0;
+			// unit needed: a bare 0 is invalid in calc() sums
+			--#{$name}-gap: 0rem;
 			--#{$name}-font-size: var(--font-size-6);
 			--#{$name}-line-height: var(--line-height-3);
 			--#{$name}-size: var(--comp-size-1);
@@ -38,7 +44,7 @@
 			--#{$name}-radius: #{$r-small};
 		}
 
-		&.large {
+		#{$large} {
 			--#{$name}-gap: var(--g1);
 			--#{$name}-font-size: var(--font-size-4);
 			--#{$name}-size: var(--comp-size-4);

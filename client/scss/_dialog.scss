@@ -1,12 +1,17 @@
 @use './_mixins.scss' as *;
 
+@include comp-size('dialog', $default: 'large');
+@include comp-color('dialog');
+
 dialog.dialog {
 	border: none;
 	padding: 0;
 	max-width: min(92vw, var(--screen-xs-max));
-	background-color: var(--color-bg);
-	color: var(--color);
-	border-radius: 5px;
+	background-color: var(--dialog-color-bg);
+	color: var(--dialog-color);
+	border-radius: var(--dialog-radius);
+	font-size: var(--dialog-font-size);
+	line-height: var(--dialog-line-height);
 	box-shadow: 0 8px 32px hsla(var(--color-root-major-hue), 30%, 10%, 0.25);
 
 	&::backdrop {
@@ -26,7 +31,7 @@ dialog.dialog {
 
 .dialog-body {
 	position: relative;
-	padding: var(--g2);
+	padding: var(--g4);
 	max-height: min(80vh, 100%);
 	overflow: auto;
 }
@@ -40,8 +45,8 @@ dialog.dialog {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	height: var(--comp-size-3);
-	width: var(--comp-size-3);
+	height: var(--dialog-size);
+	width: var(--dialog-size);
 	padding: 0;
 	border: none;
 	background: transparent;
