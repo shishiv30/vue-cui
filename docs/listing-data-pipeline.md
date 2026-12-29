@@ -121,6 +121,7 @@ All SOA requests use header `X-MData-Key` from `SOA_API_KEY`. See [`soa-api.md`]
 - Returns `null` if the listing has no property record id.
 - Maps SOA Pure fields to stable names: `propertyId`, `geo`, `price`, `photos` (preview URL strings), `listingUrl`, `description` (`publicRemarks`), `groupedFeatures` (parsed object), `openHouses`, `area`, `areaUnit`, `areaDisplay`, `pricePerArea`, etc.
 - The detail mapper adds `metadata.histories` from the history entries: `{ date, title, subtitle }`, newest first.
+- Dates are UTC (`helpers/datetime.ts`): upstream sends date-times with no zone; they are parsed, formatted and compared as UTC, whatever the server or browser time zone.
 
 Helpers that produce **comp-ready history/open-house shapes** (used by article layer):
 

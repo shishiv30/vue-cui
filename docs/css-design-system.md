@@ -92,7 +92,7 @@ The companion `color()` mixin (`client/scss/mixins/_color.scss:23`) defines 7 se
 
 ### Principle 3: sizes use T-shirt steps, not per-property tweaks
 
-`comp-size($name, $width, $radius)` (`client/scss/mixins/_size.scss:3`) gives every component four steps, `tiny / small / normal / large`, and rewrites gap, font-size, font-weight, size, line-height and radius at once. `$radius` picks the radius rule, `'container'` (default) or `'form'` (see §2.3):
+`comp-size($name, $width, $radius, $default)` (`client/scss/mixins/_size.scss:4`) gives every component four steps, `tiny / small / normal / large`, and rewrites gap, font-size, font-weight, size, line-height and radius at once. `$radius` picks the radius rule, `'container'` (default) or `'form'` (see §2.3). `$default: 'large'` makes the bare `.name` use the large step (default `'normal'`; `dialog` uses `'large'`):
 
 ```scss
 &,
@@ -105,7 +105,7 @@ The companion `color()` mixin (`client/scss/mixins/_color.scss:23`) defines 7 se
 	--#{$name}-radius: #{$r-normal};
 }
 &.tiny {
-	--#{$name}-gap: 0;
+	--#{$name}-gap: 0rem; // unit needed inside calc()
 	--#{$name}-font-size: var(--font-size-6);
 	--#{$name}-size: var(--comp-size-1);
 }
@@ -261,11 +261,11 @@ Utility classes (`_gap.scss`, 327 lines): `.m-{x,y,t,b,l,r}-{0,xs,1,2,3,4}`, wit
 
 Utility classes `.corner-0..3` (`_utilities.scss`, no `.corner-4`).
 
-`comp-size($name, $width, $radius)` sets `--<name>-radius` per size:
+`comp-size()` sets `--<name>-radius` per size:
 
 | `$radius`               | Used by                                                                                                  | tiny         | small        | normal       | large        |
 | ----------------------- | -------------------------------------------------------------------------------------------------------- | ------------ | ------------ | ------------ | ------------ |
-| `'container'` (default) | list, breadcrumb, circle, tab                                                                            | `--radius-0` | `--radius-1` | `--radius-2` | `--radius-3` |
+| `'container'` (default) | list, breadcrumb, circle, tab, dialog                                                                    | `--radius-0` | `--radius-1` | `--radius-2` | `--radius-3` |
 | `'form'`                | btn, input, selectbox, checkbox, radio, group-btn, group-dropdown-button, autocomplete / suggestion list | `--radius-0` | `--radius-0` | `--radius-0` | `--radius-1` |
 
 ### 2.4 Color
