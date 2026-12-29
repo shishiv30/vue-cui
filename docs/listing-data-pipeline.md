@@ -120,16 +120,16 @@ All SOA requests use header `X-MData-Key` from `SOA_API_KEY`. See [`soa-api.md`]
 
 - Returns `null` if the listing has no property record id.
 - Maps SOA Pure fields to stable names: `propertyId`, `geo`, `price`, `photos` (preview URL strings), `listingUrl`, `description` (`publicRemarks`), `groupedFeatures` (parsed object), `openHouses`, `area`, `areaUnit`, `areaDisplay`, `pricePerArea`, etc.
-- The detail mapper adds `metadata.histories` from the history entries: `{ date, title, subtitle }`, newest first.
+- The detail mapper adds `metadata.histories` from the history entries: `{ date, title, subtitle }`, newest first; `date` is an ISO timestamp, or empty (those rows last).
 - Dates (`helpers/datetime.ts`): carried as timestamps, shown as `MM/DD/YYYY` (`DATE_FORMAT`) in the property's zone, whatever the server or browser time zone.
   - `metadata.timeZone` comes from the zipcode (`server/utils/searchTimeZoneByZipcode.ts`, `data/csv/uszips.csv`); unknown: UTC.
-  - A value with no zone is read in `timeZone`. Exception, this source only: its clock times are UTC (`server/soa/listing/map.ts` marks them); midnight and bare dates are calendar days.
+  - A value with no zone is read in `timeZone`. Exception, this source only: clock times in its listing and history dates are UTC (`server/soa/listing/map.ts` marks them); midnight and bare dates are calendar days.
   - Open houses: `startAt` / `endAt` come from the day plus the clock time, both local to the property. No `startDate`: no `startAt`, no tagged day.
 
 Helpers that produce **comp-ready history/open-house shapes** (used by article layer):
 
-- `mapHistoryRowsToTimelineComp(rows)` — `comp_timeline` model
-- `mapOpenHousesToComp(openHouses)` — `comp_open_houses` model
+- `mapHistoryRowsToTimelineComp(rows, timeZone)` — `comp_timeline` model
+- `mapOpenHousesToComp(openHouses, timeZone)` — `comp_open_houses` model
 - `normalizeGroupedFeatures()` — parses JSON string or object
 
 **Do not** add attr/field presentation or HTML here.
@@ -158,15 +158,15 @@ mapPropertyDetailToArticle(listing, history)
 
 Detail return shape (render models only):
 
-| Field        | Comp template                | Mapper                                             |
-| ------------ | ---------------------------- | -------------------------------------------------- |
-| `metadata`   | (SEO, debugging, future use) | `toListing`                                        |
-| `title`      | Page `<h1>`                  | from `mapPropertyToArticle`                        |
-| `attrs`      | `comp_attrs`                 | `mapAttrsToComp(card.attrs)`                       |
-| `album`      | `comp_album`                 | `mapAlbumToComp(metadata.photos, title)`           |
-| `paragraph`  | `comp_paragraph`             | `mapParagraphToComp(metadata.description)`         |
-| `record`     | `comp_record`                | `mapRecordToComp(card.fields)`                     |
-| `openHouses` | `comp_open_houses`           | `mapOpenHousesToComp(metadata.openHouses)`         |
+| Field        | Comp template                | Mapper                                                                |
+| ------------ | ---------------------------- | --------------------------------------------------------------------- |
+| `metadata`   | (SEO, debugging, future use) | `toListing`                                                           |
+| `title`      | Page `<h1>`                  | from `mapPropertyToArticle`                                           |
+| `attrs`      | `comp_attrs`                 | `mapAttrsToComp(card.attrs)`                                          |
+| `album`      | `comp_album`                 | `mapAlbumToComp(metadata.photos, title)`                              |
+| `paragraph`  | `comp_paragraph`             | `mapParagraphToComp(metadata.description)`                            |
+| `record`     | `comp_record`                | `mapRecordToComp(card.fields)`                                        |
+| `openHouses` | `comp_open_houses`           | `mapOpenHousesToComp(metadata.openHouses, metadata.timeZone)`         |
 | `timeline`   | `comp_timeline`              | `mapHistoryRowsToTimelineComp(metadata.histories, metadata.timeZone)` |
 
 `buildDetailSeo(detail)` reads `detail.metadata.listingStatus` and `detail.paragraph.text` — no raw listing.
