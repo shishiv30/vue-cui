@@ -11,8 +11,8 @@ describe('mapDetailSummary', () => {
 			bed: 2,
 			bath: 2,
 			sqftTotal: 1034,
-			onMarketDate: new Date(2026, 11, 2, 12, 0),
-			soldDate: new Date(2026, 11, 3, 9, 0),
+			onMarketDate: new Date(Date.UTC(2026, 11, 2, 12, 0)),
+			soldDate: new Date(Date.UTC(2026, 11, 3, 9, 0)),
 		});
 		assert.equal(summary.price, '$1,200,000');
 		assert.equal(summary.unit, '');
@@ -63,7 +63,7 @@ describe('mapDetailSummary', () => {
 
 describe('durationText', () => {
 	test('plural units, no suffix', () => {
-		const start = new Date(2026, 0, 1, 0, 0);
+		const start = new Date(Date.UTC(2026, 0, 1, 0, 0));
 		const at = (ms) => new Date(start.getTime() + ms);
 		assert.equal(durationText(start, at(60 * 1000)), '1 minute');
 		assert.equal(durationText(start, at(21 * 3600 * 1000)), '21 hours');

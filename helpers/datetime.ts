@@ -1,6 +1,11 @@
 import { DAY_MS, HOUR_MS, MINUTE_MS } from './time';
 /**
- * Parse a date string into a Date, or null when invalid.
+ * Everything here is UTC: upstream sends UTC date-times with no zone, and parsing or
+ * formatting in local time would change the dates with the server's or browser's time zone.
+ */
+
+/**
+ * Parse a date string into a Date, or null when invalid. No zone means UTC.
  * @param {string} dateString
  * @returns {Date|null}
  */
@@ -12,7 +17,7 @@ export function stringToDate(dateString: any) {
 	const usMatch = trimmed.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$/);
 	if (usMatch) {
 		const [, month, day, year] = usMatch;
-		const usDate = new Date(Number(year), Number(month) - 1, Number(day));
+		const usDate = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day)));
 		return Number.isNaN(usDate.getTime()) ? null : usDate;
 	}
 	const timeMatch = trimmed.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
@@ -26,16 +31,19 @@ export function stringToDate(dateString: any) {
 		}
 		const today = new Date();
 		const timeDate = new Date(
-			today.getFullYear(),
-			today.getMonth(),
-			today.getDate(),
-			hour,
-			minute,
-			second,
+			Date.UTC(
+				today.getUTCFullYear(),
+				today.getUTCMonth(),
+				today.getUTCDate(),
+				hour,
+				minute,
+				second,
+			),
 		);
 		return Number.isNaN(timeDate.getTime()) ? null : timeDate;
 	}
-	const parsed = new Date(trimmed);
+	const zoneless = trimmed.match(/^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?)$/);
+	const parsed = new Date(zoneless ? `${zoneless[1]}T${zoneless[2]}Z` : trimmed);
 	return Number.isNaN(parsed.getTime()) ? null : parsed;
 }
 
@@ -86,9 +94,9 @@ export function dateToString(date: any, formatString: any) {
 		return '';
 	}
 	return applyFormat(parsed, formatString, [
-		['YYYY', parsed.getFullYear()],
-		['MM', parsed.getMonth() + 1],
-		['DD', parsed.getDate()],
+		['YYYY', parsed.getUTCFullYear()],
+		['MM', parsed.getUTCMonth() + 1],
+		['DD', parsed.getUTCDate()],
 	]);
 }
 
@@ -104,27 +112,27 @@ export function timeToString(date: any, formatString: any) {
 		return '';
 	}
 	return applyFormat(parsed, formatString, [
-		['HH', parsed.getHours()],
-		['MM', parsed.getMinutes()],
-		['SS', parsed.getSeconds()],
+		['HH', parsed.getUTCHours()],
+		['MM', parsed.getUTCMinutes()],
+		['SS', parsed.getUTCSeconds()],
 	]);
 }
 
-
 function calendarMonthGap(earlier: any, later: any) {
 	let months =
-		(later.getFullYear() - earlier.getFullYear()) * 12 + (later.getMonth() - earlier.getMonth());
-	if (later.getDate() < earlier.getDate()) {
+		(later.getUTCFullYear() - earlier.getUTCFullYear()) * 12 +
+		(later.getUTCMonth() - earlier.getUTCMonth());
+	if (later.getUTCDate() < earlier.getUTCDate()) {
 		months -= 1;
 	}
 	return Math.max(months, 0);
 }
 
 function calendarYearGap(earlier: any, later: any) {
-	let years = later.getFullYear() - earlier.getFullYear();
+	let years = later.getUTCFullYear() - earlier.getUTCFullYear();
 	if (
-		later.getMonth() < earlier.getMonth() ||
-		(later.getMonth() === earlier.getMonth() && later.getDate() < earlier.getDate())
+		later.getUTCMonth() < earlier.getUTCMonth() ||
+		(later.getUTCMonth() === earlier.getUTCMonth() && later.getUTCDate() < earlier.getUTCDate())
 	) {
 		years -= 1;
 	}

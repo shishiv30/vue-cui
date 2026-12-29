@@ -1,6 +1,12 @@
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { stringToDate, dateToString, timeToString, timeDiff } from '../helpers/datetime.js';
+import {
+	stringToDate,
+	dateToString,
+	timeToString,
+	timeDiff,
+	durationText,
+} from '../helpers/datetime.js';
 
 describe('datetime', () => {
 	test('stringToDate parses ISO and US date strings', () => {
@@ -35,10 +41,31 @@ describe('datetime', () => {
 		const today = new Date();
 		const parsed = stringToDate('09:35:00');
 		assert.ok(parsed instanceof Date);
-		assert.equal(parsed.getFullYear(), today.getFullYear());
-		assert.equal(parsed.getMonth(), today.getMonth());
-		assert.equal(parsed.getDate(), today.getDate());
+		assert.equal(parsed.getUTCFullYear(), today.getUTCFullYear());
+		assert.equal(parsed.getUTCMonth(), today.getUTCMonth());
+		assert.equal(parsed.getUTCDate(), today.getUTCDate());
 		assert.equal(timeToString(parsed, 'HH:MM:SS'), '09:35:00');
+	});
+
+	test('zoneless date-times are UTC in every time zone', () => {
+		const original = process.env.TZ;
+		const durations = new Set();
+		try {
+			for (const zone of ['UTC', 'America/Chicago', 'Asia/Tokyo', 'Pacific/Kiritimati']) {
+				process.env.TZ = zone;
+				const parsed = stringToDate('2026-12-14 00:00:00');
+				assert.equal(parsed.toISOString(), '2026-12-14T00:00:00.000Z', zone);
+				assert.equal(dateToString(parsed, 'MM/DD/YYYY'), '12/14/2026', zone);
+				durations.add(durationText('2026-01-01 02:00:00', '2026-03-01 02:00:00'));
+			}
+		} finally {
+			if (original === undefined) {
+				delete process.env.TZ;
+			} else {
+				process.env.TZ = original;
+			}
+		}
+		assert.deepEqual([...durations], ['2 months']);
 	});
 
 	test('stringToDate returns null for empty or unparseable', () => {
@@ -49,16 +76,16 @@ describe('datetime', () => {
 	});
 
 	test('dateToString and timeToString format tokens', () => {
-		const date = new Date(2024, 5, 15, 9, 5, 7);
+		const date = new Date(Date.UTC(2024, 5, 15, 9, 5, 7));
 		assert.equal(dateToString(date, 'MM/DD/YYYY'), '06/15/2024');
 		assert.equal(dateToString(date, 'YYYY-MM-DD'), '2024-06-15');
 		assert.equal(timeToString(date, 'HH:MM:SS'), '09:05:07');
 	});
 
 	test('dateToString and timeToString accept number and ISO string', () => {
-		const local = new Date(2024, 7, 10, 12, 0, 5);
-		assert.equal(dateToString(local.getTime(), 'MM/DD/YYYY'), '08/10/2024');
-		assert.equal(timeToString(local.getTime(), 'HH:MM:SS'), '12:00:05');
+		const utc = Date.UTC(2024, 7, 10, 12, 0, 5);
+		assert.equal(dateToString(utc, 'MM/DD/YYYY'), '08/10/2024');
+		assert.equal(timeToString(utc, 'HH:MM:SS'), '12:00:05');
 		assert.equal(dateToString('2024-08-10T12:00:05', 'YYYY-MM-DD'), '2024-08-10');
 	});
 
