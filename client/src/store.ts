@@ -517,12 +517,18 @@ export const useAccountStore = defineStore('account', {
 			this.savedUrls = this.savedUrls.filter((item) => item !== url);
 			showToast(SAVE_FAILED);
 		},
-		async loadSearches(): Promise<boolean> {
+		/** `quiet`: a background read (the bookmark state), so an ended session opens no dialog. */
+		async loadSearches(quiet = false): Promise<boolean> {
 			const result = await this.callSignedIn(
 				getResult<{ items: SavedSearch[] }>('/api/search/list'),
-				() => this.loadSearches(),
+				quiet ? undefined : () => this.loadSearches(),
 			);
-			if (result?.ok) this.searches = result.data.items ?? [];
+			if (result?.ok) {
+				this.searches = result.data.items ?? [];
+				// Added to, not replaced: a save still on its way stays.
+				const urls = this.searches.flatMap((item) => item.url || []);
+				this.savedUrls = [...new Set([...this.savedUrls, ...urls])];
+			}
 			return !!result?.ok;
 		},
 		async removeSearch(searchId: string) {

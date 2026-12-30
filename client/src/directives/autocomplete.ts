@@ -381,10 +381,16 @@ const autocomplete: Directive<HTMLInputElement, AutocompleteValue> = {
 			query: el.value.trim(),
 			onInput: () => search(el, state),
 			onFocus: () => {
+				// An untouched preset (`data-preset`) is not a search: no list until the user types.
+				if (el.dataset.preset && el.value === el.dataset.preset) {
+					state.query = el.value.trim();
+					return;
+				}
 				state.query = '';
 				search(el, state);
 			},
-			onBlur: () => hide(el),
+			// Temporary: the list stays open on focusout. Restore `() => hide(el)` to revert.
+			onBlur: () => {},
 			onKeydown: (e) => onKeydown(el, state, e),
 		};
 		el.setAttribute('role', 'combobox');

@@ -3,6 +3,29 @@
 
 @include comp-color('section');
 
+// Dark theme: `.active` keeps the page colors (no invert). Same scope as the
+// dark tokens in _theme.default.scss.
+@mixin section-active-dark {
+	#body {
+		.section.active {
+			--section-color: var(--color);
+			--section-color-bg: var(--color-bg);
+		}
+	}
+}
+
+:root {
+	@media (prefers-color-scheme: dark) {
+		&:not(.theme-light) {
+			@include section-active-dark;
+		}
+	}
+
+	&.theme-dark {
+		@include section-active-dark;
+	}
+}
+
 .section {
 	@include gap-size();
 	margin-top: var(--section-gap-y);

@@ -819,6 +819,16 @@ export function getGeoPlaceName(geo: any) {
 	return getStateFullName(geo.state) || geo.state;
 }
 
+/**
+ * Short geo label, "Austin, TX": the geo's own name (by type) and its state. The header search box
+ * and its suggestions share it. Lowercase names (read from a url) are title-cased.
+ */
+export function getLabelByGeo(geo: any): string {
+	const own = geo?.[geo.type] || (geo?.type === geoType.school ? geo.schoolName : '');
+	const name = own && own === String(own).toLowerCase() ? titleCase(own) : own;
+	return [...new Set([name, geo?.state].filter(Boolean))].join(', ');
+}
+
 export function getGeoDisplayText(geo: any) {
 	if (!geo) {
 		return '';

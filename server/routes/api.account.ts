@@ -5,14 +5,10 @@
  */
 import express, { type Request, type Response } from 'express';
 import config from '../config.js';
+import { authentication, type AuthKey, type AuthRequest } from '../middleware/authentication.js';
 import { guard } from '../middleware/guard.js';
-import { checkBody, privately, signedIn } from '../middleware/private.js';
-import {
-	destroySession,
-	regenerateSession,
-	sessionUser,
-	sessionUserId,
-} from '../middleware/session.js';
+import { checkBody, privately } from '../middleware/private.js';
+import { destroySession, regenerateSession, sessionUser } from '../middleware/session.js';
 import { soa } from '../soa/index.js';
 import { answer, sendResult } from '../utils/sendResult.js';
 import { moveWorkflows } from '../utils/workflowStore.js';
@@ -35,7 +31,10 @@ type AccountSession = {
 	/** An account of this session that waits for activation: for the email only. */
 	activationId?: string;
 };
-type AccountRequest = Request & { session?: AccountSession; sessionID: string };
+type AccountRequest = AuthRequest<'userId' | 'email'> & {
+	session?: AccountSession;
+	sessionID: string;
+};
 
 /** A password as typed: at most 200 characters; a new one also has a minimum. */
 const password = (value: unknown) => isText(200)(value);
@@ -58,13 +57,13 @@ export function createAccountRouter() {
 		max: number,
 		rules: FieldRules,
 		run: (req: AccountRequest, res: Response) => Promise<Result<unknown>>,
-		{ optional, signed }: { optional?: string[]; signed?: boolean } = {},
+		{ optional, auth }: { optional?: string[]; auth?: AuthKey[] } = {},
 	) {
 		router.post(
 			path,
 			privately,
 			guard({ rate: { max } }),
-			...(signed ? [signedIn] : []),
+			...(auth ? [authentication(auth)] : []),
 			checkBody(rules, optional),
 			handle(step, run),
 		);
@@ -306,10 +305,10 @@ export function createAccountRouter() {
 		3,
 		{},
 		async (req) => {
-			const address = req.session!.user!.email;
+			const address = req.auth.email;
 			return address ? soa.user.sendOwnPasswordReset(address) : fail('unavailable');
 		},
-		{ signed: true },
+		{ auth: ['email'] },
 	);
 
 	/**
@@ -373,8 +372,8 @@ export function createAccountRouter() {
 		'phoneSend',
 		3,
 		{ phone },
-		(req) => soa.user.sendPhoneCode(sessionUserId(req)!, req.body.phone),
-		{ signed: true },
+		(req) => soa.user.sendPhoneCode(req.auth.userId, req.body.phone),
+		{ auth: ['userId'] },
 	);
 
 	/**
@@ -394,10 +393,10 @@ export function createAccountRouter() {
 		10,
 		{ code },
 		async (req) => {
-			const result = await soa.user.savePhoneByCode(sessionUserId(req)!, req.body.code);
+			const result = await soa.user.savePhoneByCode(req.auth.userId, req.body.code);
 			return result.ok ? ok({ profile: result.data }) : result;
 		},
-		{ signed: true },
+		{ auth: ['userId'] },
 	);
 
 	/**
@@ -413,9 +412,9 @@ export function createAccountRouter() {
 	router.get(
 		'/profile/get',
 		privately,
-		signedIn,
+		authentication(['userId']),
 		handle('profileGet', async (req) => {
-			const result = await soa.user.searchProfileById(sessionUserId(req)!);
+			const result = await soa.user.searchProfileById(req.auth.userId);
 			return result.ok ? ok({ profile: result.data }) : result;
 		}),
 	);
@@ -437,13 +436,13 @@ export function createAccountRouter() {
 		{ firstName: isText(50), lastName: isText(50) },
 		async (req) => {
 			if (!isObject(req.body) || !Object.keys(req.body).length) return fail('invalid_input');
-			const result = await soa.user.saveProfile(sessionUserId(req)!, req.body);
+			const result = await soa.user.saveProfile(req.auth.userId, req.body);
 			if (!result.ok) return result;
 			const { firstName } = req.body as { firstName?: string };
 			if (firstName) req.session!.user!.firstName = firstName;
 			return ok({ profile: result.data });
 		},
-		{ optional: ['firstName', 'lastName'], signed: true },
+		{ optional: ['firstName', 'lastName'], auth: ['userId'] },
 	);
 
 	return router;

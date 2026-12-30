@@ -17,6 +17,10 @@ export interface HeaderSearch {
 	autocomplete: string;
 	autocorrect: string;
 	spellcheck: boolean;
+	/** Text preset in the box, for example the page's geo. Focus selects it; the user can type over it. */
+	value?: string;
+	/** Adds a "Save search" bookmark button on the left of the box, which emits `save`. */
+	save?: { saved: boolean };
 }
 
 /** The signed-in user as the header shows it. */
@@ -54,9 +58,14 @@ export const headerMock: HeaderUiModel = {
 	},
 	menu: [
 		{ text: 'Home', href: '/' },
-		{ text: 'Document', href: '/document' },
 		{ text: 'Property', href: '/property' },
-		{ text: 'Geo', href: '/geo' },
-		{ text: 'Trends', href: '/property/trends/tx/austin' },
+		{
+			text: 'Document',
+			href: '/document',
+			children: [
+				{ text: 'Geo Demo', href: '/geo' },
+				{ text: 'Storybook', href: 'https://shishiv30.github.io/vue-cui/' },
+			],
+		},
 	],
 };

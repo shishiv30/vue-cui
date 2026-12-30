@@ -278,7 +278,7 @@ button.header-user-toggle:focus-visible .header-user-circle {
 	& > li {
 		position: relative;
 
-		&.list {
+		&.header-list {
 			.split {
 				border-bottom: 1px solid var(--header-color-border);
 			}
@@ -337,7 +337,7 @@ body:not(.body-expand-header) {
 
 .header {
 	.header-menu-list {
-		.list {
+		.header-list {
 			@media (min-width: $screen-sm-min) {
 				> a {
 					padding-right: var(--comp-size-2);
@@ -383,7 +383,7 @@ body:not(.body-expand-header) {
 				overflow: auto;
 				transform: translateX(0);
 
-				> .hover.list {
+				> .hover.header-list {
 					.header-expand {
 						i {
 							transform: rotateZ(-90deg);
@@ -429,11 +429,9 @@ body:not(.body-expand-header) {
 				a,
 				.header-action {
 					text-align: left;
-					padding-left: 1.5rem;
-					padding-right: 1.5rem;
 				}
 
-				&.list {
+				&.header-list {
 					> a:first-of-type {
 						margin-right: var(--header-height);
 					}
@@ -493,7 +491,7 @@ body:not(.body-expand-header) {
 					}
 				}
 
-				&.list > ul {
+				&.header-list > ul {
 					display: block;
 					visibility: hidden;
 					opacity: 0;
@@ -505,7 +503,7 @@ body:not(.body-expand-header) {
 						visibility 0s linear 0.2s;
 				}
 
-				&.list {
+				&.header-list {
 					@include hover() {
 						> ul {
 							visibility: visible;
@@ -567,6 +565,15 @@ body:not(.body-expand-header) {
 		max-height: none;
 		border-width: 1px 0 0;
 		border-radius: 0;
+		// The input copies the dark header colors; the full-screen list uses the page colors.
+		color: var(--color) !important;
+		background-color: var(--color-bg) !important;
+		border-color: var(--color-border) !important;
+	}
+
+	// The page dim overlay would tint the header bar outside the input; keep it clickable but clear.
+	body:has(.autocomplete-list.header-autocomplete.in) .autocomplete-overlay {
+		background-color: transparent;
 	}
 
 	// The list is not attached to the input here, so the input keeps its round corners.

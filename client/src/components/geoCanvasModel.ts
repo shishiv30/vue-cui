@@ -10,6 +10,8 @@ export interface GeoCanvasModel {
 	autofocus?: boolean;
 	/** Show the result cards under the canvas. */
 	showResults?: boolean;
+	/** Show the background photo of the place. */
+	showGeoImg?: boolean;
 	/** Geo path (`tx/austin`) of the background photo until a query finds a place. */
 	geoPath?: string | null;
 }

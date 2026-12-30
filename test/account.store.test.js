@@ -157,6 +157,17 @@ test('a saved search: once, removed, and put back when removing fails', async ()
 	assert.deepEqual(account.savedUrls, []);
 });
 
+test('saved searches fill savedUrls; a quiet read opens no dialog', async () => {
+	store.user = { firstName: 'Ann' };
+	const items = [{ searchId: 's1', name: 'Austin', url: '/property/tx/austin' }];
+	answers['/api/search/list'] = () => reply(200, { items });
+	await account.loadSearches(true);
+	assert.deepEqual(account.savedUrls, ['/property/tx/austin']);
+	answers['/api/search/list'] = () => reply(401, { error: { code: 'login_required' } });
+	await account.loadSearches(true);
+	assert.equal(account.signInOpen, false);
+});
+
 test('the UI sees busy and sent from the first send, after success and failure', async () => {
 	const body = { type: 'contact', name: 'Ann B', email: 'a@b.co', phone: '5125551234' };
 	for (const [id, ok] of [

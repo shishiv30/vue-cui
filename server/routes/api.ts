@@ -1,4 +1,6 @@
 // @ts-nocheck
+import { authentication } from '../middleware/authentication.js';
+import { privately } from '../middleware/private.js';
 import express from 'express';
 const router = express.Router();
 import BaseController from '../controllers/index.js';
@@ -470,7 +472,8 @@ router.get('/geo', async (req, res) => {
  *     tags:
  *       - Property
  */
-router.get('/property/detail/:prId', async (req, res) => {
+// Public; with a session it can carry the search beside the listing, so no shared cache.
+router.get('/property/detail/:prId', privately, async (req, res) => {
 	req.query.prId = req.params.prId;
 	const controller = new BaseController(req, res, 'property');
 	const result = await controller.get();
@@ -579,6 +582,8 @@ router.get('/property/detail/:prId', async (req, res) => {
  *                   type: integer
  *                   description: Total listings reported by SOA for this search
  *                   example: 42
+ *       401:
+ *         description: login_required
  *       400:
  *         description: Geo path could not be resolved
  *         content:
@@ -696,7 +701,7 @@ router.get('/geo-section/:section', async (req, res) => {
 	}
 });
 
-router.get('/property/search', async (req, res) => {
+router.get('/property/search', privately, authentication(), async (req, res) => {
 	try {
 		await sendPropertySearch(req, res);
 	} catch (error) {
@@ -705,7 +710,7 @@ router.get('/property/search', async (req, res) => {
 	}
 });
 
-router.get('/property/search/:path(*)', async (req, res) => {
+router.get('/property/search/:path(*)', privately, authentication(), async (req, res) => {
 	try {
 		const { path } = req.params;
 		if (path && path !== 'search') {
@@ -765,12 +770,14 @@ router.get('/property/search/:path(*)', async (req, res) => {
  *                   nullable: true
  *                 cost:
  *                   type: integer
+ *       401:
+ *         description: login_required
  *       500:
  *         description: Server error
  *     tags:
  *       - Property
  */
-router.get('/property/:geoPath(*)', async (req, res) => {
+router.get('/property/:geoPath(*)', privately, authentication(), async (req, res) => {
 	req.query.geoPath = req.params.geoPath;
 	const controller = new BaseController(req, res, 'property');
 	const result = await controller.get();

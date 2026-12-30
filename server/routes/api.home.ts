@@ -4,8 +4,8 @@
  */
 import express, { type Request } from 'express';
 import { guard, limit } from '../middleware/guard.js';
-import { checkBody, privately, signedIn } from '../middleware/private.js';
-import { sessionUserId } from '../middleware/session.js';
+import { authentication, type AuthRequest } from '../middleware/authentication.js';
+import { checkBody, privately } from '../middleware/private.js';
 import { soa } from '../soa/index.js';
 import { answer } from '../utils/sendResult.js';
 import { ok, type Result } from '../../helpers/types/result.js';
@@ -45,8 +45,8 @@ export function createHomeRouter() {
 		step: string,
 		call: (userId: string, req: Request) => Promise<Result<OwnedHome[]>>,
 	) =>
-		answer(step, async (req) => {
-			const result = await call(sessionUserId(req)!, req);
+		answer<AuthRequest<'userId'>>(step, async (req) => {
+			const result = await call(req.auth.userId, req);
 			return result.ok ? ok({ homes: result.data }) : result;
 		});
 
@@ -60,7 +60,7 @@ export function createHomeRouter() {
 			`/${path}`,
 			privately,
 			guard({ rate: RATE }),
-			signedIn,
+			authentication(['userId']),
 			checkBody(rules),
 			homes(`home.${path}`, call),
 		);
@@ -82,7 +82,7 @@ export function createHomeRouter() {
 		'/list',
 		privately,
 		limit(RATE),
-		signedIn,
+		authentication(['userId']),
 		homes('home.list', (userId) => soa.homeowner.searchHomesByUserId(userId)),
 	);
 

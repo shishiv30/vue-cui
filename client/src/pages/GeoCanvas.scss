@@ -94,28 +94,6 @@
 		}
 	}
 
-	// Top left: the bottom corners hold the rating and the view switch.
-	.geo-canvas-credit {
-		position: absolute;
-		top: 0;
-		left: 0;
-		z-index: 2;
-		max-width: 100%;
-		margin: 0;
-		padding: var(--g0) var(--g1);
-		overflow: hidden;
-		color: #fff;
-		background: rgba(0, 0, 0, 0.55);
-		font-size: var(--font-size-7, 0.75rem);
-		text-overflow: ellipsis;
-		white-space: nowrap;
-
-		a {
-			color: inherit;
-			text-decoration: underline;
-		}
-	}
-
 	.geo-canvas-stage {
 		position: absolute;
 		inset: 0;
