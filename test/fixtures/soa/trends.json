@@ -89,20 +89,22 @@
 						"href": "/"
 					},
 					{
-						"text": "Document",
-						"href": "/document"
-					},
-					{
 						"text": "Property",
 						"href": "/property"
 					},
 					{
-						"text": "Geo",
-						"href": "/geo"
-					},
-					{
-						"text": "Trends",
-						"href": "/property/trends/tx/austin"
+						"text": "Document",
+						"href": "/document",
+						"children": [
+							{
+								"text": "Geo Demo",
+								"href": "/geo"
+							},
+							{
+								"text": "Storybook",
+								"href": "https://shishiv30.github.io/vue-cui/"
+							}
+						]
 					}
 				]
 			},
@@ -481,7 +483,13 @@
 			"canonical": null,
 			"robots": null,
 			"status": "",
-			"geo": null,
+			"geo": {
+				"type": "city",
+				"state": "TX",
+				"county": "Travis County",
+				"city": "Austin",
+				"path": "tx/austin"
+			},
 			"uiData": {
 				"seo": {
 					"title": "Austin real estate market",
@@ -494,13 +502,7 @@
 					"cdnHost": "http://cdn.test"
 				},
 				"data": {
-					"geo": {
-						"type": "city",
-						"state": "TX",
-						"county": "Travis County",
-						"city": "Austin",
-						"path": "tx/austin"
-					},
+					"geo": "=state",
 					"user": null,
 					"header": "=state",
 					"footer": "=state",

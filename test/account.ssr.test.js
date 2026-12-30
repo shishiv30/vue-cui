@@ -15,7 +15,7 @@ test('SSR: the dialog is closed, the lead form is stable, the account page has n
 		assert.match(home.html, /class="dialog sign-in sign-in-email"/);
 		assert.match(home.html, /Sign in or create an account/);
 		assert.doesNotMatch(home.html, /type="radio"/);
-		assert.match(home.html, /<button[^>]*class="header-action"[^>]*>Sign in</);
+		assert.match(home.html, /<button[^>]*class="header-action"[^>]*>Sign In</);
 
 		const state = {
 			detail: { title: '1 Test St', metadata: { propertyId: 'p1' } },

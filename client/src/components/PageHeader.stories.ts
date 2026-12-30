@@ -61,6 +61,7 @@ const meta = {
 			description: {
 				component:
 					'Site header. Each Controls row is one field of the model. Omit search and the search field is not rendered. ' +
+					'`search.value` presets the text (selected on focus); `search.save` adds a "Save search" bookmark button on the left (filled when saved) that emits `save`. ' +
 					'The search field uses `v-autocomplete` against `search.url` with `type`; picking a result opens `/property/<geo path>`. ' +
 					'In Storybook `/api/geo` answers with a few sample cities (try "dal" or "san"). On phones the list fills the screen below the header.',
 			},
@@ -158,7 +159,8 @@ export const Default: Story = {
 			'href',
 			'/property',
 		);
-		await expect(canvas.getByRole('link', { name: 'Geo' })).toHaveAttribute('href', '/geo');
+		// A submenu link: hidden until its item is hovered or expanded.
+		await expect(canvas.getByText('Geo Demo')).toHaveAttribute('href', '/geo');
 		const input = canvas.getByRole('combobox');
 		await userEvent.click(input);
 		await userEvent.type(input, 'dal');
@@ -245,4 +247,33 @@ export const ActionItem: Story = {
 		off('action.header');
 		await expect(sent).toEqual(['panel']);
 	},
+};
+
+export const GeoSearch: Story = {
+	args: {
+		...Default.args,
+		search: { ...headerMock.search!, value: 'Austin, TX', save: { saved: false } },
+	},
+	render: Default.render,
+	play: async ({ canvas }) => {
+		const input = canvas.getByRole('combobox') as HTMLInputElement;
+		await expect(input).toHaveValue('Austin, TX');
+		// Focus, not click: userEvent places its own caret on click, unlike a browser.
+		input.focus();
+		await expect(input).toHaveAttribute('aria-expanded', 'false');
+		await expect(input.selectionEnd! - input.selectionStart!).toBe(input.value.length);
+		const save = canvas.getByRole('button', { name: 'Save search' });
+		await expect(save).toHaveAttribute('aria-pressed', 'false');
+		// Bookmark before the box, search after it.
+		await expect(save.nextElementSibling).toBe(input);
+		await expect(input.nextElementSibling).toBe(canvas.getByRole('link', { name: 'Do Search' }));
+	},
+};
+
+export const GeoSearchSaved: Story = {
+	args: {
+		...Default.args,
+		search: { ...headerMock.search!, value: 'Austin, TX', save: { saved: true } },
+	},
+	render: Default.render,
 };

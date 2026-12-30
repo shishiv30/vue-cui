@@ -1,4 +1,6 @@
 // @ts-nocheck
+import { authentication } from '../middleware/authentication.js';
+import { privately } from '../middleware/private.js';
 import express from 'express';
 import { soa } from '../soa/index.js';
 
@@ -272,6 +274,8 @@ async function searchPropertyListingInfoByIdHandler(req, res) {
  *               type: object
  *               description: Response shape defined by Property SOA API
  *               additionalProperties: true
+ *       401:
+ *         description: login_required
  *       503:
  *         description: PROPERTY_API_DOMAIN not configured
  *         content:
@@ -388,7 +392,7 @@ router.get('/getPropertyHistoryById', searchPropertyHistoryByIdHandler);
 router.get('/getPropertyHistoryById/:prId', searchPropertyHistoryByIdHandler);
 router.get('/getPropertyListingInfoById', searchPropertyListingInfoByIdHandler);
 router.get('/getPropertyListingInfoById/:propertyId', searchPropertyListingInfoByIdHandler);
-router.post('/searchHouse', searchHousesByGeoHandler);
+router.post('/searchHouse', privately, authentication(), searchHousesByGeoHandler);
 router.get('/getNearbyForSaleHouseByLocation', searchNearbyHousesByPointHandler);
 router.get('/getNearbySoldHouseByLocation', searchNearbySoldHousesByPointHandler);
 

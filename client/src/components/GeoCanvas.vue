@@ -9,7 +9,7 @@
 		>
 			<!-- Photo of the place, behind the transparent stage. Keyed: each photo fades in. -->
 			<img
-				v-if="photo"
+				v-if="photo && showGeoImg"
 				:key="photo.src"
 				class="geo-canvas-photo"
 				:class="{ active: photoLoaded === photo.src }"
@@ -74,7 +74,7 @@
 						:aria-pressed="rated === 'good'"
 						@click="rate('good')"
 					>
-						👍 Good
+						<i class="icon-thumbs-o-up" aria-hidden="true"></i> Good
 					</button>
 					<button
 						type="button"
@@ -82,7 +82,7 @@
 						:aria-pressed="rated === 'bad'"
 						@click="rate('bad')"
 					>
-						👎 Bad
+						<i class="icon-thumbs-o-down" aria-hidden="true"></i> Bad
 					</button>
 				</div>
 			</div>
@@ -105,24 +105,6 @@
 					{{ geoLabel(g) }}
 				</button>
 			</div>
-			<p v-if="photo" class="geo-canvas-credit" @click.stop>
-				Photo:
-				<a v-if="photo.credit.href" :href="photo.credit.href" target="_blank" rel="noopener">{{
-					photo.credit.author
-				}}</a>
-				<template v-else>{{ photo.credit.author }}</template>
-				<template v-if="photo.credit.license">
-					·
-					<a
-						v-if="photo.credit.licenseHref"
-						:href="photo.credit.licenseHref"
-						target="_blank"
-						rel="noopener"
-						>{{ photo.credit.license }}</a
-					>
-					<template v-else>{{ photo.credit.license }}</template>
-				</template>
-			</p>
 			<Radio v-model="view" class="geo-canvas-view" :data="VIEWS" />
 			<p class="sr-only" aria-live="polite">{{ announced }}</p>
 			<p
@@ -382,6 +364,7 @@ const props = withDefaults(defineProps<GeoCanvasModel>(), {
 	query: '',
 	autofocus: true,
 	showResults: true,
+	showGeoImg: true,
 });
 const emit = defineEmits<{
 	geoHit: [GeoHitEvent];
@@ -481,7 +464,7 @@ const photo = shallowRef<GeoCanvasPhoto | null>(null);
 const photoLoaded = ref('');
 async function loadPhoto() {
 	const path = photoPath.value;
-	if (!path) return;
+	if (!path || !props.showGeoImg) return;
 	const next = await fetch(`/api/geo/image/${path}`)
 		.then((r) => (r.ok ? r.json() : null))
 		.catch(() => null); // decoration only: never an error state

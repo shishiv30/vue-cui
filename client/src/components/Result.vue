@@ -5,7 +5,12 @@
 			<component :is="asHeading ? 'h1' : 'h2'" v-if="heading" class="f4 text-bold">
 				{{ heading }}
 			</component>
-			<details v-if="sortOptions.length" class="result-sort">
+			<details
+				v-if="sortOptions.length"
+				ref="sortEl"
+				class="result-sort"
+				@focusout="onSortFocusOut"
+			>
 				<summary>{{ sortText }}</summary>
 				<ul>
 					<li v-for="option in sortOptions" :key="option.href">
@@ -23,7 +28,11 @@
 			/>
 		</div>
 		<div v-show="showList" class="result-list">
-			<p v-if="!articles.length" class="result-empty">
+			<p v-if="!articles.length && signInRequired" class="result-empty">
+				Sign in to see results.
+				<button type="button" class="link" @click="emit('signIn')">Sign in</button>
+			</p>
+			<p v-else-if="!articles.length" class="result-empty">
 				No homes match this search.
 				<a v-if="showReset" href="" @click.prevent="resetFilters">Reset filters</a>
 			</p>
@@ -54,7 +63,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { emit } from '../utils/event';
 import Article from './Article.vue';
 import type { ArticleUiModel } from './articleModel';
@@ -66,6 +75,8 @@ const props = withDefaults(
 	defineProps<{
 		articles: ArticleUiModel[];
 		showReset?: boolean;
+		/** The visitor must sign in to get results: the empty list says so. */
+		signInRequired?: boolean;
 		heading?: string;
 		asHeading?: boolean;
 		viewHref?: string | null;
@@ -88,6 +99,7 @@ const props = withDefaults(
 	{
 		heading: '',
 		asHeading: true,
+		signInRequired: false,
 		viewHref: null,
 		view: 'grid',
 		showList: true,
@@ -105,6 +117,7 @@ const props = withDefaults(
 
 const emit = defineEmits<{
 	viewSwitch: [];
+	signIn: [];
 	chat: [];
 	page: [pageIndex: number];
 	/** A card heart was clicked: the wanted state. */
@@ -122,6 +135,15 @@ const pagination = computed<PaginationUiModel>(() => ({
 const sortText = computed(
 	() => props.sortOptions.find((option) => option.active)?.text || props.sortOptions[0]?.text || '',
 );
+
+// Close the sort dropdown when focus leaves it (click outside or tab away).
+const sortEl = ref<HTMLDetailsElement | null>(null);
+
+function onSortFocusOut(event: FocusEvent) {
+	const next = event.relatedTarget as Node | null;
+	if (sortEl.value && next && sortEl.value.contains(next)) return;
+	if (sortEl.value) sortEl.value.open = false;
+}
 
 function resetFilters() {
 	emit('reset.filter');

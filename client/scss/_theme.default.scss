@@ -577,32 +577,6 @@ body {
 	--color-root-7-lightness: 80%;
 	--color-root-8-lightness: 90%;
 	--color-root-9-lightness: 100%;
-
-	#body {
-		.header.active {
-			--header-color: var(--color);
-			--header-color-bg: var(--color-bg);
-			--header-color-border: var(--color-border);
-			--header-color-hover: var(--color-hover);
-			--header-color-bg-hover: var(--color-bg-hover);
-			--header-color-border-hover: var(--color-border-hover);
-
-			.input {
-				--input-color: var(--color-bg);
-				--input-color-bg: var(--color);
-			}
-		}
-
-		.section.active {
-			--section-color: var(--color);
-			--section-color-bg: var(--color-bg);
-		}
-
-		.panel.active {
-			--panel-color: var(--color);
-			--panel-color-bg: var(--color-bg);
-		}
-	}
 }
 
 :root {

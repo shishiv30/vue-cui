@@ -205,6 +205,8 @@ With `prId`, server SOA calls **listing + histories + nearby** (geo from detail 
 
 ### `GET /api/property/search/:path(*)`
 
+Needs a sign-in (401 `login_required`), as does `GET /api/property/:geoPath(*)`. Signed out, `property.get()` runs no search.
+
 Not used by the property SPA Router. Ad-hoc JSON (not `code`/`cost` envelope):
 
 | Status | Body                                 |

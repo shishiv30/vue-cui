@@ -117,7 +117,9 @@ export async function runCase(input, now) {
 	};
 	const run = () => {
 		const { loader, path, query, key } = input;
-		if (loaders[loader]) return loaders[loader]({ path, query: { ...query } });
+		// Signed in: search results need a session.
+		const session = { user: { id: 'fixture-user' } };
+		if (loaders[loader]) return loaders[loader]({ path, query: { ...query }, session });
 		if (loader === 'market') return sections.searchMarketSectionByGeo(query);
 		if (loader === 'forSale') return sections.searchHomesSectionByGeo(query, 'sale');
 		if (loader === 'sold') return sections.searchHomesSectionByGeo(query, 'sold');

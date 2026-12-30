@@ -1,14 +1,12 @@
 <template>
 	<div ref="pageEl" :class="pageStatus">
-		<PageHeader :model="header" />
+		<PageHeader :model="header" @save="saveSearch" />
 		<Nav
 			v-model="filterValue"
 			:geo="geo"
 			:filters="filters"
 			:filter-tip="filterTip"
-			:saved="account.savedUrls.includes(searchHref)"
 			@change="onFilterChange"
-			@save="account.saveSearch(store.heading || store.title, searchHref)"
 		/>
 		<MapView
 			ref="mapView"
@@ -59,6 +57,7 @@
 			class="result-chat"
 			:geo-path="store.geoPath"
 			:show-results="false"
+			:show-geo-img="false"
 			autofocus
 			@node-click="onChatNode"
 		>
@@ -107,6 +106,8 @@
 			:favorite-ids="account.favoriteIds"
 			@favorite="account.setFavorite"
 			:show-reset="filtersActive"
+			:sign-in-required="!store.user"
+			@sign-in="account.openSignIn()"
 			:heading="heading"
 			:as-heading="!detail"
 			:view-href="viewHref"
@@ -143,6 +144,7 @@ import {
 	usePropertyStore,
 	type GeoSection,
 	type GeoSectionView,
+	type UiData,
 } from '../store';
 import LeadForm from './LeadForm.vue';
 import Detail from '../components/Detail.vue';
@@ -173,6 +175,7 @@ import {
 	type GroupDropdownValue,
 } from '../components/groupDropdownModel';
 import { getFilterByDropdown, getQueryByFilter } from '../../../helpers/filter.js';
+import { getSearchUrlByLink } from '../../../helpers/searchLink';
 import { getHref, mapCoordsQuery, parseMapCoords } from '../../../helpers/url.js';
 import { getZipcodePath, MARKET_GEO_TYPES, SCHOOLS_GEO_TYPES } from '../../../helpers/geo';
 import { mapSchoolToArticle } from '../../../helpers/article';
@@ -186,11 +189,19 @@ import {
 	searchPathWithStatus,
 } from '../../../helpers/routes/propertySpaRoutes.js';
 import { usePageHeader } from './usePageHeader';
-import { getJson } from '../utils/fetchJson';
+import { getJson, getResult } from '../utils/fetchJson';
 const store = usePropertyStore();
 const account = useAccountStore();
 // Hearts of a signed-in user: asked once, then kept in the store.
 onMounted(() => void account.loadFavorites());
+// Saved searches of a signed-in user (also after a sign-in here): they fill the bookmark.
+onMounted(() =>
+	watch(
+		() => Boolean(store.user),
+		(signedIn) => signedIn && void account.loadSearches(true),
+		{ immediate: true },
+	),
+);
 const route = useRoute();
 const router = useRouter();
 // The current search (`{geoPath}?{filter}`, list or map): what the list shows and where a listing closes to.
@@ -230,7 +241,19 @@ const closeHref = computed(() => {
 });
 const detail = computed(() => store.detail);
 // The header stays put here: the list and map scroll under it.
-const header = usePageHeader({ autoHide: false });
+const pageHeader = usePageHeader({ autoHide: false });
+// A filterable search (with or without a geo) gets a "Save search" bookmark in the header.
+// Saved urls are in their written form (helpers/searchLink).
+const savedHref = computed(() => getSearchUrlByLink(searchHref.value) ?? searchHref.value);
+const header = computed(() => {
+	const model = pageHeader.value;
+	if (!store.filters.length || !model.search) return model;
+	const save = { saved: account.savedUrls.includes(savedHref.value) };
+	return { ...model, search: { ...model.search, save } };
+});
+function saveSearch() {
+	void account.saveSearch(store.heading || store.title, savedHref.value);
+}
 const footer = computed(() => store.footer);
 const articles = computed(() => store.articles);
 const articleTotalCount = computed(() => store.articleTotalCount);
@@ -717,13 +740,15 @@ function onBoundaryToggle() {
 	void writeViewport.flush();
 }
 const boundaryTip = computed(() =>
-	boundaryEnabled.value && !articles.value.length && !filtersActive.value
+	store.user && boundaryEnabled.value && !articles.value.length && !filtersActive.value
 		? 'Disable boundary to show results in current map'
 		: '',
 );
 // No results with filters on: the tip points at the filter; a click on it resets them all.
 const filterTip = computed(() =>
-	filtersActive.value && !articles.value.length ? 'No results. Click to reset all filters' : '',
+	store.user && filtersActive.value && !articles.value.length
+		? 'No results. Click to reset all filters'
+		: '',
 );
 const { animating, applyView } = useViewTransition(pageEl, view);
 
@@ -892,14 +917,40 @@ function onFilterChange() {
 	}, 200);
 }
 
-async function loadSearch() {
+function clearResults() {
+	store.articles = [];
+	store.articleTotalCount = 0;
+}
+
+/**
+ * Search results need a sign-in. Signed out, `newPlace` loads the page from the server, so its
+ * heading and map are that place's.
+ */
+async function loadSearch(newPlace = false) {
 	const href = listingSearchHref();
 	const url = searchApiUrl(href);
-	if (url) {
-		searchHref.value = href;
-		await store.loadPage(url);
+	if (!url) return;
+	searchHref.value = href;
+	if (store.user) {
+		const result = await account.callSignedIn(getResult<UiData>(url));
+		if (result) {
+			if (result.ok) store.applyUi(result.data);
+			return;
+		}
+	}
+	clearResults();
+	if (newPlace && !listingIdFromPath(route.path)) {
+		window.location.assign(href);
 	}
 }
+
+// Signed in here: get the results. Signed out here: drop them.
+onMounted(() =>
+	watch(
+		() => Boolean(store.user),
+		(signedIn) => (signedIn ? void loadSearch() : clearResults()),
+	),
+);
 
 // Reload the list when its search changes (a listing url carries it too); closing back to the
 // current search does not.
@@ -909,10 +960,11 @@ watch(
 		if (fullPath === previous || previous === undefined) {
 			return;
 		}
-		if (listingSearchHref() === searchHref.value) {
+		const href = listingSearchHref();
+		if (href === searchHref.value) {
 			return;
 		}
-		void loadSearch();
+		void loadSearch(router.resolve(href).path !== search.value.path);
 	},
 );
 
@@ -923,7 +975,7 @@ onMounted(() => {
 	}
 	// A search page rendered before the total was on the page state still has the cards.
 	if (store.groups.length || (store.articles.length > 0 && !store.articleTotalCount)) {
-		void loadSearch();
+		void loadSearch(true);
 	}
 });
 </script>

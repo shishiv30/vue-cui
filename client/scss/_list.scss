@@ -1,6 +1,6 @@
 @use './_mixins.scss' as *;
 
-@include comp-size('list', 100%);
+@include comp-size('list');
 
 .list {
 	list-style: none;

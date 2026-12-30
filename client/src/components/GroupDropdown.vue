@@ -101,7 +101,7 @@ import { emitPhase } from './emitPhase';
 import type { FormEnumOption } from './formEnumOption';
 import RangeSlider from './RangeSlider.vue';
 import Ranger from './Ranger.vue';
-import { formatStop } from './sliderScale';
+import { formatStop, type SliderFormat } from './sliderScale';
 import type {
 	GroupDropdownChoiceField,
 	GroupDropdownField,
@@ -122,6 +122,8 @@ const props = withDefaults(
 		align?: 'left' | 'right';
 		/** Field id (e.g. `propertyStatus`). When it has a value, its option label names the Filter button. */
 		mainFilter?: string;
+		/** Button text for a range field. Gets `[min, max]` (`''`, `no_min` or `no_max` is unbounded). */
+		displayLabel?: (val: [string, string], field: GroupDropdownRangeField) => string;
 	}>(),
 	{ align: 'left', mainFilter: '' },
 );
@@ -267,12 +269,28 @@ function choiceClass(field: GroupDropdownChoiceField) {
 	return field.cols === 1 ? `${kind} cols-1` : kind;
 }
 
+/** Only min: `X+`. Only max: `>X`. Both: `X-Y` (price: `$X-Y`). */
+function defaultRangeLabel(min: string, max: string, format: SliderFormat) {
+	const low = min && min !== 'no_min' ? formatStop(min, format) : '';
+	const high = max && max !== 'no_max' ? formatStop(max, format) : '';
+	if (low && high) {
+		return format === 'price' ? `$${low}-${high}` : `${low}-${high}`;
+	}
+	if (low) {
+		return `${low}+`;
+	}
+	return high ? `>${high}` : '';
+}
+
 function rangeLabel(field: GroupDropdownRangeField, source?: GroupDropdownValue) {
-	const [min, max] = sliderPair(field, source);
 	if (!isSelected(field, source)) {
 		return '';
 	}
-	return `${formatStop(min, field.format)} – ${formatStop(max, field.format)}`;
+	const [min, max] = rangeEnds(field, source);
+	if (props.displayLabel) {
+		return props.displayLabel([min, max], field);
+	}
+	return defaultRangeLabel(min, max, field.format);
 }
 
 function choiceLabel(field: GroupDropdownChoiceField, source?: GroupDropdownValue) {
@@ -293,7 +311,7 @@ function buttonText(field: GroupDropdownField) {
 	if (!shown) {
 		return field.label;
 	}
-	return isRange(field) ? `${field.label}: ${shown}` : shown;
+	return isRange(field) ? `${field.label} ${shown}` : shown;
 }
 
 const filterText = computed(() => {

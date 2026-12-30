@@ -95,6 +95,7 @@ describe('noindex', () => {
 		soaConfig.propertyApiDomain = 'http://soa.test';
 		try {
 			const roam = await propertyConfig.get({
+				signedIn: true,
 				geo: undefined,
 				prId: undefined,
 				filter: getFilterByQuery(QUERY),

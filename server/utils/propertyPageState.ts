@@ -254,9 +254,8 @@ function toPageState(classified: ClassifiedPage, data: Record<string, unknown> |
 		// `noindex` for urls that must stay out of the index; the SSR shell adds the robots meta.
 		robots: (pageData?.robots as string) || null,
 		status: classified.action === 'search' ? ((pageData?.status as string) ?? '') : '',
-		// Page geo (type decides which aside geo sections the upstream supports).
-		geo:
-			classified.action === 'search' ? ((pageData?.geo as Record<string, unknown>) ?? null) : null,
+		// Page geo (type decides which aside geo sections the upstream supports; header Geo Trends).
+		geo: geoPage ? ((pageData?.geo as Record<string, unknown>) ?? null) : null,
 	};
 	const description =
 		ui?.seo?.description ||

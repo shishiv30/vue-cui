@@ -7,8 +7,27 @@
 		<div class="header-overlay" @click="hideMenu"></div>
 		<div class="header-bar">
 			<a href="javascript:;" class="menu-img" v-theme aria-label="CUI Logo"></a>
-			<div v-if="model.search" class="input right">
+			<div v-if="model.search" class="input gray right " :class="{ left: model.search.save }">
+				<button
+					v-if="model.search.save"
+					type="button"
+					class="btn header-save"
+					:class="{ saved: model.search.save.saved }"
+					aria-label="Save search"
+					:aria-pressed="model.search.save.saved"
+					@click="notify('save')"
+				>
+					<i
+						:class="model.search.save.saved ? 'icon-bookmark' : 'icon-bookmark-o'"
+						aria-hidden="true"
+					></i>
+				</button>
 				<input
+					ref="inputEl"
+					:value.attr="model.search.value"
+					:data-preset="model.search.value"
+					@focus="selectPreset"
+					@mouseup="keepSelection"
 					:id="model.search.inputId"
 					:placeholder="model.search.placeholder"
 					type="text"
@@ -29,7 +48,7 @@
 				<li
 					v-for="(item, index) in model.menu"
 					:key="(item.action ?? item.href) + item.text"
-					:class="{ list: item.children && item.children.length }"
+					:class="{ 'header-list': item.children && item.children.length }"
 					:ref="(el) => setItemRef(el, index)"
 				>
 					<component
@@ -109,9 +128,31 @@ import { emitPhase } from './emitPhase';
 import vAutocomplete from '../directives/autocomplete';
 import vTheme from '../directives/theme';
 import type { AutocompleteOptions } from '../directives/autocomplete';
-import { getPathByGeo } from '../../../helpers/geo';
+import { getLabelByGeo, getPathByGeo } from '../../../helpers/geo';
 
 const props = defineProps<{ model: HeaderUiModel }>();
+const notify = defineEmits<{ save: [] }>();
+
+// The attribute covers the server HTML; a typed-in box ignores it, so a new preset is set here.
+const inputEl = ref<HTMLInputElement | null>(null);
+watch(
+	() => props.model.search?.value,
+	(value) => {
+		if (inputEl.value) inputEl.value.value = value ?? '';
+	},
+	{ flush: 'post' },
+);
+/** The click that focused the box must not drop the selection on mouseup. */
+let justSelected = false;
+function selectPreset() {
+	const el = inputEl.value;
+	justSelected = !!el?.value && el.value === props.model.search?.value;
+	if (justSelected) el?.select();
+}
+function keepSelection(event: MouseEvent) {
+	if (justSelected) event.preventDefault();
+	justSelected = false;
+}
 
 type GeoItem = Record<string, string>;
 
@@ -119,10 +160,7 @@ const searchSource = computed<AutocompleteOptions>(() => ({
 	source: props.model.search?.url || [],
 	params: { type: props.model.search?.type || '' },
 	listClass: 'header-autocomplete',
-	label: (item) => {
-		const geo = item as GeoItem;
-		return [...new Set([geo[geo.type], geo.state].filter(Boolean))].join(', ');
-	},
+	label: (item) => getLabelByGeo(item as GeoItem),
 }));
 
 function goToGeo(e: Event) {

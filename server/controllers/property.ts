@@ -1,6 +1,7 @@
 // @ts-nocheck
 import { searchPoiById } from '../utils/poiRows.js';
 import { logStep } from '../utils/requestLog.js';
+import { sessionUserId } from '../middleware/session.js';
 import {
 	getGeoPlaceName,
 	getGeoByPath,
@@ -119,6 +120,8 @@ export default {
 
 		return {
 			...payload,
+			// From the session only (it replaces any `?signedIn`): search results need a sign-in.
+			signedIn: !!sessionUserId(req),
 			geo,
 			ipPoint,
 			prId,
@@ -192,7 +195,9 @@ export default {
 			: null;
 		let nearby;
 		[nearby, listing, history] = await Promise.all([
-			geo || roam ? soa.listing.searchListingsByGeo(geo, filter) : Promise.resolve(null),
+			payload.signedIn === true && (geo || roam)
+				? soa.listing.searchListingsByGeo(geo, filter)
+				: Promise.resolve(null),
 			fetchListing ? soa.listing.searchListingById(prId) : Promise.resolve(listing),
 			fetchListing ? soa.listing.searchHistoryById(prId) : Promise.resolve(history),
 		]);

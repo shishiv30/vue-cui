@@ -59,6 +59,8 @@ Status here is per endpoint: `todo`, `doing`, `done`, `accepted`, `later`. "Upst
 
 `GET /api/home` already returns the Home page state. `/api/home/list`, `claim`, `remove` and `save` do not clash with it.
 
+Signed-in routes use `authentication(keys)` (`server/middleware/authentication.ts`): the handler gets only the listed session values as `req.auth`.
+
 The four home calls need a session (`login_required`) and answer `{ homes }`. `claim` and `remove` take `propertyId`; `save` takes `propertyId, loans`. Types: `helpers/types/home.ts`, `helpers/types/rates.ts`.
 
 ## Workflow

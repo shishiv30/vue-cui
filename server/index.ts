@@ -170,6 +170,10 @@ app.use(async (req, res, next) => {
 		template = template.replace('<title>Property</title>', `<title>${title}</title>`);
 		// Signed out too: the same address shows the user's data after sign-in.
 		if (pagePath === '/account') res.set('Cache-Control', CACHE_CONTROL.PRIVATE_PAGE);
+		// Search results differ by sign-in: no shared copy of the signed-out page either.
+		if (pageState && (pageState as ListingPreloadState).kind === 'search') {
+			res.set('Cache-Control', CACHE_CONTROL.PRIVATE_PAGE);
+		}
 		const state = await withPublicState(req, res, withPageUser(req, res, pageState));
 		const rendered = await render(url, state);
 		// SSR-only head tags (canonical, preload); the client does not update them.
