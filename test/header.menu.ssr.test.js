@@ -28,7 +28,6 @@ test('SSR: header menu order, submenus and the Geo Trends item', async () => {
 			['Document', '/document'],
 			['Geo Demo', '/geo'],
 			['Storybook', STORYBOOK],
-			['Layout Demo', '/layout'],
 			['Sign In', ''],
 		];
 		const plain = [['Home', '/'], ['Property', '/property'], ...rest];

@@ -36,3 +36,4 @@ Geo Trends is added in `client/src/pages/usePageHeader.ts`, gated by route name,
 
 - 2026-12-29: created and built (application-developer)
 - 2026-12-30: phone drawer also lists the signed-in user (`header-menu-user`, Profile, Log out); circle unchanged; hidden from tablet up (component-developer)
+- 2026-12-31: Layout Demo removed from the public header menu. `/layout` stays.
