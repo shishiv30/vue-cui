@@ -42,8 +42,8 @@ export function sitemapUiData(input: {
 			geo: input.geo ?? null,
 			title: input.title,
 			breadcrumb: input.breadcrumb,
-			header: headerData(),
-			footer: footerData(),
+			header: headerData(null),
+			footer: footerData(null),
 			links,
 		},
 	};

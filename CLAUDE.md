@@ -16,7 +16,7 @@
 
 - `npm run dev` runs Vite on :3001 and Express on :3000. Open `http://localhost:3000`.
 - `npm run storybook` runs Storybook on :6006.
-- `npm test`, `npm run test:storybook`, `npm run lint`.
+- `npm test`, `npm run typecheck`, `npm run test:storybook`, `npm run lint`.
 - More (environments, Docker, tracing a request): the `local-dev` skill.
 - Geo, school and POI data sync (open sources): the `open-data-sync` skill, [docs/open-data-sync.md](docs/open-data-sync.md).
 

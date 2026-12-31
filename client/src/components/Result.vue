@@ -41,8 +41,8 @@
 					v-for="(article, index) in articles"
 					:key="article.id || index"
 					class="item"
-					@mouseenter="emit('hover.result', [article.id ?? null])"
-					@mouseleave="emit('hover.result', [null])"
+					@mouseenter="emitBus('hover.result', [article.id ?? null])"
+					@mouseleave="emitBus('hover.result', [null])"
 				>
 					<Article
 						:model="{ fallbackImg: '/images/n_a.svg', ...article }"
@@ -64,7 +64,7 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { emit } from '../utils/event';
+import { emit as emitBus } from '../utils/event';
 import Article from './Article.vue';
 import type { ArticleUiModel } from './articleModel';
 import Pagination from './Pagination.vue';
@@ -146,6 +146,6 @@ function onSortFocusOut(event: FocusEvent) {
 }
 
 function resetFilters() {
-	emit('reset.filter');
+	emitBus('reset.filter');
 }
 </script>

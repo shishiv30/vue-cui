@@ -125,7 +125,14 @@ function renderStops(args: RangeSliderStoryArgs) {
 			opened.min = nextMin;
 			opened.max = nextMax;
 			opened.step = nextStep;
-			if (!Number.isFinite(nextMin) || !Number.isFinite(nextMax) || !Number.isFinite(nextStep)) {
+			if (
+				nextMin == null ||
+				nextMax == null ||
+				nextStep == null ||
+				!Number.isFinite(nextMin) ||
+				!Number.isFinite(nextMax) ||
+				!Number.isFinite(nextStep)
+			) {
 				return;
 			}
 			args.data = scaleStops(nextMin, nextMax, nextStep);

@@ -36,8 +36,6 @@ export function withSchool(geo: Record<string, any>) {
 	}
 	// No boundaryId: guess the boundary key from the name (school-<name>-<st>-p-<id>). The
 	// boundary service answers 404 when there is none, so the map just shows no boundary.
-	geo.poiBoundaryKey =
-		school.boundaryId ||
-		`school-${geoSlug(school.name)}-${geoSlug(geo.state)}-p-${geoSlug(school.id || geo.schoolId)}`;
+	geo.poiBoundaryKey = `school-${geoSlug(school.name)}-${geoSlug(geo.state)}-p-${geoSlug(school.id || geo.schoolId)}`;
 	return school;
 }

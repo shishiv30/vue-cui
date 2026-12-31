@@ -86,8 +86,8 @@ const formDirective: Directive<HTMLFormElement, (payload: FormPayload) => void> 
 		const state: FormState = {
 			onSubmit: (event: Event) => {
 				event.preventDefault();
-				let focusTarget: HTMLElement | null = null;
 				let passed = true;
+				let focusTarget: HTMLElement | undefined;
 				fields(el).forEach((field) => {
 					if (!isFieldValid(field)) {
 						passed = false;
@@ -96,9 +96,7 @@ const formDirective: Directive<HTMLFormElement, (payload: FormPayload) => void> 
 						}
 					}
 				});
-				if (focusTarget) {
-					focusTarget.focus();
-				}
+				focusTarget?.focus();
 				if (!passed || typeof state.submit !== 'function') {
 					return;
 				}

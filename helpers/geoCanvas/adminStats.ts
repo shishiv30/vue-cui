@@ -8,7 +8,7 @@ export type AdminRecord = {
 	labelNote?: string;
 	resolved?: boolean;
 	wontfix?: boolean;
-	input: { query: string; raw?: string; searched?: boolean };
+	input: { query: string; raw?: string; searched?: boolean; near?: string };
 	output: null | {
 		places: { path: string; live: boolean }[];
 		filters: Record<string, unknown>;

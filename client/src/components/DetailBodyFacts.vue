@@ -10,9 +10,10 @@
 							v-if="/^http/i.test(String(attr.value))"
 							class="value link"
 							:class="attr.className"
-							:href="attr.value"
+							:href="String(attr.value)"
 							target="_blank"
-							rel="noindex noreferrer">
+							rel="noindex noreferrer"
+						>
 							click here
 						</a>
 						<span v-else class="value" :class="attr.className">{{ attr.value }}</span>

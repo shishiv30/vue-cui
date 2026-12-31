@@ -108,7 +108,7 @@
 			:show-reset="filtersActive"
 			:sign-in-required="!store.user"
 			@sign-in="account.openSignIn()"
-			:heading="heading"
+			:heading="heading ?? undefined"
 			:as-heading="!detail"
 			:view-href="viewHref"
 			:view="view"

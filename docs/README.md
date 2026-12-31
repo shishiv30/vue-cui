@@ -27,6 +27,7 @@ Local URLs:
 - `npm run sync:schools` writes `data/schools/<st>.csv` from NCES only (no VPN). Ratings are frozen in the CSVs. See [open-data-sync.md](open-data-sync.md) and [api/school.md](api/school.md).
 - NCES check: `npm run sync:nces` (download) → `npm run build:nces` → `npm run diff:schools` → `npm run merge:schools` (rules in `mergeNces`, `helpers/schoolSync.ts`). Ours keeps its `id`; NCES id in `nces_id`.
 - `npm test` runs the suite in `test/`.
+- `npm run typecheck` runs `vue-tsc --noEmit`.
 
 ## Pages
 

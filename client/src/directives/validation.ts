@@ -26,7 +26,7 @@ function readValue(el: Field) {
 	return el.value;
 }
 
-function wrapper(el: Field) {
+function wrapper(el: Field): HTMLElement | null {
 	if (el instanceof HTMLInputElement) {
 		if (el.type === 'checkbox') {
 			return el.closest('.checkbox');

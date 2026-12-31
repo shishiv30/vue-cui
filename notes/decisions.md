@@ -2,6 +2,18 @@
 
 Newest first. Approval rule: team charter §9.
 
+## 2026-12-31: Typecheck, blocking Storybook CI, tests before npm publish
+
+- Status: approved
+- chao zou approved adding typecheck and running tests before npm publish on 12/31/2026.
+- What:
+  - Add `npm run typecheck` (`vue-tsc --noEmit`) and a blocking CI job.
+  - Make the Storybook CI job blocking after the named Storybook failures are fixed.
+  - Run `npm test`, typecheck, and Storybook tests before `npm publish`. Do not publish the library in this change.
+- Why: Storybook tests now pass. Type errors and a failing Storybook job must not ship.
+- Files: `package.json`, `.github/workflows/test.yml`, `.github/workflows/publish-npm.yml`, `docs/README.md`, `CLAUDE.md` (if the guard allows), and the vue-tsc fixes needed for typecheck to pass.
+- Approvals: user ☑ (chao zou, 12/31/2026)
+
 ## 2026-12-31: Property search stays behind sign-in
 
 - Status: recorded (matches commit `56d5852`)
