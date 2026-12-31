@@ -12,7 +12,7 @@
 	--article-animation-time: 0.4s;
 	// matches the icon mark, so the top-left badge never covers the title
 	--article-padding: var(--article-icon-size);
-	--article-color-muted: color-mix(in hsl, var(--article-color) 70%, transparent);
+	--article-color-muted: var(--article-color);
 
 	display: flex;
 	flex-direction: column;
@@ -305,7 +305,9 @@
 			background-color: var(--color-bg-l1);
 		}
 
-		> :not(.attrs):not(figure):not(header):not(footer):not(.dict):not(a):not(address):not(.sub):not(.article-toggle):not(.article-score) {
+		> :not(.attrs):not(figure):not(header):not(footer):not(.dict):not(a):not(address):not(.sub):not(
+				.article-toggle
+			):not(.article-score) {
 			display: none;
 		}
 

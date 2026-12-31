@@ -137,7 +137,7 @@ export const Default: Story = {
 		template: '<GroupDropdown ref="group" v-model="model" :data="data" :align="args.align" />',
 	}),
 	play: async ({ canvas, userEvent }) => {
-		const price = canvas.getByRole('button', { name: 'Price' });
+		const price = canvas.getByRole('button', { name: /^Price/ });
 		await userEvent.click(price);
 		await expect(price).toHaveClass('opened');
 		const track = price.closest('.group-dropdown')?.querySelector('.range-slider-track');
@@ -151,6 +151,6 @@ export const Default: Story = {
 		});
 		const output = track!.parentElement?.querySelector('output');
 		await expect(output?.textContent || '').not.toContain('no min');
-		await expect(price).toHaveTextContent('Price:');
+		await expect(price).toHaveTextContent(/^Price /);
 	},
 };

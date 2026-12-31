@@ -22,12 +22,12 @@
 		stroke-dasharray: 3 3;
 	}
 	text {
-		fill: var(--color-root-l1);
+		fill: var(--color-root);
 	}
 }
 
 .chart-xlabel {
-	fill: var(--color-root-l1);
+	fill: var(--color-root);
 }
 
 .chart-line {
@@ -80,7 +80,7 @@
 	flex-wrap: wrap;
 	gap: var(--g1) var(--g2);
 	margin-top: var(--g1);
-	color: var(--color-root-l1);
+	color: var(--color-root);
 }
 
 .chart-legend-item,
@@ -141,7 +141,7 @@
 }
 
 .donut-label {
-	color: var(--color-root-l1);
+	color: var(--color-root);
 	font-size: 0.75em;
 }
 
