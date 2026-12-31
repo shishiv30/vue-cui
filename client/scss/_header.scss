@@ -331,6 +331,12 @@ body:not(.body-expand-header) {
 					display: block;
 				}
 			}
+
+			&:focus-within {
+				> ul {
+					display: block;
+				}
+			}
 		}
 	}
 }
@@ -343,7 +349,8 @@ body:not(.body-expand-header) {
 					padding-right: var(--comp-size-2);
 				}
 
-				&:hover {
+				&:hover,
+				&:focus-within {
 					.header-expand {
 						i {
 							transform: rotateZ(-90deg);
@@ -510,6 +517,19 @@ body:not(.body-expand-header) {
 
 				&.header-list {
 					@include hover() {
+						> ul {
+							visibility: visible;
+							opacity: 1;
+							pointer-events: auto;
+							transform: translateY(1px);
+							transition:
+								opacity 0.2s ease-out,
+								transform 0.2s ease-out,
+								visibility 0s;
+						}
+					}
+
+					&:focus-within {
 						> ul {
 							visibility: visible;
 							opacity: 1;

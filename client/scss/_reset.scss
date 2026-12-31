@@ -148,7 +148,6 @@ select,
 textarea,
 button {
 	line-height: normal;
-	outline: none;
 	border: none;
 	margin: 0;
 	padding: 0;
@@ -214,6 +213,10 @@ b {
 button {
 	max-width: 100%;
 	overflow: hidden;
+
+	&:focus-visible {
+		overflow: visible;
+	}
 }
 
 [disable] {
