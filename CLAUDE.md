@@ -63,7 +63,7 @@ Everything lives in `.claude/rules/`. The path-scoped ones load when you touch m
 1. `docs-maintainer` (the PM) writes the requirement in `notes/requirements/` (`doc-requirement` skill).
 2. If needed, `api-specialist` writes `docs/api/<name>.md` and `ui-ux-designer` writes the design proposal.
 3. `component-developer` or `application-developer` builds it.
-4. `code-reviewer` checks the logic, data and performance; `ui-ux-designer` checks the visuals; people sign off the human checks.
+4. `code-reviewer` checks the logic, data and performance; `ui-ux-designer` reviews the design in code and text; the user checks the look.
 5. Commit and release.
 6. `docs-maintainer` reviews what shipped, updates the docs, and closes the requirement.
 7. More than 10 unmarked lessons in `notes/lessons.md`: `docs-maintainer` runs the `retro` skill (notes in, sharper rules, skills and agents out).

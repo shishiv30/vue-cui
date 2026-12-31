@@ -11,9 +11,9 @@ The main job of the component library: turn designs into **our own** components.
 
 | Source | How to read it |
 | --- | --- |
-| **Figma link** | Use the Figma MCP tools if they are connected. If they need sign-in, tell the user to authorize Figma through `/mcp`, or to export the frame as an image. Pull the frame structure, spacing, colors, type and variants. |
-| **Image or screenshot** | Read the image file. Ask for the missing states (hover, empty, loading, error, mobile) when the image doesn't show them. |
-| **Web demo URL** | Open it in the Browser pane (`preview_start` with the URL). Use `read_page` / `get_page_text` for structure and screenshots for visuals. Check its behavior at mobile and desktop widths. |
+| **Figma link** | Read the Figma file if Figma tools are connected. If they need sign-in, tell the user to authorize Figma, or to export the frame as an image. Pull the frame structure, spacing, colors, type and variants. |
+| **Image or screenshot** | Read the image file the user sent. Ask for the missing states (hover, empty, loading, error, mobile) when the image doesn't show them. |
+| **Web demo URL** | Read the demo the user sent as design input: structure, text, and behavior at mobile and desktop widths. Do not take screenshots for review. |
 
 Write a short **spec** before building:
 
@@ -35,7 +35,7 @@ Look in all of these before deciding:
 - **Directives:** `client/src/directives/` (tab, collapse, tooltip, lazyload, form, validation).
 - **Not built yet:** date, time and datetime pickers (`notes/requirements/REQ-20261219-datetime-pickers.md`). Build them as new Vue components.
 - **CSS:** `client/scss/_<name>.scss` partials, the utilities (`_flex`, `_gap`, `_grid`, `_utilities`), tokens (`_theme.default.scss`) and mixins (`_mixins.scss`).
-- **Storybook:** run `npm run storybook` and browse it to see what each component already does.
+- **Storybook:** read each component's `*.stories.ts` and model to see what it already does. Do not open Storybook to review.
 
 ## 3. Decide: reuse, extend, compose or new
 
@@ -67,7 +67,6 @@ Follow the library conventions (the `storybook-docs` skill and `.claude/rules/gl
    - behavior events as `change`/`changed` pairs on the one bus
    - `defineExpose` for methods
    - SSR-safe (no `window` outside `onMounted`)
-   - an optional `track` field for GA (`add-ga-event` skill)
    - no `<style>` block
 3. **CSS.** A new `client/scss/_<name>.scss`, forwarded from `index.scss`.
    - Use the existing tokens and mixins.

@@ -50,7 +50,7 @@ Prefer the **smallest change that fixes the real cause**, not the most general f
 
 ### Simplicity
 
-- **One name, one source of truth** — e.g. a single `welcomeImage` in config reused by preload and EJS; avoid string-matching in templates.
+- **One name, one source of truth** — e.g. a single `welcomeImage` in config reused by preload and the Vue template; avoid string-matching in templates.
 - **Extract a function only when** the logic is genuinely common **and** used in **at least two places**. One call site → inline it; do not wrap.
 - **Names match the domain** — avoid overloading `context`, `ctx`, and `exportObj` without checking what each layer already means.
 - **Reuse existing utilities** (`getSrc`, `getHref`, config fields) instead of parallel logic.
@@ -63,7 +63,7 @@ Prefer the **smallest change that fixes the real cause**, not the most general f
 
 ## Reuse
 
-Follow charter §10. The utilities to check first live in `client/src/utils/` (event, log, caches, fetchJson, stateBoundary) and `helpers/` (geo, time, format, validate, polyline, stateBoundary, path, url, property, article, filter, fuse…). When you add a new utility, document it.
+Follow charter §10. The utilities to check first live in `client/src/utils/` (event, log, caches, fetchJson, stateBoundary) and `helpers/` (geo, time, format, validate, polyline, stateBoundary, url, property, article, filter, fuse…). When you add a new utility, document it.
 
 ## Docs alignment
 

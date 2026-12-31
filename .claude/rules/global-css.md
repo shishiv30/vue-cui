@@ -7,9 +7,9 @@ paths:
 
 # Global CSS
 
-Do not add CSS to Vue components. No `<style>` blocks in `.vue` files, and no per-component stylesheet.
+Do not add CSS to Vue components. No `<style>` blocks in `.vue` files. Component styles live in `client/scss/` partials. Page stylesheets (`client/src/pages/*.scss`) are allowed; `index.scss` forwards them.
 
-All styles live in `client/scss/index.scss` (it forwards `_theme.default.scss` and `base.scss`). Load that one file globally:
+All styles load from `client/scss/index.scss` (it forwards `_theme.default.scss`, `base.scss`, and the page stylesheets). Load that one file globally:
 
 - App pages: the built bundle as the single `/index.min.css` link in `client/src/index.html`.
 - Storybook: load the app sheet through `.storybook/app-layer.scss` (`layer(app)`) from `.storybook/preview.ts`. `.storybook/code-panel.css` then keeps `.docblock-source` out of those element styles.

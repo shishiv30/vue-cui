@@ -5,7 +5,7 @@ description: Add or use a Split (split.io) feature flag at the application layer
 
 # Split feature flags (application layer)
 
-**Status:** there is no Split code in the repo yet. The first time you use this skill, do step 1 and add a `done` row to `docs/change-list.md`.
+**Status:** the adapter is built: `server/utils/split.ts`, `server/utils/splitFlags.ts`, `SPLIT_API_KEY` in `server/config.ts`, and local treatments in `data/split/local.json`. The Split package `@splitsoftware/splitio` is still not installed. Without a key, treatments come from the local file. With a key, install the package first (step 1). Design: [experiments.md](../../../docs/integration/platform/experiments.md).
 
 ## Principle
 
@@ -13,19 +13,21 @@ Flags are an application decision. The server evaluates them once per request, a
 
 ## 1. Connect to Split (one time)
 
-- Install the Node SDK: `npm i @splitsoftware/splitio`. Ask the user before adding the dependency.
-- **Config:** add `splitApiKey` from `SPLIT_API_KEY` to `server/config.ts`, plus an example in `.env.local`. Never commit keys.
-- **Client:** create `server/utils/split.ts`, which initializes one SDK factory at startup (`server/index.ts`). It waits for `SDK_READY` with a timeout, and has `getTreatments(key, flags, attributes)` with a fallback to `control`.
-  - **Local mode:** when no key is set, use `localhost` mode with a YAML or object file in `data/split/` so dev works offline.
-- **Traffic key:** a stable anonymous ID from the session (`server/middleware/session.ts`). Attributes are things like `page_type`, `geo_state` and `device`.
+The adapter already exists. Do this step only when live Split is needed.
+
+- Install the Node SDK: `npm i @splitsoftware/splitio`. Ask the user before adding the dependency. The package is not installed yet.
+- **Config:** `splitApiKey` comes from `SPLIT_API_KEY` in `server/config.ts`. Put the key in `.env.local`. Never commit keys.
+- **Client:** `server/utils/split.ts` loads the SDK when a key is set. It waits with a timeout, and falls back to `control`.
+  - **Local mode:** when no key is set, treatments come from `data/split/local.json` so dev works offline.
+- **Traffic key:** a random anonymous ID from the session (`server/middleware/session.ts`). Attributes are things like `page_type`, `geo_state` and `device`.
 - **Shutdown:** call `client.destroy()` on process exit.
 
 ## 2. Gate a feature
 
 1. **Name the flag** in snake_case with a team prefix, e.g. `app_property_map_view`. List it in one constant file, `server/utils/splitFlags.ts`.
-2. **Evaluate it in the controller config** (`get()`, or `beforeGet()` when it changes routing or redirects): `const t = await getTreatments(key, [FLAG], attrs)`.
-3. **Map the treatment to a plain model field** in the page model, e.g. `model.flags = { mapView: t[FLAG] === 'on' }`. `control` or an error means the default (off) experience.
-4. **Pass it to the client.** Serialize it with the page model, then hydrate it into Pinia (`client/src/store.ts`). SSR and the client must render the same variant, with no flicker.
+2. **Evaluate it once per request** with `split.searchTreatmentsByRequest(req)` (`server/utils/split.ts`). Flags currently land on first paint in page state. Treatments inside controller `get()` are not built yet.
+3. **Map the treatment to a plain model field** in the page model, e.g. `model.flags = { mapView: flags[FLAG] === 'on' }`. `control` or an error means the default (off) experience.
+4. **Pass it to the client.** Page state `flags` hydrates into Pinia (`client/src/store.ts`). SSR and the client must render the same variant, with no flicker.
 5. **Components** receive the derived field through `model`. Never pass a raw treatment string to a component.
 6. **Impressions:** Split records impressions on the server. If an experiment needs GA, emit a `track.experiment` bus event with `{ flag, treatment }` (see the `add-ga-event` skill).
 

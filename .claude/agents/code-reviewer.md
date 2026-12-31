@@ -26,7 +26,7 @@ If the change has a requirement in `notes/requirements/`, check the diff against
 2. **Data and content.** Upstream → model mapping is right: field names, types, empty and missing values, units, formatting. SEO fields, sitemap and geo paths. No PII in analytics params.
 3. **Performance.** Unneeded work per request, oversized SSR payloads, missing or wrong `preload` hrefs, heavy imports in the library bundle, listeners never removed, repeated fetches.
 4. **Workflow.** Lifecycle and event order, the `change`/`changed` pairing, the request flow from route to controller to page model to SSR, flag evaluation on the server, build and release steps.
-5. **Folder ownership.** Mapping logic outside `helpers/`, seed data outside `data/`, parsing in routers or EJS, page logic in library components.
+5. **Folder ownership.** Mapping logic outside `helpers/`, seed data outside `data/`, parsing in routers or Vue templates, page logic in library components.
 6. **State classes** (`global-css.md`). Flag inline style writes that draw a state, and JS math that CSS could do.
 7. **Global CSS.** No `<style>` in `.vue` files. New classes live in `client/scss/` and reuse tokens and mixins.
 8. **Component pattern.** A single `model` prop with a `<name>Model.ts` interface. `defineExpose` methods have one-line docs. Lifecycle goes through `emitPhase`. Behavior events are `change`/`changed` pairs on the one bus. A story exists. Library exports and `vite.lib.config.ts` `dts.include` are updated.
@@ -37,7 +37,7 @@ If the change has a requirement in `notes/requirements/`, check the diff against
 13. **Renames** (`rename-or-move-file.md`). No stale references.
 14. **Tests.** Mapping and controller changes have tests in `test/`. Components have stories.
 
-Run the `verify` skill's commands (tests, lint, builds) when it helps confirm a finding. Skip its visual step of loading the page or story.
+Run the `verify` skill's commands (tests, lint, builds) when it helps confirm a finding. Do not open the page or Storybook, and do not take screenshots.
 
 ## Output
 

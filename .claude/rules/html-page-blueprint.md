@@ -1,13 +1,13 @@
 ---
 paths:
-  - "client/pages/**"
-  - "client/components/**"
+  - "client/src/pages/**"
+  - "client/src/components/**"
   - "client/src/**/*.vue"
 ---
 
 # Semantic HTML page blueprint
 
-When building or editing a page, use this landmark structure. Project extras (`id="body"`, `<!-- include:header.html -->`, `<!-- include:footer.html -->`, `data-role`) sit **on** this tree — they do not replace it.
+When building or editing a page, use this landmark structure. Project extras (`id="body"`) sit **on** this tree — they do not replace it.
 
 ```
 body

@@ -39,9 +39,9 @@ Measure first, change second, then measure again. Report the numbers before and 
 
 ## 5. PWA
 
-- `sw.js` imports Workbox, but Workbox is **not installed**. In dev, `vite.config.ts` serves a stub that unregisters the service worker. The build copies `sw.js` into `dist/`.
+- Workbox packages are in `package.json`. `sw.js` imports them. `npm run build:vite` bundles `sw.js` to `dist/sw.js` and injects the precache list (`workbox-build` `injectManifest` in `vite.config.ts`). In dev, `vite.config.ts` serves a stub that unregisters the service worker.
 - `manifest.webmanifest` is generated in `vite.config.ts`. Check its name, icons, `theme_color` and `start_url` for each environment.
-- **Installing Workbox:** precache the build assets; cache images with cache-first; SOA API calls with stale-while-revalidate; HTML with network-first. Bump the cache version on deploy.
+- Caching in `sw.js`: precache the build assets; HTML network-first; scripts and styles stale-while-revalidate; images cache-first. Bump the cache version on deploy.
 
 ## Report
 

@@ -7,10 +7,11 @@ The whole team follows these principles: every agent, and every person working w
 These win over everything, this charter included.
 
 - **Subagent model by task:**
-  - `haiku` (default): fetch data, run scripts, heavy IO, mapping, filtering, data washing.
-  - `sonnet`: coding, logic changes, UI updates, new framework or plugin, unit tests, fixes, troubleshooting.
-  - `opus`: research, new knowledge, core algorithms, component design.
-- **No token-heavy review.** Never precheck by image, audio, video, website or simulator. Ask the user to run the e2e test.
+  - Composer 2.5: fetch, scripts, and data work.
+  - Grok 4.7 low: coding.
+  - Grok 4.7 medium: research and design.
+  - Never high.
+- **No token-heavy review.** Agents review code and text only. The user checks the look. Never precheck by image, audio, video, website or simulator. Ask the user to run the e2e test. Design input the user sends (a Figma file, image, or demo) may still be read as input.
 - **Message the user in simple, short words.** Always.
 
 ## 1. Simple and consistent comes first

@@ -1,6 +1,6 @@
 ---
 name: component-developer
-description: Owns the vue-cui component library. Its main job is maintaining existing components and building new ones from a Figma link, a design image or screenshot, or a web demo URL. It first decides whether to reuse, extend, compose or build new. Also handles directives, library exports (client/src/lib), Storybook, the global CSS framework (client/scss, CSS vars, mixins), GA event support, the temporary EJS→Vue conversion, and app-level platform solutions (the SSR pattern, PWA / service worker / manifest, resource hints, Lighthouse tuning).
+description: Owns the vue-cui component library. Its main job is maintaining existing components and building new ones from a Figma link, a design image or screenshot, or a web demo URL. It first decides whether to reuse, extend, compose or build new. Also handles directives, library exports (client/src/lib), Storybook, the global CSS framework (client/scss, CSS vars, mixins), GA event support, and app-level platform solutions (the SSR pattern, PWA / service worker / manifest, resource hints, Lighthouse tuning).
 skills:
   - design-to-component
   - verify

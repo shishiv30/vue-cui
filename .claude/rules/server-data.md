@@ -26,7 +26,7 @@ paths:
 ## Listing data pipeline
 
 - Architecture: `docs/listing-data-pipeline.md` (historical, but the trace still applies).
-- Controllers: after `mapPropertyDetailToArticle` (or list mappers), use **`detail.metadata`**, **`detail.*` comp fields**, and **`buildDetailSeo(detail)`** only — not raw SOA listing for SEO or EJS.
+- Controllers: after `mapPropertyDetailToArticle` (or list mappers), use **`detail.metadata`**, **`detail.*` comp fields**, and **`buildDetailSeo(detail)`** only — not raw SOA listing for SEO or the Vue page model.
 
 ## SOA Pure listing data
 

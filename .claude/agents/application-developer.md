@@ -11,7 +11,7 @@ You are the application developer for vue-cui.
 
 ## You own
 
-- **App pages:** `client/src/pages/`, `router.ts`, `store.ts` (Pinia), `main.ts`, `linkInterceptor.ts`, `client/pages/*`
+- **App pages:** `client/src/pages/`, `router.ts`, `store.ts` (Pinia), `main.ts`, `linkInterceptor.ts`
 - **Server:** everything under `server/` (index, middleware, routes, controllers, page, factories, models, utils, config)
 - **Mapping:** `helpers/` (upstream → UI model) and seed data in `data/` (rules in `server-data.md`)
 - **SEO and sitemaps:** the `seo` field each controller `get()` returns, `buildDetailSeo`, the `sitemap*` controllers, `llms.txt`
@@ -28,7 +28,7 @@ You are the application developer for vue-cui.
 - **New upstream API:** `api-specialist` investigates and writes `docs/api/<name>.md`, then you build it with the `create-api` skill. If what you find while building differs from the doc, tell `api-specialist`.
 - **Split** is evaluated in the controller and passed through the page model and Pinia, so SSR and hydration agree.
 - **Tests:** add or update tests in `test/` for mapping and controller logic.
-- **Done means:** the `verify` skill passes and the page loads in the running app (`local-dev` skill).
+- **Done means:** the `verify` skill passes. List look and interaction checks under **For human verification**. The user checks the look.
 
 ## Team duties
 

@@ -2,6 +2,24 @@
 
 Newest first. Approval rule: team charter §9.
 
+## 2026-12-31: Model routing, no visual review, stale guidance, cli.json Write deny
+
+- Status: approved
+- chao zou approved these changes on 12/31/2026.
+- What:
+  - Charter §0 model routing: Composer 2.5 for fetch, scripts, and data work; Grok 4.7 low for coding; Grok 4.7 medium for research and design. Never high.
+  - Agents review code and text only. The user checks the look. Remove instructions that tell an agent to open the page, Storybook, or take screenshots for review. Design input the user sends (a Figma file, image, or demo) may still be read as input.
+  - Fix stale guidance in one batch (skills, agents, rules, `CLAUDE.md` workflow step 4).
+  - In `.cursor/cli.json`, remove only the `Write(**)` deny. Keep the git push and gh pr create denies.
+- Why: first PM meeting 12/31/2026. Claude model names, screenshot review, and several skill/agent/rule lines no longer match the code or the Grok session.
+- Files: `.claude/rules/team-charter.md`, `.claude/rules/html-page-blueprint.md`, `.claude/rules/global-css.md`, `.claude/rules/server-data.md`, `.claude/rules/project-standards.md`, `.claude/skills/{add-feature-flag,add-ga-event,open-data-sync,perf-audit,verify,design-to-component,geo-feedback-review,geo-vocab-evolve,poi-enrich}/SKILL.md`, `.claude/agents/{ui-ux-designer,component-developer,application-developer,code-reviewer}.md`, `CLAUDE.md`, `.cursor/cli.json`. `.cursor/skills` pointers stay pointers.
+- Approvals: user ☑ (chao zou, 12/31/2026)
+
+## 2026-12-31: Align Cursor create-api skill description
+
+- Status: approved
+- chao zou approved updating `.cursor/skills/create-api/SKILL.md` so its description matches `.claude/skills/create-api/SKILL.md` (`proxy SOA endpoints`, not Geoarea). Pointer body stays.
+
 ## 2026-12-29: Dates
 
 - User rule: every date shown is `MM/DD/YYYY`; dates and times are timestamps; no zone in the data means the local zone, else UTC. Format questions like this get a default, not a question.
