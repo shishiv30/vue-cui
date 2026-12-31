@@ -2,6 +2,14 @@
 
 Newest first. Approval rule: team charter §9.
 
+## 2026-12-31: Property search stays behind sign-in
+
+- Status: recorded (matches commit `56d5852`)
+- What: property search results stay behind sign-in. Signed out, search APIs answer 401 `login_required`, search pages render without listings, and `property.get()` runs no search. Detail pages, nearby sections, trends, sitemap, and geo / school / POI search stay public.
+- Why: `56d5852` already shipped this. Docs and the demo requirement must say the same. Search auth behavior is not changed.
+- Files: `notes/requirements/REQ-20261201-demo-site.md`, `docs/integration/api/endpoints.md`. Product docs from `56d5852`: `docs/routes-reference.md`, `docs/property-tx-lifecycle.md`.
+- Tests: `test/search.auth.test.js`
+
 ## 2026-12-31: Model routing, no visual review, stale guidance, cli.json Write deny
 
 - Status: approved

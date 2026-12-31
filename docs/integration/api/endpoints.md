@@ -81,4 +81,4 @@ Details: [workflow/storage.md](../workflow/storage.md).
 
 ## Existing routes
 
-`/api/geo*`, `/api/property/*`, `/api/school/*`, `/api/poi/*`, `/api/home`, `/api/geo-section/*` and `/api/soa/*` stay as they are, public. `/api/geo/locate` replaced `/api/geo/nearest`; `/api/geo/address` is new. A same-domain check may come later (SOA-02).
+`/api/geo*`, `/api/school/*`, `/api/poi/*`, `/api/home`, `/api/geo-section/*` and `/api/soa/*` stay as they are, public, except property search: `/api/property/search*`, `/api/property/:geoPath` and `POST /api/soa/property/searchHouse` need a sign-in (401 `login_required`). Detail, nearby, trends and sitemap stay public. `/api/geo/locate` replaced `/api/geo/nearest`; `/api/geo/address` is new. A same-domain check may come later (SOA-02).

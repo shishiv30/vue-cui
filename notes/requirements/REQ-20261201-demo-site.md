@@ -114,6 +114,8 @@ Prove vue-cui can build a full site. Model the **content structure** of the refe
 
 #### 2.2 Geo search `/property/:geoPath` (extend; city / zip / nbhd)
 
+Search results need a sign-in (`56d5852`). Signed out, the page renders without listings and the search APIs answer 401 `login_required`. Detail pages stay public. See `docs/routes-reference.md`.
+
 | Section                               | Load   | Data                                                                               | Build with                                     |
 | ------------------------------------- | ------ | ---------------------------------------------------------------------------------- | ---------------------------------------------- |
 | Breadcrumb, filter, H1, sort, list p1 | SSR    | existing                                                                           | existing                                       |
@@ -867,6 +869,7 @@ Source: the reference implementation repo (`REFERENCE_REPO_PATH` in `.env.local`
 
 ## Changelog
 
+- 2026-12-31: Recorded that property search stays behind sign-in, matching `56d5852`. Auth behavior unchanged.
 - 2026-12-23: P3 tickets DS-30 to DS-47 continue in [docs/integration](../../docs/integration/README.md) (new ids in its roadmap). §14 to §16 and §18 stay here as upstream detail; where they differ on routes, files or names, the new docs win.
 - 2026-12-01: DS-50 (P1, P2, P4 docs) done. Updated `docs/README.md`, `docs/server.md`, `docs/routes-reference.md`, `docs/listing-data-pipeline.md`, `docs/change-list.md`, `server/routes/README.md`; geoarea runtime route removed from all docs. Status: DS-17 signed off, DS-19.1-19.4 done, P4 done, DS-22 awaiting user review. `CLAUDE.md` and skills (`local-dev`, `create-api`, `perf-audit`) proposed in `notes/decisions.md`, not edited.
 - 2026-12-01: P4 done. DS-62/63/64: pages read geo ids from local data; runtime geoarea code removed. County match fixed (99.2%). DS-65: user decided one-time sync, local geo data frozen, scope state / city / county / zip / neighborhood, no address geo.
