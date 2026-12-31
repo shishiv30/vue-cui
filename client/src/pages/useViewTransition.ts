@@ -2,7 +2,7 @@ import { nextTick, ref, type Ref } from 'vue';
 
 export type PropertyView = 'grid' | 'detail' | 'map';
 
-export const VIEW_FLIP_MS = 500;
+const VIEW_FLIP_MS = 500;
 
 type ItemRect = { item: HTMLElement; top: number; left: number };
 
@@ -89,9 +89,11 @@ export function useViewTransition(pageEl: Ref<HTMLElement | null>, view: Ref<Pro
 		});
 	}
 
-	async function applyView(next: PropertyView) {
+	/** `apply`: page changes of the same switch, so the cards are measured before and after them. */
+	async function applyView(next: PropertyView, apply?: () => void) {
 		const prev = view.value;
 		if (prev === next) {
+			apply?.();
 			return;
 		}
 		if ((prev === 'grid' && next === 'detail') || (prev === 'detail' && next === 'grid')) {
@@ -100,6 +102,7 @@ export function useViewTransition(pageEl: Ref<HTMLElement | null>, view: Ref<Pro
 			const from = measureItems();
 			animating.value = from.length > 0;
 			view.value = next;
+			apply?.();
 			await nextTick();
 			if (from.length) {
 				playFlip(from, token);
@@ -108,6 +111,7 @@ export function useViewTransition(pageEl: Ref<HTMLElement | null>, view: Ref<Pro
 		}
 		animating.value = false;
 		view.value = next;
+		apply?.();
 	}
 
 	return { animating, applyView };

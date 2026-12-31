@@ -16,6 +16,7 @@ Local URLs:
 - Vue property: `http://localhost:3000/property`
 - Home: `http://localhost:3000/`
 - Vue document: `http://localhost:3000/document`
+- Layout mode test page (noindex): `http://localhost:3000/layout`
 
 ## Commands
 

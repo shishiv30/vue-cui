@@ -15,9 +15,10 @@ const DOCUMENT_PAGES: Record<string, string> = {
 	'/geo': 'Geo Canvas',
 	'/geo/canvas': 'Geo Canvas',
 	'/geo/console': 'Geo Console',
+	'/layout': 'Layout Demo',
 };
 /** Never indexed. */
-const PRIVATE_PATHS = ['/account', '/geo/console'];
+const PRIVATE_PATHS = ['/account', '/geo/console', '/layout'];
 import session from './middleware/session.js';
 import linkToken from './middleware/linkToken.js';
 import geo from './middleware/geo.js';
