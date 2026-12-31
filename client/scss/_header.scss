@@ -462,6 +462,11 @@ body:not(.body-expand-header) {
 			margin-left: auto;
 			flex-wrap: nowrap;
 
+			// The user circle stands for it here.
+			& > li.header-menu-user {
+				display: none;
+			}
+
 			& > li {
 				flex-shrink: 0;
 				height: fit-content;

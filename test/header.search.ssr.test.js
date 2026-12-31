@@ -16,7 +16,7 @@ test('SSR: header search shows the page geo and "Save search"', async () => {
 		assert.match(search, /<input[^>]* value="Austin, TX"/);
 		assert.match(search, /aria-label="Save search" aria-pressed="false"/);
 		// Bookmark left of the box, search icon right of it.
-		assert.match(search, /class="left input right"[\s\S]*Save search[\s\S]*<input[\s\S]*Do Search/);
+		assert.match(search, /class="left input gray right"[\s\S]*Save search[\s\S]*<input[\s\S]*Do Search/);
 
 		// A map-area search has no geo: an empty box, and still "Save search".
 		const roam = await header('/property/search', { geo: null, filters });

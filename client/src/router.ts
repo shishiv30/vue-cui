@@ -14,6 +14,7 @@ const GeoCanvas = () => import('./pages/GeoCanvas.vue');
 const GeoConsole = () => import('./pages/GeoConsole.vue');
 const Workflow = () => import('./pages/Workflow.vue');
 const Account = () => import('./pages/Account.vue');
+const LayoutDemo = () => import('./pages/LayoutDemo.vue');
 
 export function createPropertyRouter(history: RouterHistory = createWebHistory()) {
 	const router = createRouter({
@@ -63,6 +64,7 @@ export function createPropertyRouter(history: RouterHistory = createWebHistory()
 				component: Workflow,
 			},
 			{ path: '/account', name: 'account', component: Account },
+			{ path: '/layout', name: 'layout', component: LayoutDemo },
 			{
 				path: '/document',
 				name: 'document',

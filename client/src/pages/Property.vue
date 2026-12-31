@@ -152,7 +152,7 @@ import PageHeader from '../components/PageHeader.vue';
 import Aside from './Aside.vue';
 import Nav from './Nav.vue';
 import PageFooter from './PageFooter.vue';
-import { useViewTransition, VIEW_FLIP_MS, type PropertyView } from './useViewTransition';
+import { useViewTransition, type PropertyView } from './useViewTransition';
 import MapView from '../components/Map.vue';
 import GeoCanvas from '../components/GeoCanvas.vue';
 import type { GeoNodeClickEvent } from '../components/geoCanvasModel';
@@ -847,13 +847,8 @@ watch(
 			return;
 		}
 		if (next !== 'detail') {
-			void applyView(next).then(() => {
-				window.setTimeout(() => {
-					if (view.value !== 'detail') {
-						store.detail = null;
-					}
-				}, VIEW_FLIP_MS);
-			});
+			// The listing leaves in the same step, so the cards can move to their new place.
+			void applyView(next, () => (store.detail = null));
 			return;
 		}
 		if (id) {

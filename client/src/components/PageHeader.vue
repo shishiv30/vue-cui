@@ -7,7 +7,7 @@
 		<div class="header-overlay" @click="hideMenu"></div>
 		<div class="header-bar">
 			<a href="javascript:;" class="menu-img" v-theme aria-label="CUI Logo"></a>
-			<div v-if="model.search" class="input gray right " :class="{ left: model.search.save }">
+			<div v-if="model.search" class="input gray right" :class="{ left: model.search.save }">
 				<button
 					v-if="model.search.save"
 					type="button"
@@ -46,9 +46,12 @@
 		<nav class="header-menu">
 			<ul class="header-menu-list">
 				<li
-					v-for="(item, index) in model.menu"
+					v-for="(item, index) in menuItems"
 					:key="(item.action ?? item.href) + item.text"
-					:class="{ 'header-list': item.children && item.children.length }"
+					:class="{
+						'header-list': item.children && item.children.length,
+						'header-menu-user': index >= model.menu.length,
+					}"
 					:ref="(el) => setItemRef(el, index)"
 				>
 					<component
@@ -193,13 +196,24 @@ const userToggleAttrs = computed(() => {
 		'aria-controls': userMenuId,
 	};
 });
+/** The signed-in user is also the last drawer item; CSS shows it on phones only. */
+const menuItems = computed<HeaderMenuItem[]>(() => {
+	const { menu, user, userMenu } = props.model;
+	if (!user || !userMenu?.length) return menu;
+	const href = userMenu.find((item) => item.href)?.href;
+	return [...menu, { text: userName.value || 'Account', href, children: userMenu }];
+});
 let savedScrollY: number | null = null;
 let lastScrollY = 0;
 
 function setItemRef(el: unknown, index: number) {
 	if (el instanceof HTMLElement) {
 		itemRefs.value[index] = el;
+		return;
 	}
+	// The item is gone (sign-out drops the user item): forget it and its open state.
+	delete itemRefs.value[index];
+	if (openIndex.value === index) openIndex.value = null;
 }
 
 function lockPhoneScroll() {

@@ -389,8 +389,7 @@ const autocomplete: Directive<HTMLInputElement, AutocompleteValue> = {
 				state.query = '';
 				search(el, state);
 			},
-			// Temporary: the list stays open on focusout. Restore `() => hide(el)` to revert.
-			onBlur: () => {},
+			onBlur: () => hide(el),
 			onKeydown: (e) => onKeydown(el, state, e),
 		};
 		el.setAttribute('role', 'combobox');
