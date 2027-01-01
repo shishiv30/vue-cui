@@ -26,9 +26,16 @@
 		--placeholder-hue: 270;
 	}
 
+	.detail {
+		padding: 0;
+	}
+
 	.detail .placeholder {
 		--placeholder-hue: 200;
 		height: 1200px;
+		border: 0;
+		outline: 0;
+		box-shadow: none;
 	}
 
 	.result {

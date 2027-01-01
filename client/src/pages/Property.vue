@@ -93,11 +93,8 @@
 				<PropertySwitch
 					:view="chatOpen ? 'chat' : detailMap ? 'map' : 'grid'"
 					:has-map="markers.length > 0 || typeof detail?.metadata?.geo?.lat === 'number'"
-					@map="
-						detailMap = true;
-						chatOpen = false;
-					"
-					@chat="chatOpen = true"
+					@map="openDetailMap"
+					@chat="openChat"
 				/>
 			</template>
 		</Detail>
@@ -120,8 +117,8 @@
 			:href-template="hrefTemplate"
 			:sort-options="sortOptions"
 			:chat="chatOpen"
-			@chat="chatOpen = true"
-			@view-switch="chatOpen = false"
+			@chat="openChat"
+			@view-switch="onMapFromChat"
 			@page="onPage"
 		/>
 		<Aside
@@ -152,7 +149,8 @@ import PageHeader from '../components/PageHeader.vue';
 import Aside from './Aside.vue';
 import Nav from './Nav.vue';
 import PageFooter from './PageFooter.vue';
-import { useViewTransition, type PropertyView } from './useViewTransition';
+import { usePropertyLayout } from './usePropertyLayout';
+import type { PropertyView } from './useViewTransition';
 import MapView from '../components/Map.vue';
 import GeoCanvas from '../components/GeoCanvas.vue';
 import type { GeoNodeClickEvent } from '../components/geoCanvasModel';
@@ -235,10 +233,6 @@ watch(
 		if (parseMapCoords(query)) mapTail.value = viewportTail(query);
 	},
 );
-const closeHref = computed(() => {
-	if (!detailMap.value || !mapTail.value) return searchHref.value;
-	return `${search.value.path}?${mapTail.value}`;
-});
 const detail = computed(() => store.detail);
 // The header stays put here: the list and map scroll under it.
 const pageHeader = usePageHeader({ autoHide: false });
@@ -358,34 +352,85 @@ function viewFromRoute(path: string): PropertyView {
 
 const pageEl = ref<HTMLElement | null>(null);
 const view = ref<PropertyView>(viewFromRoute(route.path));
+const hasDetail = computed(() => !!store.detail);
+// A listing url with a map box (`?ne&sw&zoom`) opens with the map beside it.
+const {
+	chatOpen,
+	detailMap,
+	showMap,
+	inDetail,
+	pageStatus,
+	snap,
+	switchLayout,
+	besideMap,
+	openChat,
+	closeChatPanel,
+	openDetailMap,
+	closeDetailMap: closeDetailMapLayout,
+} = usePropertyLayout(pageEl, view, hasDetail, {
+	detailMap: !!listingIdFromPath(route.path) && !!mapCoords.value,
+});
+const closeHref = computed(() => {
+	if (!detailMap.value || !mapTail.value) return searchHref.value;
+	return `${search.value.path}?${mapTail.value}`;
+});
+
 // A school search opens on the map: its school pin and boundary are map content.
 watch(
 	() => store.poi,
 	(poi) => {
-		if (poi && view.value === 'grid') view.value = 'map';
+		if (!poi || view.value !== 'grid') {
+			return;
+		}
+		if (!pageEl.value) {
+			view.value = 'map';
+			return;
+		}
+		void switchLayout(snap({ map: true, detail: false }), () => {
+			view.value = 'map';
+		});
 	},
 	{ immediate: true },
 );
 
-// A listing url with a map box (`?ne&sw&zoom`) opens with the map beside it.
-const detailMap = ref(!!listingIdFromPath(route.path) && !!mapCoords.value);
-// Close the map beside a listing: only the view changes (grid). The listing stays open.
-function closeDetailMap() {
-	detailMap.value = false;
+function stripMapQuery() {
 	const query = { ...route.query };
 	['ne', 'sw', 'zoom'].forEach((key) => delete query[key]);
 	void router.replace({ path: route.path, query });
 }
-// Chat panel (GeoCanvas) over the current view; closing it shows that view again. Not in the url.
-const chatOpen = ref(false);
+
+// Close the map beside a listing: only the view changes (grid). The listing stays open.
+function closeDetailMap() {
+	closeDetailMapLayout(() => stripMapQuery());
+}
+
 // Close the chat: only the view changes (grid). The listing stays open.
 function closeChat() {
-	chatOpen.value = false;
 	if (inDetail.value) {
-		closeDetailMap();
-	} else if (view.value === 'map' && viewHref.value) {
-		void router.push(viewHref.value);
+		void switchLayout(snap({ chat: false, map: false }), () => {
+			chatOpen.value = false;
+			detailMap.value = false;
+			stripMapQuery();
+		});
+		return;
 	}
+	if (view.value === 'map' && viewHref.value) {
+		const href = viewHref.value;
+		void switchLayout(snap({ chat: false, map: false }), () => {
+			chatOpen.value = false;
+			void router.push(href);
+		});
+		return;
+	}
+	closeChatPanel();
+}
+
+// Map while chat is open: the Map link navigates; the route watch closes chat in the same switch.
+function onMapFromChat() {
+	if (chatOpen.value && viewHref.value) {
+		return;
+	}
+	closeChatPanel();
 }
 // Chat link or POI: run that search; the chat stays open. Geo / school clicks stay in the canvas panel.
 // On a listing (result-detail) it leaves the listing for the result list.
@@ -403,8 +448,6 @@ const fitKey = ref('');
 const boundaryBox = ref<MapBoundaryBox | null>(null);
 const boundaryLocked = ref(false);
 const boundaryEnabled = ref(true);
-// Map shown: the search map view, or the map swapped in over the list beside a listing.
-const showMap = computed(() => view.value === 'map' || detailMap.value);
 // client only (after mount)
 onMounted(() =>
 	watch(
@@ -750,34 +793,14 @@ const filterTip = computed(() =>
 		? 'No results. Click to reset all filters'
 		: '',
 );
-const { animating, applyView } = useViewTransition(pageEl, view);
 
 // New page (link or button): back to the top of the list. Wide screens scroll `.result` itself.
 watch(pageIndex, () => {
 	pageEl.value?.querySelector('.result')?.scrollTo({ top: 0 });
 	window.scrollTo({ top: 0 });
 });
-const hasDetail = computed(() => !!detail.value);
 const isFavorite = computed(() => account.favoriteIds.includes(String(propertyId.value)));
-const inDetail = computed(() => view.value === 'detail' || hasDetail.value);
-watch(inDetail, (open) => {
-	if (!open) {
-		detailMap.value = false;
-	}
-});
 
-const pageStatus = computed(() => ({
-	'page-property': true,
-	'result-list': !hasDetail.value,
-	'result-detail': hasDetail.value,
-	'view-chat': chatOpen.value,
-	'view-map': !chatOpen.value && showMap.value,
-	'view-grid': !chatOpen.value && !showMap.value,
-	'view-animating': animating.value,
-}));
-
-// Same as `$case-2` in `client/src/pages/Property.scss`.
-const WIDE_QUERY = '(min-width: 960px), (orientation: landscape)';
 let detailRequest = 0;
 
 function detailFromArticle(article: ArticleUiModel): PropertyDetailModel {
@@ -825,15 +848,30 @@ async function loadDetail(prId: string, animate: boolean) {
 		return;
 	}
 	// Card data (or the full detail, if it came first) renders directly: no placeholder.
-	store.detail = full ?? shown;
-	applied = true;
+	const nextDetail = full ?? shown;
 	if (animate && view.value !== 'detail') {
 		// Desktop: from the map view, the detail opens beside the map (half map, half detail).
-		if (view.value === 'map' && window.matchMedia(WIDE_QUERY).matches) {
-			detailMap.value = true;
+		const keepMap = besideMap() || detailMap.value;
+		await switchLayout(snap({ detail: true, map: keepMap }), () => {
+			store.detail = full ?? nextDetail;
+			applied = true;
+			if (besideMap()) {
+				detailMap.value = true;
+			}
+			view.value = 'detail';
+		});
+		if (!applied) {
+			store.detail = nextDetail;
+			applied = true;
+			if (besideMap()) {
+				detailMap.value = true;
+			}
+			view.value = 'detail';
 		}
-		await applyView('detail');
+		return;
 	}
+	store.detail = nextDetail;
+	applied = true;
 }
 
 watch(
@@ -848,7 +886,20 @@ watch(
 		}
 		if (next !== 'detail') {
 			// The listing leaves in the same step, so the cards can move to their new place.
-			void applyView(next, () => (store.detail = null));
+			void switchLayout(
+				snap({
+					detail: false,
+					map: next === 'map',
+					chat: next === 'map' ? false : chatOpen.value,
+				}),
+				() => {
+					if (next === 'map') {
+						chatOpen.value = false;
+					}
+					store.detail = null;
+					view.value = next;
+				},
+			);
 			return;
 		}
 		if (id) {

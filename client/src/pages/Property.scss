@@ -328,6 +328,71 @@ $case-2: 'screen and (min-width: #{$screen-sm-min}), screen and (orientation: la
 		}
 	}
 
+	@media #{$case-2} {
+		--layout-motion: calc(var(--animation-time) * 5);
+
+		&.view-animating {
+			pointer-events: none;
+
+			.result-list > ul > li.item {
+				transition:
+					transform var(--layout-motion) ease-in-out,
+					opacity var(--layout-motion) ease-in-out;
+			}
+
+			&.await-items .result-list > ul > li.item {
+				opacity: 0;
+				transform: translateX(var(--items-fly-x, 80px));
+			}
+
+			&.items-leave .result-list > ul > li.item {
+				animation: layout-items-fly-out var(--layout-motion) ease-in-out both;
+			}
+
+			&.items-arrive .result-list > ul > li.item {
+				animation: layout-items-fly-in var(--layout-motion) ease-in-out both;
+			}
+
+			&.await-detail .detail,
+			&.await-map .result-map,
+			&.await-chat .result-chat {
+				opacity: 0;
+			}
+
+			.detail.panel-leave {
+				animation: layout-detail-fly-out var(--layout-motion) ease-in-out both;
+			}
+
+			.detail.panel-arrive {
+				animation: layout-detail-fly-in var(--layout-motion) ease-in-out both;
+			}
+
+			.result-map.panel-leave,
+			.result-chat.panel-leave {
+				animation: layout-panel-fade-out var(--layout-motion) ease-in-out both;
+			}
+
+			.result-map.panel-arrive,
+			.result-chat.panel-arrive {
+				animation: layout-panel-fade-in var(--layout-motion) ease-in-out both;
+			}
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			&.view-animating {
+				pointer-events: auto;
+
+				.result-list > ul > li.item,
+				.detail,
+				.result-map,
+				.result-chat {
+					transition: none;
+					animation: none;
+				}
+			}
+		}
+	}
+
 	// Listing heading: street address, then "City, ST 12345".
 	.detail-title {
 		display: grid;
@@ -549,7 +614,10 @@ $case-2: 'screen and (min-width: #{$screen-sm-min}), screen and (orientation: la
 .result-list {
 	> ul {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(calc(var(--list-item-width) - var(--g2) * 2), 1fr));
+		grid-template-columns: repeat(
+			auto-fill,
+			minmax(calc(var(--list-item-width) - var(--g2) * 2), 1fr)
+		);
 		position: relative;
 		z-index: 2;
 		@include hidden-scrollbar();
@@ -804,5 +872,73 @@ $case-2: 'screen and (min-width: #{$screen-sm-min}), screen and (orientation: la
 		&.next {
 			right: 0;
 		}
+	}
+}
+
+@keyframes layout-items-fly-in {
+	from {
+		opacity: 0;
+		transform: translateX(var(--items-fly-x, 80px));
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@keyframes layout-items-fly-out {
+	from {
+		opacity: 1;
+		transform: none;
+	}
+
+	to {
+		opacity: 0;
+		transform: translateX(var(--items-fly-x, 80px));
+	}
+}
+
+@keyframes layout-detail-fly-in {
+	from {
+		opacity: 0;
+		transform: translateX(100%);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@keyframes layout-detail-fly-out {
+	from {
+		opacity: 1;
+		transform: none;
+	}
+
+	to {
+		opacity: 0;
+		transform: translateX(100%);
+	}
+}
+
+@keyframes layout-panel-fade-in {
+	from {
+		opacity: 0;
+	}
+
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes layout-panel-fade-out {
+	from {
+		opacity: 1;
+	}
+
+	to {
+		opacity: 0;
 	}
 }

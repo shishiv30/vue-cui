@@ -1,6 +1,6 @@
 # Property page layout
 
-Page classes come from `pageStatus` in `client/src/pages/Property.vue`. The page always has one class from each pair:
+Page classes come from `pageStatus` in `client/src/pages/usePropertyLayout.ts`, used by `Property.vue` and the `/layout` demo. The page always has one class from each pair:
 
 - `result-list` or `result-detail`
 - `view-grid`, `view-map` or `view-chat` (the Ask button; client state only, X shows the view under it again)
@@ -107,6 +107,29 @@ footer footer
 ```
 
 Nav sticky at `top: 0`.
+
+## Case 2 motion
+
+On the two-column layout, a change of result-list width always animates. Close is the reverse of open.
+
+Widths: **full** (list only), **half** (list beside detail, map, or chat), **none** (list hidden; map or chat beside detail).
+
+| Thing              | Stay and move | Hide / show                                  |
+| ------------------ | ------------- | -------------------------------------------- |
+| Result items       | FLIP          | fly out / fly in                             |
+| Detail (right)     | —             | fly in from the right / fly out to the right |
+| Map or chat (left) | —             | fade in / fade out                           |
+
+Order: leaving thing leaves, then the remaining layout, then the arriving thing arrives.
+
+- Full → half: items FLIP to half and leave a blank; then the panel arrives.
+- Half → full: panel leaves; then items FLIP to full.
+- Half → none: items fly out; then the coming panel arrives. The panel already on the other side stays.
+- None → half: panel leaves; the blank stays on that side; then items fly in.
+
+`prefers-reduced-motion: reduce`: layout switches with no motion. Case 1 keeps the card FLIP on grid ⇄ detail only.
+
+`usePropertyLayout.ts` owns chat, detail-map, snaps, and switches. `useViewTransition.ts` runs the motion. `/property` still owns the URL, listing data, and map. `/layout` still owns the placeholders.
 
 ## Chat (`view-chat`)
 

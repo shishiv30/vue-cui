@@ -20,7 +20,7 @@ The flat header menu had separate Geo and Trends entries, and Trends was fixed t
 
 ## Requirements
 
-- [x] R1 Menu: Home, Property, Document (Geo Demo, Storybook), Sign In (signed out) or user circle.
+- [x] R1 Menu: Home, Property, Document (Geo Demo, Storybook, Layout Demo), Sign In (signed out) or user circle.
 - [x] R2 Property has "Geo Trends" only on a property search, listing or trends page with a geo; no item for a state or county (no trends page).
 
 ## Acceptance criteria
@@ -36,4 +36,6 @@ Geo Trends is added in `client/src/pages/usePageHeader.ts`, gated by route name,
 
 - 2026-12-29: created and built (application-developer)
 - 2026-12-30: phone drawer also lists the signed-in user (`header-menu-user`, Profile, Log out); circle unchanged; hidden from tablet up (component-developer)
+- 2026-12-31: Layout Demo added to the Document menu, below Storybook. `/layout` stays.
 - 2026-12-31: Layout Demo removed from the public header menu. `/layout` stays.
+- 2026-12-31: Layout Demo restored to the Document menu, below Storybook. The later removal dropped this morning's change.
