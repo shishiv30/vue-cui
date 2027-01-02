@@ -1,0 +1,33 @@
+# NAS deploy (docs/nas-deploy.md):
+#   docker compose -f docker-compose.nas.yml --env-file .env.production up -d --build
+services:
+  pure-ui:
+    image: pure-web
+    build:
+      context: .
+      target: production
+      args:
+        PORT: 3000
+        GOOGLE_MAPS_API_KEY: ${GOOGLE_MAPS_API_KEY:-}
+    ports:
+      - "${DOCKER_PORT:-3002}:3000"
+    env_file:
+      - .env.production
+      - server/soa/.env.production
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - GEO_BOUNDARY_DIR=/app/data-out/boundaries/out
+    volumes:
+      - ./data-out/boundaries/out:/app/data-out/boundaries/out:ro
+    restart: unless-stopped
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate run
+    # TUNNEL_TOKEN only; kept apart so the app never gets it.
+    env_file:
+      - .env.cloudflared
+    depends_on:
+      - pure-ui
+    restart: unless-stopped

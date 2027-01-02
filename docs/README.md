@@ -53,6 +53,8 @@ Vite builds the Vue app from `client/src/main.ts`. There are no static HTML page
 
 Every config name and what an empty value does: [config.md](config.md).
 
+Deploy to llmwikil.com (NAS and Cloudflare Tunnel): [nas-deploy.md](nas-deploy.md).
+
 Open work is listed in [change-list.md](change-list.md).
 
 System integration project (SOA isolation, links, geo, API base, account, workflows; partly built): [integration/README.md](integration/README.md).

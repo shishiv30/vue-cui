@@ -25,5 +25,7 @@ CMD ["npm", "run", "build:dev"]
 
 # Production: build assets at image build time, then run server
 FROM base AS production
+# Read by the Vite build; empty leaves the maps off.
+ARG GOOGLE_MAPS_API_KEY
 RUN npm run build:prod
 CMD ["npm", "run", "start"]

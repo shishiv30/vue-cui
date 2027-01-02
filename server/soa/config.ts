@@ -57,4 +57,16 @@ const off = [
 ].filter((name) => !process.env[name]);
 if (off.length) console.warn(`[soa-config] off, empty value: ${off.join(', ')}`);
 
+/** What `scripts/soa-reverse-proxy.js` forwards: path prefix, env name, upstream URL. */
+export const proxyRoutes = (
+	[
+		['/property', 'PROPERTY_API_DOMAIN'],
+		['/user', 'USER_API_DOMAIN'],
+		['/market', 'MARKETSTATISTICS_API_DOMAIN'],
+		['/boundary', 'GEO_BOUNDARY_DOMAIN'],
+		['/avm', 'AVM_API_DOMAIN'],
+		['/rates', 'RATES_API_DOMAIN'],
+	] as const
+).map(([prefix, name]) => ({ prefix, name, target: envUrl(name) }));
+
 export default config;

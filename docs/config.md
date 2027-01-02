@@ -40,4 +40,6 @@ All in the root file. Empty means the built-in default.
 | `CENSUS_API_KEY`                                                        | Geo profile sync                                  |
 | `ANTHROPIC_API_KEY`, `REVIEW_MODEL`                                     | Feedback review script                            |
 | `POI_DATABASE_URL`, `POI_SERVICE_PORT`                                  | POI service                                       |
+| `SOA_PROXY_ALLOW` (`server/soa/.env.local`)                             | Client IPs allowed on the SOA reverse proxy       |
+| `NAS_HOST`, `NAS_SSH_PORT`, `NAS_USER`, `NAS_DIR`                       | [NAS deploy](nas-deploy.md)                       |
 | `SOA_PROXY_PORT`, `BOUNDARY_OUT`, `LIGHTHOUSE_URL`, `LIGHTHOUSE_OUTPUT` | Scripts                                           |

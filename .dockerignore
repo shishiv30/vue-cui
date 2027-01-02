@@ -16,3 +16,9 @@ README.md
 
 # Raw school downloads (npm run sync:nces); only the sync scripts read them
 data/nces-raw/
+
+# Build output and local data; boundaries are mounted at runtime
+data-out
+dist
+dist-lib
+logs

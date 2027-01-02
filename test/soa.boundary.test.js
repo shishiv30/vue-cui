@@ -107,10 +107,6 @@ const ALLOWED = {
 		],
 		why: 'records raw upstream answers, so it names the fields it keeps and masks',
 	},
-	'scripts/soa-reverse-proxy.js': {
-		words: ['PROPERTY_API_DOMAIN', 'USER_API_DOMAIN'],
-		why: ENV_IN_TEXT,
-	},
 	'scripts/boundaries/check.mjs': { words: ['GEO_BOUNDARY_DOMAIN'], why: ENV_IN_TEXT },
 	'scripts/boundaries/crawl-upstream.mjs': { words: ['GEO_BOUNDARY_DOMAIN'], why: ENV_IN_TEXT },
 	'data/index.js': { words: ID_WORDS, why: ID_COLUMNS },

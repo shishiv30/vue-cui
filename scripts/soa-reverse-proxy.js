@@ -1,12 +1,13 @@
 /**
  * LAN reverse proxy so a NAS Pure process can reach SOA through this machine.
  *
- * NAS env (replace HOST with this machine's LAN IP, printed at startup):
- *   PROPERTY_API_DOMAIN=http://HOST:8787/property
- *   USER_API_DOMAIN=http://HOST:8787/user
+ * The NAS points its upstream base URLs at this proxy; `start` prints the lines to use
+ * (docs/nas-deploy.md).
+ *
+ * SOA_PROXY_ALLOW (comma list of client IPs, e.g. the NAS) limits who may call; this machine
+ * always may. Empty: every other client is refused.
  *
  * Upstream hosts come from server/soa/config.ts (values in server/soa/.env.local).
- * Property listing calls use PROPERTY_API_DOMAIN.
  *
  * Toggle: node scripts/soa-reverse-proxy.js on|off|status
  * Foreground: node scripts/soa-reverse-proxy.js start
@@ -18,25 +19,31 @@ import fs from 'fs';
 import path from 'path';
 import { spawn, execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
-import soaConfig from '../server/soa/config.ts';
+import { proxyRoutes } from '../server/soa/config.ts';
 
 const PORT = Number(process.env.SOA_PROXY_PORT) || 8787;
 const PID_FILE = path.join(os.tmpdir(), 'pure-soa-reverse-proxy.pid');
 const LOG_FILE = path.join(os.tmpdir(), 'pure-soa-reverse-proxy.log');
 const SCRIPT_PATH = fileURLToPath(import.meta.url);
 
-const UPSTREAM_KEYS = [
-	['/property', 'PROPERTY_API_DOMAIN', 'propertyApiDomain'],
-	['/user', 'USER_API_DOMAIN', 'userApiDomain'],
-];
+const ALLOW = (process.env.SOA_PROXY_ALLOW || '')
+	.split(',')
+	.map((ip) => ip.trim())
+	.filter(Boolean);
 
+/** Upstreams with a value; the others are skipped. */
 function routesFromEnv() {
-	const missing = UPSTREAM_KEYS.filter(([, , key]) => !soaConfig[key]).map(([, name]) => name);
-	if (missing.length) {
-		console.error(`Missing upstreams in server/soa/.env.local: ${missing.join(', ')}`);
+	for (const { prefix, name, target } of proxyRoutes) {
+		if (!target) {
+			console.warn(`skipped ${prefix}: ${name} is empty in server/soa/.env.local`);
+		}
+	}
+	const routes = proxyRoutes.filter((route) => route.target);
+	if (!routes.length) {
+		console.error('No upstreams in server/soa/.env.local');
 		process.exit(1);
 	}
-	return UPSTREAM_KEYS.map(([prefix, , key]) => ({ prefix, target: soaConfig[key] }));
+	return routes;
 }
 
 function lanAddresses() {
@@ -66,7 +73,16 @@ function targetUrl(route, req) {
 	return new URL(`${base}${rest}${incoming.search}`);
 }
 
+function isAllowed(address = '') {
+	return address === '127.0.0.1' || ALLOW.includes(address);
+}
+
 const server = http.createServer((req, res) => {
+	if (!isAllowed(req.socket.remoteAddress)) {
+		res.writeHead(403, { 'Content-Type': 'application/json' });
+		res.end(JSON.stringify({ error: 'client not allowed' }));
+		return;
+	}
 	const pathname = new URL(req.url, 'http://127.0.0.1').pathname;
 	const route = matchRoute(pathname);
 	if (!route) {
@@ -79,7 +95,8 @@ const server = http.createServer((req, res) => {
 	const headers = { ...req.headers, host: upstream.host };
 	delete headers.connection;
 
-	const proxyReq = https.request(
+	const client = upstream.protocol === 'http:' ? http : https;
+	const proxyReq = client.request(
 		upstream,
 		{
 			method: req.method,
@@ -217,11 +234,13 @@ if (command === 'on') {
 	server.listen(PORT, '0.0.0.0', () => {
 		const ips = lanAddresses();
 		console.log(`SOA reverse proxy on 0.0.0.0:${PORT}`);
-		for (const ip of ips) {
-			console.log(`NAS PROPERTY_API_DOMAIN=http://${ip}:${PORT}/property`);
+		for (const ip of ips.length ? ips : ['<this-machine-lan-ip>']) {
+			for (const { prefix, name } of ROUTES) {
+				console.log(`NAS ${name}=http://${ip}:${PORT}${prefix}`);
+			}
 		}
-		if (ips.length === 0) {
-			console.log(`NAS PROPERTY_API_DOMAIN=http://<this-machine-lan-ip>:${PORT}/property`);
+		if (!ALLOW.length) {
+			console.warn('SOA_PROXY_ALLOW is empty: only this machine can use this proxy');
 		}
 	});
 }
