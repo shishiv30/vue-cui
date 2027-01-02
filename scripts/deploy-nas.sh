@@ -40,4 +40,4 @@ upload data-out/boundaries/out
 
 # The Docker socket of Synology is root only: -t lets sudo ask for the password.
 "${SSH[@]}" -t "$TARGET" \
-	"cd '$NAS_DIR' && sudo /usr/local/bin/docker compose -f docker-compose.nas.yml --env-file .env.production up -d --build --remove-orphans"
+	"cd '$NAS_DIR' && mkdir -p logs && sudo /usr/local/bin/docker compose -f docker-compose.nas.yml --env-file .env.production up -d --build --remove-orphans"

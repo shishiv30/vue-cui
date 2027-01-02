@@ -20,4 +20,6 @@ services:
       - GEO_BOUNDARY_DIR=/app/data-out/boundaries/out
     volumes:
       - ./data-out/boundaries/out:/app/data-out/boundaries/out:ro
+      # Geo canvas feedback; outside the container so a rebuild keeps it.
+      - ./logs:/app/logs
     restart: unless-stopped
