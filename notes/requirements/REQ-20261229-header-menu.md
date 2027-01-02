@@ -1,13 +1,13 @@
 # REQ-20261229-header-menu: Reorganized header menu
 
-| Field | Value |
-| --- | --- |
-| Status | done (user visual check pending) |
-| Owner (dev) | application-developer |
-| Requested by | user |
-| Branch / PR | master |
-| Release | — |
-| Related docs | — |
+| Field        | Value                            |
+| ------------ | -------------------------------- |
+| Status       | done (user visual check pending) |
+| Owner (dev)  | application-developer            |
+| Requested by | user                             |
+| Branch / PR  | master                           |
+| Release      | —                                |
+| Related docs | —                                |
 
 ## Why
 
@@ -39,3 +39,4 @@ Geo Trends is added in `client/src/pages/usePageHeader.ts`, gated by route name,
 - 2026-12-31: Layout Demo added to the Document menu, below Storybook. `/layout` stays.
 - 2026-12-31: Layout Demo removed from the public header menu. `/layout` stays.
 - 2026-12-31: Layout Demo restored to the Document menu, below Storybook. The later removal dropped this morning's change.
+- 2027-01-01: Document menu adds Geo Search → `/about/geosearch`.

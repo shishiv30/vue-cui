@@ -64,6 +64,7 @@ export const headerMock: HeaderUiModel = {
 			href: '/document',
 			children: [
 				{ text: 'Geo Demo', href: '/geo' },
+				{ text: 'Geo Search', href: '/about/geosearch' },
 				{ text: 'Storybook', href: 'https://shishiv30.github.io/vue-cui/' },
 				{ text: 'Layout Demo', href: '/layout' },
 			],

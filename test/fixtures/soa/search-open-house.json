@@ -278,6 +278,10 @@
 								"href": "/geo"
 							},
 							{
+								"text": "Geo Search",
+								"href": "/about/geosearch"
+							},
+							{
 								"text": "Storybook",
 								"href": "https://shishiv30.github.io/vue-cui/"
 							},

@@ -4,7 +4,7 @@
 
 Mounted from `server/routes/index.ts`:
 
-- Page routes: `sitemap.ts` (`/sitemap*` 301 to `/property/sitemap*`). All HTML pages (`/`, `/document`, `/property*`) are Vue SSR in `server/index.ts`.
+- Page routes: `sitemap.ts` (`/sitemap*` 301 to `/property/sitemap*`). All HTML pages (`/`, `/document`, `/about/geosearch`, `/property*`) are Vue SSR in `server/index.ts`.
 - API routes: `/api` -> `api.account.ts`, then `api.ts`
 - `/api/workflow` -> `api.workflow.ts`, `/api/track` -> `api.track.ts`, `/api/value` -> `api.value.ts`, `/api/geo-canvas/feedback` -> `api.geoCanvasFeedback.ts`, `/api/admin` -> `api.admin.geoCanvas.ts`
 - SOA proxy routes: `/api/soa` -> `api.soa.ts`

@@ -25,7 +25,7 @@ At startup it wires:
 - Session middleware (none for bots; cookie `httpOnly`, `sameSite=lax`, `secure` when deployed)
 - CORS and headers
 - SOA request log context
-- Vue SSR for `/` (home), `/document`, and `/property*`
+- Vue SSR for `/` (home), `/document`, `/about/geosearch`, and `/property*`
 - Main router (`server/routes/index.ts`)
 - Geo Fuse warmup
 - Boundary box index for `/api/geo/locate` (background, after listen)

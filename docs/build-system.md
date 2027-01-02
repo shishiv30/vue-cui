@@ -21,8 +21,8 @@ npm run build:prod
 ## Dev
 
 - Node listens on port 3000.
-- Vite listens on port 3001 and proxies `/api`, `/property`, `/document`, and `/llms.txt` to Node.
-- The TypeScript server also starts Vite in middleware mode so `/property` and `/document` can render during development.
+- Vite listens on port 3001 and proxies `/api`, `/property`, `/document`, `/about`, and `/llms.txt` to Node.
+- The TypeScript server also starts Vite in middleware mode so `/property`, `/document`, and `/about/geosearch` can render during development.
 
 ## Docker
 

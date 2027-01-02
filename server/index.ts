@@ -16,6 +16,7 @@ const DOCUMENT_PAGES: Record<string, string> = {
 	'/geo/canvas': 'Geo Canvas',
 	'/geo/console': 'Geo Console',
 	'/layout': 'Layout Demo',
+	'/about/geosearch': 'Geo search',
 };
 /** Never indexed. */
 const PRIVATE_PATHS = ['/account', '/geo/console', '/layout'];

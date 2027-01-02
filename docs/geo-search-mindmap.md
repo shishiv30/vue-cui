@@ -2,7 +2,7 @@
 
 How a sentence becomes a search link. Eight maps, one per slide. The images are SVG: insert them in slides as they are. Checked against the code on 2026-12-23. Dashed boxes are planned, not built.
 
-More: [geo-data.md](geo-data.md), [geo-canvas-feedback.md](geo-canvas-feedback.md), [link standard](integration/links/standard.md), [geo design](integration/geo/design.md).
+More: [geo-data.md](geo-data.md), [geo-canvas-feedback.md](geo-canvas-feedback.md), [link standard](integration/links/standard.md), [geo design](integration/geo/design.md). Presentation page: `/about/geosearch`. Requirements and handoff: [geo-search-presentation.md](geo-search-presentation.md).
 
 ## 1. The whole flow
 

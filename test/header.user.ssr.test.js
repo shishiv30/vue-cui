@@ -8,6 +8,7 @@ const PAGES = [
 	'/property/tx',
 	'/property/trends/tx/austin',
 	'/document',
+	'/about/geosearch',
 	'/workflow/sale',
 ];
 const CIRCLE = /class="header-user-circle"[^>]*>(<!--[^>]*-->)*Z</;

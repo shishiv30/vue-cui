@@ -27,6 +27,7 @@ test('SSR: header menu order, submenus and the Geo Trends item', async () => {
 		const rest = [
 			['Document', '/document'],
 			['Geo Demo', '/geo'],
+			['Geo Search', '/about/geosearch'],
 			['Storybook', STORYBOOK],
 			['Layout Demo', '/layout'],
 			['Sign In', ''],
@@ -60,7 +61,7 @@ test('SSR: header menu order, submenus and the Geo Trends item', async () => {
 		const county = { type: 'county', state: 'TX', county: 'Travis County' };
 		assert.deepEqual(await menu('/property/tx/travis_county', { geo: county }), plain);
 		// A page that loads no geo ignores one left in the state.
-		for (const url of ['/document', '/account', '/property']) {
+		for (const url of ['/document', '/about/geosearch', '/account', '/property']) {
 			assert.deepEqual(await menu(url, { geo: austin('city') }), plain, url);
 		}
 

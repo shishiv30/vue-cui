@@ -1,6 +1,6 @@
 # Pure UI
 
-Express server in TypeScript, Vite for client assets, Vue 3 with vue-router and Pinia for `/property` and `/document`.
+Express server in TypeScript, Vite for client assets, Vue 3 with vue-router and Pinia for `/property`, `/document`, and `/about/geosearch`.
 
 ## Quick start
 
@@ -16,6 +16,7 @@ Local URLs:
 - Vue property: `http://localhost:3000/property`
 - Home: `http://localhost:3000/`
 - Vue document: `http://localhost:3000/document`
+- Geo search presentation: `http://localhost:3000/about/geosearch`
 - Layout mode test page (noindex): `http://localhost:3000/layout`
 
 ## Commands
@@ -31,12 +32,13 @@ Local URLs:
 
 ## Pages
 
-Vite builds the Vue app from `client/src/main.ts`. There are no static HTML pages. `/property` and `/document` are server-rendered Vue, not static HTML pages.
+Vite builds the Vue app from `client/src/main.ts`. There are no static HTML pages. `/property`, `/document`, and `/about/geosearch` are server-rendered Vue, not static HTML pages.
 
 ## Layout
 
 - `client/src/` Vue app
 - `client/src/pages/Document.vue` Vue document catalog
+- `client/src/pages/GeoSearchAbout.vue` Vue geo search presentation (`/about/geosearch`)
 - `client/src/pages/Home.vue` Vue home (`/`)
 - `client/src/pages/Property.vue` Vue listing search and detail. Layout: [property-page-layout.md](property-page-layout.md)
 - `client/src/pages/PropertyTrends.vue` Vue market trends (`/property/trends/:state/:place`)
@@ -45,7 +47,8 @@ Vite builds the Vue app from `client/src/main.ts`. There are no static HTML page
 - `server/index.ts` process entry
 - `data/` content payloads
 - `docs/` guides; geo ids and sync: [geo-data.md](geo-data.md); verified SOA contracts: [api/README.md](api/README.md); user service (accounts, leads; not verified): [api/user.md](api/user.md); local school data, sync API and school search: [api/school.md](api/school.md); geo canvas feedback and admin: [geo-canvas-feedback.md](geo-canvas-feedback.md); local POI service (Overture + PostGIS): [poi-service.md](poi-service.md); plain-language search (200 use cases, parser support, gaps): [How people search for property in plain language 200 use cases.md](How%20people%20search%20for%20property%20in%20plain%20language%20200%20use%20cases.md); open-data sync for geo, school and POI (school id rule): [open-data-sync.md](open-data-sync.md)
-- [geo-search-mindmap.md](geo-search-mindmap.md): geo search mind maps, one per slide
+- [geo-search-mindmap.md](geo-search-mindmap.md): geo search mind maps, one per slide. Live deck: `/about/geosearch`
+- [geo-search-presentation.md](geo-search-presentation.md): talk page requirements, slide content, and handoff for `/about/geosearch`
 - `test/` tests
 
 Every config name and what an empty value does: [config.md](config.md).

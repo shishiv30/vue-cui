@@ -1,0 +1,665 @@
+@use '../../scss/_var.screen.scss' as *;
+
+// /about/geosearch: centered talk deck. Each slide has a diagram; .active starts its motion.
+.page-geo-about {
+	--geo-about-bg: var(--color-bg);
+	--geo-about-fg: var(--color);
+	--geo-about-muted: var(--color-5);
+	--geo-about-line: var(--color-border);
+	--geo-about-accent: var(--color-r5);
+	--geo-about-card: var(--color-bg-l1);
+	// Concept colours, as on the geo canvas.
+	--geo-about-place: var(--color-r6);
+	--geo-about-filter: var(--color-minor);
+	--geo-about-metric: var(--color-tip);
+	--geo-about-winner: var(--color-safe);
+	min-height: 100svh;
+	background:
+		radial-gradient(
+			90% 70% at 50% 0%,
+			color-mix(in srgb, var(--geo-about-accent) 18%, transparent),
+			transparent 58%
+		),
+		var(--geo-about-bg);
+	color: var(--geo-about-fg);
+}
+
+// A fixed height, so a tall slide shrinks its picture instead of growing the page.
+.geo-deck {
+	height: calc(100svh - var(--header-height, 56px));
+	min-height: 30rem;
+}
+
+.geo-deck {
+	display: grid;
+	grid-template-rows: minmax(0, 1fr) auto;
+	grid-template-columns: minmax(0, 1fr);
+	padding: var(--g2) var(--g3);
+	outline: none;
+}
+
+.geo-deck:focus-visible {
+	box-shadow: inset 0 0 0 2px var(--geo-about-accent);
+}
+
+.geo-deck-status {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+}
+
+.geo-slide {
+	display: none;
+	place-items: center;
+	min-height: 0;
+	overflow: auto;
+}
+
+.geo-slide.active {
+	display: grid;
+}
+
+.geo-slide-stage {
+	display: grid;
+	justify-items: center;
+	align-content: center;
+	gap: min(var(--g2), 1.6svh);
+	width: min(68rem, 100%);
+	margin: auto;
+	padding: var(--g1) 0;
+	text-align: center;
+}
+
+.geo-slide.active .geo-slide-stage {
+	animation: geo-stage-in 0.45s ease;
+}
+
+.geo-slide-head {
+	display: grid;
+	justify-items: center;
+	gap: 0.4rem;
+	max-width: 46rem;
+}
+
+.geo-slide-kicker,
+.geo-slide-title,
+.geo-slide-lead,
+.geo-slide-links {
+	margin: 0;
+}
+
+.geo-slide-kicker {
+	color: var(--geo-about-accent);
+	font-size: 0.8rem;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.geo-slide-title {
+	font-size: clamp(1.25rem, min(1rem + 2.4vw, 5svh), 2.8rem);
+	line-height: 1.15;
+}
+
+.geo-slide-lead {
+	color: var(--geo-about-muted);
+	font-size: clamp(0.85rem, min(0.7rem + 0.8vw, 2.4svh), 1.15rem);
+}
+
+.geo-slide-steps,
+.geo-slide-code {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.4rem var(--g1);
+	max-width: 100%;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: clamp(0.8rem, 2.2svh, 1rem);
+}
+
+.geo-slide-steps li + li::before {
+	content: '→';
+	margin-right: var(--g1);
+	color: var(--geo-about-muted);
+}
+
+.geo-slide-code code {
+	display: inline-block;
+	padding: 0.15rem 0.5rem;
+	border: 1px solid var(--geo-about-line);
+	border-radius: 0.4rem;
+	background: var(--geo-about-card);
+	overflow-wrap: anywhere;
+}
+
+// Picture. Base styles are the end state; .active only plays the way there.
+.geo-vis {
+	width: min(40rem, 100%);
+	margin: 0;
+}
+
+.geo-vis svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	max-height: 38svh;
+
+	text {
+		fill: var(--geo-about-fg);
+		font-size: 24px;
+		text-anchor: middle;
+	}
+
+	.muted {
+		fill: var(--geo-about-muted);
+	}
+
+	.card {
+		fill: var(--geo-about-card);
+		stroke: var(--geo-about-line);
+		stroke-width: 2;
+	}
+
+	.keyword {
+		stroke: var(--geo-about-fg);
+		stroke-dasharray: 8 6;
+	}
+
+	@each $concept in place, filter, metric, winner {
+		.#{$concept} {
+			fill: color-mix(in srgb, var(--geo-about-#{$concept}) 16%, var(--geo-about-bg));
+			stroke: var(--geo-about-#{$concept});
+			stroke-width: 3;
+		}
+	}
+
+	.link {
+		fill: color-mix(in srgb, var(--geo-about-accent) 14%, var(--geo-about-bg));
+		stroke: var(--geo-about-accent);
+		stroke-width: 3;
+	}
+
+	.line,
+	.track {
+		fill: none;
+		stroke: var(--geo-about-accent);
+		stroke-width: 4;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.track {
+		stroke: var(--geo-about-line);
+	}
+}
+
+// Step delays.
+@for $i from 0 through 21 {
+	.geo-vis .t#{$i} {
+		--d: #{$i * 0.25}s;
+	}
+}
+
+.geo-vis .fx-dim {
+	opacity: 0.4;
+}
+
+.geo-vis svg g {
+	transform-box: fill-box;
+	transform-origin: center;
+}
+
+.geo-slide.active .geo-vis {
+	$effects: (
+		in: geo-in 0.4s ease,
+		pop: geo-pop 0.5s cubic-bezier(0.3, 1.6, 0.6, 1),
+		rise: geo-rise 0.6s ease,
+		draw: geo-draw 0.5s ease,
+		dim: geo-dim 0.5s ease,
+	);
+
+	@each $name, $animation in $effects {
+		.fx-#{$name} {
+			animation: $animation var(--d, 0s) both;
+		}
+	}
+}
+
+// Three columns with three timed phases (title, device). Base styles are the end state.
+.geo-slide-note {
+	margin: 0;
+	color: var(--geo-about-muted);
+	font-size: 0.8rem;
+}
+
+.geo-vis-trio {
+	container-type: inline-size;
+	font-size: clamp(0.72rem, 2.4vw, 1rem);
+	line-height: 1.3;
+}
+
+.geo-trio-phases {
+	display: flex;
+	justify-content: center;
+	gap: var(--g1);
+	margin: 0 0 var(--g1);
+	padding: 0;
+	list-style: none;
+
+	li {
+		padding: 0.1rem 0.6rem;
+		border: 1px solid var(--geo-about-line);
+		border-radius: 1rem;
+	}
+
+	.three {
+		border-color: var(--geo-about-accent);
+		color: var(--geo-about-accent);
+		font-weight: 700;
+	}
+}
+
+.geo-trio {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.2fr) auto minmax(0, 1fr);
+	align-items: stretch;
+	gap: 0.25rem;
+}
+
+.geo-trio-col {
+	display: flex;
+	flex-direction: column;
+	gap: 0.35rem;
+	padding: 0.4rem 0.25rem;
+	border: 1px solid var(--geo-about-line);
+	border-radius: 0.75rem;
+	background: var(--geo-about-card);
+
+	&.browser {
+		border: 2px solid var(--geo-about-accent);
+	}
+}
+
+.geo-trio-col.server,
+.geo-trio-item.mic {
+	opacity: 0.4;
+}
+
+.geo-trio-item {
+	display: block;
+	padding: 0.25rem 0.15rem;
+	border: 1px solid var(--geo-about-line);
+	border-radius: 0.4rem;
+	overflow-wrap: anywhere;
+
+	&.result {
+		border-color: var(--geo-about-winner);
+		font-weight: 700;
+	}
+}
+
+.geo-trio-item.url {
+	font-family: monospace;
+	font-size: 0.85em;
+}
+
+.geo-trio-pack {
+	display: block;
+	margin-top: 0.25rem;
+	border-radius: 0.3rem;
+	background: color-mix(in srgb, var(--geo-about-place) 22%, var(--geo-about-bg));
+}
+
+.geo-trio-link {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	width: 1.2rem;
+	color: var(--geo-about-accent);
+	font-size: 1.2em;
+
+	&.net .wire {
+		color: var(--geo-about-line);
+	}
+}
+
+// Device: sync 0–3s, cut at 3s, keep going from 4s. Title: ask, understand at 1.8s, homes from 3.4s.
+.geo-slide.active .geo-vis-trio {
+	--two: 3s;
+	--three: 4s;
+
+	.geo-trio-phases .one {
+		animation: geo-trio-now var(--two) 0s;
+	}
+
+	.geo-trio-phases .two {
+		animation:
+			geo-in 0.4s ease var(--two) both,
+			geo-trio-now calc(var(--three) - var(--two)) var(--two);
+	}
+
+	.geo-trio-phases .three {
+		animation: geo-in 0.4s ease var(--three) both;
+	}
+}
+
+.geo-slide.active .geo-vis-title {
+	--two: 1.8s;
+	--three: 3.4s;
+
+	.keys {
+		animation: geo-trio-busy 0.9s ease 0.2s 2;
+	}
+
+	.said {
+		animation: geo-in 0.4s ease 0.2s both;
+	}
+
+	// Flights start one column away.
+	.heard {
+		--from: -36cqw;
+		animation: geo-trio-pack 0.9s ease 0.8s both;
+	}
+
+	.ask span {
+		animation: geo-trio-beat 0.9s ease 0.8s;
+	}
+
+	@for $i from 1 through 3 {
+		.chip:nth-of-type(#{$i + 1}) {
+			animation: geo-pop 0.5s ease #{1.4s + $i * 0.4s} both;
+		}
+	}
+
+	.url {
+		animation: geo-pop 0.5s ease 3.4s both;
+	}
+
+	.sent {
+		--from: -36cqw;
+		animation: geo-trio-pack 0.9s ease 3.9s both;
+	}
+
+	.send span {
+		animation: geo-trio-beat 0.9s ease 3.9s;
+	}
+
+	.send .back {
+		animation-delay: 4.8s;
+	}
+
+	.home {
+		--from: 70cqw;
+		animation: geo-trio-pack 0.9s ease 4.9s both;
+	}
+
+	.home ~ .home {
+		animation-delay: 5.3s;
+	}
+}
+
+.geo-slide.active .geo-vis-device {
+	.geo-trio-pack {
+		animation: geo-trio-pack 0.9s ease both;
+	}
+
+	.geo-trio-pack.places {
+		animation-delay: 0.4s;
+	}
+
+	.geo-trio-pack.states {
+		animation-delay: 1.6s;
+	}
+
+	.net .wire {
+		animation: geo-trio-live 3s both;
+	}
+
+	.net .cut {
+		animation: geo-pop 0.5s ease 3s both;
+	}
+
+	.server,
+	.mic {
+		animation: geo-trio-off 0.5s ease 3s both;
+	}
+
+	.keys,
+	.work,
+	.disk {
+		animation: geo-trio-busy 1s ease 4s 3;
+	}
+
+	.loop span {
+		animation: geo-trio-beat 1s ease 4s 3;
+	}
+
+	.loop span + span {
+		animation-delay: 4.5s;
+	}
+
+	.result {
+		animation: geo-pop 0.5s ease 4.8s both;
+	}
+}
+
+// Demo, Tech and Q&A: HTML pictures.
+.geo-vis-box {
+	margin: 0;
+	padding: min(var(--g2), 1.4svh) var(--g2);
+	border: 1px solid var(--geo-about-line);
+	border-radius: 1rem;
+	background: var(--geo-about-card);
+}
+
+.geo-vis-down {
+	margin: 0;
+	color: var(--geo-about-accent);
+	font-size: 1.6rem;
+	line-height: 1.4;
+}
+
+.geo-vis-result {
+	border-color: var(--geo-about-accent);
+	word-break: break-all;
+}
+
+.geo-vis-type {
+	display: inline-block;
+	border-right: 2px solid var(--geo-about-accent);
+}
+
+.geo-slide.active .geo-vis-type {
+	animation: geo-type 2.2s steps(32) 0.2s both;
+}
+
+.geo-vis-qa dl,
+.geo-vis-tech dl {
+	display: grid;
+	gap: var(--g1);
+	margin: 0;
+	font-size: clamp(0.8rem, 2.2svh, 1rem);
+
+	dt {
+		font-weight: 700;
+	}
+
+	dd {
+		margin: 0;
+		color: var(--geo-about-muted);
+	}
+}
+
+.geo-slide-links {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: var(--g1);
+}
+
+.geo-deck-nav {
+	display: grid;
+	grid-template-columns: auto 1fr auto;
+	align-items: center;
+	gap: var(--g2);
+	width: min(68rem, 100%);
+	margin: 0 auto;
+}
+
+.geo-deck-dots {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.4rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.geo-deck-dots button {
+	width: 0.7rem;
+	height: 0.7rem;
+	padding: 0;
+	border: 1px solid var(--geo-about-line);
+	border-radius: 50%;
+	background: transparent;
+}
+
+.geo-deck-dots button.active {
+	background: var(--geo-about-accent);
+	border-color: var(--geo-about-accent);
+}
+
+@keyframes geo-stage-in {
+	from {
+		opacity: 0;
+		transform: translateY(0.8rem);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@keyframes geo-in {
+	from {
+		opacity: 0;
+		transform: translateY(0.5rem);
+	}
+}
+
+@keyframes geo-pop {
+	from {
+		opacity: 0;
+		transform: scale(0.5);
+	}
+}
+
+@keyframes geo-rise {
+	from {
+		opacity: 0;
+		transform: translateY(60px);
+	}
+}
+
+// Paths carry pathLength="1".
+@keyframes geo-draw {
+	from {
+		stroke-dasharray: 1;
+		stroke-dashoffset: 1;
+	}
+	to {
+		stroke-dasharray: 1;
+		stroke-dashoffset: 0;
+	}
+}
+
+@keyframes geo-dim {
+	from {
+		opacity: 1;
+	}
+}
+
+@keyframes geo-trio-now {
+	0%,
+	100% {
+		border-color: var(--geo-about-accent);
+		color: var(--geo-about-accent);
+	}
+}
+
+// An item arrives from another column.
+@keyframes geo-trio-pack {
+	from {
+		opacity: 0;
+		transform: translateX(var(--from, 36cqw));
+	}
+	20% {
+		opacity: 1;
+	}
+}
+
+@keyframes geo-trio-live {
+	0%,
+	99% {
+		color: var(--geo-about-accent);
+	}
+}
+
+@keyframes geo-trio-off {
+	from {
+		opacity: 1;
+	}
+}
+
+@keyframes geo-trio-busy {
+	50% {
+		border-color: var(--geo-about-accent);
+		background-color: color-mix(in srgb, var(--geo-about-accent) 25%, transparent);
+	}
+}
+
+@keyframes geo-trio-beat {
+	50% {
+		transform: scale(1.6);
+	}
+}
+
+@keyframes geo-type {
+	from {
+		clip-path: inset(0 100% 0 0);
+	}
+	to {
+		clip-path: inset(0);
+	}
+}
+
+@media (max-width: #{$screen-sm-min - 1px}) {
+	.geo-deck-dots {
+		gap: 0.3rem;
+	}
+
+	.geo-deck-dots button {
+		width: 0.55rem;
+		height: 0.55rem;
+	}
+}
+
+@media (min-width: $screen-sm-min) {
+	.geo-vis-qa dl,
+	.geo-vis-tech dl {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+// Every base style is the end state, so turning the motion off is enough.
+@media (prefers-reduced-motion: reduce) {
+	.geo-slide.active,
+	.geo-slide.active * {
+		animation: none !important;
+	}
+}
