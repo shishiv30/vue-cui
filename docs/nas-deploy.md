@@ -1,7 +1,7 @@
 # Deploy to llmwikil.com (NAS + Cloudflare Tunnel)
 
 ```
-visitor → Cloudflare → tunnel → NAS container pure-ui:3000 → Mac:8787 → SOA
+visitor → Cloudflare Access → tunnel magewords-nas → NAS:3012 (pure-ui) → Mac:8787 → SOA
 ```
 
 The site needs the Mac: when it is off or asleep, pages that call SOA fail.
@@ -12,7 +12,7 @@ with an Allow policy for the emails that may open the site.
 
 ## 1. NAS
 
-Needs Docker with Compose, rsync, and SSH with a key. Set `NAS_HOST`, `NAS_SSH_PORT`, `NAS_USER` and `NAS_DIR` in
+Needs Docker with Compose, and SSH with a key. Set `NAS_HOST`, `NAS_SSH_PORT`, `NAS_USER` and `NAS_DIR` in
 `.env.local` on the Mac, then:
 
 ```bash
@@ -30,6 +30,7 @@ APP_HOST=https://llmwikil.com
 CDN_HOST=https://llmwikil.com
 SESSION_SECRET=
 GOOGLE_MAPS_API_KEY=
+DOCKER_PORT=3012
 ```
 
 `server/soa/.env.production` (`MAC_IP` is the Mac's fixed LAN address):
@@ -47,20 +48,15 @@ RATES_API_DOMAIN=http://MAC_IP:8787/rates
 Leave out the lines whose upstream is empty on the Mac. The proxy does not forward gRPC
 (`HOMEOWNER_GRPC_HOST`).
 
-`.env.cloudflared`:
-
-```bash
-TUNNEL_TOKEN=
-```
-
 ## 3. Cloudflare
 
-1. Add `llmwikil.com` to Cloudflare and set the registrar's name servers to the ones it shows.
-2. Zero Trust → Networks → Tunnels → create a Cloudflared tunnel. Put its token in `.env.cloudflared`.
-3. Create the Access application (see the top) first.
-4. Public hostname: `llmwikil.com` → `HTTP` → `pure-ui:3000`.
+The domain is already on Cloudflare, and the NAS already runs the tunnel `magewords-nas`. No
+router port is opened.
 
-No router port is opened.
+1. Create the Access application first (see the top), with both `llmwikil.com` and
+   `www.llmwikil.com`.
+2. Networking → Tunnels → `magewords-nas` → Routes: point both host names at
+   `http://172.17.0.1:3012`.
 
 ## 4. SOA reverse proxy on the Mac
 
@@ -82,4 +78,4 @@ does not restart by itself after a reboot.
 
 Run it in your own terminal: `sudo` on the NAS asks for the password.
 
-Check `http://NAS_HOST:3002` on the LAN, then `https://llmwikil.com`.
+Check `http://NAS_HOST:3012` on the LAN (no login there), then `https://llmwikil.com`.

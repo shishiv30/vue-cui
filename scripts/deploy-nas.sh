@@ -26,14 +26,18 @@ if [[ "${1:-}" == "--check" ]]; then
 	exit
 fi
 
-# No --delete: env files made on the NAS stay. .env* never leaves this machine.
-rsync -az -e "${SSH[*]}" \
-	--exclude='.env*' --exclude='node_modules' --exclude='.git' --exclude='.claude' \
-	--exclude='/dist' --exclude='/dist-lib' --exclude='/logs' --exclude='/data/nces-raw' \
-	--include='/data-out/' --include='/data-out/boundaries/' \
-	--include='/data-out/boundaries/out/' --include='/data-out/boundaries/out/**' --exclude='/data-out/**' \
-	./ "$TARGET:$NAS_DIR/"
+# tar over SSH: Synology refuses rsync unless its rsync service is on. Nothing is deleted on the
+# NAS, so env files made there stay. .env* never leaves this machine.
+upload() {
+	COPYFILE_DISABLE=1 tar --no-xattrs -czf - "$@" |
+		"${SSH[@]}" "$TARGET" "mkdir -p '$NAS_DIR' && tar -xzf - -C '$NAS_DIR'"
+}
+
+upload --exclude='.env*' --exclude='node_modules' --exclude='.git' --exclude='.claude' \
+	--exclude='^./dist' --exclude='^./dist-lib' --exclude='^./logs' --exclude='^./data-out' \
+	--exclude='^./data/nces-raw' .
+upload data-out/boundaries/out
 
 # The Docker socket of Synology is root only: -t lets sudo ask for the password.
 "${SSH[@]}" -t "$TARGET" \
-	"cd '$NAS_DIR' && sudo /usr/local/bin/docker compose -f docker-compose.nas.yml --env-file .env.production up -d --build"
+	"cd '$NAS_DIR' && sudo /usr/local/bin/docker compose -f docker-compose.nas.yml --env-file .env.production up -d --build --remove-orphans"

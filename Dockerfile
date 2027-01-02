@@ -7,6 +7,8 @@ WORKDIR /app
 
 # Copy package files
 COPY package*.json ./
+# npm ci runs it (postinstall), before the source is copied.
+COPY scripts/fix-storybook-coverage-reporter.mjs scripts/
 
 # Install dependencies (use ci for reproducible builds; run `npm audit fix` locally to refresh lockfile)
 RUN npm ci

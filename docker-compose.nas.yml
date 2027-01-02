@@ -21,13 +21,3 @@ services:
     volumes:
       - ./data-out/boundaries/out:/app/data-out/boundaries/out:ro
     restart: unless-stopped
-
-  cloudflared:
-    image: cloudflare/cloudflared:latest
-    command: tunnel --no-autoupdate run
-    # TUNNEL_TOKEN only; kept apart so the app never gets it.
-    env_file:
-      - .env.cloudflared
-    depends_on:
-      - pure-ui
-    restart: unless-stopped
